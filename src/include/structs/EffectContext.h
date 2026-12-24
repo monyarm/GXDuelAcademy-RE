@@ -42,8 +42,8 @@ struct EffectContext
     u16 pending_step:8; /* RunPendingEffects */
     u32 unk_7BC_9:1;
     u16 respond_step:8 __attribute__((packed));
-    u32 unk_7BC_18:7;
-    u8 unk_7BC_25:1;
+    u32 prompt_step:7;    /* PromptChainResponse */
+    u8 prompt_in_chain:1; /* about respond_to[1], the last effect of the chain, not the event respond_to[0] */
     u32 unk_7BC_26:8 __attribute__((packed));
     u32 cost_step:8;
     u16 select_target_step:8 __attribute__((packed));

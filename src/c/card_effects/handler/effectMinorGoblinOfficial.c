@@ -4,7 +4,7 @@
 #include "structs/DuelCard.h"
 
 s32 EffectMinorGoblinOfficial(struct CardEffectArgs *args, u32 a1) {
-    if ((args->sub_event == 6 && args->event == STANDBY_PHASE)) {
+    if ((args->origin == ORIGIN_FACE_UP && args->event == STANDBY_PHASE)) {
         if (!args->negated) {
             if ((TestCardFlagAt(args->location, CARD_FLAG_UNK_11) << 16) == 0) {
                 InflictDamage(OPPONENT(args->player), 500);

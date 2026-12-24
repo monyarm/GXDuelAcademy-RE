@@ -16,7 +16,7 @@ s32 EffectSnatchSteal(struct CardEffectArgs *args) {
     s32 target;
 
     if (LOCATION_SLOT(LOCATION_CARD(args->location).zone) != ZONE_SPELL_TRAP) return 0;
-    if (args->sub_event == 6 && args->event == 2) {
+    if (args->origin == ORIGIN_FACE_UP && args->event == 2) {
         u16 target = LOCATION_CARD(args->location).link_target;
 
         if (TestCardFlagAt(args->location, CARD_FLAG_NEGATED)) return 0;

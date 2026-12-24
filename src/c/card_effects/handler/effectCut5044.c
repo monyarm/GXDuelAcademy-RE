@@ -6,8 +6,8 @@
 
 u16 EffectSlateWarrior(struct CardEffectArgs *args, u32 target);
 s32 EffectCut5044(struct CardEffectArgs *args, u32 target) {
-    switch (args->sub_event) {
-        case 3:
+    switch (args->origin) {
+        case ORIGIN_MONSTER:
             if (!args->negated) {
                 switch (EffectContext.handler_step) {
                     case EFFECT_HANDLER_STEP_START:
@@ -20,7 +20,7 @@ s32 EffectCut5044(struct CardEffectArgs *args, u32 target) {
                 }
             }
             return 0;
-        case 4:
+        case ORIGIN_GRAVEYARD:
             return EffectSlateWarrior(args, target);
     }
     return 0;

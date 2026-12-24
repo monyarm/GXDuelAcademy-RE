@@ -9,7 +9,7 @@
 
 s32 PickListCardForAi(u32 card, u32 a1);
 void FusionSummonDialogue(u32 player, u32 kind, u32 card, u32 source);
-extern const char str_d_magic_lock3_c_3[];
+extern const char str_need_to_be_selected_by_cpu[];
 void DebugPrintf(const char *format, ...);
 void JustReturnsToo(void);
 
@@ -18,7 +18,7 @@ s32 AskForMonsterToSummon(u32 player, u16 card, u16 source) {
     switch (DUEL_FIELD->select.action_step) {
         case 0:
             if (player) {
-                DebugPrintf(str_d_magic_lock3_c_3);
+                DebugPrintf(str_need_to_be_selected_by_cpu);
                 JustReturnsToo();
                 if (PickListCardForAi(card, 0)) DUEL_FIELD->select.answers[0] = DuelState.chosen[0].location;
                 return 1;

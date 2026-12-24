@@ -6,7 +6,7 @@
 #include "structs/Duelist.h"
 
 s32 CanTargetMaskOfDispel(struct CardEffectArgs *args, u16 target) {
-    if (args->sub_event == 6 && args->event == STANDBY_PHASE) return 1;
+    if (args->origin == ORIGIN_FACE_UP && args->event == STANDBY_PHASE) return 1;
     if (target == args->location) return 0;
     if (!LOCATION_CARD(target).face_up) return 0;
     switch (LOCATION_SLOT(LOCATION_CARD(target).zone)) {

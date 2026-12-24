@@ -17,7 +17,7 @@ PickMonsterToDestroyForAi:
     movs	r2, #1
     str	r2, [sp, #0]
 .L_skip:
-    ldr	r0, =str_d_magic_lock3_c_5
+    ldr	r0, =str_cpu_lockontargettomonster
     bl	DebugPrintf
     movs	r4, #255
     mov	sl, r4

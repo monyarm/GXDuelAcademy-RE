@@ -7,7 +7,7 @@
 
 s32 EffectCardOfSafeReturn(struct CardEffectArgs *args, u32 target) {
     if (args->negated) return 0;
-    if (args->sub_event == 6) {
+    if (args->origin == ORIGIN_FACE_UP) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:
                 if (Duelist[args->player].deck_count) {

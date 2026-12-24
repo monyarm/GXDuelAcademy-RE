@@ -4,7 +4,7 @@
 #include "structs/CardEffectArgs.h"
 
 s32 ConditionSnatchSteal(struct CardEffectArgs *args) {
-    if ((args->sub_event == 6 && args->event == STANDBY_PHASE)) {
+    if ((args->origin == ORIGIN_FACE_UP && args->event == STANDBY_PHASE)) {
         return 1;
     } else {
         if (NoEmptyFieldSlots(args->player)) {

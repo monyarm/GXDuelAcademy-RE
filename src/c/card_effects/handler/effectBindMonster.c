@@ -6,7 +6,7 @@
 #include "structs/Duelist.h"
 
 s32 EffectBindMonster(struct CardEffectArgs *args) {
-    if (args->event == STANDBY_PHASE && args->sub_event == 6) {
+    if (args->event == STANDBY_PHASE && args->origin == ORIGIN_FACE_UP) {
         if (card_number_to_id[LOCATION_CARD(args->location).card] == CARD_NIGHTMARE_WHEEL)
             InflictDamage(OPPONENT(args->player), 500);
     } else if (args->target_count == 1 && CallCanTarget(args, args->targets[0])) {

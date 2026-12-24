@@ -21,7 +21,7 @@ s32 EffectDestinyBoard(struct CardEffectArgs *args) {
     u32 to_zone = ZONE_SPELL_TRAP << 10;
 
     if (args->negated) return 0;
-    if (args->sub_event == 6) {
+    if (args->origin == ORIGIN_FACE_UP) {
         u32 location = args->location;
         message = LOCATION_CARD(location).turn_counter + CARD_SPIRIT_MESSAGE_I;
         switch (EffectContext.handler_step) {

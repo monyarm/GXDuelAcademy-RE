@@ -345,7 +345,7 @@ RunResponseStep:
 .L_skip_46:
     add	r0, r1, #0
     mov	r1, sp
-    bl	F_08058A88
+    bl	DescribeEvent
 .L_skip_49:
     mov	r0, sp
     bl	AskYesOrNoQuestion

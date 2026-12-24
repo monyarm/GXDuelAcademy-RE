@@ -4,7 +4,7 @@
 s32 CanTargetEquip();
 s32 CanTargetMaskOfBrutality(struct CardEffectArgs *args, u16 target) {
     s32 result;
-    if (!(args->sub_event == 5 && args->event == STANDBY_PHASE)) {
+    if (!(args->origin == ORIGIN_UNK_5 && args->event == STANDBY_PHASE)) {
         result = (u16)CanTargetEquip(args, target, args, target);
     } else {
         result = 1;

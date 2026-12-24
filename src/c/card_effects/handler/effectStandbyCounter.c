@@ -7,7 +7,7 @@
 #include "structs/EffectContext.h"
 
 s32 EffectStandbyCounter(struct CardEffectArgs *args) {
-    if (args->sub_event == 3 && args->event == 2) {
+    if (args->origin == ORIGIN_MONSTER && args->event == 2) {
 
         if (LOCATION_PLAYER(LOCATION_CARD(args->location).zone) == DUEL_FIELD->select.turn_player &&
             LOCATION_SLOT(LOCATION_CARD(args->location).zone) == ZONE_MONSTER) {

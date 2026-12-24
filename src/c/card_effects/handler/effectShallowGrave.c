@@ -17,7 +17,8 @@ s32 EffectShallowGrave(struct CardEffectArgs *args) {
     u32 turn_player;
 
     if (args->negated) return 0;
-    if (card_number_to_id[LOCATION_CARD(args->location).card] == CARD_ORD_4923 && args->sub_event != 4) {
+    if (card_number_to_id[LOCATION_CARD(args->location).card] == CARD_ORD_4923 &&
+        args->origin != ORIGIN_GRAVEYARD) {
         QueueActionParams(PLAYER_ACTION(args->player, ACTION_SET_CARD_FLAG), args->location,
                           CARD_FLAG_ONCE_PER_TURN_EFFECT);
         return 0;

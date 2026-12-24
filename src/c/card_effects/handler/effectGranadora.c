@@ -2,13 +2,14 @@
 #include "structs/CardEffectArgs.h"
 
 s32 EffectGranadora(struct CardEffectArgs *args) {
-    s32 v0;
     if (!args->negated) {
-        v0 = args->sub_event;
-        if (v0 != 3) {
-            if (v0 == 4) InflictDamage(args->player, 2000);
-        } else {
-            GainLifePoints(args->player, 1000);
+        switch (args->origin) {
+            case ORIGIN_GRAVEYARD:
+                InflictDamage(args->player, 2000);
+                break;
+            case ORIGIN_MONSTER:
+                GainLifePoints(args->player, 1000);
+                break;
         }
     }
     return 0;

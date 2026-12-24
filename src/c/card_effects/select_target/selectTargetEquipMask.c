@@ -6,9 +6,9 @@
 /* name: low confidence, shared by Mask of Brutality; Mask of the Accursed */
 s32 SelectTargetEquipMask(struct CardEffectArgs *args, s32 a1) {
     if (args->event == STANDBY_PHASE) {
-        switch (args->sub_event) {
-            case 5:
-            case 6:
+        switch (args->origin) {
+            case ORIGIN_UNK_5:
+            case ORIGIN_FACE_UP:
                 return 1;
         }
     }

@@ -2,13 +2,101 @@
  "domain": "rom_17D633C",
  "entries": [
   {
-   "c_snippet": "duel/kernel/d_duelmagic.c"
+   "label": "str_d_duelmagic_c",
+   "text": "duel/kernel/d_duelmagic.c"
   },
   {
-   "c_snippet": "duel/kernel/effects/d_magic_lock3.c"
+   "balign": 4
   },
   {
-   "c_snippet": "duel/tutorial/d_tut_script.c"
+   "label": "str_j_is_not_minus_1",
+   "text": "j != -1"
+  },
+  {
+   "balign": 2
+  },
+  {
+   "u8": [
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "str_there_are_d_spellcounter",
+   "text": "There are %d SpellCounter.\\x0a"
+  },
+  {
+   "balign": 2
+  },
+  {
+   "label": "str_d_magic_lock3_c",
+   "text": "duel/kernel/effects/d_magic_lock3.c"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_d_magic_lock3_c_1",
+   "text": "0"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_space",
+   "text": " "
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_need_to_be_selected_by_cpu",
+   "text": "Need to be selected by CPU!\\x0a"
+  },
+  {
+   "balign": 2
+  },
+  {
+   "u8": [
+    0,
+    0
+   ]
+  },
+  {
+   "label": "str_cpu_lockontargettomonster",
+   "text": "CPU_LockOnTargetToMonster:\\x0a"
+  },
+  {
+   "balign": 2
+  },
+  {
+   "label": "str_this_is_unsupported_card",
+   "text": "This is unsupported card!![%4d].\\x0a"
+  },
+  {
+   "balign": 2
+  },
+  {
+   "u8": [
+    0,
+    0
+   ]
+  },
+  {
+   "label": "str_d_tut_script_c",
+   "text": "duel/tutorial/d_tut_script.c"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_ltutormsg_is_not_null",
+   "text": "lTutorMsg != NULL"
+  },
+  {
+   "balign": 2
   }
  ]
 }

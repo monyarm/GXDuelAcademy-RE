@@ -34,8 +34,10 @@ static inline void SendTribute(u8 location, u32 race) {
     if (race == TYPE_FIEND) fiend = 1;
     cut_5306 &= fiend;
     if (cut_5306)
-        TriggerCardEffectEventAtLocation(
-            EFFECT_TRIGGER(MonsterRecord.player, CARD_EFFECT_EVENT_SENT_TO_GRAVEYARD, 4, location), 0);
+        TriggerCardEffectEventAtLocation(EFFECT_TRIGGER(MonsterRecord.player,
+                                                        CARD_EFFECT_EVENT_SENT_TO_GRAVEYARD, ORIGIN_GRAVEYARD,
+                                                        location),
+                                         0);
 }
 
 s32 RunNormalSummon(void) {

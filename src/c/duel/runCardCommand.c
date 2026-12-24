@@ -92,7 +92,7 @@ void RunCardCommand(void) {
                             case CARD_THUNDER_DRAGON:
                                 MoveCardToGraveyard(0, DuelState.command_location, LOCATION_NONE);
                                 TriggerCardEffectEventAtLocation(
-                                    EFFECT_TRIGGER(0, 0, 1, DuelState.command_location), 0);
+                                    EFFECT_TRIGGER(0, 0, ORIGIN_HAND, DuelState.command_location), 0);
                                 break;
                         }
                     } else {
@@ -105,12 +105,14 @@ void RunCardCommand(void) {
                     if (!COMMAND_CARD.face_up) QueueActionParam(ACTION_UNK_58, DuelState.command_location);
                     if (COMMAND_CARD.face_up) {
                         TriggerCardEffectEventAtLocation(EFFECT_TRIGGER(0, EffectContext.respond_to[0].event,
-                                                                        6, DuelState.command_location),
+                                                                        ORIGIN_FACE_UP,
+                                                                        DuelState.command_location),
                                                          EffectContext.respond_to[0].event_value |
                                                              EffectContext.respond_to[0].event_value_2 << 16);
                     } else {
                         TriggerCardEffectEventAtLocation(EFFECT_TRIGGER(0, EffectContext.respond_to[0].event,
-                                                                        2, DuelState.command_location),
+                                                                        ORIGIN_SET,
+                                                                        DuelState.command_location),
                                                          EffectContext.respond_to[0].event_value |
                                                              EffectContext.respond_to[0].event_value_2 << 16);
                     }
@@ -151,10 +153,10 @@ void RunCardCommand(void) {
                             return;
                         }
                         default:
-                            TriggerCardEffectEventAtLocation(EFFECT_TRIGGER(0,
-                                                                            EffectContext.respond_to[0].event,
-                                                                            3, DuelState.command_location),
-                                                             0);
+                            TriggerCardEffectEventAtLocation(
+                                EFFECT_TRIGGER(0, EffectContext.respond_to[0].event, ORIGIN_MONSTER,
+                                               DuelState.command_location),
+                                0);
                             break;
                     }
                     break;

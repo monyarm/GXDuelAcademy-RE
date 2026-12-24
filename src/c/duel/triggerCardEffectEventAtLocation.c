@@ -21,14 +21,14 @@ void TriggerCardEffectEventAtLocation(u32 trigger, u32 cards) {
     args.player = trigger >> 31;
     args.location = trigger & 0xFF;
     args.event = (trigger & 0x7E000000) >> 25;
-    args.sub_event = (trigger & 0x1E00000) >> 21;
+    args.origin = (trigger & 0x1E00000) >> 21;
     args.negated = 0;
     args.unk_2_4 = 0;
     args.event_value = cards;
     args.event_value_2 = cards >> 16;
     if (SysState.duel_linked && DUEL_FIELD->select.turn_player) {
         SwapEffectPlayers(&args);
-        trigger = args.player << 31 | (u8)(args.event & 0x3F) << 25 | args.sub_event << 21 | args.location;
+        trigger = args.player << 31 | (u8)(args.event & 0x3F) << 25 | args.origin << 21 | args.location;
         cards = args.event_value | args.event_value_2 << 16;
         data[0] = trigger;
         data[1] = trigger >> 16;

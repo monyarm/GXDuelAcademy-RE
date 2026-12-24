@@ -5,7 +5,7 @@
 
 s32 CanTargetEquipFromGraveyard(struct CardEffectArgs *args, u16 target) {
     s32 result;
-    if (!(args->sub_event == 4 && args->event == CARD_EFFECT_EVENT_SENT_TO_GRAVEYARD)) {
+    if (!(args->origin == ORIGIN_GRAVEYARD && args->event == CARD_EFFECT_EVENT_SENT_TO_GRAVEYARD)) {
         result = (u16)CanTargetEquip(args, target, args, target);
     } else {
         result = 1;

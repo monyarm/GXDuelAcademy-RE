@@ -14,7 +14,7 @@ u16 EffectEquip(struct CardEffectArgs *args, u32 target);
 s32 EffectAxeOfDespair(struct CardEffectArgs *args, u32 target) {
     char text[256];
 
-    if (args->sub_event != 4) return EffectEquip(args, target);
+    if (args->origin != ORIGIN_GRAVEYARD) return EffectEquip(args, target);
     switch (EffectContext.handler_step) {
         case 128:
             if (args->player == 1) return 0;

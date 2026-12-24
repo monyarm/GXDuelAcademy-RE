@@ -29,8 +29,8 @@ s32 FlipMonsterFaceUp(void) {
                     CountCardInZones(CARD_ROYAL_COMMAND, LOCATION_NONE, PLAYER_MASK_BOTH,
                                      ZONE_MASK_SPELL_TRAP, 270, 1) == 0) {
                     TriggerCardEffectEventAtLocation(EFFECT_TRIGGER(MonsterRecord.player,
-                                                                    CARD_EFFECT_EVENT_FLIP_SUMMONED, 3,
-                                                                    MonsterRecord.location),
+                                                                    CARD_EFFECT_EVENT_FLIP_SUMMONED,
+                                                                    ORIGIN_MONSTER, MonsterRecord.location),
                                                      MonsterRecord.location);
                 }
                 MonsterRecord.step++;

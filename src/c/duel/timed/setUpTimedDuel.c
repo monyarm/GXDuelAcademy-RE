@@ -8,7 +8,7 @@
 s32 GetTimedDuelSeconds(u32 duel);
 void SetDuelTimers(s32 seconds);
 u16 CardIdToNumber(u16 id);
-extern const char str_d_magic_lock3_c_6[];
+extern const char str_this_is_unsupported_card[];
 void DebugPrintf(const char *format, ...);
 void AddDuelCard(u32 player, u16 card);
 void FillDecks(u32 player);
@@ -31,7 +31,7 @@ void SetUpTimedDuel(u32 duel) {
     SetDuelTimers(GetTimedDuelSeconds(duel));
     for (i = 0; i < deck->card_count; i++) {
         if (!CardIdToNumber(cards[i].id)) {
-            DebugPrintf(str_d_magic_lock3_c_6, cards[i].id);
+            DebugPrintf(str_this_is_unsupported_card, cards[i].id);
         } else {
             u32 player = cards[i].player;
 

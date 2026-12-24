@@ -9,7 +9,7 @@
 #include "structs/SysState.h"
 
 s32 SelectTargetSparkGun(struct CardEffectArgs *args, u32 target) {
-    if (args->sub_event == 6) {
+    if (args->origin == ORIGIN_FACE_UP) {
         switch (EffectContext.select_target_step) {
             case 0:
                 args->target_count = 0;

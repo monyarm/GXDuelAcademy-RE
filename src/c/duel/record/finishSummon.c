@@ -159,7 +159,8 @@ s32 FinishSummon(u32 player, s32 location, s32 kind, u16 flags) {
                 switch (card_number_to_id[LOCATION_U8_CARD(other).card]) {
                     case CARD_MYSTERIOUS_PUPPETEER:
                         if (LOCATION_U8_CARD(other).face_up)
-                            TriggerCardEffectEventAtLocation(EFFECT_TRIGGER(i, event, 3, other), location);
+                            TriggerCardEffectEventAtLocation(EFFECT_TRIGGER(i, event, ORIGIN_MONSTER, other),
+                                                             location);
                 }
         }
     switch (card_number_to_id[LOCATION_CARD(location).card]) {
@@ -205,8 +206,8 @@ s32 FinishSummon(u32 player, s32 location, s32 kind, u16 flags) {
                         u32 field = TargetSelect.field[owner][10];
 
                         if (CardMatchesFilter(field, CARD_HARPIES_HUNTING_GROUND, ZONE_MASK_FIELD, 270))
-                            TriggerCardEffectEventAtLocation(EFFECT_TRIGGER(owner, event, 6, field),
-                                                             location);
+                            TriggerCardEffectEventAtLocation(
+                                EFFECT_TRIGGER(owner, event, ORIGIN_FACE_UP, field), location);
                     }
                     break;
             }
@@ -389,7 +390,8 @@ s32 FinishSummon(u32 player, s32 location, s32 kind, u16 flags) {
     if (starts_effect) {
         if (!event) return 1;
         if (CanActivateOnEvent(player, location, event))
-            TriggerCardEffectEventAtLocation(EFFECT_TRIGGER(player, event, 3, location), location);
+            TriggerCardEffectEventAtLocation(EFFECT_TRIGGER(player, event, ORIGIN_MONSTER, location),
+                                             location);
     }
     if (EffectContext.unk_2D4[1].unk_14 == 0) TriggerCardEffectEvent(player, event, location);
     return 1;

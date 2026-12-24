@@ -14,7 +14,7 @@ extern u8 DuelProgress;
 
 s32 SelectTargetTakeControl(struct CardEffectArgs *args) {
     u32 zones;
-    if (args->sub_event == 6 && args->event == 2) return 1;
+    if (args->origin == ORIGIN_FACE_UP && args->event == 2) return 1;
     if (args->player) {
         s32 location = PickMonsterToDestroyForAi(args, 1, -1);
         args->target_count = 0;

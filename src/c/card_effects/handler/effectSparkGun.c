@@ -5,7 +5,7 @@
 
 u16 EffectEquip(struct CardEffectArgs *args, u32 target);
 s32 EffectSparkGun(struct CardEffectArgs *args, u32 target) {
-    if (args->sub_event == 6) {
+    if (args->origin == ORIGIN_FACE_UP) {
         if (args->target_count == 1) {
             u32 location = args->targets[0];
             if (CallCanTarget(args, location)) {

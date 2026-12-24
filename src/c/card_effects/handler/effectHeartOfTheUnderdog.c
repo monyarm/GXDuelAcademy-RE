@@ -8,7 +8,7 @@
 void QueueActionParam(u16 action, u16 param);
 s32 EffectHeartOfTheUnderdog(struct CardEffectArgs *args) {
     if (!args->negated)
-        if (args->event == DRAW_PHASE && args->sub_event == 6) {
+        if (args->event == DRAW_PHASE && args->origin == ORIGIN_FACE_UP) {
             switch (EffectContext.handler_step) {
                 case EFFECT_HANDLER_STEP_START:
                     AskYesOrNoQuestion(str_will_you_draw_again);

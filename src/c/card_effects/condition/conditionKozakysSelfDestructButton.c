@@ -4,7 +4,7 @@
 
 s32 ConditionKozakysSelfDestructButton(struct CardEffectArgs *args) {
     if (args->event == CARD_EFFECT_EVENT_SENT_TO_GRAVEYARD) {
-        if (args->sub_event == 4) return 1;
+        if (args->origin == ORIGIN_GRAVEYARD) return 1;
     }
     return 0;
 }

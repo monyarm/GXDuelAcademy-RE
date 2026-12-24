@@ -6,7 +6,7 @@
 void MoveCardToHand(u32, u32, u32);
 s32 EffectMaskOfDispel(struct CardEffectArgs *args) {
     if (!args->negated) {
-        if (args->sub_event == 6 && args->event == STANDBY_PHASE) {
+        if (args->origin == ORIGIN_FACE_UP && args->event == STANDBY_PHASE) {
             u16 linked = LOCATION_CARD(args->location).link_target;
             switch (LOCATION_SLOT(LOCATION_CARD(linked).zone)) {
                 case ZONE_SPELL_TRAP:

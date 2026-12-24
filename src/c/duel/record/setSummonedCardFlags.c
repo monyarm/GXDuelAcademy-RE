@@ -68,7 +68,8 @@ void SetSummonedCardFlags(s32 location, u16 flags, u32 kind) {
                 switch (card_number_to_id[LOCATION_U8_CARD(other).card]) {
                     case CARD_CARD_OF_SAFE_RETURN:
                         TriggerCardEffectEventAtLocation(
-                            EFFECT_TRIGGER(owner, CARD_EFFECT_EVENT_SPECIAL_SUMMONED, 6, other), location);
+                            EFFECT_TRIGGER(owner, CARD_EFFECT_EVENT_SPECIAL_SUMMONED, ORIGIN_FACE_UP, other),
+                            location);
                 }
         }
     }

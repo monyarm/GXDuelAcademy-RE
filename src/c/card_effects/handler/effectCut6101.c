@@ -4,7 +4,7 @@
 #include "structs/EffectContext.h"
 
 s32 EffectCut6101(struct CardEffectArgs *args, u32 target) {
-    if (args->sub_event == 3 && args->event == STANDBY_PHASE) {
+    if (args->origin == ORIGIN_MONSTER && args->event == STANDBY_PHASE) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:
                 if (ConditionGraveyardHasMonster(args, target) && args->target_count == 1) {

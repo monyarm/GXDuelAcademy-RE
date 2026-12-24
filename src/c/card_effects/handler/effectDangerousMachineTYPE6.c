@@ -15,7 +15,7 @@ s32 EffectDangerousMachineTYPE6(struct CardEffectArgs *args) {
     if (args->negated) return 0;
     if (DUEL_FIELD->select.turn_player != args->player) return 0;
     if (args->event != 2) return 0;
-    if (args->sub_event != 6) return 0;
+    if (args->origin != ORIGIN_FACE_UP) return 0;
     switch (EffectContext.handler_step) {
         case 128:
             args->targets[1] = Random() % 6 + 1;

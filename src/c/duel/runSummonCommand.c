@@ -141,7 +141,7 @@ void RunSummonCommand(u16 face_up, u16 special) {
                         SPECIAL_SUMMON(SUMMON_PROPER);
                         if (card_number_to_id[COMMAND_CARD.card] == CARD_GILASAURUS)
                             TriggerCardEffectEventAtLocation(
-                                EFFECT_TRIGGER(0, CARD_EFFECT_EVENT_SPECIAL_SUMMONED, 3,
+                                EFFECT_TRIGGER(0, CARD_EFFECT_EVENT_SPECIAL_SUMMONED, ORIGIN_MONSTER,
                                                DuelState.command_location),
                                 DuelState.command_location);
                     } else {

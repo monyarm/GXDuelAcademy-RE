@@ -8,7 +8,7 @@
 s32 ConditionMinorGoblinOfficial(struct CardEffectArgs *args) {
     s32 v0;
 
-    if (args->sub_event == 6 && args->event == 2) {
+    if (args->origin == ORIGIN_FACE_UP && args->event == 2) {
         return 1;
     } else {
         v0 = 0;

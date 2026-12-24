@@ -12,7 +12,8 @@
 s32 GoesToGraveyardAfterChain(struct CardEffectArgs *args) {
     s32 goes = 1;
 
-    if (args->sub_event == 4 && CARD_STATS_RACE(card_stats[LOCATION_CARD(args->location).card]) != TYPE_TRAP)
+    if (args->origin == ORIGIN_GRAVEYARD &&
+        CARD_STATS_RACE(card_stats[LOCATION_CARD(args->location).card]) != TYPE_TRAP)
         return 0;
     switch (LOCATION_SLOT(LOCATION_CARD(args->location).zone)) {
         case ZONE_MONSTER:

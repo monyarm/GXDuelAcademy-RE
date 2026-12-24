@@ -26,9 +26,9 @@ void QueueActionParams3(u32 action, u32 a, u32 b, u32 c);
 void TriggerCardEffectEventAtLocation(u32 trigger, u32 values);
 void TriggerCardEffectEvent(u32 player, u32 event, u32 cards);
 
-#define PASS_ON_EVENT()                                                                          \
-    TriggerCardEffectEventAtLocation(                                                            \
-        EFFECT_TRIGGER(DuelState.command_player, trigger->event, 1, DuelState.command_location), \
+#define PASS_ON_EVENT()                                                                                    \
+    TriggerCardEffectEventAtLocation(                                                                      \
+        EFFECT_TRIGGER(DuelState.command_player, trigger->event, ORIGIN_HAND, DuelState.command_location), \
         trigger->event_value | trigger->event_value_2 << 16)
 
 /* puts a Spell or Trap from the hand on the field: to activate it (in answer to `trigger`) or face down; 1 at the end */
@@ -80,7 +80,8 @@ s32 RunSpellTrapCommand(u16 activate, u16 in_chain, struct CardEffectArgs *trigg
                     PASS_ON_EVENT();
                 } else if (trigger == NULL) {
                     TriggerCardEffectEventAtLocation(
-                        EFFECT_TRIGGER(DuelState.command_player, 0, 1, DuelState.command_location), 0);
+                        EFFECT_TRIGGER(DuelState.command_player, 0, ORIGIN_HAND, DuelState.command_location),
+                        0);
                 } else {
                     PASS_ON_EVENT();
                 }

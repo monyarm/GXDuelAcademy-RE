@@ -12,17 +12,17 @@
 s32 SelectTargetEquip(struct CardEffectArgs *args) {
     s32 i;
     u32 number; /* never set: the original looks up a stray card here */
-    switch (args->sub_event) {
-        case 1:
-        case 2:
+    switch (args->origin) {
+        case ORIGIN_HAND:
+        case ORIGIN_SET:
             if (IsUnionMonster(LOCATION_CARD(args->location).card)) return 1;
             break;
-        case 6:
+        case ORIGIN_FACE_UP:
             if (IsUnionMonster(LOCATION_CARD(args->location).card)) return 1;
             break;
-        case 4:
+        case ORIGIN_GRAVEYARD:
             return 1;
-        case 3:
+        case ORIGIN_MONSTER:
             if (!IsUnionMonster(LOCATION_CARD(args->location).card)) return 1;
             break;
     }

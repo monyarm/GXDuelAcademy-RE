@@ -21,7 +21,7 @@ u16 CanActivateOutsideChain(u32 player, u16 location) {
         case CARD_MASS_DRIVER:
         case CARD_SPARK_GUN:
             if (LOCATION_CARD(location).face_up && TestCardFlagAt(location, CARD_FLAG_ACTIVATED))
-                args.sub_event = 6;
+                args.origin = ORIGIN_FACE_UP;
             break;
     }
     return F_08030834(&args, NULL);

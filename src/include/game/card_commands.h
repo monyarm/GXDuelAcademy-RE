@@ -6,6 +6,7 @@
 /* when the player looks at the commands of a card (a mask) */
 enum CommandTiming
 {
+    TIMING_UNK_0 = MASK_BIT(0), /* set in every value but 0; not tested */
     TIMING_FREE = MASK_BIT(1),
     TIMING_AFTER_EVENT = MASK_BIT(2), /* EffectContext.respond_to[0] */
     TIMING_IN_CHAIN = MASK_BIT(3),    /* EffectContext.respond_to[1] */

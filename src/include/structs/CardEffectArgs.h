@@ -35,15 +35,26 @@ enum CardEffectEvent
 };
 typedef enum CardEffectEvent CardEffectEvent16 __attribute__((mode(HI)));
 
+/* where the card of an effect is when the effect starts */
+enum EffectOrigin
+{
+    ORIGIN_HAND = 1,
+    ORIGIN_SET = 2, /* it is flipped up for it */
+    ORIGIN_MONSTER = 3,
+    ORIGIN_GRAVEYARD = 4,
+    ORIGIN_UNK_5 = 5,   /* only tested, by CanTargetMaskOfBrutality; nothing passes it */
+    ORIGIN_FACE_UP = 6, /* a Spell or Trap that already was */
+};
+typedef enum EffectOrigin EffectOrigin16 __attribute__((mode(HI)));
+
 /* A link of the effect chain (EffectContext.chain), and what the card-effect dispatchers (EffectDispatchCondition/Execute) and the per-card
    handlers receive in r0.  Layout from the handlers' accesses
    (_F_0803B2F4 matches with it). */
 struct CardEffectArgs
 {
     u16 player:1;
-    u16 location:8;  /* the effect card's player << 7 | index into Duelist.cards */
-    u16 sub_event:4; /* trigger variant within the event (6 for Harpies' Hunting Ground and Fusion Gate;
-                       SelectTargetEquip switches on 1..6; Granadora's 3/4) */
+    u16 location:8; /* the effect card's player << 7 | index into Duelist.cards */
+    EffectOrigin16 origin:4;
     CardEffectEvent16 event:6 __attribute__((packed));
     u8 negated:1; /* queued action 80 (NegateChainLink) sets it on the chain link that EffectNegateActivation
                      negates; its handler then does nothing */
@@ -74,16 +85,16 @@ struct CardChain
     u8 unk_242[2];
 };
 
-/* what TriggerCardEffectEventAtLocation takes; `which` is the card's sub_event */
-#define EFFECT_TRIGGER(player, event, which, location) \
-    (((player) & 1) << 31 | ((event) & 63) << 25 | ((which) & 15) << 21 | ((location) & 0xFF))
+/* what TriggerCardEffectEventAtLocation takes */
+#define EFFECT_TRIGGER(player, event, origin, location) \
+    (((player) & 1) << 31 | ((event) & 63) << 25 | ((origin) & 15) << 21 | ((location) & 0xFF))
 
 /* the player bit as the code tests it, through byte 0 */
 #define CARD_EFFECT_ARGS_PLAYER(args) (((u8 *)(args))[0] & 1)
 /* the same bit shifted out of byte 0; needed where old_agbcc must keep the ldrb/lsls/lsrs shape */
 #define CARD_EFFECT_ARGS_PLAYER_SHIFT(args) ((u32)(((u8 *)(args))[0] << 31) >> 31)
-/* sub_event as the code tests it, through byte 1 */
-#define CARD_EFFECT_ARGS_SUB_EVENT_IS(args, v) ((0x1E & ((u8 *)(args))[1]) == (v) << 1)
+/* origin as the code tests it, through byte 1 */
+#define CARD_EFFECT_ARGS_ORIGIN_IS(args, v) ((0x1E & ((u8 *)(args))[1]) == (v) << 1)
 /* ATTACK_DECLARED payload: the attacking monster's player in the low byte and its slot in the high byte */
 #define CARD_EFFECT_ARGS_ATTACKER_PLAYER(args) ((args)->event_value & 0xFF)
 #define CARD_EFFECT_ARGS_ATTACKER_SLOT(args)   ((args)->event_value >> 8)

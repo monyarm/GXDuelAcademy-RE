@@ -6,7 +6,8 @@
 u16 EffectEquip(struct CardEffectArgs *args, u32 target);
 s32 EffectMaskOfTheAccursed(struct CardEffectArgs *args, u32 target) {
     if (!args->negated) {
-        if (!(args->event == STANDBY_PHASE && args->sub_event == 6)) return EffectEquip(args, target);
+        if (!(args->event == STANDBY_PHASE && args->origin == ORIGIN_FACE_UP))
+            return EffectEquip(args, target);
         {
             u16 linked = LOCATION_CARD(args->location).link_target;
             InflictDamage(LOCATION_PLAYER(LOCATION_CARD(linked).zone), 500);

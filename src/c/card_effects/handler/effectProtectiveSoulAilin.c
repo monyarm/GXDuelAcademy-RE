@@ -5,8 +5,8 @@
 
 u16 EffectUnion(struct CardEffectArgs *args, u32 target);
 s32 EffectProtectiveSoulAilin(struct CardEffectArgs *args, u32 target) {
-    switch (args->sub_event) {
-        case 6:
+    switch (args->origin) {
+        case ORIGIN_FACE_UP:
             switch (args->targets[0]) {
                 case 0:
                     QueueUseOncePerTurnEffect(args->location);
@@ -16,7 +16,7 @@ s32 EffectProtectiveSoulAilin(struct CardEffectArgs *args, u32 target) {
                     return EffectUnion(args, target);
             }
             break;
-        case 3:
+        case ORIGIN_MONSTER:
             return EffectUnion(args, target);
     }
     return 0;

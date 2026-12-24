@@ -7,7 +7,7 @@
 #include "structs/EffectContext.h"
 
 s32 EffectCathedralOfNobles(struct CardEffectArgs *args) {
-    if (args->sub_event == 6)
+    if (args->origin == ORIGIN_FACE_UP)
         if (!args->negated) {
             switch (EffectContext.handler_step) {
                 case EFFECT_HANDLER_STEP_START:

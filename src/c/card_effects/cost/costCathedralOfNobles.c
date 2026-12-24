@@ -10,7 +10,7 @@
 
 s32 CostCathedralOfNobles(struct CardEffectArgs *args) {
     char text[256];
-    if (args->sub_event != 6) return 1;
+    if (args->origin != ORIGIN_FACE_UP) return 1;
     if (EffectContext.cost_step == 0) {
         ReplaceStringInTemplate2(text, str_select_5_s_7_to_send_to_the_graveyard,
                                  GetCardNameFromOrdId((u16)CardIdToNumber(CARD_MYSTICAL_BEAST_SERKET)));

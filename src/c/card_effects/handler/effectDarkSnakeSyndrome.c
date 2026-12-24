@@ -17,7 +17,7 @@ s32 EffectDarkSnakeSyndrome(struct CardEffectArgs *args) {
     s32 damage;
 
     if (args->negated) return 0;
-    if (args->sub_event == 6 && args->event == 2) {
+    if (args->origin == ORIGIN_FACE_UP && args->event == 2) {
         damage = 1 << LOCATION_CARD(args->location).turn_counter;
         damage *= 100;
         for (i = 0; i <= 1; i++) {

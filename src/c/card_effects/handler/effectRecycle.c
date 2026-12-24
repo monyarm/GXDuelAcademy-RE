@@ -10,7 +10,7 @@ void MoveCardToHand(u32, u32, u32);
 s32 EffectRecycle(struct CardEffectArgs *args) {
     char text[256];
     if (!args->negated) {
-        if (args->sub_event == 6 && args->event == STANDBY_PHASE) {
+        if (args->origin == ORIGIN_FACE_UP && args->event == STANDBY_PHASE) {
             switch (EffectContext.handler_step) {
                 case EFFECT_HANDLER_STEP_START:
                     if (CountEffectCandidates(args->player,

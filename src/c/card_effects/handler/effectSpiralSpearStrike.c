@@ -6,7 +6,7 @@
 
 s32 EffectSpiralSpearStrike(struct CardEffectArgs *args, u32 a1) {
     if (args->negated) return 0;
-    if (!(args->sub_event == 6 && args->event == CARD_EFFECT_EVENT_BATTLE_DAMAGE)) return 0;
+    if (!(args->origin == ORIGIN_FACE_UP && args->event == CARD_EFFECT_EVENT_BATTLE_DAMAGE)) return 0;
     if (EffectContext.handler_step != EFFECT_HANDLER_STEP_127) {
         if (EffectContext.handler_step == EFFECT_HANDLER_STEP_START) {
             if ((u16)ConditionCanDraw(args, a1)) {

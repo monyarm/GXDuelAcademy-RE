@@ -2,6 +2,6 @@
 #include "structs/CardEffectArgs.h"
 
 s32 SelectTargetHarpiesHuntingGround(struct CardEffectArgs *args, u32 target) {
-    if (args->sub_event != 6) return 1;
+    if (args->origin != ORIGIN_FACE_UP) return 1;
     return (u16)SelectTargetSpellTrap(args, target);
 }

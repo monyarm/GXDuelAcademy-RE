@@ -10,7 +10,7 @@ extern const u8 str_d_magic_lock3_c[];
 extern const u8 str_d_magic_lock3_c_1[];
 
 s32 SelectTargetProtectiveSoulAilin(struct CardEffectArgs *args, u32 target) {
-    if (args->sub_event == 6) {
+    if (args->origin == ORIGIN_FACE_UP) {
         switch (EffectContext.select_target_step) {
             case 0: {
                 s32 choices;

@@ -10,7 +10,7 @@ s32 EffectNeedleWall(struct CardEffectArgs *args) {
     s32 roll;
 
     if (args->negated) return 0;
-    if (args->event != 2 || args->sub_event != 6) return 0;
+    if (args->event != 2 || args->origin != ORIGIN_FACE_UP) return 0;
     if (LOCATION_PLAYER(LOCATION_CARD(args->location).zone) != DUEL_FIELD->select.turn_player ||
         LOCATION_SLOT(LOCATION_CARD(args->location).zone) != ZONE_SPELL_TRAP)
         return 0;

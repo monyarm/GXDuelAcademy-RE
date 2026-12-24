@@ -10,7 +10,7 @@ s32 EffectBlindDestruction(struct CardEffectArgs *args) {
     s32 die;
     s32 i, player;
     if (!args->negated) {
-        if (args->sub_event == 6 && args->event == STANDBY_PHASE) {
+        if (args->origin == ORIGIN_FACE_UP && args->event == STANDBY_PHASE) {
             die = Random() % 6 + 1;
             QueueActionParam(PLAYER_ACTION(args->player, ACTION_ROLL_DIE), die);
             CleanupCardActions();

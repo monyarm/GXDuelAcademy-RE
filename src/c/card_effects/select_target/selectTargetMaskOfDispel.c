@@ -9,7 +9,7 @@
 #include "structs/SysState.h"
 
 s32 SelectTargetMaskOfDispel(struct CardEffectArgs *args) {
-    if (args->sub_event == 6 && args->event == STANDBY_PHASE) return 1;
+    if (args->origin == ORIGIN_FACE_UP && args->event == STANDBY_PHASE) return 1;
     switch (EffectContext.select_target_step) {
         case 0:
             AskQuestion(str_select_1_card_on_the_field_as_a_target);

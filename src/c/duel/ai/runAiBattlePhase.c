@@ -96,7 +96,7 @@ u16 RunAiBattlePhase(void) {
                                 F_080086EC(6);
                                 ShowEffectActivationDialogue(SysState.duel_opponent, 6, GetCardName(location),
                                                              0);
-                                trigger = EFFECT_TRIGGER(1, 0, 3, 0);
+                                trigger = EFFECT_TRIGGER(1, 0, ORIGIN_MONSTER, 0);
                                 trigger |= location;
                                 TriggerCardEffectEventAtLocation(trigger, 0);
                                 return 0;

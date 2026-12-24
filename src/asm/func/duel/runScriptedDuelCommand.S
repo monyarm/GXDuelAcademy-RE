@@ -71,7 +71,7 @@ RunScriptedDuelCommand:
     ldr	r0, =str_d_tut_script_c
     movs	r1, #211
     lsl	r1, r1, #1
-    ldr	r2, =str_d_tut_script_c_1
+    ldr	r2, =str_ltutormsg_is_not_null
     movs	r3, #1
     bl	AgbAssert
 .L_skip_14:

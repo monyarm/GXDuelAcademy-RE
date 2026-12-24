@@ -17,7 +17,7 @@ void UseFusionGate(void) {
         if (IS_TOKEN_SLOT_U32(LOCATION_SLOT(location))) continue;
         if (TestCardFlagAt(location, CARD_FLAG_NEGATED)) continue;
         if (card_number_to_id[LOCATION_CARD(location).card] == CARD_FUSION_GATE) {
-            TriggerCardEffectEventAtLocation(EFFECT_TRIGGER(0, 0, 6, location), 0);
+            TriggerCardEffectEventAtLocation(EFFECT_TRIGGER(0, 0, ORIGIN_FACE_UP, location), 0);
             DUEL_FIELD->select.command_running = 0;
             return;
         }

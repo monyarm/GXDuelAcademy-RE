@@ -9,7 +9,7 @@ s32 EffectGraverobbersRetribution(struct CardEffectArgs *args) {
     s32 i;
     s32 count;
     if (!args->negated)
-        if (args->sub_event == 6 && args->event == STANDBY_PHASE) {
+        if (args->origin == ORIGIN_FACE_UP && args->event == STANDBY_PHASE) {
             count = 0;
             for (i = 0; i < Duelist[OPPONENT(args->player)].removed_count; i++) {
                 if ((u32)LOCATION_CARD(Duelist[OPPONENT(args->player)].removed[i]).race <= TYPE_REPTILE)
