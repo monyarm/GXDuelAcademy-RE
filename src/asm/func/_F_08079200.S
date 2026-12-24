@@ -228,7 +228,7 @@ F_08079200:
     b	.L_skip_15
     .ltorg
 .L_skip_42:
-    ldr	r0, =CARD_WICKED_PLANT_TOKEN
+    ldr	r0, =CARD_DES_DENDLE
     cmp	r2, r0
     bne	.L_skip_43
     b	.L_skip_2

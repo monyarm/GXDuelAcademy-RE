@@ -1,8 +1,8 @@
 #include "global.h"
+#include "structs/DeckEditBox.h"
 #include "structs/TextState.h"
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
-extern const u16 deck_edit_card_columns[] asm("deck_edit_columns+4");
 u16 F_080B8454(void);
 void DrawSmallNumber(u32 x, u32 y, u32 number);
 

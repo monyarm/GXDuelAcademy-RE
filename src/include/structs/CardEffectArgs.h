@@ -1,30 +1,37 @@
 #ifndef CARD_EFFECT_ARGS_H
 #define CARD_EFFECT_ARGS_H
 
-/* What triggered an effect (the event field), labelled by the game itself (GetEffectEventName). The
-   phases go without a prefix. */
+/* What triggered an effect (the event field): X(name, value, the game's own label, which GetEffectEventName returns).
+   The phases go without a prefix. */
+// clang-format off
+#define EACH_EFFECT_EVENT(X) \
+    X(DRAW_PHASE, 1, str_draw_phase) \
+    X(STANDBY_PHASE, 2, str_standby_phase) \
+    X(MAIN_PHASE_END, 3, str_when_the_main_phase_ends) \
+    X(BATTLE_PHASE_END, 4, str_when_the_battle_phase_ends) \
+    X(END_PHASE, 5, str_end_phase) \
+    X(CARD_EFFECT_EVENT_SUMMONED, 6, str_when_monster_is_successfully_summoned) \
+    X(CARD_EFFECT_EVENT_FLIP_SUMMONED, 7, str_when_monster_is_successfully_flip_summon) \
+    X(CARD_EFFECT_EVENT_SPECIAL_SUMMONED, 8, str_when_monster_is_successfully_special_sum) \
+    X(CARD_EFFECT_EVENT_MONSTER_SET, 9, str_when_monster_is_set) \
+    X(CARD_EFFECT_EVENT_SPELL_TRAP_SET, 10, str_when_spell_trap_card_is_set) \
+    X(CARD_EFFECT_EVENT_POSITION_CHANGED, 11, str_when_position_of_monster_changes) \
+    X(CARD_EFFECT_EVENT_DESTROYED, 12, str_when_card_on_the_field_is_destroyed) \
+    X(CARD_EFFECT_EVENT_DESTROYED_IN_BATTLE, 13, str_when_monster_is_destroyed_in_battle) \
+    X(CARD_EFFECT_EVENT_SENT_TO_GRAVEYARD, 14, str_when_card_is_sent_to_the_graveyard) \
+    X(CARD_EFFECT_EVENT_EQUIPPED, 15, str_when_equip_card_is_equipped) \
+    X(CARD_EFFECT_EVENT_ATTACK_DECLARED, 16, str_when_attack_is_declared) \
+    X(CARD_EFFECT_EVENT_BEFORE_DAMAGE_CALCULATION, 17, str_damage_step_before_damage_calculation) \
+    X(CARD_EFFECT_EVENT_18, 18, 0) \
+    X(CARD_EFFECT_EVENT_DAMAGE_STEP, 19, str_during_the_damage_step) \
+    X(CARD_EFFECT_EVENT_BATTLE_DAMAGE, 20, str_when_battle_damage_occurs) \
+    X(CARD_EFFECT_EVENT_DAMAGE, 21, str_when_damage_occurs)
+// clang-format on
+
+#define EFFECT_EVENT_CONSTANT(name, value, label) name = value,
 enum CardEffectEvent
 {
-    DRAW_PHASE = 1,
-    STANDBY_PHASE = 2,
-    MAIN_PHASE_END = 3,
-    BATTLE_PHASE_END = 4,
-    END_PHASE = 5,
-    CARD_EFFECT_EVENT_SUMMONED = 6,
-    CARD_EFFECT_EVENT_FLIP_SUMMONED = 7,
-    CARD_EFFECT_EVENT_SPECIAL_SUMMONED = 8,
-    CARD_EFFECT_EVENT_MONSTER_SET = 9,
-    CARD_EFFECT_EVENT_SPELL_TRAP_SET = 10,
-    CARD_EFFECT_EVENT_POSITION_CHANGED = 11,
-    CARD_EFFECT_EVENT_DESTROYED = 12,
-    CARD_EFFECT_EVENT_DESTROYED_IN_BATTLE = 13,
-    CARD_EFFECT_EVENT_SENT_TO_GRAVEYARD = 14,
-    CARD_EFFECT_EVENT_EQUIPPED = 15,
-    CARD_EFFECT_EVENT_ATTACK_DECLARED = 16,
-    CARD_EFFECT_EVENT_BEFORE_DAMAGE_CALCULATION = 17,
-    CARD_EFFECT_EVENT_DAMAGE_STEP = 19,
-    CARD_EFFECT_EVENT_BATTLE_DAMAGE = 20,
-    CARD_EFFECT_EVENT_DAMAGE = 21,
+    EACH_EFFECT_EVENT(EFFECT_EVENT_CONSTANT)
 } __attribute__((packed));
 
 /* A link of the effect chain (EffectContext.chain), and what the card-effect dispatchers (EffectDispatchCondition/Execute) and the per-card

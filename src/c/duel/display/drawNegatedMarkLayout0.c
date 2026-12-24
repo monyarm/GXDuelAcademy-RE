@@ -5,7 +5,6 @@
 #include "structs/Duelist.h"
 #include "structs/FieldPosition.h"
 
-extern const struct FieldPosition field_positions_6[][9];
 extern const u8 sprites_field_hands[];
 u32 GetCursorPlace(void);
 u32 GetCardAtPlace(u16 place);

@@ -3,8 +3,6 @@
 #include "structs/Duelist.h"
 #include "structs/FieldPosition.h"
 
-extern const struct FieldPosition field_positions_5[][9];
-
 #define PLACE_ROW(place)    ((u8)((place) >> 8))
 #define PLACE_COLUMN(place) ((u8)(place))
 

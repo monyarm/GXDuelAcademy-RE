@@ -382,7 +382,7 @@ F_0807465C:
     cmp	r0, #5
     bne	.L_skip_36
     add	r1, r2, r5
-    ldr	r0, =CARD_SHEEP_TOKEN
+    ldr	r0, =CARD_SCAPEGOAT
     ldrh	r1, [r1, #0]
     cmp	r1, r0
     bne	.L_skip_36

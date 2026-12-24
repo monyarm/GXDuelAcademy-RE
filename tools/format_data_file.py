@@ -47,8 +47,8 @@ def emit_snippet(cd: cdata.CData, rel: str) -> None:
 
 def build_includes(owner: str) -> cdata.CData:
     if owner == 'lesson_titles.S':
-        import format_lessons
-        return format_lessons.titles_cdata()
+        import format_lesson_titles
+        return format_lesson_titles.titles_cdata()
     if owner == 'deck_screen_records.S':
         import format_deck_screens
         return format_deck_screens.records_cdata()

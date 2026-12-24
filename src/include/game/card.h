@@ -12,12 +12,21 @@ s32 IsFusionMonster(u16 card);
 s32 IsRitualMonster(u16 card);
 u16 CardIdToNumber(u16 card_id);
 
-/* the categories with a summoning rule of their own, as a test and as the cases of a switch; a new one
-   goes into both */
-#define IS_EXTRA_DECK_CATEGORY(category)   ((category) == CATEGORY_FUSION)
-#define IS_EXTRA_DECK_CATEGORY_CASES       case CATEGORY_FUSION:
-#define IS_NON_STANDARD_CATEGORY(category) ((category) == CATEGORY_RITUAL)
-#define IS_NON_STANDARD_CATEGORY_CASES     case CATEGORY_RITUAL:
+/* the categories with a summoning rule of their own, one per line */
+// clang-format off
+#define EXTRA_DECK_CATEGORIES(X, ...) \
+    X(CATEGORY_FUSION, __VA_ARGS__)
+
+#define NON_STANDARD_CATEGORIES(X, ...) \
+    X(CATEGORY_RITUAL, __VA_ARGS__)
+// clang-format on
+
+#define CATEGORY_CASE(name, ...)           case name:
+#define OR_IS_CATEGORY(name, category)     || (category) == name
+#define IS_EXTRA_DECK_CATEGORY(category)   (0 EXTRA_DECK_CATEGORIES(OR_IS_CATEGORY, category))
+#define IS_EXTRA_DECK_CATEGORY_CASES       EXTRA_DECK_CATEGORIES(CATEGORY_CASE)
+#define IS_NON_STANDARD_CATEGORY(category) (0 NON_STANDARD_CATEGORIES(OR_IS_CATEGORY, category))
+#define IS_NON_STANDARD_CATEGORY_CASES     NON_STANDARD_CATEGORIES(CATEGORY_CASE)
 
 #define DEFINE_IS_CATEGORY_MONSTER(Category)                                         \
     s32 Is##Category##Monster(u16 card) {                                            \

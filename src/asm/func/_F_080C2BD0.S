@@ -39,7 +39,7 @@ F_080C2BD0:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_5
-    ldr	r2, =table_17F3248
+    ldr	r2, =pda_record_positions
     ldr	r0, =PdaRecordScreen
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #28
@@ -61,7 +61,7 @@ F_080C2BD0:
     bl	AddOamEntry
 .L_skip_5:
     movs	r5, #0
-    ldr	r7, =table_17F3248
+    ldr	r7, =pda_record_positions
 .L_loop:
     lsl	r3, r5, #1
     ldr	r0, =PdaScreen
@@ -152,7 +152,7 @@ F_080C2BD0:
     bx	r1
     push	{lr}
     lsl	r0, r0, #16
-    ldr	r1, =table_17F3248
+    ldr	r1, =pda_record_positions
     ldrb	r3, [r1, #0]
     add	r3, #143
     ldrh	r1, [r1, #0]

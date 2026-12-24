@@ -1,9 +1,6 @@
 #include "global.h"
 #include "structs/StudentRankingScreen.h"
 
-extern const u8
-    student_ranking_histogram[]; /* how many of the students without a name have 0-9 points, 10-19, .. */
-extern const u16 student_ranking_scores[][2]; /* the lowest and highest score of those with one */
 s32 Random(void);
 u32 GetRankedCharacter(u16 place);
 s32 CompareNumbers(const void *a, const void *b);

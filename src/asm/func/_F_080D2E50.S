@@ -70,7 +70,7 @@ F_080D2E50:
     ldrb	r0, [r2, #0]
     bl	RenderCardPackTiles
     movs	r0, #0
-    bl	F_080D4F88
+    bl	MapPackCardPicture
     ldr	r1, =0x000017A7
     add	r2, r5, r1
     movs	r0, #1
@@ -154,7 +154,7 @@ F_080D2E50:
     ldrb	r0, [r2, #0]
     bl	RenderCardPackTiles
     movs	r0, #2
-    bl	F_080D4F88
+    bl	MapPackCardPicture
     ldr	r1, =0x000017A7
     add	r2, r5, r1
     movs	r0, #1

@@ -44,11 +44,11 @@ DrawPdaMenu:
     cmp	r0, #0
     beq	.L_skip_5
     movs	r7, #0
-    ldr	r1, =table_17F33E8
+    ldr	r1, =pda_menu_positions
     mov	r8, r1
     add	r4, r2, #0
 .L_loop:
-    ldr	r1, =table_17F33D8
+    ldr	r1, =pda_menu_order
     lsl	r0, r7, #1
     add	r0, r0, r1
     ldrh	r3, [r0, #0]
@@ -101,7 +101,7 @@ DrawPdaMenu:
     add	r2, r2, r0
     lsl	r2, r2, #16
     lsr	r2, r2, #16
-    ldr	r1, =table_17F33C8
+    ldr	r1, =pda_menu_palettes
     lsl	r0, r3, #1
     add	r0, r0, r1
     ldrh	r3, [r0, #0]
@@ -123,7 +123,7 @@ DrawPdaMenu:
 .L_skip_5:
     ldrh	r2, [r2, #0]
     lsl	r1, r2, #22
-    ldr	r2, =table_17F33E8
+    ldr	r2, =pda_menu_positions
     lsr	r0, r1, #24
     lsl	r0, r0, #1
     add	r0, r0, r2
@@ -144,11 +144,11 @@ DrawPdaMenu:
     bl	AddOamEntry
     movs	r7, #0
 .L_loop_2:
-    ldr	r1, =table_17F33D8
+    ldr	r1, =pda_menu_order
     lsl	r0, r7, #1
     add	r0, r0, r1
     ldrh	r3, [r0, #0]
-    ldr	r1, =table_17F33E8
+    ldr	r1, =pda_menu_positions
     lsl	r0, r3, #1
     add	r0, r0, r1
     ldrb	r5, [r0, #0]
@@ -189,7 +189,7 @@ DrawPdaMenu:
     add	r2, r2, r1
     lsl	r2, r2, #16
     lsr	r2, r2, #16
-    ldr	r1, =table_17F33C8
+    ldr	r1, =pda_menu_palettes
     lsl	r0, r3, #1
     add	r0, r0, r1
     ldrh	r3, [r0, #0]
@@ -203,7 +203,7 @@ DrawPdaMenu:
     ldr	r4, =PdaScreen
     ldrh	r0, [r4, #0]
     lsl	r1, r0, #22
-    ldr	r2, =table_17F33E8
+    ldr	r2, =pda_menu_positions
     lsr	r0, r1, #24
     lsl	r0, r0, #1
     add	r0, r0, r2
@@ -224,11 +224,11 @@ DrawPdaMenu:
     bl	AddOamEntry
     movs	r7, #0
 .L_loop_3:
-    ldr	r1, =table_17F33D8
+    ldr	r1, =pda_menu_order
     lsl	r0, r7, #1
     add	r0, r0, r1
     ldrh	r3, [r0, #0]
-    ldr	r1, =table_17F33E8
+    ldr	r1, =pda_menu_positions
     lsl	r0, r3, #1
     add	r0, r0, r1
     ldrb	r5, [r0, #0]

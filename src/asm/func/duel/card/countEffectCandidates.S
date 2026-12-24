@@ -6187,7 +6187,7 @@ CountEffectCandidates:
     lsl	r0, r0, #17
     lsr	r0, r0, #16
     add	r0, r9
-    ldr	r1, =CARD_WICKED_PLANT_TOKEN
+    ldr	r1, =CARD_DES_DENDLE
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_F_0805E28C_skip_2

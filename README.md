@@ -10,17 +10,17 @@ the hook once with `make hooks`).
 
 <!-- coverage:start -->
 ```text
-Literals       : 15081/20011 (75.364%) named in function pools/tables
-  addresses    : 11994/12000 (99.950%) named
+Literals       : 15079/20005 (75.376%) named in function pools/tables
+  addresses    : 11992/11998 (99.950%) named
   placeholders : 667 of the named are UnkRam_/unk_ names awaiting review
-Functions in C : 2985/3826 (78.019%)
-Bytes in C     : 454364/990528 (45.871%) of the Thumb code
+Functions in C : 2986/3826 (78.045%)
+Bytes in C     : 454588/990528 (45.894%) of the Thumb code
 C literals     : 12 raw address constants in 11 src/c files (want a gba.h name or a symbol)
-Function names : 2865/3855 (74.319%) named, rest F_<ADDR>
+Function names : 2866/3855 (74.345%) named, rest F_<ADDR>
 RAM names      : 86/151 (56.954%) named, rest UnkRam_<ADDR>
-Struct fields  : 998/2069 (48.236%) named, rest unk_<off>
-C arguments    : 2571/3140 (81.879%) named, rest a<N>/arg<N>
-C locals       : 3664/3922 (93.422%) named, rest v<N>/p<N>/temp_/var_
+Struct fields  : 1000/2069 (48.333%) named, rest unk_<off>
+C arguments    : 2572/3141 (81.885%) named, rest a<N>/arg<N>
+C locals       : 3668/3926 (93.428%) named, rest v<N>/p<N>/temp_/var_
 ```
 <!-- coverage:end -->
 
@@ -67,7 +67,7 @@ travels in a private `gXPh` PNG chunk, written only when some palette entry has 
 | Character names | `src/data/characters.json` (committed) | JSON | text editor |
 | CPU decks and starter decks | `src/data/decks/` (committed) | YDK, with `#` comment lines for what YDK cannot hold | any YDK deck editor (keep the comments) |
 | AI card lists | `src/data/ai_groups/*.json` (committed) | JSON | text editor |
-| Rule/config datasets (calendar, field grid/positions, lessons, tutorial, NPC schedules, ...) | `src/data/<name>.json` (committed; see policy inventory) | JSON | text editor |
+| Rule/config datasets (calendar, island areas, duels, tutorial, NPC schedules, ...) | `src/data/<name>.json` (committed; see policy inventory) | JSON | text editor |
 | Locations | `src/data/locations.jsonc` + `src/png/locations/` | JSONC + PNG (96x64, 8bpp) | text editor, image editor |
 | Dialogue fonts | `src/data/font_codes.json` (committed) + `src/png/font/` | character list + 1bpp glyph sheet PNG (white on black) | text editor, image editor |
 | Extra Shift-JIS glyphs | `src/data/sjis_ext.json` | JSON (`{{name}}` tokens in text) | text editor |

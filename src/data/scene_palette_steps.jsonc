@@ -2,7 +2,7 @@
 // label -> {at: file offset of the block, count + per_file (numbered steps)
 // or names (named palettes), scenes: scene stem -> "all" | [names]}.
 {
-  // Destiny Board: _F_080846FC loads step sequence[n] (field_positions.json
+  // Destiny Board: _F_080846FC loads step sequence[n] (src/c/data/field_positions.c
   // "sequence", steps 0-7) into its bank each frame; LoadDestinyBoardWin loads the
   // first 8 at once.  Steps 8-23: reader not traced.
   "destiny_board_palette_steps": {"at": "0x11D79B4", "count": 24, "per_file": 8,

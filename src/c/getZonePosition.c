@@ -1,10 +1,7 @@
 #include "global.h"
+#include "structs/FieldPosition.h"
 #include "structs/TextState.h"
 #include "game/duel.h"
-extern const struct
-{
-    s32 x, y;
-} field_positions_8[][15];
 u32 F_0807FBA0(s32 player, s32 n);
 
 /* the screen position of a zone (or of the n-th card of a hand) */

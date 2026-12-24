@@ -35,4 +35,9 @@ ASSERT_SIZE(StudentRankingScreen, 0xAC);
 
 extern struct StudentRankingScreen StudentRankingScreen;
 
+/* how many of the students without a name have 0-9 points, 10-19, .. */
+extern const u8 student_ranking_histogram[];
+/* the lowest and highest score of those with one */
+extern const u16 student_ranking_scores[NAMED_STUDENTS][2];
+
 #endif

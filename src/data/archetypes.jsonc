@@ -59,7 +59,7 @@
     // Green, Yellow and Black, for Ojama Delta Hurricane!!
     "ojama_trio": {
       "archetype": "ojama",
-      "exclude": ["ojama_token", "ojama_delta_hurricane", "ojama_king"]
+      "exclude": ["ojama_trio", "ojama_delta_hurricane", "ojama_king"]
     },
     // Dark Magician and its cut second print; the cards that also take Dark Magician Girl name her
     "named_dark_magician": {"same_name": "dark_magician"},

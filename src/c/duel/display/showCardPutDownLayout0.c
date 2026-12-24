@@ -11,7 +11,6 @@
 
 u32 GetCardAtPlace(u16 place);
 u16 GetCardFrame(s32 location);
-extern const struct FieldPosition field_positions_3[2][15];
 extern const void *const sprites_field_cards_b_tiles_table[];
 extern const struct SpriteLayout *const sprites_field_cards_b_layouts_table[];
 

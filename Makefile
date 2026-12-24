@@ -143,11 +143,11 @@ C_DIR := $(SRC_DIR)/c
 C_FILES := $(shell find $(C_DIR) -type f -name "*.c" 2>/dev/null)
 C_S_FILES := $(patsubst $(C_DIR)/%.c,$(GENERATED_ASM_DIR)/c/%.s,$(C_FILES))
 C_S_FILES += $(SYSTEM_STRING_S) $(SHOP_STRINGS_S) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(EXAM_QUESTIONS_S)
-C_S_FILES += $(addprefix $(GENERATED_ASM_DIR)/c/,$(addsuffix .s,duels keyboard field_positions field_grid pda_markers7 pda_markers8 deck_edit_boxes))
+C_S_FILES += $(addprefix $(GENERATED_ASM_DIR)/c/,$(addsuffix .s,duels keyboard))
 C_S_FILES += $(addprefix $(GENERATED_ASM_DIR)/c/,$(addsuffix .s,related_cards fusions rituals upkeep_costs card_stat_text same_name_cards union_partners ai_special_bank contact_fusions banlist password_costs field_bonus card_effects))
-C_S_FILES += $(GENERATED_ASM_DIR)/c/tokens_jp.s $(GENERATED_ASM_DIR)/c/tokens.s $(GENERATED_ASM_DIR)/c/token_thumbs.s $(GENERATED_ASM_DIR)/c/lessons.s
+C_S_FILES += $(GENERATED_ASM_DIR)/c/tokens_jp.s $(GENERATED_ASM_DIR)/c/tokens.s $(GENERATED_ASM_DIR)/c/token_thumbs.s
 C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/event_text.s
-C_S_FILES += $(GENERATED_ASM_DIR)/c/data/text/debug_strings.s
+C_S_FILES += $(addprefix $(GENERATED_ASM_DIR)/c/data/text/debug_strings,.s _2.s _3.s)
 C_S_FILES += $(GENERATED_ASM_DIR)/c/data/text/duelist_names.s
 C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/L_0817D7B06.s
 C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/table_17D7A44.s
@@ -178,7 +178,7 @@ define COMPILE_C
 	  | sed -e '/^\.gcc2_compiled\./d' -e '/^\.text$$/d' -e '/^\s*\.section\s\+\.rodata$$/d' -e 's/\.L\([0-9A-Za-z_]\+\)/.L_c_$(subst /,_,$*)_\1/g' \
 	    $(if $(findstring agbcc_arm,$(call AGBCC_FOR,$<)),-e '1i .arm') > $@
 endef
-$(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS) $(STAMP_DIR)/format_card_traits.stamp $(STAMP_DIR)/format_location_titles.stamp $(STAMP_DIR)/format_effect_event_names.stamp $(STAMP_DIR)/format_character_pda_icons.stamp
+$(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS) $(STAMP_DIR)/format_card_traits.stamp $(STAMP_DIR)/format_location_titles.stamp $(STAMP_DIR)/format_character_pda_icons.stamp
 	$(call COMPILE_C,,$(@:.s=.d))
 $(GENERATED_ASM_DIR)/c/%.s: $(GENERATED_ASM_DIR)/c_src/%.c | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS)
 	$(call COMPILE_C,,$(@:.s=.d))
@@ -188,8 +188,6 @@ $(GENERATED_ASM_DIR)/c_src/%.c: $(STAMP_DIR)/format_%.stamp
 $(GENERATED_ASM_DIR)/c_src/data/rom/%.c: $(DATA_DIR)/misc/%.json tools/format_data_file.py tools/gxda/cdata.py
 	@mkdir -p $(@D)
 	python3 tools/format_data_file.py $< $@
-$(GENERATED_ASM_DIR)/c_src/pda_markers7.c $(GENERATED_ASM_DIR)/c_src/pda_markers8.c: $(STAMP_DIR)/format_pda_points.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 $(GENERATED_ASM_DIR)/c_src/related_cards.c $(GENERATED_ASM_DIR)/c_src/fusions.c $(GENERATED_ASM_DIR)/c_src/rituals.c $(GENERATED_ASM_DIR)/c_src/upkeep_costs.c $(GENERATED_ASM_DIR)/c_src/card_stat_text.c $(GENERATED_ASM_DIR)/c_src/same_name_cards.c $(GENERATED_ASM_DIR)/c_src/union_partners.c $(GENERATED_ASM_DIR)/c_src/ai_special_bank.c $(GENERATED_ASM_DIR)/c_src/contact_fusions.c $(GENERATED_ASM_DIR)/c_src/banlist.c $(GENERATED_ASM_DIR)/c_src/password_costs.c $(GENERATED_ASM_DIR)/c_src/field_bonus.c $(GENERATED_ASM_DIR)/c_src/card_effects.c : $(STAMP_DIR)/card_tables.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
@@ -736,8 +734,8 @@ $(SHOPKEEPER_C): $(STAMP_DIR)/format_shopkeepers.stamp
 # Committed semantic/rule/config JSON datasets plus the text-bearing ones
 # still extracted from the ROM.  Every formatter reads src/data/<name>.json;
 # only the extracted ones have an exporter rule on the build path.
-JSON_DATASETS := calendar credits debug_menu tokens keyboard demo_duels exam field_positions field_grid pda_points island_areas lessons field_stamps pda_mails sfx_direct duels deck_edit_boxes help_texts tutorial npc_schedules
-COMMITTED_JSON_DATASETS := student_ranking room_menus rank_texts calendar keyboard tokens field_positions field_grid pda_points island_areas lessons field_stamps pda_mails sfx_direct duels deck_edit_boxes tutorial npc_schedules
+JSON_DATASETS := calendar credits debug_menu tokens keyboard demo_duels exam island_areas field_stamps pda_mails sfx_direct duels help_texts tutorial npc_schedules
+COMMITTED_JSON_DATASETS := calendar keyboard tokens island_areas field_stamps pda_mails sfx_direct duels tutorial npc_schedules
 EXTRACTED_JSON_DATASETS := credits debug_menu demo_duels exam help_texts
 DATASET_STAMPS := $(JSON_DATASETS:%=$(STAMP_DIR)/format_%.stamp)
 DATASET_DIRS_tokens := $(PNG_DIR)/cards/tokens $(PNG_DIR)/card_thumbs/tokens
@@ -765,7 +763,6 @@ $(SCENE_PALETTE_C): $(STAMP_DIR)/scene_palette_steps.stamp
 
 $(STAMP_DIR)/format_island_areas.stamp: $(DATA_DIR)/locations.jsonc tools/gxda/locations.py
 $(STAMP_DIR)/format_duels.stamp: $(CHARACTERS_JSON) tools/gxda/duels.py tools/gxda/events.py
-$(STAMP_DIR)/format_lessons.stamp: $(DATA_DIR)/lesson_titles.json tools/gxda/cdata.py
 FORCE:
 
 # Per-card rule tables: properties in card.json + cut_cards.json
@@ -805,9 +802,8 @@ $(EVENT_TEXT_C): $(STAMP_DIR)/format_text_pool.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 DUELIST_NAMES_C := $(GENERATED_ASM_DIR)/c_src/data/text/duelist_names.c
 DUELIST_NAMES_S := $(GENERATED_ASM_DIR)/c/data/text/duelist_names.s
-DEBUG_STRINGS_C := $(GENERATED_ASM_DIR)/c_src/data/text/debug_strings.c
-DEBUG_STRINGS_S := $(GENERATED_ASM_DIR)/c/data/text/debug_strings.s
-$(STAMP_DIR)/format_debug_strings.stamp: tools/format_debug_strings.py tools/gxda/cdata.py tools/format_event_tables.py tools/format_room_menus.py tools/format_rank_texts.py tools/format_student_ranking.py tools/format_npc_schedules.py tools/gxda/jsonc.py tools/gxda/events.py $(DATA_DIR)/debug_strings.json $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/room_menus.json $(DATA_DIR)/rank_texts.json $(DATA_DIR)/student_ranking.json $(DATA_DIR)/npc_schedules.json $(CARD_JSON) $(CHARACTERS_JSON)
+DEBUG_STRINGS_C := $(addprefix $(GENERATED_ASM_DIR)/c_src/data/text/debug_strings,.c _2.c _3.c)
+$(STAMP_DIR)/format_debug_strings.stamp: tools/format_debug_strings.py tools/gxda/cdata.py tools/format_event_tables.py tools/format_npc_schedules.py tools/gxda/jsonc.py tools/gxda/events.py $(DATA_DIR)/debug_strings.json $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/npc_schedules.json $(CARD_JSON) $(CHARACTERS_JSON)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)/c_src/data/text
 	python3 tools/format_debug_strings.py
 	@touch $@
@@ -940,17 +936,10 @@ $(STAMP_DIR)/format_character_pda_icons.stamp: tools/format_character_pda_icons.
 	python3 tools/format_character_pda_icons.py
 	@touch $@
 
-# GetEffectEventName case list (tools/format_effect_event_names.py) from
-# src/data/effect_event_names.json.
-$(STAMP_DIR)/format_effect_event_names.stamp: tools/format_effect_event_names.py tools/gxda/paths.py $(DATA_DIR)/effect_event_names.json
-	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)/include
-	python3 tools/format_effect_event_names.py
-	@touch $@
-
 # Deck-screen records (tools/format_deck_screens.py)
 # from src/data/deck_screens.json.
 $(GENERATED_ASM_DIR)/c_src/data/rom/deck_screen_records.c: $(DATA_DIR)/deck_screens.json tools/format_deck_screens.py
-$(GENERATED_ASM_DIR)/c_src/data/rom/lesson_titles.c: $(DATA_DIR)/lesson_titles.json tools/format_lessons.py
+$(GENERATED_ASM_DIR)/c_src/data/rom/lesson_titles.c: $(DATA_DIR)/lesson_titles.json tools/format_lesson_titles.py
 
 # Event scripts: src/data/events/*.evt (tools/export_events.py), compiled by
 # tools/format_events.py; opcode names in src/data/event_opcodes.jsonc.

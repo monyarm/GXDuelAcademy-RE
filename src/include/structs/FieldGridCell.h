@@ -1,7 +1,7 @@
 #ifndef FIELD_GRID_CELL_H
 #define FIELD_GRID_CELL_H
 
-/* Duel-field zone to field-grid cell, [player][15 zones] (ROM field_zone_cells; field_grid.json) */
+/* Duel-field zone to field-grid cell, [player][15 zones] (ROM field_zone_cells) */
 struct FieldGridCell
 {
     s32 col;
@@ -9,7 +9,7 @@ struct FieldGridCell
 };
 ASSERT_SIZE(FieldGridCell, 0x8);
 
-/* Field-grid cell back to zone, [4][9] (ROM field_cell_zones; field_grid.json) */
+/* Field-grid cell back to zone, [4][9] (ROM field_cell_zones) */
 struct FieldGridZone
 {
     s32 zone;

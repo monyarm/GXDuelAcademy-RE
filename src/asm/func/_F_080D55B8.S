@@ -99,7 +99,7 @@ F_080D55B8:
     ldrb	r0, [r5, #0]
     bl	RenderCardPackTiles
     movs	r0, #1
-    bl	F_080D4F88
+    bl	MapPackCardPicture
     bl	F_080B84CC
     ldr	r2, =0x000017A4
     add	r4, r4, r2

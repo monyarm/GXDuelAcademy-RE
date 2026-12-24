@@ -3,8 +3,6 @@
 #include "structs/Duelist.h"
 #include "structs/FieldPosition.h"
 
-extern const struct FieldPosition field_positions_2[4][9];
-
 /* where the cursor is drawn at one of its places (PlaceToCursor), as SCREEN_POSITION */
 u32 GetFieldCursorPosition(u16 place) {
     u32 column = (u8)place;

@@ -1,7 +1,7 @@
 #ifndef DECK_EDIT_BOX_H
 #define DECK_EDIT_BOX_H
 
-/* a box around a column of the deck editor (tools/format_deck_edit_boxes.py) */
+/* a box around a column of the deck editor */
 struct DeckEditBox
 {
     u8 count:4;

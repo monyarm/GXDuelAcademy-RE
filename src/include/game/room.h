@@ -4,6 +4,16 @@
 #include "structs/SysState.h"
 
 /* The steps of night_room_steps (SysState.step_1), the visit of the player's own room that ends the day. */
+/* what the menu of one's room offers (room_menu_options) */
+enum RoomOption
+{
+    ROOM_OPTION_USE_PDA = 1,
+    ROOM_OPTION_SLEEP = 2,
+    ROOM_OPTION_TUTORIAL = 3,
+    ROOM_OPTION_TIMED_DUEL = 4,
+    ROOM_OPTION_CANCEL = 5,
+};
+
 enum NightRoomStep
 {
     NIGHT_ROOM_INIT,

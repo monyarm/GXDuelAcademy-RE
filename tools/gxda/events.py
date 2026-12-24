@@ -42,8 +42,11 @@ def enums() -> dict:
     def make(pairs):
         pairs = [(v, n) for v, n in pairs if n]
         names = unique_slugs([n for _, n in pairs])
-        fwd = {v: n for (v, _), n in zip(pairs, names)}
-        return fwd, {n: v for v, n in fwd.items()}
+        numbers = {n: v for (v, _), n in zip(pairs, names)}
+        fwd = {}
+        for n, v in numbers.items():
+            fwd.setdefault(v, n)  # a token has the ordinal of the card that makes it: that number is the card
+        return fwd, numbers
     card_list = cards.load()
     raw = jsonc.load_jsonc(REGISTRY)
     out = {name: make(enumerate(values)) for name, values in raw.get('enums', {}).items()}

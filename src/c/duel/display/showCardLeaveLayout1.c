@@ -9,7 +9,6 @@
 #include "structs/FieldPosition.h"
 #include "structs/SaveData.h"
 
-extern const struct FieldPosition field_positions_0[2][15];
 extern const void *const sprites_field_cards_a_tiles_table[];
 extern const struct SpriteLayout *const sprites_field_cards_a_layouts_table[];
 
