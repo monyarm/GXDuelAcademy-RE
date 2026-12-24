@@ -6,7 +6,7 @@
 #include "structs/LayerManager.h"
 #include "structs/EventQueue.h"
 #include "structs/OptionPicker.h"
-#include "structs/Unk1C8.h"
+#include "structs/Dialogue.h"
 
 /* the parameters of one affine transformation lie between the attributes of four OAM entries */
 struct ObjAffine
@@ -64,7 +64,7 @@ struct SysState
     struct ObjAffine *obj_affine; /* the OAM copy, seen as its affine parameters */
     struct LinkQueue *link_queue;
     struct EventQueue *unk_1C4;
-    struct Unk1C8 *unk_1C8; /* F_080BB860 and F_080BB890 find its background's tiles and map */
+    struct Dialogue *dialogue; /* F_080BB860 and F_080BB890 find its background's tiles and map */
     struct LayerManager *layers;
     struct TextBox *text_box; /* the one shown, or NULL */
     u32 unk_1D4;

@@ -81,7 +81,7 @@
 #include "structs/TrunkScreen.h"
 #include "structs/Tutorial.h"
 #include "structs/Unk19EE0.h"
-#include "structs/Unk1C8.h"
+#include "structs/Dialogue.h"
 #include "structs/Unk1DC.h"
 
 #endif

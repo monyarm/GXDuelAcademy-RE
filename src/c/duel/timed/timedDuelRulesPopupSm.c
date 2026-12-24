@@ -19,7 +19,7 @@ void TimedDuelRulesPopupSm(void) {
             break;
         case 1:
             DialogFormatSetup(0, 0xB00, 0x91E);
-            SysState.unk_1C8->text = str_timed_duel_rules;
+            SysState.dialogue->text = str_timed_duel_rules;
             REG_DISPCNT |= DISPCNT_BG3;
             SELECT.list_substep++;
             break;

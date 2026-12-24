@@ -1,0 +1,47 @@
+#ifndef DIALOGUE_H
+#define DIALOGUE_H
+
+/* a text box and the text it shows (SysState.dialogue) */
+struct Dialogue
+{
+    u32 unk_0;
+    s32 result; /* DialogUpdateAndCheckBusy returns it at the end */
+    u8 bg;
+    u8 palette;
+    u16 first_tile;  /* of the letters */
+    u16 window_tile; /* of the box and the arrow in its corner */
+    u16 text_id;
+    u16 position; /* in tiles: x, y << 8 */
+    u16 size;
+    s16 step; /* in dialogue_steps; 2 while the text starts with a # */
+    u16 substep;
+    s16 countdown; /* the step's own: frames or 1/256 tiles to go, the arrow's frame */
+    u8 unk_1A[2];
+    u32 variables[8]; /* shown in the text */
+    u16 variable_count;
+    u8 unk_3E[2];
+    const void *text;
+    u8 unk_44[0x100];
+    u16 text_color;  /* 1 to 4 (#C) */
+    u16 line_length; /* of the line being shown, in letters */
+    u16 line;        /* its place in the ring of lines drawn */
+    u16 row;         /* where it goes in the box */
+    u16 column;      /* of the next letter */
+    u8 unk_14E[2];
+    u32 speed; /* in pixels a frame; the pixels already due in the high half */
+    s32 (*unk_154[10])(u16);
+    u16 unk_17C[10];
+    u16 unk_190; /* the entry of unk_154 to run, from 1; 0 for none */
+    u16 unk_192;
+    u8 unk_194[4];
+    u8 unk_198_0:1;
+    u8 unk_198_1:1;
+    u8 unk_198_2:1;
+    u8 unk_198_3:1;
+    u8 unk_198_4:1;
+    u8 unk_198_5:1;
+    u8 unk_198_6:2;
+    u8 unk_199[3];
+};
+
+#endif

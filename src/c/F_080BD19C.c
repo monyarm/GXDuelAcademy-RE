@@ -1,11 +1,11 @@
 #include "global.h"
 #include "structs/SysState.h"
 #include "structs/TextState.h"
-#include "structs/Unk1C8.h"
+#include "structs/Dialogue.h"
 
 /* runs the function a text asked for */
 s32 F_080BD19C(void) {
-    struct Unk1C8 *dialog = SysState.unk_1C8;
+    struct Dialogue *dialog = SysState.dialogue;
 
     if (dialog != NULL) {
         u16 done;
