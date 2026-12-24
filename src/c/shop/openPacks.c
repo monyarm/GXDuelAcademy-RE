@@ -1,14 +1,6 @@
 #include "global.h"
+#include "structs/PackHeader.h"
 #include "structs/PackOpening.h"
-
-extern const struct
-{
-    u16 unk_0;
-    u16 unk_2;
-    u16 cards;
-    u16 price;
-    u8 unk_8[8];
-} pack_headers[];
 
 void DrawPackCards(u16 pack, u16 *cards); /* card numbers, the rarity in the top 3 bits */
 

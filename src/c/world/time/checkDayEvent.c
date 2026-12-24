@@ -1,5 +1,6 @@
 #include "global.h"
 #include "characters.h"
+#include "flags.h"
 #include "game/random.h"
 #include "structs/SaveData.h"
 #include "structs/SysState.h"
@@ -14,7 +15,7 @@ s32 CheckDayEvent(u32 day) {
 
     switch (script) {
         case 350:
-            if (GetFlag(12)) break;
+            if (GetFlag(FLAG_EXAM_EXEMPT)) break;
             if ((u32)Mod(Random() & 0xFFFF, 100) > 9) break;
             SysState.unk_212 = 1009;
             SaveData.room = 1;
@@ -23,10 +24,10 @@ s32 CheckDayEvent(u32 day) {
             break;
         case 715:
         case 1142:
-            if (SaveData.characters[CHARACTER_FONTAINE].met && GetFlag(13) &&
+            if (SaveData.characters[CHARACTER_FONTAINE].met && GetFlag(FLAG_BEAT_OBELISK_QUEENS) &&
                 SaveData.characters[CHARACTER_BLAIR].met && SaveData.characters[CHARACTER_CHAZZ].unk_0_0)
                 break;
-            ClearFlag(54);
+            ClearFlag(FLAG_VALENTINE_PLANNED);
             starts = 1;
             break;
         case 453:

@@ -12,7 +12,7 @@ void F_080E79C0(s32 index) {
     TextState.large = 0;
     SELECT_FONT_GLYPHS();
     DrawText(0, 1, TEXT_CYAN, str_eventid);
-    F_080E08DC(64, 1, TEXT_WHITE, debug_story_duels[index].id);
+    DrawAsciiNumber(64, 1, TEXT_WHITE, debug_story_duels[index].id);
     DrawText(0, 16, TEXT_GREEN, str_v_s_who);
     DrawText(64, 16, TEXT_WHITE, debug_duelists_table[F_080E75A8(index)]);
     DrawText(0, 32, TEXT_WHITE, debug_story_duels[index].title);

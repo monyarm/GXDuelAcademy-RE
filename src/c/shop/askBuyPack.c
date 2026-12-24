@@ -1,16 +1,8 @@
 #include "global.h"
 #include "audio_ids.h"
+#include "structs/PackHeader.h"
 #include "structs/ShopState.h"
 #include "structs/SysState.h"
-
-extern const struct
-{
-    u16 unk_0;
-    u16 unk_2;
-    u16 cards;
-    u16 price;
-    u8 unk_8[8];
-} pack_headers[];
 
 void F_080D7190(u16 choice);
 void PlaySfx(u32 id);

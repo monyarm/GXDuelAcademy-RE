@@ -81,7 +81,7 @@ F_080E6F5C:
     movs	r1, #32
     movs	r2, #7
     add	r3, r6, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     ldr	r0, =card_number_to_id
     lsl	r6, r6, #1
     add	r6, r6, r0
@@ -89,7 +89,7 @@ F_080E6F5C:
     movs	r0, #112
     movs	r1, #32
     movs	r2, #7
-    bl	F_080E089C
+    bl	DrawSjisNumber
     ldr	r0, =VRAM + 0x4200
     movs	r1, #9
     bl	CopyTextToBg

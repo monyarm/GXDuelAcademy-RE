@@ -201,14 +201,14 @@ F_0808B51C:
     add	r0, r5, #0
     movs	r1, #64
     ldr	r2, =0x00002007
-    bl	F_080E089C
+    bl	DrawSjisNumber
     ldrb	r1, [r7, #0]
     lsl	r3, r1, #25
     lsr	r3, r3, #28
     add	r0, r5, #0
     movs	r1, #64
     movs	r2, #1
-    bl	F_080E089C
+    bl	DrawSjisNumber
     ldrb	r7, [r7, #0]
     lsl	r1, r7, #25
     lsr	r1, r1, #28
@@ -274,12 +274,12 @@ F_0808B51C:
     movs	r0, #192
     movs	r1, #21
     add	r3, r6, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     movs	r0, #192
     movs	r1, #21
     movs	r2, #1
     add	r3, r6, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     bl	F_080898CC
     ldr	r1, =SysState
     ldr	r5, =SysState_written_exam_correct

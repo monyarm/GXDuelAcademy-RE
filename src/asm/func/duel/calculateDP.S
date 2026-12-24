@@ -55,12 +55,12 @@ CalculateDP:
     movs	r1, #14
     add	r2, r5, #0
     add	r3, r7, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     movs	r0, #206
     movs	r1, #14
     movs	r2, #1
     add	r3, r7, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     bl	F_080897FC
     bl	F_08089850
 .ifdef REGION_JP
@@ -84,12 +84,12 @@ CalculateDP:
     movs	r1, #20
     add	r2, r5, #0
     add	r3, r7, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     movs	r0, #192
     movs	r1, #20
     movs	r2, #1
     add	r3, r7, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     bl	F_080898CC
     add	r0, r7, #0
     bl	IncrementDP
@@ -353,12 +353,12 @@ CalculateDP:
     add	r1, r6, #0
     mov	r2, r9
     add	r3, r7, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     movs	r0, #206
     add	r1, r6, #0
     movs	r2, #1
     add	r3, r7, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r6, #14
 .ifdef REGION_JP
     ldr	r1, =Duelist
@@ -398,12 +398,12 @@ CalculateDP:
     add	r1, r6, #0
     mov	r2, r9
     add	r3, r4, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     movs	r0, #206
     add	r1, r6, #0
     movs	r2, #1
     add	r3, r4, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r4, #0
     movs	r1, #10
     bl	F_08089990
@@ -426,13 +426,13 @@ CalculateDP:
     add	r0, r4, #0
     add	r1, r6, #0
     mov	r2, r9
-    bl	F_080E089C
+    bl	DrawSjisNumber
     mov	r1, r8
     ldr	r3, [r1, #0]
     add	r0, r4, #0
     add	r1, r6, #0
     movs	r2, #2
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r6, #14
 .L_StatLoopNext:
 .ifdef REGION_JP
@@ -469,12 +469,12 @@ CalculateDP:
     add	r1, r6, #0
     mov	r2, r9
     add	r3, r4, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     movs	r0, #206
     add	r1, r6, #0
     movs	r2, #1
     add	r3, r4, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r4, #0
     movs	r1, #10
     bl	F_08089990
@@ -497,13 +497,13 @@ CalculateDP:
     add	r0, r4, #0
     add	r1, r6, #0
     mov	r2, r9
-    bl	F_080E089C
+    bl	DrawSjisNumber
     mov	r1, r8
     ldr	r3, [r1, #0]
     add	r0, r4, #0
     add	r1, r6, #0
     movs	r2, #2
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r6, #14
 .L_EventNext:
 .ifdef REGION_JP
@@ -540,12 +540,12 @@ CalculateDP:
     add	r1, r6, #0
     mov	r2, r9
     add	r3, r5, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     movs	r0, #206
     add	r1, r6, #0
     movs	r2, #1
     add	r3, r5, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r5, #0
     movs	r1, #10
     bl	F_08089990
@@ -568,13 +568,13 @@ CalculateDP:
     add	r0, r4, #0
     add	r1, r6, #0
     mov	r2, r9
-    bl	F_080E089C
+    bl	DrawSjisNumber
     mov	r0, r8
     ldrh	r3, [r0, #0]
     add	r0, r4, #0
     add	r1, r6, #0
     movs	r2, #2
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r6, #14
     add	r7, r7, r5
 .L_EventDone:
@@ -621,13 +621,13 @@ CalculateDP:
     movs	r0, #100
     add	r1, r6, #0
     mov	r2, r9
-    bl	F_080E089C
+    bl	DrawSjisNumber
     ldrh	r3, [r4, #0]
     add	r3, #1
     movs	r0, #100
     add	r1, r6, #0
     movs	r2, #1
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r6, #12
     ldrh	r0, [r4, #0]
     cmp	r0, #9
@@ -851,12 +851,12 @@ CalculateDP:
     movs	r0, #192
     movs	r1, #20
     add	r3, r7, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     movs	r0, #192
     movs	r1, #20
     movs	r2, #1
     add	r3, r7, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     bl	F_080898CC
     add	r0, r7, #0
     bl	IncrementDP

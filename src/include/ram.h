@@ -3,6 +3,7 @@
 
 #include "structs/SaveData.h"
 #include "structs/TextState.h"
+#include "structs/StudentRankingScreen.h"
 #include "structs/SysState.h"
 #include "structs/EventWork.h"
 #include "structs/RoomState.h"

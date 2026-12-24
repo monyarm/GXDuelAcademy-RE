@@ -80,6 +80,9 @@ void DrawTextOnObj(void *tiles, u16 background);
 s32 GetTextWidth(const void *text);
 /* draws the text centred on x; with a shadow, `color` is the shadow's and `color2` the text's */
 void DrawCenteredText(u16 shadowed, u16 x, u16 y, const char *text, u16 color, u16 color2);
+/* a number in full-width or half-width digits, the last one at x */
+void DrawSjisNumber(s32 x, s32 y, u16 color, s32 number);
+void DrawAsciiNumber(s32 x, s32 y, u16 color, s32 number);
 
 extern const u32 card_name_offsets_lookup[];
 extern const u32 card_name_offsets_jp[];

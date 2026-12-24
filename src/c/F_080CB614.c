@@ -1,5 +1,6 @@
 #include "global.h"
 #include "characters.h"
+#include "flags.h"
 #include "structs/SaveData.h"
 
 s32 GetDuelStatByType(u32 character, u32 kind);
@@ -14,8 +15,8 @@ u32 F_080CB614(s32 kind) {
     if (!SaveData.characters[CHARACTER_BRIER].met) text = 313;
     if (text == 0) {
         if (GetDuelStatByType(CHARACTER_BRIER, 1) > 4 && GetDuelStatByType(CHARACTER_BEAUREGARD, 1) > 4 &&
-            kind == 2 && SaveData.period == 2 && !GetFlag(8)) {
-            if (!GetFlag(8)) text = 589;
+            kind == 2 && SaveData.period == 2 && !GetFlag(FLAG_COWARD_BROTHERS_GOT_SERIOUS)) {
+            if (!GetFlag(FLAG_COWARD_BROTHERS_GOT_SERIOUS)) text = 589;
             else if (Mod(Random() & 0xFFFF, 3) == 0) text = 589;
         }
         if (text == 0) {

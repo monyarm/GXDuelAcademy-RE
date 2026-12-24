@@ -1,16 +1,8 @@
 #include "global.h"
 #include "game/gfx.h"
+#include "structs/PackHeader.h"
 #include "structs/SaveData.h"
 #include "structs/ShopState.h"
-
-extern const struct
-{
-    u16 unk_0;
-    u16 unk_2;
-    u16 cards;
-    u16 price;
-    u8 unk_8[8];
-} pack_headers[];
 
 void DrawObjNumber(u32 number, u32 x, u32 y, u32 digits, u32, u32);
 
@@ -18,9 +10,9 @@ void DrawObjNumber(u32 number, u32 x, u32 y, u32 digits, u32, u32);
 void DrawPackFigures(u16 pack) {
     u32 cards = pack_headers[pack].cards;
     u32 price = pack_headers[pack].price;
-    u32 owned = SaveData.packs[pack].unk_0_1;
+    u32 stock = SaveData.packs[pack].stock;
     u16 taken = ShopState.basket[pack];
-    u16 left = owned - taken;
+    u16 left = stock - taken;
 
     AddOamEntry(SCREEN_POSITION(72, 84), OBJ_16x8, OBJ_TILE(0x1C, 0, 1));
     DrawObjNumber(cards, 102, 84, 2, 1, 1);

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "flags.h"
 #include "structs/SaveData.h"
 #include "game/event.h"
 
@@ -9,7 +10,7 @@ u32 F_080CB1B8(u32 character) {
     u32 text = 0;
 
     if (SaveData.card_counts[8].unk_0_0 && SaveData.card_counts[8].count == 0 && character == 25 &&
-        (u16)GetFlag(10) == 0) {
+        (u16)GetFlag(FLAG_SAW_HEROES_SCOLDED) == 0) {
         u32 duels = GetDuelStatByType(1, 1);
 
         if (duels > GetDuelStatByType(1, 6) >> 1) text = 0x255;

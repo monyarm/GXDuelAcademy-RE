@@ -1,7 +1,7 @@
 #include "global.h"
 
 /* writes a picture of width | height << 8 tiles into a 32 tiles wide map, going on in the next map below row 31 */
-void F_080C9D34(u16 row, u16 size, u16 *map, u16 tile) {
+void DrawTilesOnTallMap(u16 row, u16 size, u16 *map, u16 tile) {
     u8 width = size;
     u8 height = size >> 8;
     s32 x, y;

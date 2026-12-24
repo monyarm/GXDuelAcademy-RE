@@ -49,6 +49,6 @@ void DrawDuelCardListSprites(void) {
                 break;
         }
     }
-    F_080861E8(Duelist[0].unk_4);
+    F_080861E8(Duelist[0].timer);
     DrawCardListBase();
 }

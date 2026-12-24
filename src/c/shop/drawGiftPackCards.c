@@ -1,18 +1,10 @@
 #include "global.h"
 #include "game/card.h"
 #include "packs.h"
+#include "structs/PackHeader.h"
 #include "structs/SaveData.h"
 
 extern const u16 card_total_number;
-extern const struct
-{
-    u16 unk_0;
-    u16 unk_2;
-    u16 cards;
-    u16 price;
-    u8 unk_8[8];
-} pack_headers[];
-
 s32 Random(void);
 u16 GetCardCollectionCount(u32);
 u16 IsCardDrawn(u16 card, u16 *cards, u16 count); /* whether it is among the cards drawn */

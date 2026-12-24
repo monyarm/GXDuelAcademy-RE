@@ -1,4 +1,5 @@
 #include "global.h"
+#include "flags.h"
 #include "rooms.h"
 #include "game/event.h"
 #include "game/screen.h"
@@ -10,7 +11,7 @@ s32 GoToNextScreen(void) {
         StartScreen(NextScreen);
     } else if (SaveData.room == ROOM_DUEL_ACADEMY_DUEL_ACADEMY) {
         StartScreen(RunMapScreen);
-    } else if (GetFlag(2) == 1) {
+    } else if (GetFlag(FLAG_DAY_OVER) == 1) {
         StartScreen(RunRoomAtNight);
     } else {
         StartScreen(RunRoom);

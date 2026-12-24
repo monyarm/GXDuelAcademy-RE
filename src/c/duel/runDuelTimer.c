@@ -29,18 +29,18 @@ void RunDuelTimer(void) {
             case 6:
             case 7:
                 if (CheckDuelPhaseValid()) {
-                    if ((u32)Duelist[player].unk_4 > seconds) {
-                        Duelist[player].unk_4 -= seconds;
+                    if ((u32)Duelist[player].timer > seconds) {
+                        Duelist[player].timer -= seconds;
                         break;
                     }
-                    Duelist[player].unk_4 = 0;
+                    Duelist[player].timer = 0;
                 } else {
-                    if ((u32)Duelist[player].unk_4 + seconds <= 35999) Duelist[player].unk_4 += seconds;
-                    else Duelist[player].unk_4 = 35999;
+                    if ((u32)Duelist[player].timer + seconds <= 35999) Duelist[player].timer += seconds;
+                    else Duelist[player].timer = 35999;
                 }
                 break;
         }
         if (SysState.unk_208_3 && !DUEL_FIELD->select.turn_player)
-            QueueDuelCommandTwoArgs(0xF004, player, Duelist[player].unk_4);
+            QueueDuelCommandTwoArgs(0xF004, player, Duelist[player].timer);
     }
 }

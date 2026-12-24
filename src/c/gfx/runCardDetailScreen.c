@@ -23,7 +23,7 @@ u16 RunCardDetailScreen(void) {
             CardDetailScreen.step++;
             return 0;
         case 1:
-            if (CardDetailScreen.unk_0_2 && CheckDuelPhaseValid()) DrawDuelTimer(Duelist[0].unk_4);
+            if (CardDetailScreen.unk_0_2 && CheckDuelPhaseValid()) DrawDuelTimer(Duelist[0].timer);
             F_08003004(CardDetailScreen.card);
             F_080034FC(CardDetailScreen.text_scroll);
             F_080034C4();
@@ -31,8 +31,8 @@ u16 RunCardDetailScreen(void) {
             return 0;
         case 2:
             if (CardDetailScreen.unk_0_2 && CheckDuelPhaseValid()) {
-                DrawDuelTimer(Duelist[0].unk_4);
-                if (Duelist[0].unk_4 == 0) time_up = 1;
+                DrawDuelTimer(Duelist[0].timer);
+                if (Duelist[0].timer == 0) time_up = 1;
             }
             F_08003004(CardDetailScreen.card);
             F_080034FC(CardDetailScreen.text_scroll);
@@ -40,7 +40,7 @@ u16 RunCardDetailScreen(void) {
             if (F_080039E8() || time_up) CardDetailScreen.step++;
             return 0;
         case 3:
-            if (CardDetailScreen.unk_0_2 && CheckDuelPhaseValid()) DrawDuelTimer(Duelist[0].unk_4);
+            if (CardDetailScreen.unk_0_2 && CheckDuelPhaseValid()) DrawDuelTimer(Duelist[0].timer);
             F_08003004(CardDetailScreen.card);
             F_080034FC(CardDetailScreen.text_scroll);
             F_080034C4();

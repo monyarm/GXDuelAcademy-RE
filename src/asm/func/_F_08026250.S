@@ -145,7 +145,7 @@ F_08026250:
     ldr	r0, [r4, #4]
     cmp	r0, #0
     beq	.L_skip_8
-    ldr	r7, =DUELIST_SIZE + Duelist_unk_4
+    ldr	r7, =DUELIST_SIZE + Duelist_timer
     add	r0, r4, r7
     ldr	r0, [r0, #0]
     cmp	r0, #0

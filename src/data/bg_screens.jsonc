@@ -59,7 +59,7 @@
   "puzzle": {"run": "puzzle", "dir": "ui/bg", "tiles": "0x1521A48", "tiles_size": "0x600", "first_tile": 1,
     "maps": [{"at": "0x1522068", "width": 30, "rows": 20, "bank_offset": 1}, {"at": "0x1522518", "width": 30, "rows": 20, "bank_offset": 1},
              {"at": "0x15229C8", "width": 32, "rows": 20, "bank_offset": 1},
-             // strips placed by _F_080CA08C (CopyScreenMap / F_080C9DA4, bank 1)
+             // strips placed by _F_080CA08C (CopyScreenMap / CopyMapToTallMap, bank 1)
              {"at": "0x1522EC8", "width": 32, "rows": 2, "bank_offset": 1}, {"at": "0x1522F48", "width": 32, "rows": 1, "bank_offset": 1}],
     "palettes": [{"at": "0x1522048", "colors": 16, "bank": 1}],
     "view_palettes": [{"at": "0x144D1CC", "colors": 16, "bank": 0}]},

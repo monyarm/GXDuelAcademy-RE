@@ -18,7 +18,7 @@ s32 RunMessageOverDuel(void) {
                 return 1;
             case 1:
                 if (CheckDuelPhaseValid() && UnkRam_02019EE0.phase_step > 1u &&
-                    UnkRam_02019EE0.phase_step <= 8u && (Duelist[0].unk_4 == 0 || Duelist[1].unk_4 == 0)) {
+                    UnkRam_02019EE0.phase_step <= 8u && (Duelist[0].timer == 0 || Duelist[1].timer == 0)) {
                     PromptState.unk_818++;
                     return 1;
                 }

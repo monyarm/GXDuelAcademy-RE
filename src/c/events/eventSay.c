@@ -1,4 +1,5 @@
 #include "global.h"
+#include "flags.h"
 #include "structs/LayerManager.h"
 #include "structs/RoomState.h"
 #include "structs/SysState.h"
@@ -19,8 +20,8 @@ s32 EventSay(const u16 *args) {
     u32 i;
 
     if (!RoomState.command_started) {
-        if (speaker == 11 && !GetFlag(84)) {
-            SetFlag(84);
+        if (speaker == 11 && !GetFlag(FLAG_TALKED_TO_SARTYR_TODAY)) {
+            SetFlag(FLAG_TALKED_TO_SARTYR_TODAY);
             F_080E6CF8(5, 30, 1, 1);
         }
         DialogFormatSetup(text, 0xB01, 0x81D);

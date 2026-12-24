@@ -138,7 +138,7 @@ F_0809970C:
 .L_loop_3:
     ldr	r0, =DUELIST_SIZE
     mul	r0, r5
-    ldr	r3, =Duelist + Duelist_unk_4
+    ldr	r3, =Duelist + Duelist_timer
     add	r0, r0, r3
     ldr	r1, [r0, #0]
     add	r0, r5, #0
@@ -174,7 +174,7 @@ F_0809970C:
 .L_skip_11:
     ldr	r0, =DUELIST_SIZE
     mul	r0, r5
-    ldr	r2, =Duelist + Duelist_unk_4
+    ldr	r2, =Duelist + Duelist_timer
     add	r0, r0, r2
     ldr	r4, [r0, #0]
     add	r0, r4, #0

@@ -69,7 +69,7 @@ struct SaveDeck
 struct SavePack
 {
     u8 unk_0_0:1;
-    u8 unk_0_1:7;
+    u8 stock:7; /* packs the shop has left, at most 99 */
     u8 unk_1[3];
 };
 
@@ -108,6 +108,22 @@ struct SaveDay
 /* The save data, at the EWRAM base: F_080E1B9C reads it from SRAM at boot, the game plays in
    it, WriteSaveData writes it back whole. head_checksum covers +0..+0x3856 (with the
    signature, IsSaveHeadValid), checksum the whole block before it (IsSaveChecksumValid). */
+/* what the player has done in duels against characters (RunCharacterDuel): SaveData.duel_feats */
+enum DuelFeat
+{
+    DUEL_FEAT_MONSTER_EFFECTS = MASK_BIT(0), /* five, over all duels */
+    DUEL_FEAT_FIELD_SPELL = MASK_BIT(1),
+    DUEL_FEAT_EQUIP_SPELL = MASK_BIT(2),
+    DUEL_FEAT_FUSION_SPELL = MASK_BIT(3),
+    DUEL_FEAT_RITUAL_SPELL = MASK_BIT(4),
+    DUEL_FEAT_CONTINUOUS_SPELL = MASK_BIT(5),
+    DUEL_FEAT_CONTINUOUS_TRAP = MASK_BIT(6),
+    DUEL_FEAT_NORMAL_SPELLS = MASK_BIT(7), /* five */
+    DUEL_FEAT_QUICK_PLAY_SPELL = MASK_BIT(8),
+    DUEL_FEAT_NORMAL_TRAPS = MASK_BIT(9), /* five */
+    DUEL_FEAT_COUNTER_TRAP = MASK_BIT(10),
+};
+
 struct SaveData
 {
     struct SaveCard cards[1200]; /* by card number - 1 */
@@ -128,8 +144,12 @@ struct SaveData
     char player_name[32];
     enum Dorm dorm:2;
     u8 rank:4;
-    u8 unk_4CE8_6:2;
-    u8 unk_4CE9[3];
+    /* counted up to 5 over the duels against characters, then the feat is set */
+    u16 monster_effects_used:3 __attribute__((packed));
+    u16 normal_spells_used:3;
+    u16 normal_traps_used:3;
+    u16 duel_feats:11 __attribute__((packed)); /* DUEL_FEAT_*: what the shop sells the packs of kind 1 for */
+    u8 unk_4CEB_2:6;
     struct SaveCharacter characters[36];
     struct SaveUnk4E9C unk_4E9C[26]; /* the first is not used */
     struct SaveDay days[384];        /* by day of the year, 1 to 383 (F_080E6328) */

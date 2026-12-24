@@ -8,9 +8,9 @@ void ClearScreenFade(void);
 s32 FadeOut(s32 speed);
 s32 FadeIn(s32 speed);
 void RoomCleanupForMenu(u32);
-u16 F_080CA71C(void);
-s32 F_080CAABC(void);
-s32 F_080CAAF0(void);
+u16 LoadStudentRanking(void);
+s32 FadeInStudentRanking(void);
+s32 RunStudentRanking(void);
 s32 F_080CADFC(void);
 s32 F_080CAE18(void);
 s32 RoomMenuTransitionUpdate(u32, u32);
@@ -35,15 +35,15 @@ s32 EventShowTestResults(void) {
             RoomState.step++;
             break;
         case 1:
-            if (F_080CA71C() != 1) break;
+            if (LoadStudentRanking() != 1) break;
             RoomState.step++;
             break;
         case 2:
-            if (F_080CAABC() != 1) break;
+            if (FadeInStudentRanking() != 1) break;
             RoomState.step++;
             break;
         case 3:
-            if (F_080CAAF0() != 1) break;
+            if (RunStudentRanking() != 1) break;
             RoomState.step++;
             break;
         case 4:

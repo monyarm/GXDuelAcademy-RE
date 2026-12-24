@@ -1,12 +1,14 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "packs.h"
 #include "game/bg.h"
 #include "game/screen.h"
+#include "structs/PackHeader.h"
 #include "structs/SaveData.h"
 #include "structs/ShopState.h"
 
-u16 F_080BE2F4(u16 pack);
-s32 F_080BDD4C(u32 pack);
+u16 IsPackInStock(u16 pack);
+s32 GetPackKind(u32 pack);
 void ShopHBlankHandler(void);
 void PlayMusic(u32 song);
 
@@ -21,14 +23,14 @@ void InitShop(void) {
         case 0:
             break;
         case 1:
-            PlayMusic(3);
+            PlayMusic(MUSIC_SHOP);
             break;
     }
     for (pack = 0; pack < PACK_COUNT; pack++) {
-        if (!F_080BE2F4(pack)) continue;
+        if (!IsPackInStock(pack)) continue;
         switch (ShopState.sadie) {
             case 0:
-                if (F_080BDD4C(pack) == 3) continue;
+                if (GetPackKind(pack) == PACK_KIND_THEME) continue;
                 break;
             case 1:
                 if (pack == PACK_DOROTHYS_GIFT) continue;

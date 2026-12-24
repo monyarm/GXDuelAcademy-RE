@@ -8,24 +8,30 @@
 struct Duelist
 {
     s32 life_points;
-    s32 unk_4;
-    s32 unk_8; /* _F_08005BFC: opponent unk_8 - unk_C and unk_C compared with 7999 */
-    s32 unk_C;
-    u8 unk_10[2];
-    u16 unk_12;
-    u32 unk_14_0:7;
-    u32 unk_14_7:7;
-    u32 unk_14_14:7;
-    u32 power_bond_uses:7;
-    u32 unk_14_28:7 __attribute__((packed));
-    u16 unk_18_3:7;
-    u16 unk_18_10:6;
-    u8 unk_1A_0:1;
-    u8 unk_1A_1:1;
-    u8 unk_1A_2:1;
-    u8 unk_1A_3:3;
-    u8 unk_1A_6:1;
-    u8 unk_1A_7:1;
+    s32 timer; /* seconds: left where the duel has a time limit, else played (RunDuelTimer) */
+    /* what the duel did to this duelist's life points and monsters, for the results and the practical exam */
+    s32 total_damage;
+    s32 battle_damage;
+    u16 monsters_destroyed;
+    u16 monsters_destroyed_in_battle;
+    /* what the duelist did, for the practical exam (IsPracticalExamPassed) and the packs the shop sells for it
+       (SaveData.duel_feats) */
+    u16 monster_effects_used:7;
+    u16 spells_used:7;
+    u16 traps_used:7 __attribute__((packed));
+    u16 fusion_summons:7;
+    u16 ritual_summons:7 __attribute__((packed));
+    u16 special_summons:7;
+    u16 used_fusion_spell:1;
+    u16 normal_spells_used:3;
+    u16 used_field_spell:1;
+    u16 used_equip_spell:1;
+    u8 used_ritual_spell:1;
+    u8 used_continuous_spell:1;
+    u8 used_quick_play_spell:1;
+    u8 normal_traps_used:3;
+    u8 used_continuous_trap:1;
+    u8 used_counter_trap:1;
     u8 slots_used:7;
     /* crosses into the next word, as removed_count does; packed for the modern gcc that writes the offsets */
     u32 hand_count:7 __attribute__((packed));

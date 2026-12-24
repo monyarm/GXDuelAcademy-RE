@@ -1,4 +1,5 @@
 #include "global.h"
+#include "flags.h"
 #include "structs/MapScreen.h"
 #include "structs/SaveData.h"
 #include "structs/SysState.h"
@@ -25,7 +26,7 @@ s32 F_080EEC40(void) {
             } else {
                 SaveData.card_counts[22].count = 0;
                 SaveData.card_counts[22].unk_0_0 = 0;
-                SetFlag(147);
+                SetFlag(FLAG_LEFT_MY_ROOM);
             }
         }
     }

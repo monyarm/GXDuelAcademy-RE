@@ -28,7 +28,7 @@ s32 EffectDarkSnakeSyndrome(struct CardEffectArgs *args) {
                 damaged[i] = 0;
             } else {
                 QueueActionParams(PLAYER_ACTION(i, ACTION_DAMAGE), (u16)damage, (u16)((u32)damage >> 16));
-                DUEL_FIELD->duelist[i].unk_8 += damage;
+                DUEL_FIELD->duelist[i].total_damage += damage;
             }
         }
         if (damaged[OPPONENT(args->player)]) {

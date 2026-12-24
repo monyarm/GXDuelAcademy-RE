@@ -24,7 +24,7 @@ void InflictDamage(s32 player, u32 amount) {
         return;
     }
     QueueActionParams(PLAYER_ACTION(player, ACTION_DAMAGE), (u16)amount, amount >> 16);
-    Duelist[player].unk_8 += amount;
+    Duelist[player].total_damage += amount;
     if (Duelist[player].life_points <= amount) return;
     count = FindCardInZones(CARD_DARK_ROOM_OF_NIGHTMARE, LOCATION_NONE, PLAYER_MASK(OPPONENT(player)),
                             ZONE_MASK_SPELL_TRAP, STATE_FACE_UP | STATE_ATTACK | STATE_UNK_8, 0, &location);

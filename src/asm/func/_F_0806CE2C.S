@@ -152,7 +152,7 @@ F_0806CE2C:
     movs	r1, #127
     and	r0, r1
     lsl	r0, r0, #3
-    ldr	r1, =~Duelist_unk_18_3_MASK
+    ldr	r1, =~Duelist_special_summons_MASK
     and	r1, r2
     orr	r1, r0
     ldr	r2, =Duelist

@@ -46,7 +46,7 @@ F_080899DC:
     bl	DrawText
     add	r7, #24
     ldr	r3, =Duelist
-    ldr	r4, =DUELIST_SIZE + Duelist_unk_C
+    ldr	r4, =DUELIST_SIZE + Duelist_battle_damage
     add	r0, r3, r4
     ldr	r5, [r0, #0]
     mov	r8, r5
@@ -103,7 +103,7 @@ F_080899DC:
     add	r1, r7, #0
     movs	r2, #7
     movs	r3, #200
-    bl	F_080E089C
+    bl	DrawSjisNumber
     movs	r0, #200
     movs	r1, #10
     bl	F_08089990
@@ -120,12 +120,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, r9
     add	r3, r5, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #1
     add	r3, r5, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r5, #0
     movs	r1, #10
     bl	F_08089990
@@ -144,12 +144,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, r9
     mov	r3, r8
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #2
     mov	r3, r8
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r7, #14
     ldr	r0, [sp, #0]
     add	r0, r0, r5
@@ -206,7 +206,7 @@ F_080899DC:
     add	r1, r7, #0
     movs	r2, #7
     movs	r3, #100
-    bl	F_080E089C
+    bl	DrawSjisNumber
     movs	r0, #100
     movs	r1, #10
     bl	F_08089990
@@ -223,12 +223,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, r9
     add	r3, r5, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #1
     add	r3, r5, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r5, #0
     movs	r1, #10
     bl	F_08089990
@@ -247,12 +247,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, r9
     movs	r3, #10
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #8
     movs	r3, #10
-    bl	F_080E089C
+    bl	DrawSjisNumber
     movs	r0, #10
     movs	r1, #10
     bl	F_08089990
@@ -284,12 +284,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, r9
     mov	r3, r8
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #2
     mov	r3, r8
-    bl	F_080E089C
+    bl	DrawSjisNumber
     ldr	r2, [sp, #0]
     add	r2, r2, r5
     str	r2, [sp, #0]
@@ -366,7 +366,7 @@ F_080899DC:
     add	r1, r7, #0
     movs	r2, #7
     mov	r3, r9
-    bl	F_080E089C
+    bl	DrawSjisNumber
     mov	r0, r9
     movs	r1, #10
     bl	F_08089990
@@ -383,12 +383,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, sl
     add	r3, r5, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #1
     add	r3, r5, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r5, #0
     movs	r1, #10
     bl	F_08089990
@@ -407,7 +407,7 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, sl
     movs	r3, #30
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #8
@@ -485,7 +485,7 @@ F_080899DC:
     add	r1, r7, #0
     movs	r2, #7
     mov	r3, r9
-    bl	F_080E089C
+    bl	DrawSjisNumber
     mov	r0, r9
     movs	r1, #10
     bl	F_08089990
@@ -502,12 +502,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, sl
     add	r3, r5, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #1
     add	r3, r5, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r5, #0
     movs	r1, #10
     bl	F_08089990
@@ -526,7 +526,7 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, sl
     movs	r3, #30
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #8
@@ -550,9 +550,9 @@ F_080899DC:
     bl	DrawText
     add	r7, #24
     ldr	r0, =Duelist
-    ldr	r2, =DUELIST_SIZE + Duelist_unk_8
+    ldr	r2, =DUELIST_SIZE + Duelist_total_damage
     add	r1, r0, r2
-    ldr	r3, =DUELIST_SIZE + Duelist_unk_C
+    ldr	r3, =DUELIST_SIZE + Duelist_battle_damage
     add	r0, r0, r3
     ldr	r1, [r1, #0]
     ldr	r0, [r0, #0]
@@ -621,7 +621,7 @@ F_080899DC:
     add	r1, r7, #0
     movs	r2, #7
     mov	r3, r9
-    bl	F_080E089C
+    bl	DrawSjisNumber
     mov	r0, r9
     movs	r1, #10
     bl	F_08089990
@@ -638,12 +638,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, sl
     add	r3, r5, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #1
     add	r3, r5, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r5, #0
     movs	r1, #10
     bl	F_08089990
@@ -728,7 +728,7 @@ F_080899DC:
     add	r1, r7, #0
     movs	r2, #7
     mov	r3, r9
-    bl	F_080E089C
+    bl	DrawSjisNumber
     mov	r0, r9
     movs	r1, #10
     bl	F_08089990
@@ -745,12 +745,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, sl
     add	r3, r5, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #1
     add	r3, r5, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r5, #0
     movs	r1, #10
     bl	F_08089990
@@ -769,13 +769,13 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, sl
     movs	r3, #50
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #8
     movs	r3, #50
 .L_skip_5:
-    bl	F_080E089C
+    bl	DrawSjisNumber
     movs	r0, #30
     movs	r1, #10
     bl	F_08089990
@@ -808,12 +808,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, sl
     mov	r3, r8
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #2
     mov	r3, r8
-    bl	F_080E089C
+    bl	DrawSjisNumber
     ldr	r3, [sp, #0]
     add	r3, r3, r5
     str	r3, [sp, #0]
@@ -894,7 +894,7 @@ F_080899DC:
     add	r1, r7, #0
     movs	r2, #7
     mov	r3, r9
-    bl	F_080E089C
+    bl	DrawSjisNumber
     mov	r0, r9
     movs	r1, #10
     bl	F_08089990
@@ -911,12 +911,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, sl
     add	r3, r5, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #1
     add	r3, r5, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r5, #0
     movs	r1, #10
     bl	F_08089990
@@ -935,7 +935,7 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, sl
     movs	r3, #60
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #8
@@ -1012,7 +1012,7 @@ F_080899DC:
     add	r1, r7, #0
     movs	r2, #7
     mov	r3, r9
-    bl	F_080E089C
+    bl	DrawSjisNumber
     mov	r0, r9
     movs	r1, #10
     bl	F_08089990
@@ -1029,12 +1029,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, sl
     add	r3, r5, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #1
     add	r3, r5, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r5, #0
     movs	r1, #10
     bl	F_08089990
@@ -1053,13 +1053,13 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, sl
     movs	r3, #30
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #8
     movs	r3, #30
 .L_skip_12:
-    bl	F_080E089C
+    bl	DrawSjisNumber
     movs	r0, #30
     movs	r1, #10
     bl	F_08089990
@@ -1091,12 +1091,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, sl
     mov	r3, r8
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #2
     mov	r3, r8
-    bl	F_080E089C
+    bl	DrawSjisNumber
     ldr	r0, [sp, #0]
     add	r0, r0, r5
     str	r0, [sp, #0]

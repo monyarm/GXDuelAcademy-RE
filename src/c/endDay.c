@@ -1,4 +1,5 @@
 #include "global.h"
+#include "flags.h"
 #include "rooms.h"
 #include "structs/SaveData.h"
 #include "structs/SysState.h"
@@ -6,7 +7,7 @@ void F_080BD6C8(s32 index);
 void F_0809C030(void);
 void F_080A1814(void);
 void F_080A80C0(void);
-void F_080BDA90(void);
+void RestockPacks(void);
 u16 F_080E67A4(void);
 void ClearFlag(s32 flag);
 s32 RunDay(void);
@@ -23,12 +24,12 @@ s32 EndDay(void) {
     F_080A80C0();
     SysState.vblank_callback = NULL;
     if (SaveData.week_day % 7 == 1) {
-        F_080BDA90();
+        RestockPacks();
         SysState.unk_21E = F_080E67A4();
     }
-    ClearFlag(2);
-    ClearFlag(79);
-    ClearFlag(21);
+    ClearFlag(FLAG_DAY_OVER);
+    ClearFlag(FLAG_HOME_FOR_THE_NIGHT);
+    ClearFlag(FLAG_WEEK_PLANNED);
     for (i = 0; i < 26; i++) SaveData.unk_4E9C[i].unk_0_1 = 0;
     SysState.unk_222_1 = 0;
     SaveData.room = 0;

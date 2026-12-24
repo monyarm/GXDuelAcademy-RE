@@ -155,7 +155,7 @@ F_08081E50:
     movs	r1, #4
     movs	r2, #7
     add	r3, r7, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r5, #15
     movs	r0, #1
     ldrb	r2, [r6, #0]

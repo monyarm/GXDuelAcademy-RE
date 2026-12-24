@@ -87,7 +87,7 @@
     "33": {"name": "unmet", "params": ["character"], "note": "clears bits 0 and 2 of the character record"},
     "35": {"name": "set_counter", "params": ["num", "num"], "note": "F_080E6CF8 on the counters at 0x20060E4 + 4 * id; bit 15 makes it count down by the day, bit 14 keeps it on at 0"},
     "37": {"name": "rank_dorm_check", "note": "EventRankDormCheck"},
-    "38": {"name": "show_test_results", "note": "the exam results screen (F_080CA71C)"},
+    "38": {"name": "show_test_results", "note": "the exam results screen (LoadStudentRanking)"},
     "39": {"name": "skill_exam", "note": "the puzzle duel of the morning exam (GetTimedDuelTier, deck pools)"},
     "40": {"name": "switch_dorm", "params": ["script", "script", "script"], "note": "goto by the player's dorm (0x2004CE8 bits 0-1)"},
     "41": {"name": "exam_topic", "params": ["int"], "note": "0: choice = new value 0..6 (first rolls from a counter, then random), stored at 0x2005B06; 1: choice = the stored value"},

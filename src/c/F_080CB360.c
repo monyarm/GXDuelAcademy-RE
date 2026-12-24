@@ -1,4 +1,5 @@
 #include "global.h"
+#include "flags.h"
 #include "structs/SaveData.h"
 u16 GetFlag(u32 flag);
 
@@ -10,7 +11,7 @@ u32 F_080CB360(u32 character) {
     if (!SaveData.characters[5].met) text = 1;
     if (text == 0) {
         if (SaveData.week_day > 91 && SaveData.week_day % 7 == 6 && SaveData.period == 2 && character == 12 &&
-            !GetFlag(13))
+            !GetFlag(FLAG_BEAT_OBELISK_QUEENS))
             text = 0x23D;
         if (text == 0) {
             text = 90;

@@ -1,15 +1,16 @@
 #include "global.h"
+#include "flags.h"
 
 s32 EventEnd(s32 a0, s32 a1) {
-    if ((u16)GetFlag(61) == 1) {
-        if (GetFlag(6) << 16 == 0) {
+    if ((u16)GetFlag(FLAG_REFUSED_CHAZZ) == 1) {
+        if (GetFlag(FLAG_CHAZZ_IS_ANGRY) << 16 == 0) {
             if (Mod(65535 & Random(), 3) == 0) {
-                SetFlag(6);
+                SetFlag(FLAG_CHAZZ_IS_ANGRY);
             } else {
-                ClearFlag(6);
+                ClearFlag(FLAG_CHAZZ_IS_ANGRY);
             }
         }
-        ClearFlag(61);
+        ClearFlag(FLAG_REFUSED_CHAZZ);
     }
     return 1;
 }

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "flags.h"
 #include "game/random.h"
 #include "gba/syscall.h"
 #include "structs/SaveData.h"
@@ -10,9 +11,9 @@ s32 FindSaveDay(u32 day, u32);
 u32 F_080CB238(void) {
     u32 text = 0;
 
-    if (SaveData.rank <= 10 && SaveData.period == 0 && GetDuelStatByType(2, 6) > 0 && !GetFlag(7) &&
-        !FindSaveDay(SaveData.week_day, 2) && !FindSaveDay(SaveData.week_day, 1) &&
-        Mod(Random() & 0xFFFF, 3) == 0)
+    if (SaveData.rank <= 10 && SaveData.period == 0 && GetDuelStatByType(2, 6) > 0 &&
+        !GetFlag(FLAG_SAW_POWER_BOND) && !FindSaveDay(SaveData.week_day, 2) &&
+        !FindSaveDay(SaveData.week_day, 1) && Mod(Random() & 0xFFFF, 3) == 0)
         text = 561;
     if (text == 0) {
         if (SaveData.rank <= 2) text = 30;

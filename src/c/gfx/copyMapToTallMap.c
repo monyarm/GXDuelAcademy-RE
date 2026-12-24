@@ -2,7 +2,7 @@
 #include "structs/TextState.h"
 
 /* copies a screen map (size: height << 8 | width) into a BG of two maps on top of each other, from a row on */
-void F_080C9DA4(u16 row, u16 size, u16 *map, const u16 *cells, u8 palette) {
+void CopyMapToTallMap(u16 row, u16 size, u16 *map, const u16 *cells, u8 palette) {
     s32 width = (u8)size;
     s32 height = size >> 8;
     s32 i, j;

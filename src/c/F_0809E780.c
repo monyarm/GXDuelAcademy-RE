@@ -1,4 +1,5 @@
 #include "global.h"
+#include "flags.h"
 #include "structs/RoomDialog.h"
 #include "structs/RoomState.h"
 #include "structs/SaveData.h"
@@ -32,8 +33,8 @@ u32 F_0809E780(void) {
         case 3:
             SysState.step_1 = 14;
     }
-    if (GetFlag(178) == 1) {
-        ClearFlag(178);
+    if (GetFlag(FLAG_MAP_EVENT_PENDING) == 1) {
+        ClearFlag(FLAG_MAP_EVENT_PENDING);
         SysState.step_1 = 14;
     }
     RoomState.unk_144 = 0xFFFF;

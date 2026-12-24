@@ -288,7 +288,7 @@ F_0808A4F8:
 .L_skip_2:
     ldr	r0, =Duelist
     mov	r8, r0
-    ldr	r6, =DUELIST_SIZE + Duelist_unk_8
+    ldr	r6, =DUELIST_SIZE + Duelist_total_damage
     add	r6, r8
     ldr	r0, [r6, #0]
     cmp	r0, #0
@@ -310,15 +310,15 @@ F_0808A4F8:
     movs	r0, #204
     add	r1, r7, #0
     add	r2, r5, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     ldr	r3, [r6, #0]
     movs	r0, #204
     add	r1, r7, #0
     movs	r2, #1
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r7, #16
 .L_skip_14:
-    ldr	r6, =DUELIST_SIZE + Duelist_unk_C
+    ldr	r6, =DUELIST_SIZE + Duelist_battle_damage
     add	r6, r8
     ldr	r0, [r6, #0]
     cmp	r0, #0
@@ -340,15 +340,15 @@ F_0808A4F8:
     movs	r0, #204
     add	r1, r7, #0
     add	r2, r5, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     ldr	r3, [r6, #0]
     movs	r0, #204
     add	r1, r7, #0
     movs	r2, #1
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r7, #16
 .L_skip_15:
-    ldr	r6, =DUELIST_SIZE + Duelist_unk_10
+    ldr	r6, =DUELIST_SIZE + Duelist_monsters_destroyed
     add	r6, r8
     ldrh	r0, [r6, #0]
     cmp	r0, #0
@@ -370,12 +370,12 @@ F_0808A4F8:
     movs	r0, #204
     add	r1, r7, #0
     add	r2, r5, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     ldrh	r3, [r6, #0]
     movs	r0, #204
     add	r1, r7, #0
     movs	r2, #1
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r7, #16
 .L_skip_16:
     ldr	r6, =0x00002B1A
@@ -400,12 +400,12 @@ F_0808A4F8:
     movs	r0, #204
     add	r1, r7, #0
     add	r2, r5, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     ldrh	r3, [r6, #0]
     movs	r0, #204
     add	r1, r7, #0
     movs	r2, #1
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r7, #16
 .L_skip_17:
     ldr	r1, =Duelist_unk_2AF0_0
@@ -569,7 +569,7 @@ F_0808A4F8:
     orr	r3, r0
     mov	r0, r8
     add	r1, r7, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     ldrb	r6, [r6, #0]
     lsr	r0, r6, #4
     ldrb	r5, [r5, #0]
@@ -580,7 +580,7 @@ F_0808A4F8:
     add	r1, r7, #0
     movs	r2, #1
     add	r3, r4, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r7, #16
 .L_skip_19:
     ldr	r1, =Duelist
@@ -742,7 +742,7 @@ F_0808A4F8:
     orr	r3, r0
     mov	r0, r8
     add	r1, r7, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     ldrb	r6, [r6, #0]
     lsr	r0, r6, #4
     ldrb	r5, [r5, #0]
@@ -753,7 +753,7 @@ F_0808A4F8:
     add	r1, r7, #0
     movs	r2, #2
     add	r3, r4, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r7, #16
 .L_skip_26:
     ldr	r1, =Duelist
@@ -900,13 +900,13 @@ F_0808A4F8:
     lsr	r3, r1, #5
     mov	r0, r8
     add	r1, r7, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     ldrb	r4, [r4, #0]
     lsr	r3, r4, #5
     mov	r0, r8
     add	r1, r7, #0
     movs	r2, #1
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r7, #16
 .L_skip_32:
     ldr	r1, =Duelist
@@ -1053,13 +1053,13 @@ F_0808A4F8:
     lsr	r3, r1, #5
     mov	r0, r8
     add	r1, r7, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     ldrb	r4, [r4, #0]
     lsr	r3, r4, #5
     mov	r0, r8
     add	r1, r7, #0
     movs	r2, #2
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r7, #16
 .L_skip_38:
     bl	F_080897FC

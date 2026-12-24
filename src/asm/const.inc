@@ -59,7 +59,7 @@
 .equ CurrentMusic, 0x0200A1C0   @ the MUSIC_ number playing, 0xFFFF for none (PlayMusic, StopMusic)
 .equ DebugMenu, 0x0200A200   @ the debug menu's choices (duelist, category)
 .equ DemoDuel, 0x0200A230   @ the scripted demo duel: the cut-in option it changes, put back at its end
-.equ StudentRankingScreen, 0x02019DB0   @ the ranking after the exams (F_080CA71C)
+.equ StudentRankingScreen, 0x02019DB0   @ the ranking after the exams (LoadStudentRanking)
 .equ AiState, 0x02019EF0   @ the AI's running plan: number, step, substep (F_08074A4C)
 .equ AiWork, 0x0201A550   @ the AI's lists: candidates, chosen materials
 .equ AiSavedDuelists, 0x0201A664   @ copy of both Duelists while the AI tries something out (RestoreDuelistsForAi puts it back)

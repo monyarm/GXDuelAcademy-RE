@@ -228,12 +228,12 @@ F_08097558:
     movs	r1, #1
     add	r2, r5, #0
     add	r3, r6, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     add	r0, r4, #0
     movs	r1, #1
     movs	r2, #15
     add	r3, r6, #0
-    bl	F_080E089C
+    bl	DrawSjisNumber
     b	.L_skip_13
     .ltorg
 .L_skip_14:
@@ -245,12 +245,12 @@ F_08097558:
     movs	r1, #1
     add	r2, r5, #0
     add	r3, r6, #0
-    bl	F_080E08DC
+    bl	DrawAsciiNumber
     add	r0, r4, #0
     movs	r1, #1
     movs	r2, #15
     add	r3, r6, #0
-    bl	F_080E08DC
+    bl	DrawAsciiNumber
 .L_skip_13:
     ldr	r0, =OBJ_VRAM + 0x2800
     movs	r1, #0

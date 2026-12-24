@@ -163,7 +163,7 @@ F_080CD2A4:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_7
-    bl	F_080BDA90
+    bl	RestockPacks
 .L_skip_7:
     ldr	r4, =SaveData
     ldr	r1, =WeekDay - SaveData
