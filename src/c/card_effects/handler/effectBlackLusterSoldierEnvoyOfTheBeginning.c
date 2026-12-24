@@ -8,6 +8,7 @@ s32 EffectBlackLusterSoldierEnvoyOfTheBeginning(struct CardEffectArgs *args) {
         BanishCard(args->player, args->targets[0], LOCATION_CARD(args->location).card);
     QueueActionParams(PLAYER_ACTION(args->player, ACTION_CLEAR_CARD_FLAG), args->location,
                       CARD_FLAG_ONCE_PER_TURN_EFFECT);
-    QueueActionParams(PLAYER_ACTION(args->player, ACTION_CLEAR_CARD_FLAG), args->location, CARD_FLAG_UNK_19);
+    QueueActionParams(PLAYER_ACTION(args->player, ACTION_CLEAR_CARD_FLAG), args->location,
+                      CARD_FLAG_ONCE_PER_TURN_EFFECT_2);
     return 0;
 }

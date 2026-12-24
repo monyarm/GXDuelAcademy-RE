@@ -26,6 +26,6 @@ s32 CanEquipUnionMonster(s32 player, s32 location, s32 target) {
         return 0;
     if ((LOCATION_CARD(target).zone & 127) != ZONE_MONSTER || !LOCATION_CARD(target).face_up) return 0;
     if (F_0806178C(target) != LOCATION_NONE || F_08011120(player) == -1) return 0;
-    if (!TestCardFlagAt(location, CARD_FLAG_UNK_19)) return 0;
+    if (!TestCardFlagAt(location, CARD_FLAG_ONCE_PER_TURN_EFFECT_2)) return 0;
     return 1;
 }

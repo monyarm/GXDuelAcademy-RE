@@ -1,6 +1,6 @@
-.file "_F_080DDDA0.S"
+.file "receiveLinkPackets.S"
 .thumb
-F_080DDDA0:
+ReceiveLinkPackets:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9

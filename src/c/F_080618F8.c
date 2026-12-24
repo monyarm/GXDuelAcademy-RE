@@ -13,6 +13,6 @@ s32 F_080618F8(s32 player, s32 location) {
     if (LOCATION_CARD(location).link_kind == 2 && (LOCATION_CARD(monster).zone & 127) == ZONE_MONSTER &&
         (LOCATION_CARD(location).zone & 127) == ZONE_SPELL_TRAP && LOCATION_CARD(monster).face_up &&
         CanPlayerSpecialSummon(player) && CountEmptyFieldSlots(player))
-        return TestCardFlagAt(location, CARD_FLAG_UNK_19);
+        return TestCardFlagAt(location, CARD_FLAG_ONCE_PER_TURN_EFFECT_2);
     return 0;
 }

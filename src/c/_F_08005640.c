@@ -20,7 +20,7 @@ void FastClearMemory(void *, s32);
 void LoadSavedDeck(void);
 void FillDecks(s32);
 void F_08010060(s32, s32);
-void F_08072944(s32);
+void BuildFittedDeck(s32);
 void F_0800557C(s32, const void *, u16);
 void F_08025664(s32);
 
@@ -70,7 +70,7 @@ s32 F_08005640(void) {
     }
     LoadSavedDeck();
     FillDecks(0);
-    F_08072944(SysState.unk_208_4);
+    BuildFittedDeck(SysState.unk_208_4);
     FillDecks(1);
     F_08010060(1, 8);
     switch (SysState.duel) { PRESET_DECK_CASES }

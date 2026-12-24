@@ -15,7 +15,7 @@ F_080DE47C:
 .L_skip:
     ldr	r4, =LinkState + LinkState_unk_436
     add	r0, r4, #0
-    bl	F_080DDEE0
+    bl	UpdateLink
     sub	r3, r4, #6
     movs	r2, #0
     strh	r2, [r3, #0]

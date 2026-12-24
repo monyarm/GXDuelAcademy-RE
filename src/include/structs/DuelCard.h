@@ -24,12 +24,13 @@ enum CardFlag
     CARD_FLAG_CANNOT_ATTACK =
         12,                /* set by MarkMonsterCannotAttack/F_0801CE1C, cleared by allow-attack cleanup */
     CARD_FLAG_UNK_13 = 13, /* attack-rule predicate CanMonsterAttack; cleared by MarkMonsterCanAttack */
-    CARD_FLAG_ONCE_PER_TURN_EFFECT =
-        14, /* ConditionOncePerTurn; set by F_0801D32C lists, cleared by action 60 */
+    CARD_FLAG_ONCE_PER_TURN_EFFECT = 14, /* still to be used this turn (ResetOncePerTurnFlags) */
     CARD_FLAG_SPECIAL_SUMMON_BIT_3 = 15, /* action-71 special-summon param bit 3 */
     CARD_FLAG_SPECIAL_SUMMON_BIT_4 = 16, /* action-71 special-summon param bit 4 */
-    CARD_FLAG_UNK_19 = 19,               /* per-turn marker set by F_0801D32C; ConditionTurnFaceDown */
-    CARD_FLAG_UNK_21 = 21,               /* tested by F_08065BF8; cleared by leave-field cleanup */
+    /* the same for flipping itself face-down, a Union Monster's equipping, and a second effect
+       (Black Luster Soldier - Envoy of the Beginning, Element Dragon) */
+    CARD_FLAG_ONCE_PER_TURN_EFFECT_2 = 19,
+    CARD_FLAG_UNK_21 = 21, /* tested by F_08065BF8; cleared by leave-field cleanup */
     CARD_FLAG_UNK_22 = 22, /* cleared for all monsters in battle action 94 (InitializeBattleAttackFlags) */
     CARD_FLAG_UNK_24 = 24, /* F_0801D7DC turns flag 24 into flag 25 at end phase */
     CARD_FLAG_UNK_25 = 25, /* set from flag 24 at end phase; cleared by F_0801D7DC */

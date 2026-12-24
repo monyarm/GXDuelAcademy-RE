@@ -17,7 +17,7 @@ F_08005CEC:
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #22
     lsr	r0, r0, #26
-    bl	F_08072944
+    bl	BuildFittedDeck
     movs	r0, #1
     bl	FillDecks
     movs	r0, #1

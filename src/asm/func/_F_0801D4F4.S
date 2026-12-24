@@ -84,7 +84,7 @@ F_0801D4F4:
     movs	r1, #10
     bl	ClearCardFlagAt
     add	r0, r4, #0
-    bl	F_0801D32C
+    bl	ResetOncePerTurnFlags
 .L_skip_2:
     add	r5, #1
     sub	r6, #1
@@ -124,7 +124,7 @@ F_0801D4F4:
     bl	SetCardFlagAt
 .L_skip_4:
     add	r0, r4, #0
-    bl	F_0801D32C
+    bl	ResetOncePerTurnFlags
 .L_skip_3:
     add	r5, #1
     add	r6, #1
@@ -156,7 +156,7 @@ F_0801D4F4:
     cmp	r0, #255
     beq	.L_skip_6
     str	r3, [sp, #4]
-    bl	F_0801D32C
+    bl	ResetOncePerTurnFlags
     ldr	r3, [sp, #4]
 .L_skip_6:
     add	r6, #1
@@ -202,7 +202,7 @@ F_0801D4F4:
     beq	.L_skip_8
     str	r2, [sp, #0]
     str	r3, [sp, #4]
-    bl	F_0801D32C
+    bl	ResetOncePerTurnFlags
     ldr	r3, [sp, #4]
     ldr	r2, [sp, #0]
 .L_skip_8:
@@ -246,7 +246,7 @@ F_0801D4F4:
     cmp	r0, #255
     beq	.L_skip_10
     str	r3, [sp, #4]
-    bl	F_0801D32C
+    bl	ResetOncePerTurnFlags
     ldr	r3, [sp, #4]
 .L_skip_10:
     add	r6, #1
@@ -285,7 +285,7 @@ F_0801D4F4:
     cmp	r0, #255
     beq	.L_skip_12
     str	r3, [sp, #4]
-    bl	F_0801D32C
+    bl	ResetOncePerTurnFlags
     ldr	r3, [sp, #4]
 .L_skip_12:
     add	r6, #1

@@ -11,7 +11,7 @@ void DrawQuestionTitleBar(s32 x);
 
 void F_0809B910(void) {
     s32 x = 0;
-    u32 palette = LinkState.unk_42C_2 == 0 ? 4 : 6;
+    u32 palette = LinkState.sio.multi.is_child == 0 ? 4 : 6;
 
     if (DuelSettings.step > 1) {
         x = DuelSettings.timer << (SAVE_ANIMATION_SPEED + 1);

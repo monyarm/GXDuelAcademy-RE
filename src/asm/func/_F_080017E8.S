@@ -66,7 +66,7 @@ F_080017E8:
 .L_skip_6:
     ldrh	r1, [r7, #0]
     add	r0, r4, #0
-    bl	F_08001B44
+    bl	LoadLayerBody
     b	.L_skip_9
 .L_skip_4:
     ldrh	r1, [r7, #0]

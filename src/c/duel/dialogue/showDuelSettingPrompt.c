@@ -18,8 +18,8 @@ u16 ShowDuelSettingPrompt(void) {
                 F_0809BBD4(str_transmitting, NULL, NULL);
                 break;
             case 5:
-                F_0809BBD4(!LinkState.unk_42C_2 ? str_duel_type : str_opponent_is_processing, str_single,
-                           str_match);
+                F_0809BBD4(!LinkState.sio.multi.is_child ? str_duel_type : str_opponent_is_processing,
+                           str_single, str_match);
                 break;
             case 8:
                 F_0809BBD4(str_opponent_is_processing, str_heads, str_tails);

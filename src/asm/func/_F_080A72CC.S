@@ -54,7 +54,7 @@ F_080A72CC:
     cmp	r0, #0
     bne	.L_skip_27
     bl	WriteExamQuestion
-    bl	F_080A4D14
+    bl	DrawExamQuestion
     bl	F_080A4E40
     strh	r7, [r5, #10]
     movs	r0, #3

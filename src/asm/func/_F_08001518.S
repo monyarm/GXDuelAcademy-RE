@@ -75,7 +75,7 @@ F_08001518:
     mov	r0, r8
     add	r1, r6, #0
     ldr	r3, [sp, #48]
-    bl	F_08001B44
+    bl	LoadLayerBody
     b	.L_skip_9
 .L_skip_4:
     ldr	r2, [sp, #48]

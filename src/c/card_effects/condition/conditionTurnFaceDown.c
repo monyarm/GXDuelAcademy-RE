@@ -10,6 +10,6 @@ s32 ConditionTurnFaceDown(struct CardEffectArgs *args, u32 a1) {
     phase = DUEL_FIELD->select.phase;
     if (phase != PHASE_MAIN_1 && phase != PHASE_MAIN_2) return 0;
     if (!LOCATION_CARD(args->location).face_up) return 0;
-    if (!(u16)TestCardFlagAt(args->location, CARD_FLAG_UNK_19)) return 0;
+    if (!(u16)TestCardFlagAt(args->location, CARD_FLAG_ONCE_PER_TURN_EFFECT_2)) return 0;
     return (u16)ConditionFaceUpMonster(args, a1);
 }

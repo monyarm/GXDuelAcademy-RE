@@ -15,7 +15,7 @@ F_080DE098:
     movs	r1, #0
     str	r1, [sp, #68]
     mov	r0, sp
-    bl	F_080DDEE0
+    bl	UpdateLink
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     str	r0, [sp, #56]
@@ -415,7 +415,7 @@ F_080DE098:
     ldrh	r0, [r0, #0]
     movs	r7, #0
     mov	r0, sp
-    bl	F_080DDEE0
+    bl	UpdateLink
     lsl	r0, r0, #16
     movs	r1, #240
     lsl	r1, r1, #12

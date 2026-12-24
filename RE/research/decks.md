@@ -28,13 +28,13 @@ The actual named character decks.
   (unverified).
 
 ### Story decks as source (`tools/gxda/story_decks.py`)
-- The table is indexed by the character id (`F_08072944`): 36 rows of
+- The table is indexed by the character id (`BuildFittedDeck`): 36 rows of
   `{ptr, count, 0}` from `0x17E1294` (row 0, no deck) to `0x17E1444`, right
   after the lists, which lie in table order. Sheppard, the Pharaoh and the
   Proctor are rows 31, 34 and 35. A character's file is named after them
   (`slug` or `en` in `characters.json`; the second Blair is `blair_1`), a
   character without a file has an empty deck.
-- This is only the base deck: `F_08072944` adds cards that counter the
+- This is only the base deck: `BuildFittedDeck` adds cards that counter the
   player's deck, staples, and random monsters near the player's ATK/DEF.
 - Preset decks (`0x17D7CEC..0x17D8054`: ojama, yugi, damon_draw,
   torrey_occult) replace it in four duels (`F_08005640`); `"deck"` in

@@ -1,6 +1,21 @@
 #ifndef LINK_STATE_H
 #define LINK_STATE_H
 
+/* REG_SIOCNT in multi-player mode */
+struct SioMulti
+{
+    u8 baud:2;
+    u8 is_child:1;
+    u8 connected:1; /* every GBA is ready */
+    u8 id:2;
+    u8 error:1;
+    u8 busy:1;
+    u8 unk_1_0:6;
+    u8 irq:1;
+    u8 unk_1_7:1;
+    u8 data[2]; /* REG_SIODATA8 */
+};
+
 /* the state of the link cable code (0x080DDxxx..0x080DExxx) */
 struct LinkState
 {
@@ -56,9 +71,11 @@ struct LinkState
     s32 unk_41C;
     u8 unk_420[8];
     u32 unk_428;
-    u8 unk_42C_0:2;
-    u8 unk_42C_2:1;
-    u32 unk_42C_3:29;
+    union
+    {
+        u32 word;
+        struct SioMulti multi;
+    } sio; /* as it was read last */
     u8 unk_430[2];
     u16 unk_432_0:1;
     u16 unk_432_1:15;
