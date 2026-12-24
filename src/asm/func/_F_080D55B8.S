@@ -155,7 +155,7 @@ F_080D55B8:
     ldrh	r4, [r4, #0]
     lsl	r0, r4, #20
     lsr	r0, r0, #20
-    bl	F_080D5068
+    bl	DrawCountOfRow
     add	r0, r5, #0
     bl	CardDisplayRenderer
 .L_skip_4:

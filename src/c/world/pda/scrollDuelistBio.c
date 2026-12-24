@@ -8,7 +8,7 @@ void DrawBioProgress(u16, u16);
 void DrawRecordRowPattern(u32);
 void UpdateLayers(void);
 void ScrollMailTextDown(void);
-void F_080C2160(u32, u32);
+void SetPdaRowWindow(u32, u32);
 void F_080C22B8(u16);
 
 /* twice as fast while A is held; 1 at its end or when R is pressed */
@@ -33,7 +33,7 @@ u32 ScrollDuelistBio(void) {
     }
     DrawBioProgress(PdaScreen.substep / 6u, (PdaRecordScreen.text_height >> 1) * 8);
     if (row > 6) row = 6;
-    F_080C2160(PdaScreen.substep / 6u & 7, row);
+    SetPdaRowWindow(PdaScreen.substep / 6u & 7, row);
     DrawRecordRowPattern(row);
     UpdateLayers();
     frame = SysState.vblank_count & 255;

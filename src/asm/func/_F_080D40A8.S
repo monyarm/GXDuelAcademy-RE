@@ -326,7 +326,7 @@ F_080D40A8:
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #20
     lsr	r0, r0, #20
-    bl	F_080D5068
+    bl	DrawCountOfRow
     bl	DarkenOtherRows
     ldr	r0, [r4, #0]
     ldr	r1, .L_pool_37

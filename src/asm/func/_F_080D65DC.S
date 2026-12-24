@@ -12,7 +12,7 @@ F_080D65DC:
     ldr	r0, =VRAM + 0x4040
     mov	r9, r0
     mov	r0, r8
-    bl	F_080DD78C
+    bl	GetCardFrameScene
     add	r2, r0, #0
     ldrb	r1, [r2, #0]
     lsl	r0, r1, #1

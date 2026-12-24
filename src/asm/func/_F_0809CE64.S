@@ -12,7 +12,7 @@ F_0809CE64:
     str	r2, [sp, #8]
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    bl	F_080DD78C
+    bl	GetCardFrameScene
     ldrh	r2, [r0, #0]
     lsl	r1, r2, #1
     add	r2, r1, #0

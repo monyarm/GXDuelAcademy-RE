@@ -23,7 +23,7 @@ s32 F_080DB6C0(void) {
             ObjAnimeUpdate((u32)&EndingScreen + 88);
             v1 = p0[4];
             p0[4] = v1 + 1;
-            F_080DB4B0((u32)(v1 + 1 << 24) >> 25);
+            DrawWingedKuribohCircle((u32)(v1 + 1 << 24) >> 25);
             if (p0[4] > 47) REG_BLDY = p0[4] - 48;
             if (p0[4] > 63) p0[3] = p0[3] + 1;
             return 0;

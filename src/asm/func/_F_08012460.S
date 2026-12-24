@@ -306,7 +306,7 @@ F_08012460:
 .L_skip_14:
     add	r0, r7, #0
     movs	r1, #3
-    bl	F_0801240C
+    bl	MonsterHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_15
@@ -1148,7 +1148,7 @@ F_08012460:
 .L_skip_81:
     add	r0, r7, #0
     movs	r1, #3
-    bl	F_0801240C
+    bl	MonsterHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_82
@@ -1237,7 +1237,7 @@ F_08012460:
 .L_skip_97:
     add	r0, r7, #0
     movs	r1, #5
-    bl	F_0801240C
+    bl	MonsterHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_98
@@ -1617,7 +1617,7 @@ F_08012460:
 .L_skip_164:
     add	r0, r7, #0
     movs	r1, #2
-    bl	F_0801240C
+    bl	MonsterHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_165
@@ -1700,7 +1700,7 @@ F_08012460:
 .L_skip_175:
     add	r0, r7, #0
     movs	r1, #1
-    bl	F_0801240C
+    bl	MonsterHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_176
@@ -2100,7 +2100,7 @@ F_08012460:
 .L_skip_231:
     add	r0, r7, #0
     movs	r1, #4
-    bl	F_0801240C
+    bl	MonsterHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_232
@@ -2138,7 +2138,7 @@ F_08012460:
 .L_skip_236:
     add	r0, r7, #0
     movs	r1, #1
-    bl	F_0801240C
+    bl	MonsterHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_237
@@ -2193,7 +2193,7 @@ F_08012460:
 .L_skip_244:
     add	r0, r7, #0
     movs	r1, #4
-    bl	F_0801240C
+    bl	MonsterHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_245
@@ -2219,7 +2219,7 @@ F_08012460:
 .L_skip_247:
     add	r0, r7, #0
     movs	r1, #6
-    bl	F_0801240C
+    bl	MonsterHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_248
@@ -6114,7 +6114,7 @@ F_08012460:
 .L_skip_558:
     add	r0, r7, #0
     movs	r1, #1
-    bl	F_0801240C
+    bl	MonsterHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_559
@@ -6153,7 +6153,7 @@ F_08012460:
 .L_skip_559:
     add	r0, r7, #0
     movs	r1, #2
-    bl	F_0801240C
+    bl	MonsterHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_560
@@ -6192,7 +6192,7 @@ F_08012460:
 .L_skip_560:
     add	r0, r7, #0
     movs	r1, #3
-    bl	F_0801240C
+    bl	MonsterHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_561
@@ -6248,7 +6248,7 @@ F_08012460:
 .L_skip_561:
     add	r0, r7, #0
     movs	r1, #4
-    bl	F_0801240C
+    bl	MonsterHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_562
@@ -6287,7 +6287,7 @@ F_08012460:
 .L_skip_562:
     add	r0, r7, #0
     movs	r1, #5
-    bl	F_0801240C
+    bl	MonsterHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_563
@@ -6326,7 +6326,7 @@ F_08012460:
 .L_skip_563:
     add	r0, r7, #0
     movs	r1, #6
-    bl	F_0801240C
+    bl	MonsterHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_564
@@ -6506,7 +6506,7 @@ F_08012460:
 .L_skip_577:
     add	r0, r7, #0
     movs	r1, #5
-    bl	F_0801240C
+    bl	MonsterHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_578
@@ -6526,7 +6526,7 @@ F_08012460:
 .L_skip_579:
     add	r0, r7, #0
     movs	r1, #3
-    bl	F_0801240C
+    bl	MonsterHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_580
@@ -6546,7 +6546,7 @@ F_08012460:
 .L_skip_581:
     add	r0, r7, #0
     movs	r1, #4
-    bl	F_0801240C
+    bl	MonsterHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_588
@@ -6563,7 +6563,7 @@ F_08012460:
 .L_skip_582:
     add	r0, r7, #0
     movs	r1, #6
-    bl	F_0801240C
+    bl	MonsterHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_588
@@ -6580,7 +6580,7 @@ F_08012460:
 .L_skip_583:
     add	r0, r7, #0
     movs	r1, #1
-    bl	F_0801240C
+    bl	MonsterHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_588
@@ -6597,7 +6597,7 @@ F_08012460:
 .L_skip_584:
     add	r0, r7, #0
     movs	r1, #2
-    bl	F_0801240C
+    bl	MonsterHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_588
@@ -6614,7 +6614,7 @@ F_08012460:
 .L_skip_585:
     add	r0, r7, #0
     movs	r1, #3
-    bl	F_0801240C
+    bl	MonsterHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_588

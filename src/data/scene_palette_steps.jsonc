@@ -7,7 +7,7 @@
   // first 8 at once.  Steps 8-23: reader not traced.
   "destiny_board_palette_steps": {"at": "0x11D79B4", "count": 24, "per_file": 8,
     "scenes": {"sprites/destiny_board": "all"}},
-  // Card frame colors: F_080DD78C picks the frame scene (spells/traps vs
+  // Card frame colors: GetCardFrameScene picks the frame scene (spells/traps vs
   // monsters), F_080DD7C4 the palette by card type, loaded into the frame's
   // BG bank (_F_080D65DC bank 4, _F_08002E18, _F_0808F654, _F_08090BF4,
   // _F_0809CE64); the token palette is loaded directly by _F_0808F654.

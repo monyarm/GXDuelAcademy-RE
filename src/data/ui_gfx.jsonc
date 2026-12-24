@@ -226,7 +226,7 @@
   "complete_new": {"run": "slot_blink", "dir": "ui/pack", "tiles": "0x15350CC", "size": "0x1e0", "width": 5, "palettes": "0x15352AC"},
   // Password screen OBJ palettes (0x1539754, _F_080D6404 / _F_080D62A0), all
   // drawn on this sheet: glow_0-7 cycle in bank 4 (cursor tiles 70-71, the
-  // label from D_097F3838, tile 64, the bank-4 swirl copy; glow_0 also stays
+  // label from password_error_tiles, tile 64, the bank-4 swirl copy; glow_0 also stays
   // in bank 3 for the 3-frame cursor tiles 70/72/74 and tile 20, _F_080D7284),
   // entered = banks 6-7 (entered characters; bank 7 = the one at the cursor,
   // _F_080D6ACC / _F_080D6B68), empty_slot = bank 5 (tile 0 of empty slots);
@@ -236,7 +236,7 @@
     "names": ["main", "glow_0", "glow_1", "glow_2", "glow_3", "glow_4", "glow_5", "glow_6", "glow_7", "entered", "unread_9", "unread_10", "empty_slot", "unread_12", "unread_13"],
     // tiles drawn with each palette (OBJ VRAM 2D, the sheet at tile 128):
     // glow: the 8x8 arrows (tiles 70-71, DrawPasswordArrows), the "-ERROR-" label
-    // letters E R - 0 (_F_080D6BA8, D_097F3838) and the 32x32 orb
+    // letters E R - 0 (DrawPasswordError, password_error_tiles) and the 32x32 orb
     // (_F_080D6C5C, also with glow_0 in bank 3); entered: the digits 0-9;
     // empty_slot: the 0 glyph (_F_080D6ACC)
     "palette_tiles": {"glow_*": [[6, 2, 2, 1], [0, 0, 2, 2], [0, 2, 6, 2], [20, 0, 4, 4]],

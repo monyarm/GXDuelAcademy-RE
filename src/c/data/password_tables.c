@@ -33,8 +33,8 @@ const u16 D_097F3818[][2] = {
     {RGB(0, 23, 23), RGB(0, 11, 11)},  {RGB(0, 19, 19), RGB(0, 7, 7)},
 };
 
-/* tiles of 7 OBJs side by side, less 128 (F_080D6BA8) */
-const u16 D_097F3838[] = {68, 64, 66, 66, 0, 66, 68, 0};
+/* tiles of 7 OBJs side by side, less 128 (DrawPasswordError) */
+const u16 password_error_tiles[] = {68, 64, 66, 66, 0, 66, 68, 0};
 
 /* PulseChosenPalette */
 const u16 D_097F3848[] = {

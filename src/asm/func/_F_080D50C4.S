@@ -63,7 +63,7 @@ F_080D50C4:
     ldrh	r5, [r5, #0]
     lsl	r0, r5, #20
     lsr	r0, r0, #20
-    bl	F_080D5068
+    bl	DrawCountOfRow
     add	r0, r4, #0
     bl	CardDisplayRenderer
     bl	DarkenOtherRows

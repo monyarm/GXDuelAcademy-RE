@@ -8,8 +8,8 @@ void DrawPasswordArrows(void);
 void F_080D6C5C(u32);
 void DrawEnteredPassword(u32);
 void DrawPasswordBox(u32, u32);
-void F_080D6C84(void);
-void F_080D6BA8(void);
+void DrawPasswordArrow(void);
+void DrawPasswordError(void);
 
 void DrawPasswordScreen(void) {
     if (PASSWORD_SCREEN->unk_10_7) DrawPrice(SaveData.duel_points);
@@ -30,10 +30,10 @@ void DrawPasswordScreen(void) {
             DrawPasswordBox(0, 0);
         case 3:
             DrawEnteredPassword(6);
-            F_080D6C84();
+            DrawPasswordArrow();
             break;
         case 5:
-            F_080D6BA8();
+            DrawPasswordError();
             break;
     }
     F_080D6C5C(3);

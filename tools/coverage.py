@@ -398,6 +398,25 @@ NAME_ROWS = (('functions', 'Function names', 'F_<ADDR>'), ('ram', 'RAM names', '
              ('locals', 'C locals', 'v<N>/p<N>/temp_/var_'))
 
 
+# how much each metric counts in the total (percent): the code in C most, then what the ROM's bytes
+# are and what things are called, the names with the widest use first
+WEIGHTS = {'bytes_in_c': 40, 'functions_in_c': 10, 'decoded': 10, 'not_raw': 5, 'literals': 10,
+           'functions': 10, 'fields': 6, 'args': 4, 'ram': 3, 'locals': 2}
+
+
+def total(rep: dict, lit: dict) -> float:
+    """The weighted percentage of all metrics; finished ones count as 100, so finishing one never
+    lowers it.  Not in it: the address literals (part of the literals) and the raw addresses in C
+    (no total to compare with)."""
+    k = rep['code']['kinds']
+    rom = rep['rom_size']
+    shares = {'bytes_in_c': (k['c'][1], k['c'][1] + k['asm'][1]), 'functions_in_c': (k['c'][0], k['c'][0] + k['asm'][0]),
+              'decoded': (rep['decoded'], rom), 'not_raw': (rom - rep['raw_data']['bytes'], rom),
+              'literals': (lit['named'], lit['literals']), **rep['names']}
+    return 100 * sum(WEIGHTS[m] * (done / all_ if all_ else 1) for m, (done, all_) in shares.items()) \
+        / sum(WEIGHTS[m] for m in shares)
+
+
 def report(rep: dict, lit: dict, limit: int, largest: bool = True) -> str:
     """One row per unfinished metric, then the `limit` largest undecoded regions.  `largest`
     adds the rows listing the largest items left, which change with almost every commit."""
@@ -442,6 +461,8 @@ def report(rep: dict, lit: dict, limit: int, largest: bool = True) -> str:
     for key, label, rest in NAME_ROWS:
         if key in rep['names']:
             share(label, *rep['names'][key], f' named, rest {rest}')
+    if code:
+        row('Total', f'{total(rep, lit):.3f}% (weighted: WEIGHTS in tools/coverage.py)')
     if limit:
         out += ['', f'Undecoded regions ({"all" if limit == len(rep["regions"]) else f"top {limit}"}, '
                 'largest first):',

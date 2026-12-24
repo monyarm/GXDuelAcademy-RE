@@ -506,13 +506,17 @@ class TestCoverage(unittest.TestCase):
         merged = cov.merge_intervals([(10, 20), (15, 30), (5, 8), (100, 110)])
         self.assertEqual(merged, [[5, 8], [10, 30], [100, 110]])
 
+    def test_weights_add_up(self):
+        self.assertEqual(sum(self._load().WEIGHTS.values()), 100)
+
     def test_report_leaves_out_finished_metrics(self):
         cov = self._load()
         lit = {'literals': 4, 'named': 4, 'placeholder': 0, 'address_literals': 2, 'address_named': 2}
         rep = {'rom_size': 100, 'undecoded': 0, 'decoded': 100, 'regions': [], 'raw_data': {'bytes': 0, 'largest': []},
                'code': {'kinds': {'c': [3, 30], 'asm': [0, 0]}, 'largest_asm': [], 'missing': []},
                'c_addresses': (0, 0), 'names': {'ram': [5, 5], 'args': [1, 2]}}
-        self.assertEqual(cov.report(rep, lit, 0), 'C arguments    : 1/2 (50.000%) named, rest a<N>/arg<N>\n')
+        self.assertEqual(cov.report(rep, lit, 0), 'C arguments    : 1/2 (50.000%) named, rest a<N>/arg<N>\n'
+                         'Total          : 97.561% (weighted: WEIGHTS in tools/coverage.py)\n')
         rep.update(undecoded=10, decoded=90, regions=[(10, 0, 10)], raw_data={'bytes': 2, 'largest': [('table', 2)]})
         text = cov.report(rep, lit, 1)
         for part in ('ROM size', 'Decoded bytes  : 90/100', "Incbin'd       : 10 bytes", 'Raw data       : 2', 'table 2',
