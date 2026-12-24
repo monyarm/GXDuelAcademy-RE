@@ -28,7 +28,7 @@ F_080808F0:
     b	.L_skip_4
 .L_skip_3:
     add	r0, r3, #0
-    bl	F_08090860
+    bl	LoadArrivingCardAnimation
     lsl	r0, r4, #7
     orr	r0, r6
     lsl	r1, r7, #8

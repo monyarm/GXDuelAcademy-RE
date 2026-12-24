@@ -19,17 +19,18 @@ struct TextState
     u8 tiles_8bpp:1; /* copied to VRAM as 256-color tiles */
     u8 wrap:1;       /* break lines at wrap_width */
     u8 clip:1;       /* stop at wrap_height */
-    u8 unk_10_2:6;
+    u8 copying:1;    /* the canvas is being copied to tiles, a row of tiles at a time */
+    u8 unk_10_3:5;
     u8 unk_11[3];
-    u32 unk_14;
-    u32 unk_18;
-    u32 unk_1C;
-    u16 unk_20;
-    u16 unk_22;
-    u16 unk_24;
-    u16 unk_26;
-    u16 unk_28;
-    u16 unk_2A;
+    u16 *copy_row_out; /* where the row of tiles in work starts */
+    u16 *copy_out;
+    u8 *copy_in;
+    u16 copy_background;
+    u16 copy_stride; /* tiles from a row to the next at the target */
+    u16 copy_row;
+    u16 copy_column;
+    u16 copy_halfword; /* 0..15, in the tile */
+    u16 copy_tile;
     u8 pixels_4bpp:1; /* the canvas holds 4-bit tiles, in the first half of each 64 bytes */
     u8 unk_2C_1:7;
     u8 unk_2D[2];

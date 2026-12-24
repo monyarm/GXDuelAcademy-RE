@@ -106,10 +106,10 @@
     "54": {"name": "sound", "params": ["sound"], "note": "sound effect sfx_NN (id from the table at 0x5EF5F4)"},
     "56": {"name": "graduation", "note": "after the \"engraved forever\" speech"},
     "57": {"name": "ask_name", "params": ["script"], "note": "name entry that can be left with B; goto if a name was entered"},
-    "58": {"name": "if_gift_card", "params": ["script"], "note": "goto if there is a Level 4+ monster outside the deck (F_080ABBF8)"},
+    "58": {"name": "if_gift_card", "params": ["script"], "note": "goto if there is a Level 4+ monster outside the deck (CountUnusedCards)"},
     "59": {"name": "pick_gift_card", "note": "\"Select 1 Level 4-or-above Monster Card to give as a present\""},
     "60": {"name": "add_counter", "params": ["num", "num"], "note": "bit 15 adds, else subtracts"},
-    "61": {"name": "if_spare_card", "params": ["script", "script"], "note": "goto the first if there is any card outside the deck (F_080ABBF8), else the second"}
+    "61": {"name": "if_spare_card", "params": ["script", "script"], "note": "goto the first if there is any card outside the deck (CountUnusedCards), else the second"}
   },
   "immediate": {
     "1": {"name": "npc", "params": [{"pack": [["int", 14, 2, 1], ["position", 8, 6], ["character", 0, 8]]}, {"pack": [["int", 8, 8], ["int", 0, 8, 1]]}],

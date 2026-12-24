@@ -1,6 +1,6 @@
-.file "_F_0807BABC.S"
+.file "showCardArriveLayout1.S"
 .thumb
-F_0807BABC:
+ShowCardArriveLayout1:
     push	{r4, r5, lr}
     lsl	r0, r0, #16
     lsr	r4, r0, #16
@@ -22,7 +22,7 @@ F_0807BABC:
     .ltorg
 .L_skip:
     add	r0, r4, #0
-    bl	F_08090860
+    bl	LoadArrivingCardAnimation
     b	.L_skip_3
 .L_skip_2:
     lsl	r0, r2, #7

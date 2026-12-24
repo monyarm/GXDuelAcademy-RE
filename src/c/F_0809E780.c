@@ -1,0 +1,45 @@
+#include "global.h"
+#include "structs/RoomDialog.h"
+#include "structs/RoomState.h"
+#include "structs/SaveData.h"
+#include "structs/SysState.h"
+
+void F_0809C854(u32 room, u32 period);
+void F_0809C9A8(s32 set);
+void F_0809C9FC(u32 size, u32 a1);
+void DrawLocationBanner(void);
+void F_0809CBF4(void);
+void DrawPeriodIcon(void);
+u16 GetFlag(u32 flag);
+void ClearFlag(u32 flag);
+u16 F_080CDB68(u16 *);
+
+/* loads the room's window and banner, then goes to the step that follows an event */
+u32 F_0809E780(void) {
+    u32 step;
+
+    F_0809C854(SaveData.room, SaveData.period);
+    RoomState.unk_154_3 = 0;
+    F_0809C9A8(0);
+    if (RoomDialog.open) F_0809C9FC(0x9001E, 0);
+    DrawLocationBanner();
+    F_0809CBF4();
+    DrawPeriodIcon();
+    RoomState.wait_frames = 30;
+    switch (SysState.unk_222_1) {
+        case 2:
+            SysState.step_1 = 13;
+        case 3:
+            SysState.step_1 = 14;
+    }
+    if (GetFlag(178) == 1) {
+        ClearFlag(178);
+        SysState.step_1 = 14;
+    }
+    RoomState.unk_144 = 0xFFFF;
+    if (SaveData.week_day > 7 && (step = SysState.step_1) == 1)
+        RoomState.unk_14A = F_080CDB68(&RoomState.unk_14C);
+    else RoomState.unk_14A = 0;
+    SysState.unk_222_1 = 1;
+    return 1;
+}

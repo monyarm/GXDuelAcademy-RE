@@ -280,7 +280,7 @@ F_0807B3B4:
     add	r0, r5, #0
     ldrb	r1, [r6, #4]
     and	r0, r1
-    bl	ShowCardLeave
+    bl	ShowCardLeaveLayout1
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_25

@@ -12,7 +12,7 @@ s32 F_080C27A8(void) {
     if (FIELD(p0[v1], 0, 2) == 0) {
         DrawBioProgress(1, 1);
         F_080C20DC(6);
-        F_08001E28();
+        UpdateLayers();
         v1 = 0;
     } else {
         PlaySfx(SOUND_CANCEL);

@@ -1,6 +1,6 @@
-.file "_F_080DF814.S"
+.file "drawGlyphRowShadow8.S"
 .thumb
-F_080DF814:
+DrawGlyphRowShadow8:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -9,8 +9,8 @@ F_080DF814:
     sub	sp, #32
     str	r1, [sp, #4]
     str	r2, [sp, #8]
-    lsl	r0, r0, #16
-    lsr	r0, r0, #16
+    lsl	r0, r0, #24
+    lsr	r0, r0, #24
     str	r0, [sp, #0]
     lsl	r3, r3, #24
     lsr	r3, r3, #24
@@ -27,22 +27,21 @@ F_080DF814:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    movs	r7, #0
+    movs	r7, #7
     mov	sl, r2
     movs	r1, #1
     mov	r9, r1
     ldr	r2, [sp, #8]
-    add	r2, #1
+    add	r2, #8
     mov	r8, r2
     ldr	r4, [sp, #4]
-    add	r4, #1
+    add	r4, #8
     mov	ip, r4
     movs	r0, #15
     and	r3, r0
     str	r3, [sp, #20]
 .L_loop:
     movs	r0, #128
-    lsl	r0, r0, #8
     asr	r0, r7
     ldr	r1, [sp, #0]
     and	r0, r1
@@ -134,36 +133,36 @@ F_080DF814:
     strb	r2, [r6, #0]
 .L_skip_2:
     movs	r2, #1
+    neg	r2, r2
     add	r8, r2
     add	ip, r2
-    add	r7, #1
-    cmp	r7, #15
-    ble	.L_loop
+    sub	r7, #1
+    cmp	r7, #0
+    bge	.L_loop
     b	.L_skip_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    movs	r7, #0
+    movs	r7, #7
     add	r6, r2, #0
     movs	r4, #7
     mov	r8, r4
     ldr	r0, [sp, #8]
     add	r0, #1
     add	r1, r0, #0
-    and	r1, r4
+    and	r1, r7
     lsl	r1, r1, #3
     mov	ip, r1
     asr	r0, r0, #3
     mov	sl, r0
     ldr	r0, [sp, #8]
-    and	r0, r4
+    and	r0, r7
     lsl	r0, r0, #3
     mov	r9, r0
     ldr	r5, [sp, #4]
-    add	r5, #1
+    add	r5, #8
 .L_loop_2:
     movs	r0, #128
-    lsl	r0, r0, #8
     asr	r0, r7
     ldr	r1, [sp, #0]
     and	r0, r1
@@ -210,10 +209,10 @@ F_080DF814:
     ldrb	r1, [r1, #12]
     strb	r1, [r4, #0]
 .L_skip_4:
-    add	r5, #1
-    add	r7, #1
-    cmp	r7, #15
-    ble	.L_loop_2
+    sub	r5, #1
+    sub	r7, #1
+    cmp	r7, #0
+    bge	.L_loop_2
 .L_skip_3:
     add	sp, #32
     pop	{r3, r4, r5}
@@ -223,4 +222,3 @@ F_080DF814:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary

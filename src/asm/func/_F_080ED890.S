@@ -216,7 +216,7 @@ F_080ED890:
     beq	.L_skip_8
     add	r0, r4, #0
     add	r1, r7, #0
-    bl	F_080EC910
+    bl	LoadMapMenuEntry
     ldr	r0, =SaveData
     lsl	r1, r5, #2
     add	r1, r1, r0

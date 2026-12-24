@@ -22,7 +22,7 @@ s32 Mod(s32 num, s32 den);
 
 /* swi 0x0D (GetBiosChecksum), then (checksum - 0xBAAE187F) & 1: 0 on a GBA BIOS
    (0xBAAE187F), 1 on a DS/3DS in GBA mode (0xBAAE1880, GBATEK). */
-u32 IsRunningOnDs(void);
+u16 IsRunningOnDs(void);
 
 /* IME = 0, the byte at 0x03007FFA = 0 (restart from ROM), sp = 0x03007F00, then
    swi 0x01 (RegisterRamReset(flags)) and swi 0x00 (SoftReset).  Does not return; the

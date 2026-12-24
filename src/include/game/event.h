@@ -13,7 +13,7 @@ u16 GetFlag(u16 flag);
     RoomState.script_jumped = 1
 
 /* how many cards pass a filter of the card list */
-s32 F_080ABBF8(u32, u32, u32, u32, u32);
+s32 CountUnusedCards(u32, u32, u32, u32, u32);
 
 /* the goto command has three copies */
 #define DEFINE_EVENT_GOTO(name) \

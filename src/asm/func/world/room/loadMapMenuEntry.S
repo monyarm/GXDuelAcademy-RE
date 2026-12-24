@@ -1,6 +1,6 @@
-.file "_F_080EC910.S"
+.file "loadMapMenuEntry.S"
 .thumb
-F_080EC910:
+LoadMapMenuEntry:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9

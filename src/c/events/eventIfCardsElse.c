@@ -5,7 +5,7 @@
 s32 EventIfCardsElse(const u16 *args) {
     u16 script = args[0], otherwise = args[1];
 
-    if (F_080ABBF8(0, 399, 0, 0, 0)) {
+    if (CountUnusedCards(0, 399, 0, 0, 0)) {
         if (script) {
             EVENT_JUMP(script);
         }

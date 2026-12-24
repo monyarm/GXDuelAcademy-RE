@@ -11,7 +11,7 @@ extern const u8 fx_sparkle[];
 extern const struct SpriteLayout fx_sparkle_layout;
 
 /* starts the sparkle, faster at a higher message speed */
-void F_08090860(u16 a0) {
+void LoadArrivingCardAnimation(u16 a0) {
     struct ObjAnime *sparkle;
 
     LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, fx_sparkle, 16, 4);

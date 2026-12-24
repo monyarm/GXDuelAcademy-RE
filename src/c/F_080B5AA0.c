@@ -2,7 +2,7 @@
 #include "game/card_list.h"
 
 void F_080B56F4(void);
-void F_080AD104(void);
+void RunDeckNaming(void);
 void F_080B58B4(void);
 void F_080AC5E8(void);
 void DrawCardListSprites(void);
@@ -16,7 +16,7 @@ void F_080B5AA0(void) {
             F_080B56F4();
             break;
         case 15:
-            F_080AD104();
+            RunDeckNaming();
             break;
         case 10:
             F_080B58B4();

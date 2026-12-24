@@ -6,7 +6,7 @@
 void F_08001438(u32, u32, u32);
 void DrawBioProgress(u16, u16);
 void F_080C20DC(u32);
-void F_08001E28(void);
+void UpdateLayers(void);
 void F_080C21EC(void);
 void F_080C2160(u32, u32);
 void F_080C22B8(u16);
@@ -24,7 +24,7 @@ u32 ScrollDuelistBio(void) {
         F_08001438(0, 4, 1);
         DrawBioProgress(1, 1);
         F_080C20DC(6);
-        F_08001E28();
+        UpdateLayers();
         return 1;
     }
     if (row - (PdaRecordScreen.unk_8 >> 1) > 6) {
@@ -35,7 +35,7 @@ u32 ScrollDuelistBio(void) {
     if (row > 6) row = 6;
     F_080C2160(PdaScreen.unk_12 / 6u & 7, row);
     F_080C20DC(row);
-    F_08001E28();
+    UpdateLayers();
     frame = SysState.vblank_count & 255;
     if (!((u8)SysState.vblank_count & 7)) F_080C22B8(frame >> 3);
     return 0;

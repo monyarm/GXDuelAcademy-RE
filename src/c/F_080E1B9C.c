@@ -14,7 +14,7 @@ void F_080E1B9C(void) {
     } else {
         SetLanguage(1);
     }
-    F_080E1A24();
+    InitSystem();
     CurrentMusic = 65535;
     ReadSram((u32)&SRAM, &SaveData, sizeof(SaveData));
     if (IsSaveChecksumValid() == 0) {

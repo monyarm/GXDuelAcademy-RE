@@ -65,7 +65,7 @@ EventPickGiftCard:
     movs	r1, #15
     movs	r2, #4
     movs	r3, #5
-    bl	F_080ABBF8
+    bl	CountUnusedCards
     add	r1, sp, #4
     strh	r0, [r1, #0]
     lsl	r0, r0, #16

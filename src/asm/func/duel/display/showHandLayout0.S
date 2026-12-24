@@ -1,6 +1,6 @@
-.file "_F_0807DB50.S"
+.file "showHandLayout0.S"
 .thumb
-F_0807DB50:
+ShowHandLayout0:
     push	{r4, r5, lr}
     sub	sp, #4
     add	r5, r0, #0

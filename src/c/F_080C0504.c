@@ -3,7 +3,7 @@
 #include "structs/SysState.h"
 #include "structs/TrunkScreen.h"
 
-s32 F_080B6A58(void);
+s32 OpenCardDescriptionPopup(void);
 void F_080B6BC8(void);
 void F_080B6C14(void);
 u16 CloseTrunkBox(void);
@@ -12,7 +12,7 @@ u16 CloseTrunkBox(void);
 void F_080C0504(void) {
     switch (TrunkScreen.box_step) {
         case 0:
-            if (F_080B6A58()) TrunkScreen.box_step = 2;
+            if (OpenCardDescriptionPopup()) TrunkScreen.box_step = 2;
             break;
         case 2: {
             u16 top = CardListScreen.unk_18E8;

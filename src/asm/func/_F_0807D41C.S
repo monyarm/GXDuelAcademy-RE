@@ -321,7 +321,7 @@ F_0807D41C:
     add	r0, r5, #0
     ldrb	r3, [r6, #4]
     and	r0, r3
-    bl	F_0807D24C
+    bl	ShowCardLeaveLayout0
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_33

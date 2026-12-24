@@ -475,7 +475,7 @@ F_08087E6C:
     b	.L_skip_37
     .ltorg
 .L_case_9:
-    bl	F_080B6A58
+    bl	OpenCardDescriptionPopup
     b	.L_skip_10
 .L_case_10:
     ldr	r0, =CardListScreen_unk_18E8

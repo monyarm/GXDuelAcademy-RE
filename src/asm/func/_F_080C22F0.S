@@ -64,7 +64,7 @@ F_080C22F0:
     add	r1, r3, #0
     orr	r0, r1
     strh	r0, [r2, #0]
-    bl	F_08001E28
+    bl	UpdateLayers
     pop	{r4, r5, r6}
     pop	{r0}
     bx	r0

@@ -53,7 +53,7 @@ F_0809BFB8:
     cmp	r5, #1
     bls	.L_loop
 .L_skip:
-    bl	F_08001E28
+    bl	UpdateLayers
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0

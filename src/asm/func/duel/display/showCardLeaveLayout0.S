@@ -1,6 +1,6 @@
-.file "_F_0807D24C.S"
+.file "showCardLeaveLayout0.S"
 .thumb
-F_0807D24C:
+ShowCardLeaveLayout0:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}

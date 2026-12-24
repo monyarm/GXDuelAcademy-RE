@@ -133,19 +133,19 @@ DrawAsciiGlyph:
     add	r0, r5, #0
     add	r1, r7, #0
     mov	r3, r8
-    bl	F_080DF700
+    bl	DrawGlyphRowOutline
     add	r0, r5, #0
     add	r1, r7, #0
     add	r2, r6, #0
     mov	r3, r8
-    bl	F_080DF700
+    bl	DrawGlyphRowOutline
     add	r6, #1
     str	r6, [sp, #20]
     add	r0, r5, #0
     add	r1, r7, #0
     add	r2, r6, #0
     mov	r3, r8
-    bl	F_080DF700
+    bl	DrawGlyphRowOutline
     ldr	r6, [sp, #20]
     b	.L_skip_6
     .ltorg
@@ -158,7 +158,7 @@ DrawAsciiGlyph:
     add	r0, r5, #0
     add	r1, r7, #0
     mov	r3, r8
-    bl	F_080DF814
+    bl	DrawGlyphRowShadow
     b	.L_skip_6
 .L_skip_7:
     add	r2, r6, #0
@@ -166,7 +166,7 @@ DrawAsciiGlyph:
     add	r0, r5, #0
     add	r1, r7, #0
     mov	r3, r8
-    bl	F_080DF5F0
+    bl	DrawGlyphRow
 .L_skip_6:
     ldr	r1, [sp, #8]
     cmp	r1, #0
