@@ -6,7 +6,7 @@
 #include "structs/EffectContext.h"
 #include "structs/SysState.h"
 
-void F_080277AC(struct CardEffectArgs *args);
+void SwapEffectPlayers(struct CardEffectArgs *args);
 void QueueDuelCommand(u16 command, const void *data, u32 size);
 void F_0801AA84(u32 player, u32 location);
 
@@ -27,7 +27,7 @@ void TriggerCardEffectEventAtLocation(u32 trigger, u32 cards) {
     args.unk_4 = cards;
     args.unk_6 = cards >> 16;
     if (SysState.unk_208_3 && DUEL_FIELD->select.turn_player) {
-        F_080277AC(&args);
+        SwapEffectPlayers(&args);
         trigger = args.player << 31 | (u8)(args.event & 0x3F) << 25 | args.sub_event << 21 | args.location;
         cards = args.unk_4 | args.unk_6 << 16;
         data[0] = trigger;

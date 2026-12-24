@@ -1214,7 +1214,7 @@ DispatchDuelCommands:
     movs	r2, #24
     bl	LoadDataInWordChuncks
     add	r0, r4, #0
-    bl	F_080277AC
+    bl	SwapEffectPlayers
     ldr	r0, =0xFFFFFE03
     ldrh	r3, [r4, #50]
     and	r0, r3
@@ -1308,7 +1308,7 @@ DispatchDuelCommands:
     ldrh	r0, [r4, #8]
     strh	r0, [r1, #6]
     mov	r0, sp
-    bl	F_080277AC
+    bl	SwapEffectPlayers
     mov	r0, sp
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #31
@@ -1332,7 +1332,7 @@ DispatchDuelCommands:
     movs	r2, #24
     bl	LoadDataInWordChuncks
     add	r0, r4, #0
-    bl	F_080277AC
+    bl	SwapEffectPlayers
     add	r0, r4, #0
     sub	r0, #24
     add	r1, r4, #0
@@ -1503,10 +1503,10 @@ DispatchDuelCommands:
     movs	r2, #48
     bl	LoadDataInWordChuncks
     add	r0, r4, #0
-    bl	F_080277AC
+    bl	SwapEffectPlayers
     add	r0, r4, #0
     add	r0, #24
-    bl	F_080277AC
+    bl	SwapEffectPlayers
     ldr	r3, =0xFFFFFA5C
     add	r0, r4, r3
     add	r2, r4, #0
@@ -1556,7 +1556,7 @@ DispatchDuelCommands:
     movs	r2, #24
     bl	LoadDataInWordChuncks
     add	r0, r5, #0
-    bl	F_080277AC
+    bl	SwapEffectPlayers
     ldrb	r2, [r5, #0]
     lsl	r0, r2, #31
     lsr	r0, r0, #31
@@ -1582,10 +1582,10 @@ DispatchDuelCommands:
     movs	r2, #48
     bl	LoadDataInWordChuncks
     add	r0, r4, #0
-    bl	F_080277AC
+    bl	SwapEffectPlayers
     add	r0, r4, #0
     add	r0, #24
-    bl	F_080277AC
+    bl	SwapEffectPlayers
     ldr	r3, =0xFFFFFA5C
     add	r0, r4, r3
     add	r2, r4, #0
@@ -1634,7 +1634,7 @@ DispatchDuelCommands:
     movs	r2, #24
     bl	LoadDataInWordChuncks
     add	r0, r4, #0
-    bl	F_080277AC
+    bl	SwapEffectPlayers
     movs	r0, #211
     lsl	r0, r0, #2
     add	r1, r6, r0
@@ -1652,7 +1652,7 @@ DispatchDuelCommands:
     movs	r2, #48
     bl	LoadDataInWordChuncks
     add	r0, r4, #0
-    bl	F_080277AC
+    bl	SwapEffectPlayers
     movs	r4, #188
     lsl	r4, r4, #3
     add	r2, r6, r4
@@ -1738,7 +1738,7 @@ DispatchDuelCommands:
     lsr	r6, r6, #16
     strh	r6, [r4, #6]
     add	r0, r4, #0
-    bl	F_080277AC
+    bl	SwapEffectPlayers
     ldrb	r3, [r4, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
@@ -1798,7 +1798,7 @@ DispatchDuelCommands:
     add	r0, r0, r3
     lsl	r0, r0, #3
     add	r0, r0, r4
-    bl	F_080277AC
+    bl	SwapEffectPlayers
     movs	r4, #211
     lsl	r4, r4, #2
     add	r1, r5, r4

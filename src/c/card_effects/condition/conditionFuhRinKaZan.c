@@ -17,6 +17,6 @@ s32 ConditionFuhRinKaZan(struct CardEffectArgs *args, u32 a1) {
             if ((u16)CardHasAttribute(location, 5)) attributes |= 8;
         }
     }
-    if (attributes != 15 || !(u16)F_080373A8(args, a1)) return 0;
+    if (attributes != 15 || !(u16)FuhRinKaZanEffects(args, a1)) return 0;
     return 1;
 }

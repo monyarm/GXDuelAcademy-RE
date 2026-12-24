@@ -65,7 +65,7 @@ EffectFuhRinKaZan:
 .L_case_6:
     add	r0, r6, #0
     add	r1, r2, #0
-    bl	F_080373A8
+    bl	FuhRinKaZanEffects
     ldr	r3, =EffectContext
     movs	r1, #15
     and	r0, r1

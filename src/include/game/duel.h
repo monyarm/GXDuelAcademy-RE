@@ -12,9 +12,12 @@ static inline u16 OtherPlayer(u16 player) {
 #define LOCATION_NONE             255
 #define LOCATION_PLAYER_BIT       0x80
 #define LOCATION_PLAYER(location) (((location) & LOCATION_PLAYER_BIT) >> 7)
-#define LOCATION_SLOT(location)   ((location) & 0x7F)
-#define LOCATION_CARD(location)   (Duelist[LOCATION_PLAYER(location)].cards[LOCATION_SLOT(location)])
-#define LOCATION(player, slot)    (((player) & 1) << 7 | (slot) & 0x7F)
+/* the same place on the side of another player */
+#define LOCATION_WITH_PLAYER(location, player) \
+    ((location) != LOCATION_NONE ? (player) << 7 | ((location) & 0x7F) : LOCATION_NONE)
+#define LOCATION_SLOT(location) ((location) & 0x7F)
+#define LOCATION_CARD(location) (Duelist[LOCATION_PLAYER(location)].cards[LOCATION_SLOT(location)])
+#define LOCATION(player, slot)  (((player) & 1) << 7 | (slot) & 0x7F)
 /* a DuelCard.zone value: the player in bit 7, enum Zone below */
 #define PLAYER_ZONE(player, zone) (((player) << 7) & 0x80 | (zone))
 /* the same for a location held in a u8, where the code shifts bit 7 down without masking it */
