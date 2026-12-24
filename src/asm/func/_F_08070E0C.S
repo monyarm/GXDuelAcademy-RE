@@ -24,7 +24,7 @@ F_08070E0C:
     b	.L_skip_4
 .L_skip_3:
     add	r0, r6, #0
-    bl	F_0806E4C0
+    bl	CanSummonMegarockDragon
     cmp	r0, #0
     beq	.L_skip_6
     ldr	r0, =0xFFFFFE1F

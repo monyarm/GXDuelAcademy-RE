@@ -244,7 +244,7 @@ F_08078E44:
 .L_skip_22:
     movs	r0, #0
     add	r1, r6, #0
-    bl	F_0806EA1C
+    bl	CanSpecialSummonFromHand
     cmp	r0, #0
     beq	.L_skip_23
     movs	r1, #128

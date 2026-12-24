@@ -1,0 +1,33 @@
+#include "global.h"
+#include "structs/EndingScreen.h"
+#include "game/steps.h"
+#include "structs/RoomState.h"
+#include "structs/SysState.h"
+
+extern const StepFunc room_steps[];
+void F_0809C030(void);
+void F_080A1814(void);
+
+/* a room step that runs the steps 1..5 itself, then goes on with step 14 */
+s32 F_0809F960(void) {
+    u32 i;
+
+    if (!RoomState.unk_154_0) {
+        SysState.step_2 = 1;
+        RoomState.command_started = 0;
+        RoomState.unk_154_7 = 0;
+        for (i = 0; i < 8; i++) RoomState.counters[i] = 0;
+        RoomState.unk_154_0 = 1;
+    }
+    if (room_steps[SysState.step_2]()) {
+        SysState.step_2++;
+        RESET_STEPS_FROM_3();
+    }
+    if (SysState.step_2 == 6) {
+        F_0809C030();
+        F_080A1814();
+        SysState.step_1 = 14;
+        return 1;
+    }
+    return 0;
+}

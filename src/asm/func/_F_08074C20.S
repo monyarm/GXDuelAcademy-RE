@@ -216,7 +216,7 @@ F_08074C20:
     beq	.L_skip_4
     mov	r0, r8
     add	r1, r4, #0
-    bl	F_0806EA1C
+    bl	CanSpecialSummonFromHand
     cmp	r0, #0
     beq	.L_skip_4
     ldr	r0, [sp, #184]
