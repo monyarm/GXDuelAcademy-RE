@@ -176,7 +176,7 @@
   "valentine_over",   // 715
   "heard_reverse_valentine",
   "heard_gifts_for_the_girls",
-  "crowler_doubt_planned",   // event 568 (_F_080CDB68)
+  "crowler_doubt_planned",   // event 568 (ChooseMail)
   "duel_points_rumor_planned",   // the rumors above, planned by the scheduler (PlanWeekEvents)
   // 160
   null,

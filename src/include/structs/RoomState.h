@@ -1,6 +1,7 @@
 #ifndef ROOM_STATE_H
 #define ROOM_STATE_H
 
+#include "structs/PdaMail.h"
 #include "structs/SysState.h"
 
 struct RoomState
@@ -38,10 +39,8 @@ struct RoomState
     u16 unk_144;
     u16 unk_146;
     u16 unk_148;
-    u16 unk_14A;
-    u8 unk_14C[2];
-    u8 unk_14E;
-    u8 unk_14F;
+    u16 mail_event; /* if not 0, new_mail arrives after the visit (ChooseMail) */
+    struct NewMail new_mail;
     void (*unk_150)(void); /* called each frame unless NULL (ScrollRoomBackgrounds) */
     u8 unk_154_0:1;
     u8 command_started:1; /* the running command has done its first frame */

@@ -2,21 +2,20 @@
 #include "game/pda.h"
 #include "structs/SysState.h"
 
-s32 F_080C23E4(u32 a0, u32 a1, u32 a2, u32 a3);
+s32 F_080C23E4(u32 mail, u32 character, u32 kind, u32 value);
 s32 F_080C2624(void);
 s32 ScrollDuelistBio(void);
 s32 F_080C27A8(void);
 s32 F_080C2804(void);
 
-/* the PDA's record of a duelist */
-void RunPdaDuelistRecord(void) {
+/* the PDA rings with a new mail about a duelist */
+void RunPdaNewMail(void) {
     switch (PdaScreen.page_step) {
         case 0:
             if (DrawPdaMenu()) PdaScreen.page_step = 1;
             break;
         case 1:
-            if (F_080C23E4(SysState.unk_222_7, SysState.unk_224_7, SysState.unk_222_15,
-                           SysState.unk_224_15)) {
+            if (F_080C23E4(SysState.mail, SysState.mail_character, SysState.mail_kind, SysState.mail_value)) {
                 PdaScreen.substep = 0;
                 PdaScreen.page_step = 2;
             }
@@ -41,7 +40,7 @@ void RunPdaDuelistRecord(void) {
             break;
         case 5:
             if (F_080C2804()) {
-                SysState.unk_222_6 = 0;
+                SysState.mail_waiting = 0;
                 PdaScreen.substep = 0;
                 CLOSE_PDA_PAGE();
             }

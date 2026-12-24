@@ -116,11 +116,11 @@ struct SysState
     u8 unk_222_3:1;
     u8 unk_222_4:1;
     u8 rooms_set_up:1; /* for this part of the day (SetUpPartOfDay) */
-    u8 unk_222_6:1;
-    u16 unk_222_7:8;
-    u16 unk_222_15:8 __attribute__((packed));
-    u16 unk_224_7:8;
-    u32 unk_224_15:8;
+    u8 mail_waiting:1; /* the PDA opens with this mail (RunPdaNewMail) */
+    u16 mail:8;
+    u16 mail_kind:8 __attribute__((packed));
+    u16 mail_character:8;
+    u32 mail_value:8;
     u8 unk_224_23:1;
     u8 unk_224_24:8;
     u32 unk_228_0:10;

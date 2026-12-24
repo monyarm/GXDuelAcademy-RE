@@ -13,7 +13,7 @@ void F_0809CBF4(void);
 void DrawPeriodIcon(void);
 u16 GetFlag(u32 flag);
 void ClearFlag(u32 flag);
-u16 F_080CDB68(u16 *);
+u16 ChooseMail(struct NewMail *out);
 
 /* loads the room's window and banner, then goes to the step that follows an event */
 u32 F_0809E780(void) {
@@ -39,8 +39,8 @@ u32 F_0809E780(void) {
     }
     RoomState.unk_144 = 0xFFFF;
     if (SaveData.week_day > 7 && (step = SysState.step_1) == 1)
-        RoomState.unk_14A = F_080CDB68(&RoomState.unk_14C);
-    else RoomState.unk_14A = 0;
+        RoomState.mail_event = ChooseMail(&RoomState.new_mail);
+    else RoomState.mail_event = 0;
     SysState.unk_222_1 = 1;
     return 1;
 }

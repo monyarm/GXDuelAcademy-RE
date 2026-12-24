@@ -16,11 +16,11 @@ s32 F_0809E95C(void) {
     args[1] = 0;
     if (F_0809E280(5, args) == 1) {
         F_0809E334();
-        if (RoomState.unk_14A) {
-            SysState.unk_222_6 = 1;
-            SysState.unk_222_7 = *(u16 *)RoomState.unk_14C;
-            SysState.unk_224_7 = RoomState.unk_14E;
-            SysState.unk_224_15 = RoomState.unk_14F;
+        if (RoomState.mail_event) {
+            SysState.mail_waiting = 1;
+            SysState.mail = RoomState.new_mail.mail;
+            SysState.mail_character = RoomState.new_mail.character;
+            SysState.mail_value = RoomState.new_mail.room;
             SysState.step_1 = 4;
         } else if (SaveData.week_day % 7 == 5) {
             FadeOutMusic();

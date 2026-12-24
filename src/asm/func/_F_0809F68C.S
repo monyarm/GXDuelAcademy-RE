@@ -145,7 +145,7 @@ F_0809F68C:
     strh	r4, [r0, #0]
 .L_skip_17:
     add	r0, r4, #0
-    bl	F_080CE694
+    bl	SendMailOfEvent
     cmp	r0, #1
     bne	.L_skip_18
     cmp	r4, r5

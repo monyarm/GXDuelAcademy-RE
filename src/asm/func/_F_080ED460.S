@@ -96,7 +96,7 @@ F_080ED460:
     str	r0, [r1, #0]
     sub	r4, #8
     add	r0, r4, #0
-    bl	F_080CDB68
+    bl	ChooseMail
     strh	r0, [r5, #38]
     ldr	r0, =SysState
     movs	r1, #242

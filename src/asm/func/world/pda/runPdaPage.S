@@ -54,7 +54,7 @@ RunPdaPage:
     ldrb	r1, [r6, #16]
     and	r0, r1
     strb	r0, [r6, #16]
-    ldr	r0, =RunPdaDuelistRecord+1
+    ldr	r0, =RunPdaNewMail+1
     str	r0, [r6, #20]
     b	.L_skip_5
     .ltorg

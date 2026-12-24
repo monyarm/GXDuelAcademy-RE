@@ -35,5 +35,5 @@ void LoadPdaScreen(void) {
     F_080C4BDC();
     PDA_SLIDE_IN(15);
     REG_DISPCNT |= 0x1500;
-    if (!SysState.unk_222_6) REG_DISPCNT |= DISPCNT_BG1;
+    if (!SysState.mail_waiting) REG_DISPCNT |= DISPCNT_BG1;
 }
