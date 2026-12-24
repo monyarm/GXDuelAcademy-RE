@@ -27,6 +27,12 @@ ASSERT_SIZE(SpecialWin, 0x94);
 
 extern struct SpecialWin SpecialWinScreen;
 
+/* a plain block: as a do-while RunFinalCountdownWin gets other registers */
+#define NEXT_PICTURE()                \
+    {                                 \
+        SpecialWinScreen.substep = 0; \
+        SpecialWinScreen.step++;      \
+    }
 #define NEXT_SUBSTEP()               \
     do {                             \
         SpecialWinScreen.frames = 0; \

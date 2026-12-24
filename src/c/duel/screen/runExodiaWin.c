@@ -10,12 +10,6 @@ s32 FadeInFromWhite(s32 speed);
 void BgResetOffsets(void);
 void FadeOutMusic(void);
 
-#define NEXT_PICTURE()                \
-    do {                              \
-        SpecialWinScreen.substep = 0; \
-        SpecialWinScreen.step++;      \
-    } while (0)
-
 /* 1 at the end or once B is pressed */
 s32 RunExodiaWin(void) {
     if (!(SysState.keys_pressed & KEY_B)) {
