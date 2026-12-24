@@ -58,8 +58,12 @@ def _weekdays(names, shorts):
 def main() -> int:
     if os.path.exists(OUT) and '--force' not in sys.argv:
         return 0
+    kept = {}
+    if os.path.exists(OUT):
+        with open(OUT, encoding='utf-8') as f:     # not in a ROM table
+            kept = {k: v for k, v in json.load(f).items() if k == 'yearly_events'}
     with open(OUT, 'w', encoding='utf-8') as f:
-        json.dump(extract(), f, ensure_ascii=False, indent=2)
+        json.dump(extract() | kept, f, ensure_ascii=False, indent=2)
         f.write('\n')
     print(f'Extracted {OUT}')
     return 0

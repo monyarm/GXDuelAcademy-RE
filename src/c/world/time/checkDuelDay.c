@@ -1,5 +1,5 @@
 #include "global.h"
 
-s32 CheckDateDay(void) {
+s32 CheckDuelDay(void) {
     return 0;
 }

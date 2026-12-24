@@ -3,7 +3,7 @@
 #include "game/screen.h"
 #include "structs/SaveData.h"
 
-s32 CheckClassDay(void) {
+s32 CheckAllowanceDay(void) {
     if (SaveData.player.dorm == DORM_OBELISK || SaveData.player.rank <= 2u) {
         SysState.event = EVENT_LETTER_FROM_HOME;
         NextScreen = RunRoom;

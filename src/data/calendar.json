@@ -45,5 +45,56 @@
     "Thursday",
     "Friday",
     "Saturday"
-  ]
+  ],
+  "yearly_events": {
+    "festival": {
+      "on": {
+        "month": "November",
+        "week": 3,
+        "weekday": "Friday"
+      },
+      "period": "morning",
+      "room": "duel_academy_duel_arena",
+      "character": "sheppard",
+      "flag": "festival_planned"
+    },
+    "christmas": {
+      "on": {
+        "month": "December",
+        "day": 25
+      },
+      "period": "afternoon",
+      "flag": "christmas_planned"
+    },
+    "new_year": {
+      "on": {
+        "month": "January",
+        "day": 1
+      },
+      "period": "morning",
+      "character": "jaden",
+      "flag": "new_year_planned"
+    },
+    "valentine_signup": {
+      "on": {
+        "month": "February",
+        "day": 14
+      },
+      "period": "morning",
+      "room": "duel_academy_duel_arena",
+      "character": "alexis",
+      "moves_others": true,
+      "flag": "valentine_planned"
+    },
+    "reverse_valentine": {
+      "on": {
+        "month": "March",
+        "day": 14
+      },
+      "period": "morning",
+      "character": "alexis",
+      "moves_others": true,
+      "flag": "reverse_valentine_planned"
+    }
+  }
 }

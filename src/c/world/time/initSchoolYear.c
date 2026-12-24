@@ -77,7 +77,7 @@ void InitSchoolYear(void) {
     SaveData.counters[COUNTER_EXAM_MONTH].count = 10;
     SaveData.counters[COUNTER_ALLOWANCE_YEAR].count = 0;
     SaveData.counters[COUNTER_ALLOWANCE_MONTH].count = 11;
-    SaveData.counters[COUNTER_OCTOBER_DAY_YEAR].count = 1;
+    SaveData.counters[COUNTER_CARD_LIMITS_YEAR].count = 1;
     START_COUNTER(COUNTER_DAYS_IN_SLIFER, 0, 0);
     START_COUNTER(COUNTER_PROWLER_RUMOR, 90, 1);
     START_COUNTER(COUNTER_NEXT_SMALL_TALK, 15, 1);

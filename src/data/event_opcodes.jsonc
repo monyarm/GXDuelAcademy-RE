@@ -24,8 +24,8 @@
     "dorm": ["slifer", "ra", "obelisk"],
     // themes of the practical exam, cases of the switch after "exam_topic"
     "exam_topic": [null, "battle", "spells", "traps", "direct_damage", "fusion", "ritual", "special_summon"],
-    // kinds of the "schedule" command
-    "schedule": [null, "event", "meet", "date", "shop", "unused", "event_alt", "class", "shop_day", "october_day"]
+    // kinds of the "schedule" command, called what the calendar shows for them (str_schedule_*)
+    "schedule": [null, "event", "meet", "duel", "shop", "lesson", "exam", "allowance", "new_pack", "card_limits"]
   },
   // extra names for values of the built-in enums
   "enum_extra": {"room": {"26": "current_room"}, "character": {"36": "everyone", "37": "nobody"},
@@ -58,7 +58,7 @@
       "36": "allowance_month",
       "37": "days_in_slifer",
       "38": "prowler_rumor",            // 90 days from the rumor about the girls' dorm (462)
-      "39": "october_day_year"          // of the next SCHEDULE_OCTOBER_DAY to plan
+      "39": "card_limits_year"          // of the next SCHEDULE_CARD_LIMITS to plan
     }},
   "step": {
     "0":  {"name": "end", "note": "end of script (handler also rolls a daily random flag)"},

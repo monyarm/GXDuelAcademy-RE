@@ -1098,6 +1098,13 @@ class TestRelatedCards(unittest.TestCase):
 
 
 class PackConditionTest(unittest.TestCase):
+    def test_new_pack_days(self):
+        import format_enums
+        packs = [{'condition': {'fourth_week_of': m}} for m in ('november', 'october')] + [{}, {'condition': 'always'}]
+        self.assertEqual(format_enums.new_pack_days(packs, {}).split(' \\\n    ')[1:],
+                         ['PLAN_DAY(23, FLAG_NEW_PACKS_OCTOBER_PLANNED) /* October 24 */',
+                          'PLAN_DAY(51, FLAG_NEW_PACKS_NOVEMBER_PLANNED) /* November 21 */\n'])
+
     def test_sale_test(self):
         import format_enums
         flag = 'GetFlag(FLAG_{})'.format

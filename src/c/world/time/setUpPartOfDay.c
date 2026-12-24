@@ -20,8 +20,8 @@ u32 GetPlayerRoom(void);
 s32 CheckDayEvent(u32 day);
 void ClearEventPlanned(u32 script);
 u16 CheckMeetDay(u32 day);
-u16 CheckDateDay(u32 day);
-u16 CheckClassDay(u32 day);
+u16 CheckDuelDay(u32 day);
+u16 CheckAllowanceDay(u32 day);
 u16 CheckShopDay(u32 day);
 void CloseOtherRooms(u32 room);
 u32 SetRoomAppointmentEvent(s32 character, s32 room);
@@ -51,7 +51,7 @@ s32 SetUpPartOfDay(void) {
     if (index != 0) {
         switch (SaveData.days[index].kind) {
             case SCHEDULE_EVENT:
-            case SCHEDULE_EVENT_ALT:
+            case SCHEDULE_EXAM:
                 SysState.event = SaveData.days[index].event;
                 if (SaveData.days[index].room == 0) SaveData.room = GetPlayerRoom();
                 else SaveData.room = SaveData.days[index].room;
@@ -76,8 +76,8 @@ s32 SetUpPartOfDay(void) {
                 }
                 found = 1;
                 break;
-            case SCHEDULE_DATE:
-                starts = CheckDateDay(index);
+            case SCHEDULE_DUEL:
+                starts = CheckDuelDay(index);
                 if (starts == 0) {
                     u32 room = SaveData.days[index].room;
                     u32 character = SaveData.days[index].character;
@@ -92,12 +92,12 @@ s32 SetUpPartOfDay(void) {
                 }
                 found = 1;
                 break;
-            case SCHEDULE_CLASS:
+            case SCHEDULE_ALLOWANCE:
                 SysState.event = SaveData.days[index].event;
                 SaveData.room = SaveData.days[index].room;
                 DayState.next_screen = RunRoom;
                 SaveData.days[index].done = 1;
-                starts = CheckClassDay(index);
+                starts = CheckAllowanceDay(index);
                 found = 1;
                 break;
             case SCHEDULE_SHOP:

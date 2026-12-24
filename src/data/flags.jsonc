@@ -81,14 +81,14 @@
   "dueled_at_harbor",   // EventDuel
   // 70
   "dueled_at_volcano",   // EventDuel
-  "fixed_date_1_planned",   // the eight fixed dates (PlanFixedEvents)
-  "fixed_date_2_planned",
-  "fixed_date_3_planned",
-  "fixed_date_4_planned",
-  "fixed_date_5_planned",
-  "fixed_date_6_planned",
-  "fixed_date_7_planned",
-  "fixed_date_8_planned",
+  "new_packs_october_planned",   // the days a new Basic pack comes out (PlanFixedEvents)
+  "new_packs_november_planned",
+  "new_packs_january_planned",
+  "new_packs_february_planned",
+  "new_packs_march_planned",
+  "new_packs_april_planned",
+  "new_packs_may_planned",
+  "new_packs_june_planned",
   "home_for_the_night",   // _F_080EE254, until the next day
   // 80
   "more_tutorials",   // 9 of the 11 tutorial chapters are open (CountPuzzleLevels)

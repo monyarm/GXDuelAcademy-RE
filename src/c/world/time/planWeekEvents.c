@@ -540,8 +540,8 @@ s32 PlanWeekEvents(void) {
         left++;
         if (planned_day < TODAY) continue;
         if (planned_day > TODAY + 4) continue;
-        if (period != 3 && kind != SCHEDULE_SHOP && kind != SCHEDULE_CLASS && kind != SCHEDULE_SHOP_DAY &&
-            kind != SCHEDULE_OCTOBER_DAY && kind != SCHEDULE_EVENT_ALT)
+        if (period != 3 && kind != SCHEDULE_SHOP && kind != SCHEDULE_ALLOWANCE && kind != SCHEDULE_NEW_PACK &&
+            kind != SCHEDULE_CARD_LIMITS && kind != SCHEDULE_EXAM)
             return planned;
     }
     if (event_day == 0 && SaveData.today > 6) {

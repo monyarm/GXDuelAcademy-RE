@@ -23,6 +23,8 @@ Card ids are in card_ids.h (tools/format_card_tables.py), card types in card_typ
   python3 tools/format_enums.py
 """
 
+import calendar
+import datetime
 import os
 import sys
 
@@ -148,6 +150,21 @@ def sale_cases(packs: list, registry: dict) -> str:
     return '\n'.join(out)
 
 
+def new_pack_days(packs: list, registry: dict) -> str:
+    """PLAN_NEW_PACK_DAYS: the days in the first school year (from October 1, a Sunday) on which a pack
+    comes out: the Tuesday of the week that has the month's fourth Friday."""
+    months = [m.lower() for m in calendar.month_name]
+    days = {}
+    for month in {p['condition']['fourth_week_of'] for p in packs if 'fourth_week_of' in (p.get('condition') or ())}:
+        number = months.index(month)
+        first = datetime.date(2000 if number >= 10 else 2001, number, 1)
+        date = first + datetime.timedelta((4 - first.weekday()) % 7 + 21 - 3)
+        days[(date - datetime.date(2000, 10, 1)).days] = date
+    return ' \\\n    '.join(['#define PLAN_NEW_PACK_DAYS',
+                             *(f'PLAN_DAY({n}, FLAG_NEW_PACKS_{d:%B}_PLANNED) /* {d:%B} {d.day} */'.replace(f'{d:%B}_', f'{d:%B}_'.upper())
+                               for n, d in sorted(days.items()))]) + '\n'
+
+
 def pack_equates(registry: dict) -> str:
     """enum Pack for the assembler."""
     fwd = registry['pack'][0]
@@ -181,7 +198,7 @@ def main() -> int:
              for name, enums in HEADERS.items()}
     packs_h = os.path.join(paths.GENERATED_INCLUDE_DIR, 'packs.h')
     files[packs_h] = files[packs_h].replace('#endif\n', '\n'.join(
-        f(shop.packs(), registry) for f in (restock_week_offset_cases, pack_kinds, sale_cases)) + '\n#endif\n')
+        f(shop.packs(), registry) for f in (restock_week_offset_cases, pack_kinds, sale_cases, new_pack_days)) + '\n#endif\n')
     files[paths.generated('packs.inc')] = pack_equates(registry)
     files[os.path.join(paths.GENERATED_INCLUDE_DIR, 'duels.h')] = duel_header(duels.load())
     files[paths.generated('duels.inc')] = duel_equates(duels.load())
