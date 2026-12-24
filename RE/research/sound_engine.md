@@ -13,7 +13,7 @@ low 12 bits index a pointer table chosen by the flag bits:
 | --- | --- |
 | bit 15 and bit 13 clear | sound archive `0x1EE230` (172 samples) |
 | bit 15 set, bit 13 clear | pre-archive bank `0xF2D50` (37 samples, `src/audio/direct/`) |
-| bit 13 set | RAM table at `[0x03000B48 + 32]` |
+| bit 13 set | RAM table `SoundDriver.extra_samples` |
 
 Bit 14 plays the sample backwards (start at the end).
 
@@ -46,9 +46,12 @@ tracks 0-3 and 15-12 while they play.
 
 A track starts with a **delay**, then repeats `command [params] delay`.
 The delay is a byte < 0xE0, or 0xE0-0xEF + 1 byte (12-bit), or 0xF0-0xFF +
-2 bytes (16-bit), scaled by the tempo at `0x03000B48 + 0x376`
+2 bytes (16-bit), scaled by `SoundDriver.tempo`
 (frames = tempo x delay >> 8 with an 8-bit carry). Delay 0 runs the next
 command in the same frame.
+
+`PlaySongWithSamples(song, samples, track)` lets one PCM track take the
+sample of each note from a list, one after the other, in place of its own.
 
 | byte | params | meaning |
 | --- | --- | --- |
@@ -65,10 +68,10 @@ command in the same frame.
 | F2 | p / 1xxx | detune in 1/32 semitones: p - 64, or 12-bit - 0x400 |
 | F3 | (2 bytes on PCM tracks) | loop point: the track restarts here when the song loops |
 | F4 / F5 | p | volume envelope speeds |
-| F6 | p | instrument-table slot (unused by the songs) |
+| F6 | p | instrument: the sample of `SoundDriver.instruments[p]` replaces those of the notes (unused by the songs) |
 | F7 / F8 / F9 | p | channel effects (SetEchoVolume / SetEchoDelay / SetVoiceEcho) |
-| FA | s8 | flag |
-| FB | p | song volume (`0x03000B48 + 0x39E`, 128 = full) |
+| FA | s8 | not 0: an optional part starts, silent while `SoundDriver.plays_optional_parts` is 0; 0: it ends |
+| FB | p | song volume (`SoundDriver.song_volume`, 128 = full) |
 | FC | - | no-op |
 | FD | - | end of track |
 | FE | - | end of track, restarts with the song loop |

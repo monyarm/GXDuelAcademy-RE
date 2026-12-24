@@ -11,8 +11,9 @@ struct SongTrack
     u8 unk_6[14];
     u8 flags;
     u8 unk_15[5];
-    u8 unk_1A;
-    u8 unk_1B[5];
+    u8 next_sample; /* in sample_list, from 1 on; 0: the track plays its own */
+    s8 instrument;  /* in instruments; 0: the samples its notes name */
+    u8 unk_1C[4];
 };
 ASSERT_SIZE(SongTrack, 0x20);
 
@@ -20,27 +21,27 @@ ASSERT_SIZE(SongTrack, 0x20);
 
 struct SoundDriver
 {
-    const u8 *sfx_data; /* of the requested sound effect in place of the table's */
-    u32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-    u32 unk_10;
+    const u8 *sfx_data;     /* of the requested sound effect in place of the table's */
+    const u16 *sample_list; /* sample ids that one track plays one after the other in place of its own */
+    const u16 *requested_sample_list; /* of the requested song, as the other requested_ ones */
+    const u16 *instruments;           /* sample ids by SongTrack.instrument */
+    const u16 *requested_instruments;
     const u8 *song_data;
-    s32 song_position; /* in frames; -1: not started */
-    u32 unk_1C;
-    u32 unk_20;
+    s32 song_position;     /* in frames; -1: not started */
+    const void *extra_sfx; /* what the numbers with bit 13 set mean, as extra_samples */
+    const void *extra_samples;
     struct SongTrack tracks[SONG_TRACK_COUNT];
     struct SfxSlot sfx_slots[SFX_SLOT_COUNT];
-    u16 flags; /* SOUND_* below */
-    u16 requested_song;
-    s16 requested_sfx; /* negative: none */
+    u16 flags;          /* SOUND_* below */
+    s16 requested_song; /* negative: none */
+    s16 requested_sfx;  /* negative: none */
     s16 song;
-    u8 unk_36C[2];
+    s16 sample_list_pitch;
     u16 sfx_pitch;
     u16 sfx_target_pitch; /* of the requested sound effect, as the next ones */
     u16 sfx_pitch_step;
-    u16 unk_374;
-    u16 unk_376;
+    u16 requested_tempo;
+    u16 tempo; /* 256: a unit of delay is a frame */
     u16 unk_378;
     u16 unk_37A;
     u8 sfx_volume_right;
@@ -60,13 +61,15 @@ struct SoundDriver
     u8 previous_volume;
     u8 fade_in_speed; /* of the requested song, 0 to start at full volume */
     u8 sfx_volume;
-    u8 sfx_rotation;  /* which of the four channel orders its parts take */
-    s8 master_volume; /* scales target_volume; 16: full */
-    u8 mixer_rate;    /* of the mixing rates sound_rate_tune lists */
-    u8 unk_38B;
-    u8 unk_38C[0x10];
-    u8 unk_39C;
-    u8 unk_39D[3];
+    u8 sfx_rotation;      /* which of the four channel orders its parts take */
+    s8 master_volume;     /* scales target_volume; 16: full */
+    u8 mixer_rate;        /* of the mixing rates sound_rate_tune lists */
+    u8 sample_list_track; /* the track that plays sample_list, from 1 on */
+    u8 playing_instruments[SONG_TRACK_COUNT];
+    u8 plays_optional_parts; /* 0: silences what the tracks mark as such */
+    u8 tempo_fraction;
+    u8 song_volume; /* set by the song; 128: full */
+    u8 unk_39F;
 };
 ASSERT_SIZE(SoundDriver, 0x3A0);
 

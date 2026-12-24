@@ -13,7 +13,7 @@ void ResetSoundDriver(void) {
     s32 i;
 
     driver->flags = 0;
-    driver->requested_song = 0xFFFF;
+    driver->requested_song = -1;
     driver->requested_sfx = -1;
     driver->volume.part.fraction = 0;
     driver->volume.part.whole = 16;
@@ -21,8 +21,8 @@ void ResetSoundDriver(void) {
     driver->fade_speed = 16;
     driver->master_volume = 16;
     driver->song_position = -1;
-    driver->unk_20 = 0;
-    driver->unk_1C = 0;
+    driver->extra_samples = NULL;
+    driver->extra_sfx = NULL;
     for (track = driver->tracks, i = SONG_TRACK_COUNT - 1; i >= 0; track++, i--) track->flags = 0;
     for (slot = &driver->sfx_slots[SFX_SLOT_COUNT - 1], i = SFX_SLOT_COUNT - 1; i >= 0; slot--, i--) {
         slot->flags = 0;

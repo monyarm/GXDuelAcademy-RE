@@ -5,7 +5,7 @@
 extern const u16 sound_music_index[];
 void StopMusic(void);
 void PlayMusic(u32 music);
-void F_080F0DAC(u32 music, u32 speed);
+void PlaySongFadingIn(u32 music, u32 speed);
 
 struct MusicArgs
 {
@@ -40,7 +40,7 @@ s32 EventPlayMusic(const u16 *args) {
             break;
     }
     if (index != 0) {
-        if (fade_in == 1) F_080F0DAC(music, fade);
+        if (fade_in == 1) PlaySongFadingIn(music, fade);
         else if (again == 1) PlayMusic(music);
         else PlayMusic(music);
     }
