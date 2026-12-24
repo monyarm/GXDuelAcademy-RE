@@ -3,7 +3,7 @@
 #include "structs/PdaScreen.h"
 #include "structs/SysState.h"
 
-void F_08001438(u32, u32, u32);
+void SetLayerAnim(u32, u32, u32);
 void DrawBioProgress(u16, u16);
 void F_080C20DC(u32);
 void UpdateLayers(void);
@@ -21,7 +21,7 @@ u32 ScrollDuelistBio(void) {
     if (row >= PdaRecordScreen.text_height >> 1 || SysState.keys_pressed & KEY_R) {
         PdaScreen.substep = 0;
         REG_DISPCNT &= ~DISPCNT_WIN0 & 0xFFFF;
-        F_08001438(0, 4, 1);
+        SetLayerAnim(0, 4, 1);
         DrawBioProgress(1, 1);
         F_080C20DC(6);
         UpdateLayers();

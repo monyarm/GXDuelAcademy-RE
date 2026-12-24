@@ -15,7 +15,7 @@ F_080DC3C4:
     add	r0, r0, r1
     str	r3, [r0, #0]
 .L_skip:
-    bl	F_080DDD10
+    bl	EndLink
     ldr	r6, =SysState
     movs	r0, #224
     lsl	r0, r0, #1
@@ -27,7 +27,7 @@ F_080DC3C4:
     add	r1, r5, #0
     add	r1, #28
     add	r0, r5, #0
-    bl	F_080DDBAC
+    bl	StartLink
     ldr	r0, [r4, #0]
     movs	r1, #148
     lsl	r1, r1, #3

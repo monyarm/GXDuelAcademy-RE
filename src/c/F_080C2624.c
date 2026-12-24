@@ -3,7 +3,7 @@
 #include "structs/PdaScreen.h"
 
 void F_080C22F0(void);
-void F_08001438(u32, u32, u32);
+void SetLayerAnim(u32, u32, u32);
 
 s32 F_080C2624(void) {
     if (PdaScreen.substep > 448) {
@@ -11,7 +11,7 @@ s32 F_080C2624(void) {
         REG_WIN0V = 0x1828;
         PdaScreen.substep = 0;
         F_080C22F0();
-        F_08001438(0, 6, 1);
+        SetLayerAnim(0, 6, 1);
         return 1;
     } else {
         u16 x;

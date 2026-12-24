@@ -8,7 +8,7 @@ void SetFlag(u32 flag);
 void F_080E6CF8(u32 card, u32 arg, u32 bit_15, u32 bit_14);
 void DialogFormatSetup(u32 text, u32 position, u32 size);
 s32 F_080BD608(void);
-void F_08001438(u16 layer, u32 anim, u32 keep);
+void SetLayerAnim(u16 layer, u32 anim, u32 keep);
 void DialogSetPortraitId(u32 id);
 s32 DialogUpdateAndCheckBusy(void);
 
@@ -33,10 +33,10 @@ s32 EventSay(const u16 *args) {
     }
     for (i = 0; i <= 1; i++) {
         if (RoomNpcs.slides[i].speaking) {
-            if (F_080BD608()) F_08001438(i, 6, 1);
-            else F_08001438(i, 7, 0);
+            if (F_080BD608()) SetLayerAnim(i, 6, 1);
+            else SetLayerAnim(i, 7, 0);
         } else {
-            F_08001438(i, 4, 1);
+            SetLayerAnim(i, 4, 1);
         }
     }
     if (SysState.keys_held & KEY_R) DialogSetPortraitId(32);

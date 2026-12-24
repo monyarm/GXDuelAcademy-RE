@@ -12,13 +12,18 @@ struct DuelPacket
     u16 data[126];
 };
 
+/* the commands that carry the result of a choice made before the duel, one per DuelEngine.option_results */
+#define DUEL_OPTION_COMMAND     0xEC00
+#define DUEL_OPTION_COUNT       20
+#define IS_DUEL_OPTION(command) ((u16)((command) - DUEL_OPTION_COMMAND) < DUEL_OPTION_COUNT)
+
 struct DuelEngine
 {
     u16 received[256]; /* the packet the other side sent last: command and arguments */
     u16 unk_200;
     u16 wait_frames; /* spent waiting for the other side, which is given up after 959 */
     struct DuelPacket packet;
-    u16 option_results[20]; /* by command - 0xEC00 (SetDuelOptionResult) */
+    u16 option_results[DUEL_OPTION_COUNT];
     u8 unk_32C[0x18];
     u32 unk_344_0:8;
     u32 idle_frames

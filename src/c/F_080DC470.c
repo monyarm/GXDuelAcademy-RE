@@ -7,5 +7,5 @@ void F_080DC470(void) {
     REG_IE = 65503 & REG_IE;
     REG_IME = 1;
     IrqHandlerTable__s32[6] = 0;
-    F_080DDD10();
+    EndLink();
 }

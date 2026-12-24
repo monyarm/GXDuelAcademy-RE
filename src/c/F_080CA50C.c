@@ -3,11 +3,11 @@
 
 u16 GetFlag(u16 flag);
 
-struct Unk080CA50C
+struct RankingRecord
 {
-    u16 unk_0;
+    u16 number;
     u16 unk_2;
-    u16 unk_4;
+    u16 rank;
 };
 
 u32 F_080CA50C(u16 index) {
@@ -49,15 +49,15 @@ u32 F_080CA50C(u16 index) {
     return result;
 }
 
-/* the orders a list can be sorted in */
-s32 F_080CA5AC(const struct Unk080CA50C *a, const struct Unk080CA50C *b) {
-    return a->unk_0 - b->unk_0;
+/* the orders of the lists of scores: the highest first, the best rank first, and the first one for BinarySearch */
+s32 CompareNumbers(const struct RankingRecord *a, const struct RankingRecord *b) {
+    return a->number - b->number;
 }
 
-s32 F_080CA5B8(const struct Unk080CA50C *a, const struct Unk080CA50C *b) {
-    return b->unk_4 - a->unk_4;
+s32 CompareRanks(const struct RankingRecord *a, const struct RankingRecord *b) {
+    return b->rank - a->rank;
 }
 
-s32 F_080CA5C4(const struct Unk080CA50C *a, const struct Unk080CA50C *b) {
-    return b->unk_0 - a->unk_0;
+s32 CompareNumbersBack(const struct RankingRecord *a, const struct RankingRecord *b) {
+    return b->number - a->number;
 }

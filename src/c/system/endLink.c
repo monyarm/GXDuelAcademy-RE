@@ -1,11 +1,11 @@
 #include "global.h"
 #include "structs/LinkState.h"
 
-void F_080DDD10(void) {
+void EndLink(void) {
     REG_IME = 0;
     REG_IE &= ~(IE_SERIAL | IE_TIMER3);
-    *LinkState.unk_4 = 0;
-    *LinkState.unk_0 = 0;
+    *LinkState.timer_handler = 0;
+    *LinkState.serial_handler = 0;
     REG_IME = 1;
     REG_SIOCNT = 0x2000;
     REG_IF = IE_SERIAL | IE_TIMER3;

@@ -35,13 +35,12 @@ void UpdateLayers(void) {
             }
             for (n = 0; n < steps; n++) {
                 ObjAnimeUpdate(&layer->eyes);
-                ObjAnimeUpdate(&layer->unk_38);
+                ObjAnimeUpdate(&layer->mouth);
             }
             if (!(manager->unk_6 & 1)) {
-                ObjAnimeDraw(&layer->unk_38, layer->unk_6 | layer->unk_8 << 16, 0, *(u8 *)&layer->unk_A8);
-                ObjAnimeDraw(&layer->eyes, layer->unk_6 | layer->unk_8 << 16, 0, *(u8 *)&layer->unk_A8);
-                ObjAnimeDraw((struct ObjAnime *)layer->unk_10, layer->unk_6 | layer->unk_8 << 16, 0,
-                             *(u8 *)&layer->unk_A8);
+                ObjAnimeDraw(&layer->mouth, layer->x | layer->y << 16, 0, *(u8 *)&layer->unk_A8);
+                ObjAnimeDraw(&layer->eyes, layer->x | layer->y << 16, 0, *(u8 *)&layer->unk_A8);
+                ObjAnimeDraw(&layer->body, layer->x | layer->y << 16, 0, *(u8 *)&layer->unk_A8);
             }
         }
     }

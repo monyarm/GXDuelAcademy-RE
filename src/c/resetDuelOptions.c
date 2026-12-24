@@ -1,19 +1,23 @@
 #include "global.h"
-extern u8 DuelEngine[];
-struct O
+#include "structs/DuelEngine.h"
+
+/* the halfwords cleared here are not DuelEngine.option_results: they lie 0x1D800 bytes behind it, in RAM no other
+   traced code uses; probably a mistake in the original */
+struct ResetArea
 {
-    u8 pad0[0x348];
-    u32 bits;
-    u8 pad1[0x1DB04 - 0x34C];
-    u16 f[20];
+    struct DuelEngine engine;
+    u8 unk_5E4[0x1DB04 - sizeof(struct DuelEngine)];
+    u16 cleared[DUEL_OPTION_COUNT];
 };
+
 void ResetDuelOptions(void) {
-    struct O *p = (struct O *)DuelEngine;
-    u32 z = 0;
-    u16 *q = p->f;
-    u32 n = 20;
+    struct ResetArea *area = (struct ResetArea *)&DuelEngine;
+    u32 zero = 0;
+    u16 *cleared = area->cleared;
+    u32 left = DUEL_OPTION_COUNT;
+
     do {
-        *q++ = z;
-    } while (--n != 0);
-    p->bits = 0;
+        *cleared++ = zero;
+    } while (--left != 0);
+    area->engine.options_set = 0;
 }

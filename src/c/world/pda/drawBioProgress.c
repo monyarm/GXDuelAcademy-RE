@@ -2,7 +2,7 @@
 #include "game/gfx.h"
 
 void UpdateLayers(void);
-void F_08001438(u32, u32, u32);
+void SetLayerAnim(u32, u32, u32);
 
 /* the bar under the bio's portrait: `done` of `all` on 72 pixels */
 void DrawBioProgress(u16 done, u16 all) {
@@ -15,5 +15,5 @@ void DrawBioProgress(u16 done, u16 all) {
 
 void F_080C22A4(void) {
     UpdateLayers();
-    F_08001438(0, 6, 1);
+    SetLayerAnim(0, 6, 1);
 }

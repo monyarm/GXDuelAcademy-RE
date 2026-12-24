@@ -358,7 +358,7 @@ F_080D7E50:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_11:
-    bl	F_080D8F48
+    bl	AskBuyPack
     b	.L_skip_21
 .L_case_12:
     ldr	r4, =ShopState

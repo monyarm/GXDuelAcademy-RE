@@ -13,6 +13,6 @@ void F_08001DCC(u16 index, u16 a1, u16 a2) {
     layer->unk_A6 = a2;
     layer->in_use = 0;
     layer->unk_AA_1 = 0;
-    layer->unk_6 = 120;
-    layer->unk_8 = 80;
+    layer->x = 120;
+    layer->y = 80;
 }

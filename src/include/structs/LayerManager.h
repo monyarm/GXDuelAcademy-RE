@@ -6,16 +6,16 @@
 struct Layer
 {
     u16 unk_0; /* of a room's two: the character (EventNpcPart) */
-    u16 unk_2;
-    u16 unk_4;
-    u16 unk_6;
-    u16 unk_8;
+    u16 expression;
+    u16 set; /* 1: the alternate body and faces */
+    u16 x;
+    u16 y;
     u16 blink_timer; /* frames until the next blink */
     u16 blink_anim;
     u16 anim;
-    u8 unk_10[0x14];
+    struct ObjAnime body;
     struct ObjAnime eyes;
-    struct ObjAnime unk_38;
+    struct ObjAnime mouth;
     u8 unk_4C[0x58];
     u16 unk_A4;
     u16 unk_A6;

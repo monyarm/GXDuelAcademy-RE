@@ -5,7 +5,7 @@
 
 extern u8 MessageText[];
 
-void F_0800169C(u16 npc, u16 expression, void *);
+void SetLayerExpression(u16 npc, u16 expression, void *);
 
 /* argument: character << 8 | expression */
 s32 EventNpcExpression(const u16 *args) {
@@ -17,7 +17,7 @@ s32 EventNpcExpression(const u16 *args) {
         RoomState.command_started = 1;
         for (i = 0; i < 2; i++) {
             if (RoomNpcs.manager.layers[i].unk_0 == character) {
-                F_0800169C(i, expression, MessageText);
+                SetLayerExpression(i, expression, MessageText);
                 break;
             }
         }

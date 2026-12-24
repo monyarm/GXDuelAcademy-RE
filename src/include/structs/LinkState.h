@@ -19,8 +19,8 @@ struct SioMulti
 /* the state of the link cable code (0x080DDxxx..0x080DExxx) */
 struct LinkState
 {
-    u32 *unk_0; /* these two are cleared when the link ends (F_080DDD10) */
-    u32 *unk_4;
+    u32 *serial_handler; /* these two are cleared when the link ends (EndLink) */
+    u32 *timer_handler;
     u16 unk_8;
     u8 unk_A[0x102];
     u16 unk_10C;
@@ -37,19 +37,18 @@ struct LinkState
     u8 unk_1BA[0xA];
     u8 unk_1C4;
     u8 unk_1C5[0x173];
-    u8 unk_338;
-    u8 unk_339[1];
-    u8 unk_33A;
-    u8 unk_33B[3];
+    u8 unk_338[2];
+    u8 unk_33A[2];
+    u8 unk_33C[2];
     u8 leader;       /* 8 for the player whose GBA times the transfers, else 0 */
     u8 step;         /* 0 connecting, 1 connected */
     u8 packets_seen; /* packets_checked of every frame so far */
     u8 has_new_packets;
     u16 packets_checked; /* bits 0 and 1: the player's packet is whole; 4 and 5: it is not */
-    u8 unk_344;
-    u8 unk_345[1];
+    u8 unk_344[2];
     u16 unk_346;
-    u8 unk_348[4];
+    u8 unk_348[2];
+    u8 unk_34A[2];
     s32 position; /* halfwords of the packet received, 10 in all */
     /* the packets of both players, in three buffers that take turns: the one being received, the last one received and
        the one ReceiveLinkPackets reads */
@@ -60,10 +59,10 @@ struct LinkState
     {
         u16 unk_0;
         u16 checksum; /* the complement of the sum of the first 10 halfwords, itself taken as 0 (F_080DDD58) */
-        u16 data[12];
+        u16 data[10];
     } packet;
-    u8 unk_378[0x8C];
-    u32 serial_data; /* REG_SIODATA32 and the next register, as the interrupt read them */
+    u16 buffers[3][2][12]; /* what the three point at */
+    u32 serial_data;       /* REG_SIODATA32 and the next register, as the interrupt read them */
     u32 unk_408;
     u16 (*swapped)[12];
     u16 unk_410[2];
@@ -82,8 +81,8 @@ struct LinkState
     u16 had_new_packets;
     u16 sum;
     u16 status; /* packets_checked, bit 7 for the leader */
-    u8 unk_436[2];
-}; /* size 0x438 */
+    u8 unk_436[0x22];
+}; /* size 0x458 */
 
 extern struct LinkState LinkState;
 

@@ -1,6 +1,6 @@
-.file "_F_080E81D0.S"
+.file "runDebugDuel.S"
 .thumb
-F_080E81D0:
+RunDebugDuel:
     push	{r4, r5, r6, lr}
     ldr	r1, =SysState
     movs	r0, #250
