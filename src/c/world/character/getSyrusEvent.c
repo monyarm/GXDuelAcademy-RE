@@ -15,9 +15,9 @@ u32 GetSyrusEvent(void) {
     if (SaveData.player.rank <= 10 && SaveData.period == 0 &&
         GetDuelStatByType(CHARACTER_SYRUS, DUEL_STAT_DUELS) > 0 && !GetFlag(FLAG_SAW_POWER_BOND) &&
         !FindSaveDay(SaveData.today, 2) && !FindSaveDay(SaveData.today, 1) && Mod(Random() & 65535, 3) == 0)
-        event = 561;
+        event = EVENT_POWER_BOND;
     if (event == 0) {
-        EVENT_BY_RANK(SaveData.player.rank, 30, 36, 42);
+        EVENT_BY_RANK(SaveData.player.rank, EVENT_SYRUS_DUEL);
     }
     return event;
 }

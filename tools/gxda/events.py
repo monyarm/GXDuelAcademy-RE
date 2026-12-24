@@ -25,6 +25,7 @@ DIR = os.path.join(paths.DATA_DIR, 'events')
 DIR_JP = os.path.join(DIR, 'jp')
 REGISTRY = os.path.join(paths.DATA_DIR, 'event_opcodes.jsonc')
 FLAGS = os.path.join(paths.DATA_DIR, 'flags.jsonc')
+EVENT_NAMES = os.path.join(paths.DATA_DIR, 'event_names.jsonc')
 
 
 @functools.cache
@@ -64,6 +65,7 @@ def enums() -> dict:
     out['music'] = make(enumerate(['stop', 'song_of_the_day', *song]))
     out['sound'] = make(enumerate(['stop', *sfx]))
     out['flag'] = make(enumerate(jsonc.load_jsonc(FLAGS)))
+    out['event'] = make((int(n), name) for n, name in jsonc.load_jsonc(EVENT_NAMES).items())
     duel = duels.names(duels.load())
     out['duel'] = duel, {n: i for i, n in duel.items()}
     for name, extra in raw.get('enum_extra', {}).items():

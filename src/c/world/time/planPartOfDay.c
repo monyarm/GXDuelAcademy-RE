@@ -1,4 +1,5 @@
 #include "global.h"
+#include "event_ids.h"
 #include "game/calendar.h"
 #include "characters.h"
 #include "flags.h"
@@ -36,7 +37,7 @@ void PlanPartOfDay(u16 kind) {
             visit.kind = SCHEDULE_EVENT;
             visit.unk_4_4 = 0;
             visit.unk_6_0 = 1;
-            visit.event = 484;
+            visit.event = EVENT_STAYING_INDOORS_RUMOR;
             visit.period = PERIOD_MORNING;
             while (FindSaveDay(SaveData.today, visit.period)) {
                 visit.period++;

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "event_ids.h"
 #include "structs/TextState.h"
 #include "game/gfx.h"
 #include "game/text.h"
@@ -14,7 +15,8 @@ const char *LoadPlaceName(u32 room);
 void DrawLocationBanner(void) {
     const char *name = LoadPlaceName(SaveData.room);
     s32 x;
-    if (SysState.event == 659 && SaveData.room == 11) name = location_title_zane;
+    if (SysState.event == EVENT_BLAIRS_SECRET && SaveData.room == ROOM_OBELISK_BLUE_BOYS_DORM_YOUR_ROOM)
+        name = location_title_zane;
     LoadDataInWordChuncks((u8 *)&VRAM + 0xA480, location_banner_set + 1, *location_banner_set);
     LoadDataInWordChuncks((u8 *)&VRAM + 0xE000, b2 + 1, *b2);
     CopyData((u8 *)&PLTT + 0x1A0, b1, 32);

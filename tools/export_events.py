@@ -146,7 +146,7 @@ def write_ids() -> int:
     files, want, taken = {}, {}, eventids.other_ids('us')
     for region in ('us', 'jp'):
         src, original = sources(region)
-        files[region] = [eventfile.parse(s, f'{n:04d}.evt') for n, s in src.items()]
+        files[region] = [eventfile.parse(s, f'{eventfile.file_name(n)}.evt') for n, s in src.items()]
         want[region] = matched(files[region], original)
     ids = {'first_text': FIRST_EVENT_TEXT, 'shared': sorted(i for i, n in uses.items() if n > 1),
            'next': sorted(i for i in uses if i and i not in textpool.real_ids('us')),
@@ -176,7 +176,7 @@ def export_region(region: str = 'us', force: bool = False) -> int:
         return 0
     source_region = rom.base_region() if texts_only else region
     src, original = sources(source_region)
-    files = {n: eventfile.parse(s, f'{n:04d}.evt') for n, s in src.items()}
+    files = {n: eventfile.parse(s, f'{eventfile.file_name(n)}.evt') for n, s in src.items()}
     numbers, by_id = eventids.assign(list(files.values()), jsonc.load_jsonc(eventids.PATH), eventids.other_ids(source_region), source_region)
     got = {n: [(name, [p.number if isinstance(p, Script) else p for p in params]) for name, params in s.commands] for n, s in numbers.items()}
     plain = lambda all_: {n: [(name, [('text', p.id) if isinstance(p, Text) else p for p in params]) for name, params in c] for n, c in all_.items()}
@@ -198,7 +198,7 @@ def export_region(region: str = 'us', force: bool = False) -> int:
             os.remove(path)         # --force: also those with other numbers, or in the old format
     for n, text in src.items():
         if text:
-            with open(os.path.join(directory, f'{n:04d}{suffix}'), 'w', encoding='utf-8') as f:
+            with open(os.path.join(directory, eventfile.file_name(n) + suffix), 'w', encoding='utf-8') as f:
                 f.write(text)
     print(f'Exported {region} events -> {directory}')
     return 0

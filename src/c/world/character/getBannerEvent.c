@@ -13,9 +13,9 @@ u32 GetBannerEvent(u32 room) {
         SaveData.counters[COUNTER_WINS_AGAINST_CHUMLEY].count > 2u &&
         SaveData.counters[COUNTER_WINS_AGAINST_BANNER].count > 4u &&
         room == ROOM_SLIFER_RED_DORM_HEADMASTERS_ROOM)
-        event = 610;
+        event = EVENT_REAL_HEADMASTER;
     if (event == 0) {
-        EVENT_BY_RANK(rank, 170, 176, 182);
+        EVENT_BY_RANK(rank, EVENT_BANNER_DUEL);
     }
     return event;
 }

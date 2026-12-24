@@ -1,4 +1,5 @@
 #include "global.h"
+#include "event_ids.h"
 #include "structs/Date.h"
 #include "card_ids.h"
 #include "characters.h"
@@ -100,7 +101,7 @@ s32 PlanWeekEvents(void) {
     if (dorm == DORM_SLIFER && GetDuelStatByType(CHARACTER_JADEN, DUEL_STAT_WINS) > 4 &&
         GetDuelStatByType(CHARACTER_SYRUS, DUEL_STAT_WINS) > 9 && !GetFlag(FLAG_SAW_JADENS_NEW_HERO) &&
         count != 0) {
-        SET_EVENT(event, CHARACTER_JADEN, ROOM_SLIFER_RED_DORM_JADENS_ROOM, 530);
+        SET_EVENT(event, CHARACTER_JADEN, ROOM_SLIFER_RED_DORM_JADENS_ROOM, EVENT_JADENS_NEW_HERO);
         if (PLANNED(PlanAtAnyTime(free, count, &event))) {
             count = left;
             planned = 1;
@@ -110,7 +111,7 @@ s32 PlanWeekEvents(void) {
         (!SaveData.counters[COUNTER_CHAZZ_ANGER_COOLDOWN].running ||
          SaveData.counters[COUNTER_CHAZZ_ANGER_COOLDOWN].count == 0) &&
         !GetFlag(FLAG_CHAZZ_LEFT) && count != 0) {
-        SET_EVENT(event, CHARACTER_CHAZZ, ROOM_OBELISK_BLUE_BOYS_DORM_FRONT_OF_DORM, 546);
+        SET_EVENT(event, CHARACTER_CHAZZ, ROOM_OBELISK_BLUE_BOYS_DORM_FRONT_OF_DORM, EVENT_CHAZZ_AMBUSH);
         if (PLANNED(PlanAtAnyTime(free, count, &event))) {
             count = left;
             planned = 1;
@@ -144,7 +145,7 @@ s32 PlanWeekEvents(void) {
         if (first != 0xFFFF && second != 0xFFFF) {
             event.day = i + TODAY;
             event.period = (u8)FREE_PERIOD(*time);
-            SET_EVENT(event, CHARACTER_TORREY, ROOM_DUEL_ACADEMY_CLASSROOM, 600);
+            SET_EVENT(event, CHARACTER_TORREY, ROOM_DUEL_ACADEMY_CLASSROOM, EVENT_OCCULT_TEST);
             if (AddSaveDay(&event) == 1) {
                 count = RemoveFreeTime(free, first);
                 if (first < second) second--;
@@ -153,7 +154,7 @@ s32 PlanWeekEvents(void) {
             time = &free[second];
             event.day = FREE_DAY(*time) + TODAY;
             event.period = (u8)FREE_PERIOD(*time);
-            SET_EVENT(event, CHARACTER_BASTION, ROOM_DUEL_ACADEMY_DUEL_ACADEMY, 605);
+            SET_EVENT(event, CHARACTER_BASTION, ROOM_DUEL_ACADEMY_DUEL_ACADEMY, EVENT_PSYCHO_TORREY);
             if (done == 1 && AddSaveDay(&event) == 1) count = RemoveFreeTime(free, second);
         }
     }
@@ -178,7 +179,7 @@ s32 PlanWeekEvents(void) {
         event.unk_3_4 = 7;
         event.kind = SCHEDULE_EVENT;
         event.unk_6_0 = 1;
-        event.event = 630;
+        event.event = EVENT_GERARD_INTERVIEW;
         if (PLANNED(PlanInPeriod(free, count, &event, PERIOD_NIGHT))) {
             count = left;
             planned = 1;
@@ -188,7 +189,7 @@ s32 PlanWeekEvents(void) {
          SaveData.counters[COUNTER_WINS_AGAINST_CHAZZ].count > 9u) &&
         !GetFlag(FLAG_CHAZZ_LEFT) && dorm <= DORM_RA && rank <= 10 && count != 0 && chazz_planned == 0 &&
         !FindLastAppointment(TODAY, TODAY + 7, CHARACTER_CHAZZ)) {
-        SET_EVENT(event, CHARACTER_CHAZZ, ROOM_DUEL_ACADEMY_CLASSROOM, 635);
+        SET_EVENT(event, CHARACTER_CHAZZ, ROOM_DUEL_ACADEMY_CLASSROOM, EVENT_CHAZZ_LEAVES);
         if (PLANNED(PlanInPeriod(free, count, &event, PERIOD_MORNING))) {
             count = left;
             chazz_leaves = 1;
@@ -223,7 +224,7 @@ s32 PlanWeekEvents(void) {
             if (first != 0xFFFF && second != 0xFFFF) {
                 event.day = i + TODAY;
                 event.period = (u8)FREE_PERIOD(*time);
-                SET_EVENT(event, CHARACTER_BASTION, ROOM_DUEL_ACADEMY_CLASSROOM, 647);
+                SET_EVENT(event, CHARACTER_BASTION, ROOM_DUEL_ACADEMY_CLASSROOM, EVENT_CARD_THIEF_NEWS);
                 if (AddSaveDay(&event) == 1) {
                     count = RemoveFreeTime(free, first);
                     if (first < second) second--;
@@ -232,7 +233,8 @@ s32 PlanWeekEvents(void) {
                 time = &free[second];
                 event.day = FREE_DAY(*time) + TODAY;
                 event.period = (u8)FREE_PERIOD(*time);
-                SET_EVENT(event, CHARACTER_BASTION, ROOM_DUEL_ACADEMY_FRONT_OF_SCHOOL, 648);
+                SET_EVENT(event, CHARACTER_BASTION, ROOM_DUEL_ACADEMY_FRONT_OF_SCHOOL,
+                          EVENT_CARD_THIEF_STAKEOUT);
                 if (done == 1 && AddSaveDay(&event) == 1) count = RemoveFreeTime(free, second);
             }
             planned = 1;
@@ -240,7 +242,7 @@ s32 PlanWeekEvents(void) {
     if (SaveData.counters[COUNTER_DIMITRI_AFTER_MEETING].running == 1 &&
         SaveData.counters[COUNTER_DIMITRI_AFTER_MEETING].count == 0 && GetFlag(FLAG_DAMON_RETURNED) == 1 &&
         GetFlag(FLAG_SAW_ZANE_VS_SYRUS) == 1 && !GetFlag(FLAG_BEAT_YUGIS_DECK) && count != 0) {
-        SET_EVENT(event, CHARACTER_DIMITRI, ROOM_DUEL_ACADEMY_DUEL_ACADEMY, 654);
+        SET_EVENT(event, CHARACTER_DIMITRI, ROOM_DUEL_ACADEMY_DUEL_ACADEMY, EVENT_YUGIS_DECK);
         if (PLANNED(PlanInPeriod(free, count, &event, PERIOD_NIGHT))) {
             count = left;
             planned = 1;
@@ -249,7 +251,7 @@ s32 PlanWeekEvents(void) {
     if (GetDuelStatByType(CHARACTER_DAMON, DUEL_STAT_WINS) > 4 && GetFlag(FLAG_CARD_THIEF_CAUGHT) == 1 &&
         !GetFlag(FLAG_DAMON_MISSING) && count != 0) {
         SetFlag(FLAG_DAMON_MISSING);
-        SET_EVENT(event, 0, ROOM_DUEL_ACADEMY_SHOP, 666);
+        SET_EVENT(event, 0, ROOM_DUEL_ACADEMY_SHOP, EVENT_DAMON_MISSING);
         if (PLANNED(PlanInPeriod(free, count, &event, PERIOD_MORNING))) {
             count = left;
             planned = 1;
@@ -258,7 +260,7 @@ s32 PlanWeekEvents(void) {
     if (SaveData.counters[COUNTER_DAMON_MISSING].running == 1 &&
         SaveData.counters[COUNTER_DAMON_MISSING].count == 0 && rank <= 6 && !GetFlag(FLAG_DAMON_RETURNED) &&
         count != 0) {
-        SET_EVENT(event, CHARACTER_DAMON, ROOM_OBELISK_BLUE_BOYS_DORM_FRONT_OF_DORM, 668);
+        SET_EVENT(event, CHARACTER_DAMON, ROOM_OBELISK_BLUE_BOYS_DORM_FRONT_OF_DORM, EVENT_DAMON_FOUND);
         if (PLANNED(PlanInPeriod(free, count, &event, PERIOD_NIGHT))) {
             count = left;
             planned = 1;
@@ -274,7 +276,7 @@ s32 PlanWeekEvents(void) {
                GetDuelStatByType(CHARACTER_DAMON, DUEL_STAT_WINS) +
                GetDuelStatByType(CHARACTER_TORREY, DUEL_STAT_WINS);
         if (wins > 9) {
-            SET_EVENT(event, CHARACTER_SHADOW_DUELIST, ROOM_HARBOR_HARBOR, 673);
+            SET_EVENT(event, CHARACTER_SHADOW_DUELIST, ROOM_HARBOR_HARBOR, EVENT_CROWLERS_REVENGE);
             if (PLANNED(PlanInPeriod(free, count, &event, PERIOD_NIGHT))) {
                 count = left;
                 planned = 1;
@@ -284,7 +286,7 @@ s32 PlanWeekEvents(void) {
     event_day = GetEventDay(0, 10, 16);
     if (SaveData.today >= event_day && SaveData.today <= event_day + 30 && SaveData.duel_points <= 999 &&
         !GetFlag(FLAG_DUEL_POINTS_RUMOR_PLANNED) && !GetFlag(FLAG_HEARD_DUEL_POINTS)) {
-        SET_EVENT(event, CHARACTER_BANNER, ROOM_DUEL_ACADEMY_CLASSROOM, 450);
+        SET_EVENT(event, CHARACTER_BANNER, ROOM_DUEL_ACADEMY_CLASSROOM, EVENT_DUEL_POINTS_RUMOR);
         if (PLANNED(PlanAfter(free, count, event_day - SaveData.today, PERIOD_MORNING, &event))) {
             count = left;
             planned = 1;
@@ -295,7 +297,8 @@ s32 PlanWeekEvents(void) {
     if (SaveData.today > event_day - 7 && SaveData.today <= event_day &&
         SaveData.characters[CHARACTER_CHAZZ].met && dorm == DORM_SLIFER && rank > 10 &&
         !GetFlag(FLAG_HEARD_RAISE_YOUR_RANK) && !GetFlag(FLAG_RAISE_YOUR_RANK_RUMOR_PLANNED)) {
-        SET_EVENT(event, CHARACTER_CHAZZ, ROOM_OBELISK_BLUE_BOYS_DORM_FRONT_OF_DORM, 453);
+        SET_EVENT(event, CHARACTER_CHAZZ, ROOM_OBELISK_BLUE_BOYS_DORM_FRONT_OF_DORM,
+                  EVENT_RAISE_YOUR_RANK_RUMOR);
         if (PLANNED(PlanAfter(free, count, event_day - SaveData.today, PERIOD_AFTERNOON, &event))) {
             count = left;
             SetFlag(FLAG_RAISE_YOUR_RANK_RUMOR_PLANNED);
@@ -304,7 +307,7 @@ s32 PlanWeekEvents(void) {
     }
     if (rank >= 8 && rank <= 10 && dorm == DORM_SLIFER && !GetFlag(FLAG_HEARD_CHAZZ_LOSES_TEMPER) &&
         !GetFlag(FLAG_CHAZZ_LOSES_TEMPER_RUMOR_PLANNED)) {
-        SET_EVENT(event, CHARACTER_CRONY_A, ROOM_DUEL_ACADEMY_CLASSROOM, 458);
+        SET_EVENT(event, CHARACTER_CRONY_A, ROOM_DUEL_ACADEMY_CLASSROOM, EVENT_CHAZZ_LOSES_TEMPER_RUMOR);
         if (PLANNED(PlanInPeriod(free, count, &event, PERIOD_MORNING)) ||
             PLANNED(PlanAfter(free, count, 0, PERIOD_AFTERNOON, &event))) {
             count = left;
@@ -314,7 +317,7 @@ s32 PlanWeekEvents(void) {
     }
     if (GetFlag(FLAG_SAW_POWER_BOND) == 1 && dorm == DORM_OBELISK && !GetFlag(FLAG_HEARD_ZANE_REWARD) &&
         !GetFlag(FLAG_ZANE_REWARD_RUMOR_PLANNED) && !GetFlag(FLAG_BEAT_ZANE)) {
-        SET_EVENT(event, CHARACTER_CROWLER, ROOM_DUEL_ACADEMY_DR_CROWLERS_ROOM, 461);
+        SET_EVENT(event, CHARACTER_CROWLER, ROOM_DUEL_ACADEMY_DR_CROWLERS_ROOM, EVENT_ZANE_REWARD_RUMOR);
         left = PlanInPeriod(free, count, &event, PERIOD_MORNING);
         if (left == count) {
             event.room = ROOM_DUEL_ACADEMY_CLASSROOM;
@@ -328,7 +331,7 @@ s32 PlanWeekEvents(void) {
     }
     if (SaveData.counters[COUNTER_PROWLER_RUMOR].count == 0 && !GetFlag(FLAG_BEAT_OBELISK_QUEENS) &&
         !GetFlag(FLAG_PROWLER_RUMOR_PLANNED)) {
-        SET_EVENT(event, CHARACTER_JASMINE, ROOM_DUEL_ACADEMY_CLASSROOM, 462);
+        SET_EVENT(event, CHARACTER_JASMINE, ROOM_DUEL_ACADEMY_CLASSROOM, EVENT_PROWLER_RUMOR);
         if (PLANNED(PlanInPeriod(free, count, &event, PERIOD_MORNING)) ||
             PLANNED(PlanAfter(free, count, 0, PERIOD_AFTERNOON, &event))) {
             count = left;
@@ -340,7 +343,7 @@ s32 PlanWeekEvents(void) {
         !GetFlag(FLAG_PASSED_OCCULT_TEST) && !GetFlag(FLAG_HEARD_JINZO_CLUB) &&
         !GetFlag(FLAG_JINZO_CLUB_RUMOR_PLANNED) &&
         CountCardInMainDeck(SAVE_DECK, CardIdToNumber(CARD_JINZO)) == 0) {
-        SET_EVENT(event, CHARACTER_MINDY, ROOM_DUEL_ACADEMY_CLASSROOM, 466);
+        SET_EVENT(event, CHARACTER_MINDY, ROOM_DUEL_ACADEMY_CLASSROOM, EVENT_JINZO_CLUB_RUMOR);
         if (PLANNED(PlanInPeriod(free, count, &event, PERIOD_MORNING)) ||
             PLANNED(PlanAfter(free, count, 0, PERIOD_MORNING, &event))) {
             count = left;
@@ -351,7 +354,7 @@ s32 PlanWeekEvents(void) {
     if (SaveData.counters[COUNTER_AMBUSH_WINS_AGAINST_CHAZZ].count != 0 &&
         GetDuelStatByType(CHARACTER_CHAZZ, DUEL_STAT_WINS) > 4 && !GetFlag(FLAG_HEARD_CHAZZ_KEEPS_LOSING) &&
         !GetFlag(FLAG_CHAZZ_KEEPS_LOSING_RUMOR_PLANNED) && !GetFlag(FLAG_CHAZZ_LEFT) && chazz_leaves == 0) {
-        SET_EVENT(event, CHARACTER_CRONY_B, ROOM_DUEL_ACADEMY_CLASSROOM, 470);
+        SET_EVENT(event, CHARACTER_CRONY_B, ROOM_DUEL_ACADEMY_CLASSROOM, EVENT_CHAZZ_KEEPS_LOSING_RUMOR);
         if (PLANNED(PlanInPeriod(free, count, &event, PERIOD_MORNING)) ||
             PLANNED(PlanInPeriod(free, count, &event, PERIOD_AFTERNOON)) ||
             PLANNED(PlanInPeriod(free, count, &event, PERIOD_NIGHT))) {
@@ -371,7 +374,7 @@ s32 PlanWeekEvents(void) {
         event.unk_3_4 = 7;
         event.kind = SCHEDULE_EVENT;
         event.unk_6_0 = 1;
-        event.event = 471;
+        event.event = EVENT_SCHOOL_REPRESENTATIVE_RUMOR;
         left = PlanInPeriod(free, count, &event, PERIOD_MORNING);
         if (left == count) {
             left = PlanInPeriod(free, count, &event, PERIOD_NIGHT);
@@ -388,7 +391,7 @@ s32 PlanWeekEvents(void) {
     }
     if (SaveData.counters[COUNTER_CHAZZ_AWAY].running && SaveData.counters[COUNTER_CHAZZ_AWAY].count <= 13u &&
         !GetFlag(FLAG_HEARD_RIVAL_SCHOOL) && !GetFlag(FLAG_RIVAL_SCHOOL_RUMOR_PLANNED)) {
-        SET_EVENT(event, CHARACTER_JASMINE, ROOM_DUEL_ACADEMY_GYM, 472);
+        SET_EVENT(event, CHARACTER_JASMINE, ROOM_DUEL_ACADEMY_GYM, EVENT_RIVAL_SCHOOL_RUMOR);
         if (PLANNED(PlanInPeriod(free, count, &event, PERIOD_MORNING)) ||
             PLANNED(PlanInPeriod(free, count, &event, PERIOD_AFTERNOON)) ||
             PLANNED(PlanInPeriod(free, count, &event, PERIOD_NIGHT))) {
@@ -401,7 +404,7 @@ s32 PlanWeekEvents(void) {
         SaveData.counters[COUNTER_DAYS_SINCE_RA].count <= 9u && !GetFlag(FLAG_CARD_THIEF_CAUGHT) &&
         !GetFlag(FLAG_HEARD_CARD_THIEF) && !GetFlag(FLAG_CARD_THIEF_RUMOR_PLANNED)) {
         if (rank > 7) {
-            SET_EVENT(event, CHARACTER_JADEN, ROOM_DUEL_ACADEMY_CLASSROOM, 473);
+            SET_EVENT(event, CHARACTER_JADEN, ROOM_DUEL_ACADEMY_CLASSROOM, EVENT_CARD_THIEF_RUMOR);
             if (PLANNED(PlanInPeriod(free, count, &event, PERIOD_MORNING)) ||
                 PLANNED(PlanInPeriod(free, count, &event, PERIOD_AFTERNOON)) ||
                 PLANNED(PlanInPeriod(free, count, &event, PERIOD_NIGHT))) {
@@ -417,7 +420,7 @@ s32 PlanWeekEvents(void) {
     if (SaveData.counters[COUNTER_DIMITRI_AFTER_MEETING].running &&
         SaveData.counters[COUNTER_DIMITRI_AFTER_MEETING].count <= 9u && !GetFlag(FLAG_BEAT_YUGIS_DECK) &&
         !GetFlag(FLAG_HEARD_YUGI_DECK_EXHIBIT) && !GetFlag(FLAG_YUGI_DECK_EXHIBIT_RUMOR_PLANNED)) {
-        SET_EVENT(event, CHARACTER_DIMITRI, ROOM_DUEL_ACADEMY_CLASSROOM, 474);
+        SET_EVENT(event, CHARACTER_DIMITRI, ROOM_DUEL_ACADEMY_CLASSROOM, EVENT_YUGI_DECK_EXHIBIT_RUMOR);
         if (PLANNED(PlanInPeriod(free, count, &event, PERIOD_AFTERNOON)) ||
             PLANNED(PlanInPeriod(free, count, &event, PERIOD_MORNING)) ||
             PLANNED(PlanInPeriod(free, count, &event, PERIOD_NIGHT))) {
@@ -428,7 +431,8 @@ s32 PlanWeekEvents(void) {
     }
     if (GetFlag(FLAG_CARD_THIEF_CAUGHT) == 1 && !GetFlag(FLAG_DAMON_RETURNED) &&
         !GetFlag(FLAG_HEARD_DAMON_FLEES) && !GetFlag(FLAG_DAMON_FLEES_RUMOR_PLANNED)) {
-        SET_EVENT(event, CHARACTER_ALEXIS, ROOM_OBELISK_BLUE_GIRLS_DORM_FRONT_OF_DORM, 476);
+        SET_EVENT(event, CHARACTER_ALEXIS, ROOM_OBELISK_BLUE_GIRLS_DORM_FRONT_OF_DORM,
+                  EVENT_DAMON_FLEES_RUMOR);
         if (PLANNED(PlanInPeriod(free, count, &event, PERIOD_AFTERNOON)) ||
             PLANNED(PlanInPeriod(free, count, &event, PERIOD_NIGHT)) ||
             PLANNED(PlanInPeriod(free, count, &event, PERIOD_MORNING))) {
@@ -447,15 +451,15 @@ s32 PlanWeekEvents(void) {
         switch (SaveData.player.dorm) {
             case DORM_SLIFER:
                 event.character = CHARACTER_JADEN;
-                event.event = 487;
+                event.event = EVENT_CHRISTMAS_RUMOR_SLIFER;
                 break;
             case DORM_RA:
                 event.character = CHARACTER_BASTION;
-                event.event = 488;
+                event.event = EVENT_CHRISTMAS_RUMOR_RA;
                 break;
             case DORM_OBELISK:
                 event.character = CHARACTER_ZANE;
-                event.event = 489;
+                event.event = EVENT_CHRISTMAS_RUMOR_OBELISK;
                 break;
         }
         for (i = 0; i < count; i++)
@@ -482,15 +486,15 @@ s32 PlanWeekEvents(void) {
         switch (SaveData.player.dorm) {
             case DORM_SLIFER:
                 event.character = CHARACTER_CHUMLEY;
-                event.event = 491;
+                event.event = EVENT_VALENTINE_RUMOR_SLIFER;
                 break;
             case DORM_RA:
                 event.character = CHARACTER_BASTION;
-                event.event = 492;
+                event.event = EVENT_VALENTINE_RUMOR_RA;
                 break;
             case DORM_OBELISK:
                 event.character = CHARACTER_JASMINE;
-                event.event = 493;
+                event.event = EVENT_VALENTINE_RUMOR_OBELISK;
                 break;
         }
         if (PLANNED(PlanInPeriod(free, count, &event, PERIOD_MORNING)) ||
@@ -506,7 +510,7 @@ s32 PlanWeekEvents(void) {
         GetFlag(FLAG_WON_VALENTINE_TOURNAMENT) == 1 &&
         (!GetFlag(FLAG_CHAZZ_LEFT) || GetFlag(FLAG_CHAZZ_CAME_BACK) == 1) &&
         !GetFlag(FLAG_REVERSE_VALENTINE_RUMOR_PLANNED)) {
-        SET_EVENT(event, CHARACTER_CHAZZ, ROOM_DUEL_ACADEMY_CLASSROOM, 494);
+        SET_EVENT(event, CHARACTER_CHAZZ, ROOM_DUEL_ACADEMY_CLASSROOM, EVENT_REVERSE_VALENTINE_RUMOR);
         if (PLANNED(PlanInPeriod(free, count, &event, PERIOD_MORNING)) ||
             PLANNED(PlanInPeriod(free, count, &event, PERIOD_AFTERNOON)) ||
             PLANNED(PlanInPeriod(free, count, &event, PERIOD_NIGHT))) {
@@ -516,7 +520,7 @@ s32 PlanWeekEvents(void) {
         }
     }
     if (SaveData.counters[COUNTER_NEXT_SMALL_TALK].count == 0 && (Random() & 1) == 0) {
-        SET_EVENT(event, CHARACTER_BASTION, ROOM_DUEL_ACADEMY_FRONT_OF_SCHOOL, 1072);
+        SET_EVENT(event, CHARACTER_BASTION, ROOM_DUEL_ACADEMY_FRONT_OF_SCHOOL, EVENT_WAY_HOME);
         if (PLANNED(PlanInPeriod(free, count, &event, PERIOD_AFTERNOON))) {
             count = left;
             planned = 1;
@@ -547,82 +551,82 @@ s32 PlanWeekEvents(void) {
             event_day++;
             switch (character) {
                 case CHARACTER_JADEN:
-                    script = 800;
+                    script = EVENT_JADEN_SMALL_TALK;
                     break;
                 case CHARACTER_SYRUS:
-                    if (IS_KNOWN(CHARACTER_SYRUS)) script = 806;
+                    if (IS_KNOWN(CHARACTER_SYRUS)) script = EVENT_SYRUS_SMALL_TALK;
                     break;
                 case CHARACTER_CHUMLEY:
-                    script = 812;
+                    script = EVENT_CHUMLEY_SMALL_TALK;
                     break;
                 case CHARACTER_BASTION:
-                    if (IS_KNOWN(CHARACTER_BASTION)) script = 818;
+                    if (IS_KNOWN(CHARACTER_BASTION)) script = EVENT_BASTION_SMALL_TALK;
                     break;
                 case CHARACTER_ALEXIS:
-                    script = 824;
+                    script = EVENT_ALEXIS_SMALL_TALK;
                     break;
                 case CHARACTER_CHAZZ:
-                    if (IS_KNOWN(CHARACTER_CHAZZ)) script = 830;
+                    if (IS_KNOWN(CHARACTER_CHAZZ)) script = EVENT_CHAZZ_SMALL_TALK;
                     break;
                 case CHARACTER_ZANE:
-                    if (IS_KNOWN(CHARACTER_ZANE)) script = 836;
+                    if (IS_KNOWN(CHARACTER_ZANE)) script = EVENT_ZANE_SMALL_TALK;
                     break;
                 case CHARACTER_CROWLER:
-                    script = 842;
+                    script = EVENT_CROWLER_SMALL_TALK;
                     break;
                 case CHARACTER_BANNER:
-                    script = 848;
+                    script = EVENT_BANNER_SMALL_TALK;
                     break;
                 case CHARACTER_FONTAINE:
-                    if (IS_KNOWN(CHARACTER_FONTAINE)) script = 854;
+                    if (IS_KNOWN(CHARACTER_FONTAINE)) script = EVENT_FONTAINE_SMALL_TALK;
                     break;
                 case CHARACTER_SARTYR:
-                    if (IS_KNOWN(CHARACTER_SARTYR)) script = 860;
+                    if (IS_KNOWN(CHARACTER_SARTYR)) script = EVENT_SARTYR_SMALL_TALK;
                     break;
                 case CHARACTER_JASMINE:
-                    if (SaveData.characters[CHARACTER_JASMINE].met) script = 866;
+                    if (SaveData.characters[CHARACTER_JASMINE].met) script = EVENT_JASMINE_SMALL_TALK;
                     break;
                 case CHARACTER_MINDY:
-                    if (SaveData.characters[CHARACTER_MINDY].met) script = 872;
+                    if (SaveData.characters[CHARACTER_MINDY].met) script = EVENT_MINDY_SMALL_TALK;
                     break;
                 case CHARACTER_BRIER:
-                    if (IS_KNOWN(CHARACTER_BRIER)) script = 878;
+                    if (IS_KNOWN(CHARACTER_BRIER)) script = EVENT_BRIER_SMALL_TALK;
                     break;
                 case CHARACTER_BEAUREGARD:
-                    if (IS_KNOWN(CHARACTER_BEAUREGARD)) script = 884;
+                    if (IS_KNOWN(CHARACTER_BEAUREGARD)) script = EVENT_BEAUREGARD_SMALL_TALK;
                     break;
                 case CHARACTER_DIMITRI:
-                    if (IS_KNOWN(CHARACTER_DIMITRI)) script = 890;
+                    if (IS_KNOWN(CHARACTER_DIMITRI)) script = EVENT_DIMITRI_SMALL_TALK;
                     break;
                 case CHARACTER_DAMON:
-                    if (IS_KNOWN(CHARACTER_DAMON)) script = 896;
+                    if (IS_KNOWN(CHARACTER_DAMON)) script = EVENT_DAMON_SMALL_TALK;
                     break;
                 case CHARACTER_TORREY:
-                    if (IS_KNOWN(CHARACTER_TORREY)) script = 902;
+                    if (IS_KNOWN(CHARACTER_TORREY)) script = EVENT_TORREY_SMALL_TALK;
                     break;
                 case CHARACTER_BLAIR:
-                    if (IS_KNOWN(CHARACTER_BLAIR)) script = 908;
+                    if (IS_KNOWN(CHARACTER_BLAIR)) script = EVENT_BLAIR_SMALL_TALK;
                     break;
                 case CHARACTER_BLAIR_1:
-                    if (IS_KNOWN(CHARACTER_BLAIR_1)) script = 914;
+                    if (IS_KNOWN(CHARACTER_BLAIR_1)) script = EVENT_BLAIR_1_SMALL_TALK;
                     break;
                 case CHARACTER_GERARD:
-                    if (IS_KNOWN(CHARACTER_GERARD)) script = 920;
+                    if (IS_KNOWN(CHARACTER_GERARD)) script = EVENT_GERARD_SMALL_TALK;
                     break;
                 case CHARACTER_CRONY_A:
-                    if (SaveData.player.dorm == DORM_OBELISK) script = 926;
+                    if (SaveData.player.dorm == DORM_OBELISK) script = EVENT_CRONY_A_SMALL_TALK;
                     break;
                 case CHARACTER_CRONY_B:
-                    if (SaveData.player.dorm == DORM_OBELISK) script = 932;
+                    if (SaveData.player.dorm == DORM_OBELISK) script = EVENT_CRONY_B_SMALL_TALK;
                     break;
                 case CHARACTER_SHEPPARD:
-                    script = 938;
+                    script = EVENT_SHEPPARD_SMALL_TALK;
                     break;
                 case CHARACTER_DOROTHY:
-                    script = 944;
+                    script = EVENT_DOROTHY_SMALL_TALK;
                     break;
                 case CHARACTER_SADIE:
-                    script = 950;
+                    script = EVENT_SADIE_SMALL_TALK;
                     break;
                 default:
                     script = 0;

@@ -15,9 +15,9 @@ u32 GetAlexisEvent(u32 room) {
     if (event == 0) {
         if (SaveData.today > 91 && WEEKDAY(SaveData.today) == SATURDAY && SaveData.period == 2 &&
             room == ROOM_OBELISK_BLUE_GIRLS_DORM_FRONT_OF_DORM && !GetFlag(FLAG_BEAT_OBELISK_QUEENS))
-            event = 573;
+            event = EVENT_OBELISK_QUEENS;
         if (event == 0) {
-            EVENT_BY_RANK(rank, 90, 96, 102);
+            EVENT_BY_RANK(rank, EVENT_ALEXIS_DUEL);
         }
     }
     return event;

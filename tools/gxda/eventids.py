@@ -152,7 +152,8 @@ def read(region: str) -> list:
             continue
         with open(path, encoding='utf-8') as f:
             src = f.read()
-        if src.startswith('.entries'):
+        stem = os.path.splitext(os.path.basename(path))[0]
+        if src.startswith('.entries') or stem.isdigit() and eventfile.file_name(int(stem)) != stem:
             raise SystemExit(f'{path} is in an old format; export the events again:\n'
                              f'  python3 tools/export_events.py --force --region {region}')
         files.append(eventfile.parse(src, os.path.relpath(path, paths.ROOT)))

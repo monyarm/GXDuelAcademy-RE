@@ -1,4 +1,5 @@
 #include "global.h"
+#include "event_ids.h"
 #include "characters.h"
 #include "structs/SysState.h"
 
@@ -6,7 +7,7 @@
 u32 SendMailOfEvent(s32 event) {
     u32 mail = 0, character = 0, value = 0;
 
-    if (event == 496) {
+    if (event == EVENT_OCTOBER_EVE) {
         mail = 3;
         character = CHARACTER_PROCTOR;
         value = 2;

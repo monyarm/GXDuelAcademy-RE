@@ -14,10 +14,10 @@ u32 GetJadenEvent(u32 room) {
         !GetFlag(FLAG_SAW_HEROES_SCOLDED)) {
         u32 duels = GetDuelStatByType(CHARACTER_JADEN, DUEL_STAT_WINS);
 
-        if (duels > GetDuelStatByType(CHARACTER_JADEN, DUEL_STAT_DUELS) >> 1) event = 597;
+        if (duels > GetDuelStatByType(CHARACTER_JADEN, DUEL_STAT_DUELS) >> 1) event = EVENT_HEROES_SCOLDED;
     }
     if (event == 0) {
-        EVENT_BY_RANK(SaveData.player.rank, 10, 16, 22);
+        EVENT_BY_RANK(SaveData.player.rank, EVENT_JADEN_DUEL);
     }
     return event;
 }

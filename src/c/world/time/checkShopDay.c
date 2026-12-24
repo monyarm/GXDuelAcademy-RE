@@ -1,4 +1,5 @@
 #include "global.h"
+#include "event_ids.h"
 #include "flags.h"
 #include "game/event.h"
 #include "game/screen.h"
@@ -11,7 +12,7 @@ s32 CheckShopDay(void) {
 
     if (GetFlag(FLAG_DOROTHY_GIFT_PENDING) == 1) {
         save->room = ROOM_DUEL_ACADEMY_SHOP;
-        SysState.event = 1012;
+        SysState.event = EVENT_DOROTHY_THANKS;
         NextScreen = RunRoom;
     }
     return 0;

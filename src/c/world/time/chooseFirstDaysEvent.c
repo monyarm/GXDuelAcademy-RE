@@ -1,4 +1,5 @@
 #include "global.h"
+#include "event_ids.h"
 #include "characters.h"
 #include "flags.h"
 #include "game/event.h"
@@ -15,10 +16,10 @@ u32 ChooseFirstDaysEvent(void) {
 
     if (!GetFlag(FLAG_GOT_DORM)) {
         if (!GetFlag(FLAG_HEARD_ENTRANCE_SPEECH)) {
-            event = 3;
+            event = EVENT_ENTRANCE_CEREMONY;
             SaveData.room = ROOM_DUEL_ACADEMY_GYM;
         } else {
-            event = 4;
+            event = EVENT_DORM_ASSIGNMENT;
             SaveData.room = ROOM_DUEL_ACADEMY_GYM;
             SaveData.rooms[ROOM_DUEL_ACADEMY_FRONT_OF_SCHOOL].open = 1;
             SaveData.rooms[ROOM_DUEL_ACADEMY_DUEL_ARENA].open = 1;
@@ -29,7 +30,7 @@ u32 ChooseFirstDaysEvent(void) {
             SaveData.rooms[ROOM_DUEL_ACADEMY_DR_CROWLERS_ROOM].open = 1;
         }
     } else if (!GetFlag(FLAG_FIRST_NIGHT_DONE)) {
-        event = 5;
+        event = EVENT_FIRST_NIGHT;
         SaveData.room = ROOM_SLIFER_RED_DORM_CAFETERIA;
         SaveData.period = PERIOD_NIGHT;
         SaveData.rooms[ROOM_OBELISK_BLUE_BOYS_DORM_FRONT_OF_DORM].open = 1;
@@ -70,12 +71,12 @@ u32 ChooseFirstDaysEvent(void) {
         plan.unk_4_4 = 0;
         plan.unk_6_0 = 1;
         plan.character = CHARACTER_ALEXIS;
-        plan.event = 6;
+        plan.event = EVENT_FIRST_LESSON;
         AddSaveDay(&plan);
         plan.period = PERIOD_AFTERNOON;
         plan.room = ROOM_DUEL_ACADEMY_CLASSROOM;
         plan.character = CHARACTER_BANNER;
-        plan.event = 7;
+        plan.event = EVENT_FIRST_ALLOWANCE;
         AddSaveDay(&plan);
         plan.day = TODAY + 2;
         plan.period = PERIOD_MORNING;
@@ -85,7 +86,7 @@ u32 ChooseFirstDaysEvent(void) {
         plan.unk_4_4 = 0;
         plan.unk_6_0 = 1;
         plan.character = CHARACTER_JADEN;
-        plan.event = 9;
+        plan.event = EVENT_SHOP_INTRODUCTION;
         AddSaveDay(&plan);
     }
     if (event != 0) SysState.event = event;

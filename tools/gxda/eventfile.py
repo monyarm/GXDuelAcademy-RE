@@ -1,4 +1,5 @@
-"""The .evt files (RE/research/event_format.md): one per event, src/data/events/<number>.evt, with
+"""The .evt files (RE/research/event_format.md): one per event, src/data/events/<name>.evt
+(named in src/data/event_names.jsonc, <number>.evt without a name there), with
 the scripts it branches to as indented blocks or labels.
 
 `dump` writes a file from decoded scripts, `parse` reads one.  Numbers of branches and text ids are
@@ -65,6 +66,11 @@ def spec(name: str) -> dict:
 
 def slug(kind: str, v: int) -> str:
     return events.enums().get(kind, ({}, {}))[0].get(v, str(v))
+
+
+def file_name(event: int) -> str:
+    """The name of an event's file, without its suffix."""
+    return events.enums()['event'][0].get(event, f'{event:04d}')
 
 
 def number(kind: str, w: str, at: str) -> int:
@@ -177,7 +183,7 @@ class _Writer:
                 event, day, kind, who = p[:4]
                 assert not (kind & 0xFFF or who & 15 or p[4])
                 self.line(d, f"schedule {slug('schedule', kind >> 12)} {slug('character', who >> 9 & 31)} "
-                          f"{slug('room', who >> 4 & 31)} {slug('period', who >> 14)} +{day} {event}")
+                          f"{slug('room', who >> 4 & 31)} {slug('period', who >> 14)} +{day} {slug('event', event)}")
             elif name == 'ask':
                 self.line(d, f'ask {_quoted(p[0])}' + ':' * any(p[1:]))
                 self.branches(d + 1, BRANCHES[name], p[1:])
@@ -250,7 +256,8 @@ def dump(scripts: list) -> str:
             for k, p in enumerate(params):
                 if isinstance(p, str):
                     users.setdefault(p, []).append((s, n, name, k))
-    roots = [r for r in by_ref if all(u[2] == 'appointment' or f'@{u[0].number}' == r for u in users.get(r, []))]
+    named = {f'@{n}' for n in events.enums()['event'][0]}
+    roots = [r for r in by_ref if r in named or all(u[2] == 'appointment' or f'@{u[0].number}' == r for u in users.get(r, []))]
     leads, reached = {}, set()
     for r, us in users.items():
         for u in us:
@@ -272,7 +279,7 @@ def dump(scripts: list) -> str:
     labels, taken = {}, set()
     for r in by_ref:
         if r in roots:
-            labels[r] = 'event ' + r[1:]
+            labels[r] = 'event ' + slug('event', int(r[1:]))
         elif r not in inline:
             _, _, name, k = users[r][0]
             keys_ = BRANCHES.get({'switch_dorm': 'by_dorm'}.get(name, name))
@@ -281,7 +288,7 @@ def dump(scripts: list) -> str:
             labels[r] = next(n for i in range(1, 99) if (n := base if i == 1 else f'{base}_{i}') not in taken)
             taken.add(labels[r])
     for s in scripts:
-        s.commands = [[name, [(p[1:] if name == 'appointment' else labels.get(p, by_ref[p])) if isinstance(p, str) else p
+        s.commands = [[name, [(int(p[1:]) if name == 'appointment' else labels.get(p, by_ref[p])) if isinstance(p, str) else p
                               for p in params]] for name, params in s.commands]
     order, seen = [], set()
 
@@ -489,7 +496,7 @@ class _Reader:
         elif w == 'schedule':
             take(6)
             kind, who, room, period = (number(k, v, at) for k, v in zip(('schedule', 'character', 'room', 'period'), args))
-            name, params = 'appointment', ['event ' + args[5], int(args[4]), kind << 12, period << 14 | who << 9 | room << 4, 0]
+            name, params = 'appointment', ['event ' + slug('event', number('event', args[5], at)), int(args[4]), kind << 12, period << 14 | who << 9 | room << 4, 0]
         elif w == 'ask':
             take(1)
             params, blocks = [text(args[0]), *self.branches(node, BRANCHES[w], path)], True
@@ -561,12 +568,13 @@ def parse(src: str, where: str) -> list:
             continue
         node.block = eventlib.expand(node.block, scenes)
         kind, *args = node.words
-        if kind not in ('event', 'label') or len(args) != 1 or not node.colon or (kind == 'event' and not args[0].isdigit()):
-            r.fail(node, 'expected "event <number>:", "label <name>:", "cut:" or "scene <words>:"')
-        name = args[0] if kind == 'label' else f'event {args[0]}'
+        if kind not in ('event', 'label') or len(args) != 1 or not node.colon:
+            r.fail(node, 'expected "event <name>:", "label <name>:", "cut:" or "scene <words>:"')
+        event = number('event', args[0], node.at) if kind == 'event' else None
+        name = args[0] if kind == 'label' else 'event ' + slug('event', event)
         if name in r.labels:
             r.fail(node, f'{name} twice')
-        r.labels[name] = s = Script(name if kind == 'event' else 'label ' + name, int(args[0]) if kind == 'event' else None)
+        r.labels[name] = s = Script(name if kind == 'event' else 'label ' + name, event)
         r.script(s, node)
         top.append(s)
     out, seen = [], set()
@@ -597,7 +605,7 @@ def parse(src: str, where: str) -> list:
 # ---- the texts of another language
 
 def translation_path(scripts: list, region: str) -> str:
-    return os.path.join(events.DIR, region, f'{scripts[0].event:04d}.txt')
+    return os.path.join(events.DIR, region, file_name(scripts[0].event) + '.txt')
 
 
 def _sections(scripts: list) -> list:

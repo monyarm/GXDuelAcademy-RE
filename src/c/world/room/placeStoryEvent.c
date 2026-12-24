@@ -1,4 +1,5 @@
 #include "global.h"
+#include "event_ids.h"
 #include "characters.h"
 #include "counters.h"
 #include "flags.h"
@@ -30,7 +31,7 @@ u32 PlaceStoryEvent(u32 room) {
         case ROOM_DUEL_ACADEMY_CLASSROOM:
             if (GetFlag(FLAG_KNOWS_BLAIRS_SECRET) == 1 && !GetFlag(FLAG_BASTION_SEVENTH_DECK_DONE) &&
                 DayState.character_events[CHARACTER_BASTION] == 0) {
-                event = 678;
+                event = EVENT_BASTION_SEVENTH_DECK;
                 WAIT_IN_ROOM(CHARACTER_BASTION, CHARACTER_BASTION);
             }
             break;
@@ -38,7 +39,7 @@ u32 PlaceStoryEvent(u32 room) {
             if (GetFlag(FLAG_BEAT_OBELISK_QUEENS) == 1 && SaveData.period == PERIOD_NIGHT &&
                 GetFlag(FLAG_SHADOW_DUELIST_1) == 1 && GetFlag(FLAG_SHADOW_DUELIST_2) == 1 &&
                 !GetFlag(FLAG_SHADOW_DUELIST_3) && DayState.character_events[CHARACTER_SHADOW_DUELIST] == 0) {
-                event = 625;
+                event = EVENT_SHADOW_DUELIST_3;
                 WAIT_IN_ROOM(CHARACTER_SHADOW_DUELIST, CHARACTER_EVERYONE);
             }
             break;
@@ -47,7 +48,7 @@ u32 PlaceStoryEvent(u32 room) {
                 SaveData.period <= 1u && !GetFlag(FLAG_KNOWS_BLAIRS_SECRET) &&
                 DayState.character_events[CHARACTER_BLAIR] == 0 &&
                 DayState.character_events[CHARACTER_ZANE] == 0) {
-                event = 659;
+                event = EVENT_BLAIRS_SECRET;
                 SaveData.characters[CHARACTER_BLAIR].room = room;
                 SaveData.characters[CHARACTER_ZANE].room = room;
                 DayState.character_events[CHARACTER_BLAIR] = event;
@@ -60,7 +61,7 @@ u32 PlaceStoryEvent(u32 room) {
             if (dorm == DORM_SLIFER && SaveData.counters[COUNTER_DAYS_IN_MY_ROOM].running &&
                 SaveData.counters[COUNTER_DAYS_IN_MY_ROOM].count > 8u &&
                 DayState.character_events[CHARACTER_CHUMLEY] == 0) {
-                event = 534;
+                event = EVENT_CHUMLEY_VISIT;
                 WAIT_IN_ROOM(CHARACTER_CHUMLEY, CHARACTER_EVERYONE);
             }
             break;
@@ -68,14 +69,14 @@ u32 PlaceStoryEvent(u32 room) {
             if (event == 0 && GetFlag(FLAG_BEAT_OBELISK_QUEENS) == 1 && SaveData.period == PERIOD_NIGHT &&
                 GetFlag(FLAG_SHADOW_DUELIST_1) == 1 && !GetFlag(FLAG_SHADOW_DUELIST_2) &&
                 DayState.character_events[CHARACTER_SHADOW_DUELIST] == 0) {
-                event = 620;
+                event = EVENT_SHADOW_DUELIST_2;
                 WAIT_IN_ROOM(CHARACTER_SHADOW_DUELIST, CHARACTER_EVERYONE);
             }
             break;
         case ROOM_VOLCANO_NEAR_CRATER:
             if (event == 0 && GetFlag(FLAG_BEAT_OBELISK_QUEENS) == 1 && SaveData.period == PERIOD_NIGHT &&
                 !GetFlag(FLAG_SHADOW_DUELIST_1) && DayState.character_events[CHARACTER_SHADOW_DUELIST] == 0) {
-                event = 615;
+                event = EVENT_SHADOW_DUELIST_1;
                 WAIT_IN_ROOM(CHARACTER_SHADOW_DUELIST, CHARACTER_EVERYONE);
             }
             break;

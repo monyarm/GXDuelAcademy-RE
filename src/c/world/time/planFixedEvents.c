@@ -1,4 +1,5 @@
 #include "global.h"
+#include "event_ids.h"
 #include "structs/Date.h"
 #include "characters.h"
 #include "counters.h"
@@ -70,7 +71,7 @@ s32 PlanFixedEvents(void) {
     while (date = GetNthWeekdayOfMonth(year, month, 1, 1), IN_CALENDAR(date)) {
         plan.day = DAYS_UNTIL(date) + 64;
         SET_SCHOOL_PLAN(PERIOD_AFTERNOON, ROOM_DUEL_ACADEMY_CLASSROOM, SCHEDULE_CLASS, 0, CHARACTER_BANNER,
-                        8);
+                        EVENT_ALLOWANCE);
         AddSaveDay(&plan);
         month++;
         if (month > 12) {
@@ -111,7 +112,7 @@ s32 PlanFixedEvents(void) {
         if ((u32)left <= 366) {
             plan.day = left + 64;
             SET_PLAN(PERIOD_MORNING, ROOM_DUEL_ACADEMY_DUEL_ARENA, 7, SCHEDULE_EVENT, CHARACTER_SHEPPARD,
-                     683);
+                     EVENT_FESTIVAL);
             AddSaveDay(&plan);
             SetFlag(FLAG_FESTIVAL_PLANNED);
             planned = 1;
@@ -126,7 +127,7 @@ s32 PlanFixedEvents(void) {
             plan.kind = SCHEDULE_EVENT;
             plan.room = 0;
             plan.character = 0;
-            plan.event = 704;
+            plan.event = EVENT_CHRISTMAS;
             plan.unk_4_4 = 0;
             plan.unk_6_0 = 0;
             AddSaveDay(&plan);
@@ -138,7 +139,7 @@ s32 PlanFixedEvents(void) {
         days = DAYS_UNTIL(GetNextDate(1, 1));
         if (days <= 366) {
             plan.day = days + 64;
-            SET_PLAN(PERIOD_MORNING, 0, 7, SCHEDULE_EVENT, CHARACTER_JADEN, 710);
+            SET_PLAN(PERIOD_MORNING, 0, 7, SCHEDULE_EVENT, CHARACTER_JADEN, EVENT_NEW_YEAR);
             AddSaveDay(&plan);
             SetFlag(FLAG_NEW_YEAR_PLANNED);
             planned = 1;
@@ -149,7 +150,8 @@ s32 PlanFixedEvents(void) {
         if (IN_CALENDAR(day)) {
             MoveEventEarlier(day, PERIOD_MORNING);
             plan.day = DAYS_UNTIL(day) + 64;
-            SET_PLAN(PERIOD_MORNING, ROOM_DUEL_ACADEMY_DUEL_ARENA, 7, SCHEDULE_EVENT, CHARACTER_ALEXIS, 1142);
+            SET_PLAN(PERIOD_MORNING, ROOM_DUEL_ACADEMY_DUEL_ARENA, 7, SCHEDULE_EVENT, CHARACTER_ALEXIS,
+                     EVENT_VALENTINE_SIGNUP);
             AddSaveDay(&plan);
             SetFlag(FLAG_VALENTINE_PLANNED);
             planned = 1;
@@ -160,7 +162,7 @@ s32 PlanFixedEvents(void) {
         if (IN_CALENDAR(day)) {
             MoveEventEarlier(day, PERIOD_MORNING);
             plan.day = DAYS_UNTIL(day) + 64;
-            SET_PLAN(PERIOD_MORNING, 0, 7, SCHEDULE_EVENT, CHARACTER_ALEXIS, 1193);
+            SET_PLAN(PERIOD_MORNING, 0, 7, SCHEDULE_EVENT, CHARACTER_ALEXIS, EVENT_REVERSE_VALENTINE);
             AddSaveDay(&plan);
             SetFlag(FLAG_REVERSE_VALENTINE_PLANNED);
             planned = 1;
@@ -178,7 +180,7 @@ s32 PlanFixedEvents(void) {
             break;
         }
         plan.day = ahead + 64;
-        SET_CHAZZ_PLAN(PERIOD_MORNING, ROOM_DUEL_ACADEMY_CLASSROOM, CHARACTER_SHEPPARD, 642);
+        SET_CHAZZ_PLAN(PERIOD_MORNING, ROOM_DUEL_ACADEMY_CLASSROOM, CHARACTER_SHEPPARD, EVENT_CHAZZ_RETURNS);
         AddSaveDay(&plan);
         ahead = 15;
         for (;;) {
@@ -191,7 +193,8 @@ s32 PlanFixedEvents(void) {
             break;
         }
         plan.day = ahead + 64;
-        SET_CHAZZ_PLAN(PERIOD_NIGHT, ROOM_OBELISK_BLUE_BOYS_DORM_LOBBY, CHARACTER_SHADOW_DUELIST, 697);
+        SET_CHAZZ_PLAN(PERIOD_NIGHT, ROOM_OBELISK_BLUE_BOYS_DORM_LOBBY, CHARACTER_SHADOW_DUELIST,
+                       EVENT_CRONIES_ASK_FOR_HELP);
         AddSaveDay(&plan);
         ahead = 3;
         for (;;) {
@@ -200,7 +203,8 @@ s32 PlanFixedEvents(void) {
             for (; period <= PERIOD_NIGHT; period++) {
                 if (!FindSaveDay(SaveData.today + ahead, period)) {
                     plan.day = ahead + 64;
-                    SET_CHAZZ_PLAN(period, ROOM_DUEL_ACADEMY_CLASSROOM, CHARACTER_JASMINE, 483);
+                    SET_CHAZZ_PLAN(period, ROOM_DUEL_ACADEMY_CLASSROOM, CHARACTER_JASMINE,
+                                   EVENT_CHAZZ_DROPPED_OUT_RUMOR);
                     AddSaveDay(&plan);
                     break;
                 }
@@ -228,26 +232,26 @@ s32 PlanFixedEvents(void) {
         }
         plan.day = DAYS_UNTIL(day) + 64;
         SET_SCHOOL_PLAN(PERIOD_MORNING, ROOM_DUEL_ACADEMY_CLASSROOM, SCHEDULE_EVENT, 1, CHARACTER_CROWLER,
-                        387);
+                        EVENT_EXAM_ANNOUNCEMENT);
         AddSaveDay(&plan);
         plan.day = DAYS_UNTIL(date) + 64;
         SET_SCHOOL_PLAN(PERIOD_MORNING, ROOM_DUEL_ACADEMY_CLASSROOM, SCHEDULE_EVENT_ALT, 0, CHARACTER_BANNER,
-                        350);
+                        EVENT_WRITTEN_EXAM);
         AddSaveDay(&plan);
         plan.period = PERIOD_AFTERNOON;
         plan.room = ROOM_DUEL_ACADEMY_TEST_ROOM;
         plan.character = CHARACTER_CHUMLEY;
-        plan.event = 378;
+        plan.event = EVENT_PRACTICAL_EXAM;
         AddSaveDay(&plan);
         plan.period = PERIOD_NIGHT;
         plan.room = ROOM_DUEL_ACADEMY_TEST_ROOM;
         plan.character = CHARACTER_CHUMLEY;
-        plan.event = 360;
+        plan.event = EVENT_EXAM_RESULTS;
         AddSaveDay(&plan);
         if (year == 0 && month == 10) {
             plan.day = DAYS_UNTIL(date) + 56;
             SET_SCHOOL_PLAN(PERIOD_AFTERNOON, ROOM_SLIFER_RED_DORM_JADENS_ROOM, SCHEDULE_EVENT, 1,
-                            CHARACTER_SYRUS, 451);
+                            CHARACTER_SYRUS, EVENT_TIMED_DUELS_RUMOR);
             AddSaveDay(&plan);
         }
         month++;

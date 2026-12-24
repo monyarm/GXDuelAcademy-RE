@@ -1,4 +1,5 @@
 #include "global.h"
+#include "event_ids.h"
 #include "characters.h"
 #include "flags.h"
 #include "game/random.h"
@@ -13,25 +14,25 @@ s32 CheckDayEvent(u32 day) {
     u32 script = SaveData.days[day].event;
 
     switch (script) {
-        case 350:
+        case EVENT_WRITTEN_EXAM:
             if (GetFlag(FLAG_EXAM_EXEMPT)) break;
             if ((u32)Mod(Random() & 0xFFFF, 100) > 9) break;
-            SysState.event = 1009;
+            SysState.event = EVENT_DOROTHY_NEEDS_HELP;
             SaveData.room = 1;
             SysState.written_exam_correct = 0;
             SysState.timed_duel_score = 0;
             break;
-        case 715:
-        case 1142:
+        case EVENT_VALENTINE_TOURNAMENT:
+        case EVENT_VALENTINE_SIGNUP:
             if (SaveData.characters[CHARACTER_FONTAINE].met && GetFlag(FLAG_BEAT_OBELISK_QUEENS) &&
                 SaveData.characters[CHARACTER_BLAIR].met && SaveData.characters[CHARACTER_CHAZZ].present)
                 break;
             ClearFlag(FLAG_VALENTINE_PLANNED);
             starts = 1;
             break;
-        case 453:
-        case 494:
-        case 830:
+        case EVENT_RAISE_YOUR_RANK_RUMOR:
+        case EVENT_REVERSE_VALENTINE_RUMOR:
+        case EVENT_CHAZZ_SMALL_TALK:
             if (SaveData.characters[CHARACTER_CHAZZ].present) break;
             starts = 1;
             break;

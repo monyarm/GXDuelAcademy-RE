@@ -10,7 +10,7 @@ import unittest.mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import archetypes, card_tables, cards, cardtext, cdata, duels, eventcheck, eventfile, eventids, eventtext, jsonc, ldlayout, ldruns, levers, locations, paths, pngio, regions, rom, shop, slug, songs, sprites, textcodec, textpool  # noqa: E402
+from gxda import archetypes, card_tables, cards, cardtext, cdata, duels, eventcheck, eventfile, eventids, events, eventtext, jsonc, ldlayout, ldruns, levers, locations, paths, pngio, regions, rom, shop, slug, songs, sprites, textcodec, textpool  # noqa: E402
 from gxda.textcodec import EncodeError  # noqa: E402
 import preprocessor  # noqa: E402
 
@@ -214,7 +214,7 @@ cut:
                'repeat': {'script': 0, 'scripts': 1, 'texts': 1, 'times': 1}}
         numbers, texts = eventids.assign([self.parse('event 8:\n    "x"\n    end\n'), self.parse(self.SRC)], ids, {101})
         self.assertEqual({n: s.path for n, s in numbers.items()},
-                         {7: 'event 7', 8: 'event 8', 9: 'event 7 > 1', 10: 'label out'})
+                         {7: 'event first_allowance', 8: 'event allowance', 9: 'event first_allowance > 1', 10: 'label out'})
         self.assertEqual(sorted(texts), [100, *range(102, 110), 500])
         self.assertEqual([[c[0] for c in numbers[n].commands[-2:]] for n in (7, 9)], [['goto', 'end'], ['end']])
         ids |= {'unreachable': {'none': [7]}, 'numbers': {'7': {'1': 20}}, 'texts': {'7': {'1': 300}}}
@@ -231,7 +231,7 @@ cut:
             self.assertRaisesRegex(AssertionError, message, self.parse, src)
 
     def test_conditions_round_trip(self):
-        src = '''event 1:
+        src = '''event 9001:
     if not flag got_dorm: jump out
     if has_gift_card
     if has_spare_card:
@@ -256,13 +256,21 @@ label out:
 end
 '''
         scripts = self.parse(src)
-        for n, s in enumerate(scripts, 1):
+        for n, s in enumerate(scripts, 9001):
             s.number = n
         for s in scripts:
             for _, params in s.commands:
                 params[:] = [f'@{p.number}' if isinstance(p, eventfile.Script) else p for p in params]
-        with unittest.mock.patch.object(eventfile, 'label_names', lambda: {'@2': 'out', '@3': 'out'}):
+        with unittest.mock.patch.object(eventfile, 'label_names', lambda: {'@9002': 'out', '@9003': 'out'}):
             self.assertEqual(eventfile.dump(scripts), src)
+
+    def test_names(self):
+        with unittest.mock.patch.dict(events.enums(), event=({5: 'first_night'}, {'first_night': 5})):
+            for word in ('first_night', '5'):
+                script, = eventfile.parse(f'event {word}:\nend\n', 'test')
+                self.assertEqual((script.event, script.path), (5, 'event first_night'))
+            self.assertEqual([eventfile.file_name(n) for n in (5, 6)], ['first_night', '0006'])
+            self.assertRaisesRegex(AssertionError, 'not a event', eventfile.parse, 'event second_night:\nend\n', 'test')
 
     def test_scenes(self):
         body = lambda src: self.parse(src)[0].commands[:-1]

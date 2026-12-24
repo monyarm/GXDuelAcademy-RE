@@ -1,4 +1,5 @@
 #include "global.h"
+#include "event_ids.h"
 #include "structs/Date.h"
 #include "characters.h"
 #include "counters.h"
@@ -32,12 +33,12 @@ u32 ChooseMail(struct NewMail *out) {
         !GetFlag(FLAG_CROWLER_DOUBT_PLANNED) && !FindSaveDay(SaveData.today, SaveData.period)) {
         struct SaveDay plan;
 
-        event = 568;
+        event = EVENT_CROWLERS_DOUBT;
         TELL(2, CHARACTER_ZANE, ROOM_DUEL_ACADEMY_DUEL_ARENA);
         SetFlag(FLAG_CROWLER_DOUBT_PLANNED);
         plan.day = TODAY;
         plan.period = SaveData.period;
-        SET_EVENT(plan, CHARACTER_ZANE, ROOM_DUEL_ACADEMY_DUEL_ARENA, 568);
+        SET_EVENT(plan, CHARACTER_ZANE, ROOM_DUEL_ACADEMY_DUEL_ARENA, EVENT_CROWLERS_DOUBT);
         AddSaveDay(&plan);
     }
     if (event == 0 && GetFlag(FLAG_HINT_RA_UNLOCKED) == 1 && !GetFlag(FLAG_HEARD_DORM_SWITCH)) {
@@ -67,68 +68,68 @@ u32 ChooseMail(struct NewMail *out) {
         !GetFlag(FLAG_HEARD_BLAIR_LOOKS_LIKE_A_GIRL)) {
         if (!SaveData.characters[CHARACTER_BLAIR_1].present &&
             !SaveData.characters[CHARACTER_BLAIR].present) {
-            event = 319;
+            event = EVENT_MEET_BLAIR_1;
             TELL(10, CHARACTER_CHUMLEY, ROOM_SLIFER_RED_DORM_FRONT_OF_DORM);
         }
         SetFlag(FLAG_HEARD_BLAIR_LOOKS_LIKE_A_GIRL);
     }
     if (event == 0 && SaveData.today >= DateToDays(1, 10, 1) && !GetFlag(FLAG_HEARD_GERARD_LOOKS_OLD)) {
         if (!SaveData.characters[CHARACTER_GERARD].present) {
-            event = 320;
+            event = EVENT_MEET_GERARD;
             TELL(11, CHARACTER_CHUMLEY, ROOM_DUEL_ACADEMY_FRONT_OF_SCHOOL);
         }
         SetFlag(FLAG_HEARD_GERARD_LOOKS_OLD);
     }
     if (event == 0 && rank == 13 && !GetFlag(FLAG_HEARD_FONTAINE_IS_KIND)) {
-        event = 557;
+        event = EVENT_FONTAINE_IS_KIND;
         TELL(13, CHARACTER_CHUMLEY, ROOM_SLIFER_RED_DORM_CAFETERIA);
         SetFlag(FLAG_HEARD_FONTAINE_IS_KIND);
     }
     if (event == 0 && SaveData.today > 30 && !GetFlag(FLAG_SAW_POWER_BOND) &&
         !GetFlag(FLAG_HEARD_SYRUS_IN_THE_MORNING)) {
-        event = 561;
+        event = EVENT_POWER_BOND;
         TELL(14, CHARACTER_JADEN, ROOM_SLIFER_RED_DORM_JADENS_ROOM);
         SetFlag(FLAG_HEARD_SYRUS_IN_THE_MORNING);
     }
     if (event == 0 && SaveData.counters[5].running && SaveData.counters[5].count == 0 &&
         !GetFlag(FLAG_HEARD_SARTYR_GETS_LONELY) && SaveData.characters[CHARACTER_BASTION].met) {
-        event = 584;
+        event = EVENT_LONELY_SARTYR;
         TELL(17, CHARACTER_BASTION, ROOM_RA_YELLOW_DORM_FRONT_OF_DORM);
         SetFlag(FLAG_HEARD_SARTYR_GETS_LONELY);
     }
     if (event == 0 && SaveData.characters[CHARACTER_BRIER].met &&
         SaveData.characters[CHARACTER_BEAUREGARD].met && SaveData.characters[CHARACTER_BASTION].met &&
         !GetFlag(FLAG_COWARD_BROTHERS_GOT_SERIOUS) && !GetFlag(FLAG_HEARD_BRIER_AND_BEAUREGARD)) {
-        event = 589;
+        event = EVENT_COWARD_BROTHERS;
         TELL(18, CHARACTER_BASTION, ROOM_RA_YELLOW_DORM_CAFETERIA);
         SetFlag(FLAG_HEARD_BRIER_AND_BEAUREGARD);
     }
     if (event == 0 && SaveData.characters[CHARACTER_BLAIR_1].present && SaveData.counters[8].count <= 9u &&
         !GetFlag(FLAG_SAW_HEROES_SCOLDED) && !GetFlag(FLAG_HEARD_BLAIR_AT_HARBOR)) {
-        event = 597;
+        event = EVENT_HEROES_SCOLDED;
         TELL(19, CHARACTER_JADEN, ROOM_SLIFER_RED_DORM_FRONT_OF_DORM);
         SetFlag(FLAG_HEARD_BLAIR_AT_HARBOR);
     }
     if (event == 0 && SaveData.today > 29 && dorm == DORM_SLIFER && !GetFlag(FLAG_SAW_THE_REAL_HEADMASTER) &&
         !GetFlag(FLAG_HEARD_REAL_HEADMASTER)) {
-        event = 610;
+        event = EVENT_REAL_HEADMASTER;
         TELL(21, CHARACTER_SYRUS, ROOM_SLIFER_RED_DORM_CAFETERIA);
         SetFlag(FLAG_HEARD_REAL_HEADMASTER);
     }
     if (event == 0 && GetFlag(FLAG_BEAT_OBELISK_QUEENS) == 1 && !GetFlag(FLAG_HEARD_SHADOW_GAMES)) {
-        event = 615;
+        event = EVENT_SHADOW_DUELIST_1;
         TELL(22, CHARACTER_JADEN, ROOM_DUEL_ACADEMY_GYM);
         SetFlag(FLAG_HEARD_SHADOW_GAMES);
     }
     if (event == 0 && GetFlag(FLAG_BEAT_OBELISK_QUEENS) == 1 && !GetFlag(FLAG_HEARD_THIEF_MEET_EVERYONE)) {
-        event = 630;
+        event = EVENT_GERARD_INTERVIEW;
         TELL(23, CHARACTER_SYRUS, ROOM_SLIFER_RED_DORM_JADENS_ROOM);
         SetFlag(FLAG_HEARD_THIEF_MEET_EVERYONE);
     }
     if (event == 0 && GetFlag(FLAG_SAW_HEROES_SCOLDED) == 1 && GetFlag(FLAG_BEAT_YUGIS_DECK) == 1 &&
         !GetFlag(FLAG_KNOWS_BLAIRS_SECRET) && !GetFlag(FLAG_HEARD_BLAIR_AT_BOYS_DORM)) {
         if (rank <= 5) {
-            event = 659;
+            event = EVENT_BLAIRS_SECRET;
             TELL(29, CHARACTER_CHUMLEY, ROOM_DUEL_ACADEMY_TEST_ROOM);
         }
         SetFlag(FLAG_HEARD_BLAIR_AT_BOYS_DORM);
@@ -143,18 +144,18 @@ u32 ChooseMail(struct NewMail *out) {
                 GetDuelStatByType(CHARACTER_DAMON, DUEL_STAT_WINS) +
                 GetDuelStatByType(CHARACTER_TORREY, DUEL_STAT_WINS) >
             2u) {
-        event = 673;
+        event = EVENT_CROWLERS_REVENGE;
         TELL(31, CHARACTER_SYRUS, ROOM_DUEL_ACADEMY_FRONT_OF_SCHOOL);
         SetFlag(FLAG_HEARD_CROWLER_REVENGE);
     }
     if (event == 0 && GetFlag(FLAG_KNOWS_BLAIRS_SECRET) == 1 && !GetFlag(FLAG_BASTION_SEVENTH_DECK_DONE) &&
         !GetFlag(FLAG_HEARD_BASTION_ANTI_JADEN_DECK)) {
-        event = 678;
+        event = EVENT_BASTION_SEVENTH_DECK;
         TELL(32, CHARACTER_JADEN, ROOM_SLIFER_RED_DORM_FRONT_OF_DORM);
         SetFlag(FLAG_HEARD_BASTION_ANTI_JADEN_DECK);
     }
     if (event == 0 && SaveData.today > 14 && SaveData.today <= 28 && !GetFlag(FLAG_HEARD_FESTIVAL)) {
-        event = 683;
+        event = EVENT_FESTIVAL;
         TELL(33, CHARACTER_SYRUS, ROOM_DUEL_ACADEMY_CLASSROOM);
         SetFlag(FLAG_HEARD_FESTIVAL);
     }
@@ -163,7 +164,7 @@ u32 ChooseMail(struct NewMail *out) {
 
         DaysToDate(SaveData.today, &date);
         if (date.year != 0 && date.month == 10 && date.day >= 15 && date.day <= 31) {
-            event = 683;
+            event = EVENT_FESTIVAL;
             out->room = ROOM_DUEL_ACADEMY_CLASSROOM;
             switch (SaveData.player.dorm) {
                 case DORM_RA:
@@ -184,7 +185,7 @@ u32 ChooseMail(struct NewMail *out) {
     }
     if (event == 0 && !GetFlag(FLAG_FESTIVAL_OVER) && SaveData.today > 55 &&
         GetFlag(FLAG_GERARD_INTERVIEW_DONE) == 1 && !GetFlag(FLAG_HEARD_GERARD_CHEERING)) {
-        event = 702;
+        event = EVENT_FESTIVAL_GERARD_TALKS;
         TELL(39, CHARACTER_CHUMLEY, ROOM_SLIFER_RED_DORM_CAFETERIA);
         SetFlag(FLAG_HEARD_GERARD_CHEERING);
     }
@@ -194,7 +195,7 @@ u32 ChooseMail(struct NewMail *out) {
          GetFlag(FLAG_WALKED_HOME_WITH_ALEXIS) == 1 || GetFlag(FLAG_WALKED_HOME_WITH_CHAZZ) == 1 ||
          GetFlag(FLAG_WALKED_HOME_WITH_ZANE) == 1) &&
         !GetFlag(FLAG_HEARD_GOING_HOME_TOGETHER)) {
-        event = 1072;
+        event = EVENT_WAY_HOME;
         TELL(40, CHARACTER_BANNER, ROOM_SLIFER_RED_DORM_HEADMASTERS_ROOM);
         SetFlag(FLAG_HEARD_GOING_HOME_TOGETHER);
     }
@@ -203,7 +204,7 @@ u32 ChooseMail(struct NewMail *out) {
 
         DaysToDate(SaveData.today, &date);
         if (date.month == 12 && date.day >= 8 && date.day <= 14) {
-            event = 710;
+            event = EVENT_NEW_YEAR;
             TELL(44, CHARACTER_CHUMLEY, ROOM_SLIFER_RED_DORM_JADENS_ROOM);
             SetFlag(FLAG_HEARD_NEW_YEAR);
         }
@@ -213,7 +214,7 @@ u32 ChooseMail(struct NewMail *out) {
 
         DaysToDate(SaveData.today, &date);
         if (date.month == 2 && date.day >= 25 && date.day <= 31) {
-            event = 1193;
+            event = EVENT_REVERSE_VALENTINE;
             TELL(49, CHARACTER_SYRUS, ROOM_DUEL_ACADEMY_SHOP);
             SetFlag(FLAG_HEARD_GIFTS_FOR_THE_GIRLS);
         }

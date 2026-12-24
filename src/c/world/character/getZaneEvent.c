@@ -8,7 +8,7 @@ u32 GetZaneEvent(void) {
 
     if (!SaveData.characters[CHARACTER_ZANE].met) event = 1;
     if (event == 0) {
-        EVENT_BY_RANK(rank, 130, 136, 142);
+        EVENT_BY_RANK(rank, EVENT_ZANE_DUEL);
     }
     return event;
 }

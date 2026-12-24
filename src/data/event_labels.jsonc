@@ -25,7 +25,7 @@
   // event 659
   "661": "at_the_harbor", "665": "secret_kept",
   // event 683
-  "702": "gerard_talks", "1018": "opening", "1019": "questions", "1023": "dorm_matches", "1025":
+  "1018": "opening", "1019": "questions", "1023": "dorm_matches", "1025":
   "slifer_vs_syrus", "1027": "slifer_lost", "1030": "slifer_second_duel", "1033": "slifer_won", "1037":
   "ra_lost", "1042": "ra_vs_bastion", "1046": "obelisk_lost", "1047": "obelisk_vs_zane", "1051":
   "obelisk_won", "1052": "interdorm_duel", "1055": "slifer_final", "1057": "slifer_champion", "1058":
@@ -36,7 +36,7 @@
   // event 710
   "711": "slifer_party",
   // event 715
-  "1142": "signup", "1143": "entered", "1144": "not_entering", "1145": "got_chocolate", "1146": "rules",
+  "1143": "entered", "1144": "not_entering", "1145": "got_chocolate", "1146": "rules",
   "1147": "round_1", "1148": "round_1_vs_syrus", "1150": "lost_to_syrus", "1151": "lost_to_brier", "1152":
   "round_2", "1153": "round_2_vs_chumley", "1156": "lost_to_chumley", "1157": "lost_to_damon", "1158":
   "lost_to_dimitri", "1159": "round_3", "1160": "round_3_vs_jaden", "1163": "lost_to_jaden", "1164":
@@ -46,11 +46,11 @@
   "1187": "redo_vs_chazz", "1188": "redo_vs_alexis", "1189": "redo_vs_jasmine", "1190": "redo_vs_mindy",
   "1191": "redo_vs_fontaine", "1192": "redo_vs_blair",
   // event 726
-  "1193": "reverse_valentine", "1195": "choose_gift", "1198": "no_card_to_give", "1201": "nothing_for_alexis",
+  "1195": "choose_gift", "1198": "no_card_to_give", "1201": "nothing_for_alexis",
   "1204": "nothing_for_jasmine", "1207": "nothing_for_mindy", "1210": "nothing_for_fontaine", "1213":
   "nothing_for_blair", "1214": "ask_gift",
   // event 1009
-  "350": "written_exam", "357": "with_jaden_and_syrus", "358": "with_bastion", "359": "with_alexis", "1013":
+  "357": "with_jaden_and_syrus", "358": "with_bastion", "359": "with_alexis", "1013":
   "to_the_exam",
   // event 1072
   "1076": "jaden_at_dorm", "1079": "syrus", "1082": "syrus_at_dorm", "1085": "chumley", "1088":

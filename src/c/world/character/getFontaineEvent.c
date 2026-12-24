@@ -7,11 +7,11 @@ u32 GetFontaineEvent(void) {
     u32 rank = SaveData.player.rank;
     u32 dorm = SaveData.player.dorm;
 
-    if (!SaveData.characters[CHARACTER_FONTAINE].met) event = 309;
+    if (!SaveData.characters[CHARACTER_FONTAINE].met) event = EVENT_MEET_FONTAINE;
     if (event == 0) {
-        if (dorm <= DORM_RA && rank == 13) event = 557;
+        if (dorm <= DORM_RA && rank == 13) event = EVENT_FONTAINE_IS_KIND;
         if (event == 0) {
-            EVENT_BY_RANK(rank, 190, 196, 202);
+            EVENT_BY_RANK(rank, EVENT_FONTAINE_DUEL);
         }
     }
     return event;

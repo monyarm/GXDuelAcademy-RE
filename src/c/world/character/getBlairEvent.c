@@ -4,6 +4,6 @@
 u32 GetBlairEvent(void) {
     u32 event = 0;
 
-    EVENT_BY_RANK(SaveData.player.rank, 265, 270, 275);
+    EVENT_BY_RANK(SaveData.player.rank, EVENT_BLAIR_DUEL);
     return event;
 }

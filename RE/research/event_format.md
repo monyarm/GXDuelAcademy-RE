@@ -6,7 +6,7 @@ compiles the scripts and `tools/format_text_pool.py` the texts.  Parser and writ
 `tools/gxda/eventfile.py`; text codes: `tools/gxda/eventtext.py`.
 
 ```
-event 561:
+event power_bond:
     syrus approaches
     syrus "Watch me, {jaden}!"
     syrus happy "I'll prove it!" pause
@@ -29,8 +29,10 @@ end
 
 ## Blocks
 
-- `event <number>:` is a script the game starts by its number. `label <name>:` is one that several
-  branches lead to (`jump <name>`); an event of the same file is reached with `jump event <number>`.
+- `event <name>:` is a script the game starts by its number; `src/data/event_names.jsonc` gives the
+  numbers their names, also for the C code (`EVENT_<NAME>`, `event_ids.h`) and the file
+  (`<name>.evt`). An event without a name is written with its number. `label <name>:` is one that several
+  branches lead to (`jump <name>`); an event of the same file is reached with `jump event <name>`.
   The labels may stand in any order. An export takes their names from
   `src/data/event_labels.jsonc`.
 - A branch is a block below it, or `jump` on its line. A branch that is not written goes on with the
@@ -155,6 +157,6 @@ An event with a number above 1223 makes the table longer.
 ## JP
 
 JP has the same scripts. Next to a US or EU ROM only its texts are extracted, to
-`src/data/events/jp/<event>.txt`: a section per script (`event 561 > no:`) with its texts in the order
+`src/data/events/jp/<event>.txt`: a section per script (`event power_bond > no:`) with its texts in the order
 of the `.evt` file; `text "..."` is one that is not speech. A script without a section keeps the base
 text. With only the JP ROM, `src/data/events/jp/` has `.evt` files with the JP texts.

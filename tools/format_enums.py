@@ -9,6 +9,7 @@ path; ROM-derived names, so not committed):
   flags.h       enum Flag (FLAG_*: GetFlag's numbers, flags.jsonc)
   counters.h    enum Counter (COUNTER_*: places in SaveData.counters)
   schedule.h    enum ScheduleKind (SCHEDULE_*, what a planned event is)
+  event_ids.h   enum Event (EVENT_*, event_names.jsonc: what SysState.event starts)
   packs.h       enum Pack (PACK_*, pack "id" order) and the rules of the packs from shop/*.json:
                 RESTOCK_WEEK_OFFSET_CASES, RETURN_PACK_KIND, <KIND>_PACK_SALE_CASES
   duels.h       enum Duel (DUEL_*, duels.json index), the names of the special duels and the case
@@ -37,6 +38,7 @@ HEADERS = {
     'schedule.h': [('ScheduleKind', 'schedule', 'SCHEDULE_')],
     'flags.h': [('Flag', 'flag', 'FLAG_')],
     'counters.h': [('Counter', 'counter', 'COUNTER_')],
+    'event_ids.h': [('Event', 'event', 'EVENT_')],
     'packs.h': [('Pack', 'pack', 'PACK_')],
     'audio_ids.h': [('Music', 'song', 'MUSIC_'), ('Sound', 'sfx', 'SOUND_')],
 }
