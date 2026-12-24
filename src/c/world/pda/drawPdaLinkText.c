@@ -7,7 +7,7 @@ void InitTextCanvasWrap(u32 width, u32 height, u32 palette, u32 line_gap);
 void DrawCenteredText(s32 x, s32 width, s32 y, const char *text, u32 color, u32 shadow);
 void DrawText(s32 x, s32 y, s32 color, const char *text);
 void CopyTextToBg(void *dst, u16 background);
-void F_080C4BA4(void);
+void FillDuelRecordTextMap(void);
 
 /* the title and the explanation of the chosen entry of the Link page */
 void DrawPdaLinkText(void) {
@@ -28,5 +28,5 @@ void DrawPdaLinkText(void) {
     }
     CopyTextToBg((u8 *)&VRAM + 0xA940, 0);
     TextState.pixels_4bpp = 0;
-    F_080C4BA4();
+    FillDuelRecordTextMap();
 }

@@ -57,7 +57,7 @@ F_08007A08:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
-    bl	F_08009E90
+    bl	FadeInDuelDisplay
     cmp	r0, #0
     bne	.L_skip_6
     b	.L_skip_4

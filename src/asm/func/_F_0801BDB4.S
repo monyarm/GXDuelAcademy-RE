@@ -163,7 +163,7 @@ F_0801BDB4:
     ldr	r1, [sp, #24]
     ldr	r2, [sp, #28]
     ldr	r3, [sp, #32]
-    bl	F_08009EE8
+    bl	DrawCardInZone
 .L_skip_4:
     movs	r7, #145
     lsl	r7, r7, #4
@@ -240,7 +240,7 @@ F_0801BDB4:
     mov	r0, ip
     movs	r2, #0
     movs	r3, #0
-    bl	F_08009EE8
+    bl	DrawCardInZone
 .L_skip_9:
     mov	r0, r8
     cmp	r0, #15

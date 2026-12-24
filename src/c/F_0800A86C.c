@@ -2,7 +2,7 @@
 #include "structs/DuelState.h"
 
 s32 RunCardPutDown(void);
-void F_08009F5C(u32 player, u32 zone, u32 defense, u32 card);
+void DrawTokenInZone(u32 player, u32 zone, u32 defense, u32 card);
 
 void F_0800A86C(void) {
     u32 player = DuelState.screen_to.player;
@@ -18,7 +18,7 @@ void F_0800A86C(void) {
             switch (zone) {
                 case 0:
                 case 5:
-                    F_08009F5C(player, zone + index, defense, DuelState.screen_card);
+                    DrawTokenInZone(player, zone + index, defense, DuelState.screen_card);
                     break;
             }
             break;

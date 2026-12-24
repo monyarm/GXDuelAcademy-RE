@@ -14,7 +14,7 @@ void StartNewSave(void) {
     SetRomLanguage();
     SAVE_ANIMATION_SPEED = 1;
     SAVE_CONFIRM_ACTIVATION = 0;
-    SAVE_OPTION_0_6 = 0;
+    SAVE_SIMPLE_BATTLE = 0;
     SAVE_SHOW_CUT_INS = 1;
     SAVE_JAPANESE_NAMES = 1;
     SetDP(0);

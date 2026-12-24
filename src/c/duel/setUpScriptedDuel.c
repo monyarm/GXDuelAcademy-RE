@@ -1,6 +1,6 @@
 #include "global.h"
 #include "structs/SysState.h"
-u16 F_08009E90(void);
+u16 FadeInDuelDisplay(void);
 void ClearDuel(void);
 void InitDuelState(void);
 void SetUpTimedDuel(u16 duel);
@@ -17,6 +17,6 @@ u16 SetUpScriptedDuel(void) {
             SysState.duel_substep++;
             return 0;
         default:
-            return F_08009E90();
+            return FadeInDuelDisplay();
     }
 }

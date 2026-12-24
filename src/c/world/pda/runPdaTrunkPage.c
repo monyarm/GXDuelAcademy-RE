@@ -3,7 +3,7 @@
 
 s32 InitTrunkList(void);
 s32 FadeInDuelCardList(void);
-s32 F_080C09B0(void);
+s32 RunTrunkScreen(void);
 s32 FadeOutDuelCardList(void);
 s32 CloseDuelCardList(void);
 void LoadPdaScreen(void);
@@ -21,7 +21,7 @@ void RunPdaTrunkPage(void) {
             if (FadeInDuelCardList()) PdaScreen.page_step = 3;
             break;
         case 3:
-            if (F_080C09B0()) PdaScreen.page_step = 4;
+            if (RunTrunkScreen()) PdaScreen.page_step = 4;
             break;
         case 4:
             if (FadeOutDuelCardList()) PdaScreen.page_step = 5;

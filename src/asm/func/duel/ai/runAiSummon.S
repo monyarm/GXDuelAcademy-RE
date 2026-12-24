@@ -45,7 +45,7 @@ RunAiSummon:
 .L_skip_4:
     bl	SaveDuelistsForAi
     mov	r0, sp
-    bl	F_08071BA0
+    bl	SimulateAiAttacks
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     mov	r8, r0
@@ -72,7 +72,7 @@ RunAiSummon:
     beq	.L_skip_16
     add	r4, sp, #12
     add	r0, r4, #0
-    bl	F_08071BA0
+    bl	SimulateAiAttacks
     cmp	r0, #0
     beq	.L_skip_16
     ldr	r1, [sp, #12]

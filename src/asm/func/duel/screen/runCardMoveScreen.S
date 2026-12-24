@@ -104,7 +104,7 @@ RunCardMoveScreen:
     beq	.L_skip_7
     add	r0, r6, #0
     add	r1, r3, #0
-    bl	F_08009FA8
+    bl	DrawClosedZone
     b	.L_case_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -115,7 +115,7 @@ RunCardMoveScreen:
     add	r0, r6, #0
     ldr	r2, [sp, #4]
     ldr	r3, [sp, #8]
-    bl	F_08009EE8
+    bl	DrawCardInZone
     b	.L_case_5
 .L_case_4:
     add	r0, r6, #0
@@ -128,14 +128,14 @@ RunCardMoveScreen:
     add	r1, r4, #0
     movs	r2, #1
     movs	r3, #1
-    bl	F_08009FE4
+    bl	DrawPile
     b	.L_case_5
 .L_skip_8:
     add	r0, r6, #0
     add	r1, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_08009FE4
+    bl	DrawPile
     b	.L_case_5
 .L_case_6:
     ldr	r1, =DuelState
@@ -233,7 +233,7 @@ RunCardMoveScreen:
     mov	r0, r8
     ldr	r2, [sp, #12]
     mov	r3, sl
-    bl	F_08009EE8
+    bl	DrawCardInZone
     b	.L_case_8
 .L_case_9:
     ldr	r0, =DuelState
@@ -250,7 +250,7 @@ RunCardMoveScreen:
     add	r1, r5, #0
     movs	r2, #1
     movs	r3, #0
-    bl	F_08009FE4
+    bl	DrawPile
 .L_case_8:
     ldr	r1, =DuelState
     movs	r0, #17

@@ -9,7 +9,7 @@ struct PdaSettings
     u8 row:3;
     u8 animation_speed:2;
     u8 confirm_activation:1;
-    u8 option_0_6:1;
+    u8 simple_battle:1;
     u8 show_cut_ins:1;
     u8 japanese_names:1;
     u8 unk_1_1:7;

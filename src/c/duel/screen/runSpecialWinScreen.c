@@ -7,7 +7,7 @@ void OpenSpecialWin(u32);
 s32 RunSpecialWin(void);
 s32 FadeOutByOneStep(void);
 s32 F_08009E7C(void);
-s32 F_08009E90(void);
+s32 FadeInDuelDisplay(void);
 void ResetDestinyBoardLetter(void);
 s32 ShowDestinyBoardLetter(u32 letter);
 s32 FadeInSpecialWin(void);
@@ -46,7 +46,7 @@ void RunSpecialWinScreen(void) {
                     }
                     break;
                 case 5:
-                    if (F_08009E90()) DuelState.screen_running = 0;
+                    if (FadeInDuelDisplay()) DuelState.screen_running = 0;
                     break;
             }
             break;
@@ -91,7 +91,7 @@ void RunSpecialWinScreen(void) {
                     }
                     break;
                 case 8:
-                    if (F_08009E90()) DuelState.screen_running = 0;
+                    if (FadeInDuelDisplay()) DuelState.screen_running = 0;
                     break;
             }
             break;
@@ -133,7 +133,7 @@ void RunSpecialWinScreen(void) {
                     }
                     break;
                 case 8:
-                    if (F_08009E90()) DuelState.screen_running = 0;
+                    if (FadeInDuelDisplay()) DuelState.screen_running = 0;
                     break;
             }
             break;

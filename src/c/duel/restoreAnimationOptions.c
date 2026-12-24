@@ -8,5 +8,5 @@ void RestoreAnimationOptions(void) {
     struct ScriptedDuel *duel = &ScriptedDuel;
 
     options->animation_speed = duel->animation_speed;
-    options->unk_0_6 = duel->option_0_6;
+    options->simple_battle = duel->simple_battle;
 }

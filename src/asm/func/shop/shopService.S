@@ -2,7 +2,7 @@
 .thumb
 ShopService:
     push	{r4, lr}
-    bl	F_080D8570
+    bl	CountPacksOnSale
     cmp	r0, #0
     bne	.L_skip
     ldr	r4, =ShopState

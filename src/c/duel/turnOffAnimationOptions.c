@@ -6,6 +6,6 @@
 void TurnOffAnimationOptions(void) {
     ScriptedDuel.animation_speed = SAVE_ANIMATION_SPEED;
     SAVE_ANIMATION_SPEED = 0;
-    ScriptedDuel.option_0_6 = SAVE_OPTION_0_6;
-    SAVE_OPTION_0_6 = 0;
+    ScriptedDuel.simple_battle = SAVE_SIMPLE_BATTLE;
+    SAVE_SIMPLE_BATTLE = 0;
 }

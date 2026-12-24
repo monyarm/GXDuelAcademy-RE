@@ -22,13 +22,13 @@ s32 EffectCut5429(struct CardEffectArgs *args) {
                 if (SysState.keys_pressed & KEY_B) return EFFECT_HANDLER_STEP_120;
                 return EFFECT_HANDLER_STEP_127;
             case EFFECT_HANDLER_STEP_10:
-                if (F_08009EA0()) return 11;
+                if (FadeOutDuelDisplay()) return 11;
                 return EFFECT_HANDLER_STEP_10;
             case 11:
                 if (RunCardDetailScreen()) return 12;
                 return 11;
             case 12:
-                if (F_08009E90()) return EFFECT_HANDLER_STEP_127;
+                if (FadeInDuelDisplay()) return EFFECT_HANDLER_STEP_127;
                 return 12;
         }
     }

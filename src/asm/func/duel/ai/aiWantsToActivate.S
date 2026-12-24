@@ -117,7 +117,7 @@ AiWantsToActivate:
     .ltorg
 .L_skip_9:
     movs	r0, #255
-    bl	F_0807380C
+    bl	WouldMonsterHelpAi
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_2
@@ -162,7 +162,7 @@ AiWantsToActivate:
     .ltorg
 .L_skip_13:
     movs	r0, #255
-    bl	F_0807380C
+    bl	WouldMonsterHelpAi
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_2
@@ -181,7 +181,7 @@ AiWantsToActivate:
     .ltorg
 .L_skip_7:
     movs	r0, #255
-    bl	F_0807380C
+    bl	WouldMonsterHelpAi
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_2

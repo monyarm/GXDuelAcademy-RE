@@ -8,8 +8,8 @@
 #include "structs/SysState.h"
 #include "structs/DuelProgress.h"
 
-s32 F_08009E90(void);
-u16 F_08009EA0(void);
+s32 FadeInDuelDisplay(void);
+u16 FadeOutDuelDisplay(void);
 s32 HandleWinCondition(void);
 void QueueAction(u16 action);
 void QueueActionParam(u16 action, u16 param);
@@ -31,7 +31,7 @@ s32 FinishDuel(void) {
                 DuelProgress.phase_step = DUEL_STEP_END_DEMO;
                 return 0;
             }
-            if (!F_08009E90()) return 0;
+            if (!FadeInDuelDisplay()) return 0;
             HandleWinCondition();
             DUEL_FIELD->select.phase_state++;
             return 0;
@@ -98,6 +98,6 @@ s32 FinishDuel(void) {
         }
             return 0;
         default:
-            return F_08009EA0();
+            return FadeOutDuelDisplay();
     }
 }

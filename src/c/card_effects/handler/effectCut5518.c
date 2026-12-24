@@ -13,13 +13,13 @@ s32 EffectCut5518(struct CardEffectArgs *args) {
                     PlaySfx(SOUND_ERROR);
                 return EFFECT_HANDLER_STEP_START;
             case 10:
-                if (F_08009EA0()) return 11;
+                if (FadeOutDuelDisplay()) return 11;
                 return 10;
             case 11:
                 if (RunCardDetailScreen()) return 12;
                 return 11;
             case 12:
-                if (F_08009E90()) return 127;
+                if (FadeInDuelDisplay()) return 127;
                 return 12;
         }
     }

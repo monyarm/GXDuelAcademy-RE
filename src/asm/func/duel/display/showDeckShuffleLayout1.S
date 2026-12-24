@@ -29,7 +29,7 @@ ShowDeckShuffleLayout1:
     movs	r1, #12
     movs	r2, #0
     movs	r3, #0
-    bl	F_08009FE4
+    bl	DrawPile
     ldr	r0, =OBJ_VRAM + 0x5000
     ldr	r1, =sprites_field_cards_a_tiles_table
     movs	r4, #3
@@ -142,7 +142,7 @@ ShowDeckShuffleLayout1:
     movs	r1, #12
     movs	r2, #1
     movs	r3, #0
-    bl	F_08009FE4
+    bl	DrawPile
     ldr	r1, =DuelFieldState
     movs	r0, #0
     strh	r0, [r1, #6]

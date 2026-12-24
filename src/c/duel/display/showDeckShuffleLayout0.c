@@ -11,7 +11,7 @@
 
 extern const void *const sprites_field_cards_b_tiles_table[];
 extern const struct SpriteLayout *const sprites_field_cards_b_layouts_table[];
-void F_08009FE4(u32 player, u32 zone, u16 shown, u32 a3);
+void DrawPile(u32 player, u32 zone, u16 shown, u32 a3);
 
 #define OBJECT (&DuelFieldState.screen_object)
 
@@ -19,7 +19,7 @@ void F_08009FE4(u32 player, u32 zone, u16 shown, u32 a3);
 s32 ShowDeckShuffleLayout0(s32 player) {
     switch (DuelState.screen_step) {
         case 0:
-            F_08009FE4(player, ZONE_DECK, 0, 0);
+            DrawPile(player, ZONE_DECK, 0, 0);
             LoadTiles2D((u8 *)&OBJ_VRAM + 0x5000, sprites_field_cards_b_tiles_table[22 - player], 16,
                         4 - player * 2);
             ObjAnimeInit(OBJECT, sprites_field_cards_b_layouts_table[22 - player], 0x2800001, 1);
@@ -42,7 +42,7 @@ s32 ShowDeckShuffleLayout0(s32 player) {
             return 0;
         }
         case 2:
-            F_08009FE4(player, ZONE_DECK, 1, 0);
+            DrawPile(player, ZONE_DECK, 1, 0);
             DuelFieldState.unk_6 = 0;
             break;
     }

@@ -9,7 +9,7 @@ extern const char *const char_bio_table[];
 
 const char *LoadDuelistFullName(u32 character);
 const char *LoadDuelistShortName(u32 character);
-void F_080C4BA4(void);
+void FillDuelRecordTextMap(void);
 
 /* a duelist's name and bio, or only the placeholder of an unknown one */
 void DrawDuelistBio(u16 duelist) {
@@ -29,5 +29,5 @@ void DrawDuelistBio(u16 duelist) {
     DrawCenteredText(0, 44, 2, name, 8, 7);
     CopyTextToBg((u8 *)&VRAM + 0xA940, 0);
     TextState.pixels_4bpp = 0;
-    F_080C4BA4();
+    FillDuelRecordTextMap();
 }

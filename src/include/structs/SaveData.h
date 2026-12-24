@@ -62,7 +62,7 @@ struct SaveCard
     u8 language:3;
     u8 animation_speed:2;
     u8 confirm_activation:1;
-    u8 unk_0_6:1;
+    u8 simple_battle:1;
     u8 show_cut_ins:1;
     u8 japanese_names:1;
     u8 deck_in_use:5;
@@ -225,7 +225,7 @@ extern struct SaveData SaveData;
 #define SAVE_ANIMATION_SPEED (SAVE_OPTIONS.animation_speed) /* 0..3; the fades take it + 1 */
 #define SAVE_CONFIRM_ACTIVATION \
     (SAVE_OPTIONS.confirm_activation) /* ask before activating Quick-Play Spells and Traps */
-#define SAVE_OPTION_0_6     (SAVE_OPTIONS.unk_0_6)
+#define SAVE_SIMPLE_BATTLE  (SAVE_OPTIONS.simple_battle)
 #define SAVE_SHOW_CUT_INS   (SAVE_OPTIONS.show_cut_ins) /* the duelists' cut-ins in a duel (RunCutInScreen) */
 #define SAVE_JAPANESE_NAMES (SAVE_OPTIONS.japanese_names) /* on a Japanese ROM, the card names in Japanese */
 #define SAVE_DECK           (SAVE_OPTIONS.deck_in_use) /* the deck in use (the highlighted row of the deck list) */

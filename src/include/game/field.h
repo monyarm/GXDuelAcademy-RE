@@ -6,6 +6,7 @@
 #include "game/gfx.h"
 #include "structs/DuelFieldState.h"
 #include "structs/Duelist.h"
+#include "structs/FieldGridCell.h"
 
 /* a place on the duel field: enum Zone in the low bits, the player in bit 7, the slot or the place in the pile above */
 #define FIELD_PLACE(player, zone, index) ((index) << 8 | (player) << 7 | (zone))
@@ -19,6 +20,16 @@ u32 CountPileCards(s32 player, s32 zone);
 u32 GetPileCard(s32 player, s32 zone, s32 index);
 /* the frame a card at a location is drawn with: its monster category, or a CARD_FRAME_ value */
 u16 GetCardFrame(s32 location);
+/* draws a cell of the duel field in the current layout; state: bit 0 face up, 1 in Defense Position, 2-3 how high the
+   pile is, 4-6 the card's frame, 7 there is a card */
+void DrawFieldCell(s32 column, s32 row, u32 state);
+
+static inline void DrawZone(u32 player, u32 zone, u16 shown, u16 frame, u16 height, u16 defense,
+                            s32 face_up) {
+    DrawFieldCell(field_zone_cells[player][zone].col, field_zone_cells[player][zone].row,
+                  (shown & 1) << 7 | (frame & 7) << 4 | (height & 3) << 2 | (defense & 1) << 1 |
+                      (face_up & 1));
+}
 
 /* where card n of a player's hand is drawn: the player's own from the left, the opponent's from the right;
    `step` apart, or squeezed into `width` when there are more than 5 */

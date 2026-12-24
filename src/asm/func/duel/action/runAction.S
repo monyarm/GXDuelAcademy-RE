@@ -345,10 +345,10 @@ RunAction:
     bl	ActionSetLifePoints
     b	.L_skip_2
 .L_case_28:
-    bl	F_0801EB1C
+    bl	ActionFadeIn
     b	.L_skip_2
 .L_case_29:
-    bl	F_0801EB48
+    bl	ActionFadeOut
     b	.L_skip_2
 .L_case_30:
     bl	ActionStartDuel
@@ -587,10 +587,10 @@ RunAction:
     bl	ActionSetCardEffectFlags
     b	.L_skip_2
 .L_case_92:
-    bl	F_0801B85C
+    bl	ActionOpenBattleDisplay
     b	.L_skip_2
 .L_case_93:
-    bl	F_0801B8B4
+    bl	ActionRunBattleDisplay
     b	.L_skip_2
 .L_case_94:
     bl	InitializeBattleAttackFlags

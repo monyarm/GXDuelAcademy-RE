@@ -5,8 +5,8 @@
 
 const char *GetCardName(u16 card);
 void AskQuestion(const char *text);
-u16 F_08009E90(void);
-s32 F_08009EA0(void);
+u16 FadeInDuelDisplay(void);
+s32 FadeOutDuelDisplay(void);
 u16 RunCardDetailScreen(void);
 void ReplaceStringInTemplate2(char *dst, const char *template, const char *text);
 
@@ -21,11 +21,11 @@ u32 ShowCardToPlayer(void) {
             DUEL_FIELD->select.unk_44++;
             return 0;
         case 1:
-            if (F_08009EA0()) DUEL_FIELD->select.unk_44++;
+            if (FadeOutDuelDisplay()) DUEL_FIELD->select.unk_44++;
             return 0;
         case 2:
             if (RunCardDetailScreen()) DUEL_FIELD->select.unk_44++;
             return 0;
     }
-    return F_08009E90();
+    return FadeInDuelDisplay();
 }

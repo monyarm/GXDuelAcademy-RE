@@ -289,7 +289,7 @@ F_080C4BDC:
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
-    bl	F_080C4BA4
+    bl	FillDuelRecordTextMap
     add	sp, #8
     pop	{r4}
     pop	{r0}

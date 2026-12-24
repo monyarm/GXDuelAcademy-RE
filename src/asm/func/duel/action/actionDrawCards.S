@@ -159,7 +159,7 @@ ActionDrawCards:
 .L_skip_6:
     add	r0, r2, #0
     movs	r1, #12
-    bl	F_0800A10C
+    bl	DrawZoneContents
     movs	r0, #145
     lsl	r0, r0, #4
     add	r1, r4, r0

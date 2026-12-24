@@ -7,7 +7,7 @@ void F_08099A84(void) {
     do {
         v1 = 0;
         do {
-            F_0800A10C(v0, v1);
+            DrawZoneContents(v0, v1);
             v1 = v1 + 1;
         } while (v1 <= 14);
         v0 = v0 + 1;

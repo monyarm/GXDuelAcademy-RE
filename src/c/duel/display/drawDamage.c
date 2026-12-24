@@ -14,7 +14,7 @@ void DrawDamage(s32 player, s32 number, u16 animated) {
         digits++;
         rest /= 10;
     } while (rest != 0);
-    if (SaveData.cards[0].unk_0_6) {
+    if (SaveData.cards[0].simple_battle) {
         width = digits * 6;
         left = player * 80 + 80;
         x = width + left;

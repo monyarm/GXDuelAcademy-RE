@@ -12,7 +12,7 @@ const char *LoadDuelistShortName(u16 character);
 const char *LoadDuelistFullName(u16 character);
 void FormatDate(u32 day, char *out, u32 with_weekday);
 void PdaFormatTime(u32 day, char *out, u32 with_weekday);
-void F_080C4BA4(void);
+void FillDuelRecordTextMap(void);
 
 /* the text of an appointed duel on the PDA: with whom, on what day and in what period */
 void DrawDuelAppointment(u16 days, u16 period) {
@@ -43,5 +43,5 @@ void DrawDuelAppointment(u16 days, u16 period) {
     DrawText(4, 68, 8, str_request_duel_with);
     CopyTextToBg((u8 *)&VRAM + 0xA940, 0);
     TextState.pixels_4bpp = 0;
-    F_080C4BA4();
+    FillDuelRecordTextMap();
 }

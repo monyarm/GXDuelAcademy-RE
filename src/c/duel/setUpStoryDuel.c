@@ -2,7 +2,7 @@
 #include "structs/SysState.h"
 #include "structs/DuelField.h"
 
-u16 F_08009E90(void);
+u16 FadeInDuelDisplay(void);
 void ClearDuel(void);
 void InitDuelState(void);
 void SetUpCharacterDuel(u16 duel);
@@ -25,5 +25,5 @@ u16 SetUpStoryDuel(void) {
         SysState.duel_substep++;
         return 0;
     }
-    return F_08009E90();
+    return FadeInDuelDisplay();
 }

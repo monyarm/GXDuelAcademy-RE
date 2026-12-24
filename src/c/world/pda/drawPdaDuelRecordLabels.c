@@ -3,7 +3,7 @@
 #include "game/text.h"
 #include "strings/system_string.h"
 
-void F_080C4BA4(void);
+void FillDuelRecordTextMap(void);
 
 void DrawPdaDuelRecordLabels(void) {
     TextState.large = 0;
@@ -14,5 +14,5 @@ void DrawPdaDuelRecordLabels(void) {
     DrawCenteredText(0, 44, 82, str_written_exam_record, 8, 7);
     CopyTextToBg((u8 *)&VRAM + 0xA940, 0);
     TextState.pixels_4bpp = 0;
-    F_080C4BA4();
+    FillDuelRecordTextMap();
 }

@@ -70,9 +70,7 @@ struct DuelFieldState
     u32 marked_places; /* 11 bits for each player (RunHighlightScreen) */
     u8 unk_94_0:1;
     u8 unk_94_1:7;
-    u8 unk_95_0:7;
-    u8 unk_95_7:1;
-    u8 unk_96;
+    u8 battle_cards[2]; /* locations, by player */
     u8 unk_97[1];
 };
 ASSERT_SIZE(DuelFieldState, 0x98);

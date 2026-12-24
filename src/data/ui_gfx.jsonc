@@ -95,7 +95,7 @@
   "round": {"run": "just_a_moment_jp_2", "dir": "ui/duel_text", "layout": "0x113FB10", "tiles": "0x113E310", "size": "0x1800", "width": 16, "palettes": "0x113E250", "names": ["0", "1", "2", "3", "4", "5"]},
   // Duel/UI sprites found by scanning for layouts; names are descriptive
   // guesses.  Palettes borrowed as "asset/name" are the OBJ palettes the
-  // duel screen loads from number_glyphs (_F_08090EC4); the sparkle's bank-1
+  // duel screen loads from number_glyphs (OpenBattlePicture); the sparkle's bank-1
   // palette is inferred from that, not seen loaded next to it.
   "lose": {"run": "phases_jp_2", "dir": "ui/duel_text", "layout": "0x1124104", "tiles": "0x1122104", "size": "0x2000", "width": 16, "palettes": "0x1122044", "names": ["0", "1", "2", "3", "4", "5"]},
   "sparkle": {"run": "number_glyphs_2", "dir": "fx", "layout": "0x111A7CC", "tiles": "0x1119FCC", "size": "0x800", "width": 16, "palettes_from": "number_glyphs/spell"},

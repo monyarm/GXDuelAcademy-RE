@@ -6,7 +6,7 @@
 #include "structs/Duelist.h"
 #include "structs/SaveData.h"
 
-void F_0800E1B0(s32 player, s32 slot);
+void InitDuelCard(s32 player, s32 slot);
 void SetCardEffectFlags(u32 location, u32 settings);
 u32 GetCardEffectFlags(u32 card);
 void F_0800FA38(s32 player, s32 index, u8 location);
@@ -25,7 +25,7 @@ void FillDecks(s32 player) {
         u32 card = LOCATION_CARD(location).card;
         u32 stats;
 
-        F_0800E1B0(player, i);
+        InitDuelCard(player, i);
         if (player == 0) {
             u32 index = card - 1;
 

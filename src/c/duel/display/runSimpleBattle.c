@@ -1,0 +1,60 @@
+#include "global.h"
+#include "structs/BattleState.h"
+#include "structs/DuelFieldState.h"
+#include "structs/SaveData.h"
+#include "game/gfx.h"
+
+void DrawSimpleBattle(u16 step, u16 shown);
+
+#define VALUES      (BattleState.sides[1])
+#define NEXT_STEP() DuelFieldState.unk_0_17++
+
+/* the battle without its picture: shows the values of both monsters and the damage; 1 at the end */
+s32 RunSimpleBattle(u16 value, u16 value2, u16 shown) {
+    switch (DuelFieldState.unk_0_17) {
+        case 0:
+            DrawSimpleBattle(DuelFieldState.unk_0_17, shown);
+            DuelFieldState.unk_A += SAVE_ANIMATION_SPEED + 1;
+            if (DuelFieldState.unk_A > 24) {
+                VALUES.values[0] = value;
+                VALUES.values[1] = value2;
+                VALUES.unk_14 = shown;
+                DuelFieldState.unk_A = 0;
+                NEXT_STEP();
+            }
+            return 0;
+        case 2:
+            if (DuelFieldState.unk_A == 0) {
+                if (!(shown & 0x100) || !(shown & 1)) PlaySfx(9);
+                else PlaySfx(8);
+            }
+            DrawSimpleBattle(DuelFieldState.unk_0_17, shown);
+            DuelFieldState.unk_A += SAVE_ANIMATION_SPEED + 1;
+            if (DuelFieldState.unk_A > 24) {
+                DuelFieldState.unk_A = 0;
+                NEXT_STEP();
+            }
+            return 0;
+        case 3:
+            DrawSimpleBattle(DuelFieldState.unk_0_17, shown);
+            DuelFieldState.unk_A += SAVE_ANIMATION_SPEED + 1;
+            if (DuelFieldState.unk_A > 24) {
+                DuelFieldState.unk_A = 0;
+                NEXT_STEP();
+            }
+            return 0;
+        case 1:
+        case 4:
+            DrawSimpleBattle(DuelFieldState.unk_0_17, shown);
+            NEXT_STEP();
+            return 0;
+        case 5:
+            ClearScreenFade();
+            REG_DISPCNT &= ~DISPCNT_WIN0;
+            DuelFieldState.flags &= ~0x40;
+            NEXT_STEP();
+            return 0;
+    }
+    DuelFieldState.unk_0_17 = 0;
+    return 1;
+}

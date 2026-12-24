@@ -82,6 +82,7 @@ enum CardFrame
 {
     CARD_FRAME_SPELL = 4,
     CARD_FRAME_TRAP = 5,
+    CARD_FRAME_CLOSED_ZONE = 6, /* the mark of a zone that cannot be used (DrawClosedZone) */
     CARD_FRAME_TOKEN = 7,
 };
 

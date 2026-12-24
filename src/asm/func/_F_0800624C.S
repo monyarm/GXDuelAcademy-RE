@@ -59,7 +59,7 @@ F_0800624C:
     b	.L_skip_6
 .L_skip_5:
     bl	UpdateDuelDisplay
-    bl	F_08009EA0
+    bl	FadeOutDuelDisplay
     cmp	r0, #0
     bne	.L_skip_8
     bl	.L_F_08006DD2
@@ -142,7 +142,7 @@ F_0800624C:
     bl	.L_F_08006DD2
 .L_skip_6:
     bl	UpdateDuelDisplay
-    bl	F_08009E90
+    bl	FadeInDuelDisplay
     cmp	r0, #0
     bne	.L_skip_12
     bl	.L_F_08006DD2
@@ -179,7 +179,7 @@ F_0800624C:
     .word .L_case_17
 .L_case_11:
     bl	UpdateDuelDisplay
-    bl	F_08009EA0
+    bl	FadeOutDuelDisplay
     cmp	r0, #0
     bne	.L_skip_15
     bl	.L_F_08006DD2
@@ -354,7 +354,7 @@ F_0800624C:
     .ltorg
 .L_case_16:
     bl	UpdateDuelDisplay
-    bl	F_08009E90
+    bl	FadeInDuelDisplay
     cmp	r0, #0
     bne	.L_skip_20
     bl	.L_F_08006DD2
@@ -554,7 +554,7 @@ F_0800624C:
     .word .L_case_27
 .L_case_23:
     bl	UpdateDuelDisplay
-    bl	F_08009EA0
+    bl	FadeOutDuelDisplay
     cmp	r0, #0
     bne	.L_skip_35
     b	.L_F_08006DD2
@@ -688,7 +688,7 @@ F_0800624C:
     .word .L_case_32
 .L_case_28:
     bl	UpdateDuelDisplay
-    bl	F_08009EA0
+    bl	FadeOutDuelDisplay
     cmp	r0, #0
     bne	.L_skip_42
     b	.L_F_08006DD2
@@ -924,7 +924,7 @@ F_0800624C:
     .word .L_case_42
 .L_case_38:
     bl	UpdateDuelDisplay
-    bl	F_08009EA0
+    bl	FadeOutDuelDisplay
     cmp	r0, #0
     bne	.L_skip_52
     b	.L_F_08006DD2
@@ -1014,7 +1014,7 @@ F_0800624C:
     .word .L_case_46
     .word .L_case_47
 .L_case_43:
-    bl	F_08009EA0
+    bl	FadeOutDuelDisplay
     cmp	r0, #0
     bne	.L_skip_59
     b	.L_F_08006DD2
@@ -1333,7 +1333,7 @@ F_0800624C:
     .ltorg
 .L_skip_34:
     bl	UpdateDuelDisplay
-    bl	F_08009E90
+    bl	FadeInDuelDisplay
     cmp	r0, #0
     beq	.L_F_08006DD2
     movs	r0, #16

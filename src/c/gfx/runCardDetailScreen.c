@@ -6,7 +6,7 @@ void DrawCardDetailScreen(void);
 s32 IsDuelTimed(void);
 void DrawDuelTimer(u32 seconds);
 void DrawLevelOrSubtype(u32 card);
-void F_080034FC(s32 y);
+void DrawScrolledCardText(s32 y);
 void ScrollCardDetailBackground(void);
 u16 FadeInCardDetail(void);
 u16 F_080039E8(void);
@@ -25,7 +25,7 @@ u16 RunCardDetailScreen(void) {
         case 1:
             if (CardDetailScreen.timer_shown && IsDuelTimed()) DrawDuelTimer(Duelist[0].timer);
             DrawLevelOrSubtype(CardDetailScreen.card);
-            F_080034FC(CardDetailScreen.text_scroll);
+            DrawScrolledCardText(CardDetailScreen.text_scroll);
             ScrollCardDetailBackground();
             if (FadeInCardDetail()) CardDetailScreen.step++;
             return 0;
@@ -35,14 +35,14 @@ u16 RunCardDetailScreen(void) {
                 if (Duelist[0].timer == 0) time_up = 1;
             }
             DrawLevelOrSubtype(CardDetailScreen.card);
-            F_080034FC(CardDetailScreen.text_scroll);
+            DrawScrolledCardText(CardDetailScreen.text_scroll);
             ScrollCardDetailBackground();
             if (F_080039E8() || time_up) CardDetailScreen.step++;
             return 0;
         case 3:
             if (CardDetailScreen.timer_shown && IsDuelTimed()) DrawDuelTimer(Duelist[0].timer);
             DrawLevelOrSubtype(CardDetailScreen.card);
-            F_080034FC(CardDetailScreen.text_scroll);
+            DrawScrolledCardText(CardDetailScreen.text_scroll);
             ScrollCardDetailBackground();
             if (FadeOutCardDetail()) CardDetailScreen.step++;
             return 0;
