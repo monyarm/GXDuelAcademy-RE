@@ -108,6 +108,12 @@ def frags(every, fwd) -> dict:
     out['can_be_normal_summoned_cases.inc'] = _case_list(
         every, fwd, listed_restriction('cannot_be_normal_summoned'))
 
+    # the monsters CanSpecialSummonFromHand sends to CanAiSummonByBanishing, which looks up their ai record
+    out['summoned_by_banishing_cases.inc'] = _case_list(every, fwd, lambda c: 'ai' in c)
+
+    out['no_own_summon_rule_cases.inc'] = _case_list(
+        every, fwd, lambda c: c.get('traits', {}).get('no_own_summon_rule'))
+
     for limit in (1, 3):
         out[f'can_place_spell_counter_limit_{limit}_cases.inc'] = _case_list(
             every, fwd, lambda c, lim=limit: (

@@ -41,20 +41,21 @@ struct LinkState
     u8 unk_339[1];
     u8 unk_33A;
     u8 unk_33B[3];
-    u8 unk_33E;
-    u8 unk_33F;
-    u8 unk_340;
-    u8 unk_341;
-    u16 unk_342;
+    u8 leader;       /* 8 for the player whose GBA times the transfers, else 0 */
+    u8 step;         /* 0 connecting, 1 connected */
+    u8 packets_seen; /* packets_checked of every frame so far */
+    u8 has_new_packets;
+    u16 packets_checked; /* bits 0 and 1: the player's packet is whole; 4 and 5: it is not */
     u8 unk_344;
     u8 unk_345[1];
     u16 unk_346;
     u8 unk_348[4];
-    s32 unk_34C; /* halfwords of the packet received, 10 in all */
-    /* the packets of both players: the one being received and the last whole one, which take turns */
-    u16 (*unk_350)[12];
-    u16 (*unk_354)[12];
-    u32 unk_358;
+    s32 position; /* halfwords of the packet received, 10 in all */
+    /* the packets of both players, in three buffers that take turns: the one being received, the last one received and
+       the one ReceiveLinkPackets reads */
+    u16 (*receiving)[12];
+    u16 (*received)[12];
+    u16 (*checking)[12];
     struct
     {
         u16 unk_0;
@@ -62,24 +63,25 @@ struct LinkState
         u16 data[12];
     } packet;
     u8 unk_378[0x8C];
-    u32 unk_404;
+    u32 serial_data; /* REG_SIODATA32 and the next register, as the interrupt read them */
     u32 unk_408;
-    u16 (*unk_40C)[12];
+    u16 (*swapped)[12];
     u16 unk_410[2];
     u16 unk_414[2];
     u16 unk_418[2];
-    s32 unk_41C;
-    u8 unk_420[8];
-    u32 unk_428;
+    /* the counters and pointers of the loops over the packets */
+    s32 player;
+    u32 halfword;
+    u8 unk_424[4];
+    u16 *packet_read;
     union
     {
         u32 word;
         struct SioMulti multi;
     } sio; /* as it was read last */
-    u8 unk_430[2];
-    u16 unk_432_0:1;
-    u16 unk_432_1:15;
-    u16 unk_434;
+    u16 had_new_packets;
+    u16 sum;
+    u16 status; /* packets_checked, bit 7 for the leader */
     u8 unk_436[2];
 }; /* size 0x438 */
 

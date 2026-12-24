@@ -1,6 +1,6 @@
-.file "_F_0807B8E0.S"
+.file "showDeckShuffleLayout1.S"
 .thumb
-F_0807B8E0:
+ShowDeckShuffleLayout1:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r9
     mov	r6, r8

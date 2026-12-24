@@ -12,7 +12,7 @@ void DrawListScrollPointer(u32 entry, u32 count);
 void F_080B6710(void);
 void F_08086374(u32 top, u32 cursor, u16 count);
 void F_080861E8(u16 seconds);
-void F_080B93F4(void);
+void DrawCardListBase(void);
 
 /* draws the sprites of a duel's card list, by what the list is doing */
 void DrawDuelCardListSprites(void) {
@@ -50,5 +50,5 @@ void DrawDuelCardListSprites(void) {
         }
     }
     F_080861E8(Duelist[0].unk_4);
-    F_080B93F4();
+    DrawCardListBase();
 }

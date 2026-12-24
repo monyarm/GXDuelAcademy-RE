@@ -88,7 +88,8 @@
   "ordinal": 4375,
   "traits": {
    "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_normal_summoned": 1,
+   "no_own_summon_rule": 1
   }
  },
  {
@@ -1354,7 +1355,8 @@
   "ordinal": 5700,
   "traits": {
    "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_normal_summoned": 1,
+   "no_own_summon_rule": 1
   }
  },
  {
@@ -1480,19 +1482,22 @@
  {
   "ordinal": 5868,
   "traits": {
-   "cannot_be_special_summoned": 1
+   "cannot_be_special_summoned": 1,
+   "no_own_summon_rule": 1
   }
  },
  {
   "ordinal": 5925,
   "traits": {
-   "cannot_be_special_summoned": 1
+   "cannot_be_special_summoned": 1,
+   "no_own_summon_rule": 1
   }
  },
  {
   "ordinal": 5929,
   "traits": {
-   "cannot_be_special_summoned": 1
+   "cannot_be_special_summoned": 1,
+   "no_own_summon_rule": 1
   }
  },
  {
@@ -1705,7 +1710,8 @@
  {
   "ordinal": 6368,
   "traits": {
-   "cannot_be_special_summoned": 1
+   "cannot_be_special_summoned": 1,
+   "no_own_summon_rule": 1
   }
  },
  {

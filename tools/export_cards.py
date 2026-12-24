@@ -250,6 +250,13 @@ def main() -> int:
         print(f'verified: all {len(cards)} cards match reference')
         return 0
 
+    from gxda import rom_predicates
+    kept = {}
+    for path in (out_path, card_tables.CUT_JSON):
+        if os.path.exists(path):
+            with open(path, encoding='utf-8') as f:
+                kept |= rom_predicates.kept_traits(json.load(f))
+
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     if os.path.exists(card_tables.CUT_JSON):   # re-extracted with the rule tables below
         os.unlink(card_tables.CUT_JSON)
@@ -260,13 +267,13 @@ def main() -> int:
     ensure()
     # Evaluate the ROM's card trait predicates and attach subtypes/traits
     # to card.json plus anything only referenced as a cut ordinal.
-    from gxda import rom_predicates
     with open(out_path, encoding='utf-8') as f:
         cards = json.load(f)
     with open(card_tables.CUT_JSON, encoding='utf-8') as f:
         cut = json.load(f)
     cut = rom_predicates.attach_traits(cards, cut)
     rom_predicates.verify_traits(cards, cut)
+    rom_predicates.restore_traits(cards + cut, kept)
     with open(out_path, 'w', encoding='utf-8') as f:
         json.dump(cards, f, ensure_ascii=False, indent=1)
         f.write('\n')

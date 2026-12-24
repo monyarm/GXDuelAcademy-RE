@@ -719,7 +719,8 @@
   ],
   "traits": {
    "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_normal_summoned": 1,
+   "no_own_summon_rule": 1
   },
   "name_jp": "ハーピィ・レディ三姉妹",
   "description_jp": "このカードは通常召喚できない。<elegant_egotist>の効果で特殊召喚する。"
@@ -3419,7 +3420,8 @@
   ],
   "traits": {
    "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_normal_summoned": 1,
+   "no_own_summon_rule": 1
   },
   "name_jp": "メタル・デビルゾア",
   "description_jp": "<metalmorph>を装備した<zoa>を生け贄に捧げる。デッキからこのカードをフィールドに出すことができる。"
@@ -6898,7 +6900,8 @@
   ],
   "traits": {
    "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_normal_summoned": 1,
+   "no_own_summon_rule": 1
   },
   "name_jp": "レッドアイズ・ブラックメタルドラゴン",
   "description_jp": "<metalmorph>を装備した<red_eyes_b_dragon>を生け贄に捧げる。デッキからこのカードを特殊召喚し、その後デッキをシャッフルする。"
@@ -12111,7 +12114,8 @@
   ],
   "traits": {
    "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_normal_summoned": 1,
+   "no_own_summon_rule": 1
   },
   "name_jp": "黒衣の大賢者",
   "description_jp": "このカードは通常召喚できない。<time_wizard>の効果成功時、フィールド上の<dark_magician>１体を生け贄に捧げる事で、手札またはデッキからこのモンスター１体を特殊召喚する。その時、デッキから魔法カードを１枚選択して手札に加え、デッキをシャッフルする。"
@@ -13809,6 +13813,9 @@
    "effect",
    "spirit"
   ],
+  "traits": {
+   "no_own_summon_rule": 1
+  },
   "name_jp": "不死之炎鳥",
   "description_jp": "このカードは特殊召喚できない。召喚・リバースしたターンのエンドフェイズ時に持ち主の手札に戻る。このカードが相手プレイヤーに戦闘ダメージを与えた場合、その数値だけ自分のライフポイントが回復する。"
  },
@@ -13969,6 +13976,9 @@
    "effect",
    "spirit"
   ],
+  "traits": {
+   "no_own_summon_rule": 1
+  },
   "name_jp": "砂塵の悪霊",
   "description_jp": "このカードは特殊召喚できない。召喚・リバースしたターンのエンドフェイズ時に持ち主の手札に戻る。このカードが召喚・リバースした時、フィールド上のこのカード以外の表側表示モンスターを全て破壊する。"
  },
@@ -14677,7 +14687,8 @@
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_normal_summoned": 1,
+   "no_own_summon_rule": 1
   },
   "name_jp": "究極竜騎士",
   "description_jp": "<black_luster_soldier>＋<blue_eyes_ultimate_dragon>　このモンスターは融合召喚でしか特殊召喚できない。このカードを除く自分のフィールド上のドラゴン族モンスター１体につき、このカードの攻撃力は５００ポイントアップする。"
@@ -14707,7 +14718,8 @@
   "traits": {
    "fusion_material_count": 5,
    "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_normal_summoned": 1,
+   "no_own_summon_rule": 1
   },
   "name_jp": "Ｆ・Ｇ・Ｄ",
   "description_jp": "このモンスターは融合召喚でしか特殊召喚できない。ドラゴン族モンスター５体を融合素材として融合召喚する。このカードは地・水・炎・風・闇属性のモンスターからは戦闘ダメージを受けない。"
@@ -15966,7 +15978,8 @@
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_normal_summoned": 1,
+   "no_own_summon_rule": 1
   },
   "name_jp": "超魔導剣士−ブラック・パラディン",
   "description_jp": "<dark_magician>＋<buster_blader>　このモンスターは融合召喚でしか特殊召喚できない。このカードがフィールド上に表側表示で存在する限り、手札を１枚捨てる事で魔法の発動を無効にし、それを破壊する事ができる。全てのフィールド上と全ての墓地のドラゴン族モンスター１体につき、このカードの攻撃力は５００ポイントアップする。"
@@ -16863,7 +16876,8 @@
   ],
   "traits": {
    "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_normal_summoned": 1,
+   "no_own_summon_rule": 1
   },
   "name_jp": "幻影の騎士−ミラージュ・ナイト−",
   "description_jp": "このカードは<dark_flare_knight>の効果でのみ特殊召喚が可能。ダメージ計算時、このカードの攻撃力に相手モンスターの元々の攻撃力を加える。戦闘を行ったターンのエンドフェイズ時に、このカードをゲームから除外する。"
@@ -16902,7 +16916,8 @@
   ],
   "traits": {
    "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_normal_summoned": 1,
+   "no_own_summon_rule": 1
   },
   "name_jp": "エクゾディア・ネクロス",
   "description_jp": "このカードは<contract_with_exodia>の効果でのみ特殊召喚が可能。このカードは戦闘と魔法・罠の効果によっては破壊されず、自分のスタンバイフェイズ毎に攻撃力が５００ポイントアップする。このカードは自分の墓地に<exodia_the_forbidden_one><right_arm_of_the_forbidden_one><left_arm_of_the_forbidden_one><right_leg_of_the_forbidden_one><left_leg_of_the_forbidden_one>のいずれかが存在しなくなった時に破壊される。"
@@ -17198,7 +17213,8 @@
   ],
   "traits": {
    "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_normal_summoned": 1,
+   "no_own_summon_rule": 1
   },
   "name_jp": "ブラック・マジシャンズ・ナイト",
   "description_jp": "このカードは通常召喚できない。このカードは<knights_title>の効果でのみ特殊召喚する事ができる。このカードの特殊召喚に成功した場合、フィールド上のカードを１枚選択して破壊する。"
@@ -17418,6 +17434,9 @@
    "effect",
    "spirit"
   ],
+  "traits": {
+   "no_own_summon_rule": 1
+  },
   "name_jp": "月読命",
   "description_jp": "このカードは特殊召喚できない。召喚・リバースしたターンのエンドフェイズに持ち主の手札に戻る。このカードが召喚・リバースした時、フィールド上の表側表示モンスター１体を選択し、裏側守備表示にする。"
  },
@@ -20174,7 +20193,8 @@
   ],
   "traits": {
    "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_normal_summoned": 1,
+   "no_own_summon_rule": 1
   },
   "name_jp": "スピリッツ・オブ・ファラオ",
   "description_jp": "このカードは通常召喚できない。<the_first_sarcophagus>の効果でのみ特殊召喚する事ができる。このカードが特殊召喚に成功した時、自分の墓地からレベル２以下のアンデット族通常モンスターを４体まで特殊召喚する事ができる。"
@@ -20793,7 +20813,8 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1
+   "cannot_be_special_summoned": 1,
+   "no_own_summon_rule": 1
   },
   "name_jp": "スフィンクス・アンドロジュネス",
   "description_jp": "このカードは通常召喚できない。自分フィールド上の<andro_sphinx>と<sphinx_teleia>が同時に破壊された時、５００ライフポイントを払う事でのみ手札またはデッキから特殊召喚する事ができる。このカードが特殊召喚に成功した時、５００ライフポイントを払う事で、エンドフェイズ終了時までこのカードの攻撃力は３０００ポイントアップする。"
@@ -23196,7 +23217,8 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1
+   "cannot_be_special_summoned": 1,
+   "no_own_summon_rule": 1
   },
   "name_jp": "古代の機械巨人",
   "description_jp": "このカードは特殊召喚できない。このカードが守備表示モンスターを攻撃した時、このカードの攻撃力が守備表示モンスターの守備力を越えていれば、その数値だけ相手ライフに戦闘ダメージを与える。このカードが攻撃する場合、相手はダメージステップ終了時まで魔法・罠カードを発動できない。"
@@ -23219,7 +23241,8 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1
+   "cannot_be_special_summoned": 1,
+   "no_own_summon_rule": 1
   },
   "name_jp": "古代の機械獣",
   "description_jp": "このカードは特殊召喚できない。このカードが戦闘によって破壊した相手効果モンスターの効果は無効化される。このカードが攻撃する場合、相手はダメージステップ終了時まで魔法・罠カードを発動できない。"
@@ -23677,7 +23700,8 @@
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_normal_summoned": 1,
+   "no_own_summon_rule": 1
   },
   "name_jp": "Ｅ・ＨＥＲＯ　フレイム・ウィングマン",
   "description_jp": "<elemental_hero_avian>＋<elemental_hero_burstinatrix>このモンスターは融合召喚でしか特殊召喚できない。このカードが戦闘によってモンスターを破壊し墓地へ送った時、破壊したモンスターの攻撃力分のダメージを相手ライフに与える。"
@@ -23715,7 +23739,8 @@
    "once_per_turn_effect": 1,
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_normal_summoned": 1,
+   "no_own_summon_rule": 1
   },
   "name_jp": "Ｅ・ＨＥＲＯ　サンダー・ジャイアント",
   "description_jp": "<elemental_hero_sparkman>＋<elemental_hero_clayman>このモンスターは融合召喚でしか特殊召喚できない。自分の手札を１枚捨てる事で、フィールド上に表側表示で存在する元々の攻撃力がこのカードの攻撃力よりも低いモンスター１体を選択して破壊する。この効果は１ターンに１度だけ自分のメインフェイズに使用する事ができる。"
@@ -25304,7 +25329,8 @@
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_normal_summoned": 1,
+   "no_own_summon_rule": 1
   },
   "name_jp": "Ｅ・ＨＥＲＯ　シャイニング・フレア・ウィングマン",
   "description_jp": "<elemental_hero_flame_wingman>＋<elemental_hero_sparkman>このモンスターは融合召喚でしか特殊召喚できない。このカードの攻撃力は、自分の墓地の{name Ｅ・ＨＥＲＯ}という名のついたカード１枚につき３００ポイントアップする。このカードが戦闘によってモンスターを破壊し墓地へ送った時、破壊したモンスターの攻撃力分のダメージを相手ライフに与える。"

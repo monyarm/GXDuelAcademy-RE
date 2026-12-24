@@ -67,8 +67,7 @@ struct DuelFieldState
     u8 unk_63[1];
     u16 places[16];
     u8 unk_84[0xC];
-    u32 unk_90_0:22;
-    u32 unk_90_22:10;
+    u32 marked_places; /* 11 bits for each player (RunHighlightScreen) */
     u8 unk_94_0:1;
     u8 unk_94_1:7;
     u8 unk_95_0:7;

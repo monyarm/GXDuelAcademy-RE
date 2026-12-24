@@ -2,7 +2,7 @@
 #include "structs/LinkState.h"
 
 void F_080DDA44(void) {
-    if (LinkState.unk_33F && LinkState.unk_344) {
+    if (LinkState.step && LinkState.unk_344) {
         u32 data;
         vu16 *sio = &REG_SIOCNT;
 

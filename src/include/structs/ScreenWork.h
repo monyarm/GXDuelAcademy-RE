@@ -97,7 +97,9 @@ struct TitleScreen
     u16 palette_frames;
     u16 unk_14_0:2;
     u16 unk_14_2:14;
-    u8 unk_16[6];
+    u8 unk_16[2];
+    u8 step; /* of the change to the menu */
+    u8 unk_19[3];
     struct ObjAnime objects[3];
 }; /* size 0x58 */
 #define TITLE_SCREEN ((struct TitleScreen *)&ScreenWork)

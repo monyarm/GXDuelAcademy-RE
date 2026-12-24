@@ -43,6 +43,11 @@ PREDICATES = {
 
 NUM_CARDS = 1200
 
+# Traits that cannot be read back by running a predicate, so a re-export keeps the committed ones.
+# no_own_summon_rule: CanSpecialSummonFromHand names the card only to refuse it, as it does any card it
+# does not name; only the original's code shows the difference.
+KEPT_TRAITS = ('no_own_summon_rule',)
+
 
 def _signed(value: int, bits: int) -> int:
     sign = 1 << (bits - 1)
@@ -468,6 +473,19 @@ def _init_cut(cut_by, o):
         c = {'ordinal': o}
         cut_by[o] = c
     return c
+
+
+def kept_traits(cards: list) -> dict:
+    """{ordinal: {trait: value}} of the KEPT_TRAITS the cards have."""
+    kept = {c['ordinal']: {k: v for k, v in c.get('traits', {}).items() if k in KEPT_TRAITS} for c in cards}
+    return {o: traits for o, traits in kept.items() if traits}
+
+
+def restore_traits(cards: list, kept: dict) -> None:
+    by_ord = {c['ordinal']: c for c in cards}
+    for o, traits in kept.items():
+        for name, value in traits.items():
+            _set_prop(by_ord[o], name, value)
 
 
 def attach_traits(cards: list, cut: list) -> list:

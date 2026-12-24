@@ -121,7 +121,7 @@ F_080DE47C:
     lsl	r0, r0, #1
     add	r0, r8
     ldrh	r0, [r0, #0]
-    ldr	r7, =LinkState + LinkState_unk_432_0
+    ldr	r7, =LinkState + LinkState_sum
     strh	r0, [r7, #0]
     movs	r0, #206
     lsl	r0, r0, #2
@@ -184,7 +184,7 @@ F_080DE47C:
     ldrh	r0, [r5, #0]
     add	r0, #1
     strh	r0, [r5, #0]
-    ldr	r7, =LinkState + LinkState_unk_41C
+    ldr	r7, =LinkState + LinkState_player
     ldr	r0, [r7, #0]
     add	r0, #1
     str	r0, [r7, #0]

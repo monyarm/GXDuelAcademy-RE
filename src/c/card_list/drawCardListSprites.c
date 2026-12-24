@@ -9,7 +9,7 @@ void DrawOpenSortBox(void);
 void DrawListScrollPointer(u32 entry, u32 count);
 void F_080AC0F4(u16 row);
 void F_080B6710(void);
-void F_080B93F4(void);
+void DrawCardListBase(void);
 
 /* draws the sprites of the card list: those of the open box or the scroll bar, then the cursor */
 void DrawCardListSprites(void) {
@@ -40,5 +40,5 @@ void DrawCardListSprites(void) {
             if (CardListScreen.unk_18E4_1) F_080B6710();
             break;
     }
-    F_080B93F4();
+    DrawCardListBase();
 }

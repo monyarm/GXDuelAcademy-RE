@@ -8,7 +8,7 @@ extern struct
     u32 screen;
 } DuelStateScreen asm("DuelState");
 u16 F_0807D24C(u32 screen);
-u16 F_0807D9F4(u32 player);
+u16 ShowDeckShuffleLayout0(u32 player);
 u16 F_0807DB50(u32 player);
 u16 F_0807DBD4(u32 card);
 
@@ -19,7 +19,7 @@ u32 F_0807DC64(void) {
             return F_0807D24C((u8)DuelStateScreen.screen);
         case 4:
         case 5:
-            return F_0807D9F4(ACTION_PLAYER());
+            return ShowDeckShuffleLayout0(ACTION_PLAYER());
         case 6:
         case 7:
             return F_0807DB50(ACTION_PLAYER());

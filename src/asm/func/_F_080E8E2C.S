@@ -23,7 +23,7 @@ F_080E8E2C:
     ldrh	r0, [r4, #22]
     cmp	r0, #0
     beq	.L_skip_2
-    bl	F_080E87B0
+    bl	ShowTitleMenuOverWhite
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     b	.L_return

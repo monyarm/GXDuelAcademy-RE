@@ -1010,6 +1010,21 @@ class TestArchetypes(unittest.TestCase):
             archetypes.Archetypes(registry={'archetypes': {}, 'case_lists': {'x': {'same_name': 'kuriboh'}}})
 
 
+class TestCardTraits(unittest.TestCase):
+    @unittest.skipUnless(os.path.exists(paths.ROM_PATH), 'needs the original ROM')
+    def test_reexport_keeps_traits(self):
+        from gxda import rom_predicates
+        every = cards.load()
+        with open(card_tables.CUT_JSON, encoding='utf-8') as f:
+            cut = json.load(f)
+        want = {c['ordinal']: c.get('traits') for c in every + cut}
+        kept = rom_predicates.kept_traits(every + cut)
+        self.assertTrue(kept)
+        cut = rom_predicates.attach_traits(every, cut)
+        rom_predicates.restore_traits(every + cut, kept)
+        self.assertEqual({c['ordinal']: c.get('traits') for c in every + cut}, want)
+
+
 @unittest.skipUnless(os.path.exists(paths.ROM_PATH), 'needs the original ROM')
 class TestRegionObjects(unittest.TestCase):
     def setUp(self):

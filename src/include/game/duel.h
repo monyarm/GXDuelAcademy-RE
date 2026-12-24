@@ -209,10 +209,13 @@ void QueueActionParam(u16 action, u16 param);
 #define HasCardsInZones(card, exclude, players, zones, states, a5) \
     (CountCardInZones(card, exclude, players, zones, states, a5) != 0)
 
-/* CountFaceUpMonsters for both players' fields (as an inline function, old_agbcc loads the card last) */
-#define CountFaceUpMonstersOnField(card)                                       \
-    CountCardInZones(card, LOCATION_NONE, PLAYER_MASK_BOTH, ZONE_MASK_MONSTER, \
-                     STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE, 0)
+/* the face-up copies of a card in the zones of the players; with first_only the search ends at the first
+   (as an inline function, old_agbcc loads the card last) */
+#define CountFaceUpInZones(card, players, zones, first_only)                                            \
+    CountCardInZones(card, LOCATION_NONE, players, zones, STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE, \
+                     first_only)
+/* CountFaceUpMonsters for both players' fields */
+#define CountFaceUpMonstersOnField(card) CountFaceUpInZones(card, PLAYER_MASK_BOTH, ZONE_MASK_MONSTER, 0)
 
 /* ends a handler step by asking for a card in the hand, and is also the step that waits for it */
 #define ASK_FOR_HAND_CARD(text, wait_step)                      \

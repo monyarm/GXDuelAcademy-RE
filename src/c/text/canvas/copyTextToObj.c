@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/canvas.h"
 #include "structs/TextState.h"
 
 void F_080E0DDC(void *dst, u32 background);
@@ -12,9 +13,7 @@ void CopyTextToObj(void *dst, u16 background) {
         F_080E0DDC(dst, background);
         return;
     }
-    background &= 15;
-    background |= background << 4;
-    background |= background << 8;
+    FILL_4BPP(background);
     tile = 0;
     for (row = 0; row < TextState.height; row++) {
         u16 *out = dst;
@@ -25,22 +24,7 @@ void CopyTextToObj(void *dst, u16 background) {
             tile++;
             for (i = 0; i < 16; i++) {
                 *out = background;
-                if (pixels[0]) {
-                    *out &= 0xFFF0;
-                    *out |= pixels[0];
-                }
-                if (pixels[1]) {
-                    *out &= 0xFF0F;
-                    *out |= pixels[1] << 4;
-                }
-                if (pixels[2]) {
-                    *out &= 0xF0FF;
-                    *out |= pixels[2] << 8;
-                }
-                if (pixels[3]) {
-                    *out &= 0x0FFF;
-                    *out |= pixels[3] << 12;
-                }
+                PUT_CANVAS_PIXELS(out, pixels);
                 pixels += 4;
                 out++;
             }
