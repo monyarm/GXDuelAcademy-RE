@@ -14,35 +14,34 @@
 s32 GetDuelStatByType(u32 character, u32 stat);
 
 /* The event of meeting each character in a room (SetRoomEvent). The original reads the rank for each test in
-   some of these functions and once in others: `rank` is SaveData.player.rank or a local. */
-#define RANK       SaveData.player.rank
-#define RANK_LOCAL u32 rank = RANK;
-#define NO_RANK_LOCAL
+   some of these functions and once in others: HAS_LOCAL is 1 for those with a local `rank`, and rank_ what they
+   test. */
+#define RANK SaveData.player.rank
 
 /* the event of the first meeting; Alexis and Zane are met in the story and have none */
 #define EVENT_MEET_ALEXIS 1
 #define EVENT_MEET_ZANE   1
 #define MEET(Name) \
-    if (!SaveData.characters[ENUM_NAME(CHARACTER_, Name, )].met) event = ENUM_NAME(EVENT_MEET_, Name, )
+    if (!SaveData.characters[ENUM_NAME(CHARACTER_, Name)].met) event = ENUM_NAME(EVENT_MEET_, Name)
 
-#define DEFINE_DUEL(Name, LOCAL, rank_)   \
-    u32 Get##Name##Event(void) {          \
-        u32 event = 0;                    \
-        LOCAL                             \
-                                          \
-        EVENT_BY_RANK(rank_, Name, DUEL); \
-        return event;                     \
+#define DEFINE_DUEL(Name, HAS_LOCAL, rank_) \
+    u32 Get##Name##Event(void) {            \
+        u32 event = 0;                      \
+        IF(HAS_LOCAL)(u32 rank = RANK);     \
+                                            \
+        EVENT_BY_RANK(rank_, Name, DUEL);   \
+        return event;                       \
     }
-#define DEFINE_MEET_OR_DUEL(Name, LOCAL, rank_, BY_RANK) \
-    u32 Get##Name##Event(void) {                         \
-        u32 event = 0;                                   \
-        LOCAL                                            \
-                                                         \
-        MEET(Name);                                      \
-        if (event == 0) {                                \
-            BY_RANK(rank_, Name, DUEL);                  \
-        }                                                \
-        return event;                                    \
+#define DEFINE_MEET_OR_DUEL(Name, HAS_LOCAL, rank_, BY_RANK) \
+    u32 Get##Name##Event(void) {                             \
+        u32 event = 0;                                       \
+        IF(HAS_LOCAL)(u32 rank = RANK);                      \
+                                                             \
+        MEET(Name);                                          \
+        if (event == 0) {                                    \
+            BY_RANK(rank_, Name, DUEL);                      \
+        }                                                    \
+        return event;                                        \
     }
 /* duels only the best */
 #define DEFINE_DUEL_TOP_RANK(Name)                                                                 \
@@ -87,8 +86,8 @@ u32 GetSyrusEvent(void) {
     return event;
 }
 
-DEFINE_DUEL(Chumley, NO_RANK_LOCAL, RANK)
-DEFINE_MEET_OR_DUEL(Bastion, RANK_LOCAL, RANK, EVENT_BY_RANK)
+DEFINE_DUEL(Chumley, 0, RANK)
+DEFINE_MEET_OR_DUEL(Bastion, 1, RANK, EVENT_BY_RANK)
 
 u32 GetAlexisEvent(u32 room) {
     u32 event = 0;
@@ -106,9 +105,9 @@ u32 GetAlexisEvent(u32 room) {
     return event;
 }
 
-DEFINE_MEET_OR_DUEL(Chazz, RANK_LOCAL, rank, EVENT_BY_RANK)
-DEFINE_MEET_OR_DUEL(Zane, RANK_LOCAL, rank, EVENT_BY_RANK)
-DEFINE_DUEL(Crowler, RANK_LOCAL, rank)
+DEFINE_MEET_OR_DUEL(Chazz, 1, rank, EVENT_BY_RANK)
+DEFINE_MEET_OR_DUEL(Zane, 1, rank, EVENT_BY_RANK)
+DEFINE_DUEL(Crowler, 1, rank)
 
 u32 GetBannerEvent(u32 room) {
     u32 event = 0;
@@ -144,7 +143,7 @@ u32 GetFontaineEvent(void) {
 
 u32 GetSartyrEvent(void) {
     u32 event = 0;
-    RANK_LOCAL
+    u32 rank = RANK;
 
     MEET(Sartyr);
     if (event == 0) {
@@ -180,13 +179,13 @@ u32 GetBrierEvent(s32 room) {
     return event;
 }
 
-DEFINE_MEET_OR_DUEL(Beauregard, RANK_LOCAL, RANK, EVENT_BY_HIGH_RANK)
-DEFINE_MEET_OR_DUEL(Dimitri, RANK_LOCAL, RANK, EVENT_BY_HIGH_RANK)
-DEFINE_MEET_OR_DUEL(Damon, NO_RANK_LOCAL, RANK, EVENT_BY_HIGH_RANK)
-DEFINE_MEET_OR_DUEL(Torrey, NO_RANK_LOCAL, RANK, EVENT_BY_HIGH_RANK)
-DEFINE_DUEL(Blair, NO_RANK_LOCAL, RANK)
-DEFINE_MEET_OR_DUEL(Blair1, RANK_LOCAL, RANK, EVENT_BY_RANK)
-DEFINE_MEET_OR_DUEL(Gerard, RANK_LOCAL, RANK, EVENT_BY_RANK)
+DEFINE_MEET_OR_DUEL(Beauregard, 1, RANK, EVENT_BY_HIGH_RANK)
+DEFINE_MEET_OR_DUEL(Dimitri, 1, RANK, EVENT_BY_HIGH_RANK)
+DEFINE_MEET_OR_DUEL(Damon, 0, RANK, EVENT_BY_HIGH_RANK)
+DEFINE_MEET_OR_DUEL(Torrey, 0, RANK, EVENT_BY_HIGH_RANK)
+DEFINE_DUEL(Blair, 0, RANK)
+DEFINE_MEET_OR_DUEL(Blair1, 1, RANK, EVENT_BY_RANK)
+DEFINE_MEET_OR_DUEL(Gerard, 1, RANK, EVENT_BY_RANK)
 DEFINE_NO_VALUE(CronyA)
 DEFINE_NO_VALUE(CronyB)
 

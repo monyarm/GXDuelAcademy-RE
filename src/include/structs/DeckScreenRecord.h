@@ -7,7 +7,8 @@ struct DeckScreenRecord
     u8 flags;
     char name[67]; /* Shift-JIS, zero-padded */
     void *handler;
-}; /* size 0x48 */
+};
+ASSERT_SIZE(DeckScreenRecord, 0x48);
 
 extern const struct DeckScreenRecord deck_screen_records[];
 

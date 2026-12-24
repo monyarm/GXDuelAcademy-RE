@@ -6,14 +6,16 @@ struct FieldGridCell
 {
     s32 col;
     s32 row;
-}; /* size 0x8 */
+};
+ASSERT_SIZE(FieldGridCell, 0x8);
 
 /* Field-grid cell back to zone, [4][9] (ROM field_cell_zones; field_grid.json) */
 struct FieldGridZone
 {
     s32 zone;
     s32 player;
-}; /* size 0x8 */
+};
+ASSERT_SIZE(FieldGridZone, 0x8);
 
 extern const struct FieldGridCell field_zone_cells[2][15];
 extern const struct FieldGridZone field_cell_zones[4][9];

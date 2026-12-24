@@ -6,7 +6,8 @@ struct SfxDirect
 {
     const u8 *tracks[8]; /* one track used */
     u8 params[4];
-}; /* size 0x24 */
+};
+ASSERT_SIZE(SfxDirect, 0x24);
 
 extern const struct SfxDirect sfx_direct_table[];
 

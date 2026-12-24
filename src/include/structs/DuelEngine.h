@@ -75,7 +75,8 @@ struct DuelEngine
     u8 has_effect_target:1;
     u8 unk_5E0_1:7;
     u8 unk_5E1[3];
-}; /* size 0x5E4 */
+};
+ASSERT_SIZE(DuelEngine, 0x5E4);
 
 extern struct DuelEngine DuelEngine;
 

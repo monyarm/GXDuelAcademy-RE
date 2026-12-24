@@ -25,7 +25,8 @@ struct TimedDuelScreen
     u16 (*run)(void);
     struct ObjAnime objects[2];
     struct ObjAnime scroll_arrows[2];
-}; /* size 0x74 */
+};
+ASSERT_SIZE(TimedDuelScreen, 0x74);
 
 extern struct TimedDuelScreen TimedDuelScreen;
 
@@ -48,7 +49,8 @@ struct TimedDuelSelect
     u8 unk_D_5:3;
     u16 slide;
     struct ObjAnime objects[2];
-}; /* size 0x38 */
+};
+ASSERT_SIZE(TimedDuelSelect, 0x38);
 #define TIMED_DUEL_SELECT ((struct TimedDuelSelect *)&TimedDuelScreen)
 
 #endif

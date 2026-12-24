@@ -12,7 +12,8 @@ struct RoomDialog
     u8 open:1;
     u8 unk_1A4_1:7;
     u8 unk_1A5[3];
-}; /* size 0x1A8 */
+};
+ASSERT_SIZE(RoomDialog, 0x1A8);
 
 extern struct RoomDialog RoomDialog;
 

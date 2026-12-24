@@ -109,7 +109,8 @@ struct ShopState
     u8 unk_18B4[0x1340];
     u16 unk_2BF4;
     u8 unk_2BF6[2];
-}; /* size 0x2BF8 */
+};
+ASSERT_SIZE(ShopState, 0x2BF8);
 
 extern struct ShopState ShopState;
 

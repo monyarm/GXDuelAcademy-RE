@@ -91,7 +91,8 @@ struct CardListScreen
     u8 unk_1903_0:2;
     u8 unk_1903_2:6;
     u8 unk_1904[4];
-}; /* size 0x1908 */
+};
+ASSERT_SIZE(CardListScreen, 0x1908);
 
 extern struct CardListScreen CardListScreen;
 

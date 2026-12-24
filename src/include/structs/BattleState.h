@@ -34,7 +34,8 @@ struct BattleState
     u8 unk_50[0xC];
     u8 monsters[5]; /* the attacked player's when the attack was declared, LOCATION_NONE for an empty zone */
     u8 unk_61[3];
-}; /* size 0x64 (cleared by _F_08022B6C) */
+};
+ASSERT_SIZE(BattleState, 0x64); /* cleared by _F_08022B6C */
 
 extern struct BattleState BattleState;
 extern struct BattleState AiBattleState; /* an attack the AI tries out (WeighAttack) */

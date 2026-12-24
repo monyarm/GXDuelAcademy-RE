@@ -8,7 +8,8 @@ struct CardListEntry
     u32 location:8;
     u32 unk_0_19:2;
     u32 count:11; /* CostRemoveSpellCounters: the counters to take from this card */
-}; /* size 0x4 */
+};
+ASSERT_SIZE(CardListEntry, 0x4);
 
 /* One of the two lists (CARD_LIST_HALF_SIZE; the index is CardListData.unk_E188 bits 15..18) */
 struct CardListHalf
@@ -25,7 +26,8 @@ struct CardListHalf
     u32 unk_70C0_0:12;
     u16 unk_70C0_12:8 __attribute__((packed));
     u32 unk_70C0_20:12;
-}; /* size 0x70C4 */
+};
+ASSERT_SIZE(CardListHalf, 0x70C4);
 
 struct CardListData
 {
@@ -47,7 +49,8 @@ struct CardListData
     u8 unk_E197[1];
     u16 unk_E198;
     u16 unk_E19A;
-}; /* size 0xE19C */
+};
+ASSERT_SIZE(CardListData, 0xE19C);
 
 extern struct CardListData CardListData;
 

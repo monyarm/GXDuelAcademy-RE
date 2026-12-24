@@ -66,13 +66,15 @@ struct LayerManager
     struct Layer layers[2];
     struct LayerUpload uploads[4];
     u8 unk_1B4[4];
-}; /* size 0x1B8 */
+};
+ASSERT_SIZE(LayerManager, 0x1B8);
 
 struct RoomNpcs
 {
     struct LayerManager manager;
     struct NpcSlide slides[2];
-}; /* size 0x1E0 */
+};
+ASSERT_SIZE(RoomNpcs, 0x1E0);
 
 extern struct RoomNpcs RoomNpcs;
 

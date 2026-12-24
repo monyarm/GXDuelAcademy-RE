@@ -24,7 +24,8 @@ struct MixerVoice
     s8 packed_value;
     s8 packed_repeat;
     const s8 *start;
-}; /* size 0x18 */
+};
+ASSERT_SIZE(MixerVoice, 0x18);
 
 #define MIXER_VOICE_COUNT 12
 
@@ -49,7 +50,8 @@ struct EchoUnit
     u8 next_volume;
     u8 next_delay;
     u8 unk_12[2];
-}; /* size 0x14 */
+};
+ASSERT_SIZE(EchoUnit, 0x14);
 
 #define ECHO_BLOCK_SIZE  32
 #define ECHO_BUFFER_SIZE (256 * ECHO_BLOCK_SIZE)

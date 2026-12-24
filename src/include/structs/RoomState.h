@@ -55,7 +55,8 @@ struct RoomState
     u8 name_entered:1; /* on the name entry screen (EventNameEntry) */
     u8 unk_155_7:1;
     u8 unk_156[2];
-}; /* size 0x158 (room code reads up to +0x155) */
+};
+ASSERT_SIZE(RoomState, 0x158); /* room code reads up to +0x155 */
 
 extern struct RoomState RoomState;
 

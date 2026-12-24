@@ -82,7 +82,8 @@ struct LinkState
     u16 sum;
     u16 status; /* packets_checked, bit 7 for the leader */
     u8 unk_436[0x22];
-}; /* size 0x458 */
+};
+ASSERT_SIZE(LinkState, 0x458);
 
 extern struct LinkState LinkState;
 

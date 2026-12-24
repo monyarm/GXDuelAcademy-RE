@@ -9,6 +9,7 @@ struct UpkeepCost
     u16 card:14;
     u16 kind:2; /* UPKEEP_KINDS in tools/gxda/card_tables.py */
     u16 amount;
-}; /* size 0x4 */
+};
+ASSERT_SIZE(UpkeepCost, 0x4);
 
 #endif

@@ -94,7 +94,8 @@ struct SoundDriver
     u16 unk_CBE;
     u16 unk_CC0;
     u8 unk_CC2[2];
-}; /* size 0xCC4 */
+};
+ASSERT_SIZE(SoundDriver, 0xCC4);
 
 #define SOUND_SONG_PLAYING 0x80
 

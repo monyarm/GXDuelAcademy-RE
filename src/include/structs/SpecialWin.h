@@ -17,7 +17,8 @@ struct SpecialWin
     u16 frames:8 __attribute__((packed));
     u16 unk_2_12:4;
     u8 unk_4[0x90];
-}; /* size 0x94 */
+};
+ASSERT_SIZE(SpecialWin, 0x94);
 
 extern struct SpecialWin SpecialWinScreen;
 

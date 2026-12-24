@@ -13,7 +13,8 @@ struct SongTrack
     u8 unk_21[3];
     u8 unk_24;
     u8 unk_25[3];
-}; /* size 0x28 */
+};
+ASSERT_SIZE(SongTrack, 0x28);
 
 extern struct SongTrack SongTracks[16];
 

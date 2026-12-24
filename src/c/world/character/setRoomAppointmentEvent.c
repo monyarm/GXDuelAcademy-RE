@@ -4,7 +4,7 @@
 
 #define DECLARE(Name) u32 Get##Name##AppointmentEvent(void);
 #define CASE(Name)                             \
-    case ENUM_NAME(CHARACTER_, Name, ):        \
+    case ENUM_NAME(CHARACTER_, Name):          \
         event = Get##Name##AppointmentEvent(); \
         break;
 

@@ -87,7 +87,8 @@
    "オレ、いろんなヤツとデュエルをやってみたい！どんなヤツからの挑戦（ちょうせん）でも受けたいんだ！！",
    "{place}で待ってるゼ！"
   ],
-  "duel_decline_jp": "ワリィ！それ、デュエル理論（りろん）のレポート提出日（ていしゅつび）なんだよな〜。どっかべつの日にしてくれよ。な？"
+  "duel_decline_jp": "ワリィ！それ、デュエル理論（りろん）のレポート提出日（ていしゅつび）なんだよな〜。どっかべつの日にしてくれよ。な？",
+  "room_events": true
  },
  {
   "en": "Syrus Truesdale",
@@ -164,7 +165,8 @@
   "duel_decline_jp": [
    "ゴメンなさ〜い！",
    "その日はアニキのレポート、手つだわなきゃいけなくってさ。"
-  ]
+  ],
+  "room_events": true
  },
  {
   "en": "Chumley Huffington",
@@ -233,7 +235,8 @@
    "いいぞ。",
    "場所は{place}がいいんだナ。部屋にばかりいて、ちょうど体がなまっていたとこだし、たまには外出するのもいいんだナ。"
   ],
-  "duel_decline_jp": "デュエル戦略（せんりゃく）についての補習（ほしゅう）があるんだナ。オレ、みんなより授業（じゅぎょう）おくれてるから。"
+  "duel_decline_jp": "デュエル戦略（せんりゃく）についての補習（ほしゅう）があるんだナ。オレ、みんなより授業（じゅぎょう）おくれてるから。",
+  "room_events": true
  },
  {
   "en": "Bastion Misawa",
@@ -303,7 +306,8 @@
    "面白い、受けて立とう。場所は{place}だ。",
    "そうと決まれば、当日までに{player}のデッキを研究しておかなければいけないな。"
   ],
-  "duel_decline_jp": "悪いが、その日は寮（りょう）の見回りがあってね。それまでに部屋中の数式を消さなきゃいけないんだ。"
+  "duel_decline_jp": "悪いが、その日は寮（りょう）の見回りがあってね。それまでに部屋中の数式を消さなきゃいけないんだ。",
+  "room_events": true
  },
  {
   "en": "Alexis Rhodes",
@@ -382,7 +386,8 @@
   "duel_decline_jp": [
    "ごめんなさい。その日はちょっと、調べたい事があるの。",
    "他の日にかえてもらえるかしら？"
-  ]
+  ],
+  "room_events": true
  },
  {
   "en": "Chazz Princeton",
@@ -471,7 +476,8 @@
    "ことわる！",
    "オレはキサマのようなヒマ人とちがって、いそがしいんだ！！",
    "どうしても相手をしてもらいたければ、べつの日にするんだな！"
-  ]
+  ],
+  "room_events": true
  },
  {
   "en": "Zane Truesdale",
@@ -546,7 +552,8 @@
   "duel_decline_jp": [
    "その日は、べつの相手とデュエルすることになっている。",
    "悪いが、辞退（じたい）させてもらおう。"
-  ]
+  ],
+  "room_events": true
  },
  {
   "en": "Vellian Crowler",
@@ -603,7 +610,8 @@
    3,
    3
   ],
-  "pda_icon": 7
+  "pda_icon": 7,
+  "room_events": true
  },
  {
   "en": "Lyman Banner",
@@ -665,7 +673,8 @@
    3,
    3
   ],
-  "pda_icon": 8
+  "pda_icon": 8,
+  "room_events": true
  },
  {
   "en": "Fonda Fontaine",
@@ -724,7 +733,8 @@
    3,
    3
   ],
-  "pda_icon": 13
+  "pda_icon": 13,
+  "room_events": true
  },
  {
   "en": "Sartyr",
@@ -789,7 +799,8 @@
    3,
    3
   ],
-  "pda_icon": 14
+  "pda_icon": 14,
+  "room_events": true
  },
  {
   "en": "Jasmine",
@@ -854,7 +865,8 @@
    2,
    2
   ],
-  "pda_icon": 9
+  "pda_icon": 9,
+  "room_events": true
  },
  {
   "en": "Mindy",
@@ -904,7 +916,8 @@
    2,
    2
   ],
-  "pda_icon": 10
+  "pda_icon": 10,
+  "room_events": true
  },
  {
   "en": "Brier",
@@ -960,7 +973,8 @@
    2,
    2
   ],
-  "pda_icon": 22
+  "pda_icon": 22,
+  "room_events": true
  },
  {
   "en": "Beauregard",
@@ -1016,7 +1030,8 @@
    2,
    2
   ],
-  "pda_icon": 23
+  "pda_icon": 23,
+  "room_events": true
  },
  {
   "en": "Dimitri",
@@ -1077,7 +1092,8 @@
    2,
    2
   ],
-  "pda_icon": 21
+  "pda_icon": 21,
+  "room_events": true
  },
  {
   "en": "Damon",
@@ -1142,7 +1158,8 @@
    2,
    2
   ],
-  "pda_icon": 19
+  "pda_icon": 19,
+  "room_events": true
  },
  {
   "en": "Torrey",
@@ -1209,7 +1226,8 @@
    2,
    2
   ],
-  "pda_icon": 20
+  "pda_icon": 20,
+  "room_events": true
  },
  {
   "en": "Blair",
@@ -1272,7 +1290,8 @@
    2,
    2
   ],
-  "pda_icon": 24
+  "pda_icon": 24,
+  "room_events": true
  },
  {
   "en": "Blair",
@@ -1323,7 +1342,8 @@
    2,
    2
   ],
-  "pda_icon": 25
+  "pda_icon": 25,
+  "room_events": true
  },
  {
   "en": "Gerard",
@@ -1391,7 +1411,8 @@
    2,
    2
   ],
-  "pda_icon": 26
+  "pda_icon": 26,
+  "room_events": true
  },
  {
   "slug": "psycho_torrey",
@@ -1506,7 +1527,8 @@
    2,
    2
   ],
-  "pda_icon": 17
+  "pda_icon": 17,
+  "room_events": true
  },
  {
   "slug": "crony_b",
@@ -1592,7 +1614,8 @@
    2,
    2
   ],
-  "pda_icon": 18
+  "pda_icon": 18,
+  "room_events": true
  },
  {
   "en": "Shadow Duelist",
@@ -1663,7 +1686,8 @@
    2,
    2
   ],
-  "pda_icon": 28
+  "pda_icon": 28,
+  "room_events": true
  },
  {
   "slug": "mystery_duelist",
@@ -1701,7 +1725,8 @@
    0,
    0
   ],
-  "pda_icon": 28
+  "pda_icon": 28,
+  "room_events": true
  },
  {
   "portrait": "Pharaoh",
@@ -1738,7 +1763,8 @@
    0,
    0
   ],
-  "pda_icon": 28
+  "pda_icon": 28,
+  "room_events": true
  },
  {
   "portrait": "Beauregard Silhouette",
@@ -1900,7 +1926,8 @@
     "But remember, #P, a duel isn't over until the last life point."
    ]
   },
-  "pda_icon": 15
+  "pda_icon": 15,
+  "room_events": true
  },
  {
   "en": "Dorothy",
@@ -1932,7 +1959,8 @@
    "defeated": "",
    "end_turn": ""
   },
-  "pda_icon": 12
+  "pda_icon": 12,
+  "room_events": true
  },
  {
   "en": "Sadie",
@@ -1963,7 +1991,8 @@
    "defeated": "",
    "end_turn": ""
   },
-  "pda_icon": 11
+  "pda_icon": 11,
+  "room_events": true
  },
  {
   "slug": "pharaoh",
@@ -2036,6 +2065,7 @@
    "defeated": "",
    "end_turn": ""
   },
-  "pda_icon": 16
+  "pda_icon": 16,
+  "room_events": true
  }
 ]

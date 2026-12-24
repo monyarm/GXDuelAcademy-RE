@@ -30,7 +30,8 @@ struct StudentRankingScreen
     u16 rows:8 __attribute__((packed)); /* of tiles, the list's */
     struct ObjAnime page_arrow;
     struct ObjAnime scroll_arrow;
-}; /* size 0xAC */
+};
+ASSERT_SIZE(StudentRankingScreen, 0xAC);
 
 extern struct StudentRankingScreen StudentRankingScreen;
 

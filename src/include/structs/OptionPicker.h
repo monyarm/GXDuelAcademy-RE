@@ -43,6 +43,7 @@ struct OptionPicker
     u8 moved_right:1;
     u8 unk_19_5:3;
     void *canvas;
-}; /* size 0x20 */
+};
+ASSERT_SIZE(OptionPicker, 0x20);
 
 #endif

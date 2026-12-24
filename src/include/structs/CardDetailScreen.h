@@ -21,7 +21,8 @@ struct CardDetailScreen
     s32 text_height;
     void *unk_24;
     void *text_canvas;
-}; /* size 0x2C */
+};
+ASSERT_SIZE(CardDetailScreen, 0x2C);
 
 extern struct CardDetailScreen CardDetailScreen;
 

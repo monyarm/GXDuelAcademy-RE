@@ -25,6 +25,7 @@ Card ids are in card_ids.h (tools/format_card_tables.py), card types in card_typ
 
 import calendar
 import datetime
+import json
 import os
 import sys
 
@@ -60,13 +61,13 @@ def header(name: str, enums: list, registry: dict) -> str:
         fwd = registry[key][0]
         out += [f'enum {tag}', '{']
         out += [f'    {prefix}{fwd[v].upper()} = {v},' for v in sorted(fwd)]
-        if key == 'pack':
-            out.append(f'    {prefix}COUNT = {len(fwd)},')
+        if key in ('pack', 'flag', 'counter'):
+            out.append(f'    {prefix}COUNT = {max(fwd) + 1},')
         if tag in TWO_BYTES:
             out.append(f'    {prefix}TWO_BYTES = 0xFFF, /* no value: gives the packed enum its size */')
         out += ['} __attribute__((packed));' if tag in TWO_BYTES or tag in ONE_BYTE else '};', '']
         if key == 'character':
-            out += [*cdata.upper_names([fwd[v].upper() for v in sorted(fwd)]), '']
+            out += [*cdata.upper_names([fwd[v].upper() for v in sorted(fwd)]), '', *each_character(fwd), '']
     out.append('#endif')
     return '\n'.join(out) + '\n'
 
@@ -156,6 +157,17 @@ def each_room(registry: dict) -> str:
     """EACH_ROOM(X): X(<LOCATION>) for the rooms one can enter (not the school itself, which is the map)."""
     return ' \\\n    '.join(['#define EACH_ROOM(X)', *(f'X({name.upper()})' for number, name in sorted(registry['room'][0].items())
                                                           if 0 < number < 26)]) + '\n'
+
+
+def each_character(names: dict) -> list[str]:
+    """EACH_CHARACTER(X): X(<Name>) for the characters of characters.json with `room_events`, which can be found
+    in a room; one without a name is Character<number>."""
+    with open(os.path.join(paths.DATA_DIR, 'characters.json'), encoding='utf-8') as f:
+        found = [i for i, c in enumerate(json.load(f)) if c.get('room_events')]
+    unnamed = [i for i in found if i not in names]
+    calls = [f'X({"".join(w.capitalize() for w in names[i].split("_")) if i in names else f"Character{i}"})' for i in found]
+    return [*(f'#define UPPER_Character{i} {i}\n#define CHARACTER_{i} {i}' for i in unnamed),
+            ' \\\n    '.join(['#define EACH_CHARACTER(X)', *calls])]
 
 
 def new_pack_days(packs: list, registry: dict) -> str:

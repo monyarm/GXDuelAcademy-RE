@@ -24,8 +24,9 @@ struct EndingScreen
 
 extern struct EndingScreen EndingScreen;
 
-/* runs one part of the ending, which starts over after its last step */
-#define DEFINE_RUN_ENDING_PART(name, steps, RESET)     \
+/* runs one part of the ending, which starts over after its last step; a last argument is
+   what else to clear when a step is done */
+#define DEFINE_RUN_ENDING_PART(name, steps, ...)       \
     extern const StepFunc steps[];                     \
                                                        \
     s32 name(void) {                                   \
@@ -36,7 +37,7 @@ extern struct EndingScreen EndingScreen;
                 EndingScreen.part_step++;              \
                 EndingScreen.substep = 0;              \
                 EndingScreen.unk_4 = 0;                \
-                RESET;                                 \
+                __VA_ARGS__;                           \
             }                                          \
             return 0;                                  \
         }                                              \

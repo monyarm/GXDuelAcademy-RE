@@ -81,6 +81,7 @@ struct DuelCard
     u8 unk_1B;
     u16 linked_by[16]; /* cards linked to this one: card-location byte | kind << 8 (BreakCardLinks) */
     u32 flags[5];
-}; /* size 0x50 */
+};
+ASSERT_SIZE(DuelCard, 0x50);
 
 #endif

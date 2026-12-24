@@ -8,7 +8,8 @@ struct CardStatText
     char atk[8];
     char def[8];
     u16 unk_12;
-}; /* size 0x14 */
+};
+ASSERT_SIZE(CardStatText, 0x14);
 
 extern const struct CardStatText card_stat_text[];
 

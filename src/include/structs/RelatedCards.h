@@ -24,6 +24,7 @@ struct RelatedCards
     enum CardId card:16;
     u32 count:12;
     u32 cards[6];
-}; /* size 0x1C */
+};
+ASSERT_SIZE(RelatedCards, 0x1C);
 
 #endif

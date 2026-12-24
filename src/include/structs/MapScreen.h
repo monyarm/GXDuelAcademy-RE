@@ -118,7 +118,8 @@ struct MapScreen
     u32 unk_1954;
     u16 unk_1958;
     u8 unk_195A[2];
-}; /* size 0x195C */
+};
+ASSERT_SIZE(MapScreen, 0x195C);
 
 extern struct MapScreen MapScreen;
 

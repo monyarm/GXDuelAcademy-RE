@@ -10,6 +10,7 @@ struct RitualEntry
     u32 monster:13;
     u32 ritual_spell:13;
     u32 level:6;
-}; /* size 0x4 */
+};
+ASSERT_SIZE(RitualEntry, 0x4);
 
 #endif

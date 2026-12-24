@@ -67,7 +67,8 @@ struct TargetSelect
     u8 unk_5B;
     u16 unk_5C;
     u8 unk_5E[6];
-}; /* size 0x64 */
+};
+ASSERT_SIZE(TargetSelect, 0x64);
 
 extern struct TargetSelect TargetSelect;
 

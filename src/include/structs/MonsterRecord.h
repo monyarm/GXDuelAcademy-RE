@@ -25,7 +25,8 @@ struct MonsterRecord
     u32 unk_60_12:8;
     u32 unk_60_20:12;
     u8 unk_64[4];
-}; /* size 0x68 */
+};
+ASSERT_SIZE(MonsterRecord, 0x68);
 
 extern struct MonsterRecord MonsterRecord;
 

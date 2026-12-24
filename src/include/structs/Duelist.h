@@ -93,7 +93,8 @@ struct Duelist
        the count crosses the halfword: packed for the modern gcc that writes the offsets */
     u32 power_bond_count:4 __attribute__((packed));
     u8 power_bond_monsters[0x15];
-}; /* size 0x2B08 */
+};
+ASSERT_SIZE(Duelist, 0x2B08);
 
 extern struct Duelist Duelist[2];
 

@@ -15,7 +15,8 @@ struct TokenRecord
     u16 level;
     u16 atk;
     u16 def;
-}; /* size 0x10 */
+};
+ASSERT_SIZE(TokenRecord, 0x10);
 
 extern const struct TokenRecord token_records[];
 extern const struct TokenRecord token_records_jp[];

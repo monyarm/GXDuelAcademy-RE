@@ -105,7 +105,8 @@ struct DuelState
     u8 unk_43A[0x202];
     u16 unk_63C;
     u8 unk_63E[0x12];
-}; /* size 0x650 */
+};
+ASSERT_SIZE(DuelState, 0x650);
 
 extern struct DuelState DuelState;
 

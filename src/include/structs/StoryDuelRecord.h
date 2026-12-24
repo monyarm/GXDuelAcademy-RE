@@ -6,7 +6,8 @@ struct StoryDuelRecord
 {
     u16 id;
     char title[0x202]; /* Shift-JIS, zero-padded */
-}; /* size 0x204 */
+};
+ASSERT_SIZE(StoryDuelRecord, 0x204);
 
 extern const struct StoryDuelRecord debug_story_duels[];
 

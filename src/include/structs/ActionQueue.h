@@ -33,7 +33,8 @@ struct ActionQueue
     u16 move_flags[256]; /* CARD_DESTINATION_*, CARD_MOVE_* */
     u8 move_count;
     u8 unk_D65[11];
-}; /* size 0xD70 (cleared by _F_08022B6C) */
+};
+ASSERT_SIZE(ActionQueue, 0xD70); /* cleared by _F_08022B6C */
 
 extern struct ActionQueue ActionQueue;
 

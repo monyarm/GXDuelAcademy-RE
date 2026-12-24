@@ -19,8 +19,8 @@ C literals     : 12 raw address constants in 11 src/c files (want a gba.h name o
 Function names : 2743/3853 (71.191%) named, rest F_<ADDR>
 RAM names      : 83/150 (55.333%) named, rest UnkRam_<ADDR>
 Struct fields  : 876/2029 (43.174%) named, rest unk_<off>
-C arguments    : 2518/3103 (81.147%) named, rest a<N>/arg<N>
-C locals       : 3531/3817 (92.507%) named, rest v<N>/p<N>/temp_/var_
+C arguments    : 2519/3103 (81.180%) named, rest a<N>/arg<N>
+C locals       : 3532/3818 (92.509%) named, rest v<N>/p<N>/temp_/var_
 ```
 <!-- coverage:end -->
 

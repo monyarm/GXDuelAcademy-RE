@@ -12,7 +12,8 @@ struct CardEffect
     void *condition;
     void *cost;
     void *select_target;
-}; /* size 0x1C */
+};
+ASSERT_SIZE(CardEffect, 0x1C);
 
 extern const struct CardEffect card_effect_table[];
 

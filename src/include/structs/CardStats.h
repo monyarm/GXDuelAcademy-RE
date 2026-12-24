@@ -19,7 +19,8 @@ struct CardStats
     enum Type race:5;
     u32 level:4;
     enum Attribute attribute:3;
-}; /* size 0x4 */
+};
+ASSERT_SIZE(CardStats, 0x4);
 
 struct SpellTrapStats
 {
@@ -27,7 +28,8 @@ struct SpellTrapStats
     enum SpellTrapSubtype subtype:3;
     enum Type race:5;
     u32 unk_0_25:7;
-}; /* size 0x4 */
+};
+ASSERT_SIZE(SpellTrapStats, 0x4);
 
 static inline s32 CARD_STATS_DEF(s32 w) {
     return w & 511;

@@ -23,7 +23,8 @@ struct PromptState
     u16 answer; /* 1 yes, 0 no (effects set it themselves for the opponent) */
     u8 unk_818;
     u8 unk_819[3];
-}; /* size 0x81C */
+};
+ASSERT_SIZE(PromptState, 0x81C);
 
 extern struct PromptState PromptState;
 

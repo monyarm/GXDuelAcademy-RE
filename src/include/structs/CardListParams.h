@@ -18,7 +18,8 @@ struct CardListParams
     u8 unk_2C_0:1;
     u8 unk_2C_1:7;
     u8 unk_2D[3];
-}; /* size 0x30 */
+};
+ASSERT_SIZE(CardListParams, 0x30);
 
 extern struct CardListParams CardListParams;
 

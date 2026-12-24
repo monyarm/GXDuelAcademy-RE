@@ -83,6 +83,7 @@ struct Unk1DC
     u8 unk_545_0:4;
     u8 unk_545_4:4;
     u8 unk_546[2];
-}; /* size 0x548 */
+};
+ASSERT_SIZE(Unk1DC, 0x548);
 
 #endif

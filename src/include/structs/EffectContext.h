@@ -89,7 +89,8 @@ struct EffectContext
                           cards Chaos Emperor Dragon sent to the Graveyard */
     u8 handler_cards[6]; /* the same for card locations: the five cards of Painful Choice */
     u8 unk_928[4];
-}; /* size 0x92C (cleared by _F_08022B6C and _F_0801EABC) */
+};
+ASSERT_SIZE(EffectContext, 0x92C); /* cleared by _F_08022B6C and _F_0801EABC */
 
 extern struct EffectContext EffectContext;
 

@@ -33,7 +33,8 @@ struct ScreenWork
     u16 unk_14_10:6;
     u16 unk_16;
     struct ObjAnime objects[3];
-}; /* size 0x54 */
+};
+ASSERT_SIZE(ScreenWork, 0x54);
 
 extern struct ScreenWork ScreenWork;
 
@@ -101,7 +102,8 @@ struct TitleScreen
     u8 step; /* of the change to the menu */
     u8 unk_19[3];
     struct ObjAnime objects[3];
-}; /* size 0x58 */
+};
+ASSERT_SIZE(TitleScreen, 0x58);
 #define TITLE_SCREEN ((struct TitleScreen *)&ScreenWork)
 
 /* that of the password machine */

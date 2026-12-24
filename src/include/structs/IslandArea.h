@@ -10,7 +10,8 @@ struct IslandArea
     const u16 *menu; /* location codes in menu order */
     u16 menu_count;
     u16 unk_E;
-}; /* size 0x10 */
+};
+ASSERT_SIZE(IslandArea, 0x10);
 
 extern const struct IslandArea table_17D7A7C[];
 

@@ -8,7 +8,8 @@ struct AiWork
     u32 best_attacker[2];
     u32 best_defender[2];
     u8 unk_10[22432];
-}; /* size 0x57B0 */
+};
+ASSERT_SIZE(AiWork, 0x57B0);
 
 extern struct AiWork AiWork;
 

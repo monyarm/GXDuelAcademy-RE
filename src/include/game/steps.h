@@ -26,36 +26,36 @@ struct DuelRunner
     SysState.step_4 = 0
 
 /* runs the current step of a NULL-terminated list; the function returns 1 when all are done.
-   RESET: what to clear when a step is done */
-#define DEFINE_RUN_STEPS(name, steps, counter, RESET) \
-    extern const StepFunc steps[];                    \
-                                                      \
-    s32 name(void) {                                  \
-        StepFunc step = steps[counter];               \
-                                                      \
-        if (step != NULL) {                           \
-            if (step()) {                             \
-                counter++;                            \
-                RESET;                                \
-            }                                         \
-            return 0;                                 \
-        }                                             \
-        return 1;                                     \
+   A last argument is what to clear when a step is done */
+#define DEFINE_RUN_STEPS(name, steps, counter, ...) \
+    extern const StepFunc steps[];                  \
+                                                    \
+    s32 name(void) {                                \
+        StepFunc step = steps[counter];             \
+                                                    \
+        if (step != NULL) {                         \
+            if (step()) {                           \
+                counter++;                          \
+                __VA_ARGS__;                        \
+            }                                       \
+            return 0;                               \
+        }                                           \
+        return 1;                                   \
     }
 
 /* the same, looking the step up again to call it */
-#define DEFINE_RUN_STEPS_BY_INDEX(name, steps, counter, RESET) \
-    extern const StepFunc steps[];                             \
-                                                               \
-    s32 name(void) {                                           \
-        if (steps[counter] != NULL) {                          \
-            if (steps[counter]()) {                            \
-                counter++;                                     \
-                RESET;                                         \
-            }                                                  \
-            return 0;                                          \
-        }                                                      \
-        return 1;                                              \
+#define DEFINE_RUN_STEPS_BY_INDEX(name, steps, counter, ...) \
+    extern const StepFunc steps[];                           \
+                                                             \
+    s32 name(void) {                                         \
+        if (steps[counter] != NULL) {                        \
+            if (steps[counter]()) {                          \
+                counter++;                                   \
+                __VA_ARGS__;                                 \
+            }                                                \
+            return 0;                                        \
+        }                                                    \
+        return 1;                                            \
     }
 
 #endif

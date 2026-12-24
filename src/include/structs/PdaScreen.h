@@ -64,7 +64,8 @@ struct PdaScreen
     u32 unk_90;
     u32 unk_94;
     u32 unk_98;
-}; /* size 0x9C */
+};
+ASSERT_SIZE(PdaScreen, 0x9C);
 
 extern struct PdaScreen PdaScreen;
 

@@ -26,6 +26,7 @@ struct ObjAnime
     u8 fixed_wait:1;
     u8 piece_palettes:1; /* each piece has its own palette */
     u8 unk_13_6:2;
-}; /* size 0x14 */
+};
+ASSERT_SIZE(ObjAnime, 0x14);
 
 #endif

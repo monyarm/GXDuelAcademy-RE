@@ -128,7 +128,8 @@ struct SysState
     u16 duel_substep:8 __attribute__((packed));
     u32 unk_228_26:6;
     u8 unk_22C[4];
-}; /* size 0x230 */
+};
+ASSERT_SIZE(SysState, 0x230);
 
 extern struct SysState SysState;
 

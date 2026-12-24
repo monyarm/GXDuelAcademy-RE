@@ -74,7 +74,8 @@ struct DuelFieldState
     u8 unk_95_7:1;
     u8 unk_96;
     u8 unk_97[1];
-}; /* size 0x98 */
+};
+ASSERT_SIZE(DuelFieldState, 0x98);
 
 extern struct DuelFieldState DuelFieldState;
 

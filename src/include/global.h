@@ -23,6 +23,17 @@ typedef signed int s32;
 #define BIT(x, n)              (MASK_BIT(n) & (x))
 #define FIELD(x, start, width) ((((MASK_BIT(width) - 1) << (start)) & (x)) >> (start))
 
+/* STATIC_ASSERT(condition, name): stops the compiler with "size of array `name' is negative" when the
+   condition does not hold; emits nothing.  ASSERT_SIZE(ShopState, 0x2BF8): the size of struct ShopState. */
+#define STATIC_ASSERT(condition, name) typedef char name[(condition) ? 1 : -1]
+#define ASSERT_SIZE(tag, size)         STATIC_ASSERT(sizeof(struct tag) == (size), tag##_has_another_size)
+
+/* IF(flag)(code): the code when the macro argument `flag` is 1, nothing when it is 0 */
+#define IF(flag)  IF_(flag)
+#define IF_(flag) IF_##flag
+#define IF_0(...)
+#define IF_1(...) __VA_ARGS__
+
 #include "gba/gba.h"
 #include "gba/syscall.h"
 

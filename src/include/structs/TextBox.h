@@ -25,7 +25,8 @@ struct TextBox
     u8 unk_24_1:7;
     u8 unk_25;
     u16 offset; /* added to y (low byte) and x (high byte), both signed */
-}; /* size 0x28 */
+};
+ASSERT_SIZE(TextBox, 0x28);
 
 enum TextBoxStep
 {

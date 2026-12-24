@@ -53,7 +53,8 @@ struct TextState
     u8 unk_F0A[0x3126];
     u16 unk_4030;
     u8 unk_4032[2];
-}; /* size 0x4034 */
+};
+ASSERT_SIZE(TextState, 0x4034);
 
 extern struct TextState TextState;
 

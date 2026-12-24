@@ -16,6 +16,7 @@ struct DeckStats
     s32 max_def;
     s32 average_atk;
     s32 average_def;
-}; /* size 0x30 */
+};
+ASSERT_SIZE(DeckStats, 0x30);
 
 #endif

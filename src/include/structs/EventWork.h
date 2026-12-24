@@ -7,7 +7,8 @@ struct EventWork
     s16 result; /* of the last question or random number, for the switch command */
     s16 frames_left;
     u8 unk_28[4];
-}; /* size 0x2C */
+};
+ASSERT_SIZE(EventWork, 0x2C);
 
 extern struct EventWork EventWork;
 

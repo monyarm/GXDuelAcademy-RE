@@ -10,7 +10,8 @@ struct DebugMenu
     u16 duelist;
     u16 story_duel;
     u16 values[7]; /* what is chosen in each row */
-}; /* size 0x14 */
+};
+ASSERT_SIZE(DebugMenu, 0x14);
 
 extern struct DebugMenu DebugMenu;
 
