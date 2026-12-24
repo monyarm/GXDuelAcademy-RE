@@ -4,7 +4,7 @@
 #include "structs/Mixer.h"
 #include "structs/SoundDriver.h"
 
-void SoundLoadWaveData(struct SoundDriver *driver, u32 a, u32 b);
+void SoundLoadWaveData(struct SoundDriver *driver, u32 shape, u32 volume);
 
 void ResetSoundDriver(void) {
     struct SoundDriver *driver = &SoundDriver;

@@ -77,6 +77,7 @@ ASSERT_SIZE(SoundDriver, 0x3A0);
 #define SOUND_STOP_SFX     4
 #define SOUND_STEREO       0x10
 #define SOUND_SONG_PLAYING 0x80
+#define SOUND_WAVE_BANK    0x200  /* the half of wave RAM that plays */
 #define SOUND_PAUSED       0x2000 /* UpdateSound does nothing */
 #define SOUND_SONG_STARTED 0x4000
 
