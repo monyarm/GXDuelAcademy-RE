@@ -17,7 +17,7 @@ s32 CheckDayEvent(u32 day) {
         case 350:
             if (GetFlag(FLAG_EXAM_EXEMPT)) break;
             if ((u32)Mod(Random() & 0xFFFF, 100) > 9) break;
-            SysState.unk_212 = 1009;
+            SysState.event = 1009;
             SaveData.room = 1;
             SysState.written_exam_correct = 0;
             SysState.timed_duel_score = 0;

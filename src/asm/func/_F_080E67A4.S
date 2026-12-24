@@ -49,7 +49,7 @@ F_080E67A4:
     lsr	r0, r0, #16
     cmp	r0, #1
     bne	.L_skip_4
-    bl	F_080E6564
+    bl	GetCurrentDayEvent
     cmp	r0, #0
     beq	.L_skip_4
     add	r5, r0, #0

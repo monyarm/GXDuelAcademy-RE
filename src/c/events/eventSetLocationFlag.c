@@ -1,13 +1,11 @@
 #include "global.h"
-/* Event opcode 28: sets bit 0 of the 26-entry location record at SaveData+0x4E9C. */
+#include "structs/SaveData.h"
 
 void UpdateHeadChecksum(void);
 
-extern u8 SaveData[];
-
+/* opens a room for good */
 s32 EventSetLocationFlag(u16 *p) {
-    u8 *b = SaveData;
-    b[p[0] * 4 + 0x4E9C] |= 1;
+    SaveData.rooms[p[0]].open = 1;
     UpdateHeadChecksum();
     return 1;
 }

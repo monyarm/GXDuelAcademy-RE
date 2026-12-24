@@ -13,7 +13,7 @@ void F_0809C840(void);
 void F_0809BF5C(void);
 void F_0809BF84(void);
 
-/* clears the room screen's state and starts its script, SysState.unk_212 */
+/* clears the room screen's state and starts its script, SysState.event */
 s32 RoomUiInit(void) {
     CallsFastClearMemory(&RoomState, sizeof(RoomState));
     SysState.unk_174 = 1;
@@ -37,7 +37,7 @@ s32 RoomUiInit(void) {
     RoomState.unk_4 = 0;
     RoomState.unk_6 = 0;
     RoomState.step = 0;
-    RoomState.script = GetEventScript(SysState.unk_212);
+    RoomState.script = GetEventScript(SysState.event);
     RoomState.unk_154_0 = 0;
     RoomState.command_started = 0;
     RoomState.script_jumped = 0;

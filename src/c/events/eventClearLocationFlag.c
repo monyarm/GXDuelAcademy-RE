@@ -1,12 +1,10 @@
 #include "global.h"
+#include "structs/SaveData.h"
 
 void UpdateHeadChecksum(void);
-extern u8 SaveData[];
 
 s32 EventClearLocationFlag(u16 *p) {
-    u8 *b = SaveData;
-    u32 mask = 1;
-    b[p[0] * 4 + 0x4E9C] &= ~mask;
+    SaveData.rooms[p[0]].open = 0;
     UpdateHeadChecksum();
     return 1;
 }

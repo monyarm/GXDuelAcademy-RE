@@ -140,7 +140,7 @@ F_0809F68C:
     cmp	r4, r5
     beq	.L_skip_17
     ldr	r0, =SysState
-    ldr	r3, =SysState_unk_212
+    ldr	r3, =SysState_event
     add	r0, r0, r3
     strh	r4, [r0, #0]
 .L_skip_17:

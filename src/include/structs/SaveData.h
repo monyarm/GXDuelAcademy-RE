@@ -85,8 +85,8 @@ struct SavePack
 
 struct SaveRoom
 {
-    u8 open:1; /* can be entered (the Ra dorm once Bastion can be met) */
-    u8 unk_0_1:1;
+    u8 open:1;      /* can be entered (the Ra dorm once Bastion can be met) */
+    u8 closed:1;    /* for now, as at night */
     u8 character:6; /* who is there */
     u8 unk_1[1];
     u16 event; /* of talking to them */
@@ -109,7 +109,7 @@ struct SaveDay
     u16 character:5;
     u16 room:5; /* enum Room (its first 32), 0: where the player is */
     u16 unk_3_4:3;
-    u16 unk_3_7:1;
+    u16 done:1;
     u16 kind:4; /* 3: with the character's name (F_080BE89C) */
     u16 unk_4_4:12;
     u16 unk_6_0:1;

@@ -1,5 +1,5 @@
 #include "global.h"
 
-s32 F_080CE5A8(void) {
+s32 CheckDateDay(void) {
     return 0;
 }

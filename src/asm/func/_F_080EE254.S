@@ -233,7 +233,7 @@ F_080EE254:
     .ltorg
 .L_skip_17:
     ldr	r0, =SysState
-    ldr	r2, =SysState_unk_212
+    ldr	r2, =SysState_event
     add	r1, r0, r2
     movs	r7, #0
     strh	r5, [r1, #0]

@@ -361,7 +361,7 @@ F_080CAE2C:
     cmp	r0, #0
     beq	.L_skip_5
     ldr	r0, =SysState
-    ldr	r1, =SysState_unk_212
+    ldr	r1, =SysState_event
     add	r0, r0, r1
     mov	r2, sp
     ldrh	r2, [r2, #8]

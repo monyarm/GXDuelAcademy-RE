@@ -30,7 +30,7 @@ s32 EndDay(void) {
     ClearFlag(FLAG_DAY_OVER);
     ClearFlag(FLAG_HOME_FOR_THE_NIGHT);
     ClearFlag(FLAG_WEEK_PLANNED);
-    for (i = 0; i < 26; i++) SaveData.rooms[i].unk_0_1 = 0;
+    for (i = 0; i < 26; i++) SaveData.rooms[i].closed = 0;
     SysState.unk_222_1 = 0;
     SaveData.room = 0;
     StartScreen(RunDay);

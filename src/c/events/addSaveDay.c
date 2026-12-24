@@ -8,7 +8,7 @@ s32 AddSaveDay(struct SaveDay *day) {
     struct SaveDay *place = &SaveData.days[1];
     u32 i;
 
-    day->unk_3_7 = 0;
+    day->done = 0;
     for (i = 1; i <= 383; i++, place++) {
         if (place->day > day->day ||
             (place->day == day->day && place->period > day->period && place->period != 3))

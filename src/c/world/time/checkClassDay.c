@@ -2,9 +2,9 @@
 #include "game/screen.h"
 #include "structs/SaveData.h"
 
-s32 F_080CE5B0(void) {
+s32 CheckClassDay(void) {
     if (SaveData.player.dorm == DORM_OBELISK || SaveData.player.rank <= 2u) {
-        SysState.unk_212 = 0x4C6;
+        SysState.event = 1222;
         NextScreen = RunRoom;
     }
     return 0;

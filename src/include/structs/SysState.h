@@ -106,7 +106,7 @@ struct SysState
     u16 practical_exam_grade:9 __attribute__((packed));
     u8 unk_210_4:4;
     u8 unk_211[1];
-    u16 unk_212;
+    u16 event; /* the script the room screen starts with */
     u16 unk_214;
     u16 unk_216[4];
     u16 unk_21E;
@@ -115,7 +115,7 @@ struct SysState
     u8 unk_222_1:2;
     u8 unk_222_3:1;
     u8 unk_222_4:1;
-    u8 unk_222_5:1;
+    u8 rooms_set_up:1; /* for this part of the day (SetUpPartOfDay) */
     u8 unk_222_6:1;
     u16 unk_222_7:8;
     u16 unk_222_15:8 __attribute__((packed));

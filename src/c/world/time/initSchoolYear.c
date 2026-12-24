@@ -42,7 +42,7 @@ void InitSchoolYear(void) {
     }
     for (i = 0; i < 26; i++) {
         SaveData.rooms[i].open = 0;
-        SaveData.rooms[i].unk_0_1 = 0;
+        SaveData.rooms[i].closed = 0;
         SaveData.rooms[i].character = 0;
     }
     for (i = 0; i < 384; i++) {
@@ -51,7 +51,7 @@ void InitSchoolYear(void) {
         day->character = CHARACTER_BASTION;
         day->room = ROOM_CURRENT_ROOM;
         day->unk_3_4 = 0;
-        day->unk_3_7 = 0;
+        day->done = 0;
         day->kind = 0;
         day->unk_4_4 = 0;
         day->unk_6_0 = 0;

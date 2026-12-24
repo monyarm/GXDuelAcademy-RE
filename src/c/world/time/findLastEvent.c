@@ -11,7 +11,7 @@ u32 FindLastEvent(u32 from, u32 to, u32 value) {
 
         i--;
         if (day >= from && day <= to && SaveData.days[index].script == value &&
-            SaveData.days[index].unk_3_7 != 1)
+            SaveData.days[index].done != 1)
             return index;
     } while (i != 0);
     return 0;

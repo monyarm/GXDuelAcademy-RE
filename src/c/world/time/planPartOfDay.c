@@ -19,7 +19,7 @@ void PlanPartOfDay(u16 kind) {
     struct Date date;
 
     DaysToDate(SaveData.week_day, &date);
-    SysState.unk_222_5 = 0;
+    SysState.rooms_set_up = 0;
     SysState.unk_220 = 0xFFFF;
     if (kind == 1) {
         while (PlanFixedEvents() == 1);
