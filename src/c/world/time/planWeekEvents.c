@@ -530,7 +530,7 @@ s32 PlanWeekEvents(void) {
     /* small talk, if there is nothing else in the next days; `left` goes through them, `event_day` counts the tries */
     left = 1;
     event_day = 0;
-    while (left <= (SaveData.unk_5B04 & 0x7FFF)) {
+    while (left <= (SaveData.day_count & DAY_COUNT_MASK)) {
         u32 planned_day = SaveData.days[left].day;
         u32 kind = SaveData.days[left].kind;
         u32 period = SaveData.days[left].period;

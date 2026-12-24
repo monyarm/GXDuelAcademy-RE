@@ -4,7 +4,7 @@
 
 s32 Div(s32 a, s32 b);
 u32 F_080A8194(u32, u32, u32, u32, u32);
-void F_080A8310(void *sprites, u32 count, u32 position);
+void MoveSprites(void *sprites, u32 count, u32 position);
 
 /* moves the row of pictures apart from x = 100 to their places in 10 frames; 1 when they are there */
 u32 F_080A4828(void) {
@@ -18,7 +18,7 @@ u32 F_080A4828(void) {
 
         x += i * (x + 40);
         x -= Div((x - 100) * screen->unk_8, 10);
-        F_080A8310(screen->choice_sprites[i], pieces, (u16)x | 90 << 16);
+        MoveSprites(screen->choice_sprites[i], pieces, (u16)x | 90 << 16);
     }
     screen->unk_8++;
     if (screen->unk_8 > 10) {

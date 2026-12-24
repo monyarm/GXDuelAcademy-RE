@@ -153,7 +153,7 @@ F_0809F68C:
     movs	r0, #178
     bl	SetFlag
     ldr	r1, =SysState
-    ldr	r6, =SysState_unk_222_0
+    ldr	r6, =SysState_date_shown
     add	r1, r1, r6
     movs	r0, #6
     ldrb	r2, [r1, #0]
@@ -163,7 +163,7 @@ F_0809F68C:
     .ltorg
 .L_skip_19:
     ldr	r0, =SysState
-    ldr	r3, =SysState_unk_222_0
+    ldr	r3, =SysState_date_shown
     add	r0, r0, r3
     movs	r1, #7
     neg	r1, r1

@@ -1,6 +1,6 @@
 #include "global.h"
 
-void F_080A8164(void *);
+void FreeSprite(void *);
 
 extern struct
 {
@@ -13,8 +13,8 @@ extern struct
 void F_080ED298(void) {
     u32 i;
 
-    F_080A8164(MapBand.unk_0);
-    for (i = 0; i < MapBand.unk_22; i++) F_080A8164(MapBand.unk_4[i]);
+    FreeSprite(MapBand.unk_0);
+    for (i = 0; i < MapBand.unk_22; i++) FreeSprite(MapBand.unk_4[i]);
     REG_WINOUT = 0x3F1F;
     MapBand.unk_20 = 30;
 }

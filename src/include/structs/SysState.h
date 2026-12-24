@@ -109,9 +109,9 @@ struct SysState
     u16 event; /* the script the room screen starts with */
     u16 unk_214;
     u16 unk_216[4];
-    u16 unk_21E;
+    u16 days_passed; /* since the date was last shown (AdvanceTime) */
     u16 unk_220;
-    u8 unk_222_0:1;
+    u8 date_shown:1; /* today's, on a black screen (ShowDate) */
     u8 unk_222_1:2;
     u8 unk_222_3:1;
     u8 unk_222_4:1;

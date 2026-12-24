@@ -98,7 +98,7 @@ EventGraduation:
     strb	r0, [r2, #0]
     movs	r0, #2
     bl	SetFlag
-    bl	F_080E67A4
+    bl	AdvanceTime
     ldr	r0, =SaveData_room
     add	r1, r4, r0
     ldr	r0, =~SaveData_room_MASK

@@ -14,7 +14,7 @@ s32 AddSaveDay(struct SaveDay *day) {
             (place->day == day->day && place->period > day->period && place->period != 3))
             continue;
         {
-            s32 last = SaveData.unk_5B04 & 0x7FFF;
+            s32 last = SaveData.day_count & DAY_COUNT_MASK;
             s32 count = last + 1;
             struct SaveDay *to;
 
@@ -26,7 +26,7 @@ s32 AddSaveDay(struct SaveDay *day) {
                 to--;
             }
             *place = *day;
-            if ((SaveData.unk_5B04 & 0x7FFF) <= 382u) SaveData.unk_5B04++;
+            if ((SaveData.day_count & DAY_COUNT_MASK) <= 382u) SaveData.day_count++;
         }
         break;
     }

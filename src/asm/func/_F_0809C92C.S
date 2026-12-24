@@ -28,7 +28,7 @@ F_0809C92C:
     ldrsh	r1, [r4, r2]
     add	r3, sp, #4
     mov	r2, sp
-    bl	F_080CBC28
+    bl	ShowDate
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldr	r3, [sp, #0]

@@ -7,7 +7,7 @@ void CallsFastClearMemory(void *dst, u32 size);
 u16 GetFlag(u32 flag);
 s32 RunPda(void);
 s32 RunRoomAtNight(void);
-s32 F_080E67A4(void);
+s32 AdvanceTime(void);
 
 s32 StartPartOfDay(void) {
     SysState.obj_affine = NULL;
@@ -26,7 +26,7 @@ s32 StartPartOfDay(void) {
         return 0;
     }
     if (SysState.unk_222_3) {
-        SysState.unk_21E = F_080E67A4();
+        SysState.days_passed = AdvanceTime();
         SysState.unk_222_3 = 0;
     }
     return 1;

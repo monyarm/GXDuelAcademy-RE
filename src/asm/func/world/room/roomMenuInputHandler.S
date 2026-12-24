@@ -157,7 +157,7 @@ RoomMenuInputHandler:
     add	r4, r5, r0
     add	r6, r2, #0
 .L_loop_2:
-    bl	F_080E67A4
+    bl	AdvanceTime
     ldr	r2, =0x00004CE8
     add	r1, r5, r2
     movs	r0, #3

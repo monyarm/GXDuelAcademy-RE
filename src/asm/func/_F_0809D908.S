@@ -226,7 +226,7 @@ F_0809D908:
     add	r6, #36
 .L_loop_3:
     ldmia	r6!, {r0}
-    bl	F_080A8164
+    bl	FreeSprite
     add	r4, #1
     movs	r7, #20
     ldrsh	r0, [r5, r7]

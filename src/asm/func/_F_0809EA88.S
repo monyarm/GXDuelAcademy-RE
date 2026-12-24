@@ -296,7 +296,7 @@ F_0809EA88:
     movs	r3, #224
     lsl	r3, r3, #13
     orr	r2, r3
-    bl	F_080A8310
+    bl	MoveSprites
     movs	r1, #18
     ldrsh	r0, [r4, r1]
     cmp	r0, #0
@@ -326,7 +326,7 @@ F_0809EA88:
     b	.L_skip_8
 .L_skip_16:
     ldr	r0, [r5, #36]
-    bl	F_080A8164
+    bl	FreeSprite
     movs	r4, #1
     movs	r1, #20
     ldrsh	r0, [r5, r1]
@@ -336,7 +336,7 @@ F_0809EA88:
     add	r6, #40
 .L_loop:
     ldmia	r6!, {r0}
-    bl	F_080A8164
+    bl	FreeSprite
     add	r4, #1
     movs	r2, #20
     ldrsh	r0, [r5, r2]

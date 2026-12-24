@@ -14,7 +14,7 @@
 extern const u8 npc_schedule_selector[4][2][3][4];
 extern const u8 npc_schedules[]; /* a room per character */
 u16 GetFlag(u16 flag);
-s32 F_080CAE2C(void);
+u32 ChooseFirstDaysEvent(void);
 u32 GetCurrentDayEvent(void);
 u32 GetPlayerRoom(void);
 s32 CheckDayEvent(u32 day);
@@ -28,7 +28,7 @@ u32 SetRoomAppointmentEvent(s32 character, s32 room);
 void SetRoomEvent(s32 character, s32 room);
 void UpdateHeadChecksum(void);
 s32 RunShopVisit(void);
-s32 F_080E67A4(void);
+s32 AdvanceTime(void);
 void ClearRoomCharacters(void);
 void ClearRoomEvents(void);
 void OpenRooms(void);
@@ -43,7 +43,7 @@ s32 SetUpPartOfDay(void) {
     u32 starts = 0;
     u32 index, i;
 
-    if (F_080CAE2C()) {
+    if (ChooseFirstDaysEvent()) {
         DayState.next_screen = RunRoom;
         return 1;
     }
@@ -135,7 +135,7 @@ s32 SetUpPartOfDay(void) {
         }
     }
     if (starts == 1) {
-        SysState.unk_21E += F_080E67A4();
+        SysState.days_passed += AdvanceTime();
         SaveData.room = ROOM_DUEL_ACADEMY_DUEL_ACADEMY;
         SysState.step_1 = 0;
         SysState.step_2 = 0;

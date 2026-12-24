@@ -25,8 +25,8 @@ u16 F_080C93F0(void);
 u16 StartPartOfDay(void);
 u16 SetUpPartOfDay(void);
 u16 StartDayMusic(void);
-u16 F_080CCCEC(void);
-u16 RunDayMenu(void);
+u16 InitDateDisplay(void);
+u16 RunDateDisplay(void);
 u16 GoToNextScreen(void);
 u16 F_080D177C(void);
 u16 F_080D17EC(void);
@@ -67,7 +67,7 @@ const StepFunc timed_duel_select_steps[] = {
 
 /* RunDay */
 const StepFunc day_steps[] = {
-    StartPartOfDay, SetUpPartOfDay, StartDayMusic, F_080CCCEC, RunDayMenu, GoToNextScreen, NULL,
+    StartPartOfDay, SetUpPartOfDay, StartDayMusic, InitDateDisplay, RunDateDisplay, GoToNextScreen, NULL,
 };
 
 /* RunPackOpening */

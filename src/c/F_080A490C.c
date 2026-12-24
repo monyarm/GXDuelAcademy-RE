@@ -3,7 +3,7 @@
 #include "structs/Unk1DC.h"
 
 u32 F_080A8194(u32, u32, u32 size, u32, u32);
-void F_080A8164(void *piece);
+void FreeSprite(void *piece);
 
 void F_080A490C(void) {
     struct Unk1DC *screen = SysState.unk_1DC;
@@ -11,5 +11,5 @@ void F_080A490C(void) {
     u32 i, j;
 
     for (i = 0; i < screen->choice_count; i++)
-        for (j = 0; j < pieces; j++) F_080A8164(screen->choice_sprites[i][j]);
+        for (j = 0; j < pieces; j++) FreeSprite(screen->choice_sprites[i][j]);
 }

@@ -15,7 +15,7 @@ FindSaveDay:
     add	r4, r0, #0
     add	r4, #64
     movs	r5, #1
-    ldr	r6, =SaveData_unk_5B04
+    ldr	r6, =SaveData_day_count
     add	r0, r2, r6
     ldr	r1, =0x00007FFF
     ldrh	r0, [r0, #0]
@@ -77,7 +77,7 @@ FindSaveDay:
 .L_skip_7:
     mov	r3, ip
     ldr	r1, =SaveData
-    ldr	r6, =SaveData_unk_5B04
+    ldr	r6, =SaveData_day_count
     add	r6, r6, r1
     mov	sl, r6
     ldr	r0, =0x00007FFF

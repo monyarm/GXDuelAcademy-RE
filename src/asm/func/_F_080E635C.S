@@ -8,7 +8,7 @@ F_080E635C:
     and	r0, r2
     strb	r0, [r1, #3]
     ldr	r2, =SaveData
-    ldr	r0, =SaveData_unk_5B04
+    ldr	r0, =SaveData_day_count
     add	r4, r2, r0
     ldr	r3, =0x00007FFF
     ldrh	r0, [r4, #0]

@@ -2,7 +2,7 @@
 #include "structs/SaveData.h"
 /* the last recorded day between two dates with this value; 0 if there is none */
 u32 FindLastEvent(u32 from, u32 to, u32 value) {
-    u32 i = SaveData.unk_5B04 & 0x7FFF;
+    u32 i = SaveData.day_count & DAY_COUNT_MASK;
 
     if (i == 0) return 0;
     do {

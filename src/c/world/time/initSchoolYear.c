@@ -58,7 +58,7 @@ void InitSchoolYear(void) {
         day->script = 0;
         day++;
     }
-    SaveData.unk_5B04 = 0;
+    SaveData.day_count = 0;
     SaveData.unk_5B06 = 0;
     SaveData.days[0].day = 0xFFFF; /* not used; sorts before all */
     for (i = 0; i < 12; i++) SaveData.flags[i] = 0;

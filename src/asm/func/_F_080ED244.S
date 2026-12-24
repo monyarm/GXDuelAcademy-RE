@@ -29,7 +29,7 @@ F_080ED244:
     movs	r3, #224
     lsl	r3, r3, #13
     orr	r2, r3
-    bl	F_080A8310
+    bl	MoveSprites
     movs	r1, #32
     ldrsh	r0, [r4, r1]
     cmp	r0, #0

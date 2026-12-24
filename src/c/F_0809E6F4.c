@@ -8,7 +8,7 @@ void F_080BD6C8(s32 index);
 void F_0809C030(void);
 void F_080A1814(void);
 void F_080A80C0(void);
-u16 F_080E67A4(void);
+u16 AdvanceTime(void);
 s32 RunDay(void);
 
 /* leaves the room, for the screen an event asked for or the next day */
@@ -25,7 +25,7 @@ s32 F_0809E6F4(void) {
         StartScreen(RoomState.next_screen);
         return 0;
     }
-    if (SysState.unk_222_1 == 0) SysState.unk_21E = F_080E67A4();
+    if (SysState.unk_222_1 == 0) SysState.days_passed = AdvanceTime();
     SaveData.room = ROOM_DUEL_ACADEMY_DUEL_ACADEMY;
     StartScreen(RunDay);
     return 0;

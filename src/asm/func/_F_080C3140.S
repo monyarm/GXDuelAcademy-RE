@@ -668,13 +668,13 @@ F_080C3140:
     mov	r0, r8
     add	r1, r5, #0
     add	r2, r6, #0
-    bl	F_080CD470
+    bl	RefusesAppointment
     cmp	r0, #0
     bne	.L_skip_36
     mov	r0, r8
     add	r1, r5, #0
     add	r2, r6, #0
-    bl	F_080CD5AC
+    bl	ChooseAppointmentRoom
     add	r7, r0, #0
     mov	r0, r8
     add	r1, r5, #0
@@ -749,7 +749,7 @@ F_080C3140:
     mov	r0, r9
     cmp	r0, #0
     beq	.L_skip_39
-    ldr	r1, =SysState_unk_222_0
+    ldr	r1, =SysState_date_shown
     add	r2, r5, r1
     movs	r0, #64
     ldrb	r3, [r2, #0]

@@ -8,7 +8,7 @@ void F_0809C030(void);
 void F_080A1814(void);
 void F_080A80C0(void);
 void RestockPacks(void);
-u16 F_080E67A4(void);
+u16 AdvanceTime(void);
 void ClearFlag(s32 flag);
 s32 RunDay(void);
 void StartScreen(ScreenFunc screen);
@@ -25,7 +25,7 @@ s32 EndDay(void) {
     SysState.vblank_callback = NULL;
     if (SaveData.week_day % 7 == 1) {
         RestockPacks();
-        SysState.unk_21E = F_080E67A4();
+        SysState.days_passed = AdvanceTime();
     }
     ClearFlag(FLAG_DAY_OVER);
     ClearFlag(FLAG_HOME_FOR_THE_NIGHT);

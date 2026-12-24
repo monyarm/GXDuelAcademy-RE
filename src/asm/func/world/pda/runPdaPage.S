@@ -7,7 +7,7 @@ RunPdaPage:
     push	{r6, r7}
     sub	sp, #4
     ldr	r1, =SysState
-    ldr	r0, =SysState_unk_222_0
+    ldr	r0, =SysState_date_shown
     add	r1, r1, r0
     movs	r0, #64
     ldrb	r1, [r1, #0]

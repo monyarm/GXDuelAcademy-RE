@@ -921,7 +921,7 @@ EventShowCard:
     bls	.L_skip_25
 .L_skip_24:
     ldmia	r7!, {r0}
-    bl	F_080A8164
+    bl	FreeSprite
     add	r5, #4
     movs	r2, #1
     add	sl, r2
@@ -946,7 +946,7 @@ EventShowCard:
     add	r6, r5, r0
 .L_loop_12:
     ldmia	r6!, {r0}
-    bl	F_080A8164
+    bl	FreeSprite
     add	r5, #4
     movs	r1, #1
     add	sl, r1
@@ -964,7 +964,7 @@ EventShowCard:
     add	r5, r0, r1
 .L_loop_14:
     ldmia	r5!, {r0}
-    bl	F_080A8164
+    bl	FreeSprite
     add	r4, #1
     cmp	r4, #6
     bls	.L_loop_14

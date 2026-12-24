@@ -4,7 +4,7 @@
 
 s32 Div(s32 a, s32 b);
 void F_080A47AC(u32 n);
-void F_080A8310(void *sprites, u32 count, u32 position);
+void MoveSprites(void *sprites, u32 count, u32 position);
 
 /* moves the four corners of the frame to the choice made and lets its colours go round */
 void AnimateChoiceFrame(u16 has_cards) {
@@ -28,7 +28,7 @@ void AnimateChoiceFrame(u16 has_cards) {
             screen->unk_544_3 = 1;
         }
     }
-    F_080A8310(screen->arrows, 4, screen->unk_4C4 | screen->unk_4C6 << 16);
+    MoveSprites(screen->arrows, 4, screen->unk_4C4 | screen->unk_4C6 << 16);
     first = palette[8];
     for (i = 8; i <= 14; i++) palette[i] = palette[i + 1];
     palette[15] = first;

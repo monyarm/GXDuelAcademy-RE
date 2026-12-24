@@ -102,6 +102,10 @@ struct SaveTimedDuel
 };
 
 /* Something that happened on a day. */
+/* SaveData.day_count */
+#define DAY_COUNT_MASK 0x7FFF
+#define DAYS_UNSORTED  0x8000 /* a day was added since SortSaveDays */
+
 struct SaveDay
 {
     u16 day;
@@ -168,8 +172,8 @@ struct SaveData
     struct SavePlayer player;
     struct SaveCharacter characters[36];
     struct SaveRoom rooms[26]; /* by enum Room; the first is not used */
-    struct SaveDay days[384];  /* by day of the year, 1 to 383 (F_080E6328) */
-    u16 unk_5B04;
+    struct SaveDay days[384];  /* the latest first, from 1 on */
+    u16 day_count;             /* how many of days are used; see DAY_COUNT_MASK */
     u16 unk_5B06;
     u16 flags[12]; /* the event flags, one bit each (flags.jsonc) */
     struct SaveTimedDuel

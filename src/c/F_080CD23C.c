@@ -7,7 +7,7 @@ void F_080CD23C(void) {
     SysState.event = 0;
     SysState.unk_214 = 0;
     for (i = 0; i < 4; i++) SysState.unk_216[i] = 0;
-    SysState.unk_222_0 = 0;
+    SysState.date_shown = 0;
     SysState.unk_222_1 = 0;
     SysState.unk_222_3 = 0;
     SysState.unk_222_4 = 0;

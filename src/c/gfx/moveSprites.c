@@ -6,7 +6,7 @@ struct Point
 };
 
 /* moves a group of points so that the first is at a position (y << 16 | x) */
-void F_080A8310(struct Point **points, u32 count, u32 position) {
+void MoveSprites(struct Point **points, u32 count, u32 position) {
     s32 x = points[0]->x, y = points[0]->y;
     u32 i;
 
