@@ -18,7 +18,7 @@ s32 RunBattleSteps(void *work) {
             BattleState.unk_C[0] = 0;
             BattleState.unk_C[1] = 0;
             if (HandleWinCondition()) {
-                EffectContext.unk_788 &= 1;
+                EffectContext.pending_count = 0;
                 EffectContext.chain.unk_241 = 0;
                 EffectContext.chain.length = 0;
                 EffectContext.unk_7CC_1 = 0;

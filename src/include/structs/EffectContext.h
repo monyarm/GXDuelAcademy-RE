@@ -33,15 +33,15 @@ struct EffectContext
     u8 unk_1[0x2D3];
     struct CardEffectArgs unk_2D4[2];
     struct CardChain chain;
-    struct CardEffectArgs unk_548[3];
-    u8 unk_590[0x14];
-    struct CardEffectArgs hook_args[2];
-    u8 unk_5D4[0x1B4];
-    u8 unk_788;
+    struct CardEffectArgs pending[24]; /* the effects waiting for their turn */
+    u8 unk_788_0:1;
+    u8 pending_count:7;
     u8 unk_789[3];
     struct CardEffectArgs unk_78C[2]; /* what the player is asked to respond to */
-    u32 unk_7BC_0:10;
-    u32 unk_7BC_10:8;
+    u32 unk_7BC_0:1;
+    u16 unk_7BC_1:8;
+    u32 unk_7BC_9:1;
+    u16 unk_7BC_10:8 __attribute__((packed));
     u32 unk_7BC_18:7;
     u8 unk_7BC_25:1;
     u32 unk_7BC_26:8 __attribute__((packed));

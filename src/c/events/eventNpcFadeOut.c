@@ -1,0 +1,63 @@
+#include "global.h"
+#include "gba/gba_bits.h"
+#include "structs/LayerManager.h"
+#include "structs/RoomState.h"
+
+#define FADE_FRAMES 20
+#define EVERYONE    36
+
+extern const u16 table_17D6F8C[];
+void F_08001A08(u16 layer, u32 on);
+void F_08002024(u16 layer, u32 position);
+
+/* fades out a character of the room, or everyone; they end up beside the screen */
+s32 EventNpcFadeOut(const u16 *args) {
+    u32 character = args[0];
+    u16 done = 0;
+    u32 i;
+
+    if (!RoomState.command_started) {
+        s32 found = 0;
+
+        RoomState.wait_frames = 0;
+        RoomState.command_started = 1;
+        for (i = 0; i <= 1; i++) {
+            if (RoomNpcs.manager.layers[i].unk_0 == character || character == EVERYONE) {
+                F_08001A08(i, 3);
+                found = 1;
+            }
+        }
+        if (!found) return 1;
+        REG_BLDALPHA = BLDALPHA_BUILD(0, 16);
+        REG_BLDCNT = BLDCNT_BUILD(BLDCNT_BG0 | BLDCNT_BG1 | BLDCNT_BG2 | BLDCNT_BG3, BLDCNT_OBJ, 1);
+        RoomState.wait_frames = FADE_FRAMES;
+        return 0;
+    }
+    if (RoomState.wait_frames > 0) {
+        RoomState.wait_frames--;
+        i = Div(RoomState.wait_frames * 16, FADE_FRAMES);
+        REG_BLDALPHA = (u8)(16 - i) | (u8)i << 8;
+    } else {
+        switch (RoomState.wait_frames) {
+            case 0:
+                for (i = 0; i <= 1; i++) {
+                    if (RoomNpcs.manager.layers[i].unk_0 == character || character == EVERYONE) {
+                        RoomNpcs.slides[i].x = table_17D6F8C[1];
+                        RoomNpcs.slides[i].y = 88;
+                        F_08002024(i, table_17D6F8C[1] | 88 << 16);
+                    }
+                }
+                RoomState.wait_frames--;
+                break;
+            case -1:
+                for (i = 0; i <= 1; i++)
+                    if (RoomNpcs.manager.layers[i].unk_0 == character || character == EVERYONE)
+                        F_08001A08(i, 1);
+                REG_BLDALPHA = BLDALPHA_BUILD(16, 16);
+                REG_BLDCNT = 0x3F3F;
+                done = 1;
+                break;
+        }
+    }
+    return done;
+}
