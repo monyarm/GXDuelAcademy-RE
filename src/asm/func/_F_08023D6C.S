@@ -1335,7 +1335,7 @@ F_08023D6C:
     bne	.L_skip_62
 .L_skip_60:
     add	r0, r4, #0
-    bl	F_08019670
+    bl	QueueAddSpellCounter
     b	.L_skip_62
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -1347,7 +1347,7 @@ F_08023D6C:
     cmp	r0, #0
     bne	.L_skip_62
     add	r0, r4, #0
-    bl	F_08019670
+    bl	QueueAddSpellCounter
     cmp	r0, #4
     bne	.L_skip_62
     add	r0, r7, #0
@@ -2139,7 +2139,7 @@ F_08023D6C:
     mov	r3, r8
     add	r5, r3, r0
     add	r0, r5, #0
-    bl	F_080236C4
+    bl	GoesToGraveyardAfterChain
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_87

@@ -9,7 +9,7 @@ s32 CallCanTarget(struct CardEffectArgs *args, u32 target);
 u16 TestCardFlagAt(u32 location, u32 flag);
 void GainLifePoints(u32 player, u32 amount);
 void F_0801A600(u32 player, u32 location, u32 target);
-void F_0801A8A4(u32 location, u32 a1);
+void SwitchControl(u32 location, u32 a1);
 
 /* takes control of the equipped monster; its opponent gains 1000 Life Points in each of their Standby Phases */
 s32 EffectSnatchSteal(struct CardEffectArgs *args) {
@@ -34,7 +34,7 @@ s32 EffectSnatchSteal(struct CardEffectArgs *args) {
         F_0801A600(args->player, args->location, target);
         if (card_number_to_id[LOCATION_CARD(target).card] != CARD_GEARFRIED_THE_IRON_KNIGHT &&
             !args->negated && !TestCardFlagAt(args->location, CARD_FLAG_NEGATED))
-            F_0801A8A4(target, 0);
+            SwitchControl(target, 0);
     }
     return 0;
 }

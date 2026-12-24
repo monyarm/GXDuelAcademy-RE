@@ -65,9 +65,9 @@ struct DuelState
     struct CardPosition screen_from;
     struct CardPosition screen_to;
     u8 unk_18_0:1;
-    u32 unk_18_1:4;
-    u16 unk_18_5:4;
-    u32 unk_18_9:16;
+    u32 zone_choice_step:4;
+    u16 chosen_zone:4;
+    u32 zone_choices:16;
     u32 unk_18_25:1;
     u16 unk_18_26:7 __attribute__((packed));
     u32 unk_1C_1:8;

@@ -9,7 +9,7 @@
 s32 ConditionPitchBlackPowerStone(struct CardEffectArgs *args, u32 target);
 u32 CanTargetPitchBlackPowerStone(struct CardEffectArgs *args, u32 target);
 u16 TestCardFlagAt(u32 location, u32 flag);
-void F_08019670(u32 location);
+void QueueAddSpellCounter(u32 location);
 void RemoveSpellCounters(u32 location, u32 count);
 
 /* gets 3 Spell Counters when it is activated; once in each turn of the player one of them can go to another card */
@@ -58,7 +58,7 @@ s32 EffectPitchBlackPowerStone(struct CardEffectArgs *args, u32 target) {
                                       (u16)location, 1);
                     QueueActionParams(PLAYER_ACTION(args->player, ACTION_CLEAR_CARD_FLAG), args->location,
                                       CARD_FLAG_ONCE_PER_TURN_EFFECT);
-                    F_08019670(location);
+                    QueueAddSpellCounter(location);
                     RemoveSpellCounters(args->location, 1);
                     return 0;
                 }

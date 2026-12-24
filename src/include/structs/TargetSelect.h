@@ -17,7 +17,8 @@ struct TargetSelect
     u8 field[2][11]; /* per player: 5 monster, 5 spell/trap, 1 field zone; card-location bytes */
     u8 unk_16[2];
     u8 unk_18_0:1;
-    u8 unk_18_1:5;
+    u8 unk_18_1:1;
+    u8 unk_18_2:4;
     u8 duel_over:1;
     u8 unk_18_7:1;
     u8 unk_19[3];

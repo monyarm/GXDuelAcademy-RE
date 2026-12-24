@@ -15,8 +15,9 @@ s32 UseOncePerTurnEffect(s32 location) {
         if (!(IS_TOKEN_SLOT_U32(LOCATION_SLOT(location))))
             switch (card_number_to_id[LOCATION_CARD(location).card]) {
                 case CARD_BAZOO_THE_SOUL_EATER:
-                    QueueActionParams(PLAYER_ACTION(LOCATION_CARD(location).zone & 128, 83), (u16)location,
-                                      13);
+                    QueueActionParams(
+                        PLAYER_ACTION(LOCATION_CARD(location).zone & 128, ACTION_END_LINKS_OF_KIND),
+                        (u16)location, 13);
                     QueueActionParam(
                         PLAYER_ACTION(LOCATION_CARD(location).zone & 128, ACTION_REFRESH_CARD_STATS),
                         (u16)location);

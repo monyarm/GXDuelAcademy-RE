@@ -990,7 +990,7 @@ F_0806CE2C:
     mov	r1, r8
     bl	QueueShowSummonFromHand
     mov	r0, r8
-    bl	F_08019670
+    bl	QueueAddSpellCounter
     b	.L_F_0806DB6C
 .L_skip_123:
     ldr	r2, [sp, #12]

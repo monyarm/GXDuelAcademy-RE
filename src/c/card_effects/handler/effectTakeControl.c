@@ -7,7 +7,7 @@
 #include "structs/Duelist.h"
 
 s32 RevealCut4764(u16 location); /* sic: it takes the effect first, then the location */
-s32 F_0801A8A4(u16 location, u32);
+s32 SwitchControl(u16 location, u32);
 void QueueActionParams(u32 action, u32 a, u32 b);
 void QueueLinkCardOrZone(u32 player, u32 card, u32 target, u32 kind);
 void QueueUseOncePerTurnEffect(u32 location);
@@ -19,9 +19,9 @@ s32 EffectTakeControl(struct CardEffectArgs *args) {
         u16 location = args->targets[0];
         u16 card = LOCATION_CARD(location).card; /* not read, but it sets the order of the loads */
 
-        if (!RevealCut4764(args->targets[0]) && F_0801A8A4(args->targets[0], 0)) {
+        if (!RevealCut4764(args->targets[0]) && SwitchControl(args->targets[0], 0)) {
             QueueActionParams(PLAYER_ACTION(args->player, ACTION_SET_CARD_FLAG), args->targets[0],
-                              CARD_FLAG_UNK_21);
+                              CARD_FLAG_CONTROL_RETURNS);
             QueueLinkCardOrZone(args->player, args->location, args->targets[0], 4);
             if (card_number_to_id[LOCATION_CARD(args->location).card] == CARD_RESHEF_THE_DARK_BEING)
                 QueueUseOncePerTurnEffect(args->location);

@@ -940,7 +940,7 @@ ProcessCardActions:
     add	r1, r0, r1
     ldrh	r1, [r1, #0]
     add	r0, r5, #0
-    bl	F_0801A8A4
+    bl	SwitchControl
     add	r3, r0, #0
     cmp	r3, #0
     bne	.L_skip_50

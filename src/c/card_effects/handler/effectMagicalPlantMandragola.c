@@ -9,7 +9,8 @@ s32 EffectMagicalPlantMandragola(struct CardEffectArgs *args) {
         for (player = 0; player <= 1; player++) {
             for (i = 0; i <= 9; i++) {
                 u32 location = DUEL_FIELD->select.field[player][i];
-                if (location != LOCATION_NONE && CallCanTarget(args, location)) F_08019670(location);
+                if (location != LOCATION_NONE && CallCanTarget(args, location))
+                    QueueAddSpellCounter(location);
             }
         }
     }

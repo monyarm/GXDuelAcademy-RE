@@ -560,7 +560,7 @@ RunAction:
     bl	F_0801C92C
     b	.L_skip_2
 .L_case_83:
-    bl	F_0801C988
+    bl	ActionEndLinksOfKind
     b	.L_skip_2
 .L_case_84:
     bl	F_0801EB6C

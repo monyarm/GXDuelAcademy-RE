@@ -15,7 +15,7 @@ s32 CallCanTarget(struct CardEffectArgs *args, u32 target);
 s32 ConditionApprenticeMagician(struct CardEffectArgs *args, u32 target);
 s32 ConditionDeckHasMatch(struct CardEffectArgs *args, u32 target);
 void RecordMonsterSummon(u32 player, u32 location, u32 a2, u32 a3, u32 a4);
-void F_08019670(u32 location);
+void QueueAddSpellCounter(u32 location);
 
 /* Summoned, it puts a Spell Counter on a card; destroyed in battle, it Sets a Level 2 or lower Spellcaster from the
    Deck */
@@ -52,7 +52,7 @@ s32 EffectApprenticeMagician(struct CardEffectArgs *args, u32 target) {
                         if (CallCanTarget(args, location)) {
                             QueueActionParams(PLAYER_ACTION(args->player, ACTION_REFRESH_SELECTED_CARD),
                                               (u16)location, 1);
-                            F_08019670(location);
+                            QueueAddSpellCounter(location);
                             return 0;
                         }
                         PlaySfx(SOUND_ERROR);

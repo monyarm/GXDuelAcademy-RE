@@ -358,7 +358,7 @@ F_08077544:
     b	.L_skip_30
 .L_skip_40:
     movs	r0, #0
-    bl	F_080706E4
+    bl	TributeTwoOpponentMonsters
     cmp	r0, #0
     bne	.L_skip_41
     b	.L_F_08077F52

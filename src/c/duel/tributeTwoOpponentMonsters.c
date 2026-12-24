@@ -1,0 +1,59 @@
+#include "global.h"
+#include "audio_ids.h"
+#include "game/action.h"
+#include "game/duel.h"
+#include "strings/system_string.h"
+#include "structs/DuelField.h"
+#include "structs/DuelState.h"
+
+void AskQuestion(const char *question);
+s32 PickFieldLocation(u32 mask);
+void CleanupCardActions(void);
+void SendCardToGraveyard(u32 location, u16 destination, u32 source);
+void ProcessCardActions(void);
+void PlaySfx(u32 sound);
+
+/* two of the opponent's monsters are chosen and offered (Lava Golem); returns 1 at the end */
+s32 TributeTwoOpponentMonsters(s32 player) {
+    switch (DUEL_FIELD->select.unk_5A_1) {
+        case 0:
+            if (player) DUEL_FIELD->select.unk_59_0 = 0;
+            AskQuestion(str_select_opponents_monster_to_offer);
+            DUEL_FIELD->select.unk_5A_1++;
+            return 0;
+        case 1:
+            if (PickFieldLocation(PICK_OPPONENT(PICK_MONSTER))) {
+                u32 location = DUEL_FIELD->select.picked_location;
+
+                DUEL_FIELD->select.unk_5C = location | 0xFF00;
+                QueueActionParam(PLAYER_ACTION(player, ACTION_REFRESH_SELECTED_CARD), location);
+                DUEL_FIELD->select.unk_5A_1++;
+            }
+            return 0;
+        case 2:
+            AskQuestion(str_select_another_opponents_monster_to_off);
+            DUEL_FIELD->select.unk_5A_1++;
+            return 0;
+        case 3:
+            if (PickFieldLocation(PICK_OPPONENT(PICK_MONSTER))) {
+                u32 location = DUEL_FIELD->select.picked_location;
+
+                if (location != (u8)DUEL_FIELD->select.unk_5C) {
+                    QueueActionParam(PLAYER_ACTION(player, ACTION_REFRESH_SELECTED_CARD), location);
+                    CleanupCardActions();
+                    SendCardToGraveyard((u8)DUEL_FIELD->select.unk_5C,
+                                        CARD_MOVE_BY(player & 1) | CARD_MOVE_TRIBUTED |
+                                            CARD_DESTINATION_GRAVEYARD,
+                                        DuelState.unk_1C_9);
+                    SendCardToGraveyard(
+                        location, CARD_MOVE_BY(player & 1) | CARD_MOVE_TRIBUTED | CARD_DESTINATION_GRAVEYARD,
+                        DuelState.unk_1C_9);
+                    ProcessCardActions();
+                    return 1;
+                }
+                PlaySfx(SOUND_ERROR);
+            }
+            break;
+    }
+    return 0;
+}

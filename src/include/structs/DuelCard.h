@@ -30,7 +30,7 @@ enum CardFlag
     /* the same for flipping itself face-down, a Union Monster's equipping, and a second effect
        (Black Luster Soldier - Envoy of the Beginning, Element Dragon) */
     CARD_FLAG_ONCE_PER_TURN_EFFECT_2 = 19,
-    CARD_FLAG_UNK_21 = 21, /* tested by FinishTurn; cleared by leave-field cleanup */
+    CARD_FLAG_CONTROL_RETURNS = 21, /* at the end of the turn (Change of Heart) */
     CARD_FLAG_UNK_22 = 22, /* cleared for all monsters in battle action 94 (InitializeBattleAttackFlags) */
     CARD_FLAG_UNK_24 = 24, /* ActionFinishTurn turns flag 24 into flag 25 at end phase */
     CARD_FLAG_UNK_25 = 25, /* set from flag 24 at end phase; cleared by ActionFinishTurn */

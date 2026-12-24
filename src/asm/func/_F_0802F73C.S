@@ -157,7 +157,7 @@ F_0802F73C:
 .L_skip_16:
     ldrh	r1, [r4, #0]
     add	r0, r6, #0
-    bl	F_0801A8A4
+    bl	SwitchControl
     ldrh	r2, [r4, #0]
     orr	r0, r2
     strh	r0, [r4, #0]

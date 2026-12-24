@@ -14,13 +14,13 @@ s32 ChooseZoneKeys(void) {
 
     F_08092210();
     if (keys & KEY_UP) {
-        while (!(DuelState.unk_18_9 >> ++DuelState.unk_18_5 & 1));
+        while (!(DuelState.zone_choices >> ++DuelState.chosen_zone & 1));
     }
     if (keys & KEY_DOWN) {
-        while (!(DuelState.unk_18_9 >> --DuelState.unk_18_5 & 1));
+        while (!(DuelState.zone_choices >> --DuelState.chosen_zone & 1));
     }
     if (keys & KEY_B) {
-        DuelState.unk_18_5 = 0;
+        DuelState.chosen_zone = 0;
         MovingCard.unk_0 = 1;
         return -1;
     }

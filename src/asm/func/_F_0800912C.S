@@ -17,7 +17,7 @@ F_0800912C:
     bne	.L_skip
     b	.L_skip_2
 .L_skip:
-    bl	F_08008BB4
+    bl	RunZoneChoice
     cmp	r0, #2
     beq	.L_skip_3
     b	.L_case_2
@@ -242,11 +242,11 @@ F_0800912C:
     lsl	r0, r0, #16
     lsr	r0, r0, #7
     ldr	r1, [r7, #24]
-    ldr	r2, =~DuelState_unk_18_9_MASK
+    ldr	r2, =~DuelState_zone_choices_MASK
     and	r1, r2
     orr	r1, r0
     str	r1, [r7, #24]
-    ldr	r0, =DuelState_unk_18_9_MASK
+    ldr	r0, =DuelState_zone_choices_MASK
     and	r1, r0
     cmp	r1, #0
     beq	.L_skip_16

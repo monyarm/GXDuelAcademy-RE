@@ -1,5 +1,5 @@
 #include "global.h"
 
-s32 F_08008ABC(void) {
+s32 CloseZoneChoice(void) {
     return (u16)F_08092620();
 }
