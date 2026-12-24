@@ -81,7 +81,7 @@ F_080DFF4C:
     movs	r6, #1
 .L_skip_8:
     ldrb	r0, [r5, #0]
-    bl	F_080DE6B8
+    bl	GetCharacterWidth
     add	r0, r7, r0
     ldr	r4, =TextState
     ldrh	r2, [r4, #10]
@@ -139,7 +139,7 @@ F_080DFF4C:
     beq	.L_loop
 .L_skip_12:
     ldrb	r0, [r5, #0]
-    bl	F_080DE6B8
+    bl	GetCharacterWidth
     ldr	r6, =TextState
     ldrh	r2, [r6, #12]
     lsr	r1, r2, #6

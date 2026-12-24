@@ -38,7 +38,7 @@ F_080A3F08:
     movs	r2, #32
     bl	CopyData
     ldrh	r0, [r5, #34]
-    bl	F_080A4B48
+    bl	GetExamChoiceX
     ldr	r2, =0x000004C4
     add	r4, r5, r2
     strh	r0, [r4, #0]

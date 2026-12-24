@@ -1,10 +1,10 @@
 #include "global.h"
 #include "structs/RoomState.h"
 
-u16 F_0809E280(void);
+u16 RunEventCommand(void);
 
 u32 F_080A1EF0(void) {
-    u16 result = F_0809E280();
+    u16 result = RunEventCommand();
     u32 i;
 
     if (result == 1) {

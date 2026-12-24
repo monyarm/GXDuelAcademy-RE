@@ -54,7 +54,7 @@ F_080BD394:
     ldr	r1, [r0, #0]
     add	r0, r4, #0
     movs	r2, #32
-    bl	F_080E1C9C
+    bl	CopyWords64
     movs	r0, #5
     movs	r1, #0
     bl	GetTextColor

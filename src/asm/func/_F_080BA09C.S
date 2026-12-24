@@ -37,7 +37,7 @@ F_080BA09C:
     bl	SetTextCanvas
     ldr	r0, =UnkRam_0203B0C0
     bl	ClearSprites
-    bl	F_080B8B14
+    bl	LoadCardListTextColors
     bl	F_080AD6D4
     bl	LoadDuelUiGraphics080ad728
     movs	r0, #128

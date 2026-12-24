@@ -258,7 +258,7 @@ F_080026DC:
     movs	r1, #1
     mov	r9, r1
 .L_skip_17:
-    bl	F_080DE6B8
+    bl	GetCharacterWidth
 .ifdef REGION_JP
     mov	r1, sl
 .else

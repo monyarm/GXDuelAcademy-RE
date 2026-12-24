@@ -14,7 +14,7 @@ extern const u8 scene_backgrounds_duel_puzzle[], ui_puzzle_numbers[], ui_puzzle_
 void *SetTextCanvas(void *pixels);
 void BgResetOffsets(void);
 void FadeScreenToBlack(void);
-void F_080E27CC(void);
+void LoadDebugFont(void);
 void ClearSprites(void *map);
 void F_080BD394(void *a, void *b, u32 c, u32 d, u32 e, u32 f);
 void CardPileBackgroundLoad(void *map, u32, u32, u32, u32, const void *scene);
@@ -27,7 +27,7 @@ void LoadTimedDuelSelect(void) {
     FastClearMemory(&VRAM, 0x10000);
     FastClearMemory(&OAM, sizeof(OAM));
     BgResetOffsets();
-    F_080E27CC();
+    LoadDebugFont();
     SetTextCanvas(UnkRam_0202B440);
     ClearSprites(UnkRam_0203B440);
     REG_DISPCNT = 0;

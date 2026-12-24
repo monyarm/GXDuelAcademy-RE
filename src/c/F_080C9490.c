@@ -2,7 +2,7 @@
 #include "structs/CardListData.h"
 #include "structs/SysState.h"
 
-/* same code as F_080B08FC */
+/* same code as RunSideDeckEditor */
 typedef struct
 {
     u8 pad[0x1F2];

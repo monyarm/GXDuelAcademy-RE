@@ -6,7 +6,7 @@
 
 s32 GetPlayerRoom(void);
 void RoomCleanupForMenu(u32);
-void F_0809BF5C(void);
+void ClearRoomNpcs(void);
 void F_0809BF84(void);
 void UpdateHeadChecksum(void);
 s32 RoomMenuTransitionUpdate(u32, u32);
@@ -37,7 +37,7 @@ s32 EventGotoRoom(const u16 *args) {
             }
             break;
         case 1:
-            F_0809BF5C();
+            ClearRoomNpcs();
             F_0809BF84();
             SaveData.room = room;
             RoomBackdrop.room = room;

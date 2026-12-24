@@ -17,7 +17,7 @@ s32 GetPickedOption(void);
 void DisablePdaWindow(void);
 void EnablePdaWindow(void);
 void ClearSavedDeck(s32 deck);
-void F_080AC9EC(u32 deck);
+void ClearSavedDeckName(u32 deck);
 void F_080AB268(u32 list, u32 deck);
 void F_080ABE58(void);
 void F_080AE8F4(void);
@@ -41,7 +41,7 @@ void AskEraseDeck(void) {
                 DisablePdaWindow();
                 if (picked == 1) {
                     ClearSavedDeck(CardListScreen.deck);
-                    F_080AC9EC(CardListScreen.deck);
+                    ClearSavedDeckName(CardListScreen.deck);
                     F_080AB268(1, CardListScreen.deck);
                     F_080ABE58();
                     if (CardListScreen.scroll[1].unk_0_5) F_080AE8F4();

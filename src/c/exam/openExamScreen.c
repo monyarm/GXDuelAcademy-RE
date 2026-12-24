@@ -2,12 +2,12 @@
 #include "structs/SysState.h"
 #include "structs/Unk1DC.h"
 
-void F_080A4B1C(void);
+void FreeExamArrows(void);
 void F_080A5D10(void);
 s32 SpreadChoicePictures(void);
-void F_080A490C(void);
+void FreeChoiceSprites(void);
 void F_080A4160(void);
-void F_080A4C98(void);
+void InitExamMaps(void);
 void F_080A50D0(void);
 void ScrollExamPicture(void);
 void ScrollExamPictureAround(void);
@@ -21,7 +21,7 @@ s32 OpenExamScreen(void) {
     switch (state->unk_53E) {
         case 0:
             if (state->unk_10_4 == 2 || state->unk_10_4 == 3) {
-                F_080A4B1C();
+                FreeExamArrows();
                 F_080A5D10();
             }
             state->unk_8 = 0;
@@ -30,7 +30,7 @@ s32 OpenExamScreen(void) {
         case 1:
             if (state->unk_10_4 == 2 || state->unk_10_4 == 3) {
                 if (SpreadChoicePictures() == 1) {
-                    F_080A490C();
+                    FreeChoiceSprites();
                     state->unk_53E++;
                 }
             } else if (state->unk_10_4 == 1) {
@@ -39,7 +39,7 @@ s32 OpenExamScreen(void) {
             }
             break;
         case 2:
-            F_080A4C98();
+            InitExamMaps();
             F_080A50D0();
             state->unk_544_1 = 0;
             state->unk_53E++;

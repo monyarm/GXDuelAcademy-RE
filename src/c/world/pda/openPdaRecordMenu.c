@@ -22,7 +22,7 @@ void CardPileBackgroundLoad(void *map, u32, u32, u32, u32, const void *scene);
 void FastClearMemory(void *dst, u32 size);
 void F_080C388C(void);
 void F_080C395C(void);
-void F_080C40B4(void);
+void DrawPdaRecordScreen(void);
 
 /* 1 once it is shown */
 s32 OpenPdaRecordMenu(u16 *step) {
@@ -46,7 +46,7 @@ s32 OpenPdaRecordMenu(u16 *step) {
             break;
         case 1:
             F_080C395C();
-            F_080C40B4();
+            DrawPdaRecordScreen();
             *step = 0;
             return 1;
     }

@@ -125,7 +125,7 @@ F_080B3480:
     add	r0, r4, #0
     movs	r2, #232
     lsl	r2, r2, #3
-    bl	F_080E1C9C
+    bl	CopyWords64
     add	r6, #1
     cmp	r6, #5
     ble	.L_loop_2
@@ -242,7 +242,7 @@ F_080B3480:
     add	r0, r4, #0
     movs	r2, #232
     lsl	r2, r2, #3
-    bl	F_080E1C9C
+    bl	CopyWords64
     add	r6, #1
     cmp	r6, #5
     ble	.L_loop_4
@@ -321,7 +321,7 @@ F_080B3480:
     lsl	r2, r2, #6
     add	r0, r4, #0
     mov	r1, sp
-    bl	F_080E1C9C
+    bl	CopyWords64
     bl	CopyCardListMaps
 .L_skip_2:
     ldr	r3, =0x00002B8C

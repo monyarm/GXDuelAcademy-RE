@@ -84,7 +84,7 @@ F_080A9B74:
     movs	r0, #2
     orr	r0, r1
     strb	r0, [r4, #0]
-    bl	F_080A8530
+    bl	ShowReturnUnchangedBox
     movs	r0, #2
     bl	PlaySfx
     b	.L_skip_4

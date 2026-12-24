@@ -19,7 +19,7 @@ F_080D9D68:
     movs	r1, #128
     lsl	r1, r1, #3
     bl	FastClearMemory
-    bl	F_080E27CC
+    bl	LoadDebugFont
     ldr	r0, =UnkRam_0202B540
     bl	SetTextCanvas
     ldr	r0, =ScreenWork + 0x20
@@ -145,7 +145,7 @@ F_080D9D68:
     str	r2, [sp, #4]
     movs	r2, #3
     bl	F_080BD394
-    bl	F_080D7064
+    bl	LoadShopPackSprites
     cmp	r7, #1
     beq	.L_skip
     cmp	r7, #2

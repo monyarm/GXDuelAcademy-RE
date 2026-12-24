@@ -40,7 +40,7 @@ F_0800624C:
     .word .L_case_9
     .word .L_case_10
 .L_case:
-    bl	F_08006210
+    bl	UpdateDuelDisplay
     bl	.L_F_08006DD2
 .L_case_2:
     ldrb	r1, [r5, #30]
@@ -58,7 +58,7 @@ F_0800624C:
     beq	.L_skip_7
     b	.L_skip_6
 .L_skip_5:
-    bl	F_08006210
+    bl	UpdateDuelDisplay
     bl	F_08009EA0
     cmp	r0, #0
     bne	.L_skip_8
@@ -141,7 +141,7 @@ F_0800624C:
     strb	r0, [r5, #30]
     bl	.L_F_08006DD2
 .L_skip_6:
-    bl	F_08006210
+    bl	UpdateDuelDisplay
     bl	F_08009E90
     cmp	r0, #0
     bne	.L_skip_12
@@ -178,7 +178,7 @@ F_0800624C:
     .word .L_case_16
     .word .L_case_17
 .L_case_11:
-    bl	F_08006210
+    bl	UpdateDuelDisplay
     bl	F_08009EA0
     cmp	r0, #0
     bne	.L_skip_15
@@ -353,7 +353,7 @@ F_0800624C:
     bl	.L_F_08006DD0
     .ltorg
 .L_case_16:
-    bl	F_08006210
+    bl	UpdateDuelDisplay
     bl	F_08009E90
     cmp	r0, #0
     bne	.L_skip_20
@@ -553,7 +553,7 @@ F_0800624C:
     .word .L_case_26
     .word .L_case_27
 .L_case_23:
-    bl	F_08006210
+    bl	UpdateDuelDisplay
     bl	F_08009EA0
     cmp	r0, #0
     bne	.L_skip_35
@@ -687,7 +687,7 @@ F_0800624C:
     .word .L_case_31
     .word .L_case_32
 .L_case_28:
-    bl	F_08006210
+    bl	UpdateDuelDisplay
     bl	F_08009EA0
     cmp	r0, #0
     bne	.L_skip_42
@@ -873,7 +873,7 @@ F_0800624C:
     bne	.L_skip_32
     b	.L_F_08006DD2
 .L_skip_32:
-    bl	F_08006210
+    bl	UpdateDuelDisplay
 .L_skip_13:
     ldr	r1, =DuelState
     movs	r0, #16
@@ -923,7 +923,7 @@ F_0800624C:
     .word .L_case_41
     .word .L_case_42
 .L_case_38:
-    bl	F_08006210
+    bl	UpdateDuelDisplay
     bl	F_08009EA0
     cmp	r0, #0
     bne	.L_skip_52
@@ -1129,7 +1129,7 @@ F_0800624C:
     .word .L_case_51
     .word .L_case_52
 .L_case_48:
-    bl	F_08006210
+    bl	UpdateDuelDisplay
     ldr	r3, =DuelState
     ldr	r0, =~DuelState_unk_20_6_MASK
     ldrh	r2, [r3, #32]
@@ -1332,7 +1332,7 @@ F_0800624C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_34:
-    bl	F_08006210
+    bl	UpdateDuelDisplay
     bl	F_08009E90
     cmp	r0, #0
     beq	.L_F_08006DD2

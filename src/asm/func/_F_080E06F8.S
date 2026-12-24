@@ -79,7 +79,7 @@ F_080E06F8:
     movs	r5, #1
 .L_skip_7:
     ldrb	r0, [r4, #0]
-    bl	F_080DE6B8
+    bl	GetCharacterWidth
     add	r0, r6, r0
     ldr	r2, =TextState
     ldrh	r3, [r2, #10]

@@ -274,7 +274,7 @@ F_080A8B7C:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_21
-    bl	F_080A84EC
+    bl	ShowUnsuitableNameBox
     b	.L_loop
 .L_skip_21:
     movs	r0, #1

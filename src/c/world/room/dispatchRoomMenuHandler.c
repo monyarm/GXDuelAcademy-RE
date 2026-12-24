@@ -7,8 +7,8 @@
 
 extern const StepFunc room_menu_steps[];
 void F_080A65D8(void);
-void F_080A5684(u32);
-void F_080A6604(void);
+void SetExamCharacterExpression(u32);
+void UpdateExamCharacter(void);
 
 /* 1 once it has no step left */
 s32 DispatchRoomMenuHandler(void) {
@@ -22,10 +22,10 @@ s32 DispatchRoomMenuHandler(void) {
             menu->unk_544_6 = 0;
         }
         if (menu->unk_545_0) {
-            F_080A5684(menu->unk_545_0);
+            SetExamCharacterExpression(menu->unk_545_0);
             menu->unk_545_0 = 0;
         }
-        if (menu->unk_53C != 0 && menu->unk_53C != 16) F_080A6604();
+        if (menu->unk_53C != 0 && menu->unk_53C != 16) UpdateExamCharacter();
         return 0;
     }
     return 1;

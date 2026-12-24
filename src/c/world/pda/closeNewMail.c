@@ -4,7 +4,7 @@
 
 extern const u8 scene_pda_ui_2[];
 void CardPileBackgroundLoad(void *, u32, u32, u32, u32, const void *);
-void F_080E27CC(void);
+void LoadDebugFont(void);
 void BgResetOffsets(void);
 void LoadPdaIcons(void);
 void ShowPdaScreen(void);
@@ -19,7 +19,7 @@ s32 CloseNewMail(void) {
             PdaScreen.substep++;
             break;
         case 1:
-            F_080E27CC();
+            LoadDebugFont();
             ((u16 *)&PLTT)[8] = 0;
             PdaScreen.substep++;
             break;

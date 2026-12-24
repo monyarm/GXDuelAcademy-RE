@@ -2,7 +2,7 @@
 #include "game/screen.h"
 #include "structs/SysState.h"
 
-void F_080E1984(void);
+void BeginFrame(void);
 s32 RunDay(void);
 
 /* runs the current screen once a frame, a new day when it ends */
@@ -11,7 +11,7 @@ void RunMainLoop(void) {
         SysState.vblank_flags &= ~1;
         while (!(SysState.vblank_flags & 1));
         SysState.frame_count++;
-        F_080E1984();
+        BeginFrame();
         if (SysState.unk_1EC) ((void (*)(void))SysState.unk_1EC)();
         if (SysState.screen == NULL) SysState.screen = (ScreenFunc)RunDay;
         if ((u16)SysState.screen()) StartScreen((ScreenFunc)RunDay);

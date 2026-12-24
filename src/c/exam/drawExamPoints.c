@@ -3,7 +3,7 @@
 #include "game/text.h"
 #include "strings/text_pool.h"
 
-s32 F_080DE6B8(void);
+s32 GetCharacterWidth(void);
 s32 Mod(s32, s32);
 
 /* two digits and the word, as sprites */
@@ -18,7 +18,7 @@ void DrawExamPoints(s32 points) {
     if (digit > 99) digit = 99;
     InitTextCanvas(2, 2);
     if (digit) {
-        s32 x = F_080DE6B8() + 1;
+        s32 x = GetCharacterWidth() + 1;
 
         DrawAsciiNumber(x, 1, 0x2107, digit);
         DrawAsciiNumber(x, 1, 0x109, digit);

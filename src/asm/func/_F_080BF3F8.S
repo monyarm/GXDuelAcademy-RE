@@ -61,7 +61,7 @@ F_080BF3F8:
     movs	r0, #2
     bl	PlaySfx
 .L_skip_4:
-    bl	F_080BE888
+    bl	DrawPdaCalendar
     b	.L_skip_5
     .ltorg
 .L_skip:
@@ -158,7 +158,7 @@ F_080BF3F8:
     ldrh	r4, [r4, #32]
     lsl	r0, r4, #22
     lsr	r0, r0, #28
-    bl	F_080BEAC8
+    bl	DrawMonthName
     movs	r0, #0
     bl	PlaySfx
 .L_skip_6:
@@ -255,7 +255,7 @@ F_080BF3F8:
     ldrh	r4, [r4, #32]
     lsl	r0, r4, #22
     lsr	r0, r0, #28
-    bl	F_080BEAC8
+    bl	DrawMonthName
     movs	r0, #0
     bl	PlaySfx
 .L_skip_9:
@@ -289,7 +289,7 @@ F_080BF3F8:
     lsr	r0, r1, #28
     cmp	r0, r4
     beq	.L_skip_14
-    bl	F_080BEAC8
+    bl	DrawMonthName
 .L_skip_14:
     bl	UpdateCalendarGrid
     add	r1, r5, #0
@@ -338,7 +338,7 @@ F_080BF3F8:
     lsr	r0, r1, #28
     cmp	r0, r4
     beq	.L_skip_17
-    bl	F_080BEAC8
+    bl	DrawMonthName
 .L_skip_17:
     bl	UpdateCalendarGrid
     add	r1, r5, #0
@@ -386,7 +386,7 @@ F_080BF3F8:
     lsr	r0, r1, #28
     cmp	r0, r4
     beq	.L_skip_20
-    bl	F_080BEAC8
+    bl	DrawMonthName
 .L_skip_20:
     bl	UpdateCalendarGrid
     add	r1, r5, #0
@@ -434,7 +434,7 @@ F_080BF3F8:
     lsr	r0, r1, #28
     cmp	r0, r4
     beq	.L_skip_23
-    bl	F_080BEAC8
+    bl	DrawMonthName
 .L_skip_23:
     bl	UpdateCalendarGrid
     add	r1, r5, #0
@@ -463,7 +463,7 @@ F_080BF3F8:
     ldr	r0, [r1, #24]
     bl	F_080BEC70
 .L_skip_24:
-    bl	F_080BE888
+    bl	DrawPdaCalendar
     ldr	r0, =SysState
     movs	r3, #164
     lsl	r3, r3, #1

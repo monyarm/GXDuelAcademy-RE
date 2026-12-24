@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/SaveData.h"
 #include "structs/SysState.h"
-void F_080BD6C8(s32 index);
+void ClearDialogueFunction(s32 index);
 void F_080A80C0(void);
 s32 FadeOut(u32 speed);
 s32 RunPda(void);
@@ -18,7 +18,7 @@ s32 LeaveRoomForPda(void) {
             }
             break;
         case 1:
-            for (i = 0; i < 3; i++) F_080BD6C8(i);
+            for (i = 0; i < 3; i++) ClearDialogueFunction(i);
             F_080A80C0();
             SysState.vblank_callback = NULL;
             StartScreen(RunPda);

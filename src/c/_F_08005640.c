@@ -11,8 +11,8 @@ struct Unk02019EE0
 extern struct Unk02019EE0 UnkRam_02019EE0;
 extern u8 UnkRam_02020C88[];
 
-s32 F_080B0314(s32);
-s32 F_080B07A4(void);
+s32 OpenUnusedTrunkList(s32);
+s32 RunTrunkListSteps(void);
 s32 F_080ABAB0(void);
 void ClearDuel(void);
 void F_080061E8(void);
@@ -47,10 +47,10 @@ s32 F_08005640(void) {
             }
             break;
         case 100:
-            if (F_080B0314(1)) SysState.duel_substep++;
+            if (OpenUnusedTrunkList(1)) SysState.duel_substep++;
             return 0;
         case 101:
-            if (F_080B07A4()) {
+            if (RunTrunkListSteps()) {
                 SysState.unk_20C = F_080ABAB0();
                 SysState.duel_substep = 1;
             }

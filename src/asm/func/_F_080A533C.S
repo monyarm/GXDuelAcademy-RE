@@ -12,7 +12,7 @@ F_080A533C:
     movs	r5, #158
     lsl	r5, r5, #16
 .L_loop:
-    bl	F_080DE6B8
+    bl	GetCharacterWidth
     lsl	r1, r4, #1
     mul	r0, r1
     add	r0, #8

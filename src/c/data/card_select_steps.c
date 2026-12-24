@@ -2,24 +2,24 @@
 #include "game/steps.h"
 #include "game/obj_frame.h"
 
-u16 F_080B056C(void);
+u16 FadeInCardList(void);
 u16 CardSelectionScreenMainLoop(void);
-u16 F_080B06CC(void);
-u16 F_080B06F4(void);
+u16 FadeOutCardList(void);
+u16 CloseCardList(void);
 
-/* F_080B0744 */
-const StepFunc card_select_steps_1[] = {
-    F_080B056C, CardSelectionScreenMainLoop, F_080B06CC, F_080B06F4, NULL,
+/* RunDeckEditorSteps */
+const StepFunc deck_editor_steps[] = {
+    FadeInCardList, CardSelectionScreenMainLoop, FadeOutCardList, CloseCardList, NULL,
 };
 
-/* F_080B07A4 */
-const StepFunc card_select_steps_2[] = {
-    F_080B056C, CardSelectionScreenMainLoop, F_080B06CC, F_080B06F4, NULL,
+/* RunTrunkListSteps */
+const StepFunc trunk_list_steps[] = {
+    FadeInCardList, CardSelectionScreenMainLoop, FadeOutCardList, CloseCardList, NULL,
 };
 
-/* F_080B0804 */
-const StepFunc card_select_steps_3[] = {
-    F_080B056C, CardSelectionScreenMainLoop, F_080B06CC, F_080B06F4, NULL,
+/* RunSideDeckEditorSteps */
+const StepFunc side_deck_editor_steps[] = {
+    FadeInCardList, CardSelectionScreenMainLoop, FadeOutCardList, CloseCardList, NULL,
 };
 
 /* the four corners of the cursor F_080B0D7C draws, in three sizes */

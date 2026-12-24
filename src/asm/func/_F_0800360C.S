@@ -315,7 +315,7 @@ F_0800360C:
     mov	r0, sp
     bl	StringLength
     add	r4, r0, #0
-    bl	F_080DE6B8
+    bl	GetCharacterWidth
     mul	r0, r4
     cmp	r0, #120
     ble	.L_skip_32

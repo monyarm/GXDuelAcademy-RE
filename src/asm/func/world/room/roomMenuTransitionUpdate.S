@@ -78,7 +78,7 @@ RoomMenuTransitionUpdate:
     bne	.L_loop
     ldr	r4, =RoomState
     str	r5, [r4, #12]
-    bl	F_0809C8E4
+    bl	ReloadRoomBackground
     bl	RoomUiUpdate
     ldr	r2, =RoomState_unk_155_0
     add	r3, r4, r2

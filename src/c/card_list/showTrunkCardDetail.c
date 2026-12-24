@@ -5,14 +5,14 @@
 #include "structs/TrunkScreen.h"
 
 extern u8 UnkRam_0203B0C0[];
-s32 F_080C0A30(void);
+s32 FadeOutDuelCardList(void);
 u16 GetCardListCard(u16 list, u32 entry);
 void OpenCardDetailScreen(u16 card, u16 a, void *b, void *text_canvas);
 void F_080B8B58(u32);
 u16 RunCardDetailScreen(void);
 void SetListRowHBlank(u16 on, u16 kind);
 void LoadBanlistScreen(void);
-s32 F_080C0974(void);
+s32 FadeInDuelCardList(void);
 void DrawTrunkSprites(void);
 
 /* then comes back */
@@ -23,7 +23,7 @@ void ShowTrunkCardDetail(void) {
         case 0:
             if (CardListScreen.unk_18DE > 1) return;
             CardListScreen.unk_1818_0 = 0;
-            if (!F_080C0A30()) return;
+            if (!FadeOutDuelCardList()) return;
             REG_IME = 0;
             REG_IE &= ~2;
             REG_IME = 1;
@@ -42,7 +42,7 @@ void ShowTrunkCardDetail(void) {
             }
             break;
         case 3:
-            if (F_080C0974()) {
+            if (FadeInDuelCardList()) {
                 F_080B8B58(5);
                 TrunkScreen.box_step = 0;
                 TrunkScreen.detail_shown = 0;

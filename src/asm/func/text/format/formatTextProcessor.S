@@ -707,7 +707,7 @@ FormatTextProcessor:
     mov	r2, r8
     ldr	r0, [r2, #64]
     ldrb	r0, [r0, #0]
-    bl	F_080DE6B8
+    bl	GetCharacterWidth
     add	r9, r0
 .L_skip_27:
     mov	r3, r8
@@ -865,7 +865,7 @@ FormatTextProcessor:
     add	r3, r4, #0
     bl	DrawAsciiGlyph
     ldrb	r0, [r6, #0]
-    bl	F_080DE6B8
+    bl	GetCharacterWidth
     add	r9, r0
 .ifdef REGION_JP
     mov	r3, r8

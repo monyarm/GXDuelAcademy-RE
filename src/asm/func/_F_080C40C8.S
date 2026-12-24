@@ -215,7 +215,7 @@ F_080C40C8:
     movs	r0, #0
     bl	PlaySfx
 .L_skip_9:
-    bl	F_080C40B4
+    bl	DrawPdaRecordScreen
     ldr	r0, =SysState
     movs	r1, #164
     lsl	r1, r1, #1

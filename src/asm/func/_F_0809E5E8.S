@@ -83,7 +83,7 @@ F_0809E5E8:
     lsl	r0, r0, #20
     lsr	r0, r0, #20
     add	r1, r4, #2
-    bl	F_0809E280
+    bl	RunEventCommand
     lsl	r0, r0, #16
     lsr	r3, r0, #16
     ldr	r0, =0x00000FFF

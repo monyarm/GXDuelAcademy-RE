@@ -121,7 +121,7 @@ ExamDuelDisplayCardTextbox:
 .L_skip_4:
     sub	r0, r3, #1
     str	r0, [r1, #0]
-    bl	F_080DE6B8
+    bl	GetCharacterWidth
     sub	r0, r5, r0
     ldr	r2, =0x000004F6
     add	r1, r6, r2

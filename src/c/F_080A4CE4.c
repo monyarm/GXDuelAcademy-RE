@@ -19,6 +19,6 @@ void F_080A4CE4(void) {
         v2 = v2 + 1;
         v3 = v3 + 1;
     } while (v3 <= 31);
-    F_080A4C98();
+    InitExamMaps();
     return;
 }

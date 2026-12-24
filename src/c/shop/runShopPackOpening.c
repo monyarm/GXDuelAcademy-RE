@@ -3,7 +3,7 @@
 s32 RunPackOpening(void);
 void InitShop(void);
 void F_080D9D68(u32);
-u16 F_080D7DF0(void);
+u16 FadeInShop(void);
 
 /* then goes back to the shop */
 s32 RunShopPackOpening(void) {
@@ -17,7 +17,7 @@ s32 RunShopPackOpening(void) {
             }
             break;
         case 1:
-            if (F_080D7DF0()) {
+            if (FadeInShop()) {
                 ShopState.text_box_offset = 0;
                 ShopState.text_box_step = 0;
                 ShopState.substep = 1;

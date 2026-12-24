@@ -8,9 +8,9 @@ void ClearScreenFade(void);
 s32 FadeOut(s32 speed);
 s32 FadeIn(s32 speed);
 void RoomCleanupForMenu(u32);
-u16 F_080B0234(u16);
-u16 F_080B0744(void);
-u16 F_080B06F4(void);
+u16 OpenDeckEditor(u16);
+u16 RunDeckEditorSteps(void);
+u16 CloseCardList(void);
 s32 RoomMenuTransitionUpdate(u32, u32);
 void FadeScreenToBlack(void);
 
@@ -32,15 +32,15 @@ s32 EventCardListScreen(void) {
             RoomState.step++;
             break;
         case 1:
-            if (F_080B0234(1) != 1) break;
+            if (OpenDeckEditor(1) != 1) break;
             RoomState.step++;
             break;
         case 2:
-            if (F_080B0744() != 1) break;
+            if (RunDeckEditorSteps() != 1) break;
             RoomState.step++;
             break;
         case 3:
-            if (F_080B06F4() != 1) break;
+            if (CloseCardList() != 1) break;
             RoomState.step++;
             break;
         case 4:

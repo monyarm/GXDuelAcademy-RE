@@ -6,7 +6,7 @@
 
 void F_080B6854(s32 level);
 void F_080B6828(s32 level);
-void F_080C140C(void);
+void LoadDeckInfoSprites(void);
 void CardDisplayRenderer(struct CardListEntry *entry);
 void F_080B8B58(u32);
 void F_080C195C(void);
@@ -36,7 +36,7 @@ u16 CloseTrunkBox(void) {
             REG_BLDCNT = 0;
             REG_BLDALPHA = 0;
             REG_BLDY = 0;
-            F_080C140C();
+            LoadDeckInfoSprites();
             CardDisplayRenderer(&CardListData.unk_0[0].entries[CardListData.unk_0[0].unk_70C0_0]);
             CardListScreen.unk_1902 = 0;
             CardListScreen.unk_1901++;

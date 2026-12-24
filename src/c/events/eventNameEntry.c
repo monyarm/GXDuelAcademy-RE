@@ -11,12 +11,12 @@ void RoomCleanupForMenu(u32);
 u16 F_080A88AC(void);
 s32 F_080A8810(void);
 void F_080A8820(u8 *name);
-u16 F_080A88FC(void);
+u16 FadeInNameEntry(void);
 u16 F_080A9458(void);
-u16 F_080A947C(void);
-u16 F_080A94DC(void);
+u16 FadeOutNameEntry(void);
+u16 CloseNameEntry(void);
 s32 CopyEnteredName(u8 *name);
-void F_0809BF5C(void);
+void ClearRoomNpcs(void);
 void F_0809BF84(void);
 s32 RoomMenuTransitionUpdate(u32, u32);
 void FadeScreenToBlack(void);
@@ -47,7 +47,7 @@ s32 EventNameEntry(const u16 *args) {
             RoomState.step++;
             break;
         case 2:
-            if (F_080A88FC() != 1) break;
+            if (FadeInNameEntry() != 1) break;
             RoomState.step++;
             break;
         case 3:
@@ -55,14 +55,14 @@ s32 EventNameEntry(const u16 *args) {
             RoomState.step++;
             break;
         case 4:
-            if (F_080A947C() != 1) break;
+            if (FadeOutNameEntry() != 1) break;
             RoomState.step++;
             break;
         case 5:
-            if (F_080A94DC() != 1) break;
+            if (CloseNameEntry() != 1) break;
             if (CopyEnteredName((u8 *)SaveData.player.name) == 1) RoomState.name_entered = 1;
             else RoomState.name_entered = 0;
-            F_0809BF5C();
+            ClearRoomNpcs();
             F_0809BF84();
             RoomState.step++;
             break;

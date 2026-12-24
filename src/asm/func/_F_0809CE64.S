@@ -309,7 +309,7 @@ F_0809CE64:
     movs	r7, #1
 .L_skip_10:
     add	r0, r5, #0
-    bl	F_080DE6B8
+    bl	GetCharacterWidth
     mov	r1, sl
     add	r4, r1, r0
     cmp	r4, #71

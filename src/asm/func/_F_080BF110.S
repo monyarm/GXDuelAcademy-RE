@@ -175,7 +175,7 @@ F_080BF110:
     ldrh	r5, [r5, #32]
     lsl	r0, r5, #22
     lsr	r0, r0, #28
-    bl	F_080BEAC8
+    bl	DrawMonthName
     ldr	r1, =PdaScreen
     ldrh	r0, [r1, #18]
     add	r0, #1
@@ -280,7 +280,7 @@ F_080BF110:
     ldr	r3, =0x00000808
     add	r0, r3, #0
     strh	r0, [r1, #0]
-    bl	F_080BE888
+    bl	DrawPdaCalendar
     movs	r0, #0
     strh	r0, [r7, #18]
     movs	r0, #1

@@ -4,7 +4,7 @@
 #include "rooms.h"
 #include "structs/SaveData.h"
 #include "structs/SysState.h"
-void F_080BD6C8(s32 index);
+void ClearDialogueFunction(s32 index);
 void F_0809C030(void);
 void F_080A1814(void);
 void F_080A80C0(void);
@@ -19,7 +19,7 @@ s32 EndDay(void) {
     u32 i;
 
     REG_DISPCNT = 0;
-    for (i = 0; i < 3; i++) F_080BD6C8(i);
+    for (i = 0; i < 3; i++) ClearDialogueFunction(i);
     F_0809C030();
     F_080A1814();
     F_080A80C0();

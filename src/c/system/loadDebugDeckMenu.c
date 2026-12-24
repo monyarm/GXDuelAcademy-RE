@@ -10,7 +10,7 @@ extern u8 CurrentDeckScreen[4];
 extern const u8 ui_deck_stat_glyphs[];
 extern const u16 ui_deck_stat_glyphs_pal[];
 void FadeScreenToBlack(void);
-void F_080E27CC(void);
+void LoadDebugFont(void);
 void DrawStringOnMap(u16 width, u16 position, u32 color, const char *text);
 
 s32 LoadDebugDeckMenu(void) {
@@ -23,7 +23,7 @@ s32 LoadDebugDeckMenu(void) {
     map = (u16 *)&VRAM;
     FastClearMemory(map, 0x10000);
     FastClearMemory(&OAM, 0x400);
-    F_080E27CC();
+    LoadDebugFont();
     REG_DISPCNT = 0;
     SysState.unk_174 = 0;
     REG_BG0CNT = 7;

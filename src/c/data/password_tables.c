@@ -2,10 +2,10 @@
 #include "game/steps.h"
 #include "strings/system_string.h"
 
-u16 F_080D7DD0(void);
-u16 F_080D7DF0(void);
+u16 StartShop(void);
+u16 FadeInShop(void);
 u16 F_080D7E50(void);
-u16 F_080D8280(void);
+u16 FadeOutShop(void);
 u16 LeaveShopPart(void);
 u16 RunShopPackOpening(void);
 u16 F_080D834C(void);
@@ -44,5 +44,5 @@ const u16 D_097F3848[] = {
 
 /* RunShop; the shop also jumps to the steps behind the end of the list */
 const StepFunc shop_steps[] = {
-    F_080D7DD0, F_080D7DF0, F_080D7E50, F_080D8280, LeaveShopPart, NULL, RunShopPackOpening, NULL, F_080D834C,
+    StartShop, FadeInShop, F_080D7E50, FadeOutShop, LeaveShopPart, NULL, RunShopPackOpening, NULL, F_080D834C,
 };

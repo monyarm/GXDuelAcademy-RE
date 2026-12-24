@@ -17,7 +17,7 @@ void RoomCleanupForMenu(u32);
 void F_080D9098(u32, u32, u32 pack, u32);
 u16 OpenBasketPacks(void);
 u16 RunPackOpening(void);
-void F_0809BF5C(void);
+void ClearRoomNpcs(void);
 void F_0809BF84(void);
 s32 RoomMenuTransitionUpdate(u32, u32);
 void FadeScreenToBlack(void);
@@ -55,7 +55,7 @@ s32 EventGivePack(const u16 *args) {
             break;
         case 3:
             if (RunPackOpening() != 1) break;
-            F_0809BF5C();
+            ClearRoomNpcs();
             F_0809BF84();
             RoomState.step++;
             break;

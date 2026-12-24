@@ -2,7 +2,7 @@
 #include "structs/CardListData.h"
 #include "structs/SysState.h"
 
-/* same code as F_080B08FC */
+/* same code as RunSideDeckEditor */
 typedef struct
 {
     u8 pad[0x1F2];
@@ -13,14 +13,14 @@ typedef struct
 
 extern SysStateIdx_t SysState_ asm("SysState");
 
-s32 F_080D7DD0();
+s32 StartShop();
 s32 RunShop(void);
 
 s32 F_080D8484(void) {
     u32 idx = SysState_.idx;
 
     if (idx == 0) {
-        F_080D7DD0();
+        StartShop();
         SysState_.idx++;
         return 0;
     }

@@ -7,7 +7,7 @@
 void ClearSprites(void *map);
 void FastClearMemory(void *dst, u32 size);
 void BgResetOffsets(void);
-void F_080E27CC(void);
+void LoadDebugFont(void);
 extern const u16 ui_system_debug_font_pal[];
 extern const u8 ui_system_debug_font[];
 
@@ -31,7 +31,7 @@ s32 SetUpDebugMenu(void) {
             FastClearMemory((void *)&VRAM, 0x800);
             BgResetOffsets();
             ClearScreenFade();
-            F_080E27CC();
+            LoadDebugFont();
             ClearSprites(&NextScreen);
             REG_BG0CNT = 5;
             LoadDataInWordChuncks((void *)&PLTT, ui_system_debug_font_pal, 32);

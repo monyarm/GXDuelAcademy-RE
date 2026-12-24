@@ -160,7 +160,7 @@ ScreenRouterDispatch:
 .L_case_2:
     ldr	r0, .L_pool_11
     bl	QueueDuelCommandNoArgs
-    bl	F_080B0488
+    bl	OpenSideDeckEditor
     ldr	r1, .L_pool_12
     movs	r0, #63
     ldrb	r3, [r1, #31]
@@ -234,16 +234,16 @@ ScreenRouterDispatch:
     .word .L_case_11
     .word .L_case_12
 .L_case_8:
-    bl	F_080B056C
+    bl	FadeInCardList
     b	.L_skip_15
 .L_case_9:
     bl	CardSelectionScreenMainLoop
     b	.L_skip_15
 .L_case_10:
-    bl	F_080B06CC
+    bl	FadeOutCardList
     b	.L_skip_15
 .L_case_11:
-    bl	F_080B06F4
+    bl	CloseCardList
 .L_skip_15:
     cmp	r0, #0
     beq	.L_loop_2

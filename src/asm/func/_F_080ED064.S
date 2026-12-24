@@ -5,7 +5,7 @@ F_080ED064:
     sub	sp, #4
     movs	r0, #0
     movs	r1, #0
-    bl	F_0809C760
+    bl	LoadMailIcon
     movs	r0, #4
     movs	r1, #28
     movs	r2, #0
@@ -40,7 +40,7 @@ F_080ED064:
     strh	r0, [r1, #20]
     movs	r0, #4
     movs	r1, #1
-    bl	F_0809C79C
+    bl	DrawYouHaveMail
     ldr	r1, =0x001C00F0
     ldr	r2, =0x0002001C
     ldr	r3, =0x00010004

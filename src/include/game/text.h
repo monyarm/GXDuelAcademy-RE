@@ -34,7 +34,7 @@ enum TextColor
     TEXT_LIGHT_GRAY,
 };
 
-/* what the card lists change in it (F_080B8B14); 2 to 4 are black there too */
+/* what the card lists change in it (LoadCardListTextColors); 2 to 4 are black there too */
 enum CardListTextColor
 {
     CARD_LIST_TEXT_WHITE = 10,

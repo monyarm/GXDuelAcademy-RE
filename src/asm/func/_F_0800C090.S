@@ -1279,7 +1279,7 @@ F_0800C090:
 .L_skip_73:
     add	r0, r3, #0
     bl	F_0809BBD4
-    bl	F_0809BD28
+    bl	LoadYesNoSprites
     b	.L_skip_76
     .ltorg
 .L_skip_74:

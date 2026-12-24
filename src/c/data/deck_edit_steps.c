@@ -1,12 +1,12 @@
 #include "global.h"
 #include "game/steps.h"
 
-u16 F_080B056C(void);
+u16 FadeInCardList(void);
 u16 F_080BB4F4(void);
-u16 F_080B06CC(void);
-u16 F_080B06F4(void);
+u16 FadeOutCardList(void);
+u16 CloseCardList(void);
 
-/* F_080BB568, F_080BB5C8 */
+/* RunDeckEditStepsByIndex, RunDeckEditSteps */
 const StepFunc deck_edit_steps[] = {
-    F_080B056C, F_080BB4F4, F_080B06CC, F_080B06F4, NULL,
+    FadeInCardList, F_080BB4F4, FadeOutCardList, CloseCardList, NULL,
 };

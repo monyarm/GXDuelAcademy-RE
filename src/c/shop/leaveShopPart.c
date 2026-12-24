@@ -4,7 +4,7 @@
 #include "structs/ShopState.h"
 void FadeOutMusic(void);
 void OpenBasketPacks(void);
-void F_080D57A8(void);
+void InitPasswordScreen(void);
 
 /* pays for the packs, or goes on with another part */
 s32 LeaveShopPart(void) {
@@ -17,7 +17,7 @@ s32 LeaveShopPart(void) {
             ShopState.step = 6;
             break;
         case 8:
-            F_080D57A8();
+            InitPasswordScreen();
             ShopState.step = 8;
             break;
         default:

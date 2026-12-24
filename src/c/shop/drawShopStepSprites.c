@@ -3,7 +3,7 @@
 #include "structs/ShopState.h"
 
 void DrawPrice(u32 points);
-void F_080D7284(u16 row);
+void DrawShopRowCursor(u16 row);
 void DrawMoneyBox(u16 shown);
 void DrawBasketInfo(void);
 void F_080D76A4(void);
@@ -31,7 +31,7 @@ void DrawShopStepSprites(void) {
         case 10:
         case 11:
         case 12:
-            F_080D7284(ShopState.yes_no_choice);
+            DrawShopRowCursor(ShopState.yes_no_choice);
             break;
         case 6:
             DrawRisingPack();

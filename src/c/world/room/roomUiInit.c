@@ -9,8 +9,8 @@ void ResetBgAffine(void);
 void BgResetOffsets(void);
 void FadeScreenToBlack(void);
 void SetUpRoomBackgrounds(void);
-void F_0809C840(void);
-void F_0809BF5C(void);
+void ClearRoomBackdrop(void);
+void ClearRoomNpcs(void);
 void F_0809BF84(void);
 
 /* clears the room screen's state and starts its script, SysState.event */
@@ -29,8 +29,8 @@ s32 RoomUiInit(void) {
     REG_DISPCNT &= ~DISPCNT_WIN0;
     FadeScreenToBlack();
     SetUpRoomBackgrounds();
-    F_0809C840();
-    F_0809BF5C();
+    ClearRoomBackdrop();
+    ClearRoomNpcs();
     F_0809BF84();
     RoomState.next_screen = NULL;
     RoomState.unk_150 = 0;

@@ -171,7 +171,7 @@ F_08097558:
     b	.L_skip_12
     .ltorg
 .L_skip_11:
-    bl	F_080DE6B8
+    bl	GetCharacterWidth
 .L_skip_12:
     add	r4, r4, r0
     add	r0, r5, #0
@@ -237,7 +237,7 @@ F_08097558:
     b	.L_skip_13
     .ltorg
 .L_skip_14:
-    bl	F_080DE6B8
+    bl	GetCharacterWidth
     sub	r4, r4, r0
     add	r4, #1
     add	r4, r7, r4

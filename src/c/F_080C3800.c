@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/TextState.h"
 #include "structs/PdaScreen.h"
-void F_080E27CC(void);
+void LoadDebugFont(void);
 void LoadPdaIcons(void);
 void ShowPdaScreen(void);
 void F_080C4BDC(void);
@@ -11,7 +11,7 @@ extern const u8 scene_pda_ui_2[];
 s32 F_080C3800(void) {
     switch (PdaScreen.substep) {
         case 0:
-            F_080E27CC();
+            LoadDebugFont();
             ((u16 *)&PLTT)[8] = 0;
             CardPileBackgroundLoad((u8 *)&VRAM + 0x800, 2, 0, 13, 0x120, scene_pda_ui_2);
             REG_DISPCNT &= ~DISPCNT_BG3;

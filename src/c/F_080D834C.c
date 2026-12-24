@@ -19,7 +19,7 @@ s32 F_080D834C(void) {
 
         case 1:
             new_var = -32;
-            if ((F_080D7DF0() << 16) != 0) {
+            if ((FadeInShop() << 16) != 0) {
                 ((u8 *)(&ShopState))[115] = 7 & ((u8 *)(&ShopState))[115];
                 *((u8 *)((((u32)(&ShopState)) + 115) + 1)) =
                     new_var & (*((u8 *)((((u32)(&ShopState)) + 115) + 1)));

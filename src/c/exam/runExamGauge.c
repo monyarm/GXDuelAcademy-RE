@@ -5,9 +5,9 @@
 s32 Div(s32 a, s32 b);
 void DrawExamTimeBar(void);
 void ShowExamNumber(u32);
-s32 F_080A57F0(void);
-s32 F_080A5838(void);
-s32 F_080A5880(void);
+s32 ShowExamPictureStep(void);
+s32 HideExamPictureStep(void);
+s32 FreeExamPictureStep(void);
 
 /* a room screen's gauge filling up over 30 frames; 1 at the end */
 s32 RunExamGauge(void) {
@@ -21,7 +21,7 @@ s32 RunExamGauge(void) {
     }
     switch (screen->unk_53E) {
         case 0:
-            if (F_080A57F0() == 1) {
+            if (ShowExamPictureStep() == 1) {
                 screen->unk_8 = 30;
                 screen->unk_53E++;
             }
@@ -42,10 +42,10 @@ s32 RunExamGauge(void) {
             }
             break;
         case 2:
-            if (F_080A5838() == 1) screen->unk_53E++;
+            if (HideExamPictureStep() == 1) screen->unk_53E++;
             break;
         case 3:
-            if (F_080A5880() != 1) break;
+            if (FreeExamPictureStep() != 1) break;
         default:
             done = 1;
             break;

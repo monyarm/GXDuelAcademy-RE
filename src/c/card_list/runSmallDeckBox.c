@@ -3,14 +3,14 @@
 #include "structs/SysState.h"
 #include "structs/TrunkScreen.h"
 
-void F_080C14DC(void);
+void LoadDeckWarningBox(void);
 void RaiseTrunkBox(u16 frame);
 
 /* the box that says the deck has under 40 cards: it opens, waits for A or B and closes; 1 when closed */
 s32 RunSmallDeckBox(void) {
     switch (TrunkScreen.box_step) {
         case 0:
-            F_080C14DC();
+            LoadDeckWarningBox();
             CardListScreen.unk_1902 = 0;
             TrunkScreen.box_step = 1;
             break;

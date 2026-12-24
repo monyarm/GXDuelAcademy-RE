@@ -47,7 +47,7 @@ F_080A7828:
     .word .L_case_6
 .L_case:
     add	r0, r6, #0
-    bl	F_080A5D54
+    bl	CreateExamPicture
     ldr	r2, =0x0000053E
     add	r1, r4, r2
     b	.L_skip_5
@@ -55,7 +55,7 @@ F_080A7828:
 .L_case_2:
     movs	r0, #90
     strh	r0, [r4, #8]
-    bl	F_080A5DF8
+    bl	ShowExamPicture
     cmp	r6, #0
     bne	.L_skip_6
     ldr	r6, =0x00000545
@@ -100,14 +100,14 @@ F_080A7828:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
-    bl	F_080A5E3C
+    bl	HideExamPicture
     ldr	r2, =0x0000053E
     add	r1, r4, r2
     b	.L_skip_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    bl	F_080A5E84
+    bl	FreeExamPicture
     b	.L_skip_7
 .L_case_6:
     ldrb	r5, [r4, #22]

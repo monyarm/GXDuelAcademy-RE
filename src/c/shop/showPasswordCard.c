@@ -19,19 +19,19 @@ struct PasswordWork
 
 extern u8 UnkRam_0202B540[];
 extern u8 ScreenWork_[] asm("ScreenWork");
-u16 F_080D6174(void);
+u16 FadeOutPasswordScreen(void);
 void OpenCardDetailScreen(u16 card, u16 a, void *b, void *text_canvas);
 u16 RunCardDetailScreen(void);
 void F_080D6EDC(void);
 void DrawPasswordCardDetails(u16 card);
-u16 F_080D57D8(void);
+u16 FadeInPasswordScreen(void);
 void AskToBuyPasswordCard(void);
 
 /* asks whether to buy it */
 void ShowPasswordCard(void) {
     switch (WORK->view_step) {
         case 0:
-            if (F_080D6174()) {
+            if (FadeOutPasswordScreen()) {
                 OpenCardDetailScreen(WORK->card, 0, ScreenWork_ + 0x20, UnkRam_0202B540);
                 WORK->view_step++;
             }
@@ -45,7 +45,7 @@ void ShowPasswordCard(void) {
             }
             break;
         case 2:
-            if (F_080D57D8()) {
+            if (FadeInPasswordScreen()) {
                 AskToBuyPasswordCard();
                 WORK->unk_10_4 = 0;
                 WORK->view_step = 0;

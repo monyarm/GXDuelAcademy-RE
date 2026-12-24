@@ -14,7 +14,7 @@ void CallsFastClearMemory(void *dst, u32 size);
 void ScrollRoomBackgrounds(void);
 void F_080A7D64(void *);
 void F_080A17A8(void);
-void F_080BD690(s32 index, s32, u32);
+void SetDialogueFunction(s32 index, s32, u32);
 
 void SetUpRoomBackgrounds(void) {
     u32 i;
@@ -27,5 +27,5 @@ void SetUpRoomBackgrounds(void) {
     SysState.vblank_callback = ScrollRoomBackgrounds;
     F_080A7D64(UnkRam_030019B0);
     F_080A17A8();
-    for (i = 0; i < 3; i++) F_080BD690(i, table_17D70A4[i].unk_4, table_17D70A4[i].unk_0);
+    for (i = 0; i < 3; i++) SetDialogueFunction(i, table_17D70A4[i].unk_4, table_17D70A4[i].unk_0);
 }

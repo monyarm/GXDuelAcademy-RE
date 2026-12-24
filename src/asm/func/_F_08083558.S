@@ -64,7 +64,7 @@ F_08083558:
     lsl	r2, r2, #8
     add	r0, r5, #0
     add	r1, r6, #0
-    bl	F_080E1C9C
+    bl	CopyWords64
     movs	r0, #0
     pop	{r4, r5, r6}
     pop	{r1}

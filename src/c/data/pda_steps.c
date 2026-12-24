@@ -18,10 +18,10 @@ u16 RunTradeCardPage(void);
 u16 F_080C8120(void);
 u16 F_080C84A0(void);
 u16 F_080C86AC(void);
-u16 F_080C8B08(void);
+u16 FadeInTimedDuelList(void);
 u16 TimedDuelSelectionSm(void);
-u16 F_080C93C8(void);
-u16 F_080C93F0(void);
+u16 FadeOutTimedDuelList(void);
+u16 CloseTimedDuelList(void);
 u16 StartPartOfDay(void);
 u16 SetUpPartOfDay(void);
 u16 StartDayMusic(void);
@@ -62,7 +62,7 @@ const StepFunc card_trade_steps[] = {
 
 /* RunTimedDuelSelect */
 const StepFunc timed_duel_select_steps[] = {
-    F_080C8B08, TimedDuelSelectionSm, F_080C93C8, F_080C93F0, NULL,
+    FadeInTimedDuelList, TimedDuelSelectionSm, FadeOutTimedDuelList, CloseTimedDuelList, NULL,
 };
 
 /* RunDay */

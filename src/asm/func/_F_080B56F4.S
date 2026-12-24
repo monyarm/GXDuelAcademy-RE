@@ -47,7 +47,7 @@ F_080B56F4:
     ldrb	r2, [r0, #0]
     and	r1, r2
     strb	r1, [r0, #0]
-    bl	F_080B06CC
+    bl	FadeOutCardList
     cmp	r0, #0
     bne	.L_skip_7
     b	.L_return
@@ -147,7 +147,7 @@ F_080B56F4:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    bl	F_080B056C
+    bl	FadeInCardList
     cmp	r0, #0
     beq	.L_return
     movs	r0, #0

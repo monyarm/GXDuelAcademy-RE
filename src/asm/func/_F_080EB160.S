@@ -20,7 +20,7 @@ F_080EB160:
     lsl	r1, r1, #3
     bl	FastClearMemory
     bl	BgResetOffsets
-    bl	F_080E27CC
+    bl	LoadDebugFont
     ldr	r0, =UnkRam_0202B2A0
     bl	SetTextCanvas
     ldr	r0, =UnkRam_0203B2A0

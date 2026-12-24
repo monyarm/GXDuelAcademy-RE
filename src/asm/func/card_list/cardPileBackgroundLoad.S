@@ -70,7 +70,7 @@ CardPileBackgroundLoad:
     add	r0, r2, #0
     add	r1, r4, #0
     add	r2, r3, #0
-    bl	F_080E1C9C
+    bl	CopyWords64
 .L_skip_3:
     ldr	r1, [sp, #8]
     lsl	r0, r1, #5

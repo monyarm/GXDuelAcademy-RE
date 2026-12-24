@@ -25,7 +25,7 @@ TimedDuelPackChoiceSm:
     beq	.L_skip_4
     b	.L_return
 .L_skip_3:
-    bl	F_080C93C8
+    bl	FadeOutTimedDuelList
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_5
@@ -133,7 +133,7 @@ TimedDuelPackChoiceSm:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    bl	F_080C8B08
+    bl	FadeInTimedDuelList
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_return

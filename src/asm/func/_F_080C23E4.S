@@ -130,7 +130,7 @@ F_080C23E4:
     strh	r0, [r2, #0]
     ldrh	r0, [r5, #0]
     movs	r1, #0
-    bl	F_080C1F7C
+    bl	LoadLocationBackground
     b	.L_skip_10
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

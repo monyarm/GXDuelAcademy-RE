@@ -6,15 +6,15 @@
 s32 F_080A88AC(void);
 s32 F_080A8810(void);
 void F_080A8820(u8 *name);
-s32 F_080A88FC(void);
+s32 FadeInNameEntry(void);
 s32 F_080A9458(void);
-s32 F_080A947C(void);
-s32 F_080A94DC(void);
+s32 FadeOutNameEntry(void);
+s32 CloseNameEntry(void);
 s32 CopyEnteredName(u8 *name);
 void F_080BA09C(void);
 u16 F_080ACBE0(u32 deck);
 void DrawCardListSprites(void);
-s32 F_080B056C(void);
+s32 FadeInCardList(void);
 s32 FadeOut(u32 frames);
 
 s32 RunDeckNaming(void) {
@@ -30,14 +30,14 @@ s32 RunDeckNaming(void) {
             CardListScreen.unk_1901 = 1;
             break;
         case 1:
-            if (F_080A88FC()) CardListScreen.unk_1901 = 2;
+            if (FadeInNameEntry()) CardListScreen.unk_1901 = 2;
             return 1;
         case 2:
             if (F_080A9458()) CardListScreen.unk_1901 = 3;
             return 1;
         case 3:
-            if (F_080A947C()) {
-                F_080A94DC();
+            if (FadeOutNameEntry()) {
+                CloseNameEntry();
                 CopyEnteredName((u8 *)SaveData.decks[CardListScreen.deck].name);
                 F_080BA09C();
                 while (!F_080ACBE0(CardListScreen.deck));
@@ -46,7 +46,7 @@ s32 RunDeckNaming(void) {
             }
             return 1;
         case 4:
-            if (F_080B056C()) {
+            if (FadeInCardList()) {
                 CardListScreen.unk_1901 = 0;
                 CardListScreen.unk_1902 = 0;
                 CardListScreen.unk_1818_1 = 11;

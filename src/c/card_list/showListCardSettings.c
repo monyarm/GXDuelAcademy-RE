@@ -4,8 +4,8 @@
 #include "structs/CardListScreen.h"
 #include "structs/SaveData.h"
 
-s32 F_080B06CC(void);
-s32 F_080B056C(void);
+s32 FadeOutCardList(void);
+s32 FadeInCardList(void);
 u16 GetCardListCard(u16 list, u32 entry);
 void OpenActivationSettings(u16 card, u32 settings, u32);
 void F_080B8B58(u32);
@@ -29,7 +29,7 @@ void ShowListCardSettings(void) {
                 return;
             }
             CardListScreen.unk_1818_0 = 0;
-            if (!F_080B06CC()) return;
+            if (!FadeOutCardList()) return;
             REG_IME = 0;
             REG_IE &= ~IE_HBLANK;
             REG_IME = 1;
@@ -53,7 +53,7 @@ void ShowListCardSettings(void) {
             }
             break;
         case 4:
-            if (F_080B056C()) {
+            if (FadeInCardList()) {
                 CardListScreen.unk_1901 = 0;
                 CardListScreen.unk_1818_1 = 0;
                 F_080B8B58(5);

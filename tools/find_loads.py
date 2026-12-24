@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gxda import paths  # noqa: E402
 
 # copy routines: name -> (src arg, size arg or None); F_080E3D74 = OBJ tiles (dst, src, w, h)
-CALLS = {'LoadDataInWordChuncks': 'size', 'F_080E1CBC': 'size', 'F_080E1C9C': 'size',
+CALLS = {'LoadDataInWordChuncks': 'size', 'F_080E1CBC': 'size', 'CopyWords64': 'size',
          'F_080E3D74': 'wxh', 'F_080DC76C': 'map', 'F_080841EC': 'scene', 'ShowExodiaPicture': None,
          'F_08083558': None}
 

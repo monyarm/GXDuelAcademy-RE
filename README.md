@@ -13,14 +13,14 @@ the hook once with `make hooks`).
 Literals       : 15890/21224 (74.868%) named in function pools/tables
   addresses    : 12675/12681 (99.953%) named
   placeholders : 809 of the named are UnkRam_/unk_ names awaiting review
-Functions in C : 2807/3728 (75.295%)
+Functions in C : 2903/3824 (75.915%)
 Bytes in C     : 424684/990528 (42.875%) of the Thumb code
 C literals     : 12 raw address constants in 11 src/c files (want a gba.h name or a symbol)
-Function names : 2525/3757 (67.208%) named, rest F_<ADDR>
+Function names : 2740/3853 (71.113%) named, rest F_<ADDR>
 RAM names      : 83/150 (55.333%) named, rest UnkRam_<ADDR>
 Struct fields  : 874/2029 (43.075%) named, rest unk_<off>
-C arguments    : 2509/3095 (81.066%) named, rest a<N>/arg<N>
-C locals       : 3531/3817 (92.507%) named, rest v<N>/p<N>/temp_/var_
+C arguments    : 2510/3095 (81.099%) named, rest a<N>/arg<N>
+C locals       : 3530/3816 (92.505%) named, rest v<N>/p<N>/temp_/var_
 ```
 <!-- coverage:end -->
 

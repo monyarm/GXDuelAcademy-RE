@@ -14,6 +14,7 @@ Usage: python3 tools/coverage.py [--all] [--top N] [--json PATH]
 
 import argparse
 import ast
+import bisect
 import functools
 import glob
 import json
@@ -250,10 +251,14 @@ def code_stats(objects, elf=ELF):
     if not os.path.exists(elf):
         return None
     syms = {}
-    for line in subprocess.run(['arm-none-eabi-nm', '-p', '--defined-only', elf],
-                               capture_output=True, text=True).stdout.splitlines():
-        v, _, name = line.split()
-        syms[name] = int(v, 16)
+    functions = []     # (address, name) of the compiled ones: only the compiler writes their size
+    for line in subprocess.run(['arm-none-eabi-readelf', '-sW', elf], capture_output=True, text=True).stdout.splitlines():
+        f = line.split()
+        if len(f) != 8 or not f[0][:-1].isdigit() or f[6] == 'UND' or f[7].startswith('$'):
+            continue
+        syms[f[7]] = int(f[1], 16) & (~1 if f[3] == 'FUNC' else ~0)
+        if f[3] == 'FUNC' and f[2] != '0':
+            functions.append((syms[f[7]], f[7]))
     found = []     # (kind, function name, or the C source when a template defines it)
     templates = []
     for inc, path in objects:
@@ -285,6 +290,12 @@ def code_stats(objects, elf=ELF):
         elif name:
             missing.append(name)
     entries.sort()
+    # a C source can define several functions: those the ELF has up to the next source
+    functions.sort()
+    entries = [e for i, first in enumerate(entries) for e in (
+        [first] if first[1] != 'c' else [first] + [
+            (a, 'c', n) for a, n in functions[bisect.bisect_right(functions, (first[0], '~')):
+                                              bisect.bisect_left(functions, (entries[i + 1][0], '') if i + 1 < len(entries) else (first[0], '~'))]])]
     out = {k: [0, 0] for k in ('c', 'asm', 'lib', 'arm')}
     largest = []
     for i, (addr, kind, name) in enumerate(entries):

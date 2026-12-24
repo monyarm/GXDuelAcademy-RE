@@ -73,7 +73,7 @@ F_080E7A70:
     bl	CopyTextToBg
     ldr	r0, =DebugMenu
     ldrh	r0, [r0, #4]
-    bl	F_080E79C0
+    bl	DrawDebugStoryDuel
     ldr	r2, =SysState
     movs	r0, #250
     lsl	r0, r0, #1
@@ -139,7 +139,7 @@ F_080E7A70:
     add	r0, #1
     strh	r0, [r1, #4]
     ldrh	r0, [r1, #4]
-    bl	F_080E79C0
+    bl	DrawDebugStoryDuel
 .L_skip_5:
     ldr	r1, =SysState
     movs	r0, #164
@@ -157,7 +157,7 @@ F_080E7A70:
     sub	r0, #1
     strh	r0, [r1, #4]
     ldrh	r0, [r1, #4]
-    bl	F_080E79C0
+    bl	DrawDebugStoryDuel
 .L_skip_6:
     ldr	r1, =SysState
     movs	r2, #164
@@ -182,7 +182,7 @@ F_080E7A70:
 .L_skip_9:
     strh	r0, [r6, #4]
     ldrh	r0, [r6, #4]
-    bl	F_080E79C0
+    bl	DrawDebugStoryDuel
 .L_skip_7:
     ldr	r1, =SysState
     movs	r4, #164
@@ -207,7 +207,7 @@ F_080E7A70:
 .L_skip_12:
     strh	r0, [r6, #4]
     ldrh	r0, [r6, #4]
-    bl	F_080E79C0
+    bl	DrawDebugStoryDuel
 .L_skip_10:
     ldr	r4, =SysState
     movs	r0, #164
@@ -267,7 +267,7 @@ F_080E7A70:
     movs	r0, #2
     bl	StartDuel
     ldrh	r0, [r4, #4]
-    bl	F_080E75A8
+    bl	GetDebugStoryDuelist
     ldr	r3, =SysState
     movs	r4, #130
     lsl	r4, r4, #2
@@ -785,7 +785,7 @@ F_080E7A70:
     lsr	r0, r0, #28
     add	r0, r0, r3
     ldrh	r0, [r0, #0]
-    bl	F_080E7640
+    bl	DrawDebugCategory
 .L_skip_47:
     ldr	r1, =SysState
     movs	r0, #164
@@ -817,7 +817,7 @@ F_080E7A70:
     lsr	r0, r0, #28
     add	r0, r0, r3
     ldrh	r0, [r0, #0]
-    bl	F_080E7640
+    bl	DrawDebugCategory
 .L_skip_26:
     ldr	r4, =SysState
     movs	r2, #164

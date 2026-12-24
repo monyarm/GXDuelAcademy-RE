@@ -15,6 +15,6 @@ s32 F_080E945C(void) {
     bytes = (u8 *)state;
     bytes[514] |= 2;
     StopMusic();
-    F_080CD23C();
+    ClearDayEvent();
     return 1;
 }

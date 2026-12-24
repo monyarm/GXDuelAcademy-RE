@@ -11,7 +11,7 @@ void DrawTextClipped(u16 x, u16 y, u16 color, const u8 *text) {
         if (IS_ASCII(text)) raw = *text;
         else raw = text[0] << 8 | text[1];
         code = raw;
-        width = IS_ASCII(text) ? F_080DE6B8() : GetSjisGlyphWidth();
+        width = IS_ASCII(text) ? GetCharacterWidth() : GetSjisGlyphWidth();
         if (left + width > TextState.wrap_width) return;
         if (IS_ASCII(text)) {
             DrawAsciiGlyph(*text, left, top, color);

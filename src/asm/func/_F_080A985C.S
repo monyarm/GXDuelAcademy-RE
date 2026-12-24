@@ -190,7 +190,7 @@ F_080A985C:
     bl	F_080A84E8
     cmp	r0, #0
     beq	.L_skip_9
-    bl	F_080A84EC
+    bl	ShowUnsuitableNameBox
     b	.L_skip_7
 .L_skip_9:
     movs	r0, #1

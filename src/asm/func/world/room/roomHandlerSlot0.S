@@ -19,7 +19,7 @@ RoomHandlerSlot0:
     bl	ResetBgAffine
     bl	BgResetOffsets
     bl	FadeScreenToBlack
-    bl	F_080A4C30
+    bl	InitExamDisplay
     ldr	r1, =0x00000544
     add	r0, r6, r1
     ldrb	r0, [r0, #0]
@@ -31,7 +31,7 @@ RoomHandlerSlot0:
     add	r0, r5, r2
     ldr	r1, [r0, #0]
     str	r1, [r6, #4]
-    ldr	r1, =F_080A7D20+1
+    ldr	r1, =ExamVBlank+1
     str	r1, [r0, #0]
 .L_skip:
     ldr	r0, =0x00000545

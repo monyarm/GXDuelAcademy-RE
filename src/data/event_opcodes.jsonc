@@ -98,7 +98,7 @@
     "39": {"name": "skill_exam", "note": "the puzzle duel of the morning exam (GetTimedDuelTier, deck pools)"},
     "40": {"name": "switch_dorm", "params": ["script", "script", "script"], "note": "goto by the player's dorm (0x2004CE8 bits 0-1)"},
     "41": {"name": "exam_topic", "params": ["int"], "note": "0: choice = new value 0..6 (first rolls from a counter, then random), stored at 0x2005B06; 1: choice = the stored value"},
-    "42": {"name": "edit_deck", "note": "the deck editor (F_080B0234), after \"Is your Deck ready?\" - no"},
+    "42": {"name": "edit_deck", "note": "the deck editor (OpenDeckEditor), after \"Is your Deck ready?\" - no"},
     "43": {"name": "music", "params": ["music"], "note": "bits 8-15 (options) are never used"},
     "44": {"name": "stop_music"},
     "45": {"name": "tutorial", "note": "the list of duel tutorials (InitPuzzleScreen)"},

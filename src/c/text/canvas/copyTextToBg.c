@@ -4,7 +4,7 @@
 
 void DrawTextMaskOnTiles(void *dst, u32 background);
 
-void F_080E1C9C(void *dst, const void *src, u32 size);
+void CopyWords64(void *dst, const void *src, u32 size);
 
 /* to tiles that follow each other */
 void CopyTextToBg(u16 *dst, u16 background) {
@@ -19,7 +19,7 @@ void CopyTextToBg(u16 *dst, u16 background) {
         u8 *pixels = TextState.pixels + tile * 64;
 
         if (TextState.pixels_4bpp) {
-            F_080E1C9C(dst, pixels, 32);
+            CopyWords64(dst, pixels, 32);
             dst += 16;
             continue;
         }

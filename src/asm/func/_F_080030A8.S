@@ -129,7 +129,7 @@ F_080030A8:
     ldr	r0, [r0, #0]
     str	r0, [r5, #4]
     str	r2, [sp, #4]
-    bl	F_080DE6B8
+    bl	GetCharacterWidth
     mov	r1, sl
     add	r1, #1
     add	r1, r1, r0
@@ -302,7 +302,7 @@ F_080030A8:
     movs	r3, #2
     mov	r9, r3
 .L_jp_18:
-    bl	F_080DE6B8
+    bl	GetCharacterWidth
     add	r4, r0, #0
     add	r4, #1
     add	r0, r5, #0
@@ -560,7 +560,7 @@ F_080030A8:
     add	r0, r0, r6
     ldr	r0, [r0, #0]
     str	r0, [r3, #4]
-    bl	F_080DE6B8
+    bl	GetCharacterWidth
     mov	r1, r8
     add	r1, #1
     add	r1, r1, r0
@@ -783,7 +783,7 @@ F_080030A8:
     movs	r1, #2
     mov	sl, r1
 .L_skip_20:
-    bl	F_080DE6B8
+    bl	GetCharacterWidth
     add	r4, r0, #0
     add	r4, #1
     add	r0, r5, #0

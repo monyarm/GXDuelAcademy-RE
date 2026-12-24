@@ -8,9 +8,9 @@ void ClearScreenFade(void);
 s32 FadeOut(s32 speed);
 s32 FadeIn(s32 speed);
 void RoomCleanupForMenu(u32);
-void F_080DB820(void);
+void ClearEndingScreen(void);
 u16 RunEnding(void);
-void F_0809BF5C(void);
+void ClearRoomNpcs(void);
 void F_0809BF84(void);
 s32 RoomMenuTransitionUpdate(u32, u32);
 void FadeScreenToBlack(void);
@@ -35,12 +35,12 @@ s32 EventIntro(const u16 *args) {
             RoomState.step++;
             break;
         case 1:
-            F_080DB820();
+            ClearEndingScreen();
             RoomState.step++;
             break;
         case 2:
             if (RunEnding() != 1) break;
-            F_0809BF5C();
+            ClearRoomNpcs();
             F_0809BF84();
             RoomState.step++;
             break;

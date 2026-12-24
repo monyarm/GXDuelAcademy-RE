@@ -2,11 +2,11 @@
 #include "game/steps.h"
 #include "strings/system_string.h"
 
-u16 F_080C43D0(void);
-u16 F_080C43F4(void);
+u16 InitPdaDuelRecord(void);
+u16 FadeInPdaDuelRecord(void);
 u16 F_080C4444(void);
-u16 F_080C4454(void);
-u16 F_080C4494(void);
+u16 FadeOutPdaDuelRecord(void);
+u16 ClosePdaDuelRecord(void);
 
 /* by enum Period */
 const char *const period_icons[] = {
@@ -28,5 +28,5 @@ const char *const pda_setting_names[] = {
 
 /* F_080C4558 */
 const StepFunc D_097F33B0[] = {
-    F_080C43D0, F_080C43F4, F_080C4444, F_080C4454, F_080C4494, NULL,
+    InitPdaDuelRecord, FadeInPdaDuelRecord, F_080C4444, FadeOutPdaDuelRecord, ClosePdaDuelRecord, NULL,
 };

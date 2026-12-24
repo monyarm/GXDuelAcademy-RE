@@ -15,7 +15,7 @@ extern const u16 lesson_topic_values[];
 u16 FadeOutPuzzleScreen(void);
 u16 FadeInPuzzleScreen(void);
 void F_080BB444(u32 question);
-u16 F_080BB568(void);
+u16 RunDeckEditStepsByIndex(void);
 void StartDuel(u32 kind, u32 duel);
 void UpdatePuzzleUnlocks(void);
 u16 CountPuzzleLevels(void);
@@ -32,7 +32,7 @@ void RunChosenPuzzle(void) {
 
                 if (PUZZLE_LEVEL == 1) {
                     F_080BB444(topic);
-                    TimedDuelScreen.run = F_080BB568;
+                    TimedDuelScreen.run = RunDeckEditStepsByIndex;
                 } else {
                     StartDuel(4, topic);
                     TimedDuelScreen.run = SysState.run_duel;

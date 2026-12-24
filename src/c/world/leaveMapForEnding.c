@@ -8,7 +8,7 @@
 
 s32 FadeOut(s32 speed);
 void BgResetOffsets(void);
-void F_080DB820(void);
+void ClearEndingScreen(void);
 s32 RunEnding(void);
 
 /* then starts the map screen again */
@@ -21,7 +21,7 @@ u16 LeaveMapForEnding(void) {
             SysState.step_2++;
             break;
         case 1:
-            F_080DB820();
+            ClearEndingScreen();
             SysState.step_2++;
             break;
         case 2:

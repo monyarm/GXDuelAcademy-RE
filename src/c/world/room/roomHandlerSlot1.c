@@ -6,7 +6,7 @@ s32 RoomHandlerSlot1(void) {
     s32 w0;
     w0 = 238 << 1;
     v0 = (u16 *)*(s32 *)((u32)&SysState + w0);
-    F_080A52D4();
+    LoadExamBackground();
     F_080A4CE4();
     F_080A562C();
     F_08001958(0);

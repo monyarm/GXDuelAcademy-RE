@@ -9,7 +9,7 @@ extern const u8 ui_pda_dp_digits_pal_slifer[];
 void SetTextCanvas(void *canvas);
 void ClearSprites(void *sprites);
 void BgResetOffsets(void);
-void F_080E27CC(void);
+void LoadDebugFont(void);
 void LoadPdaBackgrounds(void);
 void LoadPdaIcons(void);
 void ShowPdaScreen(void);
@@ -22,7 +22,7 @@ void LoadPdaScreen(void) {
     REG_DISPCNT = 0;
     FastClearMemory(&VRAM, 0x10000);
     BgResetOffsets();
-    F_080E27CC();
+    LoadDebugFont();
     ((u16 *)&PLTT)[8] = 0;
     REG_BG2CNT = 0x106;
     REG_BG1CNT = 0x209;

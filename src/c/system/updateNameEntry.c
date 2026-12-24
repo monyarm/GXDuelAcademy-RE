@@ -5,7 +5,7 @@
 
 void F_080AA26C(void);
 u16 RunTextBox(u32 close);
-void F_080A8530(void);
+void ShowReturnUnchangedBox(void);
 void DeleteLetter(void);
 u16 F_080A8B7C(void);
 u16 F_080A9048(void);
@@ -34,7 +34,7 @@ u32 UpdateNameEntry(void) {
                 PlaySfx(3);
             } else {
                 NAME_ENTRY_SCREEN->unk_0_1 = 1;
-                F_080A8530();
+                ShowReturnUnchangedBox();
                 PlaySfx(2);
             }
         } else {

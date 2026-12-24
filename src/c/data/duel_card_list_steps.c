@@ -1,17 +1,17 @@
 #include "global.h"
 #include "game/steps.h"
 
-u16 F_080B056C(void);
+u16 FadeInCardList(void);
 u16 F_08087780(void);
-u16 F_080B06CC(void);
-u16 F_080B06F4(void);
+u16 FadeOutCardList(void);
+u16 CloseCardList(void);
 
 /* x of the digits of the turn timer (F_080861E8): M:SS, one pair per digit group */
 const u16 turn_timer_x[] = {210, 217, 222, 229, 234, 0};
 
 /* RunDuelCardList, which sets the list up as step 0 */
 const StepFunc duel_card_list_steps[] = {
-    NULL, F_080B056C, F_08087780, F_080B06CC, F_080B06F4, NULL,
+    NULL, FadeInCardList, F_08087780, FadeOutCardList, CloseCardList, NULL,
 };
 
 /* by a phase of _F_08092210; meaning not traced */

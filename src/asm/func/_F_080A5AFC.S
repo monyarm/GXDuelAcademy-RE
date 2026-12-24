@@ -186,7 +186,7 @@ F_080A5AFC:
 .L_skip_11:
     sub	r0, r3, #1
     str	r0, [r1, #0]
-    bl	F_080DE6B8
+    bl	GetCharacterWidth
     sub	r0, r5, r0
     mov	r2, r9
     strh	r0, [r2, #0]

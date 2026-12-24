@@ -8,8 +8,8 @@
 
 void F_080C6EF8(void);
 s32 FadeOut(u32 speed);
-s32 F_080B0314(s32 a);
-s32 F_080B07A4(void);
+s32 OpenUnusedTrunkList(s32 a);
+s32 RunTrunkListSteps(void);
 u16 F_080ABAB0(void);
 
 /* 1 to leave it */
@@ -48,10 +48,10 @@ s32 RunTradeCardPage(void) {
             if (FadeOut(SAVE_ANIMATION_SPEED + 1)) CardTrade.substep++;
             return 0;
         case 2:
-            if (F_080B0314(0)) CardTrade.substep++;
+            if (OpenUnusedTrunkList(0)) CardTrade.substep++;
             return 0;
         case 3:
-            if (F_080B07A4()) {
+            if (RunTrunkListSteps()) {
                 if (F_080ABAB0()) CardTrade.card = F_080ABAB0();
                 CardTrade.step = 0;
                 CardTrade.substep = 0;

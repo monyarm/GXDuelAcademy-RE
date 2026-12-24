@@ -116,7 +116,7 @@ EventAsk:
     lsr	r0, r0, #16
     cmp	r0, #1
     bne	.L_skip_5
-    bl	F_080A157C
+    bl	StartOpenMiddleWindow
     b	.L_skip_6
 .L_case_5:
     bl	OpenMiddleWindow
@@ -148,7 +148,7 @@ EventAsk:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_5
-    bl	F_080A1674
+    bl	StartCloseMiddleWindow
 .L_skip_8:
     ldrh	r0, [r4, #40]
     add	r0, #1

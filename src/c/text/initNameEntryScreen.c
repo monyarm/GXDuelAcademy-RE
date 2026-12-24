@@ -7,7 +7,7 @@ extern u8 NameEntryCanvas[], UnkRam_0202B120[];
 void *SetTextCanvas(void *pixels);
 void BgResetOffsets(void);
 void FadeScreenToBlack(void);
-void F_080E27CC(void);
+void LoadDebugFont(void);
 void ClearSprites(void *map);
 void DrawEnglishKeyboard(void);
 void F_080A9D9C(void);
@@ -21,7 +21,7 @@ void InitNameEntryScreen(void) {
     FadeScreenToBlack();
     SetTextCanvas(NameEntryCanvas);
     ClearSprites(UnkRam_0202B120);
-    F_080E27CC();
+    LoadDebugFont();
     REG_DISPCNT = 0;
     SysState.unk_174 = 1;
     REG_BG0CNT = 7;

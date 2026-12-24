@@ -7,7 +7,7 @@
 
 extern u8 UnkRam_0202B0D0[];
 void ResetBgAffine(void);
-void F_080E27CC(void);
+void LoadDebugFont(void);
 void BgResetOffsets(void);
 void ClearScreenFade(void);
 void *SetTextCanvas(void *pixels);
@@ -25,7 +25,7 @@ u32 StartLanguageSelect(void) {
             break;
         case 1:
             ResetBgAffine();
-            F_080E27CC();
+            LoadDebugFont();
             BgResetOffsets();
             ClearScreenFade();
             SetTextCanvas(UnkRam_0202B0D0);

@@ -2,7 +2,7 @@
 #include "game/action.h"
 #include "structs/DuelField.h"
 
-void F_080E6DE0(void);
+void ForgetCurrentMusic(void);
 
 void ActionStartDuel(void) {
     switch (ActionQueue.step) {
@@ -12,7 +12,7 @@ void ActionStartDuel(void) {
             break;
         default:
             DUEL_FIELD->select.unk_1E_0 = 1;
-            F_080E6DE0();
+            ForgetCurrentMusic();
             ActionQueue.running = 0;
             break;
     }

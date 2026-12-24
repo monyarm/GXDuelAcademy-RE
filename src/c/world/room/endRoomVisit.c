@@ -5,7 +5,7 @@
 #include "structs/SaveData.h"
 #include "structs/SysState.h"
 
-u16 F_0809E280(u32 opcode, const u16 *args);
+u16 RunEventCommand(u32 opcode, const u16 *args);
 void ResetRoomWindows2(void);
 void F_0809E2D8(void);
 void FadeOutMusic(void);
@@ -16,7 +16,7 @@ s32 EndRoomVisit(void) {
 
     args[0] = RoomState.unk_146;
     args[1] = 0;
-    if (F_0809E280(5, args) == 1) {
+    if (RunEventCommand(5, args) == 1) {
         ResetRoomWindows2();
         if (RoomState.mail_event) {
             SysState.mail_waiting = 1;

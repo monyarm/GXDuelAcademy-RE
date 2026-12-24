@@ -42,7 +42,7 @@ F_0809EA88:
     lsl	r4, r4, #1
     add	r0, r4, #0
     movs	r1, #14
-    bl	F_0809C760
+    bl	LoadMailIcon
     movs	r0, #4
     movs	r1, #28
     add	r2, r4, #0
@@ -182,7 +182,7 @@ F_0809EA88:
     movs	r0, #226
     lsl	r0, r0, #1
     movs	r1, #15
-    bl	F_0809C79C
+    bl	DrawYouHaveMail
     add	r0, r5, #0
     add	r0, #40
     ldr	r1, =0x001C00F0

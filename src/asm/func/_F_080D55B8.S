@@ -31,7 +31,7 @@ F_080D55B8:
     bl	SetTextCanvas
     ldr	r0, =ScreenWork + 0x20
     bl	ClearSprites
-    bl	F_080B8B14
+    bl	LoadCardListTextColors
     bl	F_080D474C
     bl	F_080D47C8
     movs	r0, #128

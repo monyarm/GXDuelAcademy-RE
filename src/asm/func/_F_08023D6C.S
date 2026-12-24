@@ -884,7 +884,7 @@ F_08023D6C:
     add	r4, r4, r6
     mov	r8, r4
     add	r0, r8
-    bl	IsNoCounterCard
+    bl	ResolvesOnOtherGba
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_41

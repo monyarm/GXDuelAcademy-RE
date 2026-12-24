@@ -1,7 +1,0 @@
-#include "global.h"
-
-extern u32 related_cards_ritual_monsters;
-
-s32 F_080B5C34(u16 a0) {
-    return FindRelatedCards(&related_cards_ritual_monsters, 21, a0);
-}

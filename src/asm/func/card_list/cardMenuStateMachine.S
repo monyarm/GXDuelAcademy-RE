@@ -140,7 +140,7 @@ CardMenuStateMachine:
     movs	r0, #0
     b	.L_return
 .L_skip_9:
-    bl	F_080B056C
+    bl	FadeInCardList
     b	.L_skip_10
 .L_case_2:
     bl	F_080B88E8
@@ -677,7 +677,7 @@ CardMenuStateMachine:
 .L_case_38:
     add	r0, r6, #0
     add	r1, r2, #0
-    bl	F_080BA698
+    bl	StartTutorial
     b	.L_skip_7
 .L_case_39:
     add	r0, r4, #0

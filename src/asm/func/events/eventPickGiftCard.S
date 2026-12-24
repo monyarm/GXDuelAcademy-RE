@@ -101,14 +101,14 @@ EventPickGiftCard:
     movs	r1, #15
     movs	r2, #4
     movs	r3, #5
-    bl	F_080B03B8
+    bl	OpenFilteredTrunkList
     cmp	r0, #1
     beq	.L_skip_8
     b	.L_skip_6
 .L_skip_8:
     b	.L_skip_5
 .L_case_5:
-    bl	F_080B07A4
+    bl	RunTrunkListSteps
     cmp	r0, #1
     beq	.L_skip_9
     b	.L_skip_6

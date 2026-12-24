@@ -8,7 +8,7 @@
 
 void SortOpenedCards(void);
 void F_080D2914(void);
-s32 F_080D2550(void);
+s32 CountPacksToOpen(void);
 u32 GetNextPackInBasket(u16 pack);
 void ListOpenedCards(void);
 void F_080D55B8(void);
@@ -22,7 +22,7 @@ s32 InitOpenedCardList(void) {
     SysState.vblank_callback = NULL;
     SortOpenedCards();
     F_080D2914();
-    if (F_080D2550() <= 1) PackOpening.unk_17A4_0 = 1;
+    if (CountPacksToOpen() <= 1) PackOpening.unk_17A4_0 = 1;
     PackOpening.pack = GetNextPackInBasket(PACK_COUNT - 1);
     ListOpenedCards();
     CardListScreen.draw_entry = DrawPackCardName;

@@ -2,7 +2,7 @@
 #include "game/pda.h"
 
 s32 DrawPdaLinkEntries(void);
-void F_080C86CC(void);
+void ClearCardTrade(void);
 s32 RunCardTrade(void);
 void LoadPdaScreen(void);
 s32 F_080C672C(void);
@@ -15,7 +15,7 @@ s32 RunPdaCardTrade(void) {
             if (DrawPdaLinkEntries()) PdaScreen.link_duel_step = 1;
             break;
         case 1:
-            F_080C86CC();
+            ClearCardTrade();
             PdaScreen.link_duel_step = 3;
             break;
         case 3:

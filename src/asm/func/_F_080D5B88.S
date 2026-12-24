@@ -15,7 +15,7 @@ F_080D5B88:
     ble	.L_loop
     add	r0, r2, #0
     movs	r1, #0
-    bl	F_080DD87C
+    bl	FindCardByPassword
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     cmp	r4, #0

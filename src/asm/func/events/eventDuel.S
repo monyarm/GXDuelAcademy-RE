@@ -262,7 +262,7 @@ EventDuel:
     strh	r0, [r7, #16]
     b	.L_skip_15
 .L_case_3:
-    bl	F_0809BF5C
+    bl	ClearRoomNpcs
     bl	F_0809BF84
     b	.L_skip_17
 .L_case_4:

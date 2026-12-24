@@ -33,7 +33,7 @@ F_080C0D10:
     ldrb	r3, [r0, #0]
     and	r1, r3
     strb	r1, [r0, #0]
-    bl	F_080C0A30
+    bl	FadeOutDuelCardList
     cmp	r0, #0
     bne	.L_skip_6
     b	.L_return
@@ -99,7 +99,7 @@ F_080C0D10:
     orr	r0, r1
     strb	r0, [r7, #3]
     movs	r0, #0
-    bl	F_080B0234
+    bl	OpenDeckEditor
     ldr	r0, =0xFFFFF00F
     ldrh	r3, [r7, #4]
     and	r0, r3
@@ -110,7 +110,7 @@ F_080C0D10:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    bl	F_080B0744
+    bl	RunDeckEditorSteps
     cmp	r0, #0
     bne	.L_skip_7
     b	.L_return
@@ -122,7 +122,7 @@ F_080C0D10:
     movs	r2, #64
     orr	r0, r2
     strh	r0, [r7, #4]
-    bl	F_080B06F4
+    bl	CloseCardList
     ldr	r1, =0x0000E19C
     ldr	r0, =CardListData
     bl	FastClearMemory
@@ -252,7 +252,7 @@ F_080C0D10:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    bl	F_080C0974
+    bl	FadeInDuelCardList
     cmp	r0, #0
     beq	.L_skip_8
     movs	r0, #5

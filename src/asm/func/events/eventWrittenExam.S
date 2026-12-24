@@ -39,7 +39,7 @@ EventWrittenExam:
     movs	r0, #168
     lsl	r0, r0, #1
     add	r1, r5, r0
-    ldr	r0, =F_080A7D20+1
+    ldr	r0, =ExamVBlank+1
     str	r0, [r1, #0]
     ldr	r2, =0x00000544
     add	r1, r6, r2

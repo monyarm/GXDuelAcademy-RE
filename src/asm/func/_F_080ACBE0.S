@@ -153,7 +153,7 @@ F_080ACBE0:
     movs	r1, #6
     orr	r0, r1
     strb	r0, [r2, #0]
-    bl	F_080AC5B4
+    bl	DrawDeckListRows
     bl	F_080AC288
     ldrb	r0, [r4, #0]
     add	r0, #1

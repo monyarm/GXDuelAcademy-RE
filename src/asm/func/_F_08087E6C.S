@@ -150,7 +150,7 @@ F_08087E6C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
-    bl	F_080B056C
+    bl	FadeInCardList
     b	.L_skip_10
 .L_case_2:
     bl	F_080B88E8
@@ -668,7 +668,7 @@ F_08087E6C:
 .L_case_24:
     movs	r0, #2
     add	r1, r2, #0
-    bl	F_080BA698
+    bl	StartTutorial
     b	.L_case_5
 .L_case_25:
     add	r0, r5, #0

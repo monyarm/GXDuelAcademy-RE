@@ -131,7 +131,7 @@ RoomMenuInputHandler:
 .L_skip_5:
     cmp	r5, #0
     beq	.L_skip_4
-    bl	F_0809E254
+    bl	ResetEventCommand
     ldr	r0, =SysState
     movs	r3, #249
     lsl	r3, r3, #1
