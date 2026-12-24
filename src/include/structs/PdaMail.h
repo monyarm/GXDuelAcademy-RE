@@ -12,9 +12,9 @@ struct NewMail
 /* a mail of the PDA (src/data/pda_mails.json) */
 struct PdaMail
 {
-    u16 character; /* it is about; 36: nobody */
-    u16 kind;
-    u16 value;
+    u16 character;  /* who tells it; CHARACTER_EVERYONE: nobody */
+    u16 expression; /* enum Expression: their portrait */
+    u16 room;       /* where they tell it */
     u16 unk_6;
     const char *text;
 };

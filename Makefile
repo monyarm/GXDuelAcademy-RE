@@ -868,6 +868,7 @@ C_S_FILES += $(GENERATED_ASM_DIR)/c/debug_font.s $(GENERATED_ASM_DIR)/c/stat_fon
 
 # Generated data C sources whose names differ from their stamp.
 $(GENERATED_ASM_DIR)/c_src/help_texts_table.c: $(STAMP_DIR)/format_help_texts.stamp
+$(GENERATED_ASM_DIR)/include/mail_rules.h: $(STAMP_DIR)/format_pda_mails.stamp
 $(GENERATED_ASM_DIR)/c_src/calendar_tables.c $(GENERATED_ASM_DIR)/include/yearly_events.h: $(STAMP_DIR)/format_calendar.stamp
 $(GENERATED_ASM_DIR)/c_src/credits_tables.c: $(STAMP_DIR)/format_credits.stamp
 $(GENERATED_ASM_DIR)/c_src/demo_duels_tables.c: $(STAMP_DIR)/format_demo_duels.stamp

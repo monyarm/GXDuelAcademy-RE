@@ -42,6 +42,8 @@
       "9": "wins_against_jaden",        // EventDuel; with 10-12, Banner's real duel (610, GetBannerEvent)
       "10": "wins_against_syrus",
       "11": "wins_against_chumley",
+      "7": "gerard_arrived",            // 30 days from his arrival (PlanWeekEvents)
+      "8": "blair_1_arrived",           // 30 days from his arrival; then his secret comes out (597)
       "12": "wins_against_banner",
       "15": "wins_against_chazz",       // EventDuel; above 9, or 16 above 1: the duel for the dorms (635)
       "16": "ambush_wins_against_chazz",

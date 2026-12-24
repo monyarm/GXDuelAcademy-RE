@@ -20,7 +20,7 @@ Function names : 2581/3815 (67.654%) named, rest F_<ADDR>
 RAM names      : 83/150 (55.333%) named, rest UnkRam_<ADDR>
 Struct fields  : 868/2030 (42.759%) named, rest unk_<off>
 C arguments    : 2509/3095 (81.066%) named, rest a<N>/arg<N>
-C locals       : 3560/3846 (92.564%) named, rest v<N>/p<N>/temp_/var_
+C locals       : 3557/3843 (92.558%) named, rest v<N>/p<N>/temp_/var_
 ```
 <!-- coverage:end -->
 

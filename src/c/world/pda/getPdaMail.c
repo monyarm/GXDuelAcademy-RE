@@ -2,8 +2,8 @@
 #include "characters.h"
 #include "structs/PdaMail.h"
 
-/* what a PDA mail is about; the sender of number 36 is nobody and leaves the values as they are */
-void GetPdaMail(u16 mail, u16 *character, u16 *kind, u16 *number, u16 *value) {
+/* who tells a mail, with which face and where; nobody leaves the values as they are */
+void GetPdaMail(u16 mail, u16 *character, u16 *expression, u16 *number, u16 *room) {
     if (mail < 50) {
         switch (mail) {
             case 0:
@@ -12,10 +12,10 @@ void GetPdaMail(u16 mail, u16 *character, u16 *kind, u16 *number, u16 *value) {
             case 2:
                 *number = mail;
         }
-        if (pda_mails[mail].character != 36) {
+        if (pda_mails[mail].character != CHARACTER_EVERYONE) {
             *character = pda_mails[mail].character;
-            *value = pda_mails[mail].value;
-            *kind = pda_mails[mail].kind;
+            *room = pda_mails[mail].room;
+            *expression = pda_mails[mail].expression;
         }
     }
 }

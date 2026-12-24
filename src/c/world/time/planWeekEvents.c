@@ -72,12 +72,12 @@ s32 PlanWeekEvents(void) {
         !SaveData.characters[CHARACTER_BLAIR_1].present && !SaveData.characters[CHARACTER_BLAIR].present &&
         SaveData.player.dorm == DORM_SLIFER) {
         SaveData.characters[CHARACTER_BLAIR_1].present = 1;
-        SetCounter(8, 30, 1, 1);
+        SetCounter(COUNTER_BLAIR_1_ARRIVED, 30, 1, 1);
     }
     if (SaveData.counters[COUNTER_DAYS_IN_SLIFER].count > 119u &&
         !SaveData.characters[CHARACTER_GERARD].present && SaveData.player.dorm == DORM_SLIFER) {
         SaveData.characters[CHARACTER_GERARD].present = 1;
-        SetCounter(7, 30, 1, 1);
+        SetCounter(COUNTER_GERARD_ARRIVED, 30, 1, 1);
     }
     if (SaveData.player.rank <= 2u && GetFlag(FLAG_BEAT_OBELISK_QUEENS) == 1) {
         if (!SaveData.characters[CHARACTER_JASMINE].present) {

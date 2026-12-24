@@ -1097,6 +1097,22 @@ class TestRelatedCards(unittest.TestCase):
         self.assertEqual(b''.join(r for _, recs in tables for r in recs), rom.read(card_tables.RELATED, size))
 
 
+class MailRuleTest(unittest.TestCase):
+    def test_rules(self):
+        from format_pda_mails import rules
+        mail = {'character': 'zane', 'room': 'harbor_harbor'}
+        months = ['January', 'February']
+        body = lambda arrives: ' '.join(rules([mail | {'arrives': arrives}], months).split('MAIL_RULES')[-1].replace('\\\n', '').split())
+        self.assertEqual(body({'when': {'flag': 'a', 'met': ['jaden', 'syrus']}, 'only_if': {'rank_above': 3}, 'once': 'b'}),
+                         'if (event == 0 && GetFlag(FLAG_A) == 1 && SaveData.characters[CHARACTER_JADEN].met && '
+                         'SaveData.characters[CHARACTER_SYRUS].met && !GetFlag(FLAG_B)) { if (rank > 3) { event = 1; '
+                         'TELL(0, CHARACTER_ZANE, ROOM_HARBOR_HARBOR); } SetFlag(FLAG_B); } #endif')
+        window = body({'only_if': {'between': ['February', 3, 9]}, 'once': 'b', 'event': 'festival'})
+        self.assertIn('if (date.month == 2 && date.day >= 3 && date.day <= 9) { event = EVENT_FESTIVAL;', window)
+        self.assertIn('SetFlag(FLAG_B); } }', window)
+        self.assertRaises(KeyError, body, {'when': {'moon': 'full'}, 'once': 'b'})
+
+
 class PackConditionTest(unittest.TestCase):
     def test_new_pack_days(self):
         import format_enums
