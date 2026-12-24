@@ -1,7 +1,7 @@
 #ifndef MAP_CURSOR_H
 #define MAP_CURSOR_H
 
-#include "structs/Unk1DC.h"
+#include "structs/Sprite.h"
 
 /* the island map's cursor */
 struct MapCursor

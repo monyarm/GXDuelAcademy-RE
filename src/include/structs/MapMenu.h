@@ -2,7 +2,7 @@
 #define MAP_MENU_H
 
 #include "global.h"
-#include "structs/Unk1DC.h"
+#include "structs/Sprite.h"
 
 /* an entry of the island map's menu, made of 4 sprites */
 struct MapMenuEntry

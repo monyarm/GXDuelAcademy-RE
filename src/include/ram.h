@@ -82,7 +82,7 @@
 #include "structs/Tutorial.h"
 #include "structs/Unk19EE0.h"
 #include "structs/Dialogue.h"
-#include "structs/Unk1DC.h"
+#include "structs/ExamScreen.h"
 #include "structs/Sprite.h"
 
 #endif

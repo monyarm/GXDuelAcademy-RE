@@ -2,13 +2,13 @@
 #include "structs/TextState.h"
 #include "game/gfx.h"
 #include "structs/SysState.h"
-#include "structs/Unk1DC.h"
+#include "structs/ExamScreen.h"
 extern const u8 *const exam_ui_tiles_table[];
 extern const u16 *const exam_ui_palettes_table[];
 void CopyData(void *dst, const void *src, u32 size);
 
 void CreateExamPicture(u32 which) {
-    struct Unk1DC *screen = SysState.unk_1DC;
+    struct ExamScreen *screen = SysState.exam_screen;
     u32 i;
 
     LoadTiles2D((u8 *)&OBJ_VRAM + 0x2E80, exam_ui_tiles_table[which + 10], 12, 4);

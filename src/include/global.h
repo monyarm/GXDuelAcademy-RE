@@ -23,6 +23,11 @@ typedef signed int s32;
 #define BIT(x, n)              (MASK_BIT(n) & (x))
 #define FIELD(x, start, width) ((((MASK_BIT(width) - 1) << (start)) & (x)) >> (start))
 
+/* two values in one halfword, where the original does not use bitfields */
+#define LOW_BYTE(halfword)  ((u8)(halfword))
+#define HIGH_BYTE(halfword) ((halfword) >> 8)
+#define HALFWORD(low, high) ((u8)(low) | (u8)(high) << 8)
+
 /* STATIC_ASSERT(condition, name): stops the compiler with "size of array `name' is negative" when the
    condition does not hold; emits nothing.  ASSERT_SIZE(ShopState, 0x2BF8): the size of struct ShopState. */
 #define STATIC_ASSERT(condition, name) typedef char name[(condition) ? 1 : -1]

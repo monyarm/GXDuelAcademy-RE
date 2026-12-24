@@ -5,7 +5,7 @@ CalculatePlayerRank:
     mov	r7, r9
     mov	r6, r8
     push	{r6, r7}
-    bl	GetTimedDuelClearCount
+    bl	CountRightExamQuestions
     add	r7, r0, #0
     bl	GetWrittenExamHighScore
     mov	r8, r0

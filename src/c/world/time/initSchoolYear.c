@@ -63,9 +63,9 @@ void InitSchoolYear(void) {
     SaveData.days[0].day = 0xFFFF; /* not used; sorts before all */
     for (i = 0; i < 12; i++) SaveData.flags[i] = 0;
     for (i = 0; i < 201; i++) {
-        SaveData.unk_5B20[i].open = 0;
-        SaveData.unk_5B20[i].won = 0;
-        SaveData.unk_5B20[i].unk_0_2 = 0;
+        SaveData.exam_questions[i].asked = 0;
+        SaveData.exam_questions[i].right = 0;
+        SaveData.exam_questions[i].picked = 0;
     }
     for (i = 0; i < 40; i++) {
         SaveData.counters[i].running = 0;

@@ -2,7 +2,7 @@
 #include "structs/MapMenu.h"
 #include "structs/SysState.h"
 #include "structs/TextState.h"
-#include "structs/Unk1DC.h"
+#include "structs/ExamScreen.h"
 #include "game/gfx.h"
 #include "game/text.h"
 
@@ -12,7 +12,7 @@ extern const void *const exam_ui_palettes_table[];
 
 /* loads the answers to choose from and the arrows beside them */
 void LoadExamChoices(void) {
-    struct Unk1DC *screen = SysState.unk_1DC;
+    struct ExamScreen *screen = SysState.exam_screen;
     u8 *map = (u8 *)&VRAM + 0x4040;
     u32 i;
 

@@ -35,7 +35,7 @@ EventWrittenExam:
     strh	r4, [r5, #18]
     add	r0, r6, #0
     movs	r3, #10
-    bl	InteractionStateAllocInit
+    bl	InitExamScreen
     movs	r0, #168
     lsl	r0, r0, #1
     add	r1, r5, r0
@@ -116,7 +116,7 @@ EventWrittenExam:
 .L_case_2:
     movs	r0, #0
     strh	r0, [r5, #18]
-    bl	DispatchRoomMenuHandler
+    bl	RunExamSteps
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_6

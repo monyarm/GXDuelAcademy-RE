@@ -18,7 +18,7 @@ void DrawPdaDuelRecord(void) {
     else DrawRecordNumber(PdaScreen.cards_collected, 72, y, 1);
     AddOamEntry(72 | y << 16, OBJ_16x16, OBJ_TILE(0x354, 0, 14));
     y += 26;
-    if (PdaScreen.timed_duels_cleared > 999) DrawRecordNumber(100, 72, y, 0);
-    else DrawRecordNumber(PdaScreen.timed_duels_cleared, 72, y, 1);
+    if (PdaScreen.exam_questions_right > 999) DrawRecordNumber(100, 72, y, 0);
+    else DrawRecordNumber(PdaScreen.exam_questions_right, 72, y, 1);
     AddOamEntry(72 | y << 16, OBJ_16x16, OBJ_TILE(0x354, 0, 14));
 }

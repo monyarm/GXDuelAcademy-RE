@@ -48,7 +48,7 @@ F_080A5AFC:
     add	r0, #32
     cmp	r1, r0
     ble	.L_skip_4
-    bl	F_080A5D10
+    bl	FreeExamCardText
     movs	r0, #1
     b	.L_skip_5
     .ltorg

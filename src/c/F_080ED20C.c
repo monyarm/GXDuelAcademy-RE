@@ -1,5 +1,5 @@
 #include "global.h"
-#include "structs/Unk1DC.h"
+#include "structs/Sprite.h"
 
 extern struct
 {

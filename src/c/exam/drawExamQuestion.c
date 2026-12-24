@@ -2,14 +2,14 @@
 #include "game/text.h"
 #include "structs/SysState.h"
 #include "structs/TextState.h"
-#include "structs/Unk1DC.h"
+#include "structs/ExamScreen.h"
 
 void CopyTextToBg(void *dst, u16 background);
 
 /* without its format codes (@ and a digit), with a shadow */
 void DrawExamQuestion(void) {
-    struct Unk1DC *screen = SysState.unk_1DC;
-    const u8 *src = (u8 *)screen->unk_58;
+    struct ExamScreen *screen = SysState.exam_screen;
+    const u8 *src = (u8 *)screen->question_text;
     u8 *text = TextState.pixels + 0xFDFE;
     u8 *dst = text;
     s32 shadow = 1;
@@ -27,11 +27,11 @@ void DrawExamQuestion(void) {
     if (shadow == 1) {
         DrawText(1, 1, 0x108, text);
         TextState.wrap_width--;
-        DrawText(0, 0, 0x107, screen->unk_58);
+        DrawText(0, 0, 0x107, screen->question_text);
         TextState.wrap_width++;
     } else {
-        DrawText(0, 0, 0x107, screen->unk_58);
+        DrawText(0, 0, 0x107, screen->question_text);
     }
     CopyTextToBg((u8 *)&VRAM + 0x20, 0);
-    screen->unk_4C = TextState.bottom;
+    screen->question_height = TextState.bottom;
 }

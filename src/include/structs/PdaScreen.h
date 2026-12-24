@@ -18,8 +18,8 @@ struct PdaScreen
     u16 wins;
     u16 losses;
     u16 draws;
-    u16 cards_collected;     /* in 0.1% */
-    u16 timed_duels_cleared; /* in 0.1% */
+    u16 cards_collected;      /* in 0.1% */
+    u16 exam_questions_right; /* in 0.1% */
     u8 page_step:4;
     u8 link_duel_step:4;
     u8 unk_11[1];

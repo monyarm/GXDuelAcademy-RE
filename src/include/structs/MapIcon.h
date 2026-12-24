@@ -1,7 +1,7 @@
 #ifndef MAP_ICON_H
 #define MAP_ICON_H
 
-#include "structs/Unk1DC.h"
+#include "structs/Sprite.h"
 
 /* the icons of the characters at a location of the map */
 struct MapIcon

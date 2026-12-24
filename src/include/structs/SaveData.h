@@ -121,6 +121,16 @@ struct SaveTimedDuel
     u8 unk_1[3];
 };
 
+/* a question of the written exam (exam.json) */
+struct SaveExamQuestion
+{
+    u8 asked:1;
+    u8 right:1;  /* was answered right once */
+    u8 picked:1; /* for the exam in progress */
+    u8 unk_0_3:5;
+    u8 unk_1[3];
+};
+
 /* Something that happened on a day. */
 /* SaveData.day_count */
 #define DAY_COUNT_MASK 0x7FFF
@@ -195,10 +205,9 @@ struct SaveData
     struct SaveDay days[384];  /* the latest first, from 1 on */
     u16 day_count;             /* how many of days are used; see DAY_COUNT_MASK */
     u16 unk_5B06;
-    u16 flags[12]; /* the event flags, one bit each (flags.jsonc) */
-    struct SaveTimedDuel
-        unk_5B20[201]; /* won ones are counted (GetTimedDuelClearCount), the first is not used */
-    struct SaveTimedDuel timed_duels[100]; /* by deck pool entry (RunTimedDuelSelect) */
+    u16 flags[12];                               /* the event flags, one bit each (flags.jsonc) */
+    struct SaveExamQuestion exam_questions[201]; /* the first is not used */
+    struct SaveTimedDuel timed_duels[100];       /* by deck pool entry (RunTimedDuelSelect) */
     struct SaveTimedDuel puzzles[68];
     struct SaveCounter counters[40]; /* enum Counter */
     u16 checksum;

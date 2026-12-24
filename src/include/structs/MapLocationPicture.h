@@ -1,7 +1,7 @@
 #ifndef MAP_LOCATION_PICTURE_H
 #define MAP_LOCATION_PICTURE_H
 
-#include "structs/Unk1DC.h"
+#include "structs/Sprite.h"
 
 /* the picture of a location that slides in on the island map */
 struct MapLocationPicture

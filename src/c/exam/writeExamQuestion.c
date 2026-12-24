@@ -1,6 +1,6 @@
 #include "global.h"
 #include "structs/SysState.h"
-#include "structs/Unk1DC.h"
+#include "structs/ExamScreen.h"
 
 struct Question
 {
@@ -13,11 +13,11 @@ void ReplaceCardnameInTemplate(const void *question, const u8 *text, void *dst, 
 
 /* ^NNN stands for the text of question NNN */
 void WriteExamQuestion(void) {
-    struct Unk1DC *screen = SysState.unk_1DC;
+    struct ExamScreen *screen = SysState.exam_screen;
     const struct Question *question =
-        (const struct Question *)(exam_offset_table[*(u16 *)&screen->unk_1E[0]] + exam_data);
+        (const struct Question *)(exam_offset_table[screen->question_id] + exam_data);
     const u8 *text = question->text + (const u8 *)question;
-    void *dst = screen->unk_58;
+    void *dst = screen->question_text;
 
     if (text[0] == '^') {
         s32 number = (text[1] - '0') * 100 + (text[2] - '0') * 10 + (text[3] - '0');

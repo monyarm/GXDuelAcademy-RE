@@ -4,7 +4,7 @@
 // is what the ROM stores right after the run (maps in between skipped);
 // with one palette per piece, piece i uses palette i.  "bpp" defaults to 4.
 // "at" places each piece at [x, y] tiles instead (pieces must not overlap):
-// the frame is the answer cursor as _F_080A3F08 assembles it from four
+// the frame is the answer cursor as CreateChoiceFrame assembles it from four
 // arm sprites (left, top, right, bottom), each carrying one corner.
 [
   {"name": "panel", "widths": [11]},

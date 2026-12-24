@@ -1,0 +1,15 @@
+#include "global.h"
+#include "structs/ExamScreen.h"
+#include "structs/SysState.h"
+
+/* the character that asks */
+s32 LoadExaminer(void) {
+    struct ExamScreen *screen = SysState.exam_screen;
+    u16 done = 0;
+
+    if (screen->examiner != 0)
+        while (done == 0) done = F_08001518(0, screen->examiner, 1, 0, screen->layer_buffer);
+    F_08002024(0, 0x4C00D0);
+    F_08001A08(0, 2);
+    return done;
+}

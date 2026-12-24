@@ -2,7 +2,7 @@
 #include "game/gfx.h"
 #include "game/text.h"
 #include "structs/TextState.h"
-#include "structs/Unk1DC.h"
+#include "structs/Sprite.h"
 
 extern const u16 ui_system_debug_font_pal[];
 void FormatDate(u32 day, char *out, u32 with_weekday);

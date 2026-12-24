@@ -1,9 +1,9 @@
 #include "global.h"
 #include "structs/SysState.h"
-#include "structs/Unk1DC.h"
+#include "structs/ExamScreen.h"
 
 void FreeChoiceSprites(void) {
-    struct Unk1DC *screen = SysState.unk_1DC;
+    struct ExamScreen *screen = SysState.exam_screen;
     u32 pieces = CreateSprites(0, 0, 5 | (5 << 16), 0, 0x2000);
     u32 i, j;
 

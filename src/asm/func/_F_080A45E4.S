@@ -39,7 +39,7 @@ F_080A45E4:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_loop_2:
-    ldr	r1, =table_17D7124
+    ldr	r1, =exam_choice_tiles
     lsl	r0, r7, #1
     add	r0, r0, r1
     ldrh	r0, [r0, #0]

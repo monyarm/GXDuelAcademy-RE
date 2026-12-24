@@ -2,7 +2,7 @@
 #include "game/map.h"
 #include "structs/SaveData.h"
 #include "structs/SysState.h"
-#include "structs/Unk1DC.h"
+#include "structs/Sprite.h"
 
 s32 FadeIn(u32 speed);
 s32 FadeOut(u32 speed);

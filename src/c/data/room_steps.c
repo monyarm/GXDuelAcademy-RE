@@ -30,21 +30,21 @@ u16 EndDay(void);
 u16 InitShopStep(void);
 u16 RunShopStep(void);
 u16 GoToNextPartOfDay(void);
-u16 RoomHandlerSlot0(void);
-u16 RoomHandlerSlot1(void);
-u16 RoomHandlerSlot2(void);
-u16 RoomHandlerSlot3(void);
-u16 RoomHandlerSlot4(void);
-u16 RoomHandlerSlot5(void);
-u16 RunExamGauge(void);
-u16 F_080A72CC(void);
-u16 RoomHandlerSlot8(void);
-u16 F_080A7558(void);
-u16 F_080A7588(void);
-u16 F_080A760C(void);
-u16 F_080A7828(void);
-u16 OpenExamScreen(void);
-u16 F_080A7AE8(void);
+u16 StartExam(void);
+u16 LoadExamScreen(void);
+u16 FadeInExam(void);
+u16 WaitExamTimer(void);
+u16 PickExamQuestions(void);
+u16 LoadExamQuestion(void);
+u16 ShowExamQuestionNumber(void);
+u16 ShowExamQuestion(void);
+u16 PrepareExamChoices(void);
+u16 BlendInExamQuestion(void);
+u16 ShowExamChoices(void);
+u16 AnswerExamQuestion(void);
+u16 ShowAnswerResult(void);
+u16 CloseExamQuestion(void);
+u16 NextExamQuestion(void);
 u16 FadeOutExam(void);
 u16 GradeExam(void);
 u16 F_080A88AC(void);
@@ -110,14 +110,26 @@ const char *const room_menu_texts[3][4] = {
     {str_use_pda, str_go_to_sleep, str_look_at_tutorial, str_do_timed_duel},
 };
 
-/* DispatchRoomMenuHandler */
-const StepFunc room_menu_steps[] = {
-    RoomHandlerSlot0, RoomHandlerSlot1, RoomHandlerSlot2,
-    RoomHandlerSlot3, RoomHandlerSlot4, RoomHandlerSlot5,
-    RunExamGauge,     F_080A72CC,       RoomHandlerSlot8,
-    F_080A7558,       F_080A7588,       F_080A760C,
-    F_080A7828,       OpenExamScreen,   F_080A7AE8,
-    FadeOutExam,      GradeExam,        NULL,
+/* RunExamSteps */
+const StepFunc exam_steps[] = {
+    StartExam,
+    LoadExamScreen,
+    FadeInExam,
+    WaitExamTimer,
+    PickExamQuestions,
+    LoadExamQuestion,
+    ShowExamQuestionNumber,
+    ShowExamQuestion,
+    PrepareExamChoices,
+    BlendInExamQuestion,
+    ShowExamChoices,
+    AnswerExamQuestion,
+    ShowAnswerResult,
+    CloseExamQuestion,
+    NextExamQuestion,
+    FadeOutExam,
+    GradeExam,
+    NULL,
 };
 
 /* offsets of texts from pack_bitmap_table - 2, which F_080A843C searches for the entered name */

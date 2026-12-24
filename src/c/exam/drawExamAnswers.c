@@ -1,25 +1,21 @@
 #include "global.h"
 #include "structs/TextState.h"
 #include "structs/SysState.h"
+#include "structs/ExamScreen.h"
+
 void F_080A60A0(s16 text, void *tiles, u16 color, u32);
 void Unpack4bppTo8bpp(void *dst, const void *tiles, u32, u32 size);
 extern const u8 *const exam_ui_tiles_table[];
-struct ExamAnswers
-{
-    u8 unk_0[0x258];
-    u16 count;
-    s16 texts[4];
-};
 
 /* each in its own colors */
 void DrawExamAnswers(void) {
-    struct ExamAnswers *screen = (struct ExamAnswers *)SysState.unk_1DC;
+    struct ExamScreen *screen = SysState.exam_screen;
     u8 *tiles = (u8 *)&VRAM + 0x4040;
     u32 i;
 
     REG_DISPCNT &= ~DISPCNT_BG2;
-    for (i = 0; i < screen->count; i++) {
-        F_080A60A0(screen->texts[i], tiles, i * 64 + 16, 0);
+    for (i = 0; i < screen->question_card_count; i++) {
+        F_080A60A0(screen->question_cards[i], tiles, i * 64 + 16, 0);
         tiles += 0x640;
     }
     tiles = (u8 *)&VRAM + 0x5300;

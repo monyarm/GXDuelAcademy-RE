@@ -70,7 +70,7 @@ struct SysState
     struct TextBox *text_box;   /* the one shown, or NULL */
     struct SpriteList *sprites; /* the ones AllocateSprite and DrawSprites use, or NULL */
     struct OptionPicker *option_picker;
-    struct Unk1DC *unk_1DC;
+    struct ExamScreen *exam_screen;
     ScreenFunc screen;
     void (*vblank_callback)(void);
     void (*vblank_callback_2)(void);

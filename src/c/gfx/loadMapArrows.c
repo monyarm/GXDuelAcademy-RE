@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/MapMenu.h"
 #include "game/gfx.h"
-#include "structs/Unk1DC.h"
+#include "structs/Sprite.h"
 
 extern struct
 {

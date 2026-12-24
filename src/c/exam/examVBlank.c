@@ -1,13 +1,13 @@
 #include "global.h"
+#include "structs/ExamScreen.h"
 #include "structs/SysState.h"
 
+void UploadLayers(void);
+
 void ExamVBlank(void) {
-    s32 v0;
-    s32 w0;
-    w0 = 238 << 1;
-    v0 = *(s32 *)((u32)&SysState + w0);
-    if ((1 & *(u8 *)(v0 + 1348)) != 0) UploadLayers();
-    REG_BG0HOFS = *(u16 *)(v0 + 82);
-    REG_BG0VOFS = *(u16 *)(v0 + 84);
-    return;
+    struct ExamScreen *screen = SysState.exam_screen;
+
+    if (screen->owns_vblank) UploadLayers();
+    REG_BG0HOFS = screen->scroll_x;
+    REG_BG0VOFS = screen->scroll_y;
 }

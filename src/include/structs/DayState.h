@@ -2,7 +2,7 @@
 #define DAY_STATE_H
 
 #include "game/screen.h"
-#include "structs/Unk1DC.h"
+#include "structs/Sprite.h"
 
 /* The state of the day screen, cleared when a part of the day starts (StartPartOfDay). NextScreen is its
    first field; the map and the room use the same memory for theirs. */

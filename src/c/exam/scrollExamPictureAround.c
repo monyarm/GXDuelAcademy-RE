@@ -1,11 +1,11 @@
 #include "global.h"
 #include "structs/SysState.h"
-#include "structs/Unk1DC.h"
+#include "structs/ExamScreen.h"
 
 /* scrolls the picture: right, down, back left, and from the start again */
 void ScrollExamPictureAround(void) {
-    struct Unk1DC *state = SysState.unk_1DC;
-    u16 size = state->unk_4C;
+    struct ExamScreen *state = SysState.exam_screen;
+    u16 size = state->question_height;
     s32 overhang = size - 64;
     s32 x, time;
 
@@ -19,24 +19,24 @@ void ScrollExamPictureAround(void) {
 
         if (state->picture_scroll < ((width = size - 48) * 2 + 60) * 16) {
             position = (state->picture_scroll - 0x3C0) >> 5;
-            state->unk_52 = x;
-            state->unk_54 = position & 0xFF;
+            state->scroll_x = x;
+            state->scroll_y = position & 0xFF;
             return;
         }
         end = (width * 2 + 120) * 16;
         if (state->picture_scroll < end) {
-            state->unk_52 = x;
-            state->unk_54 = width;
+            state->scroll_x = x;
+            state->scroll_y = width;
             return;
         }
         if (state->picture_scroll < width * 64 + 0x780) {
             position = (state->picture_scroll - end) >> 5;
-            state->unk_52 = x;
-            state->unk_54 = overhang - (position - 16);
+            state->scroll_x = x;
+            state->scroll_y = overhang - (position - 16);
             return;
         }
         state->picture_scroll = 0;
     }
-    state->unk_52 = x;
-    state->unk_54 = x;
+    state->scroll_x = x;
+    state->scroll_y = x;
 }

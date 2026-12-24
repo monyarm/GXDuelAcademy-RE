@@ -1,7 +1,7 @@
 #include "global.h"
 #include "game/gfx.h"
 #include "structs/SysState.h"
-#include "structs/Unk1DC.h"
+#include "structs/ExamScreen.h"
 
 extern const u8 *const exam_ui_tiles_table[];
 extern const u16 *const exam_ui_palettes_table[];
@@ -10,7 +10,7 @@ void CopyData(void *dst, const void *src, u32 size);
 
 /* shows a number of 1 to 99 in the middle of the exam's screen, behind its picture (13) */
 s32 ShowExamNumber(u32 number) {
-    struct Unk1DC *screen = SysState.unk_1DC;
+    struct ExamScreen *screen = SysState.exam_screen;
     u32 least = 1, i;
 
     if (number < least) number = least;

@@ -65,7 +65,7 @@ F_080A44FC:
     strh	r0, [r7, #0]
     b	.L_return
 .L_skip_4:
-    bl	F_080A4374
+    bl	ShowExamChoiceTexts
     ldrh	r0, [r4, #0]
     sub	r0, #1
     strh	r0, [r4, #0]
