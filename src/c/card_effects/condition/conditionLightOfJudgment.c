@@ -5,7 +5,7 @@
 #include "structs/Duelist.h"
 #include "game/duel.h"
 
-s32 F_08011228(void);
+s32 GetFieldSpell(void);
 s32 ConditionSendToGraveyard(struct CardEffectArgs *args, u32 a1);
 u16 CardHasAttribute(u32 location, u32 attribute);
 
@@ -13,7 +13,7 @@ u16 CardHasAttribute(u32 location, u32 attribute);
 s32 ConditionLightOfJudgment(struct CardEffectArgs *args, u32 a1) {
     s32 i;
 
-    if (F_08011228() != CARD_THE_SANCTUARY_IN_THE_SKY) return 0;
+    if (GetFieldSpell() != CARD_THE_SANCTUARY_IN_THE_SKY) return 0;
     if (!ConditionSendToGraveyard(args, a1)) return 0;
     for (i = 0; i < Duelist[args->player].hand_count; i++) {
         u8 location = Duelist[args->player].hand[i];

@@ -663,7 +663,7 @@ F_080188AC:
     ldr	r3, [sp, #28]
     cmp	r3, #0
     beq	.L_skip_25
-    bl	F_080111B8
+    bl	GetFieldSpellLocation
     cmp	r5, r0
     bne	.L_skip_25
     movs	r0, #34

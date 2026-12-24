@@ -407,7 +407,7 @@ PrepareAiSummon:
     cmp	r6, r0
     blt	.L_loop_3
 .L_skip_14:
-    bl	F_08011228
+    bl	GetFieldSpell
     ldr	r1, =CARD_FUSION_GATE
     cmp	r0, r1
     beq	.L_skip_18
@@ -418,7 +418,7 @@ PrepareAiSummon:
     ldrb	r3, [r4, #0]
     orr	r0, r3
     strb	r0, [r4, #0]
-    bl	F_080111B8
+    bl	GetFieldSpellLocation
     movs	r1, #255
     and	r0, r1
     lsl	r0, r0, #1

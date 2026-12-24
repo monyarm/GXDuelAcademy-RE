@@ -547,7 +547,7 @@ RunAction:
     movs	r4, #1
     b	.L_skip_2
 .L_case_79:
-    bl	F_0801C6B0
+    bl	ActionSetCardNegated
     movs	r4, #1
     b	.L_skip_2
 .L_case_80:

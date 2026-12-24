@@ -7,9 +7,9 @@
 
 s32 ConditionBlackLusterSoldierEnvoyOfTheBeginning(struct CardEffectArgs *args) {
     if (DUEL_FIELD->select.turn_player == args->player) {
-        if ((u16)TestCardFlagAt(args->location, 14)) {
-            if ((u16)TestCardFlagAt(args->location, 19)) {
-                if (!(u16)TestCardFlagAt(args->location, 12)) return 1;
+        if ((u16)TestCardFlagAt(args->location, CARD_FLAG_ONCE_PER_TURN_EFFECT)) {
+            if ((u16)TestCardFlagAt(args->location, CARD_FLAG_UNK_19)) {
+                if (!(u16)TestCardFlagAt(args->location, CARD_FLAG_CANNOT_ATTACK)) return 1;
             }
         }
     }

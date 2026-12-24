@@ -539,7 +539,7 @@ F_080205E0:
     str	r1, [r5, #0]
     b	.L_skip_24
 .L_skip_20:
-    bl	F_08011228
+    bl	GetFieldSpell
     ldr	r1, =CARD_SKYSCRAPER
     cmp	r0, r1
     bne	.L_skip_24

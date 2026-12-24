@@ -15,7 +15,7 @@ s32 SelectTargetMassDriver(struct CardEffectArgs *args) {
             for (i = 0; i < 5; i++) {
                 u32 location = TargetSelect.field[args->player][i];
                 if (location != LOCATION_NONE && (u16)CanTributeCard(location, 3, args->location)) {
-                    if (!(u16)TestCardFlagAt(args->location, 32)) {
+                    if (!(u16)TestCardFlagAt(args->location, CARD_FLAG_ACTIVATED)) {
                         AskYesOrNoQuestion(str_will_you_offer_a_monster_on_your_field_t);
                         EffectContext.select_target_step = 1;
                         return 0;

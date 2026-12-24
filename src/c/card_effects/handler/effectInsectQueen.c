@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/Duelist.h"
 
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
@@ -8,7 +9,7 @@ s32 EffectInsectQueen(struct CardEffectArgs *args) {
     s32 action;
     if (EffectContext.handler_step == EFFECT_HANDLER_STEP_START) {
 #ifndef REGION_JP
-        if ((u16)TestCardFlagAt(args->location, 14))
+        if ((u16)TestCardFlagAt(args->location, CARD_FLAG_ONCE_PER_TURN_EFFECT))
 #endif
         {
             if (args->player) {

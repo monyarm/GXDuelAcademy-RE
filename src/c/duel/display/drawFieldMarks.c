@@ -8,7 +8,7 @@ u32 GetFieldCursorPosition(u16 cursor);
 void F_080981B4(void);
 void DrawAttackerMarks(void);
 void DrawPlacesToChoose(void);
-void F_0807C4D0(void);
+void DrawNegatedMarkLayout1(void);
 void F_0807BDE0(void);
 
 /* draws the cursor and the marks of the duel field */
@@ -40,7 +40,7 @@ void DrawFieldMarks(void) {
     else DuelFieldState.flags &= ~FIELD_ATTACKER_MARK_LOADED;
     if (!DuelState.screen_running || DuelState.unk_1C_29) {
         DrawPlacesToChoose();
-        F_0807C4D0();
+        DrawNegatedMarkLayout1();
         F_0807BDE0();
     }
 }

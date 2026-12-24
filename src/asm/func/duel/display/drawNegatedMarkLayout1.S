@@ -1,6 +1,6 @@
-.file "_F_0807C4D0.S"
+.file "drawNegatedMarkLayout1.S"
 .thumb
-F_0807C4D0:
+DrawNegatedMarkLayout1:
     push	{r4, r5, r6, lr}
     sub	sp, #4
     bl	F_08008CF4

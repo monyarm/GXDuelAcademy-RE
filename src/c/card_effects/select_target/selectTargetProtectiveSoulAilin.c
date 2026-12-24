@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/Duelist.h"
 #include "game/debug.h"
 #include "strings/system_string.h"
 #include "structs/CardEffectArgs.h"
@@ -14,7 +15,7 @@ s32 SelectTargetProtectiveSoulAilin(struct CardEffectArgs *args, u32 target) {
             case 0: {
                 s32 choices;
                 args->target_count = 0;
-                choices = (u16)TestCardFlagAt(args->location, 14) != 0;
+                choices = (u16)TestCardFlagAt(args->location, CARD_FLAG_ONCE_PER_TURN_EFFECT) != 0;
                 if (F_080618F8(args->player, args->location)) choices |= 2;
                 switch (choices) {
                     case 1:

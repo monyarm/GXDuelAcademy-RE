@@ -178,6 +178,7 @@ enum Action
     ACTION_LINK_CARD = 74,
     ACTION_LINK_CARD_OR_ZONE = 75, /* the "linked card" of Ground Collapse and Ojama King is a blocked zone */
     ACTION_UNLINK_CARD = 76,
+    ACTION_SET_CARD_NEGATED = 79, /* parameters: the card, 1 to set CARD_FLAG_NEGATED or 0 to clear it */
     ACTION_NEGATE = 80,
     ACTION_SET_LIFETIME = 81,   /* DuelCard.lifetime */
     ACTION_UNK_82 = 82,         /* writes DuelCard.unk_10_2 */

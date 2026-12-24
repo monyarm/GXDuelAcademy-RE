@@ -8,7 +8,7 @@
 // name: low confidence, shared by Phoenix Wing Wind Blast; Spiritual Wind Art - Miyabi
 s32 CanTargetOpponentCardToDeck(struct CardEffectArgs *args, u16 target) {
     if (target == LOCATION_NONE) return 0;
-    if ((u16)TestCardFlagAt(target, CARD_FLAG_UNK_33)) {
+    if ((u16)TestCardFlagAt(target, CARD_FLAG_IN_CHAIN)) {
         s32 stays = 0;
         switch ((s32)CARD_STATS_RACE(card_stats[LOCATION_CARD(target).card])) {
             case TYPE_TRAP:

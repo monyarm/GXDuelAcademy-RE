@@ -9,7 +9,7 @@ u32 GetPlacePositionLayout2(u16 cursor);
 void F_080981B4(void);
 void DrawAttackerMarksLayout2(void);
 void DrawPlacesToChooseLayout2(void);
-void F_080816A8(void);
+void DrawNegatedMarkLayout2(void);
 void F_08080D10(void);
 
 /* DrawFieldMarks for the duel field's layout 2 */
@@ -46,7 +46,7 @@ void DrawFieldMarksLayout2(void) {
     else DuelFieldState.flags &= ~FIELD_ATTACKER_MARK_LOADED;
     if (!DuelState.screen_running || DuelState.unk_1C_29) {
         DrawPlacesToChooseLayout2();
-        F_080816A8();
+        DrawNegatedMarkLayout2();
         F_08080D10();
     }
 }

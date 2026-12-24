@@ -308,7 +308,7 @@ DrawFieldMarksLayout0:
     beq	.L_skip_24
 .L_skip_23:
     bl	F_0807DF24
-    bl	DrawPickableCardHand
+    bl	DrawNegatedMarkLayout0
     bl	F_0807DFB0
 .L_skip_24:
     add	sp, #4

@@ -36,10 +36,12 @@ enum CardFlag
     CARD_FLAG_UNK_27 = 27, /* tested in stat refresh F_08012460 */
     CARD_FLAG_UNK_28 = 28, /* tested in stat refresh F_08012460 */
     CARD_FLAG_UNK_29 = 29, /* tested by F_0807414C */
-    CARD_FLAG_FACE_UP_SPELL_TRAP = 30, /* set on face-up S/T by F_0801D4F4 placement/turn start */
-    CARD_FLAG_UNK_31 = 31, /* active/filter marker: action 79, filter helpers; cleared by leave-field */
-    CARD_FLAG_UNK_32 = 32, /* S/T placement/filter marker; set beside flag 30 by F_08007F58/F_0807A0AC */
-    CARD_FLAG_UNK_33 = 33, /* filter marker tested by F_08015E78/F_08023D6C/F_08031540 */
+    /* a face-down Spell or Trap that may be activated: at once if it is a Spell but not a Quick-Play one,
+       else from the end of the turn it was set in */
+    CARD_FLAG_SET_CARD_READY = 30,
+    CARD_FLAG_NEGATED = 31,   /* by Jinzo, Imperial Order, Royal Decree, Spell Canceller (action 79) */
+    CARD_FLAG_ACTIVATED = 32, /* face-up and its activation is over, so its lasting effect applies */
+    CARD_FLAG_IN_CHAIN = 33,  /* from the time its effect joins the chain until its link ends */
 };
 
 /* One card of a duelist, Duelist[loc >> 7].cards[loc & 0x7F] for a card-location byte loc

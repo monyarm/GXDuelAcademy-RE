@@ -20,7 +20,7 @@ s32 EffectToTopOfDeck(struct CardEffectArgs *args) {
                 break;
 #ifndef REGION_JP
             case CARD_PHOENIX_WING_WIND_BLAST:
-                if (!TestCardFlagAt(args->targets[0], 33))
+                if (!TestCardFlagAt(args->targets[0], CARD_FLAG_IN_CHAIN))
                     SendCardToGraveyard(args->targets[0],
                                         CARD_MOVE_BY(args->player & 1) | CARD_DESTINATION_DECK_TOP,
                                         args->location);
@@ -28,7 +28,7 @@ s32 EffectToTopOfDeck(struct CardEffectArgs *args) {
 #endif
             case CARD_SPIRITUAL_WIND_ART_MIYABI:
 #ifndef REGION_JP
-                if (!TestCardFlagAt(args->targets[0], 33))
+                if (!TestCardFlagAt(args->targets[0], CARD_FLAG_IN_CHAIN))
 #endif
                     SendCardToGraveyard(args->targets[0],
                                         CARD_MOVE_BY(args->player & 1) | CARD_DESTINATION_DECK_BOTTOM,

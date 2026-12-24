@@ -190,7 +190,7 @@ F_08021D78:
     cmp	r6, r0
     blt	.L_loop
 .L_skip_13:
-    bl	F_08011228
+    bl	GetFieldSpell
     ldr	r1, =CARD_FUSION_GATE
     cmp	r0, r1
     bne	.L_skip_10
@@ -200,7 +200,7 @@ F_08021D78:
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
-    bl	F_080111B8
+    bl	GetFieldSpellLocation
     mov	r2, sp
     movs	r1, #255
     and	r0, r1

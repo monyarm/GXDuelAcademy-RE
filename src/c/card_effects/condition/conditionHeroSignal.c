@@ -13,7 +13,7 @@ u32 ConditionHeroSignal(struct CardEffectArgs *args) {
             args->unk_4; /* the card's and in the high byte that of the monster that destroyed it */
         u32 player = LOCATION_PLAYER(locations >> 8);
 
-        if (player == args->player && TestCardFlagAt(location, 5) &&
+        if (player == args->player && TestCardFlagAt(location, CARD_FLAG_UNK_5) &&
             LOCATION_SLOT(LOCATION_CARD((u32)args->unk_4).zone) == ZONE_GRAVEYARD)
             return 1;
     }

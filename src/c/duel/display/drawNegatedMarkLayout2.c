@@ -12,8 +12,8 @@ u16 TestCardFlagAt(u32 location, u32 flag);
 u32 GetPlacePositionLayout2(u32 cursor);
 void F_080E3DA8(void *dst, const void *tiles, u16 width, u16 height, u16 stride);
 
-/* draws the hand over the card under the cursor if it can be picked, in the duel's other field layout */
-void F_080816A8(void) {
+/* draws the "no" sign over the card under the cursor if it is negated */
+void DrawNegatedMarkLayout2(void) {
     s32 place = F_08008CF4();
     s32 location = GetCardAtPlace(place);
 
@@ -30,7 +30,7 @@ void F_080816A8(void) {
     if ((place & 127) > 10u) return;
     if (location == LOCATION_NONE) return;
     if (!LOCATION_CARD(location).face_up) return;
-    if (TestCardFlagAt(location, CARD_FLAG_UNK_31)) {
+    if (TestCardFlagAt(location, CARD_FLAG_NEGATED)) {
         u32 position;
         u16 x, y;
 

@@ -15,7 +15,7 @@ s32 IsTributingAllowed(void) {
 
             if (location != LOCATION_NONE &&
                 card_number_to_id[LOCATION_U8_CARD(location).card] == CARD_MASK_OF_RESTRICT &&
-                LOCATION_U8_CARD(location).face_up && !TestCardFlagAt(location, 31))
+                LOCATION_U8_CARD(location).face_up && !TestCardFlagAt(location, CARD_FLAG_NEGATED))
                 return 0;
         }
     }

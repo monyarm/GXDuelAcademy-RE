@@ -298,7 +298,7 @@ F_08012460:
     beq	.L_skip_13
     bl	.L_F_08015980
 .L_skip_13:
-    bl	F_08011228
+    bl	GetFieldSpell
     ldr	r1, =CARD_A_LEGENDARY_OCEAN
     cmp	r0, r1
     beq	.L_skip_14
@@ -6378,7 +6378,7 @@ F_08012460:
     add	r0, r0, r2
     str	r0, [r7, #4]
 .L_skip_564:
-    bl	F_08011228
+    bl	GetFieldSpell
     lsl	r0, r0, #16
     lsr	r2, r0, #16
     add	r1, r2, #0

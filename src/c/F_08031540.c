@@ -11,7 +11,7 @@ void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
 u32 F_08031540(struct CardEffectArgs *link, s32 location) {
     struct CardEffectArgs own;
 
-    if (link != NULL && link->location != location && !TestCardFlagAt(location, 33)) {
+    if (link != NULL && link->location != location && !TestCardFlagAt(location, CARD_FLAG_IN_CHAIN)) {
         LoadDataInWordChuncks(&own, link, sizeof(own));
         own.player = LOCATION_PLAYER(LOCATION_CARD(location).zone);
         own.location = location;

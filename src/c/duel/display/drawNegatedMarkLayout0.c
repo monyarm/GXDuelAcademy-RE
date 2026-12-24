@@ -12,8 +12,8 @@ u32 GetCardAtPlace(u16 place);
 u16 TestCardFlagAt(u32 location, u32 flag);
 void F_080E3DA8(void *dst, const void *tiles, u16 width, u16 height, u16 stride);
 
-/* draws the hand over the card under the cursor if it can be picked */
-void DrawPickableCardHand(void) {
+/* draws the "no" sign over the card under the cursor if it is negated */
+void DrawNegatedMarkLayout0(void) {
     u16 place = F_08008CF4();
     s32 zone = place & 127;
     s32 location = GetCardAtPlace(place);
@@ -21,7 +21,7 @@ void DrawPickableCardHand(void) {
     if (zone > 10) return;
     if (location == LOCATION_NONE) return;
     if (!LOCATION_CARD(location).face_up) return;
-    if (TestCardFlagAt(location, CARD_FLAG_UNK_31)) {
+    if (TestCardFlagAt(location, CARD_FLAG_NEGATED)) {
         s32 x, y;
         u32 side = (place & 128) >> 7;
 

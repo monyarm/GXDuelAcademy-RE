@@ -4,13 +4,13 @@
 #include "structs/DuelField.h"
 #include "game/duel.h"
 
-u32 F_08011228(void);
+u32 GetFieldSpell(void);
 
 /* The Sanctuary in the Sky: the battles of Fairy monsters do their controllers no damage */
 void ApplySanctuaryInTheSky(struct BattleState *battle) {
     s32 fairy, i, j;
 
-    if (F_08011228() != CARD_THE_SANCTUARY_IN_THE_SKY) return;
+    if (GetFieldSpell() != CARD_THE_SANCTUARY_IN_THE_SKY) return;
     fairy = 0;
     if (LOCATION_CARD(battle->attacker).race == TYPE_FAIRY) fairy = 1;
     if (!battle->unk_0_0 && LOCATION_CARD(battle->target).race == TYPE_FAIRY) fairy = 1;

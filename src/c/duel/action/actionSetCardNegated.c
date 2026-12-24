@@ -2,8 +2,8 @@
 #include "game/action.h"
 #include "structs/DuelField.h"
 
-/* parameters: the card and 1 to set card flag 31, shown on the screen first, or 0 to clear it */
-void F_0801C6B0(void) {
+/* parameters: the card and 1 to negate it, shown on the screen first, or 0 to stop that */
+void ActionSetCardNegated(void) {
     struct CardPosition position;
     u16 location = ActionQueue.current.params[0];
     u32 player = LOCATION_PLAYER(location);
@@ -26,8 +26,8 @@ void F_0801C6B0(void) {
                 return;
             }
         default:
-            if (ActionQueue.current.params[1]) SetCardFlag(player, slot, 31);
-            else ClearCardFlag(player, slot, 31);
+            if (ActionQueue.current.params[1]) SetCardFlag(player, slot, CARD_FLAG_NEGATED);
+            else ClearCardFlag(player, slot, CARD_FLAG_NEGATED);
             break;
     }
     ActionQueue.running = 0;

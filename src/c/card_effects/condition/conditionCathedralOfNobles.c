@@ -11,7 +11,7 @@ s32 ConditionCathedralOfNobles(struct CardEffectArgs *args, u32 a1) {
     if (!ConditionSendToGraveyard(args, a1)) return 0;
     if (LOCATION_SLOT(LOCATION_CARD(args->location).zone) != ZONE_SPELL_TRAP) return 0;
     if (!LOCATION_CARD(args->location).face_up) return 0;
-    if (!(u16)TestCardFlagAt(args->location, CARD_FLAG_UNK_32)) return 0;
+    if (!(u16)TestCardFlagAt(args->location, CARD_FLAG_ACTIVATED)) return 0;
     if (!ConditionCanActivate(args, a1)) return 0;
     found = 0;
     for (i = 0; i < 5 && !found; i++) {

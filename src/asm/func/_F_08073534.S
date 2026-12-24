@@ -141,7 +141,7 @@ F_08073534:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
-    bl	F_08011228
+    bl	GetFieldSpell
     ldr	r1, =CARD_THE_SANCTUARY_IN_THE_SKY
     cmp	r0, r1
     bne	.L_skip_9
