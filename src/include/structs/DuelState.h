@@ -31,20 +31,20 @@ enum DuelScreenState
     DUEL_SCREEN_JUST_A_MOMENT = 20,
     DUEL_SCREEN_SURRENDER = 21,
     DUEL_SCREEN_DUEL = 22,
-    DUEL_SCREEN_UNK_23 = 23,
+    DUEL_SCREEN_DUEL_NUMBER = 23, /* parameter: the duels of the match played before */
     DUEL_SCREEN_SHOW_CARD = 24,
     DUEL_SCREEN_MESSAGE = 25, /* parameter: the text */
     DUEL_SCREEN_UNK_26 = 26,
     DUEL_SCREEN_CUT_IN = 27, /* unk_4: the character */
     DUEL_SCREEN_UNK_28 = 28,
-    DUEL_SCREEN_UNK_29 = 29,
+    DUEL_SCREEN_MATCH_RESULT = 29, /* parameter: enum DuelResult of the last duel */
     DUEL_SCREEN_UNK_30 = 30,
     DUEL_SCREEN_LIFE_POINTS = 31, /* parameter: the change */
     DUEL_SCREEN_FIELD = 32,       /* parameter: the new Field Spell */
     DUEL_SCREEN_COIN_CALL = 33,   /* a coin toss that one side was called for */
     DUEL_SCREEN_COINS = 34,
     DUEL_SCREEN_DIE = 35,
-    DUEL_SCREEN_UNK_36 = 36,
+    DUEL_SCREEN_EXODIA = 36,
     DUEL_SCREEN_DESTINY_BOARD = 37,   /* parameter: the letter, 5 wins the duel */
     DUEL_SCREEN_FINAL_COUNTDOWN = 38, /* parameter: the turn, 20 wins the duel */
 };

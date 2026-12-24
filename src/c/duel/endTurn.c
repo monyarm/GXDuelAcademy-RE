@@ -12,8 +12,8 @@ s32 EndTurn(void) {
     DUEL_FIELD->select.turn_player = 1;
     if (SysState.duel_linked) {
         if (DuelEngine.unk_34F_2) {
-            DUEL_FIELD->select.unk_24_15 = 10;
-            DUEL_FIELD->select.unk_24_23 = 0;
+            DUEL_FIELD->select.phase_state = 10;
+            DUEL_FIELD->select.phase_frames = 0;
             UnkRam_02019EE0.phase_step++;
             return 0;
         }
@@ -25,8 +25,8 @@ s32 EndTurn(void) {
         if (!F_08021F80()) return 0;
     }
     UnkRam_02019EE0.phase_step -= 6;
-    DUEL_FIELD->select.unk_24_15 = 0;
-    DUEL_FIELD->select.unk_24_23 = 0;
+    DUEL_FIELD->select.phase_state = 0;
+    DUEL_FIELD->select.phase_frames = 0;
     if (SysState.duel_linked) DUEL_FIELD->select.unk_1C++;
     return 0;
 }

@@ -25,7 +25,7 @@ void RunFieldScreen(void);
 void RunCoinCallScreen(void);
 void RunCoinsScreen(void);
 void RunDieScreen(void);
-void F_0800B398(void);
+void RunSpecialWinScreen(void);
 
 /* 0 when none is running */
 s32 RunDuelScreenState(void) {
@@ -75,7 +75,7 @@ s32 RunDuelScreenState(void) {
             case DUEL_SCREEN_DUEL:
                 RunDuelTextScreen();
                 break;
-            case DUEL_SCREEN_UNK_23:
+            case DUEL_SCREEN_DUEL_NUMBER:
                 RunRoundNumberScreen();
                 break;
             case DUEL_SCREEN_SHOW_CARD:
@@ -93,7 +93,7 @@ s32 RunDuelScreenState(void) {
             case DUEL_SCREEN_CUT_IN:
                 RunCutInScreen();
                 break;
-            case DUEL_SCREEN_UNK_29:
+            case DUEL_SCREEN_MATCH_RESULT:
                 F_0800B374();
                 break;
             case DUEL_SCREEN_UNK_30:
@@ -114,10 +114,10 @@ s32 RunDuelScreenState(void) {
             case DUEL_SCREEN_DIE:
                 RunDieScreen();
                 break;
-            case DUEL_SCREEN_UNK_36:
+            case DUEL_SCREEN_EXODIA:
             case DUEL_SCREEN_DESTINY_BOARD:
             case DUEL_SCREEN_FINAL_COUNTDOWN:
-                F_0800B398();
+                RunSpecialWinScreen();
                 break;
             default:
                 DuelState.screen_running = 0;

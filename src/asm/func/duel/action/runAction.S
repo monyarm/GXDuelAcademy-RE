@@ -318,10 +318,10 @@ RunAction:
     bl	ActionEndDuel
     b	.L_skip_2
 .L_case_16:
-    bl	F_0801D2CC
+    bl	ActionShowMatchResult
     b	.L_skip_2
 .L_case_17:
-    bl	F_0801F024
+    bl	ActionShowExodia
     b	.L_skip_2
 .L_case_18:
     bl	ActionShowDestinyBoard
@@ -354,7 +354,7 @@ RunAction:
     bl	ActionStartDuel
     b	.L_skip_2
 .L_case_31:
-    bl	F_0801EFD4
+    bl	ActionShowDuelNumber
     b	.L_skip_2
 .L_case_32:
     bl	RefreshAllCardStats

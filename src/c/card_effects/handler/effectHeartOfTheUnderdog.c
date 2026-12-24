@@ -17,7 +17,7 @@ s32 EffectHeartOfTheUnderdog(struct CardEffectArgs *args) {
                     if (PromptState.answer) {
                         QueueHighlightCard(args->player, args->event_value);
                         if (EffectContext.chain.length > 1u) DrawCards(args->player, 1);
-                        else DUEL_FIELD->select.unk_24_15 = 1;
+                        else DUEL_FIELD->select.phase_state = 1;
                     }
                     break;
             }

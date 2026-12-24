@@ -66,7 +66,7 @@ ScreenRouterDispatch:
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_6:
-    .word UnkRam_02020C88
+    .word LinkMatch
 .L_skip_5:
     add	r2, #1
     b	.L_skip_7
@@ -432,7 +432,7 @@ ScreenRouterDispatch:
     lsl	r3, r3, #2
     b	.L_skip_23
 .L_pool_38:
-    .word UnkRam_02020C88
+    .word LinkMatch
 .L_pool_39:
     .word 0xFFFFFC3F
 .L_skip_18:
@@ -445,7 +445,7 @@ ScreenRouterDispatch:
     b	.L_skip_23
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_41:
-    .word UnkRam_02020C88
+    .word LinkMatch
     .hword 0xFC3F, 0xFFFF   @ ldc2	15, cr15, [pc], #-1020	@ 0x8004ed4
 .L_skip_22:
     ldr	r1, .L_pool_42
@@ -469,7 +469,7 @@ ScreenRouterDispatch:
 .L_pool_43:
     .word 0x0000042C
 .L_pool_44:
-    .word UnkRam_02020C88
+    .word LinkMatch
 .L_pool_45:
     .word 0xFFFFFC3F
 .L_skip_24:
@@ -503,7 +503,7 @@ ScreenRouterDispatch:
     strh	r0, [r2, #0]
     b	.L_loop_2
 .L_pool_46:
-    .word UnkRam_02020C88
+    .word LinkMatch
 .L_pool_47:
     .word 0xFFFFFC3F
 .L_pool_48:

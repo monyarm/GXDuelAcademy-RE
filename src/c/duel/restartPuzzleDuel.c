@@ -16,8 +16,8 @@ void RestartPuzzleDuel(void) {
 
     SysState.duel_step = 0;
     SysState.duel_substep = 1;
-    DUEL_FIELD->select.unk_24_15 = 0;
-    DUEL_FIELD->select.unk_24_23 = 0;
+    DUEL_FIELD->select.phase_state = 0;
+    DUEL_FIELD->select.phase_frames = 0;
     DUEL_FIELD->select.unk_24_31 = 0;
     DUEL_FIELD->select.unk_28_7 = 0;
     DUEL_FIELD->select.unk_28_15 = 0;

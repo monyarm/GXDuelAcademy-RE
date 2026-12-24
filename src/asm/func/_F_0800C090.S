@@ -1531,7 +1531,7 @@ F_0800C090:
     orr	r1, r0
     strb	r1, [r6, #2]
 .L_skip_89:
-    ldr	r4, =UnkRam_02020C88
+    ldr	r4, =LinkMatch
     ldr	r2, [r6, #0]
     lsl	r2, r2, #10
     lsr	r1, r2, #30
@@ -1643,7 +1643,7 @@ F_0800C090:
     and	r2, r3
     orr	r2, r0
     strb	r2, [r4, #2]
-    ldr	r5, =UnkRam_02020C88
+    ldr	r5, =LinkMatch
     ldr	r0, [r4, #0]
     lsl	r3, r0, #10
 .L_F_0800CF2C:

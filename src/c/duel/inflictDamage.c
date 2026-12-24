@@ -34,8 +34,8 @@ void InflictDamage(s32 player, u32 amount) {
         QueueActionParams(PLAYER_ACTION(player, ACTION_DAMAGE), (u16)(count * DARK_ROOM_DAMAGE), 0);
         if (Duelist[player].life_points <= amount + count * DARK_ROOM_DAMAGE) {
             UnkRam_02019EE0.phase_step = 9;
-            DUEL_FIELD->select.unk_24_15 = 0;
-            DUEL_FIELD->select.unk_24_23 = 0;
+            DUEL_FIELD->select.phase_state = 0;
+            DUEL_FIELD->select.phase_frames = 0;
             return;
         }
     }

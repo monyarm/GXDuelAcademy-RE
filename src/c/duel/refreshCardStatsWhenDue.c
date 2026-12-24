@@ -19,7 +19,8 @@ s32 RefreshCardStatsWhenDue(void) {
             case 4:
             case 5:
             case 6:
-                if (EffectContext.unk_7CA[0] == 0 && EffectContext.unk_7BC_10 == 0 && F_0802F9C4()) return 0;
+                if (EffectContext.chain_step == 0 && EffectContext.respond_step == 0 && F_0802F9C4())
+                    return 0;
                 if (DUEL_FIELD->select.unk_18_0) {
                     if (SysState.duel_linked) {
                         if (!DuelEngine.unk_34F_5) {

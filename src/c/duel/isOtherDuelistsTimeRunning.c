@@ -15,7 +15,7 @@ s32 IsOtherDuelistsTimeRunning(void) {
         if (DUEL_FIELD->select.request_player != DUEL_FIELD->select.turn_player) return 1;
         return 0;
     }
-    switch (EffectContext.unk_7BC_10) {
+    switch (EffectContext.respond_step) {
         case 11:
         case 12:
         case 111:
@@ -37,7 +37,7 @@ s32 IsOtherDuelistsTimeRunning(void) {
         case 21:
             return 1;
     }
-    switch (EffectContext.unk_7CC_1) {
+    switch (EffectContext.resolve_step) {
         case 7:
             return 1;
     }

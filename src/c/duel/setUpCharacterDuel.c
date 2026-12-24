@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/LinkMatch.h"
 #include "structs/DeckPool.h"
 #include "structs/Duelist.h"
 #include "structs/Unk19EE0.h"
@@ -9,13 +10,6 @@ u16 CardIdToNumber(u16 id);
 void F_0800F9DC(u32 player, u16 card);
 void FillDecks(u32 player);
 void FastClearMemory(void *dst, u32 size);
-extern struct
-{
-    u8 unk_0[6];
-    u8 unk_6_0:4;
-    u8 unk_6_4:2;
-    u8 unk_6_6:2;
-} UnkRam_02020C88;
 extern struct
 {
     u32 script;
@@ -34,7 +28,7 @@ void SetUpCharacterDuel(s32 number) {
         Duelist[i].life_points = deck->life_points[i];
         DrawLifePoints(i);
     }
-    UnkRam_02020C88.unk_6_4 = 1;
+    LinkMatch.time_limit = 1;
     SetDuelTimers(deck->time_limit);
     for (i = 0; i < deck->card_count; i++) {
         u32 player = cards[i].player;

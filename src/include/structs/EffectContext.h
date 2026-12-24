@@ -39,9 +39,9 @@ struct EffectContext
     u8 unk_789[3];
     struct CardEffectArgs respond_to[2];
     u32 unk_7BC_0:1;
-    u16 unk_7BC_1:8;
+    u16 pending_step:8; /* RunPendingEffects */
     u32 unk_7BC_9:1;
-    u16 unk_7BC_10:8 __attribute__((packed));
+    u16 respond_step:8 __attribute__((packed));
     u32 unk_7BC_18:7;
     u8 unk_7BC_25:1;
     u32 unk_7BC_26:8 __attribute__((packed));
@@ -54,10 +54,13 @@ struct EffectContext
     u8 handler_counter;     /* what is left to do, or done, over the handler's steps */
     u16 handler_location:8; /* the card the handler asked about */
     u16 unk_7C8_8:8;
-    u8 unk_7CA[2];
+    u8 chain_step; /* RunChainBuilding */
+    u8 unk_7CB;
     u8 unk_7CC_0:1;
-    u8 unk_7CC_1:7;
-    u8 unk_7CD[3];
+    u8 resolve_step:7;
+    u8 unk_7CD;
+    u8 players_who_drew; /* a bit per player: during the resolving effect, for Solemn Wishes */
+    u8 unk_7CF;
     s16 effect_index;
     u8 unk_7D2[2];
     u32 (*handler)(struct CardEffectArgs *args, struct CardEffectArgs *target);
@@ -78,12 +81,12 @@ struct EffectContext
     u8 unk_80B[7];
     u8 unk_812;
     u8 unk_813[0x81];
-    u8 unk_894;
-    u8 unk_895[0x7F];
-    u8 unk_914;
+    /* the cards whose effects wait at the same time: the player's, then the opponent's; each puts their own in
+       order */
+    u8 order_locations[128];
+    u8 order_count;
     u8 unk_915;
-    u16 unk_916;
-    u16 unk_918;
+    u16 order_counts[2]; /* by player */
     u8 unk_91A[6];
     u16 handler_value;   /* kept by a handler between its steps: the Fusion Monster De-Fusion sent back, the
                           cards Chaos Emperor Dragon sent to the Graveyard */

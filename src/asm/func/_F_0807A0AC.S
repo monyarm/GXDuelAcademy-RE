@@ -18,7 +18,7 @@ F_0807A0AC:
     mov	r9, r0
     ldr	r1, [r7, #12]
     str	r1, [sp, #8]
-    ldr	r4, =UnkRam_02020C88
+    ldr	r4, =LinkMatch
     ldr	r0, =UnkRam_02019EE0
     add	r1, r7, #0
     add	r3, r0, #4

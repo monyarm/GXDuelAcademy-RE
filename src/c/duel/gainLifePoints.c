@@ -32,8 +32,8 @@ void GainLifePoints(s32 player, u32 amount) {
         for (i = 0; i < count; i++) InflictDamage(OPPONENT(player), FIRE_PRINCESS_DAMAGE);
         if (Duelist[OPPONENT(player)].life_points <= (u32)count * FIRE_PRINCESS_DAMAGE) {
             UnkRam_02019EE0.phase_step = 9;
-            DUEL_FIELD->select.unk_24_15 = 0;
-            DUEL_FIELD->select.unk_24_23 = 0;
+            DUEL_FIELD->select.phase_state = 0;
+            DUEL_FIELD->select.phase_frames = 0;
         }
     }
 }

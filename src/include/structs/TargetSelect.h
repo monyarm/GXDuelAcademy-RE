@@ -30,14 +30,15 @@ struct TargetSelect
     u8 duel_result:3; /* enum DuelResult */
     u8 unk_20_0:1;
     u8 unk_20_1:1;
-    u32 unk_20_2:9;
+    u8 unk_20_2:1;
+    u32 unk_20_3:8;
     u32 puzzle_retries:4; /* left, 9 at first */
     u16 phase_step:8 __attribute__((packed));
     u16 phase_substep:8 __attribute__((packed));
     u16 unk_20_31:1;
     u32 unk_24_0:15;
-    u32 unk_24_15:8;
-    u16 unk_24_23:8 __attribute__((packed));
+    u32 phase_state:8; /* where the running duel_phase_steps entry is */
+    u16 phase_frames:8 __attribute__((packed));
     u16 unk_24_31:8 __attribute__((packed));
     u16 unk_28_7:8;
     u32 unk_28_15:8;

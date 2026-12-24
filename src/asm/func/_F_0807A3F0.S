@@ -26,10 +26,10 @@ F_0807A3F0:
     bl	ProcessTargetSelectRequest
     cmp	r0, #0
     bne	.L_skip
-    bl	F_0806BF38
+    bl	RunMonsterRecord
     cmp	r0, #0
     bne	.L_skip
-    bl	F_0802503C
+    bl	RunPendingEffects
     cmp	r0, #0
     bne	.L_skip
     ldr	r4, =UnkRam_0200A220

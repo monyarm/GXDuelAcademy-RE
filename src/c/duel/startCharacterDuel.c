@@ -1,5 +1,6 @@
 #include "global.h"
 #include "duels.h"
+#include "structs/LinkMatch.h"
 #include "structs/DuelState.h"
 #include "structs/SysState.h"
 
@@ -9,7 +10,6 @@ struct Unk02019EE0
     u8 unk_0_1:7;
 };
 extern struct Unk02019EE0 UnkRam_02019EE0;
-extern u8 UnkRam_02020C88[];
 
 s32 OpenUnusedTrunkList(s32);
 s32 RunTrunkListSteps(void);
@@ -58,7 +58,7 @@ s32 StartCharacterDuel(void) {
     }
     ClearDuel();
     InitDuelState();
-    FastClearMemory(UnkRam_02020C88, 8);
+    FastClearMemory(&LinkMatch, sizeof(LinkMatch));
     switch (SysState.duel) {
         case POWER_BOND_DUEL:
         case CYBER_END_DUEL:

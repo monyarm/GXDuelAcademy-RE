@@ -134,7 +134,7 @@ TriggerCardEffectEvent:
     ldr	r0, =EffectContext_unk_7BC_0
     add	r2, r2, r0
     ldr	r0, [r2, #0]
-    ldr	r1, =~EffectContext_unk_7BC_10_MASK
+    ldr	r1, =~EffectContext_respond_step_MASK
     and	r0, r1
     movs	r1, #200
     lsl	r1, r1, #10

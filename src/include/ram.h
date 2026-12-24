@@ -1,6 +1,7 @@
 #ifndef RAM_H
 #define RAM_H
 
+#include "structs/LinkMatch.h"
 #include "structs/SaveData.h"
 #include "structs/TextState.h"
 #include "structs/StudentRankingScreen.h"

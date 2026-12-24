@@ -15,11 +15,11 @@ u16 RunAiMainPhase2(void);
 u16 RunAiEndPhase(void);
 u16 F_08064388(void);
 u16 F_08065BF8(void);
-u16 F_08025CA8(void);
+u16 StartDuelPhases(void);
 u16 F_08022C90(void);
 u16 StateMachineBattlePhase(void);
 u16 EndTurn(void);
-u16 F_08025D58(void);
+u16 FinishDuel(void);
 u16 F_080048A8(void);
 u16 RunDemoDuelScript(void);
 u16 EndDemoDuel(void);
@@ -57,7 +57,7 @@ const StepFunc ai_phase_steps[] = {
 
 /* RunDuelFrame; behind its end lies a list no code uses */
 const StepFunc duel_phase_steps[] = {
-    F_08025CA8,        F_08022C90,  F_08064B20, F_08063DC0, F_080652C0, StateMachineBattlePhase,
-    F_08064388,        F_08065BF8,  EndTurn,    F_08025D58, NULL,       F_080048A8,
+    StartDuelPhases,   F_08022C90,  F_08064B20, F_08063DC0, F_080652C0, StateMachineBattlePhase,
+    F_08064388,        F_08065BF8,  EndTurn,    FinishDuel, NULL,       F_080048A8,
     RunDemoDuelScript, EndDemoDuel, NULL,
 };

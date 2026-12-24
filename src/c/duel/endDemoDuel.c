@@ -14,13 +14,13 @@ s32 F_08009EA0(void);
 
 /* puts the cut-in option back (F_080048A8 saved it) */
 u32 EndDemoDuel(void) {
-    switch (DUEL_FIELD->select.unk_24_15) {
+    switch (DUEL_FIELD->select.phase_state) {
         case 0:
             QueueActionParam(15, 1);
-            DUEL_FIELD->select.unk_24_15++;
+            DUEL_FIELD->select.phase_state++;
             break;
         case 1:
-            if (F_08009EA0()) DUEL_FIELD->select.unk_24_15++;
+            if (F_08009EA0()) DUEL_FIELD->select.phase_state++;
             break;
         default:
             SAVE_SHOW_CUT_INS = DemoDuel->show_cut_ins;

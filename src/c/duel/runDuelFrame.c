@@ -23,8 +23,8 @@ u16 RunMessageOverDuel(void);
 u16 IsDuelTimed(void);
 u16 HandleWinCondition(void);
 s32 ProcessTargetSelectRequest(void);
-s32 F_0806BF38(void);
-s32 F_0802503C(void);
+s32 RunMonsterRecord(void);
+s32 RunPendingEffects(void);
 s32 IsPracticalExamPassed(void);
 void ExamDialogueShow(const char *text);
 
@@ -55,8 +55,8 @@ s32 RunDuelFrame(void) {
             return 0;
         }
         if (ProcessTargetSelectRequest()) return 0;
-        if (F_0806BF38()) return 0;
-        if (F_0802503C()) return 0;
+        if (RunMonsterRecord()) return 0;
+        if (RunPendingEffects()) return 0;
         if (UnkRam_02019EE0.phase_step >= 2 && UnkRam_02019EE0.phase_step <= 8 && HandleWinCondition()) {
             END_DUEL();
             return 0;
@@ -72,8 +72,8 @@ s32 RunDuelFrame(void) {
         }
         if (duel_phase_steps[UnkRam_02019EE0.phase_step]()) {
             UnkRam_02019EE0.phase_step++;
-            DUEL_FIELD->select.unk_24_15 = 0;
-            DUEL_FIELD->select.unk_24_23 = 0;
+            DUEL_FIELD->select.phase_state = 0;
+            DUEL_FIELD->select.phase_frames = 0;
         }
         return 0;
     }

@@ -155,6 +155,8 @@ enum Action
     ACTION_TOSS_COIN = 9,    /* parameters: the side it falls on, the side that was called */
     ACTION_ROLL_DIE = 11,    /* parameter: the number it shows */
     ACTION_END_DUEL = 15,
+    ACTION_SHOW_MATCH_RESULT = 16,
+    ACTION_SHOW_EXODIA = 17,
     ACTION_SHOW_DESTINY_BOARD = 18, /* parameter: the number of letters */
     ACTION_SHOW_FINAL_COUNTDOWN = 19,
     ACTION_SHOW_TIME_UP = 20,
@@ -165,6 +167,7 @@ enum Action
     ACTION_ENTER_MAIN_PHASE_2 = 25,
     ACTION_ENTER_END_PHASE = 26,
     ACTION_START_DUEL = 30,
+    ACTION_SHOW_DUEL_NUMBER = 31,   /* parameter: the duels of the match played before */
     ACTION_BLOCK_MONSTER_ZONE = 35, /* parameters: the zone (player in bit 7), 1 to block or 0 to free it */
     ACTION_SHUFFLE_DECK = 36,
     ACTION_DRAW = 37,
@@ -253,14 +256,14 @@ void QueueActionParam(u16 action, u16 param);
         return wait_step
 
 /* no effect goes on, and the next phase step is the end of the duel */
-#define END_DUEL()                    \
-    EffectContext.pending_count = 0;  \
-    EffectContext.chain.unk_241 = 0;  \
-    EffectContext.chain.length = 0;   \
-    EffectContext.unk_7CC_1 = 0;      \
-    EffectContext.unk_7BC_10 = 0;     \
-    UnkRam_02019EE0.phase_step = 9;   \
-    DUEL_FIELD->select.unk_24_15 = 0; \
-    DUEL_FIELD->select.unk_24_23 = 0
+#define END_DUEL()                      \
+    EffectContext.pending_count = 0;    \
+    EffectContext.chain.unk_241 = 0;    \
+    EffectContext.chain.length = 0;     \
+    EffectContext.resolve_step = 0;     \
+    EffectContext.respond_step = 0;     \
+    UnkRam_02019EE0.phase_step = 9;     \
+    DUEL_FIELD->select.phase_state = 0; \
+    DUEL_FIELD->select.phase_frames = 0
 
 #endif

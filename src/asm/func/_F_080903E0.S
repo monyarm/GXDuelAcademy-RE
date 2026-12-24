@@ -50,7 +50,7 @@ F_080903E0:
     add	r5, #1
     cmp	r5, #2
     ble	.L_loop
-    ldr	r2, =UnkRam_02020C88
+    ldr	r2, =LinkMatch
     ldrb	r1, [r2, #6]
     lsl	r0, r1, #30
     movs	r5, #0
@@ -125,7 +125,7 @@ F_080903E0:
 .L_skip_5:
     add	r4, #11
     add	r5, #1
-    ldr	r2, =UnkRam_02020C88
+    ldr	r2, =LinkMatch
     ldrb	r1, [r2, #6]
     lsl	r0, r1, #30
     lsr	r0, r0, #30

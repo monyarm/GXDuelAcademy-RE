@@ -36,7 +36,7 @@ F_08022C90:
     movs	r0, #28
     movs	r1, #0
     bl	QueueActionParam
-    ldr	r0, =UnkRam_02020C88
+    ldr	r0, =LinkMatch
     ldrb	r1, [r0, #6]
     movs	r0, #12
     and	r0, r1

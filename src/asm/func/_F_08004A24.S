@@ -123,7 +123,7 @@ F_08004A24:
     movs	r1, #16
     b	.L_skip_4
 .L_pool_5:
-    .word UnkRam_02020C88
+    .word LinkMatch
 .L_pool_6:
     .word SysState
 .L_pool_7:
@@ -404,7 +404,7 @@ F_08004A24:
 .endif
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_44:
-    .word UnkRam_02020C88
+    .word LinkMatch
 .L_pool_45:
     .word DuelState
 .L_pool_46:
@@ -559,7 +559,7 @@ F_08004A24:
     movs	r1, #80
     b	.L_skip_19
 .L_pool_63:
-    .word UnkRam_02020C88
+    .word LinkMatch
 .L_pool_64:
     .word DuelState
 .L_pool_65:
@@ -636,7 +636,7 @@ F_08004A24:
 .L_pool_67:
     .word DuelState
 .L_pool_68:
-    .word UnkRam_02020C88
+    .word LinkMatch
 .L_pool_69:
     .word 0x00000437
 .L_case_6:
