@@ -61,6 +61,22 @@ extern struct EchoUnit EchoUnits[3];
 extern u8 MixedSamples[2][32]; /* right (FIFO A), left (FIFO B) */
 extern u8 MixerCode[];         /* MixSound runs here, in IWRAM */
 
+extern u32 EchoVoices; /* 2 bits per mixer voice: 0 dry, n: EchoUnits[n - 1] */
+extern u32 MixerDmaDummy;
+
+/* a DMA channel that feeds a FIFO ends once it is set to a transfer that does not repeat */
+#define STOP_FIFO_DMA(n, samples)                                  \
+    {                                                              \
+        vu32 *dma = &REG_DMA##n##SAD;                              \
+                                                                   \
+        dma[0] = (u32)(samples);                                   \
+        dma[1] = (u32) & MixerDmaDummy;                            \
+        dma[2] = DMACNT_ENABLE | DMACNT_32 | DMACNT_DST_FIXED | 4; \
+        dma[2];                                                    \
+        REG_DMA##n##CNT_H = (DMACNT_32 | DMACNT_DST_FIXED) >> 16;  \
+        dma[2];                                                    \
+    }
+
 void MixSound(void);
 void InitMixer(void);
 void SetMixerRate(u32 rate);

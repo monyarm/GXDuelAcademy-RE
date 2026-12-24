@@ -3,5 +3,5 @@
 
 void StartSfxWithData(s32 a0, u32 a1) {
     StartSfx();
-    SoundDriver.unk_0 = a1;
+    SoundDriver.sfx_data = a1;
 }

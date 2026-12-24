@@ -12,7 +12,7 @@ void SerialIntr(void) asm("VBlankIntr+0xAC");
 void IrqHandler(void);
 extern u8 IrqHandlerEnd[] asm("IrqHandler+0x124");
 void CleanWRAMC1b2To1a3(void);
-void F_080EF234(void *, void *, void *);
+void InitSoundWithTwoEchoUnits(void *, void *, void *);
 s32 RunBoot(void);
 extern u8 UnkRam_03000024[];
 
@@ -53,6 +53,6 @@ void InitSystem(void) {
     SysState.repeat_mask = 0xF0;
     SysState.repeat_delay = 20;
     SysState.on_ds = IsRunningOnDs();
-    F_080EF234(UnkRam_03000024, UnkRam_03000024 + 4, &TextState.unk_30);
+    InitSoundWithTwoEchoUnits(UnkRam_03000024, UnkRam_03000024 + 4, &TextState.unk_30);
     SysState.unk_174 = 1;
 }

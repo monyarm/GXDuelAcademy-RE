@@ -1,6 +1,6 @@
-.file "drawPopupTextRow.S"
+.file "copyPopupPictureRow.S"
 .thumb
-DrawPopupTextRow:
+CopyPopupPictureRow:
     push	{r4, r5, lr}
     add	r2, r1, #0
     lsl	r0, r0, #16

@@ -4,7 +4,7 @@
 #include "structs/CardListScreen.h"
 #include "structs/SysState.h"
 
-void DrawPopupTextRow(u32 row, struct CardListEntry *entry);
+void CopyPopupPictureRow(u32 row, struct CardListEntry *entry);
 void *RenderCardFieldSprite(struct CardListEntry *entry);
 u32 GetCardListCard(u32 list, u32 entry);
 void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
@@ -12,14 +12,14 @@ void SetPopupBlend(s32 level);
 void SetPopupDarkness(s32 level);
 extern const u16 card_palettes[][64];
 
-/* from box_step 1 on: the text a row a frame, the palette of the card's picture, the fade in */
+/* from box_step 1 on: the card's picture a row a frame, the palette of the card's picture, the fade in */
 void RunPopupOpening(void) {
     switch (CardListScreen.box_step) {
         case 1:
             if (CardListScreen.box_frame <= 9u) {
-                DrawPopupTextRow(CardListScreen.box_frame++,
-                                 &CardListData.lists[CardListData.active_list]
-                                      .entries[CardListData.lists[CardListData.active_list].chosen]);
+                CopyPopupPictureRow(CardListScreen.box_frame++,
+                                    &CardListData.lists[CardListData.active_list]
+                                         .entries[CardListData.lists[CardListData.active_list].chosen]);
             } else if (CardListScreen.card_motion <= 1) {
                 const void *palette;
 

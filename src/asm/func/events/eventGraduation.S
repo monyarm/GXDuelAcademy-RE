@@ -330,7 +330,7 @@ EventGraduation:
     b	.L_F_080A2A4A
     .ltorg
 .L_case_304:
-    bl	F_080EF25C
+    bl	StopSoundOutput
     ldr	r2, =REG_DMA0SAD
     ldr	r0, [r2, #8]
     movs	r1, #128
