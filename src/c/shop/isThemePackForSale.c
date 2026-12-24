@@ -14,7 +14,7 @@ s32 IsThemePackForSale(u16 pack) {
             if (GetFlag(FLAG_SAW_JADENS_NEW_HERO)) return 1;
             break;
         case PACK_LIVE_VEHICLES:
-            if (GetDuelStatByType(CHARACTER_SYRUS, 1) > 9) return 1;
+            if (GetDuelStatByType(CHARACTER_SYRUS, DUEL_STAT_WINS) > 9) return 1;
             break;
         case PACK_RESIDENTS_OF_THE_SEA:
             if (GetFlag(FLAG_DUELED_AT_HARBOR)) return 1;
@@ -26,7 +26,7 @@ s32 IsThemePackForSale(u16 pack) {
             if (GetFlag(FLAG_DAMON_RETURNED)) return 1;
             break;
         case PACK_DRAGONS_IN_FLIGHT:
-            if (GetDuelStatByType(CHARACTER_BASTION, 1) > 9) return 1;
+            if (GetDuelStatByType(CHARACTER_BASTION, DUEL_STAT_WINS) > 9) return 1;
             break;
         case PACK_BEASTS_IN_FIGHT:
             if (GetFlag(FLAG_CHUMLEY_CHEERED_ME_UP)) return 1;
@@ -37,12 +37,14 @@ s32 IsThemePackForSale(u16 pack) {
                 return 1;
             break;
         case PACK_SPECIAL_WAYS:
-            if (GetDuelStatByType(CHARACTER_SARTYR, 0) + GetDuelStatByType(CHARACTER_SARTYR, 6) != 0)
+            if (GetDuelStatByType(CHARACTER_SARTYR, DUEL_STAT_UNK_A) +
+                    GetDuelStatByType(CHARACTER_SARTYR, DUEL_STAT_DUELS) !=
+                0)
                 return 1;
             break;
         case PACK_INVITATION_TO_THE_DARK:
-            if (GetDuelStatByType(CHARACTER_SHADOW_DUELIST, 0) +
-                    GetDuelStatByType(CHARACTER_SHADOW_DUELIST, 6) !=
+            if (GetDuelStatByType(CHARACTER_SHADOW_DUELIST, DUEL_STAT_UNK_A) +
+                    GetDuelStatByType(CHARACTER_SHADOW_DUELIST, DUEL_STAT_DUELS) !=
                 0)
                 return 1;
             break;
@@ -50,7 +52,9 @@ s32 IsThemePackForSale(u16 pack) {
             if (GetFlag(FLAG_DUELED_AT_VOLCANO)) return 1;
             break;
         case PACK_THE_WARRIORS:
-            if (GetDuelStatByType(CHARACTER_GERARD, 0) + GetDuelStatByType(CHARACTER_GERARD, 6) != 0)
+            if (GetDuelStatByType(CHARACTER_GERARD, DUEL_STAT_UNK_A) +
+                    GetDuelStatByType(CHARACTER_GERARD, DUEL_STAT_DUELS) !=
+                0)
                 return 1;
             break;
         case PACK_THE_MACHINES:

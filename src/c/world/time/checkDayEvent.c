@@ -25,7 +25,7 @@ s32 CheckDayEvent(u32 day) {
         case 715:
         case 1142:
             if (SaveData.characters[CHARACTER_FONTAINE].met && GetFlag(FLAG_BEAT_OBELISK_QUEENS) &&
-                SaveData.characters[CHARACTER_BLAIR].met && SaveData.characters[CHARACTER_CHAZZ].unk_0_0)
+                SaveData.characters[CHARACTER_BLAIR].met && SaveData.characters[CHARACTER_CHAZZ].present)
                 break;
             ClearFlag(FLAG_VALENTINE_PLANNED);
             starts = 1;
@@ -33,7 +33,7 @@ s32 CheckDayEvent(u32 day) {
         case 453:
         case 494:
         case 830:
-            if (SaveData.characters[CHARACTER_CHAZZ].unk_0_0) break;
+            if (SaveData.characters[CHARACTER_CHAZZ].present) break;
             starts = 1;
             break;
     }

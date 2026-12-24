@@ -1,7 +1,5 @@
 #include "global.h"
-#include "structs/SaveData.h"
-
-s32 FindSaveDay(u32 day, u32 period);
+#include "game/plan.h"
 
 /* lists the times without an event in the next five days: day | period << 8; returns how many */
 u32 ListFreeTimes(u16 *days) {

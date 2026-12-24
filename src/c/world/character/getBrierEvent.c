@@ -15,7 +15,8 @@ u32 GetBrierEvent(s32 room) {
 
     if (!SaveData.characters[CHARACTER_BRIER].met) event = 313;
     if (event == 0) {
-        if (GetDuelStatByType(CHARACTER_BRIER, 1) > 4 && GetDuelStatByType(CHARACTER_BEAUREGARD, 1) > 4 &&
+        if (GetDuelStatByType(CHARACTER_BRIER, DUEL_STAT_WINS) > 4 &&
+            GetDuelStatByType(CHARACTER_BEAUREGARD, DUEL_STAT_WINS) > 4 &&
             room == ROOM_DUEL_ACADEMY_DUEL_ARENA && SaveData.period == 2 &&
             !GetFlag(FLAG_COWARD_BROTHERS_GOT_SERIOUS)) {
             if (!GetFlag(FLAG_COWARD_BROTHERS_GOT_SERIOUS)) event = 589;

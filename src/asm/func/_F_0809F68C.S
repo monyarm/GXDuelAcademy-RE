@@ -107,7 +107,7 @@ F_0809F68C:
     b	.L_skip_13
     .ltorg
 .L_case_3:
-    bl	F_080CE650
+    bl	GetOctoberEveEvent
     add	r4, r0, #0
     cmp	r4, #0
     bne	.L_skip_15

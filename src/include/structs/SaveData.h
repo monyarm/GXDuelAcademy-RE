@@ -10,10 +10,20 @@ enum Dorm
     DORM_OBELISK = 2,
 } __attribute__((packed));
 
+/* the numbers GetDuelStatByType gives of the duels against a character */
+enum DuelStat
+{
+    DUEL_STAT_UNK_A = 0,
+    DUEL_STAT_WINS = 1,
+    DUEL_STAT_LOSSES = 2,
+    DUEL_STAT_DRAWS = 3,
+    DUEL_STAT_DUELS = 6, /* all of them */
+};
+
 /* A character's record (characters.json index). */
 struct SaveCharacter
 {
-    u8 unk_0_0:1; /* set and cleared together with met by the met / unmet events */
+    u8 present:1; /* can be met by now; the met and unmet events change it together with met */
     u8 mail_unlocked:1;
     u8 met:1;
     u16 room:6 __attribute__((packed)); /* where they are, 0 for nowhere */
@@ -47,8 +57,7 @@ struct SaveCard
     u32 unk_8; /* set with the first copy */
 };
 
-/* A counter of the table the give_card / card_mark? events and TakeFromCounter / AddToCounter use
-   (ids clamped to 40). */
+/* A counter (enum Counter) of the add_counter and set_counter events. */
 struct SaveCounter
 {
     u16 running:1; /* until it is 0, unless keep is set */
@@ -76,7 +85,7 @@ struct SavePack
 
 struct SaveRoom
 {
-    u8 unk_0_0:1;
+    u8 open:1; /* can be entered (the Ra dorm once Bastion can be met) */
     u8 unk_0_1:1;
     u8 character:6; /* who is there */
     u8 unk_1[1];

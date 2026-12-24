@@ -13,14 +13,14 @@ s32 UpdatePuzzleUnlocks(void) {
 
     if (GetFlag(FLAG_ALL_TUTORIALS)) return 0;
     if (GetFlag(FLAG_MORE_TUTORIALS)) {
-        if (GetDuelStatByType(5, 0) == -GetDuelStatByType(5, 6)) return 0;
+        if (GetDuelStatByType(5, DUEL_STAT_UNK_A) == -GetDuelStatByType(5, DUEL_STAT_DUELS)) return 0;
         for (i = 0; i <= 60; i++) {
             if (!SaveData.puzzles[i].won) return 0;
         }
         SetFlag(FLAG_ALL_TUTORIALS);
         return 1;
     }
-    if (GetDuelStatByType(4, 0) == -GetDuelStatByType(4, 6)) return 0;
+    if (GetDuelStatByType(4, DUEL_STAT_UNK_A) == -GetDuelStatByType(4, DUEL_STAT_DUELS)) return 0;
     if (!F_080E95A4()) return 0;
     SetFlag(FLAG_MORE_TUTORIALS);
     return 1;

@@ -13,9 +13,9 @@ u32 GetJadenEvent(u32 room) {
 
     if (SaveData.counters[8].running && SaveData.counters[8].count == 0 && room == ROOM_HARBOR_HARBOR &&
         !GetFlag(FLAG_SAW_HEROES_SCOLDED)) {
-        u32 duels = GetDuelStatByType(CHARACTER_JADEN, 1);
+        u32 duels = GetDuelStatByType(CHARACTER_JADEN, DUEL_STAT_WINS);
 
-        if (duels > GetDuelStatByType(CHARACTER_JADEN, 6) >> 1) event = 597;
+        if (duels > GetDuelStatByType(CHARACTER_JADEN, DUEL_STAT_DUELS) >> 1) event = 597;
     }
     if (event == 0) {
         EVENT_BY_RANK(SaveData.rank, 10, 16, 22);

@@ -293,7 +293,7 @@ F_080E67A4:
     neg	r0, r6
     orr	r0, r6
     lsr	r0, r0, #31
-    bl	F_080CD2A4
+    bl	PlanPartOfDay
     bl	UpdateHeadChecksum
     add	r0, r6, #0
     pop	{r3}

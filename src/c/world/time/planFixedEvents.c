@@ -4,15 +4,13 @@
 #include "counters.h"
 #include "flags.h"
 #include "game/calendar.h"
+#include "game/plan.h"
 #include "rooms.h"
 #include "schedule.h"
-#include "structs/SaveData.h"
 
 s32 GetNthWeekdayOfMonth(u32 year, u32 month, u32 n, u32 weekday);
 s32 GetFourthFriday(u32 year, u32 month);
 s32 GetNextDate(u32 month, u32 day);
-s32 FindSaveDay(u32 day, u32 period);
-u16 AddSaveDay(struct SaveDay *day);
 s32 MoveEventEarlier(u32 day, u32 period);
 void UpdateHeadChecksum(void);
 u16 GetFlag(u16 flag);

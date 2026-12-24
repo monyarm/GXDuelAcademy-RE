@@ -5,15 +5,15 @@
 u32 GetDuelStatByType(u32 character, u32 kind) {
     if (character > 35) character = 35;
     switch (kind) {
-        case 0:
+        case DUEL_STAT_UNK_A:
             return SaveData.characters[character].unk_A;
-        case 1:
+        case DUEL_STAT_WINS:
             return SaveData.characters[character].wins;
-        case 2:
+        case DUEL_STAT_LOSSES:
             return SaveData.characters[character].losses;
-        case 3:
+        case DUEL_STAT_DRAWS:
             return SaveData.characters[character].ties;
-        case 6:
+        case DUEL_STAT_DUELS:
             return SaveData.characters[character].wins + SaveData.characters[character].losses +
                    SaveData.characters[character].ties;
         default:

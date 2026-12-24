@@ -1,8 +1,6 @@
 #include "global.h"
-#include "structs/SaveData.h"
+#include "game/plan.h"
 
-u16 AddSaveDay(struct SaveDay *day);
-u32 RemoveFreeTime(u16 *days, u32 index);
 s32 Mod(s32, s32);
 s32 Random(void);
 
@@ -12,8 +10,8 @@ u32 PlanAtAnyTime(u16 *days, u32 count, struct SaveDay *event) {
 
     if (count == 0) return 0;
     pick = Mod(Random() & 0xFFFF, count);
-    period = days[pick] >> 8;
-    event->day = *(u8 *)&days[pick] + 64;
+    period = FREE_PERIOD(days[pick]);
+    event->day = FREE_DAY(days[pick]) + TODAY;
     event->period = period;
     switch (AddSaveDay(event)) {
         case 1:
