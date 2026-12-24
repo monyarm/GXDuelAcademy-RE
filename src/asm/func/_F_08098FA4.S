@@ -268,7 +268,7 @@ F_08098FA4:
     cmp	r0, #0
     beq	.L_skip_19
     movs	r0, #1
-    bl	F_08098960
+    bl	SetUpDuelTextBox
     movs	r0, #127
     ldrb	r2, [r4, #29]
     and	r0, r2
@@ -296,7 +296,7 @@ F_08098FA4:
     cmp	r5, #0
     beq	.L_skip_20
     movs	r0, #0
-    bl	F_08098960
+    bl	SetUpDuelTextBox
     ldrh	r0, [r4, #10]
     add	r0, #1
     strh	r0, [r4, #10]

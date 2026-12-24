@@ -106,7 +106,7 @@ F_080AFE70:
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     add	r0, r5, #0
-    bl	F_080AFDE0
+    bl	DrawHeaderMarks
     b	.L_case_3
 .L_case_4:
     movs	r0, #0
@@ -122,7 +122,7 @@ F_080AFE70:
     mov	sl, r0
     add	r0, r5, #0
     mov	r1, sl
-    bl	F_080AFDE0
+    bl	DrawHeaderMarks
     b	.L_case_3
 .L_case_5:
     movs	r3, #1
@@ -194,7 +194,7 @@ F_080AFE70:
     ldr	r0, [r1, #0]
     cmp	r0, #0
     bne	.L_case_3
-    ldr	r0, =F_080AD820+1
+    ldr	r0, =CopyCardListMaps+1
     str	r0, [r1, #0]
 .L_case_3:
     add	sp, #12

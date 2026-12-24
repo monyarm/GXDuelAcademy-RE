@@ -3,9 +3,9 @@
   "name": "Continuous Effects",
   "price_dp": 100,
   "cards_per_pack": 5,
-  "restock_quantity": 20,
-  "unlock_code": 1,
-  "initial_stock": 8,
+  "restock": 20,
+  "restock_weeks": 1,
+  "daily_sales": 8,
   "sections": [
     [
       "29267084",

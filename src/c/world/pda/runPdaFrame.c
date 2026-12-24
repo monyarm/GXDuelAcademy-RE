@@ -3,7 +3,7 @@
 
 u16 RunPdaPage(void);
 
-/* a frame of the PDA; returns 1 when it is closed */
+/* 1 when it is closed */
 s32 RunPdaFrame(void) {
     s32 closed;
 

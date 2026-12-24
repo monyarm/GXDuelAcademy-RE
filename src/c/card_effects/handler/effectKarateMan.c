@@ -7,7 +7,7 @@
 s32 EffectKarateMan(struct CardEffectArgs *args) {
     if (!args->negated && (LOCATION_CARD(args->location).zone & 127) == ZONE_MONSTER) {
         if (EffectContext.handler_step == EFFECT_HANDLER_STEP_START) {
-            F_08018850(args->location);
+            QueueUseOncePerTurnEffect(args->location);
             return EFFECT_HANDLER_STEP_127;
         }
         QueueActionParam(PLAYER_ACTION(args->player, ACTION_REFRESH_SELECTED_CARD), args->location);

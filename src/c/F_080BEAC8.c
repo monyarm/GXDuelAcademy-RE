@@ -16,7 +16,7 @@ void F_080BEAC8(u32 a0) {
     v1 = GetTextWidth(v0);
     DrawText((64 - v1) / 2, 1, TEXT_OUTLINE | 7, v0);
     DrawText((64 - v1) / 2, 1, 8, v0);
-    F_080B64E8((u32)&OBJ_VRAM + 18432, 0, 1);
-    F_080B64E8((u32)&OBJ_VRAM + 19456, 1, 1);
+    CopyCanvasRows((u32)&OBJ_VRAM + 18432, 0, 1);
+    CopyCanvasRows((u32)&OBJ_VRAM + 19456, 1, 1);
     TextState.pixels_4bpp = 0;
 }

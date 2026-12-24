@@ -2,7 +2,7 @@
 #include "game/objanime.h"
 #include "structs/TimedDuelScreen.h"
 
-/* the cursor on a duel of the tier, 4 to a row */
+/* 4 duels to a row */
 void DrawTimedDuelCursor(u16 duel) {
     u32 column = duel & 3;
     u32 row = duel >> 2;

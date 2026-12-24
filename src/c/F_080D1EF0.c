@@ -3,7 +3,7 @@
 #include "structs/ShopState.h"
 #include "structs/SysState.h"
 
-void F_080E347C(u32, u32, u16, u32);
+void AddFlippedOamEntry(u32, u32, u16, u32);
 
 void F_080D1EF0(void) {
     u16 frame = (SysState.vblank_count >> 4) % 3u;
@@ -13,7 +13,7 @@ void F_080D1EF0(void) {
             AddOamEntry(SCREEN_POSITION(224, 139), OBJ_8x8, frame + 18);
             break;
         case 2:
-            F_080E347C(0x8B006B, 0, frame + 18, 0x1000);
+            AddFlippedOamEntry(0x8B006B, 0, frame + 18, 0x1000);
             break;
     }
 }

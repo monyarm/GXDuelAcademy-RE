@@ -2,11 +2,10 @@
 #include "game/card.h"
 #include "structs/CardDetailScreen.h"
 
-void F_08002628(void);
+void ClearCardDetailScreen(void);
 
-/* sets up the screen that shows a card and its text */
 void OpenCardDetailScreen(u16 card, u16 a, void *b, void *text_canvas) {
-    F_08002628();
+    ClearCardDetailScreen();
     CardDetailScreen.card = card;
     CardDetailScreen.atk = CARD_STATS_ATK(card_stats[card]) * 10;
     CardDetailScreen.def = CARD_STATS_DEF(card_stats[card]) * 10;

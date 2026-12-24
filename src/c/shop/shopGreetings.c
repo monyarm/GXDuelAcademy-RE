@@ -7,7 +7,7 @@ s32 GetFourthFriday(u32 year, u32 month);
 void ShopDialogueShow(const char *text, u32, u32);
 
 /* the Tuesday of the week of a month's fourth Friday, when new packs arrive */
-#define IS_NEW_PACK_DAY(year, month) (SaveData.week_day == GetFourthFriday(year, month) - 3)
+#define IS_NEW_PACK_DAY(year, month) (SaveData.today == GetFourthFriday(year, month) - 3)
 
 void ShopGreetings(void) {
     const char *text;

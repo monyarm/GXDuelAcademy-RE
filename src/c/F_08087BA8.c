@@ -13,7 +13,7 @@ typedef struct
 
 extern CardListParamsT CardListParams_ asm("CardListParams");
 
-s32 F_08088850(void);
+s32 HandBackListEntries(void);
 s32 F_08088AB4(void);
 s32 ConfirmListChoice(void);
 
@@ -23,7 +23,7 @@ u16 F_08087BA8(void) {
 
     switch (type) {
         case 7:
-            v = F_08088850();
+            v = HandBackListEntries();
             break;
         case 8:
         case 9:

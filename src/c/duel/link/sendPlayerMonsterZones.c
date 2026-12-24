@@ -4,7 +4,6 @@
 #include "structs/SysState.h"
 #include "game/link_duel.h"
 
-/* sends the numbers of the player's cards */
 void SendPlayerMonsterZones(s32 player) {
     s32 i;
 

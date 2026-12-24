@@ -5,7 +5,7 @@
 void FastClearMemory(void *dst, u32 size);
 s32 GetTimedDuelTier(u32 duel);
 
-/* counts the timed duels won per tier */
+/* per tier */
 void CountTimedDuelsWon(void) {
     s32 i;
 

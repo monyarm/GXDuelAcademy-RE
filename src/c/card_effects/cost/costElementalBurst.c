@@ -25,7 +25,7 @@ s32 CostElementalBurst(struct CardEffectArgs *args) {
                 if (location != LOCATION_NONE && (u16)CanTributeCard(location, 3, args->location))
                     AddLocationToCardList(location);
             }
-            EffectContext.unk_7D8 = args->location;
+            EffectContext.listing_location = args->location;
             OpenEffectCardList(4, 6);
             EffectContext.cost_step++;
             break;

@@ -300,7 +300,7 @@ F_0801AE7C:
     add	r1, r7, #0
     movs	r2, #1
     movs	r3, #2
-    bl	F_0801231C
+    bl	CountLinkedCardsNamed
     add	r4, r0, #0
     cmp	r4, #0
     ble	.L_skip_20

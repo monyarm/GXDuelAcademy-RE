@@ -21,7 +21,7 @@ s32 EffectFromFusionDeck(struct CardEffectArgs *args) {
         case 128:
             if (Duelist[args->player].fusion_deck_count == 0) return 0;
             if (args->player == 1) {
-                if (F_08072ECC(LOCATION_CARD(args->location).card, 0)) return 126;
+                if (PickListCardForAi(LOCATION_CARD(args->location).card, 0)) return 126;
                 return 0;
             }
             switch (card_number_to_id[LOCATION_CARD(args->location).card]) {

@@ -30,7 +30,7 @@ F_0801D7DC:
     ldrh	r7, [r1, #0]
     and	r0, r7
     strh	r0, [r1, #0]
-    ldr	r0, =Duelist_unk_2AAA
+    ldr	r0, =Duelist_listed_locations
     add	r2, r2, r0
     add	r3, r3, r2
     movs	r1, #255

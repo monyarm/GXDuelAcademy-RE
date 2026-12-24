@@ -2,7 +2,7 @@
 #include "game/objanime.h"
 #include "structs/TimedDuelScreen.h"
 
-/* the cursor on a puzzle of the level, 4 to a row */
+/* 4 puzzles to a row */
 void DrawPuzzleCursor(u16 puzzle) {
     u32 column = puzzle & 3;
     u32 row = puzzle >> 2;

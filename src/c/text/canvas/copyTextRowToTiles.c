@@ -2,7 +2,7 @@
 #include "game/canvas.h"
 #include "structs/TextState.h"
 
-/* copies a row of the canvas to the tiles of sprites; returns 1 while there are more */
+/* 1 while there are more */
 s32 CopyTextRowToTiles(u8 *pixels) {
     if (TextState.tiles_8bpp) return 0;
     TextState.copy_out = TextState.copy_row_out;

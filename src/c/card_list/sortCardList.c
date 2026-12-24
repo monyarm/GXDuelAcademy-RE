@@ -1,8 +1,8 @@
 #include "global.h"
 #include "structs/CardListData.h"
-u16 F_08085F1C(void);
+u16 IsDeckEditorList(void);
 u32 GetCardListCard(u16 list, s32 index);
-void F_08085F34(struct CardListHalf *list, u8 location, u16 index);
+void AddMonsterToLevelGroup(struct CardListHalf *list, u8 location, u16 index);
 void AddToCardGroups(struct CardListHalf *list, u16 card, s32 index);
 void AddFusionToCardGroups(struct CardListHalf *list, u16 card, s32 index);
 void FastClearMemory(void *dst, u32 size);
@@ -12,13 +12,14 @@ void SortCardList(u16 half) {
     struct CardListHalf *list = CardListData.unk_0;
     s32 i;
 
-    if (!F_08085F1C()) {
+    if (!IsDeckEditorList()) {
         FastClearMemory(list->unk_12C0, sizeof(list->unk_12C0));
         for (i = 0; i < list->count; i++) {
             /* the whole entry, once: its fields read separately load it again */
             u32 entry = *(u32 *)&CardListData.unk_0[0].entries[i];
 
-            if ((((entry << 13) >> 24) & 127) - 100 <= 26) F_08085F34(list, (entry << 13) >> 24, i);
+            if ((((entry << 13) >> 24) & 127) - 100 <= 26)
+                AddMonsterToLevelGroup(list, (entry << 13) >> 24, i);
             else AddToCardGroups(list, (entry << 21) >> 21, i);
         }
     } else {

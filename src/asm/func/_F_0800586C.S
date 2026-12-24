@@ -68,7 +68,7 @@ F_0800586C:
     orr	r0, r1
     strh	r0, [r2, #0]
 .L_skip_2:
-    bl	F_0800BC70
+    bl	RunDuelEnd
 .L_skip_3:
     lsl	r0, r0, #16
     lsr	r0, r0, #16

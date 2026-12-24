@@ -5,7 +5,7 @@
 #include "card_ids.h"
 u16 TestCardFlagAt(u32 location, u32 flag);
 
-/* no face-up Mask of Restrict is on the field */
+/* not while a face-up Mask of Restrict is on the field */
 s32 IsTributingAllowed(void) {
     s32 player, i;
 

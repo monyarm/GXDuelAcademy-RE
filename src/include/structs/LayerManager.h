@@ -5,7 +5,7 @@
 
 struct Layer
 {
-    u16 unk_0; /* of a room's two: the character (EventNpcPart) */
+    u16 character;
     u16 expression;
     u16 set; /* 1: the alternate body and faces */
     u16 x;
@@ -22,7 +22,7 @@ struct Layer
     u16 unk_A8;
     u8 in_use:1;
     u8 unk_AA_1:1;
-    u8 unk_AA_2:1;
+    u8 blinking:1;
     u8 unk_AA_3:5;
     u8 unk_AB[1];
 };

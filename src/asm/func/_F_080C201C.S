@@ -10,7 +10,7 @@ F_080C201C:
     lsr	r1, r1, #16
     lsl	r2, r2, #16
     lsr	r5, r2, #16
-    bl	F_080C1B98
+    bl	GetDuelistReply
     add	r4, r0, #0
     cmp	r4, #0
     bne	.L_skip
@@ -58,7 +58,7 @@ F_080C201C:
     ldr	r0, =OBJ_VRAM + 0x4000
     movs	r1, #0
     movs	r2, #15
-    bl	F_080B64E8
+    bl	CopyCanvasRows
     movs	r0, #2
     neg	r0, r0
     ldrb	r1, [r4, #0]

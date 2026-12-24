@@ -15,7 +15,7 @@ CalculateDP:
     movs	DP_REWARD, #0
     movs	DP_WORK, #0
     movs	r0, #0
-    bl	F_08089794
+    bl	InitResultTextCanvas
 .ifdef REGION_JP
     ldr	r0, =SysState
     mov	r8, r0
@@ -61,7 +61,7 @@ CalculateDP:
     movs	r2, #1
     add	r3, r7, #0
     bl	DrawSjisNumber
-    bl	F_080897FC
+    bl	CopyResultCanvasToBg
     bl	F_08089850
 .ifdef REGION_JP
     ldr	r2, =0x00002001
@@ -90,7 +90,7 @@ CalculateDP:
     movs	r2, #1
     add	r3, r7, #0
     bl	DrawSjisNumber
-    bl	F_080898CC
+    bl	CopyResultTextToBg
     add	r0, r7, #0
     bl	IncrementDP
     movs	r0, #28
@@ -406,7 +406,7 @@ CalculateDP:
     bl	DrawSjisNumber
     add	r0, r4, #0
     movs	r1, #10
-    bl	F_08089990
+    bl	GetTextLinesHeight
     movs	r1, #198
     lsl	r0, r0, #24
     lsr	r0, r0, #24
@@ -477,7 +477,7 @@ CalculateDP:
     bl	DrawSjisNumber
     add	r0, r4, #0
     movs	r1, #10
-    bl	F_08089990
+    bl	GetTextLinesHeight
     movs	r1, #198
     lsl	r0, r0, #24
     lsr	r0, r0, #24
@@ -548,7 +548,7 @@ CalculateDP:
     bl	DrawSjisNumber
     add	r0, r5, #0
     movs	r1, #10
-    bl	F_08089990
+    bl	GetTextLinesHeight
     movs	r1, #198
     lsl	r0, r0, #24
     lsr	r0, r0, #24
@@ -834,7 +834,7 @@ CalculateDP:
 .L_StatAdvance:
     add	r6, #14
 .L_MainContinue:
-    bl	F_080897FC
+    bl	CopyResultCanvasToBg
     bl	F_08089850
     ldr	r2, .L_pool_44
     ldr	r4, .L_pool_45
@@ -857,7 +857,7 @@ CalculateDP:
     movs	r2, #1
     add	r3, r7, #0
     bl	DrawSjisNumber
-    bl	F_080898CC
+    bl	CopyResultTextToBg
     add	r0, r7, #0
     bl	IncrementDP
     add	r0, r6, #0

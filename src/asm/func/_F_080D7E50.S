@@ -180,14 +180,14 @@ F_080D7E50:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
-    bl	F_080D9794
+    bl	RunShopTalk
     cmp	r0, #0
     bne	.L_skip_9
     b	.L_skip_2
 .L_skip_9:
     b	.L_skip_10
 .L_case_4:
-    bl	F_080D9794
+    bl	RunShopTalk
     cmp	r0, #0
     bne	.L_skip_11
     b	.L_skip_2
@@ -244,7 +244,7 @@ F_080D7E50:
     b	.L_skip_14
     .ltorg
 .L_case_7:
-    bl	F_080D9648
+    bl	MoveShopTextBoxIn
     cmp	r0, #0
     bne	.L_skip_15
     b	.L_skip_2
@@ -335,7 +335,7 @@ F_080D7E50:
     b	.L_skip_19
     .ltorg
 .L_case_10:
-    bl	F_080D9794
+    bl	RunShopTalk
     cmp	r0, #0
     bne	.L_skip_20
     b	.L_skip_2
@@ -450,7 +450,7 @@ F_080D7E50:
     b	.L_skip_2
     .ltorg
 .L_case_14:
-    bl	F_080D9794
+    bl	RunShopTalk
 .L_skip_21:
     cmp	r0, #0
     beq	.L_skip_2
@@ -466,7 +466,7 @@ F_080D7E50:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_15:
-    bl	F_080D9648
+    bl	MoveShopTextBoxIn
     cmp	r0, #0
     beq	.L_skip_2
     ldr	r1, =ShopState

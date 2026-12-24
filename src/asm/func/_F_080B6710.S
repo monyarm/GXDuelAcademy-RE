@@ -15,7 +15,7 @@ F_080B6710:
     movs	r2, #130
     lsl	r2, r2, #3
     movs	r1, #192
-    bl	F_080E3200
+    bl	AddBlendedOamEntry8bpp
     movs	r4, #80
     add	r0, r4, #0
     orr	r0, r5
@@ -23,14 +23,14 @@ F_080B6710:
     movs	r2, #131
     lsl	r2, r2, #3
     add	r1, r5, #0
-    bl	F_080E3200
+    bl	AddBlendedOamEntry8bpp
     movs	r0, #224
     lsl	r0, r0, #14
     orr	r0, r4
     movs	r2, #139
     lsl	r2, r2, #3
     add	r1, r5, #0
-    bl	F_080E3200
+    bl	AddBlendedOamEntry8bpp
     movs	r5, #176
     lsl	r5, r5, #15
     mov	r1, r9
@@ -42,18 +42,18 @@ F_080B6710:
     lsl	r2, r2, #3
     mov	r0, r9
     add	r1, r6, #0
-    bl	F_080E3200
+    bl	AddBlendedOamEntry8bpp
     movs	r0, #48
     orr	r0, r5
     ldr	r2, =0x00000494
     add	r1, r6, #0
-    bl	F_080E3200
+    bl	AddBlendedOamEntry8bpp
     orr	r4, r5
     movs	r2, #147
     lsl	r2, r2, #3
     add	r0, r4, #0
     movs	r1, #64
-    bl	F_080E3200
+    bl	AddBlendedOamEntry8bpp
     ldr	r2, =CardListScreen
     ldr	r7, =CardListScreen_unk_18E4_0
     add	r1, r2, r7
@@ -105,7 +105,7 @@ F_080B6710:
     lsr	r2, r2, #16
     ldr	r1, =0x00004040
     str	r3, [sp, #0]
-    bl	F_080E2E6C
+    bl	AddBlendedOamEntry
     add	r5, #32
     add	r4, #4
     add	r6, #1

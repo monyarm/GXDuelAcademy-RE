@@ -49,7 +49,7 @@ F_080D5C3C:
     strh	r6, [r4, #22]
     bl	F_080D64DC
     ldrh	r0, [r4, #10]
-    bl	F_080D6A70
+    bl	DrawPasswordCardDetails
     ldrb	r3, [r4, #19]
     lsr	r0, r3, #4
     add	r1, r5, #0
@@ -172,7 +172,7 @@ F_080D5C3C:
     cmp	r0, #144
     bhi	.L_skip_5
     sub	r0, r6, #1
-    bl	F_080D6DDC
+    bl	DrawWideFrameEdge
     b	.L_skip_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

@@ -147,7 +147,7 @@ F_0807081C:
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #27
     lsr	r1, r1, #28
-    bl	F_0806E32C
+    bl	GetDragonCannonMaterial
     cmp	r0, #0
     ble	.L_skip_7
     lsl	r0, r0, #16

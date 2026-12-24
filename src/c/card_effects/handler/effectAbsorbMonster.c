@@ -6,18 +6,18 @@
 void SendCardToGraveyard(u32 location, u32 reason, u32 source);
 void CleanupCardActions(void);
 void ProcessCardActions(void);
-void F_08018850(u32 location);
-void F_080188AC(u32 location, u32 settings);
-s32 F_08011120(u32 player);
+void QueueUseOncePerTurnEffect(u32 location);
+void ActionMoveCard(u32 location, u32 settings);
+s32 FindEmptySpellTrapZone(u32 player);
 
 /* Relinquished and Thousand-Eyes Restrict: takes a monster of the opponent as an Equip Card; it is destroyed if this
    card is no longer face-up on the field */
 s32 EffectAbsorbMonster(struct CardEffectArgs *args) {
     u32 to_zone = ZONE_SPELL_TRAP << 10;
-    s32 index = F_08011120(args->player);
+    s32 index = FindEmptySpellTrapZone(args->player);
 
     if (args->negated) return 0;
-    F_08018850(args->location);
+    QueueUseOncePerTurnEffect(args->location);
     if (!CanTargetOpponentMonster(args, args->targets[0])) return 0;
     if (index == -1) return 0;
     if (!LOCATION_CARD(args->location).face_up) {
@@ -39,8 +39,8 @@ s32 EffectAbsorbMonster(struct CardEffectArgs *args) {
     CleanupCardActions();
     SendCardToGraveyard(args->targets[0], 0, args->location);
     ProcessCardActions();
-    F_080188AC(args->targets[0], CARD_MOVE_BY(args->player) | ((index & 0x3F) << 4 | to_zone) |
-                                     (LOCATION_CARD(args->targets[0]).face_up & 1) << 3);
+    ActionMoveCard(args->targets[0], CARD_MOVE_BY(args->player) | ((index & 0x3F) << 4 | to_zone) |
+                                         (LOCATION_CARD(args->targets[0]).face_up & 1) << 3);
     QueueLinkCardOrZone(args->player, args->targets[0], args->location, 6);
     QueueActionParam(PLAYER_ACTION(args->player, ACTION_REFRESH_SELECTED_CARD), args->targets[0]);
     QueueActionParam(PLAYER_ACTION(args->player, ACTION_REFRESH_SELECTED_CARD), args->location);

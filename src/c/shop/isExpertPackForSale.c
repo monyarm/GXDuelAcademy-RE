@@ -3,9 +3,9 @@
 #include "packs.h"
 #include "structs/SaveData.h"
 u16 GetFlag(u32 flag);
-u32 GetOwnedShareOfPack(u32 pack); /* how much of a pack the player has, in tenths of a percent */
+u32 GetOwnedShareOfPack(u32 pack); /* in tenths of a percent */
 
-/* 1 once an expert or special pack is for sale: at rank 8, for changing the dorm, for owning 90% of a simpler pack */
+/* at rank 8, for changing the dorm, for owning 90% of a simpler pack */
 s32 IsExpertPackForSale(u16 pack) {
     switch (pack) {
         case PACK_EXPERT_I:

@@ -5,7 +5,7 @@ F_0800C090:
     mov	r7, r8
     push	{r7}
     sub	sp, #32
-    bl	F_0809B9AC
+    bl	DrawDuelSetup
     ldr	r0, =DuelState
     ldr	r1, =0x00000437
     add	r0, r0, r1
@@ -123,7 +123,7 @@ F_0800C090:
     strb	r1, [r0, #0]
 .L_skip_8:
     movs	r0, #1
-    bl	F_0809BB44
+    bl	SetAnswerWindows
     ldr	r1, =DuelSettings
     ldrb	r0, [r1, #0]
     add	r0, #1
@@ -177,7 +177,7 @@ F_0800C090:
     bl	.L_F_0800D766
 .L_skip_11:
     movs	r0, #0
-    bl	F_0809BB44
+    bl	SetAnswerWindows
     ldr	r1, =DuelSettings
     ldrb	r0, [r1, #0]
     add	r0, #1
@@ -558,7 +558,7 @@ F_0800C090:
     strb	r1, [r0, #0]
 .L_skip_36:
     movs	r0, #1
-    bl	F_0809BB44
+    bl	SetAnswerWindows
     ldr	r0, =DuelSettings
     movs	r1, #0
     strb	r1, [r0, #1]
@@ -614,7 +614,7 @@ F_0800C090:
     bl	.L_F_0800D766
 .L_skip_39:
     movs	r0, #0
-    bl	F_0809BB44
+    bl	SetAnswerWindows
     ldr	r1, =DuelSettings
     ldrb	r0, [r1, #0]
     add	r0, #1
@@ -1548,7 +1548,7 @@ F_0800C090:
     lsl	r0, r1, #4
     sub	r0, r0, r1
     lsl	r0, r0, #3
-    bl	F_08025664
+    bl	SetDuelTimers
     movs	r0, #8
     ldrb	r6, [r6, #2]
     and	r0, r6
@@ -1569,7 +1569,7 @@ F_0800C090:
 .L_skip_91:
     strb	r0, [r4, #6]
     movs	r0, #2
-    bl	F_0809BB44
+    bl	SetAnswerWindows
     ldr	r0, =DuelSettings
     ldrb	r1, [r0, #0]
     add	r1, #1
@@ -1679,7 +1679,7 @@ F_0800C090:
     lsl	r0, r1, #4
     sub	r0, r0, r1
     lsl	r0, r0, #3
-    bl	F_08025664
+    bl	SetDuelTimers
     movs	r0, #8
     ldrb	r4, [r4, #2]
     and	r0, r4
@@ -1700,7 +1700,7 @@ F_0800C090:
 .L_skip_98:
     strb	r0, [r5, #6]
     movs	r0, #1
-    bl	F_0809BB44
+    bl	SetAnswerWindows
     ldr	r0, =DuelSettings
     ldrb	r1, [r0, #0]
     add	r1, #1
@@ -1769,7 +1769,7 @@ F_0800C090:
     b	.L_F_0800D766
 .L_skip_102:
     movs	r0, #0
-    bl	F_0809BB44
+    bl	SetAnswerWindows
     ldr	r0, =DuelSettings
     ldrb	r1, [r0, #0]
     add	r1, #1
@@ -2608,7 +2608,7 @@ F_0800C090:
     strb	r1, [r0, #0]
 .L_skip_153:
     movs	r0, #1
-    bl	F_0809BB44
+    bl	SetAnswerWindows
     ldr	r2, =DuelSettings
     ldrb	r0, [r2, #0]
     add	r0, #1
@@ -2669,7 +2669,7 @@ F_0800C090:
     cmp	r0, #0
     beq	.L_F_0800D766
     movs	r0, #0
-    bl	F_0809BB44
+    bl	SetAnswerWindows
     ldr	r1, =DuelSettings
     ldrb	r0, [r1, #0]
     add	r0, #1
@@ -2802,7 +2802,7 @@ F_0800C090:
     strb	r0, [r1, #0]
 .L_skip_159:
     movs	r0, #1
-    bl	F_0809BB44
+    bl	SetAnswerWindows
     ldr	r1, =DuelSettings
     ldrb	r0, [r1, #0]
     add	r0, #1
@@ -2856,7 +2856,7 @@ F_0800C090:
     b	.L_F_0800D766
 .L_skip_162:
     movs	r0, #0
-    bl	F_0809BB44
+    bl	SetAnswerWindows
     ldr	r1, =DuelSettings
     ldrb	r0, [r1, #0]
     add	r0, #1

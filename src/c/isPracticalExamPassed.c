@@ -2,7 +2,7 @@
 #include "structs/Duelist.h"
 #include "structs/SysState.h"
 
-/* 1 if the practical exam `SysState.duel` is passed */
+/* the one in `SysState.duel` */
 s32 IsPracticalExamPassed(void) {
     switch (SysState.duel) {
         case 0:

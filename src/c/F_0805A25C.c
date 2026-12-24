@@ -9,7 +9,7 @@ u16 CheckFusionMaterials(u32, u32, u32, u32, u32, u32);
 u16 F_0805A25C(u8 a0, u32 a1, u32 a2) {
     u32 is_contract = 1;
 
-    switch (card_number_to_id[LOCATION_CARD(EffectContext.unk_7D8).card]) {
+    switch (card_number_to_id[LOCATION_CARD(EffectContext.listing_location).card]) {
         case CARD_CONTRACT_WITH_THE_ABYSS:
         case CARD_EARTH_CHANT:
             break;

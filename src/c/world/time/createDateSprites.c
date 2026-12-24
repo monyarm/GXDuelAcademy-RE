@@ -9,7 +9,7 @@ void FormatDate(u32 day, char *out, u32 with_weekday);
 u32 F_080A8194(struct ObjWindowPiece **sprites, u32 position, u32 size, u32 tile, u32);
 void FadeScreenToBlack(void);
 
-/* makes sprites with a day's date; returns their number */
+/* returns their number */
 u32 CreateDateSprites(u32 day, u32 tile, u32 palette, struct ObjWindowPiece **sprites) {
     char text[48];
     s32 width, shown, tiles;

@@ -25,9 +25,9 @@ s32 EffectCut4894(struct CardEffectArgs *args, s32 a1, s32 a2, s32 a3) {
             v0 = v0 + 1;
         } while (v0 <= 1);
         if (args->player) {
-            action = ACTION_PLAYER_1 | ACTION_UNK_50;
+            action = ACTION_PLAYER_1 | ACTION_FORBID_POSITION_CHANGES;
         } else {
-            action = ACTION_UNK_50;
+            action = ACTION_FORBID_POSITION_CHANGES;
         }
         QueueActionParams(action, 1, 0);
     }

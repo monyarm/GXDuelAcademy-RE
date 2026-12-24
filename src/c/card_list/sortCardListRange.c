@@ -1,14 +1,14 @@
 #include "global.h"
 #include "structs/CardListData.h"
 
-s32 F_080B7450(u16 *entries, s32 a, s32 b); /* swaps two */
+s32 SwapListEntries(u16 *entries, s32 a, s32 b);
 
-/* sorts part of a card list (quicksort) with the comparison in use, equal entries by their place */
+/* quicksort with the comparison in use, equal entries by their place */
 void SortCardListRange(u16 half, u16 *entries, s32 first, s32 last, u16 descending) {
     s32 split, i;
 
     if (first >= last) return;
-    F_080B7450(entries, first, (first + last) / 2);
+    SwapListEntries(entries, first, (first + last) / 2);
     split = first;
     for (i = first + 1; i <= last; i++) {
         s32 order = ((s32 (*)(u32, u32, u32))CardListData.unk_E190)(half, entries[i], entries[first]);
@@ -21,12 +21,12 @@ void SortCardListRange(u16 half, u16 *entries, s32 first, s32 last, u16 descendi
             if (descending) order = -order;
         }
         if (!descending) {
-            if (order < 0) F_080B7450(entries, ++split, i);
+            if (order < 0) SwapListEntries(entries, ++split, i);
         } else {
-            if (order > 0) F_080B7450(entries, ++split, i);
+            if (order > 0) SwapListEntries(entries, ++split, i);
         }
     }
-    F_080B7450(entries, first, split);
+    SwapListEntries(entries, first, split);
     SortCardListRange(half, entries, first, split - 1, descending);
     SortCardListRange(half, entries, split + 1, last, descending);
 }

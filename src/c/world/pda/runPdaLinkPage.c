@@ -6,7 +6,7 @@ s32 DrawPdaLinkEntries(void);
 s32 RunPdaLinkEntries(void);
 s32 F_080C685C(void);
 
-/* the steps around the PDA's link page: it slides in, runs and slides out */
+/* it slides in, runs and slides out */
 void RunPdaLinkPage(void) {
     switch (PdaScreen.page_step) {
         case 0:

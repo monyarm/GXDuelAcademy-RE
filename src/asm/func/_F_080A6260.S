@@ -68,7 +68,7 @@ F_080A6260:
     add	r1, r6, #0
     ldr	r2, [sp, #128]
     ldr	r3, [sp, #132]
-    bl	F_080A6508
+    bl	DrawDimmedPictureRow
     b	.L_skip_5
 .L_skip_3:
     mov	ip, r6

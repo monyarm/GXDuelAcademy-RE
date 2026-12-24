@@ -12,8 +12,8 @@
 s32 SelectEffectTarget(struct CardEffectArgs *args, u32 target);
 void SetTargetSelectRequest(u32 player, u32 request, u32 a2, u32 a3);
 s32 CountCardInZones(u32 card, u32 except, u32 players, u32 zones, u32 states, u32 a5);
-s32 F_08072D44(struct CardEffectArgs *args, u32 a1, u32 source);
-void F_08018850(u32 location);
+s32 PickMonsterToDestroyForAi(struct CardEffectArgs *args, u32 a1, u32 source);
+void QueueUseOncePerTurnEffect(u32 location);
 
 /* tosses 3 coins and destroys as many monsters as came up heads */
 s32 EffectGatlingDragon(struct CardEffectArgs *args) {
@@ -23,7 +23,7 @@ s32 EffectGatlingDragon(struct CardEffectArgs *args) {
     if (args->negated) return 0;
     switch (EffectContext.handler_step) {
         case 128:
-            F_08018850(args->location);
+            QueueUseOncePerTurnEffect(args->location);
             SetTargetSelectRequest(args->player, 22, 0, 0);
             return 127;
         case 127:
@@ -36,13 +36,13 @@ s32 EffectGatlingDragon(struct CardEffectArgs *args) {
                                  STATE_FACE_DOWN | STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE, 0) == 0)
                 return 0;
             if (args->player == 1) {
-                location = F_08072D44(args, 1, args->location);
+                location = PickMonsterToDestroyForAi(args, 1, args->location);
                 if (location != LOCATION_NONE && SelectEffectTarget(args, location)) {
                     DestroyCard(args->player, location, args->location);
                     if (--EffectContext.handler_counter == 0) return 0;
                     return 126;
                 }
-                location = F_08072D44(args, 0, args->location);
+                location = PickMonsterToDestroyForAi(args, 0, args->location);
                 if (location != LOCATION_NONE && SelectEffectTarget(args, location)) {
                     DestroyCard(args->player, location, args->location);
                     if (--EffectContext.handler_counter == 0) return 0;

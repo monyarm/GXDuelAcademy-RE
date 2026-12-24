@@ -16,7 +16,7 @@ F_08087258:
     .ltorg
 .L_skip:
     movs	r0, #0
-    bl	F_080860B8
+    bl	GoToNextListEntry
     cmp	r0, #0
     beq	.L_skip_3
     movs	r0, #1

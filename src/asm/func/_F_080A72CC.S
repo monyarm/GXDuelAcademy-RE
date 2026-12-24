@@ -34,7 +34,7 @@ F_080A72CC:
     b	.L_skip_27
     .ltorg
 .L_skip_25:
-    bl	F_080A50E8
+    bl	DrawExamAnswers
     bl	F_080A5184
     b	.L_skip_28
 .L_skip_26:
@@ -55,7 +55,7 @@ F_080A72CC:
     bne	.L_skip_27
     bl	WriteExamQuestion
     bl	DrawExamQuestion
-    bl	F_080A4E40
+    bl	FillTileSquare
     strh	r7, [r5, #10]
     movs	r0, #3
     neg	r0, r0
@@ -73,7 +73,7 @@ F_080A72CC:
 .L_skip_27:
     movs	r7, #1
 .L_skip_30:
-    bl	F_080A55B0
+    bl	DrawExamTimeBar
     add	r0, r7, #0
     pop	{r4, r5, r6, r7}
     pop	{r1}

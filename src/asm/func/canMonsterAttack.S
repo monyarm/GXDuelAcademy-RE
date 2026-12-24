@@ -570,7 +570,7 @@ CanMonsterAttack:
 .L_skip_40:
     mov	r0, r9
     movs	r1, #1
-    bl	F_08010D64
+    bl	CountMonstersOfType
     cmp	r0, #1
     bgt	.L_skip_41
     b	.L_skip

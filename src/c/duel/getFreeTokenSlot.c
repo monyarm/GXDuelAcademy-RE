@@ -3,7 +3,7 @@
 #include "game/duel.h"
 #include "structs/DuelField.h"
 
-/* the location of the player's first free Token slot, 255 without one */
+/* 255 without one */
 u32 GetFreeTokenSlot(u32 player) {
     s32 slot;
 

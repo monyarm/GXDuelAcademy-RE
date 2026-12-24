@@ -3,7 +3,7 @@
 #include "structs/Unk1DC.h"
 
 s32 Div(s32 a, s32 b);
-void F_080A47AC(u32 n);
+void ShowChoiceInColor(u32 n);
 void MoveSprites(void *sprites, u32 count, u32 position);
 
 /* moves the four corners of the frame to the choice made and lets its colours go round */
@@ -21,7 +21,7 @@ void AnimateChoiceFrame(u16 has_cards) {
         screen->unk_4C6 =
             screen->unk_4CA + Div((screen->unk_4CE - screen->unk_4CA) * passed, screen->unk_4D2);
         if (screen->unk_4D0 == 0) {
-            if (has_cards == 1) F_080A47AC(screen->choice);
+            if (has_cards == 1) ShowChoiceInColor(screen->choice);
             screen->unk_4D2 = 0;
             screen->unk_4D0 = 0;
             screen->unk_544_2 = 0;

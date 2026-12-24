@@ -40,16 +40,16 @@ struct SaveCharacter
 struct SaveCard
 {
     u8 language:3;
-    u8 unk_0_3:2;
-    u8 unk_0_5:1;
+    u8 animation_speed:2;
+    u8 confirm_activation:1;
     u8 unk_0_6:1;
-    u8 unk_0_7:1;
-    u8 unk_1_0:1;
-    u8 unk_1_1:5;
+    u8 show_cut_ins:1;
+    u8 japanese_names:1;
+    u8 deck_in_use:5;
     u8 unk_1_6:2;
     u8 unk_2[2];
     u16 unk_4_0:1;
-    u8 unk_4_1:1; /* set with the first copy (AddCopiesToTrunk) */
+    u8 obtained:1;
     u16 unk_4_2:1;
     u16 count:8;
     u16 unk_4_11:5;
@@ -94,7 +94,7 @@ struct SaveRoom
 
 struct SaveTimedDuel
 {
-    u8 open:1; /* its tier is within reach (F_080C8A2C) */
+    u8 open:1; /* its tier is within reach (OpenTimedDuelsInReach) */
     u8 won:1;  /* a tier opens when 70% of the one before are (GetHighestOpenTimedDuelTier) */
     u8 unk_0_2:1;
     u8 unk_0_3:5;
@@ -114,10 +114,10 @@ struct SaveDay
     u16 room:5; /* enum Room (its first 32), 0: where the player is */
     u16 unk_3_4:3;
     u16 done:1;
-    u16 kind:4; /* 3: with the character's name (F_080BE89C) */
+    u16 kind:4; /* 3: with the character's name (FormatDayRecord) */
     u16 unk_4_4:12;
     u16 unk_6_0:1;
-    u16 script:15; /* the event */
+    u16 event:15;
 };
 
 /* The save data, at the EWRAM base: F_080E1B9C reads it from SRAM at boot, the game plays in
@@ -156,7 +156,7 @@ struct SaveData
 {
     struct SaveCard cards[1200]; /* by card number - 1 */
     u8 unk_3840[4];
-    u32 week_day;
+    u32 today;
     u32 duel_points;
     enum Room room:12;
     enum Period period:2;
@@ -191,13 +191,14 @@ extern struct SaveData SaveData;
    anonymous unions, so they are reached through these. */
 #define DUEL_POINTS_MAX 99999999
 
-#define SAVE_OPTIONS            (SaveData.cards[0])
-#define SAVE_LANGUAGE           (SAVE_OPTIONS.language) /* 0 Japanese, 1 English (SetLanguage) */
-#define SAVE_ANIMATION_SPEED    (SAVE_OPTIONS.unk_0_3)  /* 0..3; the fades take it + 1 */
-#define SAVE_CONFIRM_ACTIVATION (SAVE_OPTIONS.unk_0_5) /* ask before activating Quick-Play Spells and Traps */
-#define SAVE_OPTION_0_6         (SAVE_OPTIONS.unk_0_6)
-#define SAVE_SHOW_CUT_INS       (SAVE_OPTIONS.unk_0_7) /* the duelists' cut-ins in a duel (RunCutInScreen) */
-#define SAVE_JAPANESE_NAMES     (SAVE_OPTIONS.unk_1_0) /* on a Japanese ROM, the card names in Japanese */
-#define SAVE_DECK               (SAVE_OPTIONS.unk_1_1) /* the deck in use (the highlighted row of the deck list) */
+#define SAVE_OPTIONS         (SaveData.cards[0])
+#define SAVE_LANGUAGE        (SAVE_OPTIONS.language)        /* 0 Japanese, 1 English (SetLanguage) */
+#define SAVE_ANIMATION_SPEED (SAVE_OPTIONS.animation_speed) /* 0..3; the fades take it + 1 */
+#define SAVE_CONFIRM_ACTIVATION \
+    (SAVE_OPTIONS.confirm_activation) /* ask before activating Quick-Play Spells and Traps */
+#define SAVE_OPTION_0_6     (SAVE_OPTIONS.unk_0_6)
+#define SAVE_SHOW_CUT_INS   (SAVE_OPTIONS.show_cut_ins) /* the duelists' cut-ins in a duel (RunCutInScreen) */
+#define SAVE_JAPANESE_NAMES (SAVE_OPTIONS.japanese_names) /* on a Japanese ROM, the card names in Japanese */
+#define SAVE_DECK           (SAVE_OPTIONS.deck_in_use) /* the deck in use (the highlighted row of the deck list) */
 
 #endif

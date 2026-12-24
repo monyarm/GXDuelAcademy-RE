@@ -1,7 +1,6 @@
 #include "global.h"
 #include "structs/SaveData.h"
 
-/* takes copies of a card out of the trunk */
 void RemoveCardFromTrunk(u16 card, s32 count) {
     struct SaveData *save = &SaveData;
     u32 i = card;

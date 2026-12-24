@@ -4,7 +4,7 @@
 
 void UnlinkCard(u32 location);
 
-/* ends a card's link and those of the cards linked to it */
+/* its own and those of the cards linked to it */
 void BreakCardLinks(u16 location) {
     s32 i, j;
 

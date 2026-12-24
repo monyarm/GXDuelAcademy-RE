@@ -8,5 +8,5 @@ void F_080A5E84(void) {
     struct Unk1DC *screen = (struct Unk1DC *)SysState.unk_1DC;
     u32 i;
 
-    for (i = 0; i < screen->unk_52C; i++) FreeSprite(screen->unk_51C[i]);
+    for (i = 0; i < screen->picture_sprite_count; i++) FreeSprite(screen->picture_sprites[i]);
 }

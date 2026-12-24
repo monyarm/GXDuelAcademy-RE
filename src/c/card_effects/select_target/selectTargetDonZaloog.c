@@ -8,7 +8,7 @@
 #include "game/duel.h"
 #include "game/gfx.h"
 
-s32 F_08034E9C(struct CardEffectArgs *args, u32 target, s32 choice);
+s32 CanUseDonZaloogChoice(struct CardEffectArgs *args, u32 target, s32 choice);
 void AskMultiple(const char *text, const char *a, const char *b, const char *c);
 void AddEffectTarget(struct CardEffectArgs *args, u32 target);
 s32 SelectEffectTarget(struct CardEffectArgs *args, u32 target);
@@ -24,7 +24,7 @@ s32 SelectTargetDonZaloog(struct CardEffectArgs *args, u32 target) {
             if (args->player != 0) return 1;
             possible = 0;
             for (i = 0; i <= 1; i++)
-                if (F_08034E9C(args, target, i)) possible |= 1 << i;
+                if (CanUseDonZaloogChoice(args, target, i)) possible |= 1 << i;
             switch (possible) {
                 case 0:
                     return 1;

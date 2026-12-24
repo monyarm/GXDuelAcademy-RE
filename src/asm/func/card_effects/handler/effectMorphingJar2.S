@@ -364,7 +364,7 @@ EffectMorphingJar2:
     mov	r2, sl
     ldrb	r0, [r2, #0]
     add	r1, r5, #0
-    bl	F_0801AAD4
+    bl	QueueShowCardToGraveyard
     mov	r3, r9
     ldrh	r3, [r3, #0]
     lsl	r2, r3, #23

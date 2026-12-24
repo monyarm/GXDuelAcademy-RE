@@ -1,7 +1,6 @@
 #include "global.h"
 #include "structs/SaveData.h"
 
-/* one of the numbers kept about the duels against a character */
 u32 GetDuelStatByType(u32 character, u32 kind) {
     if (character > 35) character = 35;
     switch (kind) {

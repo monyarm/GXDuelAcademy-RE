@@ -159,7 +159,7 @@ EventDeckPoolScreen:
     movs	r1, #4
     ldrsh	r0, [r6, r1]
     add	r5, r0, #1
-    bl	F_0807A030
+    bl	GetDeckPoolSize
     add	r4, r0, #0
     movs	r2, #4
     ldrsh	r0, [r6, r2]
@@ -174,7 +174,7 @@ EventDeckPoolScreen:
     bl	F_0809D908
     cmp	r0, #1
     bne	.L_skip_11
-    bl	F_0809DB10
+    bl	ResetRoomWindows
     movs	r0, #0
     strh	r0, [r6, #8]
     b	.L_skip_12

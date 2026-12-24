@@ -131,7 +131,7 @@ F_080BB8C0:
     movs	r3, #0
     bl	AgbAssert
 .L_skip_8:
-    bl	F_080BB890
+    bl	GetDialogueMap
     lsl	r1, r4, #6
     add	r0, r0, r1
     mov	r3, sl

@@ -8,9 +8,9 @@ struct PdaRecordScreen
     u32 unk_0_4:3;
     u32 unk_0_7:2;
     u32 unk_0_9:2;
-    u32 cell:8;                            /* the chosen record, 3 in a row */
-    u16 known:8;                           /* a bit per duelist: name and bio are shown */
-    u16 unk_3_3:8 __attribute__((packed)); /* a bit per duelist: the record can be opened */
+    u32 cell:8;  /* the chosen record, 3 in a row */
+    u16 known:8; /* a bit per duelist: name and bio are shown */
+    u16 open_records:8 __attribute__((packed));
     u8 unk_4_3:5;
     u8 unk_5;
     u16 text_height;

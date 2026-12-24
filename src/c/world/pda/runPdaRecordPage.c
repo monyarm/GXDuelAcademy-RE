@@ -3,9 +3,8 @@
 
 s32 OpenPdaRecordMenu(u16 *step);
 s32 F_080C4444(void);
-s32 F_080C44D0(u16 *step);
+s32 CloseDuelRecordScreen(u16 *step);
 
-/* the PDA's page of the duelists' records */
 void RunPdaRecordPage(void) {
     switch (PdaScreen.page_step) {
         case 0:
@@ -23,7 +22,7 @@ void RunPdaRecordPage(void) {
             if (F_080C4444()) PdaScreen.page_step = 5;
             break;
         case 5:
-            if (F_080C44D0(&PdaScreen.substep)) {
+            if (CloseDuelRecordScreen(&PdaScreen.substep)) {
                 CLOSE_PDA_PAGE();
             }
             break;

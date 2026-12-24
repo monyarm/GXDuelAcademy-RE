@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/calendar.h"
 #include "flags.h"
 #include "rooms.h"
 #include "structs/SaveData.h"
@@ -13,7 +14,7 @@ void ClearFlag(s32 flag);
 s32 RunDay(void);
 void StartScreen(ScreenFunc screen);
 
-/* ends the day: clears what lasts one day, counts the days to the next weekend on Mondays, starts the next */
+/* clears what lasts one day, counts the days to the next weekend on Mondays, starts the next */
 s32 EndDay(void) {
     u32 i;
 
@@ -23,7 +24,7 @@ s32 EndDay(void) {
     F_080A1814();
     F_080A80C0();
     SysState.vblank_callback = NULL;
-    if (SaveData.week_day % 7 == 1) {
+    if (WEEKDAY(SaveData.today) == MONDAY) {
         RestockPacks();
         SysState.days_passed = AdvanceTime();
     }

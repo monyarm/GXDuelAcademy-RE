@@ -10,7 +10,7 @@
 
 s32 SelectTargetCopycat(struct CardEffectArgs *args) {
     if (args->player) {
-        s32 location = F_08072D44(args, 1, -1);
+        s32 location = PickMonsterToDestroyForAi(args, 1, -1);
         args->target_count = 0;
         if (location != LOCATION_NONE) SelectEffectTarget(args, location);
         return 1;

@@ -4,9 +4,9 @@
 #include "structs/PackOpening.h"
 #include "structs/SysState.h"
 
-void F_080D4984(void);
+void DarkenOtherRows(void);
 
 DEFINE_SCROLL_BAR_KEYS(OpenedCardsScrollBarKeys, {
-    F_080D4984();
+    DarkenOtherRows();
     PackOpening.unk_17A4_9 = 0;
 })

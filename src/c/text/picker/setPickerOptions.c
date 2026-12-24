@@ -6,7 +6,7 @@
 void ClearOptionPicker(void);
 void DrawPickerOption(u32 option);
 
-/* gives the option picker its options and shows the one to start with */
+/* and shows the one to start with */
 void SetPickerOptions(u32 count, u32 option, const char *const *texts, const void *const *icons, u32 x,
                       u32 y) {
     struct OptionPicker *picker = SysState.option_picker;

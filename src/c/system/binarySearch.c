@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/TextState.h"
 
-/* binary search in a sorted table: the index of the first record equal to the key, `count` if there is none */
+/* the index of the first record equal to the key, `count` if there is none */
 u32 BinarySearch(const void *key, const u8 *base, u16 count, u16 size,
                  s32 (*compare)(const void *, const void *)) {
     s32 low = 0;

@@ -4,7 +4,7 @@
 s32 IsFusionMonster(u16 card);
 void UpdateHeadChecksum(void);
 
-/* puts a card into a saved deck's Side Deck, or a Fusion Monster into its Fusion Deck; 0 if it is full */
+/* a Fusion Monster goes into the Fusion Deck; 0 if it is full */
 s32 AddCardToSideDeck(s32 deck, u16 card) {
     if (card == 0) goto full;
     if (IsFusionMonster(card)) {

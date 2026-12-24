@@ -5,7 +5,7 @@
 s32 Div(s32 a, s32 b);
 void F_080BB8C0(u32 position, u32, u32);
 
-/* closes a dialogue's text box, shrinking to the middle for 10 frames where its settings say so */
+/* shrinking to the middle for 10 frames where its settings say so */
 u16 CloseDialogueBox(void) {
     struct Dialogue *text = SysState.dialogue;
 

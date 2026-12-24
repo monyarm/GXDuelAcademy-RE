@@ -70,7 +70,7 @@ EventNpcImmediate:
     lsr	r4, r0, #16
     add	r0, r4, #0
     movs	r1, #1
-    bl	F_080014B0
+    bl	SetLayerBlinking
     add	r0, r4, #0
     movs	r1, #1
     bl	F_08001A08

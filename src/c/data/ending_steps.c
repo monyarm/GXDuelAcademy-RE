@@ -7,7 +7,7 @@ u16 F_080DAD7C(void);
 u16 F_080DAF24(void);
 u16 F_080DB0F0(void);
 u16 F_080DB18C(void);
-u16 F_080DB344(void);
+u16 TurnEndingCard(void);
 u16 F_080DB4EC(void);
 u16 F_080DB540(void);
 u16 F_080DB6C0(void);
@@ -26,7 +26,7 @@ const StepFunc ending_credits_steps[] = {
 const StepFunc ending_congratulations_steps[] = {
     F_080DB0F0,
     F_080DB18C,
-    F_080DB344,
+    TurnEndingCard,
     NULL,
 };
 

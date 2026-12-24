@@ -55,7 +55,7 @@ void InitSchoolYear(void) {
         day->kind = 0;
         day->unk_4_4 = 0;
         day->unk_6_0 = 0;
-        day->script = 0;
+        day->event = 0;
         day++;
     }
     SaveData.day_count = 0;
@@ -90,7 +90,7 @@ void InitSchoolYear(void) {
     shop.kind = SCHEDULE_SHOP;
     shop.unk_4_4 = 0;
     shop.unk_6_0 = 1;
-    shop.script = 0;
+    shop.event = 0;
     AddSaveDay(&shop);
     UpdateHeadChecksum();
 }

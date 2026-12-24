@@ -13,7 +13,7 @@
 void SendCardToGraveyard(u32 location, u32 reason, u32 source);
 void CleanupCardActions(void);
 void ProcessCardActions(void);
-void F_08018850(u32 location);
+void QueueUseOncePerTurnEffect(u32 location);
 
 /* removes up to 3 monsters in the Graveyard from play; a link to itself counts each */
 s32 EffectBazooTheSoulEater(struct CardEffectArgs *args) {
@@ -23,7 +23,7 @@ s32 EffectBazooTheSoulEater(struct CardEffectArgs *args) {
     if (args->negated) return 0;
     switch (EffectContext.handler_step) {
         case 128:
-            F_08018850(args->location);
+            QueueUseOncePerTurnEffect(args->location);
             if (CountEffectCandidates(args->player, card_number_to_id[LOCATION_CARD(args->location).card],
                                       0) <= 0)
                 return 0;

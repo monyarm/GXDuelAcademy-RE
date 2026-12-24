@@ -8,7 +8,7 @@ void DrawRankingSprites(void);
 void DrawRankingScores(u16 row);
 void PlaySfx(u32 id);
 
-/* one frame of the ranking: Up and Down scroll the list, L and R change the page; 1 when it is left */
+/* Up and Down scroll the list, L and R change the page; 1 when it is left */
 s32 RunStudentRanking(void) {
     DrawRankingSprites();
     switch (StudentRankingScreen.step) {

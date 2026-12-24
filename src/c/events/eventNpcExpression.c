@@ -16,7 +16,7 @@ s32 EventNpcExpression(const u16 *args) {
     if (!RoomState.command_started) {
         RoomState.command_started = 1;
         for (i = 0; i < 2; i++) {
-            if (RoomNpcs.manager.layers[i].unk_0 == character) {
+            if (RoomNpcs.manager.layers[i].character == character) {
                 SetLayerExpression(i, expression, MessageText);
                 break;
             }

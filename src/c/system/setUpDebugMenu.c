@@ -11,7 +11,7 @@ void F_080E27CC(void);
 extern const u16 ui_system_debug_font_pal[];
 extern const u8 ui_system_debug_font[];
 
-/* sets the debug menu up in two frames; 1 when it is ready */
+/* in two frames; 1 when it is ready */
 s32 SetUpDebugMenu(void) {
     u32 step = SysState.step_3;
 

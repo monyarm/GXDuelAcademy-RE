@@ -4,7 +4,7 @@
 s32 Div(s32 a, s32 b);
 void F_0809C9FC(u32 size, u32 a1);
 
-/* closes the dialogue window over 10 frames */
+/* over 10 frames */
 s32 EventWindowClose(void) {
     if (!RoomState.command_started) {
         if (!RoomDialog.open) goto done;

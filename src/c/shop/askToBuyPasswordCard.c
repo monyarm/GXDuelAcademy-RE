@@ -30,7 +30,6 @@ void InitOptionPicker(struct OptionPicker *picker, void *canvas, u32 tile, u32 p
 void SetPickerOptions(u32 count, u32 option, const char *const *texts, const void *const *icons, u32 x,
                       u32 y);
 
-/* asks whether to buy the password's card for its price */
 void AskToBuyPasswordCard(void) {
     char text[0x800];
 

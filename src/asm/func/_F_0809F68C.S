@@ -124,7 +124,7 @@ F_0809F68C:
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #26
     lsr	r1, r1, #30
-    bl	F_0809C854
+    bl	LoadRoomBackground
     ldr	r6, =RoomState
     movs	r3, #170
     lsl	r3, r3, #1

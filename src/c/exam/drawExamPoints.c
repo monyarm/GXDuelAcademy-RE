@@ -6,7 +6,7 @@
 s32 F_080DE6B8(void);
 s32 Mod(s32, s32);
 
-/* the exam's points: two digits and the word, as sprites */
+/* two digits and the word, as sprites */
 void DrawExamPoints(s32 points) {
     s32 tile = 158;
     u32 digit;

@@ -124,8 +124,8 @@ F_080ED61C:
 .L_skip:
     bl	ScrollMapToCursor
     bl	F_080EBB70
-    bl	F_080EC104
-    bl	F_080EC2D4
+    bl	DrawNewMapColumns
+    bl	MoveMapPins
     bl	F_080EC48C
     ldr	r6, =MapScreen
     ldrh	r5, [r6, #38]

@@ -1,7 +1,7 @@
 #include "global.h"
 #include "game/gfx.h"
 
-/* draws a number with sprites, from x to the left; with zeros in front if asked */
+/* from x to the left; with zeros in front if asked */
 void DrawObjNumber(u32 number, u16 x, u16 y, u16 digits, u16 zeros, u16 palette) {
     s32 i;
 

@@ -6,7 +6,7 @@
 void FastClearMemory(void *dst, u32 size);
 u16 AddOpenedCardToList(u16 pack, u16 rarity, u16 card, u16 unk);
 
-/* lists the opened cards of the chosen pack, or of all */
+/* of the chosen pack, or of all */
 void ListOpenedCards(void) {
     struct CardListHalf *list = &CardListData.unk_0[0];
     u8 pack = PackOpening.pack;

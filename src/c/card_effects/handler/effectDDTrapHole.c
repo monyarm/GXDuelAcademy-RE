@@ -8,7 +8,7 @@ s32 EffectDDTrapHole(struct CardEffectArgs *args) {
     if (!args->negated) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:
-                if (LOCATION_SLOT(LOCATION_CARD(args->unk_4).zone) == ZONE_MONSTER) {
+                if (LOCATION_SLOT(LOCATION_CARD(args->event_value).zone) == ZONE_MONSTER) {
                     AskQuestion(str_select_1_of_your_monsters_to_remove);
                     return EFFECT_HANDLER_STEP_127;
                 }
@@ -18,7 +18,7 @@ s32 EffectDDTrapHole(struct CardEffectArgs *args) {
                     u8 location = DUEL_FIELD->select.picked_location;
                     QueueActionParam(PLAYER_ACTION(args->location, ACTION_REFRESH_SELECTED_CARD), location);
                     CleanupCardActions();
-                    SendCardToGraveyard(args->unk_4,
+                    SendCardToGraveyard(args->event_value,
                                         CARD_MOVE_BY(args->player) | CARD_MOVE_DESTROYED |
                                             CARD_DESTINATION_REMOVED,
                                         args->location);

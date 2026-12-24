@@ -4,7 +4,6 @@
 
 void ObjAnimeDraw(struct ObjAnime *obj, u32 position, u32 flip, u32 priority);
 
-/* the cursor of the name entry's keyboard */
 void DrawKeyboardCursor(void) {
     u16 x, y;
 

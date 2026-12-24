@@ -26,7 +26,7 @@ s32 CostSanctuary(struct CardEffectArgs *args) {
                     (u16)CardHasAttribute(location, 1))
                     AddLocationToCardList(location);
             }
-            EffectContext.unk_7D8 = args->location;
+            EffectContext.listing_location = args->location;
             OpenEffectCardList(1, 1);
             EffectContext.cost_step++;
             break;

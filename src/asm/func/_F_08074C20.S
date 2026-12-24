@@ -304,7 +304,7 @@ F_08074C20:
     bne	.L_skip_21
     mov	r0, r8
     add	r1, r4, #0
-    bl	F_08031070
+    bl	CanActivateOutsideChain
     cmp	r0, #0
     beq	.L_skip_21
     movs	r0, #1

@@ -11,24 +11,24 @@
 #define SADIE_TEXT 34
 #endif
 
-void F_080D7190(u16 choice);
+void DrawYesNoAnswers(u16 choice);
 void PlaySfx(u32 id);
 void ShopDialogueShow(const char *text, u32 expression, u32 a2);
 void CallsFastClearMemory(void *dst, u32 size);
 void F_080D981C(void);
 u16 NextOpenPack(u32 pack, u32 back);
 
-/* asks whether to empty the basket; returns 1 when the packs are to be paid */
+/* 1 when the packs are to be paid */
 s32 AskEmptyBasket(void) {
     if (SysState.keys_pressed & KEY_UP) {
         if (ShopState.yes_no_choice != 0) PlaySfx(SOUND_CURSOR);
         ShopState.yes_no_choice = 0;
-        F_080D7190(0);
+        DrawYesNoAnswers(0);
     }
     if (SysState.keys_pressed & KEY_DOWN) {
         if (ShopState.yes_no_choice != 1) PlaySfx(SOUND_CURSOR);
         ShopState.yes_no_choice = 1;
-        F_080D7190(1);
+        DrawYesNoAnswers(1);
     }
     if (SysState.keys_pressed & KEY_B) {
         const char *text;

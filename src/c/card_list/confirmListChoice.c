@@ -32,7 +32,7 @@ s32 ConfirmListChoice(void) {
     if (single) {
         struct CardListEntry *entry = &list->entries[list->unk_70C0_0];
 
-        LoadDataInWordChuncks(CardListParams.unk_4, entry, 4);
+        LoadDataInWordChuncks(CardListParams.chosen_entries, entry, 4);
         CardListParams.chosen_count = 1;
     } else {
         count = 0;
@@ -52,7 +52,7 @@ s32 ConfirmListChoice(void) {
         for (i = 0; i < list->count; i++) {
             struct CardListEntry *entry = &list->entries[i];
 
-            if (entry->unk_0_19) LoadDataInWordChuncks(&CardListParams.unk_4[count++], entry, 4);
+            if (entry->unk_0_19) LoadDataInWordChuncks(&CardListParams.chosen_entries[count++], entry, 4);
         }
         CardListParams.chosen_count = count;
     }

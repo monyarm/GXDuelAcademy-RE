@@ -1,0 +1,20 @@
+#include "global.h"
+#include "game/gfx.h"
+#include "structs/CardListData.h"
+#include "structs/CardListScreen.h"
+
+/* draws the cursor on card `index` of the list, 7 cards in a row when two lists are shown, else 14 */
+void DrawListCursor(u16 index) {
+    u32 x, y;
+
+    if (CardListScreen.unk_180C_1 == 1) {
+        x = (u16)(index % 7u) * 16;
+        y = (u16)(index / 7u) * 16 + 32;
+        if (CardListData.unk_E188_15 == 1) x += 120;
+    } else {
+        x = (u16)(index % 14u) * 16 + 8;
+        y = (u16)(index / 14u) * 16 + 32;
+    }
+    AddOamEntry(x | y << 16, OBJ_8x16, OBJ_TILE(0x360, 2, 1));
+    AddOamEntry((x + 8) | y << 16, OBJ_8x16, OBJ_TILE(0x365, 2, 1));
+}

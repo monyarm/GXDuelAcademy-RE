@@ -82,7 +82,7 @@ F_08079630:
     b	.L_skip_12
 .L_skip_10:
     ldr	r2, =EffectContext
-    ldr	r0, =EffectContext_unk_78C
+    ldr	r0, =EffectContext_respond_to
     add	r3, r2, r0
     ldr	r0, [r3, #0]
     lsl	r0, r0, #13
@@ -101,7 +101,7 @@ F_08079630:
     bne	.L_skip_14
     b	.L_skip_6
 .L_skip_14:
-    ldr	r4, =EffectContext_unk_78C + 0x18
+    ldr	r4, =EffectContext_respond_to + 0x18
     add	r1, r2, r4
     add	r0, r3, #0
     movs	r2, #0
@@ -240,9 +240,9 @@ F_08079630:
     and	r0, r7
     cmp	r0, #0
     beq	.L_skip_24
-    ldr	r0, =EffectContext + EffectContext_unk_78C + 0x18
+    ldr	r0, =EffectContext + EffectContext_respond_to + 0x18
     add	r1, r6, #0
-    bl	F_08031540
+    bl	CanActivateInResponse
     cmp	r0, #0
     beq	.L_skip_24
     movs	r0, #128
@@ -254,7 +254,7 @@ F_08079630:
     and	r0, r7
     cmp	r0, #0
     beq	.L_skip_25
-    ldr	r2, =EffectContext + EffectContext_unk_78C
+    ldr	r2, =EffectContext + EffectContext_respond_to
     movs	r0, #0
     add	r1, r6, #0
     bl	F_0803123C
@@ -271,7 +271,7 @@ F_08079630:
     beq	.L_skip_23
     movs	r0, #0
     add	r1, r6, #0
-    bl	F_08031070
+    bl	CanActivateOutsideChain
     cmp	r0, #0
     beq	.L_skip_26
     movs	r0, #128
@@ -441,9 +441,9 @@ F_08079630:
     and	r0, r7
     cmp	r0, #0
     beq	.L_skip_35
-    ldr	r0, =EffectContext + EffectContext_unk_78C + 0x18
+    ldr	r0, =EffectContext + EffectContext_respond_to + 0x18
     add	r1, r6, #0
-    bl	F_08031540
+    bl	CanActivateInResponse
     cmp	r0, #0
     beq	.L_skip_35
     movs	r0, #128
@@ -455,7 +455,7 @@ F_08079630:
     and	r0, r7
     cmp	r0, #0
     beq	.L_skip_34
-    ldr	r2, =EffectContext + EffectContext_unk_78C
+    ldr	r2, =EffectContext + EffectContext_respond_to
     movs	r0, #0
     add	r1, r6, #0
     bl	F_0803123C
@@ -475,7 +475,7 @@ F_08079630:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r4, =EffectContext_unk_78C
+    ldr	r4, =EffectContext_respond_to
     add	r0, r2, r4
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
@@ -523,9 +523,9 @@ F_08079630:
     and	r0, r7
     cmp	r0, #0
     beq	.L_skip_38
-    ldr	r0, =EffectContext + EffectContext_unk_78C + 0x18
+    ldr	r0, =EffectContext + EffectContext_respond_to + 0x18
     add	r1, r6, #0
-    bl	F_08031540
+    bl	CanActivateInResponse
     cmp	r0, #0
     beq	.L_skip_38
     movs	r0, #128
@@ -552,7 +552,7 @@ F_08079630:
     add	r0, r6, #0
     movs	r2, #1
     movs	r3, #8
-    bl	F_0801231C
+    bl	CountLinkedCardsNamed
     cmp	r0, #0
     beq	.L_skip_40
     ldr	r0, =0x0000FFC3

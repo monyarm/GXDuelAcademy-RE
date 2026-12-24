@@ -88,14 +88,14 @@ F_080835E4:
     orr	r5, r2
     add	r1, r5, #0
     movs	r2, #8
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     movs	r7, #152
     lsl	r7, r7, #16
     orr	r4, r7
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r2, #136
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     movs	r4, #8
     cmp	r6, #0
     beq	.L_skip_7
@@ -107,13 +107,13 @@ F_080835E4:
     movs	r2, #132
     lsl	r2, r2, #1
     add	r1, r5, #0
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     orr	r4, r7
     movs	r2, #196
     lsl	r2, r2, #1
     add	r0, r4, #0
     add	r1, r5, #0
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     ldr	r4, =SpecialWinScreen
     ldrb	r2, [r4, #3]
     lsr	r0, r2, #4
@@ -166,14 +166,14 @@ F_080835E4:
     orr	r5, r2
     add	r1, r5, #0
     movs	r2, #0
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     movs	r7, #224
     lsl	r7, r7, #15
     orr	r4, r7
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r2, #128
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     movs	r4, #40
     cmp	r6, #0
     beq	.L_skip_11
@@ -184,12 +184,12 @@ F_080835E4:
     orr	r0, r3
     add	r1, r5, #0
     movs	r2, #8
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     orr	r4, r7
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r2, #136
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     movs	r4, #104
     cmp	r6, #0
     beq	.L_skip_12
@@ -201,13 +201,13 @@ F_080835E4:
     movs	r2, #132
     lsl	r2, r2, #1
     add	r1, r5, #0
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     orr	r4, r7
     movs	r2, #196
     lsl	r2, r2, #1
     add	r0, r4, #0
     add	r1, r5, #0
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     ldr	r4, =SpecialWinScreen
     ldrb	r2, [r4, #3]
     lsr	r0, r2, #4
@@ -257,7 +257,7 @@ F_080835E4:
     movs	r2, #128
     lsl	r2, r2, #1
     add	r1, r5, #0
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     movs	r0, #224
     lsl	r0, r0, #15
     orr	r4, r0
@@ -265,7 +265,7 @@ F_080835E4:
     lsl	r2, r2, #1
     add	r0, r4, #0
     add	r1, r5, #0
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     movs	r4, #56
     cmp	r6, #0
     beq	.L_skip_15
@@ -277,7 +277,7 @@ F_080835E4:
     orr	r0, r7
     add	r1, r5, #0
     movs	r2, #0
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     movs	r0, #160
     lsl	r0, r0, #15
     mov	r8, r0
@@ -285,7 +285,7 @@ F_080835E4:
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r2, #128
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     movs	r4, #120
     cmp	r6, #0
     beq	.L_skip_16
@@ -295,13 +295,13 @@ F_080835E4:
     orr	r0, r7
     add	r1, r5, #0
     movs	r2, #8
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     mov	r1, r8
     orr	r4, r1
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r2, #136
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     movs	r4, #184
     cmp	r6, #0
     beq	.L_skip_17
@@ -313,14 +313,14 @@ F_080835E4:
     movs	r2, #132
     lsl	r2, r2, #1
     add	r1, r5, #0
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     mov	r3, r8
     orr	r4, r3
     movs	r2, #196
     lsl	r2, r2, #1
     add	r0, r4, #0
     add	r1, r5, #0
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     ldr	r4, =SpecialWinScreen
     ldrb	r2, [r4, #3]
     lsr	r0, r2, #4

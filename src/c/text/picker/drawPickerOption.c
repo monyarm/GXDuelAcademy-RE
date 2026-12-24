@@ -10,7 +10,7 @@ void CopyData(void *dst, const void *src, u32 size);
 /* called as if its color were 32 bits wide */
 #define MEASURE_TEXT ((u32 (*)(s32, s32, u32, const void *))MeasureText)
 
-/* draws an option of the option picker: its text, centred if there are no icons, and its icon */
+/* centred if there are no icons */
 void DrawPickerOption(u32 option) {
     struct OptionPicker *picker = SysState.option_picker;
     const char *text;

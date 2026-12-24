@@ -258,7 +258,7 @@ F_080A7E04:
     lsl	r3, r5, #20
     lsr	r3, r3, #20
     orr	r2, r3
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     b	.L_skip_18
 .L_skip_19:
     movs	r0, #128

@@ -6,7 +6,7 @@ void F_080EA8BC(u16 index);
 void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
 void FastClearMemory(void *dst, u32 size);
 
-/* loads the 6 plates of the puzzle list in the color of the level: 7 and 8 have their own, so do those above */
+/* 6 plates in the color of the level: 7 and 8 have their own, so do those above */
 void LoadPuzzlePlates(u16 level, u16 count) {
     u32 set = 0;
     const u8 *src;

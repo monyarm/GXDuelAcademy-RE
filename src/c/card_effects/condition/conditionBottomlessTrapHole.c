@@ -4,7 +4,7 @@
 #include "structs/Duelist.h"
 
 s32 ConditionBottomlessTrapHole(struct CardEffectArgs *args) {
-    s32 location = args->unk_4;
+    s32 location = args->event_value;
     u32 owner = LOCATION_PLAYER(LOCATION_CARD(location).zone);
     u32 slot = LOCATION_SLOT(LOCATION_CARD(location).zone);
     s32 atk = LOCATION_CARD(location).atk;

@@ -11,9 +11,9 @@ void ProcessCardActions(void);
 
 /* destroys the cards with the name of the Summoned monster in the hand and the Deck (or the Fusion Deck) of its controller */
 s32 EffectChainDestruction(struct CardEffectArgs *args) {
-    u16 card = LOCATION_CARD(args->unk_4).card;
-    u16 slot = LOCATION_SLOT(args->unk_4);
-    u16 player = LOCATION_PLAYER(LOCATION_CARD(args->unk_4).zone);
+    u16 card = LOCATION_CARD(args->event_value).card;
+    u16 slot = LOCATION_SLOT(args->event_value);
+    u16 player = LOCATION_PLAYER(LOCATION_CARD(args->event_value).zone);
     s32 i;
     u16 location;
 

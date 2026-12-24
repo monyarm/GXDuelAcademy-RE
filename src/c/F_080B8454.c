@@ -2,7 +2,7 @@
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 
-u16 F_08085F1C(void);
+u16 IsDeckEditorList(void);
 
 u16 F_080B8454(void) {
     struct CardListData *data = &CardListData;
@@ -15,6 +15,6 @@ u16 F_080B8454(void) {
                 return 0;
             return 1;
         case 5:
-            return F_08085F1C();
+            return IsDeckEditorList();
     }
 }

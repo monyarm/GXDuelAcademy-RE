@@ -10,7 +10,7 @@ void F_080A65D8(void);
 void F_080A5684(u32);
 void F_080A6604(void);
 
-/* one frame of the room menu; 1 once it has no step left */
+/* 1 once it has no step left */
 s32 DispatchRoomMenuHandler(void) {
     struct Unk1DC *menu = SysState.unk_1DC;
 

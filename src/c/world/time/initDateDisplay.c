@@ -10,7 +10,7 @@ void F_080A7D64(void *sprites);
 void FadeScreenToBlack(void);
 u32 CreateDateSprites(u32 day, u32 tile, u32 palette, struct ObjWindowPiece **sprites);
 
-/* makes the sprites of today's date, or skips it if it was shown already */
+/* skips it if today's date was shown already */
 s32 InitDateDisplay(void) {
     if (!SysState.date_shown) {
         if (SysState.days_passed) SysState.days_passed--;
@@ -19,7 +19,7 @@ s32 InitDateDisplay(void) {
         F_080A7D64(&ScreenWork);
         FadeScreenToBlack();
         DayState.sprite_count =
-            CreateDateSprites(SaveData.week_day - SysState.days_passed, 0, 0, DayState.sprites);
+            CreateDateSprites(SaveData.today - SysState.days_passed, 0, 0, DayState.sprites);
     } else {
         SysState.step_1 = 4;
     }

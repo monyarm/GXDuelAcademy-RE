@@ -19,7 +19,7 @@ extern struct RoomBackdrop
     u16 room;
 } RoomBackdrop;
 
-/* takes the player to a room, 0 for the one they are in */
+/* 0 for the one the player is in */
 s32 EventGotoRoom(const u16 *args) {
     s32 done = 0;
     s32 room = args[0];

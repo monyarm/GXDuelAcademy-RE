@@ -9,9 +9,9 @@ void F_080B6828(s32 level);
 void F_080D47C8(void);
 void CardDisplayRenderer(struct CardListEntry *entry);
 void F_080B8B58(u32);
-void F_080D4984(void);
+void DarkenOtherRows(void);
 
-/* closes the box over the list of a pack's cards; 1 when the list is back */
+/* 1 when the list is back */
 u16 ClosePackListBox(void) {
     switch (CardListScreen.unk_1901) {
         case 0:
@@ -44,7 +44,7 @@ u16 ClosePackListBox(void) {
         case 3:
             F_080B8B58(5);
             PackOpening.unk_17A4_9 = 0;
-            F_080D4984();
+            DarkenOtherRows();
             CardListScreen.unk_1818_0 = 1;
             REG_DISPCNT &= ~DISPCNT_WIN0;
             REG_DISPCNT |= DISPCNT_BG0;

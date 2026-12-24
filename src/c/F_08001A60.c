@@ -9,6 +9,6 @@ s32 F_08001A60(u16 index, u32 a1) {
 
     if (manager && index < manager->count) {
         struct Layer *layer = &manager->layers[index];
-        return F_08001518(index, layer->unk_0, layer->expression, layer->set, a1);
+        return F_08001518(index, layer->character, layer->expression, layer->set, a1);
     }
 }

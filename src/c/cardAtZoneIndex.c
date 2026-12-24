@@ -2,7 +2,7 @@
 #include "structs/Duelist.h"
 #include "game/duel.h"
 
-/* the card at a place of a list zone, 0 for the other zones */
+/* 0 for zones without a list */
 u32 CardAtZoneIndex(s32 player, s32 zone, s32 index) {
     switch (zone) {
         case ZONE_HAND:

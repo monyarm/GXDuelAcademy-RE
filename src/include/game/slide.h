@@ -6,8 +6,8 @@
 
 /* A panel sliding in from the right in 60 frames and out again: BG1 and BG2 scroll line by line in the
    HBlank interrupt, and draw writes the lines' offsets for the frame. */
-void F_080C873C(u32, u32 frame, void *lines);
-void F_080C8874(u32, u32, u32 frame, void *lines);
+void SlideOutFiveRows(u32, u32 frame, void *lines);
+void SlideInRows(u32, u32, u32 frame, void *lines);
 
 #define DEFINE_SLIDE_IN(name, timer, draw) \
     s32 name(void) {                       \

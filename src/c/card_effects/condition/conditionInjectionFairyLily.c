@@ -11,6 +11,6 @@ s32 ConditionInjectionFairyLily(struct CardEffectArgs *args) {
     if ((LOCATION_CARD(args->location).zone & 127) != ZONE_MONSTER) return 0;
     if (!LOCATION_CARD(args->location).face_up) return 0;
     if (args->event != 18) return 0;
-    if (args->unk_4 == args->location || args->unk_6 == args->location) return 1;
+    if (args->event_value == args->location || args->event_value_2 == args->location) return 1;
     return 0;
 }

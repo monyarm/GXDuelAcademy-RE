@@ -4,7 +4,7 @@
 void DrawDuelResultsArrows(void);
 void BgResetOffsets(void);
 
-/* fades the results of a duel out; 1 when they are gone */
+/* 1 when they are gone */
 s32 FadeOutDuelResults(void) {
     s32 gone;
 

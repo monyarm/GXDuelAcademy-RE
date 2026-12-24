@@ -332,7 +332,7 @@ F_080C8120:
     bl	F_080DBC48
     ldrh	r0, [r4, #2]
     ldrh	r1, [r4, #4]
-    bl	F_080C7F80
+    bl	TradeCards
     b	.L_skip_17
     .ltorg
 .L_case_6:

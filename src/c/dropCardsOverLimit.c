@@ -1,6 +1,6 @@
 #include "global.h"
 #include "structs/Duelist.h"
-s32 F_08072110(u32 player, u32 card);
+s32 CountOpponentCardsNamed(u32 player, u32 card);
 s32 GetCardLimit(u32 card); /* 1 forbidden, 2 limited, 3 semi-limited */
 void DropCardOverLimit(u32 card);
 
@@ -10,7 +10,7 @@ void DropCardsOverLimit(void) {
 
     for (i = 0; i < Duelist[1].slots_used;) {
         u32 card = Duelist[1].cards[i].card;
-        s32 copies = F_08072110(1, card);
+        s32 copies = CountOpponentCardsNamed(1, card);
         s32 limit = GetCardLimit(card);
         s32 allowed = 3;
 

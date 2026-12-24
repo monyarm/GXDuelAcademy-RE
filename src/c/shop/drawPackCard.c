@@ -2,7 +2,7 @@
 #include "game/gfx.h"
 #include "structs/SysState.h"
 
-/* draws a card of a pack with its shadow behind it, scaled across */
+/* with its shadow behind it, scaled across */
 void DrawPackCard(u16 x, u16 y, u16 card, u16 scale) {
     s32 left = x - (s32)((scale - 256) * 12) / scale;
     u16 tile;

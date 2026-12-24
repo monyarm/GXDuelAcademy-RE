@@ -21,7 +21,7 @@ F_080D6C84:
     orr	r2, r3
     movs	r3, #128
     lsl	r3, r3, #5
-    bl	F_080E347C
+    bl	AddFlippedOamEntry
     pop	{r4}
     pop	{r0}
     bx	r0

@@ -4,7 +4,7 @@
 s32 IsTributingAllowed(u32 player);
 u16 CanTributeCard(u32 location, u32, u16);
 
-/* a player's monsters that can be tributed, but not the one at location */
+/* all but the one at `location` */
 s32 CountOtherTributableMonsters(u32 player, u32 location, u32 a2, u16 a3) {
     s32 count = 0;
     s32 i;

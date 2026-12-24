@@ -3,7 +3,7 @@
 #include "game/objanime.h"
 #include "strings/debug_strings.h"
 
-/* one frame of the animation; 0 when it has ended */
+/* 0 when the animation has ended */
 u16 ObjAnimeUpdate(struct ObjAnime *obj) {
     u8 count = obj->anim->count;
     const struct SpriteStep *step;

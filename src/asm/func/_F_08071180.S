@@ -274,7 +274,7 @@ F_08071180:
     lsl	r2, r2, #2
     orr	r1, r2
     add	r0, r4, #0
-    bl	F_080188AC
+    bl	ActionMoveCard
     b	.L_skip_16
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -298,7 +298,7 @@ F_08071180:
     movs	r2, #4
     and	r2, r3
     orr	r1, r2
-    bl	F_080188AC
+    bl	ActionMoveCard
 .L_skip_16:
     ldr	r4, =MonsterRecord
     ldrb	r3, [r4, #3]

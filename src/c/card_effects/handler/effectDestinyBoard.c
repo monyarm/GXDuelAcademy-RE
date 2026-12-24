@@ -8,10 +8,10 @@
 #include "strings/system_string.h"
 #include "game/duel.h"
 
-u16 F_0801112C(u32 player, u32 card_number);
-s32 F_08011120(u32 player);
+u16 HasZoneForSpellTrap(u32 player, u32 card_number);
+s32 FindEmptySpellTrapZone(u32 player);
 u32 GetCardListLocation(u32 i);
-void F_080188AC(u32 location, u32 place);
+void ActionMoveCard(u32 location, u32 place);
 
 /* places the next Spirit Message from the hand or the Deck on the field; the turn counter tells which one */
 s32 EffectDestinyBoard(struct CardEffectArgs *args) {
@@ -26,7 +26,7 @@ s32 EffectDestinyBoard(struct CardEffectArgs *args) {
         message = LOCATION_CARD(location).turn_counter + CARD_SPIRIT_MESSAGE_I;
         switch (EffectContext.handler_step) {
             case 128:
-                if (!F_0801112C(args->player, CardIdToNumber(message))) return 0;
+                if (!HasZoneForSpellTrap(args->player, CardIdToNumber(message))) return 0;
                 count = CountEffectCandidates(args->player,
                                               card_number_to_id[LOCATION_CARD(args->location).card], message);
                 if (count == 0) return 0;
@@ -43,9 +43,10 @@ s32 EffectDestinyBoard(struct CardEffectArgs *args) {
                                      message);
                 return 126;
             case 126:
-                F_080188AC(DuelState.chosen[0].location,
-                           CARD_MOVE_BY(args->player & 1) |
-                               ((F_08011120(args->player) & 0x3F) << 4 | to_zone) | 1 << 3 /* face-up */);
+                ActionMoveCard(DuelState.chosen[0].location,
+                               CARD_MOVE_BY(args->player & 1) |
+                                   ((FindEmptySpellTrapZone(args->player) & 0x3F) << 4 | to_zone) |
+                                   1 << 3 /* face-up */);
                 QueueActionParam(ACTION_SHOW_DESTINY_BOARD, LOCATION_CARD(location).turn_counter + 2);
                 QueueActionParam(PLAYER_ACTION(args->player, ACTION_INCREMENT_TURN_COUNTER), args->location);
                 return 10;

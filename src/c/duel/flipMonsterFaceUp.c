@@ -6,7 +6,7 @@
 #include "structs/MonsterRecord.h"
 
 s32 F_0806CE2C(u32 player, u32 location, u32 a2, u32 a3);
-s32 F_08031070(u32 player, u32 location);
+s32 CanActivateOutsideChain(u32 player, u32 location);
 void TriggerCardEffectEventAtLocation(u32, u32);
 s32 CountCardInZones(u16 card, s32 exclude, u32 players, u32 zones, s32 states, s32 flags);
 
@@ -23,7 +23,7 @@ s32 FlipMonsterFaceUp(void) {
                            MonsterRecord.unk_5C)) {
                 MonsterRecord.unk_5E_13 = 0;
                 if (IsFlipEffectMonster(MonsterRecord.card) &&
-                    F_08031070(MonsterRecord.player, MonsterRecord.location) &&
+                    CanActivateOutsideChain(MonsterRecord.player, MonsterRecord.location) &&
                     CountCardInZones(CARD_ROYAL_COMMAND, LOCATION_NONE, PLAYER_MASK_BOTH,
                                      ZONE_MASK_SPELL_TRAP, 270, 1) == 0) {
                     u32 side = (MonsterRecord.player & 1) << 31;

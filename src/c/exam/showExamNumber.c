@@ -38,9 +38,10 @@ s32 ShowExamNumber(u32 number) {
         LoadTiles2D(tiles, exam_ui_tiles_table[Mod(number, 10) + 14], 2, 4);
     }
     CopyData(&OBJ_PLTT, exam_ui_palettes_table[13], 32);
-    screen->unk_52C = F_080A8194(screen->unk_51C, SCREEN_POSITION(64, 24), 0x40008, 0x174, 0x200);
-    for (i = 0; i < screen->unk_52C; i++) {
-        screen->unk_51C[i]->unk_14 &= 31;
-        screen->unk_51C[i]->unk_14 &= 96;
+    screen->picture_sprite_count =
+        F_080A8194(screen->picture_sprites, SCREEN_POSITION(64, 24), 0x40008, 0x174, 0x200);
+    for (i = 0; i < screen->picture_sprite_count; i++) {
+        screen->picture_sprites[i]->unk_14 &= 31;
+        screen->picture_sprites[i]->unk_14 &= 96;
     }
 }

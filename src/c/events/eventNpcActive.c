@@ -8,7 +8,8 @@ s32 EventNpcActive(const u16 *args) {
     u32 i;
 
     for (i = 0; i < 2; i++)
-        if ((RoomNpcs.manager.layers[i].unk_0 == character || character == 36) && RoomNpcs.slides[i].moving)
+        if ((RoomNpcs.manager.layers[i].character == character || character == 36) &&
+            RoomNpcs.slides[i].moving)
             done = 0;
     return done;
 }

@@ -1,7 +1,6 @@
 #include "global.h"
 #include "structs/SaveData.h"
 
-/* the event of talking to Jasmine, 0 for none */
 u32 GetJasmineEvent(void) {
     u32 event = 0;
 

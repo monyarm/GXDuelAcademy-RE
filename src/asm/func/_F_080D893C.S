@@ -2,7 +2,7 @@
 .thumb
 F_080D893C:
     push	{r4, r5, r6, r7, lr}
-    bl	F_080D8898
+    bl	SlideShopWindow
     bl	F_080D9F60
     cmp	r0, #0
     beq	.L_skip
@@ -278,7 +278,7 @@ F_080D893C:
     and	r1, r2
     bl	RenderCardPackLayoutType2
     movs	r0, #4
-    bl	F_080D785C
+    bl	PulseChosenPalette
     add	r2, r5, #0
     add	r2, #115
     movs	r0, #7
@@ -349,7 +349,7 @@ F_080D893C:
     and	r1, r2
     bl	RenderCardPackLayoutType2
     movs	r0, #4
-    bl	F_080D785C
+    bl	PulseChosenPalette
     add	r2, r5, #0
     add	r2, #115
     movs	r0, #7
@@ -569,7 +569,7 @@ F_080D893C:
     orr	r0, r4
     strb	r0, [r6, #0]
     movs	r0, #4
-    bl	F_080D785C
+    bl	PulseChosenPalette
     bl	F_080D9960
     add	r0, r5, #0
     add	r0, #112

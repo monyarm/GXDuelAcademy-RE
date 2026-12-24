@@ -175,12 +175,12 @@ F_080A7828:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_13
-    bl	F_080A5078
+    bl	ScrollExamPicture
     b	.L_skip_14
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
-    bl	F_080A4E98
+    bl	ScrollExamPictureAround
 .L_skip_14:
     movs	r0, #240
     ldrb	r1, [r4, #16]

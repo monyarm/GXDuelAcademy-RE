@@ -5,14 +5,14 @@
 
 void F_080EB7C4(void);
 void ScrollMapToCursor(void);
-void F_080EC098(u32 period);
+void LoadIslandMap(u32 period);
 void F_080EC1B4(void);
 void F_080EC3F4(void);
-void F_080ECC54(void);
+void CreateLocationPictureSprites(void);
 void CreateCharacterIcons(void);
 void F_080EBB70(void);
 
-/* opens the island map around the cursor */
+/* around the cursor */
 s32 OpenIslandMap(void) {
     F_080EB7C4();
     MapScreen.x = (MapCursor.x - 120 * 16) & ~127;
@@ -20,10 +20,10 @@ s32 OpenIslandMap(void) {
     ScrollMapToCursor();
     MapScreen.drawn_x = MapScreen.x >> 4;
     MapScreen.drawn_y = MapScreen.y >> 4;
-    F_080EC098(SaveData.period);
+    LoadIslandMap(SaveData.period);
     F_080EC1B4();
     F_080EC3F4();
-    F_080ECC54();
+    CreateLocationPictureSprites();
     CreateCharacterIcons();
     F_080EBB70();
     MapCursor.sprite->flags &= 0xFCFF;

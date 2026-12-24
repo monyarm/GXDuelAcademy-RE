@@ -12,8 +12,8 @@
 
 s32 ConditionAHeroEmerges(struct CardEffectArgs *args, u32 target);
 u32 CannotBeSpecialSummoned(u32 card);
-void F_0801AA84(u32 player, u32 location);
-void F_0801AAD4(u32 player, u32 location);
+void QueueShowSummonFromHand(u32 player, u32 location);
+void QueueShowCardToGraveyard(u32 player, u32 location);
 void MoveCardToGraveyard(u32 player, u32 location, u32 source);
 
 /* picks a card of the hand at random: a monster is Special Summoned, anything else goes to the Graveyard */
@@ -56,11 +56,11 @@ s32 EffectAHeroEmerges(struct CardEffectArgs *args, u32 target) {
                     break;
             }
             if (can_summon) {
-                F_0801AA84(args->player, EffectContext.handler_location);
+                QueueShowSummonFromHand(args->player, EffectContext.handler_location);
                 RecordMonsterSet(args->player, EffectContext.handler_location, 1, 0);
                 return 125;
             }
-            F_0801AAD4(args->player, EffectContext.handler_location);
+            QueueShowCardToGraveyard(args->player, EffectContext.handler_location);
             MoveCardToGraveyard(args->player, EffectContext.handler_location, args->location);
             return 0;
         case 125:

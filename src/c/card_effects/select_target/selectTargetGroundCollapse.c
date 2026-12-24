@@ -16,7 +16,7 @@ s32 SelectTargetGroundCollapse(struct CardEffectArgs *args) {
             return 0;
         case 1:
             if (F_08008FF8()) {
-                u32 at = DUEL_FIELD->select.unk_56;
+                u32 at = DUEL_FIELD->select.empty_cursor;
                 u8 player = LOCATION_PLAYER((u8)at);
                 u8 zone = LOCATION_SLOT(at);
                 s32 slot = (at >> 8) & 0x7F;
@@ -39,7 +39,7 @@ s32 SelectTargetGroundCollapse(struct CardEffectArgs *args) {
             return 0;
         case 3:
             if (F_08008FF8()) {
-                u32 at = DUEL_FIELD->select.unk_56;
+                u32 at = DUEL_FIELD->select.empty_cursor;
                 u8 player = LOCATION_PLAYER((u8)at);
                 u8 zone = LOCATION_SLOT(at);
                 s32 slot = (at >> 8) & 0x7F;

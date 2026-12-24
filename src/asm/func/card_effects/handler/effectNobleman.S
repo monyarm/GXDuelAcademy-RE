@@ -105,7 +105,7 @@ EffectNobleman:
     lsl	r0, r2, #31
     lsr	r0, r0, #31
     ldrb	r1, [r7, #9]
-    bl	F_0801AAD4
+    bl	QueueShowCardToGraveyard
     ldrb	r1, [r7, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31

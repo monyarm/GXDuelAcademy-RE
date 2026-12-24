@@ -6,7 +6,7 @@
 #include "structs/CardListScreen.h"
 #include "structs/DuelState.h"
 
-void F_08085234(void);
+void ClearChosenEntries(void);
 void SortCardList(u16 half);
 void DrawListEntryName(s32 x, s32 y, struct CardListEntry *entry);
 void F_080B2F24(u32 list);
@@ -20,9 +20,9 @@ void InitCardListScreen(u16 screen, u16 required, struct CardListEntry *chosen, 
         FastClearMemory(&CardListScreen, sizeof(CardListScreen));
         FastClearMemory(&CardListParams, sizeof(CardListParams));
         CardListParams.required_count = required;
-        CardListParams.unk_4 = chosen;
+        CardListParams.chosen_entries = chosen;
         if (chosen == NULL) CardListParams.required_count = 0;
-        F_08085234();
+        ClearChosenEntries();
         CardListParams.unk_8_0 = kind & 0x7FF;
         CardListParams.unk_8_12 = kind >> 11;
         SortCardList(0);

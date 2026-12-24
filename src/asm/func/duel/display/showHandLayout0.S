@@ -26,7 +26,7 @@ ShowHandLayout0:
     str	r2, [sp, #0]
     movs	r2, #4
     movs	r3, #4
-    bl	F_080E3DA8
+    bl	CopyTilesToObjColumns
     lsl	r1, r5, #6
     movs	r0, #80
     sub	r0, r0, r1

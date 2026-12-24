@@ -65,22 +65,22 @@ File offset `0x17F2844` (immediately after the card data), 48 records,
         u16 marker;         // always 0x097F
         u16 cards_per_pack; // cards drawn per purchase
         u16 price_dp;       // cost in DP
-        u16 restock_quantity; // added to remaining stock each restock tick
-        u16 unlock_code;    // see §5
-        u16 initial_stock;  // stock when the pack first becomes available
+        u16 restock;        // packs that come in when it is restocked
+        u16 restock_weeks;  // every so many weeks
+        u16 daily_sales;    // packs other students buy a day
         u16 zero;           // padding, always 0
     }
 
 Verification against Yugipedia: **all 47 listed packs match exactly**
 (price and cards-per-pack). Header 47 = Dorothy's Gift (1000 DP, 7 cards/pack).
 
-Field semantics for `restock_quantity` / `initial_stock` come from Thumb
-disassembly around `0x08BDAFC` and `0x08BDB9E`: the shop keeps a packed save
-byte per pack, `(remaining << 1) | flag`. On a restock tick the code computes
-`remaining = min(99, remaining + header.restock_quantity)`; elsewhere it
-derives `remaining = initial_stock - purchased`. So Basic 1-A starts with 40
-buyable packs and gains 10 per restock; wiki's "30 packs available" prose is
-just a mid-game snapshot.
+`RestockPacks` (`src/c/shop/restockPacks.c`) runs once a day. Of each pack that is for sale it
+takes `daily_sales` off the stock (Theme packs only on Mondays, Expert packs and Dorothy's Gift
+only on Saturdays). On Mondays a pack gets `restock` more, up to 99, when
+`(day / 7 + 1) % restock_weeks` is its offset: 0, but 1, 2 and 3 for Expert II, III and IV, so
+that one of the four Expert packs comes in each week. The offset is not in the header but in the
+code; the JSON has it as `restock_offset`, and `format_enums.py` turns it into the cases of the
+switch (`RESTOCK_OFFSET_CASES` in `packs.h`).
 
 Room for more packs: the code's pack counts are generated from the data, but the
 per-pack RAM is not. The save bytes (`SaveData + 0x4C08`, 4 bytes apart) end at
@@ -138,7 +138,7 @@ byte-for-byte from `src/data/shop/*.json` alone; `make verify` passes.
 ───────────────────────────────────────────────────────────
 4. DOROTHY'S GIFT (special pack)
 ───────────────────────────────────────────────────────────
-Header 47 exists (1000 DP, 7 cards/pack, initial_stock 10, restock 10) and
+Header 47 exists (1000 DP, 7 cards/pack, daily_sales 10, restock 10) and
 points at a five-slot all-zero directory at `0x281C` — no card list is
 stored anywhere. Consistent with the game's description: it contains *every*
 card, prioritizing ones the player doesn't own yet. It also contains cards
@@ -148,17 +148,6 @@ ordinal 6467).
 ───────────────────────────────────────────────────────────
 5. OPEN QUESTIONS
 ───────────────────────────────────────────────────────────
-- `unlock_code`: observed values 1..4. 1 = unlocked by default / standard
-  progression. Packs with code 2: Power Destructions, Effect Monsters Special,
-  The HERO, Live Vehicles, Spellcaster's Dance. Code 3: Special Ways.
-  Code 4: Expert I–IV, Be Quick. These presumably index an unlock-condition /
-  event-flag table elsewhere in ROM (Yugipedia documents the in-game unlock
-  conditions per pack, which can be used to pin the codes once the flag
-  table is found).
-- Exact restock cadence (weekly/biweekly/...) is not stored per pack; the
-  shop calendar logic that calls into the restock routine (the `helper()==6`
-  check near `0x08BDAD8`) presumably derives it globally or from the
-  unlock-code tables.
 - What the ordinal space itself means (see the note in
   `tools/format_cards.py::write_card_ordinals`).
 

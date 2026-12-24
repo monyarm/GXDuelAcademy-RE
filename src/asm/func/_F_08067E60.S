@@ -101,7 +101,7 @@ F_08067E60:
     .ltorg
 .L_skip_7:
     lsr	r0, r4, #24
-    bl	F_08015B80
+    bl	GetLinkedSpellTrap
     cmp	r0, #255
     beq	.L_skip_10
     ldr	r1, [r5, #0]
@@ -167,7 +167,7 @@ F_08067E60:
 .L_skip_5:
     lsr	r1, r4, #24
     add	r0, r7, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     movs	r4, #1
     sub	r4, r4, r7
     ldr	r1, [r5, #0]
@@ -195,7 +195,7 @@ F_08067E60:
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     add	r0, r7, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     b	.L_skip_12
     .ltorg
 .L_skip_8:
@@ -398,7 +398,7 @@ F_08067E60:
     add	r0, sp, #12
     ldrb	r1, [r0, #0]
     add	r0, r7, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
 .L_skip_25:
     ldr	r4, =card_number_to_id
     ldr	r3, =Duelist
@@ -432,7 +432,7 @@ F_08067E60:
     movs	r6, #1
     lsr	r1, r5, #24
     add	r0, r7, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
 .L_skip_26:
     cmp	r6, #0
     beq	.L_skip_24
@@ -683,7 +683,7 @@ F_08067E60:
 .L_skip_34:
     lsr	r1, r4, #24
     add	r0, r7, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     mov	r3, r8
     ldr	r1, [r3, #0]
     ldr	r2, [r6, #0]
@@ -713,12 +713,12 @@ F_08067E60:
     lsl	r1, r0, #19
     lsr	r1, r1, #24
     add	r0, r7, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     b	.L_skip_40
     .ltorg
 .L_skip_36:
     lsr	r0, r4, #24
-    bl	F_08015B80
+    bl	GetLinkedSpellTrap
     cmp	r0, #255
     beq	.L_skip_41
     mov	r0, r8
@@ -846,7 +846,7 @@ F_08067E60:
 .L_loop_2:
     add	r0, r7, #0
     add	r1, r3, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     b	.L_skip_47
 .L_skip_46:
     ldr	r5, =0x000017B5
@@ -957,7 +957,7 @@ F_08067E60:
     beq	.L_skip_40
     lsr	r1, r4, #24
     add	r0, r7, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     add	r0, r5, #0
     movs	r1, #1
     movs	r2, #1
@@ -966,7 +966,7 @@ F_08067E60:
 .L_skip_51:
     lsr	r1, r4, #24
     add	r0, r7, #0
-    bl	F_0801AAA4
+    bl	QueueHighlightCard
     movs	r0, #64
     cmp	r7, #0
     beq	.L_skip_52
@@ -1367,7 +1367,7 @@ F_08067E60:
     add	r1, #1
     movs	r2, #1
     movs	r3, #4
-    bl	F_0801231C
+    bl	CountLinkedCardsNamed
     cmp	r0, #0
     beq	.L_skip_78
     add	r0, r7, #0
@@ -1381,7 +1381,7 @@ F_08067E60:
     add	r0, r7, #0
     add	r1, r7, #0
     movs	r2, #9
-    bl	F_0806CB30
+    bl	SummonToken
 .L_skip_78:
     ldr	r6, =BattleState
     lsl	r0, r7, #1
@@ -1447,7 +1447,7 @@ F_08067E60:
     add	r1, #1
     movs	r2, #1
     movs	r3, #4
-    bl	F_0801231C
+    bl	CountLinkedCardsNamed
     cmp	r0, #0
     beq	.L_skip_79
     add	r0, r7, #0
@@ -1461,7 +1461,7 @@ F_08067E60:
     add	r0, r7, #0
     add	r1, r7, #0
     movs	r2, #9
-    bl	F_0806CB30
+    bl	SummonToken
 .L_skip_79:
     bl	ProcessCardActions
     ldr	r1, =BattleState
@@ -1882,7 +1882,7 @@ F_08067E60:
     beq	.L_8c8c_skip_7
     lsr	r1, r4, #24
     add	r0, r7, #0
-    bl	F_0801AAA4
+    bl	QueueHighlightCard
     ldr	r2, [r5, #0]
     lsl	r2, r2, #11
     lsr	r1, r2, #24
@@ -1913,7 +1913,7 @@ F_08067E60:
     beq	.L_8c8c_skip_7
     lsr	r1, r4, #24
     add	r0, r7, #0
-    bl	F_0801AAA4
+    bl	QueueHighlightCard
     ldr	r2, [r5, #0]
     lsl	r2, r2, #11
     lsr	r1, r2, #24
@@ -1965,7 +1965,7 @@ F_08067E60:
     blt	.L_8c8c_skip_7
     lsr	r1, r4, #24
     add	r0, r7, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     ldrh	r5, [r5, #2]
     lsl	r1, r5, #19
     lsr	r1, r1, #24
@@ -2158,7 +2158,7 @@ F_08067E60:
     movs	r1, #1
     sub	r0, r1, r7
     lsr	r1, r5, #24
-    bl	F_0801AAA4
+    bl	QueueHighlightCard
     mov	r2, r8
     ldrh	r2, [r2, #2]
     lsl	r3, r2, #19
@@ -2324,7 +2324,7 @@ F_08067E60:
 .L_8c8c_skip_49:
     lsr	r1, r5, #24
     add	r0, r4, #0
-    bl	F_0801AAA4
+    bl	QueueHighlightCard
     mov	r1, r8
     ldrh	r1, [r1, #2]
     lsl	r2, r1, #19
@@ -2367,7 +2367,7 @@ F_08067E60:
     beq	.L_8c8c_skip_15
     lsr	r1, r5, #24
     add	r0, r4, #0
-    bl	F_0801AAA4
+    bl	QueueHighlightCard
     mov	r5, r8
     ldrh	r5, [r5, #2]
     lsl	r2, r5, #19
@@ -2400,7 +2400,7 @@ F_08067E60:
     .ltorg
     add	r0, r5, #0
     add	r1, r4, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     add	r0, r7, #0
     add	r1, r4, #0
     movs	r2, #0
@@ -2417,7 +2417,7 @@ F_08067E60:
     movs	r0, #2
     strb	r0, [r2, #11]
     add	r0, r5, #0
-    bl	F_08061574
+    bl	PayForChainEnergy
     b	.L_8c8c_loop
     .ltorg
 .L_8c8c_skip_41:
@@ -2448,7 +2448,7 @@ F_08067E60:
     blt	.L_8c8c_skip_15
     lsr	r1, r5, #24
     add	r0, r7, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     movs	r4, #1
     sub	r0, r4, r7
     mov	r5, r8

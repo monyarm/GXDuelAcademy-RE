@@ -6,9 +6,9 @@
 
 extern const u16 card_total_number;
 void FastClearMemory(void *dst, u32 size);
-void F_080AF4E8(u16 on, u16 width);
+void SetListRowHBlank(u16 on, u16 width);
 
-/* draws an entry's name at the top of the list; one that is too wide scrolls */
+/* a name that is too wide scrolls */
 void DrawEntryName(struct CardListEntry *entry) {
     u32 card = entry->card;
 
@@ -21,8 +21,8 @@ void DrawEntryName(struct CardListEntry *entry) {
 
         CardListScreen.draw_entry(1, 2, entry);
         width = GetTextWidth(name);
-        if (width > 189) F_080AF4E8(1, width / 8u + 6);
-        else F_080AF4E8(0, 0);
+        if (width > 189) SetListRowHBlank(1, width / 8u + 6);
+        else SetListRowHBlank(0, 0);
     }
     CopyTextToBg((u8 *)&VRAM + 0x9840, 0);
 }

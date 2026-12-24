@@ -56,7 +56,7 @@ F_080A44FC:
     .ltorg
 .L_skip:
     ldrh	r0, [r5, #34]
-    bl	F_080A4300
+    bl	Draw26x4Picture
     ldrh	r0, [r6, #0]
     strh	r0, [r4, #0]
 .L_skip_5:

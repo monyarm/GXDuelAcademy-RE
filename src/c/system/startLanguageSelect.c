@@ -16,7 +16,6 @@ void F_080E6F5C(u16 choice);
 void F_080E70B8(void);
 u16 FadeIn(s32 speed);
 
-/* shows the language selection */
 u32 StartLanguageSelect(void) {
     switch (SysState.step_3) {
         case 0:

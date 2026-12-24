@@ -9,10 +9,10 @@ DEFINE_CARD_LIST_KEYS(F_080B4C8C,
     F_080B4B78, /* R released */
     F_080B4A8C, /* R */
     F_080B4AD8, /* R held */
-    F_080B4678, /* A */
+    HandleListStartKey, /* A */
     F_080B4934, /* B released */
     F_080B48A0, /* B held */
-    F_080B47AC, /* B */
+    HandleListBKey, /* B */
     F_080B4C58, /* Start */
     F_080B3D88, /* Up */
     F_080B3FC8, /* Down */

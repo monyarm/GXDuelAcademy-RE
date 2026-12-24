@@ -336,7 +336,7 @@ ShowFinalCountdownTurn:
     lsl	r1, r1, #25
     lsr	r1, r1, #24
     add	r2, r5, #0
-    bl	F_08082288
+    bl	GetCirclePosition
     add	r4, r0, #0
     add	r0, r6, #0
     add	r0, #28
@@ -421,7 +421,7 @@ ShowFinalCountdownTurn:
     add	r1, r1, r2
     lsr	r1, r1, #24
     add	r2, r5, #0
-    bl	F_08082288
+    bl	GetCirclePosition
     add	r4, r0, #0
     add	r0, r6, #0
     add	r0, #28

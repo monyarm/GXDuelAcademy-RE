@@ -371,7 +371,7 @@ CardMenuStateMachine:
     b	.L_skip_10
 .L_case_21:
     add	r0, r4, #0
-    bl	F_080B2160
+    bl	ChooseListMenuEntry
     b	.L_skip_7
 .L_case_22:
     add	r0, r4, #0
@@ -416,7 +416,7 @@ CardMenuStateMachine:
     ldrh	r5, [r0, #0]
     cmp	r4, r5
     bcs	.L_skip_41
-    bl	F_080B6BC8
+    bl	ScrollCardTextUp
 .L_skip_34:
     cmp	r0, #0
     bne	.L_skip_42
@@ -434,7 +434,7 @@ CardMenuStateMachine:
     bhi	.L_skip_44
     b	.L_skip_7
 .L_skip_44:
-    bl	F_080B6C14
+    bl	ScrollCardTextDown
 .L_skip_36:
     cmp	r0, #0
     bne	.L_skip_45
@@ -577,7 +577,7 @@ CardMenuStateMachine:
     b	.L_skip_10
 .L_case_29:
     add	r0, r4, #0
-    bl	F_080B7BE4
+    bl	SortListInChosenOrder
     b	.L_skip_7
 .L_case_30:
     bl	CloseSortBox
@@ -591,7 +591,7 @@ CardMenuStateMachine:
 .L_skip_16:
     b	.L_skip_7
 .L_case_33:
-    bl	F_080B1B00
+    bl	CloseListMenuBox
     b	.L_skip_10
 .L_case_34:
     add	r0, r4, #0
@@ -647,7 +647,7 @@ CardMenuStateMachine:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_55
-    bl	F_080AB888
+    bl	HasMoreCopiesThanAllowed
     cmp	r0, #0
     beq	.L_skip_55
     movs	r0, #5
@@ -682,7 +682,7 @@ CardMenuStateMachine:
 .L_case_39:
     add	r0, r4, #0
     mov	r1, ip
-    bl	F_080BAFF8
+    bl	ShowTutorialHand
 .L_skip_10:
     cmp	r0, #0
     bne	.L_skip_7

@@ -306,7 +306,7 @@ F_080205E0:
     ldr	r1, =0x00001663
     movs	r2, #1
     movs	r3, #2
-    bl	F_0801231C
+    bl	CountLinkedCardsNamed
     cmp	r0, #0
     beq	.L_skip_16
     movs	r0, #1
@@ -601,7 +601,7 @@ F_080205E0:
     ldr	r1, =0x0000159E
     movs	r2, #1
     movs	r3, #2
-    bl	F_0801231C
+    bl	CountLinkedCardsNamed
     cmp	r0, #0
     beq	.L_skip_30
     movs	r1, #1
@@ -888,7 +888,7 @@ F_080205E0:
     ldr	r1, =0x00001238
     movs	r2, #1
     movs	r3, #2
-    bl	F_0801231C
+    bl	CountLinkedCardsNamed
     add	r4, r0, #0
     mov	r3, r9
     ldr	r0, [r3, #0]
@@ -904,7 +904,7 @@ F_080205E0:
     ldr	r1, =0x0000159E
     movs	r2, #1
     movs	r3, #2
-    bl	F_0801231C
+    bl	CountLinkedCardsNamed
     cmp	r0, #0
     beq	.L_skip_41
     mov	r4, sl
@@ -945,7 +945,7 @@ F_080205E0:
     ldr	r1, =0x0000159E
     movs	r2, #1
     movs	r3, #2
-    bl	F_0801231C
+    bl	CountLinkedCardsNamed
     cmp	r0, #0
     beq	.L_skip_43
     ldr	r1, [sp, #24]
@@ -1879,7 +1879,7 @@ F_080205E0:
     ldr	r1, =0x00001392
     movs	r2, #1
     movs	r3, #2
-    bl	F_0801231C
+    bl	CountLinkedCardsNamed
     cmp	r0, #0
     beq	.L_skip_108
     ldr	r3, =Duelist
@@ -1917,7 +1917,7 @@ F_080205E0:
     ldr	r1, =0x00001392
     movs	r2, #1
     movs	r3, #2
-    bl	F_0801231C
+    bl	CountLinkedCardsNamed
     cmp	r0, #0
     beq	.L_skip_109
     ldr	r3, =Duelist
@@ -2307,7 +2307,7 @@ F_080205E0:
     ldr	r1, =0x00001663
     movs	r2, #1
     movs	r3, #2
-    bl	F_0801231C
+    bl	CountLinkedCardsNamed
     cmp	r0, #0
     beq	.L_skip_141
     movs	r0, #250
@@ -2329,7 +2329,7 @@ F_080205E0:
     ldr	r1, =0x00001663
     movs	r2, #1
     movs	r3, #2
-    bl	F_0801231C
+    bl	CountLinkedCardsNamed
     cmp	r0, #0
     beq	.L_skip_142
     movs	r0, #250
@@ -2399,7 +2399,7 @@ F_080205E0:
     add	r1, r4, #0
     movs	r2, #1
     movs	r3, #8
-    bl	F_0801231C
+    bl	CountLinkedCardsNamed
     cmp	r0, #0
     beq	.L_skip_144
     movs	r0, #1
@@ -2422,7 +2422,7 @@ F_080205E0:
     add	r1, r4, #0
     movs	r2, #1
     movs	r3, #8
-    bl	F_0801231C
+    bl	CountLinkedCardsNamed
     cmp	r0, #0
     beq	.L_skip_145
     ldr	r3, [sp, #24]

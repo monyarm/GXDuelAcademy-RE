@@ -10,8 +10,7 @@ s32 F_08079FDC(s32 n) {
     return -1;
 }
 
-/* the deck pool has this entry */
-s32 F_0807A00C(u32 i) {
+s32 IsDeckPoolEntryUsed(u32 i) {
     const struct DeckPoolEntry *entries = deck_pool_table;
     const struct Deck *deck = entries[i].deck;
 

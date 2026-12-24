@@ -9,10 +9,10 @@ extern const u8 bg_title_scenery[], ui_title_backdrop[], ui_title_backdrop_part2
 extern const u16 bg_title_scenery_palettes[][17][96];
 extern const u16 bg_title_scenery_map_0[], ui_title_backdrop_pal_0[];
 void CopyScreenMap(void *cells, const void *map, u32 size, u32 bank, u32 first_tile);
-void F_080E8BC8(void);
+void DrawJapaneseTitleLogo(void);
 void F_080E8B30(void);
 
-/* loads the title screen: the scenery at its time of day, the logo and the menu's sprites */
+/* the scenery at its time of day, the logo and the menu's sprites */
 void LoadTitleScreen(void) {
     struct ObjAnime *objects, *object;
     s32 i;
@@ -21,7 +21,7 @@ void LoadTitleScreen(void) {
     LoadDataInWordChuncks((u8 *)&PLTT,
                           bg_title_scenery_palettes[TITLE_SCREEN->palette][TITLE_SCREEN->palette_step], 192);
     CopyScreenMap((u8 *)&VRAM + 0xF000, bg_title_scenery_map_0, 32 | 64 << 8, 0, 0);
-    if (IS_JAPANESE_ROM()) F_080E8BC8();
+    if (IS_JAPANESE_ROM()) DrawJapaneseTitleLogo();
     else F_080E8B30();
     LoadTiles2D((u8 *)&OBJ_VRAM, ui_title_backdrop, 16, 16);
     LoadTiles2D((u8 *)&OBJ_VRAM + 0x200, ui_title_backdrop_part2, 16, 16);

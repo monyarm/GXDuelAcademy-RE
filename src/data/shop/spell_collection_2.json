@@ -3,9 +3,9 @@
   "name": "Spell Collection 2",
   "price_dp": 100,
   "cards_per_pack": 5,
-  "restock_quantity": 40,
-  "unlock_code": 1,
-  "initial_stock": 18,
+  "restock": 40,
+  "restock_weeks": 1,
+  "daily_sales": 18,
   "sections": [
     [
       "74137509",

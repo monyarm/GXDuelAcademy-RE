@@ -138,7 +138,7 @@ F_0800AA3C:
     add	r1, r6, #0
     mov	r2, r8
     mov	r3, sl
-    bl	F_08094318
+    bl	DrawPointingHand
     ldr	r1, =DuelFieldState
     ldr	r0, =0x0000FFFD
     ldrh	r2, [r1, #4]
@@ -178,7 +178,7 @@ F_0800AA3C:
     add	r1, r6, #0
     mov	r2, r8
     mov	r3, sl
-    bl	F_08094318
+    bl	DrawPointingHand
     ldrb	r0, [r7, #15]
     add	r0, #1
     strb	r0, [r7, #15]

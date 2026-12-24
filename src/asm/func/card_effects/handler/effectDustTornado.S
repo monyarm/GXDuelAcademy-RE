@@ -149,7 +149,7 @@ EffectDustTornado:
     ldrh	r1, [r1, #36]
     lsl	r1, r1, #17
     lsr	r1, r1, #17
-    bl	F_0801112C
+    bl	HasZoneForSpellTrap
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_7
@@ -284,7 +284,7 @@ EffectDustTornado:
     ldrb	r7, [r6, #0]
     lsl	r0, r7, #31
     lsr	r0, r0, #31
-    bl	F_08061574
+    bl	PayForChainEnergy
     ldr	r0, [r4, #36]
     lsl	r0, r0, #13
     lsr	r0, r0, #24
@@ -295,21 +295,21 @@ EffectDustTornado:
     movs	r2, #160
     lsl	r2, r2, #6
     orr	r1, r2
-    bl	F_080188AC
+    bl	ActionMoveCard
     b	.L_skip_2
     .ltorg
 .L_skip_11:
     ldrb	r1, [r6, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    bl	F_08061574
+    bl	PayForChainEnergy
     ldr	r4, [r4, #36]
     lsl	r4, r4, #13
     lsr	r4, r4, #24
     ldrb	r2, [r6, #0]
     lsl	r0, r2, #31
     lsr	r0, r0, #31
-    bl	F_08011120
+    bl	FindEmptySpellTrapZone
     ldrb	r6, [r6, #0]
     lsl	r1, r6, #31
     lsr	r1, r1, #31
@@ -322,7 +322,7 @@ EffectDustTornado:
     orr	r2, r0
     orr	r1, r2
     add	r0, r4, #0
-    bl	F_080188AC
+    bl	ActionMoveCard
     b	.L_skip_2
 .L_skip_9:
     ldr	r0, =str_will_you_set_a_spell_or_trap_card_from_y

@@ -8,7 +8,7 @@ extern struct
     s32 x, y;
 } MapScreen_scroll asm("MapScreen");
 
-/* scrolls the island map so that the cursor stays in the middle part of the screen */
+/* the cursor stays in the middle part of the screen */
 void ScrollMapToCursor(void) {
     s32 left, top, value;
 

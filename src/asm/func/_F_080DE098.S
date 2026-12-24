@@ -28,7 +28,7 @@ F_080DE098:
     movs	r1, #160
     lsl	r1, r1, #7
     strh	r1, [r0, #0]
-    bl	F_080DDD58
+    bl	FillLinkPacket
     b	.L_skip_2
 .L_skip:
     movs	r0, #15
@@ -208,7 +208,7 @@ F_080DE098:
     movs	r2, #7
     bl	CpuSet
     add	r0, r4, #0
-    bl	F_080DDD58
+    bl	FillLinkPacket
 .L_skip_15:
     mov	r0, r9
     add	r1, r5, r0
@@ -336,7 +336,7 @@ F_080DE098:
     movs	r2, #7
     bl	CpuSet
     add	r0, r4, #0
-    bl	F_080DDD58
+    bl	FillLinkPacket
 .L_skip_10:
     ldr	r2, =LinkState
     mov	r0, r9

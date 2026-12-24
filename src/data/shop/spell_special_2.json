@@ -3,9 +3,9 @@
   "name": "Spell Special 2",
   "price_dp": 150,
   "cards_per_pack": 3,
-  "restock_quantity": 40,
-  "unlock_code": 1,
-  "initial_stock": 30,
+  "restock": 40,
+  "restock_weeks": 1,
+  "daily_sales": 30,
   "sections": [
     [
       "82542267",

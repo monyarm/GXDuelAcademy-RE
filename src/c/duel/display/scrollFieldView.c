@@ -2,7 +2,7 @@
 #include "structs/FieldView.h"
 #include "structs/SaveData.h"
 
-/* scrolls the third field layout to the view asked for; 1 when it is there */
+/* only in the third layout; 1 when it is there */
 u16 ScrollFieldView(void) {
     s32 frames;
     s32 speed;

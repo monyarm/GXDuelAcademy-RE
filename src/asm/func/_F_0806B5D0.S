@@ -90,7 +90,7 @@ F_0806B5D0:
 .L_skip_13:
     add	r0, r4, #0
     mov	r2, r8
-    bl	F_08019598
+    bl	DiscardCard
     ldrb	r0, [r6, #0]
     sub	r0, #1
     strb	r0, [r6, #0]

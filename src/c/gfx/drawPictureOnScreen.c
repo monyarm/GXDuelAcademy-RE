@@ -1,15 +1,15 @@
 #include "global.h"
 
-u32 F_080DA3E4(u16 color, u16 tile, const u16 *picture, u32 block);
+u32 LoadPictureToBg(u16 color, u16 tile, const u16 *picture, u32 block);
 
-/* loads a tiled picture and draws its screen map at `place`; returns its tile count */
+/* returns the tile count */
 u16 DrawPictureOnScreen(u16 place, u16 color, u16 tile, const u16 *picture, u16 screen) {
     const u16 *tile_count = (const u16 *)((const u8 *)picture + 8 + picture[0] * 2);
     const u16 *map = (const u16 *)((const u8 *)picture + 16 + picture[0] * 2 + *tile_count * 32);
     const u16 *src = map + 4;
     u16 i;
 
-    F_080DA3E4(color, tile, picture, screen);
+    LoadPictureToBg(color, tile, picture, screen);
     for (i = 0; i < *map; i++) {
         u16 at = *src++;
         u16 entry = *src++;

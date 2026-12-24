@@ -28,7 +28,7 @@ s32 EffectCut5011(struct CardEffectArgs *args, s32 a1, s32 a2, s32 a3) {
                         v4 = ACTION_UNK_58;
                     }
                     QueueActionParams(v4, (u16)v2, 0);
-                    F_0801AA64(args->player, GetCardLocationAtSlot(OPPONENT(args->player), 0, v2));
+                    QueueShowHandCard(args->player, GetCardLocationAtSlot(OPPONENT(args->player), 0, v2));
                     if (!args->player) {
                         v5 = ACTION_PLAYER_1 | ACTION_UNK_58;
                     } else {

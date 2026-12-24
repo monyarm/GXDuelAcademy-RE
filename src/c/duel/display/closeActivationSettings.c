@@ -9,17 +9,17 @@ s32 FadeOut(s32 speed);
 void ClearScreenFade(void);
 void BgResetOffsets(void);
 void F_0808BE1C(void);
-void F_0800F7D8(u32 location, u32 settings);
+void SetCardEffectFlags(u32 location, u32 settings);
 void QueueDuelCommandThreeArgs(u16 command, u16 a, u16 b, u16 c);
 
-/* closes the activation settings: of the card in the duel (`in_duel`), or into the save */
+/* of the card in the duel (`in_duel`), or into the save */
 s32 CloseActivationSettings(u16 in_duel) {
     F_0808BE1C();
     if (FadeOut(SAVE_ANIMATION_SPEED + 1)) {
         ClearScreenFade();
         BgResetOffsets();
         if (in_duel != 0) {
-            F_0800F7D8(DuelState.location, ACTIVATION_SETTING_SCREEN->unk_10);
+            SetCardEffectFlags(DuelState.location, ACTIVATION_SETTING_SCREEN->unk_10);
             if (SysState.unk_208_3)
                 QueueDuelCommandThreeArgs(0xF03F, DuelState.location,
                                           *(u16 *)&ACTIVATION_SETTING_SCREEN->unk_10,

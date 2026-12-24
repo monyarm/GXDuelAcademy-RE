@@ -29,10 +29,10 @@ struct Dialogue
     u16 column;      /* of the next letter */
     u8 unk_14E[2];
     u32 speed; /* in pixels a frame; the pixels already due in the high half */
-    s32 (*unk_154[10])(u16);
-    u16 unk_17C[10];
-    u16 unk_190; /* the entry of unk_154 to run, from 1; 0 for none */
-    u16 unk_192;
+    s32 (*functions[10])(u16);
+    u16 function_args[10];
+    u16 function; /* the entry of functions to run, from 1; 0 for none */
+    u16 function_arg;
     u8 unk_194[4];
     u8 unk_198_0:1;
     u8 unk_198_1:1;

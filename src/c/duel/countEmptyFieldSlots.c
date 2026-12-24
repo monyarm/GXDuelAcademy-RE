@@ -1,7 +1,6 @@
 #include "global.h"
 #include "structs/DuelField.h"
 
-/* the player's monster zones that are empty and not blocked */
 s32 CountEmptyFieldSlots(u32 player) {
     s32 zone = 0, count = 0;
 

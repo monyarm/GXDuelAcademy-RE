@@ -317,7 +317,7 @@ F_080303D8:
     ldrh	r3, [r1, #0]
     lsl	r0, r3, #23
     lsr	r0, r0, #24
-    bl	F_0800F6E0
+    bl	GetShownCardFlags
     add	r2, r0, #0
     mov	r1, r8
     ldr	r0, [r1, #0]

@@ -7,7 +7,7 @@ void AddCardToSideDeck(u32 deck, u16 card);
 void AddCardToMainDeck(u32 deck, u16 card);
 void UpdateHeadChecksum(void);
 
-/* saves the deck after cards were moved between its main deck (the first list) and side deck (the second) */
+/* the first list is the main deck, the second the side deck */
 void SaveSideDecking(void) {
     struct CardListHalf *list = &CardListData.unk_0[0];
     s32 i, copy;

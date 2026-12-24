@@ -11,7 +11,7 @@ s32 EffectDarkMasterZorc(struct CardEffectArgs *args, u32 target) {
         case EFFECT_HANDLER_STEP_START: {
             u32 die;
             s32 shown;
-            F_08018850(args->location);
+            QueueUseOncePerTurnEffect(args->location);
             die = Random() % 6;
             shown = die + 1;
             QueueActionParam(PLAYER_ACTION(args->player, ACTION_ROLL_DIE), shown);

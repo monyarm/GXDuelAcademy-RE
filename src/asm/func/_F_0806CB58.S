@@ -199,7 +199,7 @@ F_0806CB58:
     .ltorg
 .L_skip_7:
     add	r0, r6, #0
-    bl	F_08018794
+    bl	UseOncePerTurnEffect
     cmp	r0, #0
     bne	.L_skip_14
     movs	r0, #128

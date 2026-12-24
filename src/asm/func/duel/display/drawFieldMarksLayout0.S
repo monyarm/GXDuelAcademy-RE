@@ -91,7 +91,7 @@ DrawFieldMarksLayout0:
     add	r0, r2, #0
     movs	r2, #4
     movs	r3, #4
-    bl	F_080E3DA8
+    bl	CopyTilesToObjColumns
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -166,7 +166,7 @@ DrawFieldMarksLayout0:
     add	r0, r2, #0
     movs	r2, #4
     movs	r3, #2
-    bl	F_080E3DA8
+    bl	CopyTilesToObjColumns
     b	.L_skip_7
     .ltorg
 .L_case_6:
@@ -187,7 +187,7 @@ DrawFieldMarksLayout0:
     add	r0, r2, #0
     movs	r2, #2
     movs	r3, #2
-    bl	F_080E3DA8
+    bl	CopyTilesToObjColumns
 .L_skip_7:
     ldr	r1, =UnkRam_02028234
     movs	r0, #2

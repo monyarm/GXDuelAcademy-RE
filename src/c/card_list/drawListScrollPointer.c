@@ -3,7 +3,7 @@
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 
-/* draws the pointer of the list's scroll bar at row `row` of `rows`, with the letters beside it */
+/* at row `row` of `rows`, with the letters beside it */
 void DrawListScrollPointer(u16 row, u16 rows) {
     s32 x;
     u16 y = row * 76 / rows;

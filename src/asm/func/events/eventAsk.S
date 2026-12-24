@@ -119,7 +119,7 @@ EventAsk:
     bl	F_080A157C
     b	.L_skip_6
 .L_case_5:
-    bl	F_080A15E4
+    bl	OpenMiddleWindow
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -158,12 +158,12 @@ EventAsk:
     .ltorg
 .L_case_7:
     bl	RunOptionPicker
-    bl	F_080A16D4
+    bl	CloseMiddleWindow
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
     bne	.L_skip_5
-    bl	F_080A1760
+    bl	ResetWindows
     b	.L_skip_6
 .L_case_8:
     bl	F_080A14C4

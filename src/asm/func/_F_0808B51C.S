@@ -20,7 +20,7 @@ F_0808B51C:
     sub	r3, r7, r4
     str	r3, [sp, #12]
     movs	r0, #1
-    bl	F_08089794
+    bl	InitResultTextCanvas
     ldr	r5, =Duelist
     ldr	r1, =0x0000562F
     add	r0, r5, r1
@@ -257,7 +257,7 @@ F_0808B51C:
     ldr	r3, [sp, #8]
     add	r3, #14
     str	r3, [sp, #8]
-    bl	F_080897FC
+    bl	CopyResultCanvasToBg
     bl	F_08089850
     ldr	r2, =0x00002001
     ldr	r4, =str_timed_duel_score
@@ -280,7 +280,7 @@ F_0808B51C:
     movs	r2, #1
     add	r3, r6, #0
     bl	DrawSjisNumber
-    bl	F_080898CC
+    bl	CopyResultTextToBg
     ldr	r1, =SysState
     ldr	r5, =SysState_written_exam_correct
     add	r1, r1, r5

@@ -95,7 +95,7 @@ TimedDuelPackChoiceSm:
     movs	r0, #1
     bl	PlayMusic
 .L_skip_9:
-    bl	F_080C8A2C
+    bl	OpenTimedDuelsInReach
     bl	CountTimedDuelsWon
     bl	LoadTimedDuelSelect
     ldr	r4, =TimedDuelScreen

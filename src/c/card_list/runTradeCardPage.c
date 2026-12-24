@@ -12,7 +12,7 @@ s32 F_080B0314(s32 a);
 s32 F_080B07A4(void);
 u16 F_080ABAB0(void);
 
-/* the page where the card to trade is chosen; returns 1 to leave it */
+/* 1 to leave it */
 s32 RunTradeCardPage(void) {
     switch (CardTrade.substep) {
         case 0:

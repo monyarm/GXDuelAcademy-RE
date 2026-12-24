@@ -3,7 +3,7 @@
 void CopyData(void *dst, const void *src, u32 size);
 extern const u8 *token_pointer_table[];
 
-/* draws a Token's picture: its map at `cell`, tiles from `tile` on, colors from `color` on */
+/* its map at `cell`, tiles from `tile` on, colors from `color` on */
 void DrawTokenPicture(u16 *map, u16 cell, u16 token, u16 tile, u16 color) {
     u16 *pixels;
     u16 i, j;

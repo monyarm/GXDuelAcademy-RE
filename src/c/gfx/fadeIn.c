@@ -2,7 +2,7 @@
 #include "game/gfx.h"
 #include "structs/SysState.h"
 
-/* lightens the screen by some steps; 1 once it is fully shown */
+/* 1 once the screen is fully shown */
 s32 FadeIn(s32 speed) {
     if (SysState.fade > speed) SysState.fade -= speed;
     else SysState.fade = 0;

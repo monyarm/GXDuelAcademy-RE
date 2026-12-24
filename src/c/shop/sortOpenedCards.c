@@ -11,7 +11,7 @@ struct OpenedCards
 
 u16 F_080D2754(struct OpenedCards *out, u16 first, u16 count, u16 pack, u32 rarity, u32 card);
 
-/* sorts the opened cards by rarity, the rarest first, those of a rarity by pack and card */
+/* the rarest first, those of a rarity by pack and card */
 void SortOpenedCards(void) {
     struct OpenedCards sorted;
     u16 count, first;

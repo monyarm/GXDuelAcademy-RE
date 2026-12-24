@@ -12,7 +12,7 @@ F_080C3140:
     lsl	r0, r1, #28
     lsr	r0, r0, #28
     mov	r9, r0
-    bl	F_080C50C8
+    bl	PulsePdaCursor
     bl	F_080C2BD0
     ldr	r0, =PdaScreen
     ldrh	r0, [r0, #18]

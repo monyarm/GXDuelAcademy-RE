@@ -17,7 +17,7 @@ s32 EventNpcMove(const u16 *args) {
     if (!RoomState.command_started) {
         done = 1;
         for (i = 0; i <= 1; i++) {
-            if (RoomNpcs.manager.layers[i].unk_0 == character) {
+            if (RoomNpcs.manager.layers[i].character == character) {
                 RoomNpcs.slides[i].frames_left = frames;
                 RoomNpcs.slides[i].frames = frames;
                 RoomNpcs.slides[i].from_x = RoomNpcs.slides[i].x;
@@ -36,6 +36,6 @@ s32 EventNpcMove(const u16 *args) {
         RoomState.command_started = 1;
     }
     for (i = 0; i <= 1; i++)
-        if (RoomNpcs.manager.layers[i].unk_0 == character) done = SlideRoomNpc(i);
+        if (RoomNpcs.manager.layers[i].character == character) done = SlideRoomNpc(i);
     return done;
 }

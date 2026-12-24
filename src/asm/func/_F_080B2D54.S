@@ -214,7 +214,7 @@ F_080B2D54:
     ldr	r0, [r1, #0]
     cmp	r0, #0
     bne	.L_skip_2
-    ldr	r0, =F_080AD820+1
+    ldr	r0, =CopyCardListMaps+1
     str	r0, [r1, #0]
 .L_skip_2:
     add	sp, #4

@@ -7,7 +7,7 @@
 extern const u16 card_total_number;
 s32 Random(void);
 u16 GetCardCollectionCount(u32);
-u16 IsCardDrawn(u16 card, u16 *cards, u16 count); /* whether it is among the cards drawn */
+u16 IsCardDrawn(u16 card, u16 *cards, u16 count);
 
 /* draws the cards of Dorothy's Gift: up to a third of them ones the player does not have, the others any */
 void DrawGiftPackCards(u16 *cards) {

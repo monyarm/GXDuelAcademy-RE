@@ -8,6 +8,6 @@
 s32 EffectChangeAttribute(struct CardEffectArgs *args) {
     QueueActionParams(PLAYER_ACTION(args->player, ACTION_SET_EFFECT_VALUE), args->location, args->targets[0]);
     if (card_number_to_id[LOCATION_CARD(args->location).card] == CARD_HOMUNCULUS_THE_ALCHEMIC_BEING)
-        F_08018850(args->location);
+        QueueUseOncePerTurnEffect(args->location);
     return 0;
 }

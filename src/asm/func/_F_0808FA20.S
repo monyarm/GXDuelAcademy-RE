@@ -196,7 +196,7 @@ F_0808FA20:
     add	r2, #225
     lsl	r2, r2, #16
     lsr	r2, r2, #16
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     add	r0, r6, #0
     sub	r0, #96
     movs	r1, #64
@@ -206,7 +206,7 @@ F_0808FA20:
     add	r2, #237
     lsl	r2, r2, #16
     lsr	r2, r2, #16
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     add	r0, r6, #0
     add	r0, #16
     add	r0, #64
@@ -216,7 +216,7 @@ F_0808FA20:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     mov	r1, sl
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     add	r0, r6, #0
     sub	r0, #64
     movs	r2, #64
@@ -227,7 +227,7 @@ F_0808FA20:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     mov	r1, sl
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     movs	r0, #64
     add	r0, #48
     orr	r0, r4
@@ -236,7 +236,7 @@ F_0808FA20:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     movs	r1, #64
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     movs	r3, #1
     neg	r3, r3
     add	r8, r3
@@ -289,7 +289,7 @@ F_0808FA20:
     orr	r1, r0
     strh	r1, [r3, #0]
     movs	r0, #1
-    bl	F_0808F96C
+    bl	DrawCutInPicture
     ldrh	r1, [r6, #6]
     add	r1, #1
     strh	r1, [r6, #6]
@@ -329,7 +329,7 @@ F_0808FA20:
     orr	r1, r0
     strh	r1, [r3, #0]
     movs	r0, #1
-    bl	F_0808F96C
+    bl	DrawCutInPicture
     ldrh	r1, [r6, #6]
     add	r1, #1
     movs	r2, #0
@@ -487,7 +487,7 @@ F_0808FA20:
     strb	r0, [r1, #14]
 .L_skip_12:
     movs	r0, #0
-    bl	F_0808F96C
+    bl	DrawCutInPicture
     b	.L_skip_2
     .ltorg
 .L_case_16:
@@ -625,7 +625,7 @@ F_0808FA20:
     lsr	r2, r2, #16
     movs	r1, #136
     lsl	r1, r1, #3
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     movs	r0, #16
     add	r8, r0
     movs	r1, #1
@@ -758,7 +758,7 @@ F_0808FA20:
     strb	r0, [r3, #14]
 .L_skip_25:
     movs	r0, #1
-    bl	F_0808F96C
+    bl	DrawCutInPicture
     b	.L_skip_2
     .ltorg
 .L_case_18:

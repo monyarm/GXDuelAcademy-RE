@@ -1,7 +1,6 @@
 #include "global.h"
 #include "game/calendar.h"
 
-/* the date of a day's number */
 void DaysToYearMonthDay(u32 days, s32 *year, s32 *month, s32 *day) {
     s32 y, m, d;
     u32 left = days + 274;

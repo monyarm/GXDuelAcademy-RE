@@ -23,11 +23,11 @@ u16 F_080D6174(void);
 void OpenCardDetailScreen(u16 card, u16 a, void *b, void *text_canvas);
 u16 RunCardDetailScreen(void);
 void F_080D6EDC(void);
-void F_080D6A70(u16 card);
+void DrawPasswordCardDetails(u16 card);
 u16 F_080D57D8(void);
 void AskToBuyPasswordCard(void);
 
-/* shows the password's card, and asks whether to buy it */
+/* asks whether to buy it */
 void ShowPasswordCard(void) {
     switch (WORK->view_step) {
         case 0:
@@ -39,7 +39,7 @@ void ShowPasswordCard(void) {
         case 1:
             if (RunCardDetailScreen()) {
                 F_080D6EDC();
-                F_080D6A70(WORK->card);
+                DrawPasswordCardDetails(WORK->card);
                 REG_DISPCNT |= DISPCNT_BG2;
                 WORK->view_step++;
             }

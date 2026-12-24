@@ -8,7 +8,7 @@ s32 EffectCoinTossDestroy(struct CardEffectArgs *args, u32 target) {
     if (!args->negated) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:
-                F_08018850(args->location);
+                QueueUseOncePerTurnEffect(args->location);
                 SetTargetSelectRequest(args->player, 22, 0, 0);
                 return EFFECT_HANDLER_STEP_127;
             case EFFECT_HANDLER_STEP_127:

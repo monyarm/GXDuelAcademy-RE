@@ -88,7 +88,7 @@ F_08063DC0:
     bne	.L_skip_16
     b	.L_skip_8
 .L_skip_16:
-    bl	F_08008624
+    bl	FindStrongestAttackTarget
     ldr	r2, .L_pool_5
     mov	r0, r8
     mul	r0, r2
@@ -157,7 +157,7 @@ F_08063DC0:
 .L_loop:
     mov	r0, r8
     add	r1, r2, #0
-    bl	F_0801AAA4
+    bl	QueueHighlightCard
     b	.L_skip_22
 .L_skip_17:
     ldr	r1, .L_pool_14
@@ -466,7 +466,7 @@ F_08063DC0:
     movs	r1, #1
     bl	DrawCards
     mov	r0, r8
-    bl	F_080615CC
+    bl	GainFromSolemnWishes
     movs	r3, #255
     str	r3, [sp, #8]
     movs	r6, #0
@@ -608,7 +608,7 @@ F_08063DC0:
 .L_skip_33:
     mov	r0, r8
     add	r1, r4, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
 .L_skip_32:
     movs	r0, #1
     add	sl, r0

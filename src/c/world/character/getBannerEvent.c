@@ -3,7 +3,6 @@
 #include "game/character_event.h"
 #include "rooms.h"
 
-/* the event of talking to Banner */
 u32 GetBannerEvent(u32 room) {
     u32 event = 0;
     u32 rank = SaveData.player.rank;

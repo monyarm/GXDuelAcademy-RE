@@ -25,7 +25,7 @@ F_08008FF8:
     and	r4, r0
     cmp	r4, #0
     beq	.L_skip
-    bl	F_08008CF4
+    bl	GetCursorPlace
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     add	r0, r4, #0

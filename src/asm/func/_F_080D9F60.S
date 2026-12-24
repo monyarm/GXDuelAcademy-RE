@@ -22,8 +22,8 @@ F_080D9F60:
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #29
     lsr	r0, r0, #30
-    bl	F_080D785C
-    bl	F_080D7AFC
+    bl	PulseChosenPalette
+    bl	DrawChosenAndNeighbors
     b	.L_skip_4
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

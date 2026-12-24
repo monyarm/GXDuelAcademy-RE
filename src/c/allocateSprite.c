@@ -9,7 +9,7 @@ struct SpriteList
     struct ObjWindowPiece sprites[128];
 };
 
-/* takes a free sprite and puts it at (x, y); NULL if all are in use */
+/* NULL if all are in use */
 struct ObjWindowPiece *AllocateSprite(s16 x, s16 y, u16 tile) {
     struct SpriteList *list = (struct SpriteList *)SysState.unk_1D4;
 

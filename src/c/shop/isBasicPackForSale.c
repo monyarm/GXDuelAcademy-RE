@@ -5,9 +5,9 @@
 s32 GetFourthFriday(u32 year, u32 month);
 
 /* the week of the month's 4th Friday has begun */
-#define FOURTH_WEEK(year, month) (SaveData.week_day >= GetFourthFriday(year, month) - 5)
+#define FOURTH_WEEK(year, month) (SaveData.today >= GetFourthFriday(year, month) - 5)
 
-/* 1 once a basic pack is for sale: the first four always, one more each month from October to May, all in June */
+/* the first four always, one more each month from October to May, all in June */
 s32 IsBasicPackForSale(u16 pack) {
     if (FOURTH_WEEK(1, 6)) return 1;
     switch (pack) {

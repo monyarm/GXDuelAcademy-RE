@@ -48,7 +48,7 @@ F_080AB5D0:
     lsl	r4, r4, #16
     lsr	r4, r4, #16
     add	r0, r6, #0
-    bl	F_080DD610
+    bl	CountSameNameCards
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     cmp	r4, r5

@@ -5,7 +5,6 @@
 
 u32 GetFieldCursorPosition(u16 cursor);
 
-/* draws an arrow over each of the places to choose from */
 void DrawPlacesToChoose(void) {
     s32 i;
 

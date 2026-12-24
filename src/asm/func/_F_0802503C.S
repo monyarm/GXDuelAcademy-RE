@@ -255,7 +255,7 @@ F_0802503C:
     add	r0, #128
     ldrb	r1, [r0, #0]
     add	r0, r4, #0
-    bl	F_08023078
+    bl	SortPendingEffects
     sub	r4, #216
     ldrh	r2, [r4, #0]
     lsl	r1, r2, #23
@@ -271,7 +271,7 @@ F_0802503C:
     b	.L_skip_8
     .ltorg
 .L_case_7:
-    ldr	r4, =EffectContext + EffectContext_unk_78C
+    ldr	r4, =EffectContext + EffectContext_respond_to
     sub	r5, r4, #4
     ldrb	r1, [r5, #0]
     lsr	r0, r1, #1

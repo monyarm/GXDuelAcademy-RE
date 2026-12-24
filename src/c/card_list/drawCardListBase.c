@@ -6,24 +6,24 @@
 void F_080AE0F8(u16 on);
 void PulsePaletteColor(u32, u32, u32);
 void F_080B86A8(u32);
-void F_080B8578(void);
+void DrawColumnCounts(void);
 void F_080B8634(void);
 void F_080B8548(void);
 void F_080B8BA8(void);
 void F_080ADC6C(void);
 void F_080AC0F4(u16 row);
 void F_080B3850(u16 rows);
-void F_080AEB80(u16 index);
+void DrawListCursor(u16 index);
 u32 GetCardListCard(u32 list, u32 entry);
 
-/* draws the sprites that every step of the card list has, then the cursor over the entry, a tab or a deck's name */
+/* what every step of the card list has, then the cursor over the entry, a tab or a deck's name */
 void DrawCardListBase(void) {
     s32 cursor_shown;
 
     F_080AE0F8(SysState.vblank_count >> 4);
     PulsePaletteColor(1, 10, SysState.vblank_count >> 2);
     if (!CardListScreen.unk_180C_0) F_080B86A8(CardListScreen.unk_1818_1 == 1 ? 1 : 0);
-    F_080B8578();
+    DrawColumnCounts();
     F_080B8634();
     F_080B8548();
     F_080B8BA8();
@@ -55,7 +55,7 @@ void DrawCardListBase(void) {
                 F_080B3850(CardListScreen.scroll[CardListData.unk_E188_15].cursor);
                 break;
             case 1:
-                F_080AEB80(CardListScreen.scroll[CardListData.unk_E188_15].cursor);
+                DrawListCursor(CardListScreen.scroll[CardListData.unk_E188_15].cursor);
                 break;
         }
     }

@@ -106,7 +106,7 @@ F_080772A4:
     bne	.L_skip_7
     movs	r4, #1
 .L_skip_7:
-    bl	F_0801F484
+    bl	GetNearlyBeatenDuelist
     cmp	r0, #1
     bne	.L_skip_4
     b	.L_skip_8

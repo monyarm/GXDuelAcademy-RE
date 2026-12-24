@@ -2,7 +2,6 @@
 #include "characters.h"
 #include "structs/SaveData.h"
 
-/* the event of talking to Dimitri, 0 for none */
 u32 GetDimitriEvent(void) {
     u32 event = 0;
     u32 rank = SaveData.player.rank; /* not used */

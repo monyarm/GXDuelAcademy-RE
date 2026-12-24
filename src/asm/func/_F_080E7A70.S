@@ -387,7 +387,7 @@ F_080E7A70:
     movs	r1, #66
     bl	F_080E795C
     add	r0, r5, #0
-    bl	F_08079FB0
+    bl	FindDeckPoolEntry
     add	r2, r0, #0
     movs	r0, #168
     movs	r1, #66
@@ -736,7 +736,7 @@ F_080E7A70:
     sub	r0, #1
     strh	r0, [r3, #2]
     ldrh	r0, [r3, #2]
-    bl	F_080E75E0
+    bl	DrawDebugDuelistName
 .L_skip_46:
     ldr	r1, =SysState
     movs	r0, #164
@@ -754,7 +754,7 @@ F_080E7A70:
     add	r0, #1
     strh	r0, [r1, #2]
     ldrh	r0, [r1, #2]
-    bl	F_080E75E0
+    bl	DrawDebugDuelistName
     b	.L_skip_26
     .ltorg
 .L_skip_34:

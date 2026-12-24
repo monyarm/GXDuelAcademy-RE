@@ -20,7 +20,8 @@ void InflictDamage(s32 player, u32 amount) {
     wombat = FindCardInZones(CARD_DES_WOMBAT, LOCATION_NONE, PLAYER_MASK(player), ZONE_MASK_MONSTER,
                              STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE, 1, &location);
     if (wombat != 0) {
-        if (location != LOCATION_NONE) QueueActionParams(PLAYER_ACTION(player, ACTION_UNK_87), location, 1);
+        if (location != LOCATION_NONE)
+            QueueActionParams(PLAYER_ACTION(player, ACTION_HIGHLIGHT_CARD), location, 1);
         return;
     }
     QueueActionParams(PLAYER_ACTION(player, ACTION_DAMAGE), (u16)amount, amount >> 16);
@@ -29,7 +30,7 @@ void InflictDamage(s32 player, u32 amount) {
     count = FindCardInZones(CARD_DARK_ROOM_OF_NIGHTMARE, LOCATION_NONE, PLAYER_MASK(OPPONENT(player)),
                             ZONE_MASK_SPELL_TRAP, STATE_FACE_UP | STATE_ATTACK | STATE_UNK_8, 0, &location);
     if (count > 0 && location != LOCATION_NONE) {
-        QueueActionParams(PLAYER_ACTION(OPPONENT(player), ACTION_UNK_87), location, 1);
+        QueueActionParams(PLAYER_ACTION(OPPONENT(player), ACTION_HIGHLIGHT_CARD), location, 1);
         QueueActionParams(PLAYER_ACTION(player, ACTION_DAMAGE), (u16)(count * DARK_ROOM_DAMAGE), 0);
         if (Duelist[player].life_points <= amount + count * DARK_ROOM_DAMAGE) {
             UnkRam_02019EE0.phase_step = 9;

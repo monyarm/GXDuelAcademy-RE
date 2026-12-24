@@ -25,7 +25,7 @@ F_080DA820:
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r2, #0
-    bl	F_080DA7AC
+    bl	DrawEndingTextRow
     add	r4, #3
     add	r5, #1
     ldr	r0, =EndingScreen

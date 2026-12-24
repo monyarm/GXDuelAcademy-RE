@@ -2,7 +2,7 @@
 #include "game/gfx.h"
 #include "structs/CardListData.h"
 
-/* draws the box of sort orders, 2 * `width` pixels an entry */
+/* 2 * `width` pixels an entry */
 void DrawSortOrderBox(u16 width) {
     s32 pitch = width * 2;
     s32 y = 72;

@@ -17,7 +17,6 @@ void FadeScreenToBlack(void);
 void CopyScreenMap(void *cells, const void *map, u32 size, u32 bank, u32 first_tile);
 void F_08026D20(void);
 
-/* shows the message that the link has failed */
 s32 LoadLinkErrorScreen(void) {
     u16 tile;
     u16 *map;

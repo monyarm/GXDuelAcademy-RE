@@ -19,21 +19,21 @@ void F_080061E8(void);
 void FastClearMemory(void *, s32);
 void LoadSavedDeck(void);
 void FillDecks(s32);
-void F_08010060(s32, s32);
+void ShuffleZone(s32, s32);
 void BuildFittedDeck(s32);
-void F_0800557C(s32, const void *, u16);
-void F_08025664(s32);
+void FillAndShuffleDeck(s32, const void *, u16);
+void SetDuelTimers(s32);
 
 /* the duel's own deck (duels.json "deck") in place of the opponent's */
-#define PRESET_DECK(deck, count) \
-    F_0800557C(1, deck, count);  \
-    FillDecks(1);                \
-    F_08010060(1, 8)
-#define PRESET_DECK_BOTH(deck, count) \
-    for (i = 0; i < 2; i++) {         \
-        F_0800557C(i, deck, count);   \
-        FillDecks(i);                 \
-        F_08010060(i, 8);             \
+#define PRESET_DECK(deck, count)        \
+    FillAndShuffleDeck(1, deck, count); \
+    FillDecks(1);                       \
+    ShuffleZone(1, 8)
+#define PRESET_DECK_BOTH(deck, count)       \
+    for (i = 0; i < 2; i++) {               \
+        FillAndShuffleDeck(i, deck, count); \
+        FillDecks(i);                       \
+        ShuffleZone(i, 8);                  \
     }
 
 s32 F_08005640(void) {
@@ -72,9 +72,9 @@ s32 F_08005640(void) {
     FillDecks(0);
     BuildFittedDeck(SysState.unk_208_4);
     FillDecks(1);
-    F_08010060(1, 8);
+    ShuffleZone(1, 8);
     switch (SysState.duel) { PRESET_DECK_CASES }
-    F_08025664(0);
+    SetDuelTimers(0);
     {
         struct DuelState *p = &DuelState;
         u8 *q = (u8 *)p + 0x437;

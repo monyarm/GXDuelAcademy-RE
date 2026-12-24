@@ -16,7 +16,7 @@ s32 SelectTargetMaraudingCaptain(struct CardEffectArgs *args, u32 target) {
             if (!ConditionOnSummon(args, target)) return 1;
             for (i = 0; i < (s32)Duelist[args->player].hand_count; i++) {
                 u32 location = Duelist[args->player].hand[i];
-                if (F_0802B02C(args, location)) {
+                if (CanSpecialSummonLowLevelFromHand(args, location)) {
                     if (args->player) {
                         SelectEffectTarget(args, location);
                         return 1;
@@ -36,7 +36,8 @@ s32 SelectTargetMaraudingCaptain(struct CardEffectArgs *args, u32 target) {
         case 2:
             if (PickFieldLocation(PICK_HAND)) {
                 u32 location = DUEL_FIELD->select.picked_location;
-                if (F_0802B02C(args, location) && SelectEffectTarget(args, location)) return 1;
+                if (CanSpecialSummonLowLevelFromHand(args, location) && SelectEffectTarget(args, location))
+                    return 1;
                 PlaySfx(SOUND_ERROR);
             }
             break;

@@ -80,7 +80,7 @@ F_08019BDC:
     .ltorg
 .L_skip_6:
     add	r0, r7, #0
-    bl	F_080197A8
+    bl	FreeBlockedZones
     b	.L_skip_7
 .L_skip_3:
     movs	r2, #1
@@ -143,7 +143,7 @@ F_08019BDC:
     orr	r0, r2
     orr	r1, r0
     add	r0, r7, #0
-    bl	F_080188AC
+    bl	ActionMoveCard
     b	.L_skip_7
 .L_skip_10:
     ldr	r0, [r1, #48]
@@ -360,7 +360,7 @@ F_08019BDC:
     bl	QueueActionParams
 .L_skip_19:
     add	r0, r7, #0
-    bl	F_08018794
+    bl	UseOncePerTurnEffect
     ldr	r2, =Duelist
     movs	r0, #127
     and	r0, r7

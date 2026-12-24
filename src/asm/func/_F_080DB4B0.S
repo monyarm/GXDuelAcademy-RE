@@ -17,7 +17,7 @@ F_080DB4B0:
     add	r0, r6, #0
     add	r1, r4, #0
     lsr	r2, r5, #24
-    bl	F_080DB43C
+    bl	DrawObjectOnCircle
     add	r4, #1
     cmp	r4, #7
     ble	.L_loop

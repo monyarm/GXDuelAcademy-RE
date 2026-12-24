@@ -2,7 +2,6 @@
 #include "characters.h"
 #include "structs/SaveData.h"
 
-/* the event of talking to Torrey, 0 for none */
 u32 GetTorreyEvent(void) {
     u32 event = 0;
 

@@ -13,7 +13,7 @@ extern const void *const island_map_arrow_palettes[];
 extern const u16 table_17D7178[];
 void CopyData(void *dst, const void *src, u32 size);
 
-/* makes the four sprites of the map's cursor */
+/* the four sprites of the cursor */
 void LoadMapArrows(void) {
     u32 i;
 

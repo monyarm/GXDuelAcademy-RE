@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/TextState.h"
 
-/* unpacks 4bpp pixels to 8bpp in a 16-color palette */
+/* in a 16-color palette */
 void Unpack4bppTo8bpp(u16 *dst, const u8 *src, u16 palette, u32 size) {
     u32 i;
 

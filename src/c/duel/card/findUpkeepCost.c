@@ -7,7 +7,7 @@
 
 extern const struct UpkeepCost upkeep_costs[];
 
-/* the entry of upkeep_costs for the card at a location, -1 if it has no upkeep */
+/* -1 if the card has no upkeep */
 s32 FindUpkeepCost(s32 location) {
     u32 i;
 

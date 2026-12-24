@@ -5,7 +5,7 @@
 
 u16 CardIdToNumber(u16 id);
 
-/* how much of a pack's cards the player owns, in tenths of a percent */
+/* in tenths of a percent */
 u16 GetOwnedShareOfPack(u16 pack) {
     u16 total = 0;
     u16 owned = 0;

@@ -2,7 +2,7 @@
 #include "structs/SaveData.h"
 s32 GetTimedDuelTier(u32 id);
 
-/* the highest tier of timed duels that is open: the first with less than 70% won */
+/* the first with less than 70% won */
 u32 GetHighestOpenTimedDuelTier(void) {
     u32 tier = 1, i;
     struct SaveData *save = &SaveData;

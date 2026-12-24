@@ -4,7 +4,7 @@
 #include "card_ids.h"
 extern const u16 card_number_to_id[];
 
-/* moves a card (enum CardId) of the opponent's deck to its top; 0 if it is not there */
+/* of the opponent's deck; 0 if it is not there */
 s32 MoveCardToDeckTop(u32 id) {
     s32 i, j;
     u32 location;

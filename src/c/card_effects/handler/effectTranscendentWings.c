@@ -19,7 +19,7 @@ s32 EffectTranscendentWings(struct CardEffectArgs *args) {
                 return 0;
             }
             if (args->player == 1)
-                if (F_08072ECC(LOCATION_CARD(args->location).card, 0)) return 126;
+                if (PickListCardForAi(LOCATION_CARD(args->location).card, 0)) return 126;
             AskQuestion(str_select_monster_in_the_list_to_special_su_3);
             return 127;
         case 127:

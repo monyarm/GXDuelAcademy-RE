@@ -5,7 +5,6 @@
 void AddToCardGroups(struct CardListHalf *half, u16 card, u32 row);
 extern const u16 card_total_number;
 
-/* fills a list with the cards of the trunk */
 void LoadTrunkIntoList(u16 list) {
     struct CardListHalf *half = &CardListData.unk_0[list];
     u16 row = 0;

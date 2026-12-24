@@ -7,7 +7,7 @@
 extern const StepFunc link_duel_steps[];
 void F_08029430(void);
 
-/* runs a duel over the link cable; 1 when it is over */
+/* 1 when it is over */
 s32 RunLinkDuel(void) {
     if (link_duel_steps[SysState.duel_step] != NULL) {
         if (link_duel_steps[SysState.duel_step]()) {

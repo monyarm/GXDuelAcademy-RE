@@ -2,7 +2,7 @@
 #include "game/action.h"
 #include "structs/Duelist.h"
 
-/* pay Life Points, at most those the player has */
+/* at most those the player has */
 void ActionPayLifePoints(void) {
     u32 player = ACTION_PLAYER();
     u32 amount = ACTION_PARAM_WORD(0);
@@ -16,7 +16,7 @@ void ActionPayLifePoints(void) {
             Duelist[player].life_points -= amount;
             F_0801F3B4(player, amount);
         default:
-            F_08009EC0();
+            DrawBothLifePoints();
             ActionQueue.running = 0;
             break;
     }

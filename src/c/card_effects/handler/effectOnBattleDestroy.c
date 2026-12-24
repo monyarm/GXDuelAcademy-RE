@@ -7,8 +7,8 @@
 
 void MoveCardToHand(u32, u32, u32);
 s32 EffectOnBattleDestroy(struct CardEffectArgs *args) {
-    s32 location = args->unk_4;
-    u16 damage = args->unk_6;
+    s32 location = args->event_value;
+    u16 damage = args->event_value_2;
     if (location != LOCATION_NONE) {
         switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
             case CARD_GUARDIAN_ANGEL_JOAN:

@@ -6,7 +6,7 @@
 void LoadFieldLayout(void);
 void F_08099A84(void);
 
-/* changes the layout of the duel field; returns 1 when it is shown */
+/* 1 when it is shown */
 s32 ChangeFieldLayout(u16 layout) {
     switch (DuelFieldState.step) {
         case 0:

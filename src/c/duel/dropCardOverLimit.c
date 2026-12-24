@@ -3,7 +3,7 @@
 
 s32 IsSameNameCard(u32 card, u32 other);
 
-/* takes a copy of a card out of the opponent's cards; 0 if there is none */
+/* from the opponent's cards; 0 if there is none */
 u32 DropCardOverLimit(u16 card) {
     s32 i, j;
 

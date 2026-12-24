@@ -23,7 +23,7 @@ F_080C7298:
     mov	r1, r8
     movs	r2, #4
     movs	r3, #1
-    bl	F_080C7214
+    bl	WriteNumberToBgMap
     ldr	r3, =card_stats
     mov	r0, r8
     lsl	r1, r0, #2
@@ -269,7 +269,7 @@ F_080C7298:
     cmp	r0, #0
     beq	.L_skip_12
     mov	r0, r8
-    bl	F_080DD924
+    bl	FindStatText
     ldr	r2, =card_stat_text
     lsl	r1, r0, #2
     add	r1, r1, r0
@@ -296,7 +296,7 @@ F_080C7298:
     lsl	r1, r1, #1
     movs	r2, #4
     movs	r3, #0
-    bl	F_080C7214
+    bl	WriteNumberToBgMap
     b	.L_skip_14
     .ltorg
 .L_skip_12:
@@ -311,7 +311,7 @@ F_080C7298:
     lsl	r1, r1, #1
     movs	r2, #4
     movs	r3, #0
-    bl	F_080C7214
+    bl	WriteNumberToBgMap
 .L_skip_14:
     mov	r0, r8
     bl	HasVariableAtkDef
@@ -319,7 +319,7 @@ F_080C7298:
     cmp	r0, #0
     beq	.L_skip_15
     mov	r0, r8
-    bl	F_080DD924
+    bl	FindStatText
     ldr	r2, =card_stat_text
     lsl	r1, r0, #2
     add	r1, r1, r0
@@ -347,7 +347,7 @@ F_080C7298:
     lsl	r1, r1, #1
     movs	r2, #4
     movs	r3, #0
-    bl	F_080C7214
+    bl	WriteNumberToBgMap
     b	.L_skip_16
     .ltorg
 .L_skip_2:

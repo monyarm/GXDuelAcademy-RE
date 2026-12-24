@@ -221,7 +221,7 @@ F_080B4200:
     bl	PushCardListCommand
     b	.L_case_4
 .L_case_5:
-    bl	F_080B7B20
+    bl	GetPreviousSortOrder
     lsl	r0, r0, #16
     lsr	r1, r0, #16
     movs	r0, #28

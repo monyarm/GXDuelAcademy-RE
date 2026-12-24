@@ -5,10 +5,10 @@
 
 /* DMA helpers (ours).  DmaSet writes source, destination and control through one
    base pointer and reads the control word back once, the SDK-style sequence the
-   game's code compiles from (proved on F_080E1D84 with tools/lift.py --diff).
+   game's code compiles from (proved on CopyByDma with tools/lift.py --diff).
    `n` is a literal channel number 0..3; `cnt` is the whole control word.
    Plain brace blocks, not do { } while (0): under old_agbcc the do/while wrapper
-   changed F_080E1D84's register allocation (tested), the braces match.  So
+   changed CopyByDma's register allocation (tested), the braces match.  So
    `if (c) DmaSet(...); else ...` does not compile: brace the if body. */
 #define DMA_REGS(n) (&REG_DMA##n##SAD)
 #define DmaSet(n, src, dst, cnt)  \

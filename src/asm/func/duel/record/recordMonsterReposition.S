@@ -249,7 +249,7 @@ RecordMonsterReposition:
     strb	r0, [r3, #0]
 .L_skip_6:
     add	r0, r6, #0
-    bl	F_08061574
+    bl	PayForChainEnergy
     bl	ProcessMonsterRecord
 .L_skip_8:
     add	sp, #20

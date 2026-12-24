@@ -7,7 +7,7 @@
 
 s16 FindCardEffect(u16 card);
 
-/* runs the pending effect's handler until it ends; 1 when it is done or the card has none */
+/* 1 when it is done or the card has none */
 s32 InvokeCardEffectHandler(void) {
     switch (DuelEngine.handler_step) {
         case 0:

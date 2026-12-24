@@ -5,13 +5,13 @@
 #include "structs/SysState.h"
 
 void PlayMusic(u32 song);
-s32 F_0801F484(void);
+s32 GetNearlyBeatenDuelist(void);
 
 void F_0801F4C0(void) {
     if (!DUEL_FIELD->select.unk_1E_0) return;
     switch (SysState.duel_kind) {
         case 1:
-            switch (F_0801F484()) {
+            switch (GetNearlyBeatenDuelist()) {
                 case 0:
                     PlayMusic(MUSIC_LINK_DUEL);
                     break;
@@ -27,7 +27,7 @@ void F_0801F4C0(void) {
             switch (SysState.duel) {
                 DUEL_MUSIC_CASES
                 default:
-                    switch (F_0801F484()) {
+                    switch (GetNearlyBeatenDuelist()) {
                         case 0:
                             PlayMusic(MUSIC_DUEL);
                             break;

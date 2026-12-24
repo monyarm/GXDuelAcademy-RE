@@ -4,20 +4,20 @@
 #include "structs/ShopState.h"
 #include "structs/SysState.h"
 
-void F_080D7190(u16 choice);
+void DrawYesNoAnswers(u16 choice);
 void PlaySfx(u32 id);
 
-/* asks whether to buy the pack; returns 1 when it is in the basket */
+/* 1 when it is in the basket */
 s32 AskBuyPack(void) {
     if (SysState.keys_pressed & KEY_UP) {
         if (ShopState.yes_no_choice != 0) PlaySfx(SOUND_CURSOR);
         ShopState.yes_no_choice = 0;
-        F_080D7190(0);
+        DrawYesNoAnswers(0);
     }
     if (SysState.keys_pressed & KEY_DOWN) {
         if (ShopState.yes_no_choice != 1) PlaySfx(SOUND_CURSOR);
         ShopState.yes_no_choice = 1;
-        F_080D7190(1);
+        DrawYesNoAnswers(1);
     }
     if (SysState.keys_pressed & KEY_A) {
         if (ShopState.yes_no_choice == 0) {

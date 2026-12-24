@@ -6,7 +6,6 @@
 #include "card_predicates/destiny_board_cases.inc"
 #include "game/card.h"
 
-/* whether a player has Destiny Board and all four Spirit Messages in the Spell & Trap Zones */
 s32 CheckBoardDestinyFiveCards(s32 player) {
     s32 found = 0;
     s32 i;

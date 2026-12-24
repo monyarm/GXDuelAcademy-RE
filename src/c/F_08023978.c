@@ -4,7 +4,7 @@
 #include "structs/Duelist.h"
 #include "game/duel.h"
 
-s32 F_08031540(struct CardEffectArgs *args, s32 location);
+s32 CanActivateInResponse(struct CardEffectArgs *args, s32 location);
 extern const u32 card_stats[];
 
 s32 F_08023978(struct CardEffectArgs *args, s32 location) {
@@ -34,6 +34,6 @@ s32 F_08023978(struct CardEffectArgs *args, s32 location) {
         default:
             return 2;
     }
-    if (!F_08031540(args, location)) return 2;
+    if (!CanActivateInResponse(args, location)) return 2;
     return 0x82;
 }

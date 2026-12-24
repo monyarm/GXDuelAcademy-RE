@@ -8,7 +8,7 @@ F_080B0FB4:
     push	{r5, r6, r7}
     movs	r0, #64
     mov	sl, r0
-    bl	F_080B0E18
+    bl	DrawListMenuCursor
     ldr	r0, =CardListScreen
     movs	r1, #193
     lsl	r1, r1, #5

@@ -498,7 +498,7 @@ F_08079200:
     add	r0, r5, #0
     movs	r2, #1
     movs	r3, #2
-    bl	F_0801231C
+    bl	CountLinkedCardsNamed
     cmp	r0, #0
     beq	.L_skip_19
     movs	r4, #0

@@ -44,7 +44,7 @@ F_0801F980:
     add	r0, r6, #0
     movs	r2, #1
     movs	r3, #16
-    bl	F_0801231C
+    bl	CountLinkedCardsNamed
     cmp	r0, #0
     beq	.L_skip_4
     b	.L_skip_3
@@ -159,18 +159,18 @@ F_0801F980:
     b	.L_skip_24
 .L_skip_17:
     add	r0, r5, #0
-    bl	F_0801F770
+    bl	HasNoLightDarkOrWindMonster
     b	.L_skip_24
 .L_skip_18:
     add	r0, r5, #0
-    bl	F_0801F7F4
+    bl	HasOnlyStrongFaceUpMonsters
     b	.L_skip_24
 .L_skip_22:
     add	r0, r5, #0
-    bl	F_0801F884
+    bl	HasOnlyDefenseMonsters
     b	.L_skip_24
 .L_skip_20:
-    bl	F_0801F900
+    bl	IsUmiInEffect
     b	.L_skip_24
 .L_skip_23:
     add	r0, r7, #0

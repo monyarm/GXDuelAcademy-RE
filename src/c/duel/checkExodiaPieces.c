@@ -5,7 +5,6 @@
 #include "game/duel.h"
 #include "structs/Duelist.h"
 
-/* whether a player holds all five pieces of Exodia */
 s32 CheckExodiaPieces(s32 player) {
     s32 pieces = 0;
     s32 i;

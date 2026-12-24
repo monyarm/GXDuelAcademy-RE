@@ -3,9 +3,9 @@
 #include "structs/ShopState.h"
 #include "structs/SysState.h"
 
-void F_080E347C(u32 position, u32 attr, u16 tile);
+void AddFlippedOamEntry(u32 position, u32 attr, u16 tile);
 
-/* draws the box with the player's money, slid in from the right by `shown` pixels */
+/* slid in from the right by `shown` pixels */
 void DrawMoneyBox(u16 shown) {
     u16 x = 240 - shown;
     u16 frame;
@@ -18,7 +18,7 @@ void DrawMoneyBox(u16 shown) {
             AddOamEntry(SCREEN_POSITION(x + 8, 139), OBJ_8x8, (frame + 184) | 0x1000);
             break;
         case 2:
-            F_080E347C(SCREEN_POSITION(x + 11, 139), 0, (frame + 184) | 0x1000);
+            AddFlippedOamEntry(SCREEN_POSITION(x + 11, 139), 0, (frame + 184) | 0x1000);
             break;
     }
     AddOamEntry(x | y << 16, OBJ_64x32, 128);

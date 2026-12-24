@@ -74,14 +74,13 @@ def strings_cdata(packs: list, slugs: list, region: str) -> cdata.CData:
 #   finally the 48-entry header table:
 #                 { u16 blob_offset; u16 marker 0x097F;
 #                   u16 cards_per_pack; u16 price_dp;
-#                   u16 restock_quantity; u16 unlock_code;
-#                   u16 initial_stock; u16 0 }
+#                   u16 restock; u16 restock_weeks;
+#                   u16 daily_sales; u16 0 }
 #
-#   Header field semantics (from disassembly around 0x08BDAFC/0x08BDB9E):
-#     restock_quantity (+8): added to the pack's remaining-stock save byte on
-#       each restock tick, clamped so the total never exceeds 99.
-#     initial_stock  (+12): stock when the pack first becomes available.
-#     Both are stored packed as (value << 1) | flag in the shop save data.
+#   The restocking (RestockPacks): every `restock_weeks` weeks, on a Monday, `restock` packs
+#   come in, up to 99; `daily_sales` are bought by other students each day they are sold.
+#   `restock_offset` (no header field) is the week of the cycle, 0 if absent: format_enums.py
+#   turns it into RESTOCK_OFFSET_CASES in packs.h.
 # ---------------------------------------------------------------------------
 
 PACK_DATA_START     = 0x0DCC        # first pack's cards, relative to base
@@ -140,8 +139,8 @@ def _write_pack_data(packs: list, out_path: str):
     for slug, dir_label, pack in header_rows:
         cd.expr_words([f'(u32){dir_label}'], [dir_label]).hwords16([
             pack['cards_per_pack'], pack['price_dp'],
-            pack['restock_quantity'], pack['unlock_code'],
-            pack['initial_stock'], 0])
+            pack['restock'], pack['restock_weeks'],
+            pack['daily_sales'], 0])
 
     asmout.write_file(out_path, cd.render('format_shop.py'))
     return cd.byte_count()

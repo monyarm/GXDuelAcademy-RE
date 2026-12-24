@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/calendar.h"
 #include "structs/SaveData.h"
 
 extern const u16 sound_music_index[];
@@ -28,7 +29,7 @@ s32 EventPlayMusic(const u16 *args) {
             StopMusic();
             break;
         case 1: {
-            u32 day = SaveData.week_day % 7;
+            u32 day = WEEKDAY(SaveData.today);
 
             if (day == 6 || day == 0) music = 0;
             else music = 1;

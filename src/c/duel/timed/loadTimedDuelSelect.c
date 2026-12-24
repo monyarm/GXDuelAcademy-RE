@@ -20,7 +20,6 @@ void F_080BD394(void *a, void *b, u32 c, u32 d, u32 e, u32 f);
 void CardPileBackgroundLoad(void *map, u32, u32, u32, u32, const void *scene);
 void DrawTimedDuelTierTitles(void);
 
-/* sets up the choice of the timed duel */
 void LoadTimedDuelSelect(void) {
     struct ObjAnime *object;
 

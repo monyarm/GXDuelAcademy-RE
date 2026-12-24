@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/SysState.h"
 
-/* runs another screen from its first step */
+/* from its first step */
 void StartScreen(ScreenFunc screen) {
     SysState.vblank_callback = NULL;
     SysState.vblank_callback_2 = NULL;

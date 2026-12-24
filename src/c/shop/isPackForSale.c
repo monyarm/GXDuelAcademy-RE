@@ -9,7 +9,7 @@ u16 IsCollectionPackForSale(u16 pack);
 u16 IsExpertPackForSale(u16 pack);
 u16 IsThemePackForSale(u16 pack);
 
-/* whether the shop sells a pack by now (its stock aside) */
+/* its stock aside */
 s32 IsPackForSale(u16 pack) {
     switch ((u16)GetPackKind(pack)) {
         case PACK_KIND_BASIC:

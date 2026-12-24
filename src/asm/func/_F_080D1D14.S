@@ -72,7 +72,7 @@ F_080D1D14:
     lsl	r1, r3, #16
     lsr	r1, r1, #16
     ldr	r2, [sp, #4]
-    bl	F_080D1B98
+    bl	DrawOpenedPackCard
 .L_skip_3:
     add	r6, #1
     cmp	r6, sl

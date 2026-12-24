@@ -138,7 +138,7 @@ RoomHandlerSlot8:
 .L_skip_7:
     bl	LoadExamChoices
     ldrh	r0, [r4, #34]
-    bl	F_080A4300
+    bl	Draw26x4Picture
     ldr	r0, =0x00000544
     add	r3, r4, r0
     movs	r2, #9

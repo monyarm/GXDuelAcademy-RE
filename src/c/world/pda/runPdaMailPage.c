@@ -1,7 +1,7 @@
 #include "global.h"
 #include "game/pda.h"
 
-s32 F_080C3090(void);
+s32 OpenDuelRecordScreen(void);
 s32 F_080C2BD0(void);
 s32 F_080C3140(void);
 s32 F_080C3800(void);
@@ -16,7 +16,7 @@ void RunPdaMailPage(void) {
             }
             break;
         case 1:
-            if (F_080C3090()) {
+            if (OpenDuelRecordScreen()) {
                 PDA_SLIDE_IN(20);
                 PdaScreen.page_step = 2;
             }

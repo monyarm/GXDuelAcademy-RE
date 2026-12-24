@@ -8,7 +8,7 @@
 
 u32 GetPlacePositionLayout2(u16 cursor);
 
-/* draws an arrow over each of the places to choose from that are on the screen */
+/* only those that are on the screen */
 void DrawPlacesToChooseLayout2(void) {
     s32 i;
 

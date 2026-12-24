@@ -430,7 +430,7 @@ ProcessCardActions:
     .ltorg
 .L_skip_14:
     add	r0, r6, #0
-    bl	F_08015B80
+    bl	GetLinkedSpellTrap
     add	r5, r0, #0
     cmp	r5, #255
     beq	.L_skip_8
@@ -695,7 +695,7 @@ ProcessCardActions:
     orr	r1, r0
     orr	r1, r4
     add	r0, r6, #0
-    bl	F_080188AC
+    bl	ActionMoveCard
     cmp	r5, #13
     beq	.L_skip_39
     cmp	r5, #14
@@ -991,7 +991,7 @@ ProcessCardActions:
     b	.L_skip_49
 .L_skip_46:
     add	r0, r6, #0
-    bl	F_080197A8
+    bl	FreeBlockedZones
 .L_skip_49:
     movs	r3, #128
     lsl	r3, r3, #4
@@ -2205,7 +2205,7 @@ ProcessCardActions:
 .L_skip_133:
     ldr	r0, [sp, #88]
     add	r1, r6, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     ldr	r0, [sp, #84]
     and	r0, r7
     lsl	r1, r0, #2
@@ -2469,7 +2469,7 @@ ProcessCardActions:
     beq	.L_skip_88
     ldr	r0, [sp, #88]
     mov	r1, r8
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     movs	r0, #54
     cmp	r4, #0
     beq	.L_skip_138
@@ -2605,7 +2605,7 @@ ProcessCardActions:
 .L_skip_154:
     mov	r0, sl
     add	r1, r6, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     ldrb	r0, [r4, #0]
     lsl	r1, r0, #5
     sub	r1, r1, r0
@@ -2626,7 +2626,7 @@ ProcessCardActions:
 .L_skip_155:
     mov	r0, sl
     add	r1, r6, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     ldr	r1, [sp, #136]
     ldrb	r1, [r1, #0]
     lsl	r0, r1, #2
@@ -2656,7 +2656,7 @@ ProcessCardActions:
 .L_skip_157:
     mov	r0, sl
     add	r1, r6, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     ldr	r4, [sp, #140]
     ldrb	r0, [r4, #0]
     lsl	r1, r0, #5
@@ -2687,7 +2687,7 @@ ProcessCardActions:
     beq	.L_skip_140
     mov	r0, sl
     add	r1, r6, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     add	r0, r4, #0
     movs	r1, #150
     lsl	r1, r1, #1
@@ -2702,7 +2702,7 @@ ProcessCardActions:
     ble	.L_skip_140
     mov	r0, sl
     add	r1, r6, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     ldr	r4, [sp, #148]
     ldrb	r0, [r4, #1]
     ldrb	r5, [r4, #0]
@@ -2723,7 +2723,7 @@ ProcessCardActions:
     beq	.L_skip_140
     mov	r0, sl
     add	r1, r6, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     movs	r0, #1
     mov	r1, sl
     sub	r0, r0, r1

@@ -6,7 +6,7 @@ extern u8 EVENT_DATA[];
 
 u8 *LoadDuelistShortName(u32 idx);
 
-u8 *F_080BB860(void);
+u8 *GetDialogueTiles(void);
 
 u8 *GameUiStringById(u32 idx) {
     if (idx - 1 <= 0x11A9) {
@@ -15,4 +15,4 @@ u8 *GameUiStringById(u32 idx) {
     return NULL;
 }
 
-u8 *F_080BB890(void);
+u8 *GetDialogueMap(void);

@@ -13,7 +13,7 @@ void F_080C1734(void);
 void F_080C1788(void);
 void F_080B3788(u32 cursor);
 
-/* draws the trunk's sprites: the scroll bar or a box, and the cursor while nothing else has the keys */
+/* the scroll bar or a box, and the cursor while nothing else has the keys */
 void DrawTrunkSprites(void) {
     s32 cursor_shown = 0;
 

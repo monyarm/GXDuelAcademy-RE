@@ -11,7 +11,7 @@ extern const u32 exam_offset_table[];
 extern const u8 exam_data[];
 void ReplaceCardnameInTemplate(const void *question, const u8 *text, void *dst, u32);
 
-/* writes an exam question's text; ^NNN stands for that of question NNN */
+/* ^NNN stands for the text of question NNN */
 void WriteExamQuestion(void) {
     struct Unk1DC *screen = SysState.unk_1DC;
     const struct Question *question =

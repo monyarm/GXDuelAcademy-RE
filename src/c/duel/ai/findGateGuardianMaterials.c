@@ -7,8 +7,7 @@
 extern const u16 card_number_to_id[];
 u16 CanTributeCard(u32 location, u32 kind, u32 except);
 
-/* finds the three monsters on the AI's side to tribute for ordinal 4380, probably Gate Guardian; 1 if all
-   are there */
+/* for ordinal 4380, probably Gate Guardian; 1 if all are there */
 u32 FindGateGuardianMaterials(u16 location, struct AiSummon *summon) {
     u32 found = 0;
     s32 i;

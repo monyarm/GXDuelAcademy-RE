@@ -2,7 +2,6 @@
 #include "characters.h"
 #include "game/character_event.h"
 
-/* the event of talking to Zane */
 u32 GetZaneEvent(void) {
     u32 event = 0;
     u32 rank = SaveData.player.rank;

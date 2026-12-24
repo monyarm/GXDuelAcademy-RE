@@ -164,7 +164,7 @@ AnimateLifePointsChange:
     ldr	r1, [r0, #0]
     add	r1, r1, r4
     add	r0, r7, #0
-    bl	F_08099BD0
+    bl	DrawLifePoints
     b	.L_skip_14
     .ltorg
 .L_skip_17:
@@ -176,14 +176,14 @@ AnimateLifePointsChange:
     bls	.L_skip_18
     add	r0, r7, #0
     movs	r1, #0
-    bl	F_08099BD0
+    bl	DrawLifePoints
     b	.L_skip_14
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_18:
     sub	r1, r0, r4
     add	r0, r7, #0
-    bl	F_08099BD0
+    bl	DrawLifePoints
 .L_skip_14:
     sub	r5, r6, r4
     cmp	r4, r6

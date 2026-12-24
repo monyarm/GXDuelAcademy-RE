@@ -22,7 +22,7 @@ F_080BF3F8:
     ldrh	r0, [r4, #44]
     cmp	r0, #0
     beq	.L_skip_2
-    bl	F_080BF094
+    bl	MoveListRowUp
 .L_skip_2:
     ldr	r1, =SysState
     movs	r3, #164
@@ -39,7 +39,7 @@ F_080BF3F8:
     ldrh	r1, [r1, #42]
     cmp	r0, r1
     bge	.L_skip_3
-    bl	F_080BF0D4
+    bl	MoveListRowDown
 .L_skip_3:
     ldr	r1, =SysState
     movs	r0, #164

@@ -132,7 +132,7 @@ F_0801A600:
     add	r0, sp, #12
     ldrb	r1, [r0, #0]
     mov	r0, r8
-    bl	F_0801AAA4
+    bl	QueueHighlightCard
     ldr	r1, [r7, #48]
     lsl	r1, r1, #12
     lsr	r1, r1, #24

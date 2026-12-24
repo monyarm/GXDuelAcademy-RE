@@ -8,7 +8,7 @@ void LoadArrivingCardAnimation(u16 card);
 s32 GetPlacePoint(u32 cursor);
 u32 PlaceToCursor(u32 place);
 
-/* plays the animation of a card arriving at its place; returns 1 at the end */
+/* 1 at the end */
 s32 ShowCardArriveLayout0(u16 card) {
     u32 player = DuelState.screen_from.player;
     u32 zone = DuelState.screen_from.zone;

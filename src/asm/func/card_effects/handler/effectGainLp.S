@@ -261,7 +261,7 @@ EffectGainLp:
     beq	.L_skip_28
     add	r1, r0, #0
     add	r0, r4, #0
-    bl	F_0801AAA4
+    bl	QueueHighlightCard
     movs	r5, #0
     ldr	r0, [r6, #0]
     cmp	r5, r0

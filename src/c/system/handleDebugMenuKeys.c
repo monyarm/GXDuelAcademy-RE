@@ -7,11 +7,11 @@ extern struct
     u16 row;
     u8 number;
 } CurrentDeckScreen;
-void F_080B7F48(void);
+void DrawDebugMenuSprites(void);
 
-/* the keys of the debug menu; returns 1 to leave it */
+/* 1 to leave it */
 s32 HandleDebugMenuKeys(void) {
-    F_080B7F48();
+    DrawDebugMenuSprites();
     if (SysState.keys_pressed & KEY_UP) {
         if (CurrentDeckScreen.row == 0) CurrentDeckScreen.row = 3;
         else CurrentDeckScreen.row--;

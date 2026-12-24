@@ -16,7 +16,7 @@ s32 SelectTargetTakeControl(struct CardEffectArgs *args) {
     u32 zones;
     if (args->sub_event == 6 && args->event == 2) return 1;
     if (args->player) {
-        s32 location = F_08072D44(args, 1, -1);
+        s32 location = PickMonsterToDestroyForAi(args, 1, -1);
         args->target_count = 0;
         if (location != LOCATION_NONE) SelectEffectTarget(args, location);
         return 1;

@@ -4,7 +4,7 @@
 
 s32 IsFlipEffectMonster(u16);
 
-/* the Spell Speed of a card: 3 Counter Traps, 2 other Traps, Quick-Play Spells and quick effects, 0 none */
+/* 3 Counter Traps, 2 other Traps, Quick-Play Spells and quick effects, 0 none */
 s32 GetSpellSpeed(u16 card) {
     u16 id = card_number_to_id[card];
     u32 stats = card_stats[card];

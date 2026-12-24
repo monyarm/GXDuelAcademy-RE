@@ -11,7 +11,7 @@ void CardDisplayRenderer(struct CardListEntry *entry);
 void F_080B8B58(u32);
 void F_080C195C(void);
 
-/* closes the box over the trunk; 1 when the list is back */
+/* 1 when the list is back */
 u16 CloseTrunkBox(void) {
     switch (CardListScreen.unk_1901) {
         case 0:

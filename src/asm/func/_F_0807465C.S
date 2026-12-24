@@ -72,7 +72,7 @@ F_0807465C:
     lsl	r0, r1, #17
     lsr	r4, r0, #17
     movs	r0, #1
-    bl	F_08011120
+    bl	FindEmptySpellTrapZone
     str	r0, [sp, #0]
     movs	r7, #0
     movs	r0, #1
@@ -405,9 +405,9 @@ F_0807465C:
     lsl	r0, r0, #8
     orr	r1, r0
     mov	r0, r9
-    bl	F_080188AC
+    bl	ActionMoveCard
     movs	r0, #1
-    bl	F_08061574
+    bl	PayForChainEnergy
     mov	r2, r9
     movs	r0, #1
     movs	r1, #10

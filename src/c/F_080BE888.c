@@ -3,5 +3,5 @@
 void F_080BE888(void) {
     DrawCalendarArrows();
     DrawCalendar();
-    F_080BE848();
+    Draw128x128Picture();
 }

@@ -11,7 +11,6 @@ void StartMessage(const char *text, u32 size);
 u32 RunMessage(void);
 void SetPlayerDormFlags(u32 dorm);
 
-/* moves the player to another dorm and says so */
 s32 EventDormNotify(const u16 *args) {
     u16 dorm = args[0];
     s32 done = 0;

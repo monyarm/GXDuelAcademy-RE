@@ -92,7 +92,7 @@ F_080D3850:
     add	r0, r2, r1
     ldrb	r1, [r0, #0]
     movs	r0, #1
-    bl	F_080AF4E8
+    bl	SetListRowHBlank
 .L_skip_8:
     bl	F_080D55B8
     movs	r0, #0
@@ -103,10 +103,10 @@ F_080D3850:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    bl	F_080D177C
+    bl	FadeInOpenedPack
     cmp	r0, #0
     beq	.L_skip_9
-    bl	F_080D4984
+    bl	DarkenOtherRows
     ldr	r1, =CardListScreen
     ldr	r2, =CardListScreen_unk_1818_0
     add	r1, r1, r2

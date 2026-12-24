@@ -19,15 +19,15 @@
 u32 GetCardAtPlace(u16 place); /* a u8 in game/field.h */
 u16 PlaceToCursor(u32 place);
 u16 TestCardFlagAt(u32 location, u32 flag);
-void F_080E3DA8(void *dst, const void *tiles, u16 width, u16 height, u16 stride);
+void CopyTilesToObjColumns(void *dst, const void *tiles, u16 width, u16 height, u16 stride);
 
 /* loads the turn player's mark from `sheet`, 16 tiles wide, whose marks start in `row` */
-#define LOAD_ATTACKER_MARK(sheet, row, height)                                                             \
-    if (!(DuelFieldState.flags & FIELD_ATTACKER_MARK_LOADED)) {                                            \
-        F_080E3DA8(OBJ_TILE_ADDRESS(ATTACKER_MARK_TILE),                                                   \
-                   (sheet) + (DUEL_FIELD->select.turn_player * (height) + (row)) * (16 * 32), 2, (height), \
-                   16);                                                                                    \
-        DuelFieldState.flags |= FIELD_ATTACKER_MARK_LOADED;                                                \
+#define LOAD_ATTACKER_MARK(sheet, row, height)                                                              \
+    if (!(DuelFieldState.flags & FIELD_ATTACKER_MARK_LOADED)) {                                             \
+        CopyTilesToObjColumns(OBJ_TILE_ADDRESS(ATTACKER_MARK_TILE),                                         \
+                              (sheet) + (DUEL_FIELD->select.turn_player * (height) + (row)) * (16 * 32), 2, \
+                              (height), 16);                                                                \
+        DuelFieldState.flags |= FIELD_ATTACKER_MARK_LOADED;                                                 \
     }
 
 #endif

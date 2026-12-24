@@ -15,7 +15,6 @@ void F_080D55B8(void);
 void DrawPackCardName(s32 x, s32 y, struct CardListEntry *entry);
 void F_080D4C44(u32);
 
-/* prepares the list of the opened packs' cards */
 s32 InitOpenedCardList(void) {
     FastClearMemory(&CardListData, sizeof CardListData);
     FastClearMemory(&CardListScreen, sizeof CardListScreen);

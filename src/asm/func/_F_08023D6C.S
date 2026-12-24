@@ -884,7 +884,7 @@ F_08023D6C:
     add	r4, r4, r6
     mov	r8, r4
     add	r0, r8
-    bl	F_080233A4
+    bl	IsNoCounterCard
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_41
@@ -1352,7 +1352,7 @@ F_08023D6C:
     bne	.L_skip_62
     add	r0, r7, #0
     add	r1, r4, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     ldr	r0, [r5, #48]
     lsl	r0, r0, #12
     lsr	r0, r0, #24
@@ -1362,7 +1362,7 @@ F_08023D6C:
     add	r1, r2, #0
     bl	DestroyCard
     ldr	r0, =EffectContext
-    ldr	r3, =EffectContext_unk_78C
+    ldr	r3, =EffectContext_respond_to
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #31
@@ -2066,7 +2066,7 @@ F_08023D6C:
     cmp	r0, #0
     beq	.L_skip_82
     movs	r0, #0
-    bl	F_080615CC
+    bl	GainFromSolemnWishes
 .L_skip_82:
     movs	r0, #2
     ldrb	r4, [r4, #0]
@@ -2074,7 +2074,7 @@ F_08023D6C:
     cmp	r0, #0
     beq	.L_skip_83
     movs	r0, #1
-    bl	F_080615CC
+    bl	GainFromSolemnWishes
 .L_skip_83:
     ldr	r2, =0x000007CC
     add	r0, r5, r2

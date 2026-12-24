@@ -8,7 +8,7 @@
 
 u32 GetCardLimit(u32 card);
 
-/* a card's name in a list; when a deck is built, its colour tells the limit on the card */
+/* when a deck is built, its colour tells the limit on the card */
 void DrawListCardName(u16 x, u16 y, struct CardListEntry *entry) {
     u32 card = entry->card;
     u16 limit = GetCardLimit(card);

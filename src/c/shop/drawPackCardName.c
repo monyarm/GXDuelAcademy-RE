@@ -20,7 +20,7 @@ static inline s32 RevealedRarity(struct NamedCard *entry) {
     return entry->shown ? entry->rarity + 1 : 0;
 }
 
-/* the name of a card from a pack, coloured by its rarity */
+/* coloured by its rarity */
 void DrawPackCardName(u16 x, u16 y, struct NamedCard *entry) {
     u32 card = entry->card;
     s32 rarity = RevealedRarity(entry);

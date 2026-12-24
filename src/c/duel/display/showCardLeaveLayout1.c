@@ -15,7 +15,7 @@ extern const struct SpriteLayout *const sprites_field_cards_a_layouts_table[];
 
 #define OBJECT (&DuelFieldState.screen_object)
 
-/* a card leaves its place of the field, for duel screens 1 and 2; returns 1 at the end */
+/* for duel screens 1 and 2; 1 at the end */
 s32 ShowCardLeaveLayout1(u8 screen) {
     u32 player = DuelState.screen_from.player;
     u32 zone = DuelState.screen_from.zone;

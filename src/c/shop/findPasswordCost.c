@@ -8,7 +8,7 @@ extern const struct
     u32 cost;
 } password_costs[];
 
-/* the entry of a card in the password machine's price list; -1 if it has none */
+/* -1 if the card has none */
 s32 FindPasswordCost(u16 card) {
     s32 id = card_number_to_id[card];
     s32 low = 0;

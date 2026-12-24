@@ -8,7 +8,6 @@ extern const void *const skip_arrows_tiles_ptr;
 extern const void *const skip_arrows_palette_ptr;
 void CopyData(void *dst, const void *src, u32 size);
 
-/* loads the arrows of the option picker */
 void LoadOptionPickerArrows(void) {
     struct OptionPicker *picker = SysState.option_picker;
 

@@ -244,7 +244,7 @@ F_08015E78:
 .L_skip_3:
     add	r0, r7, #0
     mov	r1, sp
-    bl	F_080113E4
+    bl	ListCardsLinkedTo
     add	r4, r0, #0
     movs	r6, #0
     mov	r3, sl

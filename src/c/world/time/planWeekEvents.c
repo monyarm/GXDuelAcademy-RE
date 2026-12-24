@@ -39,10 +39,10 @@ s32 PlanWeekEvents(void) {
     u32 left, i, k, day, event_day, wins, character, script, last;
 
     ClearFreeTimes(free);
-    day = SaveData.week_day - 2;
-    day += SaveData.week_day % 7;
+    day = SaveData.today - 2;
+    day += WEEKDAY(SaveData.today);
     if (!FindSaveDay(day, 0)) {
-        event.day = SaveData.week_day % 7 + TODAY - 2;
+        event.day = WEEKDAY(SaveData.today) + TODAY - 2;
         event.period = PERIOD_MORNING;
         event.character = 0;
         event.room = ROOM_DUEL_ACADEMY_SHOP;
@@ -50,22 +50,21 @@ s32 PlanWeekEvents(void) {
         event.kind = SCHEDULE_SHOP;
         event.unk_4_4 = 0;
         event.unk_6_0 = 1;
-        event.script = 0;
+        event.event = 0;
         AddSaveDay(&event);
     }
     count = ListFreeTimes(free);
-    if (!SaveData.characters[CHARACTER_BASTION].present && SaveData.week_day > 7) {
+    if (!SaveData.characters[CHARACTER_BASTION].present && SaveData.today > 7) {
         SaveData.characters[CHARACTER_BASTION].present = 1;
         SaveData.rooms[ROOM_RA_YELLOW_DORM_FRONT_OF_DORM].open = 1;
     }
-    if (!SaveData.characters[CHARACTER_CHAZZ].present && SaveData.week_day > 14 &&
-        !GetFlag(FLAG_CHAZZ_LEFT)) {
+    if (!SaveData.characters[CHARACTER_CHAZZ].present && SaveData.today > 14 && !GetFlag(FLAG_CHAZZ_LEFT)) {
         SaveData.characters[CHARACTER_CHAZZ].present = 1;
     }
-    if (!SaveData.characters[CHARACTER_FONTAINE].present && SaveData.week_day > 31) {
+    if (!SaveData.characters[CHARACTER_FONTAINE].present && SaveData.today > 31) {
         SaveData.characters[CHARACTER_FONTAINE].present = 1;
     }
-    if (!SaveData.characters[CHARACTER_SARTYR].present && SaveData.week_day > 61 && dorm == DORM_RA) {
+    if (!SaveData.characters[CHARACTER_SARTYR].present && SaveData.today > 61 && dorm == DORM_RA) {
         SaveData.characters[CHARACTER_SARTYR].present = 1;
     }
     if (SaveData.counters[COUNTER_DAYS_IN_SLIFER].count > 89u &&
@@ -179,7 +178,7 @@ s32 PlanWeekEvents(void) {
         event.unk_3_4 = 7;
         event.kind = SCHEDULE_EVENT;
         event.unk_6_0 = 1;
-        event.script = 630;
+        event.event = 630;
         if (PLANNED(PlanInPeriod(free, count, &event, PERIOD_NIGHT))) {
             count = left;
             planned = 1;
@@ -283,22 +282,21 @@ s32 PlanWeekEvents(void) {
         }
     }
     event_day = GetEventDay(0, 10, 16);
-    if (SaveData.week_day >= event_day && SaveData.week_day <= event_day + 30 &&
-        SaveData.duel_points <= 999 && !GetFlag(FLAG_DUEL_POINTS_RUMOR_PLANNED) &&
-        !GetFlag(FLAG_HEARD_DUEL_POINTS)) {
+    if (SaveData.today >= event_day && SaveData.today <= event_day + 30 && SaveData.duel_points <= 999 &&
+        !GetFlag(FLAG_DUEL_POINTS_RUMOR_PLANNED) && !GetFlag(FLAG_HEARD_DUEL_POINTS)) {
         SET_EVENT(event, CHARACTER_BANNER, ROOM_DUEL_ACADEMY_CLASSROOM, 450);
-        if (PLANNED(PlanAfter(free, count, event_day - SaveData.week_day, PERIOD_MORNING, &event))) {
+        if (PLANNED(PlanAfter(free, count, event_day - SaveData.today, PERIOD_MORNING, &event))) {
             count = left;
             planned = 1;
             SetFlag(FLAG_DUEL_POINTS_RUMOR_PLANNED);
         }
     }
     event_day = GetEventDay(0, 11, 2);
-    if (SaveData.week_day > event_day - 7 && SaveData.week_day <= event_day &&
+    if (SaveData.today > event_day - 7 && SaveData.today <= event_day &&
         SaveData.characters[CHARACTER_CHAZZ].met && dorm == DORM_SLIFER && rank > 10 &&
         !GetFlag(FLAG_HEARD_RAISE_YOUR_RANK) && !GetFlag(FLAG_RAISE_YOUR_RANK_RUMOR_PLANNED)) {
         SET_EVENT(event, CHARACTER_CHAZZ, ROOM_OBELISK_BLUE_BOYS_DORM_FRONT_OF_DORM, 453);
-        if (PLANNED(PlanAfter(free, count, event_day - SaveData.week_day, PERIOD_AFTERNOON, &event))) {
+        if (PLANNED(PlanAfter(free, count, event_day - SaveData.today, PERIOD_AFTERNOON, &event))) {
             count = left;
             SetFlag(FLAG_RAISE_YOUR_RANK_RUMOR_PLANNED);
             planned = 1;
@@ -362,7 +360,7 @@ s32 PlanWeekEvents(void) {
             planned = 1;
         }
     }
-    if (SaveData.week_day > 49 && !GetFlag(FLAG_HEARD_SCHOOL_REPRESENTATIVE) &&
+    if (SaveData.today > 49 && !GetFlag(FLAG_HEARD_SCHOOL_REPRESENTATIVE) &&
         !GetFlag(FLAG_SCHOOL_REPRESENTATIVE_RUMOR_PLANNED)) {
         u32 room;
 
@@ -373,7 +371,7 @@ s32 PlanWeekEvents(void) {
         event.unk_3_4 = 7;
         event.kind = SCHEDULE_EVENT;
         event.unk_6_0 = 1;
-        event.script = 471;
+        event.event = 471;
         left = PlanInPeriod(free, count, &event, PERIOD_MORNING);
         if (left == count) {
             left = PlanInPeriod(free, count, &event, PERIOD_NIGHT);
@@ -439,7 +437,7 @@ s32 PlanWeekEvents(void) {
             planned = 1;
         }
     }
-    DaysToDate(SaveData.week_day, &date);
+    DaysToDate(SaveData.today, &date);
     if (date.month == 12 && (date.day >= 5 && date.day <= 11) && !GetFlag(FLAG_HEARD_CHRISTMAS) &&
         !GetFlag(FLAG_CHRISTMAS_RUMOR_PLANNED)) {
         event.room = ROOM_DUEL_ACADEMY_CLASSROOM;
@@ -449,15 +447,15 @@ s32 PlanWeekEvents(void) {
         switch (SaveData.player.dorm) {
             case DORM_SLIFER:
                 event.character = CHARACTER_JADEN;
-                event.script = 487;
+                event.event = 487;
                 break;
             case DORM_RA:
                 event.character = CHARACTER_BASTION;
-                event.script = 488;
+                event.event = 488;
                 break;
             case DORM_OBELISK:
                 event.character = CHARACTER_ZANE;
-                event.script = 489;
+                event.event = 489;
                 break;
         }
         for (i = 0; i < count; i++)
@@ -474,7 +472,7 @@ s32 PlanWeekEvents(void) {
             }
         }
     }
-    DaysToDate(SaveData.week_day, &date_2);
+    DaysToDate(SaveData.today, &date_2);
     if (date_2.month == 1 && (date_2.day >= 25 && date_2.day <= 31) && !GetFlag(FLAG_HEARD_VALENTINE) &&
         !GetFlag(FLAG_VALENTINE_RUMOR_PLANNED)) {
         event.room = ROOM_DUEL_ACADEMY_CLASSROOM;
@@ -484,15 +482,15 @@ s32 PlanWeekEvents(void) {
         switch (SaveData.player.dorm) {
             case DORM_SLIFER:
                 event.character = CHARACTER_CHUMLEY;
-                event.script = 491;
+                event.event = 491;
                 break;
             case DORM_RA:
                 event.character = CHARACTER_BASTION;
-                event.script = 492;
+                event.event = 492;
                 break;
             case DORM_OBELISK:
                 event.character = CHARACTER_JASMINE;
-                event.script = 493;
+                event.event = 493;
                 break;
         }
         if (PLANNED(PlanInPeriod(free, count, &event, PERIOD_MORNING)) ||
@@ -503,7 +501,7 @@ s32 PlanWeekEvents(void) {
             planned = 1;
         }
     }
-    DaysToDate(SaveData.week_day, &date_3);
+    DaysToDate(SaveData.today, &date_3);
     if (date_3.month == 2 && (date_3.day >= 25 && date_3.day <= 31) &&
         GetFlag(FLAG_WON_VALENTINE_TOURNAMENT) == 1 &&
         (!GetFlag(FLAG_CHAZZ_LEFT) || GetFlag(FLAG_CHAZZ_CAME_BACK) == 1) &&
@@ -542,7 +540,7 @@ s32 PlanWeekEvents(void) {
             kind != SCHEDULE_OCTOBER_DAY && kind != SCHEDULE_EVENT_ALT)
             return planned;
     }
-    if (event_day == 0 && SaveData.week_day > 6) {
+    if (event_day == 0 && SaveData.today > 6) {
         do {
             script = 0;
             character = Mod(Random(), 36);

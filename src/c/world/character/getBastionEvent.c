@@ -2,7 +2,6 @@
 #include "game/character_event.h"
 #include "characters.h"
 
-/* the event of talking to Bastion */
 u32 GetBastionEvent(void) {
     u32 event = 0;
     u32 rank = SaveData.player.rank; /* not used */

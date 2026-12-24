@@ -2,7 +2,7 @@
 #include "game/action.h"
 #include "structs/DuelField.h"
 
-/* actions 21, 22, 23, 25 and 26: go to a phase and announce it */
+/* actions 21, 22, 23, 25 and 26 */
 void ActionEnterPhase(u32 phase) {
     u32 shown;
     switch (ActionQueue.step) {

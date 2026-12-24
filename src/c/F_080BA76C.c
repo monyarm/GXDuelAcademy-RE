@@ -15,8 +15,8 @@ void F_080BA76C(void) {
         v0 = v0 + 32;
         v1 = v1 - 1;
     } while (v1 >= 0);
-    F_080E347C(v0 | 128 << 14, 192, 21808, 128 << 5);
+    AddFlippedOamEntry(v0 | 128 << 14, 192, 21808, 128 << 5);
     AddOamEntry(v0 | 192 << 15, OBJ_32x16, OBJ_TILE(0x211, 1, 5));
-    F_080E347C(v0 + 32 | 192 << 15, OBJ_32x16, 22032, 128 << 5);
+    AddFlippedOamEntry(v0 + 32 | 192 << 15, OBJ_32x16, 22032, 128 << 5);
     return;
 }

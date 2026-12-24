@@ -1,7 +1,6 @@
 #include "global.h"
 #include "structs/CardListData.h"
 
-/* takes the card at a location out of the list */
 void RemoveLocationFromCardList(u8 location) {
     struct CardListHalf *list = &CardListData.unk_0[0];
     s32 i;

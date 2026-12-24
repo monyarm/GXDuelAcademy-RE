@@ -10,5 +10,5 @@ extern u8 NameEntryCanvas[];
 void F_080A84EC(void) {
     InitTextBox(&NameEntryTextBox, NameEntryCanvas, 0x220, 15, TEXT_BOX_LARGE_FONT);
     ShowTextBoxFitted(TEXT_BOX_SIZE(20, 10), 0, str_there_are_words_unsuitable_in_a_name);
-    ScreenWork.unk_0_15 = 1;
+    ScreenWork.text_box_open = 1;
 }

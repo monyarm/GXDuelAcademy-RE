@@ -5,7 +5,7 @@
 
 void F_080AA8DC(struct CardListEntry *entries, u32 layout, u32 index);
 
-/* one more copy of an entry's card, in the side deck if `side`; 0 if there are three */
+/* in the side deck if `side`; 0 if there are three */
 s32 AddCopyToDeckList(u16 redraw, u16 side, struct CardListEntry *entries, u16 index) {
     struct CardListEntry *entry = &entries[index];
 

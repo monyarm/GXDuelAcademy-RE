@@ -3,7 +3,7 @@
 
 s32 CountCardInFusionDeck(u32 deck, u16 card);
 
-/* the copies of a card in a saved deck's side deck; other numbers go to the function for the fusion deck */
+/* other numbers go to the function for the fusion deck */
 s32 CountCardInSideDeck(u32 deck, u16 card) {
     if (deck <= 7) {
         s32 copies = 0, i;

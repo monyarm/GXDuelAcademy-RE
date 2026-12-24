@@ -3,7 +3,7 @@
 
 s32 IsFusionMonster(u16 card);
 
-/* puts a card into a saved deck, a Fusion Monster into its Fusion Deck; 0 if they are full */
+/* a Fusion Monster goes into the Fusion Deck; 0 if they are full */
 s32 AddCardToMainDeck(s32 deck, u16 card) {
     if (card == 0) goto full;
     if (IsFusionMonster(card)) {

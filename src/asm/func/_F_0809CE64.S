@@ -610,25 +610,25 @@ F_0809CE64:
     movs	r1, #26
     movs	r2, #1
     movs	r3, #1
-    bl	F_080DFCE0
+    bl	DrawDebugGlyph
     add	r0, r4, #0
     add	r0, #8
     movs	r1, #34
     movs	r2, #1
     movs	r3, #1
-    bl	F_080DFCE0
+    bl	DrawDebugGlyph
     add	r0, r4, #0
     add	r0, #16
     movs	r1, #64
     movs	r2, #1
     movs	r3, #1
-    bl	F_080DFCE0
+    bl	DrawDebugGlyph
     add	r4, #24
     add	r0, r4, #0
     movs	r1, #72
     movs	r2, #1
     movs	r3, #1
-    bl	F_080DFCE0
+    bl	DrawDebugGlyph
     movs	r7, #1
     neg	r7, r7
     lsr	r4, r6, #16
@@ -639,7 +639,7 @@ F_0809CE64:
     cmp	r0, #0
     beq	.L_skip_29
     add	r0, r4, #0
-    bl	F_080DD924
+    bl	FindStatText
     add	r7, r0, #0
 .L_skip_29:
     movs	r0, #1
@@ -679,7 +679,7 @@ F_0809CE64:
     sub	r1, r1, r2
     movs	r2, #1
     movs	r3, #1
-    bl	F_080DFCE0
+    bl	DrawDebugGlyph
 .L_skip_32:
     add	r0, r5, #0
     movs	r1, #10
@@ -706,7 +706,7 @@ F_0809CE64:
     sub	r1, r1, r2
     movs	r2, #1
     movs	r3, #1
-    bl	F_080DFCE0
+    bl	DrawDebugGlyph
 .L_skip_34:
     add	r0, r6, #0
     movs	r1, #10
@@ -757,7 +757,7 @@ F_0809CE64:
     sub	r1, r1, r2
     movs	r2, #1
     movs	r3, #1
-    bl	F_080DFCE0
+    bl	DrawDebugGlyph
     sub	r6, #1
     add	r4, #1
     cmp	r4, r8
@@ -802,7 +802,7 @@ F_0809CE64:
     sub	r1, r1, r2
     movs	r2, #1
     movs	r3, #1
-    bl	F_080DFCE0
+    bl	DrawDebugGlyph
     sub	r6, #1
     add	r4, #1
     cmp	r4, r8

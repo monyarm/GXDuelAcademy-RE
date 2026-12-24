@@ -224,7 +224,7 @@ F_080EE254:
     movs	r0, #79
     bl	SetFlag
     ldr	r0, =MapScreen
-    ldr	r4, =MapScreen_unk_1538
+    ldr	r4, =MapScreen_next_screen
     add	r0, r0, r4
     ldr	r1, =RunRoomAtNight+1
     str	r1, [r0, #0]
@@ -249,7 +249,7 @@ F_080EE254:
     lsr	r0, r0, #16
     cmp	r0, #1
     bne	.L_skip_19
-    ldr	r4, =MapScreen_unk_1538
+    ldr	r4, =MapScreen_next_screen
     add	r1, r6, r4
     ldr	r0, =RunRoomAtNight+1
     str	r0, [r1, #0]
@@ -283,7 +283,7 @@ F_080EE254:
     strb	r0, [r1, #0]
     bl	UpdateHeadChecksum
 .L_skip_20:
-    ldr	r3, =MapScreen_unk_1538
+    ldr	r3, =MapScreen_next_screen
     add	r0, r6, r3
     str	r7, [r0, #0]
 .L_skip_18:

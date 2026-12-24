@@ -9,7 +9,7 @@ extern const struct
     u16 materials[3]; /* the last one 0 for a fusion of two */
 } ai_group_dragon_cannon_materials[4];
 
-/* whether a player's field holds every material of one of the four fusions with Dragon Cannon's parts */
+/* every material of one of the four fusions with Dragon Cannon's parts */
 s32 HasDragonCannonMaterials(s32 player, u16 card) {
     s32 found = -1;
     u16 present = 0;

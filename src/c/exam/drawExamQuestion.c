@@ -6,7 +6,7 @@
 
 void CopyTextToBg(void *dst, u16 background);
 
-/* draws the exam question, without its format codes (@ and a digit), with a shadow */
+/* without its format codes (@ and a digit), with a shadow */
 void DrawExamQuestion(void) {
     struct Unk1DC *screen = SysState.unk_1DC;
     const u8 *src = (u8 *)screen->unk_58;

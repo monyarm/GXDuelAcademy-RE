@@ -115,7 +115,7 @@ EffectCut6284:
     beq	.L_skip_8
     add	r0, r7, #0
     add	r1, r6, #0
-    bl	F_0801AAD4
+    bl	QueueShowCardToGraveyard
     mov	r0, sl
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #31
@@ -135,7 +135,7 @@ EffectCut6284:
 .L_skip_8:
     add	r0, r7, #0
     add	r1, r6, #0
-    bl	F_0801AA64
+    bl	QueueShowHandCard
     mov	r5, r8
     cmp	r5, #0
     beq	.L_skip_3
@@ -230,7 +230,7 @@ EffectCut6284:
     beq	.L_skip_14
     add	r0, r7, #0
     add	r1, r4, #0
-    bl	F_0801AAD4
+    bl	QueueShowCardToGraveyard
     mov	r5, sl
     ldrb	r5, [r5, #0]
     lsl	r1, r5, #31
@@ -250,7 +250,7 @@ EffectCut6284:
 .L_skip_14:
     add	r0, r7, #0
     add	r1, r4, #0
-    bl	F_0801AA64
+    bl	QueueShowHandCard
 .L_skip_15:
     movs	r1, #1
     add	r9, r1

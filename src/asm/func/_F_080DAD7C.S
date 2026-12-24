@@ -140,7 +140,7 @@ F_080DAD7C:
     and	r1, r0
     add	r0, r2, #0
     movs	r2, #0
-    bl	F_080DA7AC
+    bl	DrawEndingTextRow
     ldrb	r0, [r6, #10]
     add	r0, #1
     strb	r0, [r6, #10]

@@ -257,7 +257,7 @@ F_08077544:
     bl	.L_F_08077F52
 .L_skip_30:
     movs	r0, #0
-    bl	F_08061574
+    bl	PayForChainEnergy
     bl	.L_F_08077F44
 .L_skip_31:
     bl	F_0806FA30
@@ -274,7 +274,7 @@ F_08077544:
     movs	r3, #1
     bl	RecordMonsterSet
     movs	r0, #0
-    bl	F_08061574
+    bl	PayForChainEnergy
     ldr	r2, =0x00005669
     add	r1, r5, r2
     bl	.L_F_08077F48
@@ -300,7 +300,7 @@ F_08077544:
     movs	r3, #1
     bl	RecordMonsterSet
     movs	r0, #0
-    bl	F_08061574
+    bl	PayForChainEnergy
     ldr	r1, =Duelist
     ldr	r0, =0x00005669
     add	r1, r1, r0
@@ -403,7 +403,7 @@ F_08077544:
     movs	r3, #1
     bl	RecordMonsterSet
     movs	r0, #0
-    bl	F_08061574
+    bl	PayForChainEnergy
     ldr	r2, =0x00005669
     add	r1, r5, r2
     b	.L_F_08077F48
@@ -430,7 +430,7 @@ F_08077544:
     movs	r3, #1
     bl	RecordMonsterSet
     movs	r0, #0
-    bl	F_08061574
+    bl	PayForChainEnergy
     ldr	r2, =0x00005669
     add	r1, r5, r2
     b	.L_F_08077F48
@@ -626,7 +626,7 @@ F_08077544:
     movs	r3, #1
     bl	RecordMonsterSet
     movs	r0, #0
-    bl	F_08061574
+    bl	PayForChainEnergy
     ldr	r2, =0x00005669
     add	r1, r5, r2
     b	.L_F_08077F48
@@ -691,7 +691,7 @@ F_08077544:
     movs	r3, #1
     bl	RecordMonsterSet
     movs	r0, #0
-    bl	F_08061574
+    bl	PayForChainEnergy
     ldr	r3, =card_number_to_id
     ldr	r0, [r4, #28]
     lsl	r4, r0, #15
@@ -950,7 +950,7 @@ F_08077544:
     movs	r3, #1
     bl	RecordMonsterSet
     movs	r0, #0
-    bl	F_08061574
+    bl	PayForChainEnergy
     b	.L_skip_75
     .ltorg
 .L_skip_74:
@@ -1111,7 +1111,7 @@ F_08077544:
     movs	r3, #1
     bl	RecordMonsterSet
     movs	r0, #0
-    bl	F_08061574
+    bl	PayForChainEnergy
     b	.L_skip_87
     .ltorg
 .L_skip_86:

@@ -22,9 +22,9 @@ F_08005CEC:
     bl	FillDecks
     movs	r0, #1
     movs	r1, #8
-    bl	F_08010060
+    bl	ShuffleZone
     movs	r0, #0
-    bl	F_08025664
+    bl	SetDuelTimers
     ldr	r2, =DuelState
     ldr	r0, =0x00000437
     add	r3, r2, r0

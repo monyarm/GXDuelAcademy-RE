@@ -35,7 +35,7 @@ void F_080B5AA0(void) {
             F_080B002C();
             break;
         default:
-            CardListQueue.unk_0_1 = 0;
+            CardListQueue.menu_open = 0;
             CardListQueue.end = 0;
             CardListQueue.first = 0;
             break;

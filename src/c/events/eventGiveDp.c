@@ -10,7 +10,7 @@ void StartMessage(const char *text, u32 size);
 u32 RunMessage(void);
 void IncrementDP(u32 points);
 
-/* gives Duel Points (ten thousands, rest) and says so */
+/* ten thousands, rest */
 s32 EventGiveDp(const u16 *args) {
     u32 points = args[0] * 10000 + args[1];
     s32 done = 0;

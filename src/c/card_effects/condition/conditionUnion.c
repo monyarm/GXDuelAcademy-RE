@@ -8,7 +8,7 @@ s32 ConditionUnion(struct CardEffectArgs *args) {
         case ZONE_MONSTER:
             return 1;
         case ZONE_SPELL_TRAP:
-            return (u16)F_080618F8(args->player, args->location);
+            return (u16)CanLinkedCardSpecialSummon(args->player, args->location);
     }
     return 0;
 }

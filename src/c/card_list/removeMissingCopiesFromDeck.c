@@ -5,9 +5,9 @@
 
 s32 F_080E5EDC(u32 deck, u32 card);
 u16 F_080E5D4C(u32 deck, u32 card);
-void F_080C1654(u16 row);
+void DrawCopiesOfRow(u16 row);
 
-/* takes the copies the trunk no longer has out of the deck: from the side deck first, then the main deck */
+/* those the trunk no longer has: from the side deck first, then the main deck */
 void RemoveMissingCopiesFromDeck(void) {
     struct CardListHalf *half = &CardListData.unk_0[0];
     s32 i, over;
@@ -24,6 +24,6 @@ void RemoveMissingCopiesFromDeck(void) {
             entry->location = entry->unk_0_19;
         }
     }
-    F_080C1654(CardListData.unk_0[0].unk_70C0_0);
+    DrawCopiesOfRow(CardListData.unk_0[0].unk_70C0_0);
     if (SaveData.decks[SAVE_DECK].main_count < 40u) TrunkScreen.small_deck_box = 1;
 }

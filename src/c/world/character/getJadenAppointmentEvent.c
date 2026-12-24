@@ -1,7 +1,6 @@
 #include "global.h"
 #include "game/character_event.h"
 
-/* the event of a duel appointment with Jaden */
 u32 GetJadenAppointmentEvent(void) {
     u32 event;
 

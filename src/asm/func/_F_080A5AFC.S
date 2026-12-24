@@ -138,7 +138,7 @@ F_080A5AFC:
     movs	r3, #0
     ldrsh	r1, [r2, r3]
     add	r0, r4, #0
-    bl	F_080A58C0
+    bl	DrawOutlinedCharacter
     add	r2, r0, #0
     mov	r1, r9
     movs	r3, #0
@@ -153,7 +153,7 @@ F_080A5AFC:
 .L_loop:
     add	r0, r4, #0
     add	r1, r5, #0
-    bl	F_080A58C0
+    bl	DrawOutlinedCharacter
     add	r2, r0, #0
     add	r5, r5, r2
     ldr	r0, [r4, #0]

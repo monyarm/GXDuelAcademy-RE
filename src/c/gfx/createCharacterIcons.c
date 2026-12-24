@@ -4,7 +4,7 @@
 void CopyData(void *dst, const void *src, u32 size);
 extern const u16 ui_pda_duelist_icons_pal[];
 
-/* makes the sprites of the characters' icons on the map, hidden */
+/* hidden at first */
 void CreateCharacterIcons(void) {
     struct MapIcon *icon = MapCharacterIcons;
     u32 i;

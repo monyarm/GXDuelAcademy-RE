@@ -16,7 +16,7 @@ F_0807A3F0:
     bl	F_08022868
     cmp	r0, #0
     bne	.L_skip
-    bl	F_080260CC
+    bl	RefreshCardStatsWhenDue
     cmp	r0, #0
     beq	.L_skip
     bl	RunMessageOverDuel

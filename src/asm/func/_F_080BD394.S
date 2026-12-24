@@ -30,7 +30,7 @@ F_080BD394:
     mov	r3, r8
     strh	r3, [r7, #10]
     strh	r6, [r7, #12]
-    bl	F_080BB860
+    bl	GetDialogueTiles
     lsl	r6, r6, #5
     add	r0, r0, r6
     .ifdef REGION_JP

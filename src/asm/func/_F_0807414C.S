@@ -63,7 +63,7 @@ F_0807414C:
     beq	.L_skip_5
     movs	r0, #1
     add	r1, r4, #0
-    bl	F_080738B4
+    bl	AiWantsToActivate
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_5
@@ -205,7 +205,7 @@ F_0807414C:
     movs	r3, #0
     bl	ShowEffectActivationDialogue
     movs	r0, #1
-    bl	F_08011120
+    bl	FindEmptySpellTrapZone
     movs	r1, #132
     lsl	r1, r1, #1
     add	r5, r5, r1
@@ -275,7 +275,7 @@ F_0807414C:
     strh	r0, [r5, #0]
     ldrh	r0, [r6, #0]
     ldr	r1, =0x0000A808
-    bl	F_080188AC
+    bl	ActionMoveCard
     b	.L_skip_16
     .ltorg
 .L_skip_14:
@@ -292,10 +292,10 @@ F_0807414C:
     lsl	r1, r1, #4
     ldr	r2, =0x00009408
     orr	r1, r2
-    bl	F_080188AC
+    bl	ActionMoveCard
 .L_skip_16:
     movs	r0, #1
-    bl	F_08061574
+    bl	PayForChainEnergy
     ldr	r1, =AiState
     ldrb	r0, [r1, #3]
     add	r0, #1
@@ -311,7 +311,7 @@ F_0807414C:
 .L_loop_4:
     movs	r0, #1
     add	r1, r3, #0
-    bl	F_0801AAA4
+    bl	QueueHighlightCard
     b	.L_skip_17
 .L_case_6:
     ldr	r0, =AiWork

@@ -74,7 +74,7 @@ ExamDuelDisplayCardTextbox:
 .L_loop:
     add	r0, r4, #0
     add	r1, r5, #0
-    bl	F_080A58C0
+    bl	DrawOutlinedCharacter
     add	r5, r5, r0
     ldr	r0, [r4, #0]
     ldrb	r0, [r0, #0]

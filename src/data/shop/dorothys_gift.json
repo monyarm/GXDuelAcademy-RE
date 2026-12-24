@@ -3,9 +3,9 @@
   "name": "Dorothy's Gift",
   "price_dp": 1000,
   "cards_per_pack": 7,
-  "restock_quantity": 10,
-  "unlock_code": 1,
-  "initial_stock": 10,
+  "restock": 10,
+  "restock_weeks": 1,
+  "daily_sales": 10,
   "descriptions": {
     "dorothy": "Why don't you come over here.  Hee hee hee."
   },

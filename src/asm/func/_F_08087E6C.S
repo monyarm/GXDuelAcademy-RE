@@ -438,7 +438,7 @@ F_08087E6C:
     b	.L_skip_10
 .L_case_16:
     add	r0, r5, #0
-    bl	F_080B2160
+    bl	ChooseListMenuEntry
     b	.L_case_5
 .L_case_17:
     add	r0, r5, #0
@@ -483,7 +483,7 @@ F_08087E6C:
     ldrh	r4, [r0, #0]
     cmp	r5, r4
     bcs	.L_skip_38
-    bl	F_080B6BC8
+    bl	ScrollCardTextUp
     b	.L_skip_39
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -492,7 +492,7 @@ F_08087E6C:
     bhi	.L_skip_40
     b	.L_case_5
 .L_skip_40:
-    bl	F_080B6C14
+    bl	ScrollCardTextDown
     b	.L_skip_41
 .L_case_11:
     bl	F_080B6C68
@@ -531,7 +531,7 @@ F_08087E6C:
     b	.L_skip_10
 .L_case_20:
     add	r0, r5, #0
-    bl	F_080B7BE4
+    bl	SortListInChosenOrder
     b	.L_case_5
 .L_case_21:
     bl	CloseSortBox
@@ -673,7 +673,7 @@ F_08087E6C:
 .L_case_25:
     add	r0, r5, #0
     add	r1, r7, #0
-    bl	F_080BAFF8
+    bl	ShowTutorialHand
 .L_skip_10:
     cmp	r0, #0
     bne	.L_case_5

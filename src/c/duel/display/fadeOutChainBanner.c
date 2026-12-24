@@ -4,7 +4,7 @@
 #include "structs/DuelState.h"
 #include "structs/SaveData.h"
 
-/* fades the chain banner out; 1 once it is gone */
+/* 1 once it is gone */
 s32 FadeOutChainBanner(void) {
     s32 done;
 

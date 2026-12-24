@@ -37,7 +37,7 @@ F_0805A2E0:
     cmp	r4, r8
     beq	.L_skip
     add	r0, r4, #0
-    bl	F_08059F90
+    bl	GetMonsterLevelAt
     cmp	r0, #0
     ble	.L_skip
     mov	r0, sp
@@ -72,7 +72,7 @@ F_0805A2E0:
     cmp	r4, r8
     beq	.L_skip_3
     add	r0, r4, #0
-    bl	F_08059F90
+    bl	GetMonsterLevelAt
     cmp	r0, #0
     ble	.L_skip_3
     mov	r0, sp
@@ -113,14 +113,14 @@ F_0805A2E0:
     ldrb	r0, [r6, #0]
     str	r1, [sp, #152]
     str	r2, [sp, #156]
-    bl	F_08059F90
+    bl	GetMonsterLevelAt
     add	r4, r0, #0
     add	r7, r5, #1
     mov	r5, sp
     add	r5, r5, r7
     add	r5, #8
     ldrb	r0, [r5, #0]
-    bl	F_08059F90
+    bl	GetMonsterLevelAt
     ldr	r1, [sp, #152]
     ldr	r2, [sp, #156]
     cmp	r4, r0
@@ -248,14 +248,14 @@ F_0805A2E0:
     ldrb	r0, [r6, #0]
     str	r1, [sp, #152]
     str	r2, [sp, #156]
-    bl	F_08059F90
+    bl	GetMonsterLevelAt
     add	r4, r0, #0
     add	r7, r5, #1
     mov	r5, sp
     add	r5, r5, r7
     add	r5, #8
     ldrb	r0, [r5, #0]
-    bl	F_08059F90
+    bl	GetMonsterLevelAt
     ldr	r1, [sp, #152]
     ldr	r2, [sp, #156]
     cmp	r4, r0

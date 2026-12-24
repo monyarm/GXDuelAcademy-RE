@@ -322,7 +322,7 @@ F_0806CE2C:
 .L_loop_3:
     mov	r0, sl
     add	r1, r3, #0
-    bl	F_0801AAA4
+    bl	QueueHighlightCard
     b	.L_skip_26
 .L_skip_23:
     ldr	r4, [sp, #12]
@@ -988,7 +988,7 @@ F_0806CE2C:
 .L_skip_122:
     mov	r0, sl
     mov	r1, r8
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     mov	r0, r8
     bl	F_08019670
     b	.L_F_0806DB6C
@@ -1000,7 +1000,7 @@ F_0806CE2C:
 .L_skip_124:
     mov	r0, sl
     mov	r1, r8
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     mov	r3, r8
     lsl	r2, r3, #16
     lsr	r2, r2, #16
@@ -1088,7 +1088,7 @@ F_0806CE2C:
 .L_skip_132:
     mov	r0, sl
     mov	r1, r8
-    bl	F_0801AAD4
+    bl	QueueShowCardToGraveyard
     mov	r5, r8
     lsl	r2, r5, #16
     lsr	r2, r2, #16
@@ -1352,7 +1352,7 @@ F_0806CE2C:
 .L_skip_150:
     mov	r0, sl
     mov	r1, r8
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     movs	r0, #59
     mov	r1, sl
     cmp	r1, #0
@@ -1387,7 +1387,7 @@ F_0806CE2C:
 .L_skip_155:
     mov	r0, sl
     mov	r1, r8
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     mov	r0, sl
     mov	r1, r8
     movs	r2, #0
@@ -1529,7 +1529,7 @@ F_0806CE2C:
     bl	QueueActionParam
     mov	r0, sl
     mov	r1, r8
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     movs	r7, #0
 .L_loop_11:
     movs	r6, #5
@@ -1636,7 +1636,7 @@ F_0806CE2C:
     bl	QueueActionParam
     mov	r0, sl
     mov	r1, r8
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     movs	r7, #0
 .L_loop_13:
     movs	r6, #5

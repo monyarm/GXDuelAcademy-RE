@@ -7,7 +7,7 @@ F_0808A4F8:
     sub	sp, #256
     movs	r7, #2
     movs	r0, #1
-    bl	F_08089794
+    bl	InitResultTextCanvas
     ldr	r2, =Duelist
     ldr	r0, =Duelist_blocked_monster_zones
     add	r1, r2, r0
@@ -90,7 +90,7 @@ F_0808A4F8:
     bge	.L_skip_4
     add	r6, r1, #0
 .L_loop:
-    ldr	r1, =Duelist_unk_2AAA
+    ldr	r1, =Duelist_listed_locations
     add	r0, r5, r1
     add	r0, r4, r0
     ldrb	r2, [r0, #0]
@@ -1062,7 +1062,7 @@ F_0808A4F8:
     bl	DrawSjisNumber
     add	r7, #16
 .L_skip_38:
-    bl	F_080897FC
+    bl	CopyResultCanvasToBg
     add	r0, r7, #0
     add	sp, #256
     pop	{r3}

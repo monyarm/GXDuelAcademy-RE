@@ -3,19 +3,18 @@
 #include "game/gfx.h"
 #include "structs/DuelFieldState.h"
 
-void F_080E30D8(u32 position, u32 shape, u16 tile);
+void AddOamEntry8bpp(u32 position, u32 shape, u16 tile);
 
-/* draws the window with the text of a card */
 void DrawCardText(u16 blended) {
     u16 mode = blended ? OBJ_ATTR0_BLEND : 0;
     s32 row, i, j;
 
-    F_080E30D8(SCREEN_POSITION(16, 32), mode | OBJ_64x64, 192);
-    F_080E30D8(SCREEN_POSITION(80, 32), mode | OBJ_16x32, 200);
-    F_080E30D8(SCREEN_POSITION(80, 64), mode | OBJ_16x32, 264);
-    F_080E30D8(SCREEN_POSITION(16, 96), mode | OBJ_32x16, 320);
-    F_080E30D8(SCREEN_POSITION(48, 96), mode | OBJ_32x16, 324);
-    F_080E30D8(SCREEN_POSITION(80, 96), mode | OBJ_16x16, 328);
+    AddOamEntry8bpp(SCREEN_POSITION(16, 32), mode | OBJ_64x64, 192);
+    AddOamEntry8bpp(SCREEN_POSITION(80, 32), mode | OBJ_16x32, 200);
+    AddOamEntry8bpp(SCREEN_POSITION(80, 64), mode | OBJ_16x32, 264);
+    AddOamEntry8bpp(SCREEN_POSITION(16, 96), mode | OBJ_32x16, 320);
+    AddOamEntry8bpp(SCREEN_POSITION(48, 96), mode | OBJ_32x16, 324);
+    AddOamEntry8bpp(SCREEN_POSITION(80, 96), mode | OBJ_16x16, 328);
     row = DuelFieldState.text_row;
     for (i = 0; i < (DuelFieldState.text_lines > CARD_TEXT_ROWS ? CARD_TEXT_ROWS : DuelFieldState.text_lines);
          i++) {

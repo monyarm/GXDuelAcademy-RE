@@ -2,7 +2,7 @@
 #include "structs/SaveData.h"
 
 s32 F_080C8B08(void) {
-    F_080C9B28();
+    DrawTimedDuelList();
     if (FadeIn(SAVE_ANIMATION_SPEED + 1) != 0) {
         return 1;
     } else {

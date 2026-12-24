@@ -115,7 +115,7 @@ F_080C2BD0:
     lsr	r2, r2, #16
     add	r0, r1, #0
     movs	r1, #128
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     b	.L_skip_8
     .ltorg
 .L_skip_6:
@@ -139,7 +139,7 @@ F_080C2BD0:
     lsr	r2, r2, #16
     add	r0, r1, #0
     movs	r1, #128
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
 .L_skip_8:
     add	r5, #1
     cmp	r5, #6
@@ -175,7 +175,7 @@ F_080C2BD0:
     lsr	r2, r2, #16
     add	r0, r3, #0
     movs	r1, #128
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     pop	{r0}
     bx	r0
     .hword 0x0000   @ pad to 4-byte boundary before the pool

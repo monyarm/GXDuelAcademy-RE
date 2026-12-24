@@ -35,7 +35,7 @@ void OpenRooms(void);
 u32 PlaceStoryEvent(u32 room);
 u32 GetEmptyRoomEvent(u32 room);
 
-/* sets up the current part of the day: its event, or who is in which room */
+/* its event, or who is in which room */
 s32 SetUpPartOfDay(void) {
     s32 year, month, day;
     struct SaveDay shop;
@@ -52,14 +52,14 @@ s32 SetUpPartOfDay(void) {
         switch (SaveData.days[index].kind) {
             case SCHEDULE_EVENT:
             case SCHEDULE_EVENT_ALT:
-                SysState.event = SaveData.days[index].script;
+                SysState.event = SaveData.days[index].event;
                 if (SaveData.days[index].room == 0) SaveData.room = GetPlayerRoom();
                 else SaveData.room = SaveData.days[index].room;
                 DayState.next_screen = RunRoom;
                 found = 1;
                 starts = (u16)CheckDayEvent(index);
                 SaveData.days[index].done = 1;
-                ClearEventPlanned(SaveData.days[index].script);
+                ClearEventPlanned(SaveData.days[index].event);
                 break;
             case SCHEDULE_MEET:
                 starts = CheckMeetDay(index);
@@ -68,7 +68,7 @@ s32 SetUpPartOfDay(void) {
                     u32 character = SaveData.days[index].character;
 
                     if (SaveData.days[index].room == 0) room = GetPlayerRoom();
-                    SaveData.rooms[room].event = SaveData.days[index].script;
+                    SaveData.rooms[room].event = SaveData.days[index].event;
                     SaveData.rooms[room].character = character;
                     SaveData.room = ROOM_DUEL_ACADEMY_DUEL_ACADEMY;
                     CloseOtherRooms(room);
@@ -87,13 +87,13 @@ s32 SetUpPartOfDay(void) {
                     SaveData.room = ROOM_DUEL_ACADEMY_DUEL_ACADEMY;
                     CloseOtherRooms(room);
                     SysState.rooms_set_up = 1;
-                    SaveData.days[index].script = event;
+                    SaveData.days[index].event = event;
                     UpdateHeadChecksum();
                 }
                 found = 1;
                 break;
             case SCHEDULE_CLASS:
-                SysState.event = SaveData.days[index].script;
+                SysState.event = SaveData.days[index].event;
                 SaveData.room = SaveData.days[index].room;
                 DayState.next_screen = RunRoom;
                 SaveData.days[index].done = 1;
@@ -106,14 +106,14 @@ s32 SetUpPartOfDay(void) {
                 SaveData.days[index].done = 1;
                 starts = CheckShopDay(index);
                 if (starts != 0) break;
-                if (SaveData.week_day % 7 == 2 && SaveData.period == PERIOD_MORNING) {
+                if (WEEKDAY(SaveData.today) == TUESDAY && SaveData.period == PERIOD_MORNING) {
                     u32 days = 7;
 
                     for (;;) {
-                        DaysToYearMonthDay(SaveData.week_day + days, &year, &month, &day);
+                        DaysToYearMonthDay(SaveData.today + days, &year, &month, &day);
                         if ((month == 12 && day == 25) || (month == 1 && day == 1) ||
                             (month == 2 && day == 14) || (month == 3 && day == 14) ||
-                            FindSaveDay(SaveData.week_day + days, 0)) {
+                            FindSaveDay(SaveData.today + days, 0)) {
                             days += 7;
                             continue;
                         }
@@ -127,7 +127,7 @@ s32 SetUpPartOfDay(void) {
                     shop.kind = SCHEDULE_SHOP;
                     shop.unk_4_4 = 0;
                     shop.unk_6_0 = 1;
-                    shop.script = 0;
+                    shop.event = 0;
                     AddSaveDay(&shop);
                 }
                 found = 1;
@@ -155,7 +155,7 @@ s32 SetUpPartOfDay(void) {
 
                 for (i = 0; i < 36; i++) DayState.character_events[i] = 0;
                 for (i = 1; i < 26; i++) SaveData.rooms[i].event = PlaceStoryEvent(i);
-                if (SaveData.week_day % 7 == 6 &&
+                if (WEEKDAY(SaveData.today) == SATURDAY &&
                     (SaveData.period == PERIOD_MORNING || SaveData.period == PERIOD_AFTERNOON) &&
                     DayState.character_events[CHARACTER_SADIE] == 0 &&
                     SaveData.rooms[ROOM_DUEL_ACADEMY_SHOP].event == 0) {
@@ -175,7 +175,7 @@ s32 SetUpPartOfDay(void) {
                         state = 2;
                         break;
                 }
-                on_weekday = SaveData.week_day % 7 != 6;
+                on_weekday = WEEKDAY(SaveData.today) != SATURDAY;
                 i = Mod(Random() & 0xFFFF, 4);
                 schedule = npc_schedule_selector[state][on_weekday][SaveData.period][i];
                 for (i = 1; i < 36; i++) {

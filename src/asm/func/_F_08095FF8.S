@@ -31,7 +31,7 @@ F_08095FF8:
     movs	r2, #224
     lsl	r2, r2, #1
     add	r1, r6, #0
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     ldrb	r4, [r4, #0]
     sub	r0, r7, r4
     lsr	r1, r0, #31
@@ -43,7 +43,7 @@ F_08095FF8:
     movs	r2, #228
     lsl	r2, r2, #1
     add	r1, r6, #0
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
 .L_skip:
     ldr	r0, =PromptState
     ldr	r2, =PromptState_unk_801
@@ -371,7 +371,7 @@ F_08095FF8:
     ldr	r2, [r0, #0]
     movs	r0, #24
     movs	r1, #91
-    bl	F_08095688
+    bl	DrawTextBoxObjs
     b	.L_case_6
     .ltorg
 .L_case_5:
@@ -442,7 +442,7 @@ F_08095FF8:
     ldr	r2, [r0, #0]
     movs	r0, #32
     movs	r1, #82
-    bl	F_08095688
+    bl	DrawTextBoxObjs
 .L_case_6:
     ldr	r0, =PromptState
     ldr	r4, =PromptState_unk_805

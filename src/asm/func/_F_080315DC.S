@@ -27,7 +27,7 @@ F_080315DC:
     cmp	r3, #0
     beq	.L_skip_2
     mov	r0, sl
-    bl	F_08031540
+    bl	CanActivateInResponse
     b	.L_skip_3
     .ltorg
 .L_skip_2:
@@ -77,7 +77,7 @@ F_080315DC:
     cmp	r3, #0
     beq	.L_skip_8
     mov	r0, sl
-    bl	F_08031540
+    bl	CanActivateInResponse
     b	.L_skip_9
     .ltorg
 .L_skip_8:

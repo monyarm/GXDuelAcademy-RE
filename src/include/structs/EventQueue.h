@@ -1,7 +1,7 @@
 #ifndef EVENT_QUEUE_H
 #define EVENT_QUEUE_H
 
-/* what SysState.unk_1C4 points at: a ring of 8 records, a free one has unk_8 0 (F_080EB4F8) */
+/* what SysState.unk_1C4 points at: a ring of 8 records, a free one has unk_8 0 (QueueMapRecord) */
 struct EventQueue
 {
     u16 current;

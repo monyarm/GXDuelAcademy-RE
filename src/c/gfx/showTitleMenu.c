@@ -7,7 +7,6 @@
 extern const u8 ui_title_menu_buttons_layout[];
 void LoadTitleScreen(void);
 
-/* shows the title screen's menu */
 u16 ShowTitleMenu(void) {
     s32 i;
 

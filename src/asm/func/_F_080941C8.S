@@ -96,7 +96,7 @@ F_080941C8:
     ble	.L_loop_2
     b	.L_case_2
 .L_case_4:
-    bl	F_08008CF4
+    bl	GetCursorPlace
     lsl	r4, r0, #16
     lsr	r0, r4, #16
     bl	GetCardAtPlace

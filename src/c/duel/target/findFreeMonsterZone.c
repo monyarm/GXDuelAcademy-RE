@@ -2,7 +2,7 @@
 #include "structs/Duelist.h"
 #include "structs/DuelField.h"
 
-/* the first monster zone that is empty, not blocked and not in the mask, or -1 */
+/* not blocked and not in the mask; -1 without one */
 s32 FindFreeMonsterZone(u32 player, u32 skip) {
     u32 bit = 1;
     s32 i = 0;

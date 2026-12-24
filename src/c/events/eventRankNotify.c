@@ -11,7 +11,6 @@ void StartMessage(const char *text, u32 size);
 u32 RunMessage(void);
 void SetPlayerRankBits(u32 rank, u32);
 
-/* gives the player another rank and says so */
 s32 EventRankNotify(const u16 *args) {
     u16 rank = args[0];
     s32 done = 0;

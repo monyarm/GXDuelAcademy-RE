@@ -48,7 +48,7 @@ struct Duelist
     u8 fusion_deck[0x80]; /* zone 11 */
     u8 removed[0x80];     /* removed from play, zone 14 */
     u8 unk_2AA4_0:3;
-    u8 unk_2AA4_3:1;
+    u8 cannot_change_position:1;
     /* summons the player may not make this turn and in their next turn, which replaces the first at
        the turn's start (_F_0801D4F4): 7 for Scapegoat and Stray Lambs, 5 for Non Aggression Area */
     u16 summon_limits:3;
@@ -56,7 +56,7 @@ struct Duelist
     u8 unk_2AA5_2:1;
     u8 has_normal_summoned:1;
     u8 has_special_summoned:1;
-    u8 unk_2AA5_5:1; /* set from action 49's parameter; the phase machine then asks to end the Battle Phase */
+    u8 end_battle_phase:1; /* the phase machine then asks to */
     u8 unk_2AA5_6:2;
     u8 unk_2AA6_0:1;  /* set by action 44 */
     u32 draw_skips:3; /* Draw Phases to skip, counted down by action 45 */
@@ -66,9 +66,9 @@ struct Duelist
     u8 unk_2AA6_7:1;
     u8 unk_2AA7[1];
     u16 unk_2AA8_0:7;
-    u16 unk_2AA8_7:7; /* entries of unk_2AAA */
+    u16 listed_location_count:7;
     u16 unk_2AA8_14:2;
-    u8 unk_2AAA[0x40];          /* a list of card-location bytes; action 53 adds and removes one */
+    u8 listed_locations[0x40];  /* action 53 adds and removes one */
     u8 blocked_monster_zones:5; /* a bit per zone (Ground Collapse, Ojama King), set by action 35 */
     u8 unk_2AEA_5:3;
     u8 unk_2AEB_0:1;
@@ -84,10 +84,10 @@ struct Duelist
     u8 unk_2AEF_3:1;
     u8 unk_2AEF_4:4;
     u16 unk_2AF0_0:2;
-    u16 unk_2AF0_2:1; /* set: Burst Stream of Destruction may not activate */
-    u16 unk_2AF0_3:1;
-    u16 unk_2AF0_4:1; /* set: Inferno Fire Blast may not activate */
-    u16 unk_2AF0_5:1;
+    u16 blue_eyes_attacked:1; /* rules out Burst Stream of Destruction */
+    u16 burst_stream_used:1;
+    u16 red_eyes_attacked:1; /* rules out Inferno Fire Blast */
+    u16 inferno_fire_blast_used:1;
     u16 unk_2AF0_6:7;
     /* the monsters Fusion Summoned with Power Bond, for its damage at the End Phase (EffectPowerBond);
        the count crosses the halfword: packed for the modern gcc that writes the offsets */

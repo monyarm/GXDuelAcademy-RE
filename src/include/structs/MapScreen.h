@@ -36,7 +36,7 @@ struct MapScreen
     u8 unk_46[0x1E];
     u32 unk_64;
     u8 unk_68[0x14D0];
-    ScreenFunc unk_1538; /* the one to go on with (F_080EEC40); NULL: the room */
+    ScreenFunc next_screen; /* NULL: the room */
     u8 unk_153C[4];
     u32 unk_1540;
     u32 unk_1544;

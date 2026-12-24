@@ -3,13 +3,13 @@
 #include "structs/CardEffectArgs.h"
 
 s32 EffectHarpieLady3(struct CardEffectArgs *args) {
-    if (args->unk_4 != args->location) {
-        QueueActionParam(PLAYER_ACTION(args->player, ACTION_REFRESH_SELECTED_CARD), (u8)args->unk_4);
-        QueueActionParams(PLAYER_ACTION(args->player, ACTION_UNK_82), (u8)args->unk_4, 5);
+    if (args->event_value != args->location) {
+        QueueActionParam(PLAYER_ACTION(args->player, ACTION_REFRESH_SELECTED_CARD), (u8)args->event_value);
+        QueueActionParams(PLAYER_ACTION(args->player, ACTION_UNK_82), (u8)args->event_value, 5);
     }
-    if (args->unk_6 != args->location) {
-        QueueActionParam(PLAYER_ACTION(args->player, ACTION_REFRESH_SELECTED_CARD), (u8)args->unk_6);
-        QueueActionParams(PLAYER_ACTION(args->player, ACTION_UNK_82), (u8)args->unk_6, 5);
+    if (args->event_value_2 != args->location) {
+        QueueActionParam(PLAYER_ACTION(args->player, ACTION_REFRESH_SELECTED_CARD), (u8)args->event_value_2);
+        QueueActionParams(PLAYER_ACTION(args->player, ACTION_UNK_82), (u8)args->event_value_2, 5);
     }
     return 0;
 }

@@ -4,4 +4,4 @@
 #include "game/slide.h"
 
 DEFINE_SLIDE_IN(SlideInTimedDuels, TIMED_DUEL_SELECT->slide,
-                F_080C8874(5, 5, TIMED_DUEL_SELECT->slide, &ScreenWork))
+                SlideInRows(5, 5, TIMED_DUEL_SELECT->slide, &ScreenWork))

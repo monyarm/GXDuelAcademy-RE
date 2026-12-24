@@ -5,7 +5,7 @@
 void Draw24x24Picture(s32 x, s32 y, s32 tile, u16 palette);
 u16 SlidePda(u32 a0);
 
-/* the two entries of the PDA's link page, moving into place; 1 once they are */
+/* moving into place; 1 once they are */
 u16 DrawPdaLinkEntries(void) {
     u16 ready;
     s32 i;

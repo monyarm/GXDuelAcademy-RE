@@ -4,7 +4,7 @@
 
 u16 CountPuzzlesInLevel(u16 level);
 
-/* draws how many puzzles of a level are solved and how many it has: "12/20" */
+/* "12/20" */
 void DrawPuzzlesSolved(u16 x, u16 y, u16 level) {
     u16 count = TimedDuelScreen.solved[level];
 

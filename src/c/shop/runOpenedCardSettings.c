@@ -1,0 +1,65 @@
+#include "global.h"
+#include "structs/CardListData.h"
+#include "structs/CardListScreen.h"
+#include "structs/PackOpening.h"
+#include "structs/SaveData.h"
+
+s32 F_080D1958(void);
+u16 GetCardListCard(u16 list, u32 entry);
+void OpenActivationSettings(u16 card, u32 settings);
+void F_080B8B58(u32);
+s32 FadeInActivationSettings(void);
+s32 F_0808CC3C(void);
+s32 CloseActivationSettings(s32 a);
+void SetListRowHBlank(u16 on, u16 kind);
+void F_080D55B8(void);
+s32 FadeInOpenedPack(void);
+void DarkenOtherRows(void);
+void DrawPackOpeningList(void);
+
+void RunOpenedCardSettings(void) {
+    struct CardListData *data = &CardListData;
+    u16 card;
+
+    switch (PackOpening.unk_17AC) {
+        case 0:
+            if (CardListScreen.unk_18DE > 1) return;
+            CardListScreen.unk_1818_0 = 0;
+            if (!F_080D1958()) return;
+            REG_IME = 0;
+            REG_IE &= ~2;
+            REG_IME = 1;
+            card = GetCardListCard(0, data->unk_0[0].unk_70C0_0);
+            OpenActivationSettings(card, SaveData.cards[card - 1].unk_8);
+            F_080B8B58(0);
+            PackOpening.unk_17A4_8 = 1;
+            PackOpening.unk_17AC = 1;
+            break;
+        case 1:
+            if (FadeInActivationSettings()) PackOpening.unk_17AC = 2;
+            break;
+        case 2:
+            if (F_0808CC3C()) PackOpening.unk_17AC = 3;
+            break;
+        case 3:
+            if (CloseActivationSettings(0)) {
+                if (CardListScreen.unk_18D8_0) SetListRowHBlank(1, CardListScreen.unk_18DA);
+                F_080D55B8();
+                F_080B8B58(0);
+                PackOpening.unk_17AC = 4;
+            }
+            break;
+        case 4:
+            if (FadeInOpenedPack()) {
+                DarkenOtherRows();
+                CardListScreen.unk_1818_0 = 1;
+                F_080B8B58(5);
+                PackOpening.unk_17AC = 0;
+                PackOpening.unk_17A4_8 = 0;
+                PackOpening.unk_17A4_9 = 0;
+            } else {
+                DrawPackOpeningList();
+            }
+            break;
+    }
+}

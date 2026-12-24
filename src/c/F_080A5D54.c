@@ -14,9 +14,10 @@ void F_080A5D54(u32 which) {
 
     LoadTiles2D((u8 *)&OBJ_VRAM + 0x2E80, exam_ui_tiles_table[which + 10], 12, 4);
     CopyData(&OBJ_PLTT, exam_ui_palettes_table[which + 10], 32);
-    screen->unk_52C = F_080A8194(screen->unk_51C, SCREEN_POSITION(72, 64), 0x4000C, 0x174, 0x200);
-    for (i = 0; i < screen->unk_52C; i++) {
-        screen->unk_51C[i]->unk_14 &= 31;
-        screen->unk_51C[i]->unk_14 &= 96;
+    screen->picture_sprite_count =
+        F_080A8194(screen->picture_sprites, SCREEN_POSITION(72, 64), 0x4000C, 0x174, 0x200);
+    for (i = 0; i < screen->picture_sprite_count; i++) {
+        screen->picture_sprites[i]->unk_14 &= 31;
+        screen->picture_sprites[i]->unk_14 &= 96;
     }
 }

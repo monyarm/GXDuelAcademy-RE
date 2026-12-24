@@ -2,7 +2,7 @@
 #include "structs/SysState.h"
 #include "structs/Dialogue.h"
 
-u32 F_080BB890(void);
+u32 GetDialogueMap(void);
 void CopyData(void *dst, const void *src, u32 size);
 
 /* moves the lines of the text box up by `lines` and empties the ones below */
@@ -14,7 +14,7 @@ void ScrollTextBoxMap(u32 lines) {
     u8 blank;
 
     if (dialogue == NULL) return;
-    map = (u16 *)(F_080BB890() + (dialogue->position >> 8) * 64 + 66);
+    map = (u16 *)(GetDialogueMap() + (dialogue->position >> 8) * 64 + 66);
     width = (u8)dialogue->size - 2;
     height = (dialogue->size >> 8) - 2;
     palette = *(u16 *)&dialogue->bg >> 8 << 12;

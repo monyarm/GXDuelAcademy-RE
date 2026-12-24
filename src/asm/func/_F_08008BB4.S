@@ -24,7 +24,7 @@ F_08008BB4:
     ldr	r0, [r4, #24]
     lsl	r0, r0, #7
     lsr	r0, r0, #16
-    bl	F_080089FC
+    bl	AskForChoice
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_4

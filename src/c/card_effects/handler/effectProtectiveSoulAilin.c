@@ -9,7 +9,7 @@ s32 EffectProtectiveSoulAilin(struct CardEffectArgs *args, u32 target) {
         case 6:
             switch (args->targets[0]) {
                 case 0:
-                    F_08018850(args->location);
+                    QueueUseOncePerTurnEffect(args->location);
                     ChangeBattlePosition(args->player, LOCATION_CARD(args->location).link_target, 0, 0);
                     break;
                 case 1:

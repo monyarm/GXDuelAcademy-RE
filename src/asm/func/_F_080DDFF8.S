@@ -71,7 +71,7 @@ F_080DDFF8:
     bl	CpuSet
     sub	r4, #2
     add	r0, r4, #0
-    bl	F_080DDD58
+    bl	FillLinkPacket
 .L_skip_2:
     movs	r0, #1
 .L_return:

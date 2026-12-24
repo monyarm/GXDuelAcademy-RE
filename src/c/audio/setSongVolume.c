@@ -2,7 +2,7 @@
 #include "global.h"
 #include "structs/SongTrack.h"
 
-/* sets the volume of a song, 0..16; negative: 15 */
+/* 0..16; negative: 15 */
 void SetSongVolume(s32 song, s32 volume) {
     struct SongTrack *track;
     s32 i;

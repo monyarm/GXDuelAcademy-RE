@@ -3,7 +3,7 @@
 #include "game/objanime.h"
 #include "structs/DuelFieldState.h"
 
-/* draws the bar behind a question's title, `up` lines above its place */
+/* `up` lines above its place */
 void DrawQuestionTitleBar(s32 up) {
     s32 i;
 

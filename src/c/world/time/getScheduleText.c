@@ -2,7 +2,7 @@
 #include "strings/text_pool.h"
 #include "structs/SaveData.h"
 
-/* the text of an entry of the schedule, by its kind; NULL for another kind */
+/* by its kind; NULL for another kind */
 const char *GetScheduleText(u32 record) {
     const char *text;
 

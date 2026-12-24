@@ -3,7 +3,7 @@
 #include "game/duel.h"
 #include "structs/DuelField.h"
 
-/* the location of the card at a place of a player's zone; -1 when no card is there */
+/* -1 when no card is there */
 s32 GetCardLocationAtSlot(s32 player, u32 zone, s32 index) {
     u16 place = LOCATION(player, zone);
     s32 i, j;

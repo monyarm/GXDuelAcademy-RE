@@ -607,7 +607,7 @@ StateMachineDuelPhases:
     ldr	r0, [r0, #0]
     lsl	r0, r0, #11
     lsr	r0, r0, #24
-    bl	F_080666B8
+    bl	OnAttackNegated
     ldr	r1, =Duelist
     ldr	r2, =0x00005632
     add	r1, r1, r2

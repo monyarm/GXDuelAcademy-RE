@@ -42,7 +42,7 @@ F_0806BDE8:
     mov	r1, r9
     add	r2, r5, #0
     add	r3, r4, #0
-    bl	F_080767A8
+    bl	FindWeakestTributeForAi
     add	r1, r0, #0
     cmp	r1, #255
     beq	.L_loop

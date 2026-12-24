@@ -181,16 +181,16 @@ ProcessTargetSelectRequest:
     bl	F_0806A8D8
     b	.L_skip_4
 .L_case_10:
-    bl	F_0806A938
+    bl	AskTypeStep
     b	.L_skip_4
 .L_case_11:
-    bl	F_0806A980
+    bl	AskAttributeStep
     b	.L_skip_4
 .L_case_19:
-    bl	F_0806AB9C
+    bl	ShowCardToPlayer
     b	.L_skip_4
 .L_case_20:
-    bl	F_0806AC18
+    bl	AskForMagicArmShieldTarget
     b	.L_skip_4
 .L_case_21:
     bl	AskAboutGilasaurus

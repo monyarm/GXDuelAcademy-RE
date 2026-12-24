@@ -11,7 +11,7 @@ void PushCardListCommand(u32, u32, u32, u32);
     CardListScreen.unk_180C_18 = 0; \
     CardListScreen.unk_180C_11 = 0
 
-/* the keys that are held in a duel's card list: B and R */
+/* B and R */
 void DuelCardListHoldKeys(void) {
     switch (CardListScreen.unk_1818_1) {
         case 0:

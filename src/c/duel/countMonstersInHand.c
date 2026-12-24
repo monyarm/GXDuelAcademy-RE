@@ -4,7 +4,6 @@
 #include "game/card.h"
 #include "game/duel.h"
 
-/* the number of monsters in a player's hand */
 s32 CountMonstersInHand(s32 player) {
     s32 count = 0;
     s32 i;

@@ -9,11 +9,11 @@ void AskBinaryQuestion(const char *text, const char *yes, const char *no);
 void RestartPuzzleDuel(void);
 void SurrenderDuel(void);
 
-/* the menu of a puzzle duel: start over, surrender or continue; 1 once an entry is chosen */
+/* start over, surrender or continue; 1 once an entry is chosen */
 s32 RunPuzzleDuelMenu(void) {
     switch (DuelFieldState.unk_A) {
         case 0:
-            if (DUEL_FIELD->select.unk_20_11 <= 9u)
+            if (DUEL_FIELD->select.puzzle_retries <= 9u)
                 AskMultiple(NULL, str_start_over, str_surrender_2, str_continue);
             else AskBinaryQuestion(NULL, str_surrender_2, str_continue);
             DuelFieldState.unk_A++;
@@ -24,7 +24,7 @@ s32 RunPuzzleDuelMenu(void) {
         case 2: {
             u16 answer = PromptState.answer;
 
-            if (DUEL_FIELD->select.unk_20_11 <= 9u) {
+            if (DUEL_FIELD->select.puzzle_retries <= 9u) {
                 switch (answer) {
                     case 0:
                         RestartPuzzleDuel();

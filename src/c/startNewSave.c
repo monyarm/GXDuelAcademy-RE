@@ -3,13 +3,12 @@
 #include "structs/SaveData.h"
 void SetRomLanguage(void);
 void SetDP(u32 points);
-void F_080E15CC(void);
+void WriteStarterDecks(void);
 void JustReturns3(void);
 void InitSchoolYear(void);
 void UpdateHeadChecksum(void);
 void WriteSaveData(void);
 
-/* starts a new save */
 void StartNewSave(void) {
     FastClearMemory(&SaveData, sizeof(SaveData));
     SetRomLanguage();
@@ -20,8 +19,8 @@ void StartNewSave(void) {
     SAVE_JAPANESE_NAMES = 1;
     SetDP(0);
     SaveData.player.rank = 12;
-    F_080E15CC();
-    SaveData.week_day = 0;
+    WriteStarterDecks();
+    SaveData.today = 0;
     SaveData.room = 26;
     SaveData.period = 0;
     JustReturns3();

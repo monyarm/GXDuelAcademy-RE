@@ -29,7 +29,7 @@ u32 ChooseMail(struct NewMail *out) {
     if (SaveData.characters[CHARACTER_ZANE].mail_unlocked && dorm == DORM_OBELISK &&
         GetDuelStatByType(CHARACTER_ZANE, DUEL_STAT_WINS) > 0 &&
         SaveData.room == ROOM_DUEL_ACADEMY_DUEL_ACADEMY && !GetFlag(FLAG_BEAT_ZANE) &&
-        !GetFlag(FLAG_CROWLER_DOUBT_PLANNED) && !FindSaveDay(SaveData.week_day, SaveData.period)) {
+        !GetFlag(FLAG_CROWLER_DOUBT_PLANNED) && !FindSaveDay(SaveData.today, SaveData.period)) {
         struct SaveDay plan;
 
         event = 568;
@@ -47,7 +47,7 @@ u32 ChooseMail(struct NewMail *out) {
         }
         SetFlag(FLAG_HEARD_DORM_SWITCH);
     }
-    if (event == 0 && SaveData.week_day >= DateToDays(0, 11, 3) && GetFlag(FLAG_HINT_RA_UNLOCKED) == 1 &&
+    if (event == 0 && SaveData.today >= DateToDays(0, 11, 3) && GetFlag(FLAG_HINT_RA_UNLOCKED) == 1 &&
         !GetFlag(FLAG_HEARD_WIN_DUELS)) {
         if (SaveData.characters[CHARACTER_BASTION].met && rank > 10) {
             event = 1;
@@ -55,7 +55,7 @@ u32 ChooseMail(struct NewMail *out) {
         }
         SetFlag(FLAG_HEARD_WIN_DUELS);
     }
-    if (event == 0 && SaveData.week_day >= DateToDays(1, 1, 10) && GetFlag(FLAG_HINT_OBELISK_UNLOCKED) == 1 &&
+    if (event == 0 && SaveData.today >= DateToDays(1, 1, 10) && GetFlag(FLAG_HINT_OBELISK_UNLOCKED) == 1 &&
         !GetFlag(FLAG_HEARD_PREPARE_FOR_TESTS)) {
         if (rank > 8) {
             event = 1;
@@ -63,7 +63,7 @@ u32 ChooseMail(struct NewMail *out) {
         }
         SetFlag(FLAG_HEARD_PREPARE_FOR_TESTS);
     }
-    if (event == 0 && SaveData.week_day >= DateToDays(1, 10, 1) &&
+    if (event == 0 && SaveData.today >= DateToDays(1, 10, 1) &&
         !GetFlag(FLAG_HEARD_BLAIR_LOOKS_LIKE_A_GIRL)) {
         if (!SaveData.characters[CHARACTER_BLAIR_1].present &&
             !SaveData.characters[CHARACTER_BLAIR].present) {
@@ -72,7 +72,7 @@ u32 ChooseMail(struct NewMail *out) {
         }
         SetFlag(FLAG_HEARD_BLAIR_LOOKS_LIKE_A_GIRL);
     }
-    if (event == 0 && SaveData.week_day >= DateToDays(1, 10, 1) && !GetFlag(FLAG_HEARD_GERARD_LOOKS_OLD)) {
+    if (event == 0 && SaveData.today >= DateToDays(1, 10, 1) && !GetFlag(FLAG_HEARD_GERARD_LOOKS_OLD)) {
         if (!SaveData.characters[CHARACTER_GERARD].present) {
             event = 320;
             TELL(11, CHARACTER_CHUMLEY, ROOM_DUEL_ACADEMY_FRONT_OF_SCHOOL);
@@ -84,7 +84,7 @@ u32 ChooseMail(struct NewMail *out) {
         TELL(13, CHARACTER_CHUMLEY, ROOM_SLIFER_RED_DORM_CAFETERIA);
         SetFlag(FLAG_HEARD_FONTAINE_IS_KIND);
     }
-    if (event == 0 && SaveData.week_day > 30 && !GetFlag(FLAG_SAW_POWER_BOND) &&
+    if (event == 0 && SaveData.today > 30 && !GetFlag(FLAG_SAW_POWER_BOND) &&
         !GetFlag(FLAG_HEARD_SYRUS_IN_THE_MORNING)) {
         event = 561;
         TELL(14, CHARACTER_JADEN, ROOM_SLIFER_RED_DORM_JADENS_ROOM);
@@ -109,8 +109,8 @@ u32 ChooseMail(struct NewMail *out) {
         TELL(19, CHARACTER_JADEN, ROOM_SLIFER_RED_DORM_FRONT_OF_DORM);
         SetFlag(FLAG_HEARD_BLAIR_AT_HARBOR);
     }
-    if (event == 0 && SaveData.week_day > 29 && dorm == DORM_SLIFER &&
-        !GetFlag(FLAG_SAW_THE_REAL_HEADMASTER) && !GetFlag(FLAG_HEARD_REAL_HEADMASTER)) {
+    if (event == 0 && SaveData.today > 29 && dorm == DORM_SLIFER && !GetFlag(FLAG_SAW_THE_REAL_HEADMASTER) &&
+        !GetFlag(FLAG_HEARD_REAL_HEADMASTER)) {
         event = 610;
         TELL(21, CHARACTER_SYRUS, ROOM_SLIFER_RED_DORM_CAFETERIA);
         SetFlag(FLAG_HEARD_REAL_HEADMASTER);
@@ -153,7 +153,7 @@ u32 ChooseMail(struct NewMail *out) {
         TELL(32, CHARACTER_JADEN, ROOM_SLIFER_RED_DORM_FRONT_OF_DORM);
         SetFlag(FLAG_HEARD_BASTION_ANTI_JADEN_DECK);
     }
-    if (event == 0 && SaveData.week_day > 14 && SaveData.week_day <= 28 && !GetFlag(FLAG_HEARD_FESTIVAL)) {
+    if (event == 0 && SaveData.today > 14 && SaveData.today <= 28 && !GetFlag(FLAG_HEARD_FESTIVAL)) {
         event = 683;
         TELL(33, CHARACTER_SYRUS, ROOM_DUEL_ACADEMY_CLASSROOM);
         SetFlag(FLAG_HEARD_FESTIVAL);
@@ -161,7 +161,7 @@ u32 ChooseMail(struct NewMail *out) {
     if (event == 0 && !GetFlag(FLAG_HEARD_FESTIVAL_NEXT_MONTH)) {
         struct Date date;
 
-        DaysToDate(SaveData.week_day, &date);
+        DaysToDate(SaveData.today, &date);
         if (date.year != 0 && date.month == 10 && date.day >= 15 && date.day <= 31) {
             event = 683;
             out->room = ROOM_DUEL_ACADEMY_CLASSROOM;
@@ -182,7 +182,7 @@ u32 ChooseMail(struct NewMail *out) {
             SetFlag(FLAG_HEARD_FESTIVAL_NEXT_MONTH);
         }
     }
-    if (event == 0 && !GetFlag(FLAG_FESTIVAL_OVER) && SaveData.week_day > 55 &&
+    if (event == 0 && !GetFlag(FLAG_FESTIVAL_OVER) && SaveData.today > 55 &&
         GetFlag(FLAG_GERARD_INTERVIEW_DONE) == 1 && !GetFlag(FLAG_HEARD_GERARD_CHEERING)) {
         event = 702;
         TELL(39, CHARACTER_CHUMLEY, ROOM_SLIFER_RED_DORM_CAFETERIA);
@@ -198,20 +198,20 @@ u32 ChooseMail(struct NewMail *out) {
         TELL(40, CHARACTER_BANNER, ROOM_SLIFER_RED_DORM_HEADMASTERS_ROOM);
         SetFlag(FLAG_HEARD_GOING_HOME_TOGETHER);
     }
-    if (event == 0 && SaveData.week_day % 7 == 6 && !GetFlag(FLAG_HEARD_NEW_YEAR)) {
+    if (event == 0 && WEEKDAY(SaveData.today) == SATURDAY && !GetFlag(FLAG_HEARD_NEW_YEAR)) {
         struct Date date;
 
-        DaysToDate(SaveData.week_day, &date);
+        DaysToDate(SaveData.today, &date);
         if (date.month == 12 && date.day >= 8 && date.day <= 14) {
             event = 710;
             TELL(44, CHARACTER_CHUMLEY, ROOM_SLIFER_RED_DORM_JADENS_ROOM);
             SetFlag(FLAG_HEARD_NEW_YEAR);
         }
     }
-    if (event == 0 && SaveData.week_day % 7 == 6 && !GetFlag(FLAG_HEARD_GIFTS_FOR_THE_GIRLS)) {
+    if (event == 0 && WEEKDAY(SaveData.today) == SATURDAY && !GetFlag(FLAG_HEARD_GIFTS_FOR_THE_GIRLS)) {
         struct Date date;
 
-        DaysToDate(SaveData.week_day, &date);
+        DaysToDate(SaveData.today, &date);
         if (date.month == 2 && date.day >= 25 && date.day <= 31) {
             event = 1193;
             TELL(49, CHARACTER_SYRUS, ROOM_DUEL_ACADEMY_SHOP);

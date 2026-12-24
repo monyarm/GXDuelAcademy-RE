@@ -118,7 +118,7 @@ F_08065BF8:
     ldr	r1, =0x00001409
     movs	r2, #1
     movs	r3, #16
-    bl	F_0801231C
+    bl	CountLinkedCardsNamed
     cmp	r0, #0
     beq	.L_skip_12
     movs	r1, #1
@@ -128,7 +128,7 @@ F_08065BF8:
     ldr	r1, =0x00001481
     movs	r2, #1
     movs	r3, #16
-    bl	F_0801231C
+    bl	CountLinkedCardsNamed
     cmp	r0, #0
     beq	.L_skip_13
     movs	r2, #1
@@ -138,7 +138,7 @@ F_08065BF8:
     ldr	r1, =0x000016CE
     movs	r2, #1
     movs	r3, #16
-    bl	F_0801231C
+    bl	CountLinkedCardsNamed
     cmp	r0, #0
     beq	.L_skip_14
     movs	r3, #1
@@ -212,7 +212,7 @@ F_08065BF8:
     ldr	r1, =0x00001619
     movs	r2, #1
     movs	r3, #16
-    bl	F_0801231C
+    bl	CountLinkedCardsNamed
     cmp	r0, #0
     beq	.L_skip_10
     movs	r1, #127

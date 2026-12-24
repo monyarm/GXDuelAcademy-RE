@@ -23,7 +23,7 @@ F_080D55B8:
     and	r0, r1
     strh	r0, [r2, #0]
     ldr	r1, =IrqHandlerTable
-    ldr	r0, =F_080AF5D8+1
+    ldr	r0, =CardListVCount+1
     str	r0, [r1, #4]
     movs	r0, #1
     strh	r0, [r3, #0]
@@ -61,7 +61,7 @@ F_080D55B8:
     strh	r0, [r1, #0]
     movs	r0, #1
     bl	F_080AD53C
-    bl	F_080D48F8
+    bl	LoadDeckScreenBackground
     ldr	r1, =CardListScreen
     ldr	r0, =CardListScreen_scroll
     add	r1, r1, r0
@@ -166,7 +166,7 @@ F_080D55B8:
     ldr	r0, [r1, #0]
     cmp	r0, #0
     bne	.L_skip_5
-    ldr	r0, =F_080AD820+1
+    ldr	r0, =CopyCardListMaps+1
     str	r0, [r1, #0]
 .L_skip_5:
     movs	r1, #128

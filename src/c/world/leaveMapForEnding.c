@@ -11,7 +11,7 @@ void BgResetOffsets(void);
 void F_080DB820(void);
 s32 RunEnding(void);
 
-/* the map screen's step that plays the ending, then starts the map screen again */
+/* then starts the map screen again */
 u16 LeaveMapForEnding(void) {
     switch (SysState.step_2) {
         case 0:

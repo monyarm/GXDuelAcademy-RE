@@ -7,7 +7,7 @@
 s32 EffectAbareUshioni(struct CardEffectArgs *args) {
     if (!args->negated) {
         if (EffectContext.handler_step == EFFECT_HANDLER_STEP_START) {
-            F_08018850(args->location);
+            QueueUseOncePerTurnEffect(args->location);
             SetTargetSelectRequest(args->player, 21, 0, 0);
             return EFFECT_HANDLER_STEP_127;
         }

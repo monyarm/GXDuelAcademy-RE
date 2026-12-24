@@ -2,7 +2,7 @@
 
 s32 Random(void);
 
-/* shows background 2 up to 3 pixels away from (x, y), at random */
+/* up to 3 pixels away from (x, y), at random */
 void ShakeBg2(s32 x, s32 y) {
     switch ((Random() % 2) << 1 | (Random() % 2)) {
         case 0:

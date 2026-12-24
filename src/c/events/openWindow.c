@@ -2,8 +2,8 @@
 #include "game/event.h"
 #include "structs/SaveData.h"
 
-/* opens the window from the middle of the screen; 1 once it is open */
-s32 F_080A15E4(void) {
+/* 1 once it is open */
+s32 OpenMiddleWindow(void) {
     s32 width, dark, shown;
 
     EventWork.frames_left -= SAVE_ANIMATION_SPEED + 1;

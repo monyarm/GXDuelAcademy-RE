@@ -4,7 +4,7 @@
 #include "structs/SysState.h"
 
 u16 CanMoveInCalendar(u32 day, u32 direction);
-void F_080E347C(u32 position, u16 shape, u16 tile, u16 flip);
+void AddFlippedOamEntry(u32 position, u16 shape, u16 tile, u16 flip);
 
 /* the calendar's arrows: L and R to the other months, up and down for the text; lit while their key is held */
 void DrawCalendarArrows(void) {
@@ -26,6 +26,6 @@ void DrawCalendarArrows(void) {
         u32 tile = 5;
 
         if (CALENDAR_SCREEN->text_shown && SysState.keys_held & KEY_DOWN) tile = 6;
-        F_080E347C(SCREEN_POSITION(232, 136), 0x8000, tile | 0xA680, 0x2000);
+        AddFlippedOamEntry(SCREEN_POSITION(232, 136), 0x8000, tile | 0xA680, 0x2000);
     }
 }

@@ -10,7 +10,6 @@ const char *GetCardNameFromOrdId(u16);
 const char *GetTokenName(u16);
 const char *GetTokenNameKana(u16);
 
-/* the name of the card or token at a location */
 const char *GetCardName(s32 location) {
     if (location == LOCATION_NONE) return NULL;
     if (IS_TOKEN_SLOT_U32(LOCATION_SLOT(location))) {

@@ -97,7 +97,7 @@ F_080C3CF4:
     ldr	r2, =0x0000270C
     movs	r3, #128
     lsl	r3, r3, #5
-    bl	F_080E347C
+    bl	AddFlippedOamEntry
 .L_skip_4:
     ldrb	r4, [r4, #0]
     lsl	r0, r4, #27

@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/SysState.h"
 
-/* darkens the screen by some steps; 1 once it is black */
+/* 1 once the screen is black */
 s32 FadeOut(s32 speed) {
     REG_BLDCNT = 0x3FFF;
     if (SysState.fade <= 30u) {

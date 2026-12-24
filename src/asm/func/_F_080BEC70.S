@@ -79,12 +79,12 @@ F_080BEC70:
     add	r0, r4, #0
     movs	r1, #0
     movs	r2, #1
-    bl	F_080B64E8
+    bl	CopyCanvasRows
     ldr	r4, =OBJ_VRAM + 0x4E00
     add	r0, r4, #0
     movs	r1, #1
     movs	r2, #1
-    bl	F_080B64E8
+    bl	CopyCanvasRows
     ldr	r1, =OBJ_VRAM + 0x4B00
     movs	r2, #128
     lsl	r2, r2, #1
@@ -117,7 +117,7 @@ F_080BEC70:
     mov	r0, r8
     movs	r1, #3
     add	r2, r4, #0
-    bl	F_080BE89C
+    bl	FormatDayRecord
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_6
@@ -200,7 +200,7 @@ F_080BEC70:
     mov	r0, r8
     movs	r1, #0
     add	r2, r4, #0
-    bl	F_080BE89C
+    bl	FormatDayRecord
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_9
@@ -283,7 +283,7 @@ F_080BEC70:
     mov	r0, r8
     movs	r1, #1
     add	r2, r4, #0
-    bl	F_080BE89C
+    bl	FormatDayRecord
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_11
@@ -369,7 +369,7 @@ F_080BEC70:
     mov	r0, r8
     movs	r1, #2
     add	r2, r4, #0
-    bl	F_080BE89C
+    bl	FormatDayRecord
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_14
@@ -434,8 +434,8 @@ F_080BEC70:
     ldr	r0, =VRAM + 0xB7C0
     movs	r1, #0
     movs	r2, #16
-    bl	F_080B64E8
-    bl	F_080BEBA0
+    bl	CopyCanvasRows
+    bl	FillRowTextMap
 .L_skip_5:
     movs	r3, #192
     lsl	r3, r3, #2

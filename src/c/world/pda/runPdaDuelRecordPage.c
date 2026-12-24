@@ -5,7 +5,6 @@ s32 OpenPdaDuelRecord(void);
 s32 F_080C6B94(void);
 s32 F_080C6BC0(void);
 
-/* the PDA's page of the player's duel record */
 void RunPdaDuelRecordPage(void) {
     switch (PdaScreen.page_step) {
         case 0:

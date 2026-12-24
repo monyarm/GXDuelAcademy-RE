@@ -6,7 +6,6 @@
 s32 CannotBeSpecialSummoned(u16 card);
 void ProcessMonsterRecord(void);
 
-/* records the monster at a location as set by a player */
 void RecordMonsterSet(u32 player, u16 location, u16 a2, u16 kind) {
     if (CannotBeSpecialSummoned(LOCATION_CARD(location).card)) a2 = 1;
     MonsterRecord.location = location;

@@ -3,7 +3,7 @@
 src/data/characters.json ("pda_icon"; 0..26 face slots, 28 = "?").
 
 Output: tmp/generated/include/character_pda_icons.inc with two macros:
-  PDA_ICON_CASES       full mapping (F_080EB584, direct return)
+  PDA_ICON_CASES       full mapping (GetMapCharacterIcon, direct return)
   PDA_ICON_SLOT_CASES  first seven face slots (F_080C28F0, assign v0)
 """
 

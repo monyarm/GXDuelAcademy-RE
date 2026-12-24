@@ -579,14 +579,14 @@ F_08004A24:
     lsl	r0, r1, #4
     sub	r0, r0, r1
     lsl	r0, r0, #3
-    bl	F_08025664
+    bl	SetDuelTimers
     b	.L_skip_20
 .L_skip_21:
     cmp	r1, #3
     bgt	.L_skip_20
     movs	r0, #225
     lsl	r0, r0, #3
-    bl	F_08025664
+    bl	SetDuelTimers
 .L_skip_20:
     ldr	r3, .L_pool_67
     ldr	r0, .L_pool_68

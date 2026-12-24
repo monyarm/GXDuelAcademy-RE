@@ -14,7 +14,7 @@ void F_08086374(u32 top, u32 cursor, u16 count);
 void F_080861E8(u16 seconds);
 void DrawCardListBase(void);
 
-/* draws the sprites of a duel's card list, by what the list is doing */
+/* by what the list is doing */
 void DrawDuelCardListSprites(void) {
     switch (CardListScreen.unk_1818_1) {
         case 1:

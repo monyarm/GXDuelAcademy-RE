@@ -14,8 +14,7 @@ static inline s32 HasRoom(u32 player) {
     return CountEmptyFieldSlots(player) > 0;
 }
 
-/* finds the three Magnet Warriors to tribute for Valkyrion in the AI's hand, then on its field; 1 if all are
-   there */
+/* in the AI's hand, then on its field; 1 if all are there */
 u32 FindValkyrionMaterials(u16 location, struct AiSummon *summon) {
     s32 has_room;
     u32 found;

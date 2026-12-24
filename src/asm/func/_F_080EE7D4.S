@@ -89,7 +89,7 @@ F_080EE7D4:
     b	.L_skip_3
     .ltorg
 .L_case_3:
-    bl	F_080ED188
+    bl	SlideInMapBand
     cmp	r0, #1
     bne	.L_skip_2
     bl	F_080ED20C
@@ -116,12 +116,12 @@ F_080EE7D4:
     b	.L_skip_6
     .ltorg
 .L_case_6:
-    bl	F_080ED2DC
+    bl	CloseMapBand
     cmp	r0, #1
     bne	.L_skip_2
     b	.L_skip_6
 .L_case_7:
-    bl	F_080ED358
+    bl	ResetMapWindows
 .L_skip_6:
     ldr	r1, =SysState
     ldr	r0, =0x000001F3
@@ -173,8 +173,8 @@ F_080EE7D4:
     movs	r6, #1
 .L_skip_2:
     bl	F_080EBB70
-    bl	F_080EC104
-    bl	F_080EC2D4
+    bl	DrawNewMapColumns
+    bl	MoveMapPins
     bl	F_080EC48C
     add	r0, r6, #0
     pop	{r4, r5, r6}

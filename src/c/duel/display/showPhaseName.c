@@ -7,7 +7,7 @@
 #include "structs/DuelState.h"
 
 u16 PlaceToCursor(u16 place);
-void F_0808CFD4(u16 phase);
+void StartPhaseNameAnimation(u16 phase);
 
 /* DUEL_SCREEN_PHASE: the name of the phase flies over the field; 1 at the end */
 s32 ShowPhaseName(u16 phase) {
@@ -21,7 +21,7 @@ s32 ShowPhaseName(u16 phase) {
                 DuelFieldState.unk_29 = cursor >> 8;
                 DuelFieldState.flags &= ~2;
             }
-            F_0808CFD4(phase);
+            StartPhaseNameAnimation(phase);
             DuelState.screen_step++;
             break;
         case 1: {

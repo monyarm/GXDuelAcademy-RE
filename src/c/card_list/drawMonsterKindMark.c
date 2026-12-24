@@ -11,7 +11,7 @@ s32 GetToonClass(u16 card);
 s32 IsUnionMonster(u16 card);
 s32 IsSpiritMonster(u16 card);
 
-/* draws the mark of a monster's kind (effect, Toon, Union, Spirit) in a row of the list; 0 for a card without one */
+/* effect, Toon, Union or Spirit, in a row of the list; 0 for a card without one */
 s32 DrawMonsterKindMark(u16 column, u16 card) {
     s32 mark = -1;
     u32 stats = card_stats[card];

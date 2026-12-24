@@ -15,7 +15,7 @@ s32 RoomHandlerSlot1(void) {
     v0[10] = 0;
     v0[9] = 0;
     F_080A556C();
-    F_080A55B0();
+    DrawExamTimeBar();
     v0[4] = 30;
     return 1;
 }

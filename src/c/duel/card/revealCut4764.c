@@ -5,7 +5,7 @@
 #include "structs/Duelist.h"
 #include "game/duel.h"
 
-void F_0801AA84(u32 player, u32 location);
+void QueueShowSummonFromHand(u32 player, u32 location);
 extern const u32 card_stats[];
 extern const u16 card_number_to_id[];
 
@@ -16,6 +16,6 @@ s32 RevealCut4764(struct CardEffectArgs *args, u16 location) {
     if (!LOCATION_CARD(location).defense_position) return 0;
     if (card_number_to_id[LOCATION_CARD(location).card] != CARD_ORD_4764) return 0;
     QueueActionParam(PLAYER_ACTION(args->player, 58), location);
-    F_0801AA84(args->player, location);
+    QueueShowSummonFromHand(args->player, location);
     return 1;
 }

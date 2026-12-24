@@ -16,7 +16,7 @@ s32 SelectTargetSpiritCaller(struct CardEffectArgs *args) {
                 return 1;
             if (args->player) {
                 args->target_count = 0;
-                if (F_08072ECC(LOCATION_CARD(args->location).card, 0)) {
+                if (PickListCardForAi(LOCATION_CARD(args->location).card, 0)) {
                     QueueActionParam(ACTION_SHOW_CARD, DuelState.chosen[0].location);
                     AddEffectTarget(args, DuelState.chosen[0].location);
                 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate ai_groups_pre.S (file 0x17DFF3C) and ai_groups_post.S
+"""Generate ai_groups_pre.c (file 0x17DFF3C), ai_groups_post.c and ai_groups_post_2.c
 (0x17E1444..0x17E15F0) from the committed src/data/ai_groups/*.json;
 see tools/gxda/ai_lists.py."""
 

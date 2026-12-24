@@ -7,7 +7,7 @@
 void LoadDuelParticipantCardDisplay(u32 player, u8 location);
 extern const u8 ui_card_info_frame_small[], ui_duel_lp_digits[];
 
-/* opens the display of the two cards of a battle, or of the attacker alone in a direct attack */
+/* the two cards of a battle, or the attacker alone in a direct attack */
 void OpenBattleCardDisplay(u8 mine, u8 theirs) {
     LoadTiles2D(&OBJ_VRAM[0x4000], ui_card_info_frame_small, 8, 8);
     LoadTiles2D(&OBJ_VRAM[0x3800], ui_duel_lp_digits, 26, 2);

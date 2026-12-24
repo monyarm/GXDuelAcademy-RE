@@ -13,8 +13,8 @@ void F_080AC4BC(u16 index) {
 
     TextState.large = 1;
     InitTextCanvasClip(10, 2, 1, 12);
-    if (CardListData.unk_E188_0) F_080AC43C(name, F_080BB120(index), (u16)(index + 1), 0);
-    else F_080AC43C(name, SaveData.decks[index].name, (u16)(index + 1), 0);
+    if (CardListData.unk_E188_0) FormatNumberedText(name, F_080BB120(index), (u16)(index + 1), 0);
+    else FormatNumberedText(name, SaveData.decks[index].name, (u16)(index + 1), 0);
     name[10] = 0;
     DrawText(4, 3, TEXT_OUTLINE | CARD_LIST_TEXT_BLACK, name);
     selected = SAVE_DECK;

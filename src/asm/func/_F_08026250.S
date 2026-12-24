@@ -112,7 +112,7 @@ F_08026250:
     cmp	r0, #0
     bne	.L_skip_4
 .L_skip_6:
-    bl	F_080260CC
+    bl	RefreshCardStatsWhenDue
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_4

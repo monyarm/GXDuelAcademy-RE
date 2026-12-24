@@ -7,15 +7,15 @@ u32 FadeOut(s32 speed);
 void FadeOutMusic(void);
 void BgResetOffsets(void);
 void F_08029430(void);
-s32 F_08009D20(void);
-s32 F_08009D30(void);
-s32 F_08009D4C(void);
-s32 F_08009D5C(void);
+s32 LoadLinkErrorStep(void);
+s32 FadeInLinkError(void);
+s32 WaitOnLinkError(void);
+s32 FadeOutLinkError(void);
 void StopMusic(void);
 
 #define NEXT_STEP() SysState.duel_substep++
 
-/* the link has failed: shows the error; 1 at the end */
+/* 1 at the end */
 s32 RunLinkError(void) {
     switch (SysState.duel_substep) {
         case 0:
@@ -37,25 +37,25 @@ s32 RunLinkError(void) {
             }
             return 0;
         case 1:
-            if (F_08009D20()) {
+            if (LoadLinkErrorStep()) {
                 F_08029430();
                 NEXT_STEP();
             }
             return 0;
         case 2:
-            if (F_08009D30()) {
+            if (FadeInLinkError()) {
                 F_08029430();
                 NEXT_STEP();
             }
             return 0;
         case 3:
-            if (F_08009D4C()) {
+            if (WaitOnLinkError()) {
                 F_08029430();
                 NEXT_STEP();
             }
             return 0;
         case 4:
-            if (F_08009D5C()) {
+            if (FadeOutLinkError()) {
                 F_08029430();
                 StopMusic();
                 SysState.unk_202_1 = 1;

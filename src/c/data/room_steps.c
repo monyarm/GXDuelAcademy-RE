@@ -8,20 +8,20 @@ u16 RoomUiUpdate(void);
 u16 F_0809E598(void);
 u16 F_0809E5E8(void);
 u16 F_0809E6B4(void);
-u16 F_0809E6F4(void);
-u16 F_0809E780(void);
+u16 LeaveRoomForNextDay(void);
+u16 LoadRoomScreen(void);
 u16 ShowBedtimeThought(void);
-u16 F_0809E95C(void);
+u16 EndRoomVisit(void);
 u16 F_0809EA88(void);
 u16 RenderRoomMenu(void);
 u16 F_0809F0F4(void);
-u16 F_0809F118(void);
+u16 CloseLetterbox(void);
 u16 RoomMenuInputHandler(void);
-u16 F_0809F3DC(void);
+u16 LeaveRoomForPda(void);
 u16 RunPuzzleMenu(void);
 u16 RunRoomTimedDuelSelect(void);
 u16 F_0809F68C(void);
-u16 F_0809F960(void);
+u16 RunRoomStartAgain(void);
 u16 F_0809FA8C(void);
 u16 F_0809E468(void);
 u16 F_0809E4A0(void);
@@ -36,14 +36,14 @@ u16 RoomHandlerSlot2(void);
 u16 RoomHandlerSlot3(void);
 u16 RoomHandlerSlot4(void);
 u16 RoomHandlerSlot5(void);
-u16 F_080A71EC(void);
+u16 RunExamGauge(void);
 u16 F_080A72CC(void);
 u16 RoomHandlerSlot8(void);
 u16 F_080A7558(void);
 u16 F_080A7588(void);
 u16 F_080A760C(void);
 u16 F_080A7828(void);
-u16 F_080A7A0C(void);
+u16 OpenExamScreen(void);
 u16 F_080A7AE8(void);
 u16 F_080A7B28(void);
 u16 GradeExam(void);
@@ -62,31 +62,32 @@ const char *const month_names_unused[] = {
 
 /* RunRoom */
 const StepFunc room_steps[] = {
-    RoomUiInit, RoomScriptExecutor, RoomUiUpdate, F_0809E598, F_0809E5E8, F_0809E6B4, F_0809E6F4, NULL,
+    RoomUiInit, RoomScriptExecutor, RoomUiUpdate,        F_0809E598,
+    F_0809E5E8, F_0809E6B4,         LeaveRoomForNextDay, NULL,
 };
 
 /* RunRoomAtNight */
 const StepFunc night_room_steps[] = {
     RoomUiInit,
-    F_0809E780,
+    LoadRoomScreen,
     F_0809E598,
     ShowBedtimeThought,
-    F_0809E95C,
+    EndRoomVisit,
     F_0809EA88,
     RenderRoomMenu,
     F_0809F0F4,
-    F_0809F118,
+    CloseLetterbox,
     RoomMenuInputHandler,
-    F_0809F3DC,
+    LeaveRoomForPda,
     RunPuzzleMenu,
     RunRoomTimedDuelSelect,
     F_0809F68C,
-    F_0809F960,
+    RunRoomStartAgain,
     F_0809FA8C,
     ShowBedtimeThought,
     F_0809E468,
     F_0809E4A0,
-    F_0809E780,
+    LoadRoomScreen,
     F_0809E598,
     ShowBedtimeThought,
     ShowMorningThought,
@@ -113,9 +114,9 @@ const char *const room_menu_texts[3][4] = {
 const StepFunc room_menu_steps[] = {
     RoomHandlerSlot0, RoomHandlerSlot1, RoomHandlerSlot2,
     RoomHandlerSlot3, RoomHandlerSlot4, RoomHandlerSlot5,
-    F_080A71EC,       F_080A72CC,       RoomHandlerSlot8,
+    RunExamGauge,     F_080A72CC,       RoomHandlerSlot8,
     F_080A7558,       F_080A7588,       F_080A760C,
-    F_080A7828,       F_080A7A0C,       F_080A7AE8,
+    F_080A7828,       OpenExamScreen,   F_080A7AE8,
     F_080A7B28,       GradeExam,        NULL,
 };
 

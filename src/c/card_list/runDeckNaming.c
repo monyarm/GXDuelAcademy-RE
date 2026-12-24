@@ -10,14 +10,13 @@ s32 F_080A88FC(void);
 s32 F_080A9458(void);
 s32 F_080A947C(void);
 s32 F_080A94DC(void);
-s32 F_080A94A0(u8 *name);
+s32 CopyEnteredName(u8 *name);
 void F_080BA09C(void);
 u16 F_080ACBE0(u32 deck);
 void DrawCardListSprites(void);
 s32 F_080B056C(void);
 s32 FadeOut(u32 frames);
 
-/* runs the screen that names a deck and comes back to the deck list */
 s32 RunDeckNaming(void) {
     switch (CardListScreen.unk_1901) {
         case 0:
@@ -39,7 +38,7 @@ s32 RunDeckNaming(void) {
         case 3:
             if (F_080A947C()) {
                 F_080A94DC();
-                F_080A94A0((u8 *)SaveData.decks[CardListScreen.deck].name);
+                CopyEnteredName((u8 *)SaveData.decks[CardListScreen.deck].name);
                 F_080BA09C();
                 while (!F_080ACBE0(CardListScreen.deck));
                 CardListScreen.unk_1901 = 4;
@@ -51,7 +50,7 @@ s32 RunDeckNaming(void) {
                 CardListScreen.unk_1901 = 0;
                 CardListScreen.unk_1902 = 0;
                 CardListScreen.unk_1818_1 = 11;
-                CardListQueue.unk_0_1 = 0;
+                CardListQueue.menu_open = 0;
                 CardListQueue.end = 0;
                 CardListQueue.first = 0;
             }

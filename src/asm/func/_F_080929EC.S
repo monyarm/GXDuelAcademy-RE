@@ -35,7 +35,7 @@ F_080929EC:
     add	r0, #44
     ldrb	r0, [r0, #0]
     str	r0, [sp, #24]
-    bl	F_08008CF4
+    bl	GetCursorPlace
     bl	GetCardAtPlace
     add	r1, r0, #0
     movs	r3, #0
@@ -195,7 +195,7 @@ F_080929EC:
     sub	r0, r1, r0
     strb	r0, [r4, #0]
 .L_skip_13:
-    bl	F_08008CF4
+    bl	GetCursorPlace
     bl	GetCardAtPlace
     ldr	r1, [sp, #0]
     bl	LocationMatchesPickMask
@@ -259,7 +259,7 @@ F_080929EC:
     sub	r0, r1, r0
     strb	r0, [r4, #0]
 .L_skip_15:
-    bl	F_08008CF4
+    bl	GetCursorPlace
     bl	GetCardAtPlace
     ldr	r1, [sp, #0]
     bl	LocationMatchesPickMask
@@ -306,7 +306,7 @@ F_080929EC:
     sub	r0, #9
     strb	r0, [r4, #0]
 .L_skip_17:
-    bl	F_08008CF4
+    bl	GetCursorPlace
     bl	GetCardAtPlace
     lsl	r0, r0, #24
     lsr	r0, r0, #24
@@ -333,7 +333,7 @@ F_080929EC:
     add	r0, #9
     strb	r0, [r4, #0]
 .L_skip_20:
-    bl	F_08008CF4
+    bl	GetCursorPlace
     bl	GetCardAtPlace
     lsl	r0, r0, #24
     lsr	r0, r0, #24
@@ -444,7 +444,7 @@ F_080929EC:
     sub	r0, r1, r0
     strb	r0, [r4, #0]
 .L_skip_31:
-    bl	F_08008CF4
+    bl	GetCursorPlace
     bl	GetCardAtPlace
     ldr	r1, [sp, #0]
     bl	LocationMatchesPickMask
@@ -508,7 +508,7 @@ F_080929EC:
     sub	r0, r1, r0
     strb	r0, [r4, #0]
 .L_skip_33:
-    bl	F_08008CF4
+    bl	GetCursorPlace
     bl	GetCardAtPlace
     ldr	r1, [sp, #0]
     bl	LocationMatchesPickMask
@@ -555,7 +555,7 @@ F_080929EC:
     sub	r0, #9
     strb	r0, [r4, #0]
 .L_skip_35:
-    bl	F_08008CF4
+    bl	GetCursorPlace
     bl	GetCardAtPlace
     lsl	r0, r0, #24
     lsr	r0, r0, #24
@@ -582,7 +582,7 @@ F_080929EC:
     add	r0, #9
     strb	r0, [r4, #0]
 .L_skip_38:
-    bl	F_08008CF4
+    bl	GetCursorPlace
     bl	GetCardAtPlace
     lsl	r0, r0, #24
     lsr	r0, r0, #24
@@ -748,7 +748,7 @@ F_080929EC:
     sub	r0, #1
     strb	r0, [r1, #0]
 .L_skip_53:
-    bl	F_08008CF4
+    bl	GetCursorPlace
     bl	GetCardAtPlace
     ldr	r1, [sp, #0]
     bl	LocationMatchesPickMask
@@ -882,7 +882,7 @@ F_080929EC:
     bcc	.L_skip_60
     strb	r3, [r2, #0]
 .L_skip_60:
-    bl	F_08008CF4
+    bl	GetCursorPlace
     bl	GetCardAtPlace
     ldr	r1, [sp, #0]
     bl	LocationMatchesPickMask
@@ -1016,7 +1016,7 @@ F_080929EC:
     mov	r0, r8
     cmp	r0, #8
     bgt	.L_skip_57
-    bl	F_08008CF4
+    bl	GetCursorPlace
     bl	GetCardAtPlace
     lsl	r0, r0, #24
     lsr	r0, r0, #24
@@ -1183,7 +1183,7 @@ F_080929EC:
     bcc	.L_skip_86
     strb	r5, [r4, #0]
 .L_skip_86:
-    bl	F_08008CF4
+    bl	GetCursorPlace
     bl	GetCardAtPlace
     ldr	r1, [sp, #0]
     bl	LocationMatchesPickMask
@@ -1311,7 +1311,7 @@ F_080929EC:
     sub	r0, #1
     strb	r0, [r1, #0]
 .L_skip_93:
-    bl	F_08008CF4
+    bl	GetCursorPlace
     bl	GetCardAtPlace
     ldr	r1, [sp, #0]
     bl	LocationMatchesPickMask
@@ -1441,7 +1441,7 @@ F_080929EC:
     mov	r1, r8
     cmp	r1, #8
     bgt	.L_skip_97
-    bl	F_08008CF4
+    bl	GetCursorPlace
     bl	GetCardAtPlace
     lsl	r0, r0, #24
     lsr	r0, r0, #24

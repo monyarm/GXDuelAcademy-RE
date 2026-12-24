@@ -39,7 +39,7 @@ F_0807A0AC:
     strb	r0, [r4, #6]
     add	r0, r2, #0
     bl	F_0807A098
-    bl	F_08025664
+    bl	SetDuelTimers
     movs	r6, #0
     ldr	r0, [r7, #12]
     cmp	r6, r0

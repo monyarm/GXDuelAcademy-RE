@@ -5,7 +5,6 @@
 
 void CallsFastClearMemory(void *dst, u32 size);
 
-/* clears the text and the icon of the option picker */
 void ClearOptionPicker(void) {
     struct OptionPicker *picker = SysState.option_picker;
     if (picker == NULL) return;

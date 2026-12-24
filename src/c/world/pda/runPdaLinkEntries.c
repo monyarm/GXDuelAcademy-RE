@@ -3,13 +3,13 @@
 #include "structs/SysState.h"
 
 s32 RunPdaLinkDuel(void);
-s32 F_080C62C8(void);
-void F_080C50C8(void);
+s32 RunPdaCardTrade(void);
+void PulsePdaCursor(void);
 s32 DrawPdaLinkEntries(void);
 void F_080C6530(void);
 void PlaySfx(u32 sound);
 
-/* the PDA's link page: a link duel or a trade; returns 1 to leave it */
+/* a link duel or a trade; 1 to leave the page */
 s32 RunPdaLinkEntries(void) {
     if (PdaScreen.link_entry_running) {
         switch (PdaScreen.link_entry) {
@@ -17,14 +17,14 @@ s32 RunPdaLinkEntries(void) {
                 if (RunPdaLinkDuel()) PdaScreen.link_entry_running = 0;
                 break;
             case 0:
-                if (F_080C62C8()) PdaScreen.link_entry_running = 0;
+                if (RunPdaCardTrade()) PdaScreen.link_entry_running = 0;
                 break;
             default:
                 PdaScreen.link_entry_running = 0;
                 break;
         }
     } else {
-        F_080C50C8();
+        PulsePdaCursor();
         DrawPdaLinkEntries();
         if (SysState.keys_pressed & KEY_LEFT) {
             if (PdaScreen.link_entry) {

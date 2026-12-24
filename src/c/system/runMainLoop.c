@@ -5,7 +5,7 @@
 void F_080E1984(void);
 s32 RunDay(void);
 
-/* the main loop: runs the current screen once a frame, a new day when it ends */
+/* runs the current screen once a frame, a new day when it ends */
 void RunMainLoop(void) {
     while (1) {
         SysState.vblank_flags &= ~1;

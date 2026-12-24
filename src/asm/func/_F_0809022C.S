@@ -118,7 +118,7 @@ F_0809022C:
     add	r0, r1, r0
     movs	r4, #0
     strh	r0, [r5, #6]
-    bl	F_08090174
+    bl	DrawSlidingBox
     ldrh	r2, [r5, #6]
     cmp	r2, #39
     bls	.L_skip_2

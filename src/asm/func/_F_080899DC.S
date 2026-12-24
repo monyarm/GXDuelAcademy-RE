@@ -106,7 +106,7 @@ F_080899DC:
     bl	DrawSjisNumber
     movs	r0, #200
     movs	r1, #10
-    bl	F_08089990
+    bl	GetTextLinesHeight
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
@@ -128,7 +128,7 @@ F_080899DC:
     bl	DrawSjisNumber
     add	r0, r5, #0
     movs	r1, #10
-    bl	F_08089990
+    bl	GetTextLinesHeight
     add	r1, r6, #0
     sub	r1, #8
     lsl	r0, r0, #24
@@ -209,7 +209,7 @@ F_080899DC:
     bl	DrawSjisNumber
     movs	r0, #100
     movs	r1, #10
-    bl	F_08089990
+    bl	GetTextLinesHeight
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
@@ -231,7 +231,7 @@ F_080899DC:
     bl	DrawSjisNumber
     add	r0, r5, #0
     movs	r1, #10
-    bl	F_08089990
+    bl	GetTextLinesHeight
     add	r1, r6, #0
     sub	r1, #8
     lsl	r0, r0, #24
@@ -255,7 +255,7 @@ F_080899DC:
     bl	DrawSjisNumber
     movs	r0, #10
     movs	r1, #10
-    bl	F_08089990
+    bl	GetTextLinesHeight
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
@@ -369,7 +369,7 @@ F_080899DC:
     bl	DrawSjisNumber
     mov	r0, r9
     movs	r1, #10
-    bl	F_08089990
+    bl	GetTextLinesHeight
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
@@ -391,7 +391,7 @@ F_080899DC:
     bl	DrawSjisNumber
     add	r0, r5, #0
     movs	r1, #10
-    bl	F_08089990
+    bl	GetTextLinesHeight
     add	r1, r6, #0
     sub	r1, #8
     lsl	r0, r0, #24
@@ -488,7 +488,7 @@ F_080899DC:
     bl	DrawSjisNumber
     mov	r0, r9
     movs	r1, #10
-    bl	F_08089990
+    bl	GetTextLinesHeight
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
@@ -510,7 +510,7 @@ F_080899DC:
     bl	DrawSjisNumber
     add	r0, r5, #0
     movs	r1, #10
-    bl	F_08089990
+    bl	GetTextLinesHeight
     add	r1, r6, #0
     sub	r1, #8
     lsl	r0, r0, #24
@@ -624,7 +624,7 @@ F_080899DC:
     bl	DrawSjisNumber
     mov	r0, r9
     movs	r1, #10
-    bl	F_08089990
+    bl	GetTextLinesHeight
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
@@ -646,7 +646,7 @@ F_080899DC:
     bl	DrawSjisNumber
     add	r0, r5, #0
     movs	r1, #10
-    bl	F_08089990
+    bl	GetTextLinesHeight
     add	r1, r6, #0
     sub	r1, #8
     lsl	r0, r0, #24
@@ -731,7 +731,7 @@ F_080899DC:
     bl	DrawSjisNumber
     mov	r0, r9
     movs	r1, #10
-    bl	F_08089990
+    bl	GetTextLinesHeight
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
@@ -753,7 +753,7 @@ F_080899DC:
     bl	DrawSjisNumber
     add	r0, r5, #0
     movs	r1, #10
-    bl	F_08089990
+    bl	GetTextLinesHeight
     add	r1, r6, #0
     sub	r1, #8
     lsl	r0, r0, #24
@@ -778,7 +778,7 @@ F_080899DC:
     bl	DrawSjisNumber
     movs	r0, #30
     movs	r1, #10
-    bl	F_08089990
+    bl	GetTextLinesHeight
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
@@ -897,7 +897,7 @@ F_080899DC:
     bl	DrawSjisNumber
     mov	r0, r9
     movs	r1, #10
-    bl	F_08089990
+    bl	GetTextLinesHeight
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
@@ -919,7 +919,7 @@ F_080899DC:
     bl	DrawSjisNumber
     add	r0, r5, #0
     movs	r1, #10
-    bl	F_08089990
+    bl	GetTextLinesHeight
     add	r1, r6, #0
     sub	r1, #8
     lsl	r0, r0, #24
@@ -1015,7 +1015,7 @@ F_080899DC:
     bl	DrawSjisNumber
     mov	r0, r9
     movs	r1, #10
-    bl	F_08089990
+    bl	GetTextLinesHeight
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
@@ -1037,7 +1037,7 @@ F_080899DC:
     bl	DrawSjisNumber
     add	r0, r5, #0
     movs	r1, #10
-    bl	F_08089990
+    bl	GetTextLinesHeight
     add	r1, r6, #0
     sub	r1, #8
     lsl	r0, r0, #24
@@ -1062,7 +1062,7 @@ F_080899DC:
     bl	DrawSjisNumber
     movs	r0, #30
     movs	r1, #10
-    bl	F_08089990
+    bl	GetTextLinesHeight
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0

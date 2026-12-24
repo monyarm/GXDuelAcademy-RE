@@ -281,7 +281,7 @@ F_0809A588:
     bhi	.L_skip_25
     b	.L_return
 .L_skip_25:
-    bl	F_08008CF4
+    bl	GetCursorPlace
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     add	r0, r4, #0

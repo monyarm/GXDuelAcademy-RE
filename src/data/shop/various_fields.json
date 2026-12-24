@@ -3,9 +3,9 @@
   "name": "Various Fields",
   "price_dp": 150,
   "cards_per_pack": 3,
-  "restock_quantity": 20,
-  "unlock_code": 1,
-  "initial_stock": 8,
+  "restock": 20,
+  "restock_weeks": 1,
+  "daily_sales": 8,
   "sections": [
     [
       "87430998",

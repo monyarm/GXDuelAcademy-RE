@@ -16,7 +16,6 @@ s32 F_080CAE18(void);
 s32 RoomMenuTransitionUpdate(u32, u32);
 void FadeScreenToBlack(void);
 
-/* event opcode: the results of the tests */
 s32 EventShowTestResults(void) {
     s32 done = 0;
     u32 i;

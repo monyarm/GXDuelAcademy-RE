@@ -10,7 +10,7 @@ const char *GetTokenName(u16);
 const char *GetTokenNameKana(u16);
 u8 F_08085404(u16 location);
 
-/* writes the name of the card of a list entry, further right where a number stands before it */
+/* further right where a number stands before it */
 void DrawListEntryName(u16 x, u16 y, struct CardListEntry *entry) {
     u32 card = entry->card;
     u16 location = entry->location;

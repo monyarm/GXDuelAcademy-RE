@@ -8,7 +8,7 @@
 #include "structs/SaveData.h"
 #include "structs/SysState.h"
 
-/* the event of the first day that comes next, or 0 when all of them are over */
+/* 0 when all of them are over */
 u32 ChooseFirstDaysEvent(void) {
     struct SaveDay plan;
     u32 event = 0;
@@ -70,12 +70,12 @@ u32 ChooseFirstDaysEvent(void) {
         plan.unk_4_4 = 0;
         plan.unk_6_0 = 1;
         plan.character = CHARACTER_ALEXIS;
-        plan.script = 6;
+        plan.event = 6;
         AddSaveDay(&plan);
         plan.period = PERIOD_AFTERNOON;
         plan.room = ROOM_DUEL_ACADEMY_CLASSROOM;
         plan.character = CHARACTER_BANNER;
-        plan.script = 7;
+        plan.event = 7;
         AddSaveDay(&plan);
         plan.day = TODAY + 2;
         plan.period = PERIOD_MORNING;
@@ -85,7 +85,7 @@ u32 ChooseFirstDaysEvent(void) {
         plan.unk_4_4 = 0;
         plan.unk_6_0 = 1;
         plan.character = CHARACTER_JADEN;
-        plan.script = 9;
+        plan.event = 9;
         AddSaveDay(&plan);
     }
     if (event != 0) SysState.event = event;

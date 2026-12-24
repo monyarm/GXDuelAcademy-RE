@@ -251,7 +251,7 @@ F_0802F73C:
     add	r6, r0, r1
     ldrh	r1, [r6, #0]
     add	r0, r4, #0
-    bl	F_080110DC
+    bl	FindFreeSpellTrapZone
     add	r5, r0, #0
     movs	r0, #1
     neg	r0, r0
@@ -284,7 +284,7 @@ F_0802F73C:
     lsl	r0, r0, #3
     orr	r1, r0
     add	r0, r7, #0
-    bl	F_080188AC
+    bl	ActionMoveCard
     add	r0, r5, #5
     lsl	r4, r0
     ldrh	r2, [r6, #0]

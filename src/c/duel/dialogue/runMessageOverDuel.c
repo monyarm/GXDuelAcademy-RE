@@ -9,7 +9,7 @@ s32 F_08009824(void);
 s32 F_08009C94(void);
 s32 CheckDuelPhaseValid(void);
 
-/* runs a message over the duel; 0 when none is shown */
+/* 0 when none is shown */
 s32 RunMessageOverDuel(void) {
     if (PromptState.unk_0_0) {
         switch (PromptState.unk_818) {
@@ -36,7 +36,7 @@ s32 RunMessageOverDuel(void) {
 }
 
 /* the bytes unk_C and unk_10 of a deck pool entry */
-u32 F_08079FC0(u32 entry) {
+u32 GetDeckPoolBytes(u32 entry) {
     const u8 *pool = (const u8 *)deck_pool_table;
     u32 offset = entry * sizeof(struct DeckPoolEntry);
     const u8 *low = &pool[16];

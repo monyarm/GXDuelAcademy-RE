@@ -20,10 +20,10 @@ typedef struct
 
 extern DuelState_t DuelState_ asm("DuelState");
 
-s32 F_08099C20(void);
+s32 RunCardAnimation(void);
 
 void F_0800AA1C(void) {
-    if (F_08099C20() != 0) {
+    if (RunCardAnimation() != 0) {
         DuelState_.flag = 0;
     }
 }

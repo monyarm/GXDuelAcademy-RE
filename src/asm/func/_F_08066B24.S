@@ -202,7 +202,7 @@ F_08066B24:
 .L_skip_14:
     lsr	r1, r5, #24
     add	r0, r6, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     movs	r0, #59
     cmp	r6, #0
     beq	.L_skip_15
@@ -467,7 +467,7 @@ F_08066B24:
     lsl	r1, r5, #19
     lsr	r1, r1, #24
     add	r0, r6, #0
-    bl	F_0801AB34
+    bl	QueueShowDeckTopCard
     b	.L_skip_22
 .L_pool_12:
     .word BattleState
@@ -840,19 +840,19 @@ F_08066B24:
     lsl	r1, r1, #17
     lsr	r1, r1, #17
     add	r0, r5, #0
-    bl	F_0801112C
+    bl	HasZoneForSpellTrap
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_38
     add	r0, r5, #0
-    bl	F_08011120
+    bl	FindEmptySpellTrapZone
     add	r4, r0, #0
     mov	r2, sl
     ldrh	r2, [r2, #2]
     lsl	r1, r2, #19
     lsr	r1, r1, #24
     add	r0, r6, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     mov	r3, sl
     ldrh	r3, [r3, #2]
     lsl	r0, r3, #19
@@ -870,7 +870,7 @@ F_08066B24:
     orr	r1, r2
     movs	r2, #8
     orr	r1, r2
-    bl	F_080188AC
+    bl	ActionMoveCard
     mov	r3, sl
     ldrh	r3, [r3, #2]
     lsl	r1, r3, #19
@@ -995,7 +995,7 @@ F_08066B24:
     movs	r0, #1
     sub	r0, r0, r6
     add	r1, r2, #0
-    bl	F_0801AAA4
+    bl	QueueHighlightCard
     mov	r1, sl
     ldr	r2, [r1, #0]
     lsl	r2, r2, #11

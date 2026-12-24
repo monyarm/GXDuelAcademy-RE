@@ -9,7 +9,6 @@ void ListBanlistCards(void);
 void DrawTrunkCardName(s32 x, s32 y, struct CardListEntry *entry);
 void LoadBanlistScreen(void);
 
-/* prepares the trunk's list */
 s32 InitTrunkList(void) {
     FastClearMemory(&CardListData, sizeof CardListData);
     FastClearMemory(&CardListScreen, sizeof CardListScreen);

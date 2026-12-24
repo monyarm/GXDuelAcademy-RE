@@ -18,7 +18,7 @@ struct ShopState
     u16 text_box_offset:10 __attribute__((packed)); /* lines the box is below its place */
     u16 pack_opened:10; /* share of the shown pack's cards the player has, in 0.1% */
     u16 unk_74_15:1;
-    u8 slide:2; /* 0 out, 1 moving in, 2 in, 3 moving out (F_080D8898) */
+    u8 slide:2; /* 0 out, 1 moving in, 2 in, 3 moving out (SlideShopWindow) */
     u16 slide_position:8 __attribute__((packed));
     u8 unk_77_2:2;
     u8 text_box_moving:1;

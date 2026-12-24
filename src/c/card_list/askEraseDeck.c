@@ -14,8 +14,8 @@ void InitOptionPicker(struct OptionPicker *picker, void *canvas, u32 tile, u32 p
 void PickYesOrNo(u16 no, u32 x, u32 y);
 s32 RunOptionPicker(void);
 s32 GetPickedOption(void);
-void F_080C4800(void);
-void F_080C47B8(void);
+void DisablePdaWindow(void);
+void EnablePdaWindow(void);
 void ClearSavedDeck(s32 deck);
 void F_080AC9EC(u32 deck);
 void F_080AB268(u32 list, u32 deck);
@@ -23,7 +23,6 @@ void F_080ABE58(void);
 void F_080AE8F4(void);
 void F_080B31B4(void);
 
-/* asks whether to erase the edited deck, and does */
 void AskEraseDeck(void) {
     switch (CardListScreen.unk_1901) {
         case 0:
@@ -39,7 +38,7 @@ void AskEraseDeck(void) {
             u16 step = SysState.text_box->step;
 
             if (RunTextBox(picked != 0)) {
-                F_080C4800();
+                DisablePdaWindow();
                 if (picked == 1) {
                     ClearSavedDeck(CardListScreen.deck);
                     F_080AC9EC(CardListScreen.deck);
@@ -50,18 +49,18 @@ void AskEraseDeck(void) {
                 }
                 CardListScreen.unk_1901 = 0;
                 CardListScreen.unk_1818_1 = 11;
-                CardListQueue.unk_0_1 = 0;
+                CardListQueue.menu_open = 0;
                 CardListQueue.end = 0;
                 CardListQueue.first = 0;
             }
             if (step != SysState.text_box->step) {
                 switch (step) {
                     case TEXT_BOX_SLIDE_IN:
-                        F_080C47B8();
+                        EnablePdaWindow();
                         CardListScreen.option_picker_shown = 1;
                         break;
                     case TEXT_BOX_SHOWN:
-                        F_080C4800();
+                        DisablePdaWindow();
                         CardListScreen.option_picker_shown = 0;
                         break;
                 }

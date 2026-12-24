@@ -1,7 +1,6 @@
 #include "global.h"
 #include "game/character_event.h"
 
-/* the event of talking to Blair */
 u32 GetBlairEvent(void) {
     u32 event = 0;
 

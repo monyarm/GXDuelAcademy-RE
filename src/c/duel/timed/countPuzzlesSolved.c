@@ -5,7 +5,7 @@
 void FastClearMemory(void *dst, u32 size);
 u16 GetPuzzleLevel(u16 puzzle);
 
-/* counts the puzzles solved per level */
+/* per level */
 void CountPuzzlesSolved(void) {
     s32 i;
 

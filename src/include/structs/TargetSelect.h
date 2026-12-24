@@ -28,7 +28,7 @@ struct TargetSelect
     u8 unk_20_0:1;
     u8 unk_20_1:1;
     u32 unk_20_2:9;
-    u32 unk_20_11:4; /* up to 9 a puzzle duel can start over */
+    u32 puzzle_retries:4; /* left, 9 at first */
     u16 phase_step:8 __attribute__((packed));
     u16 phase_substep:8 __attribute__((packed));
     u16 unk_20_31:1;
@@ -58,7 +58,7 @@ struct TargetSelect
     u16 unk_46;
     u16 unk_48;
     u8 unk_4A[0xC];
-    u16 unk_56;         /* cursor position where PickFieldLocation found no card */
+    u16 empty_cursor;   /* where PickFieldLocation found no card */
     u8 picked_location; /* card-location byte PickFieldLocation put here, LOCATION_NONE for none */
     u8 unk_59_0:1;
     u32 unk_59_1:8 __attribute__((packed));

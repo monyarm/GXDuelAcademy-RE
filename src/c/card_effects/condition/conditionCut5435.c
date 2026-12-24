@@ -20,7 +20,7 @@ s32 ConditionCut5435(struct CardEffectArgs *args, u32 a1) {
 }
 
 /* the chained card destroys a Spell or Trap (no caller found) */
-s32 F_0803500C(struct CardEffectArgs *args, struct CardEffectArgs *chained) {
+s32 ConditionSpellTrapDestroyed(struct CardEffectArgs *args, struct CardEffectArgs *chained) {
     if (!chained) return 0;
     switch (card_number_to_id[LOCATION_CARD(chained->location).card]) {
         case CARD_REMOVE_TRAP:

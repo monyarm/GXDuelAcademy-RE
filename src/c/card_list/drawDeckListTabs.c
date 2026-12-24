@@ -4,7 +4,7 @@
 
 #define MAP(row, column) CardListScreen.bg_maps[2][0][(row) * 32 + (column)]
 
-/* the two rows at the top of the deck editor's lists: the tab of the list that is shown in front of the other's */
+/* the tab of the list that is shown in front of the other's */
 void DrawDeckListTabs(void) {
     u16 tile = 2;
     s32 row, column;

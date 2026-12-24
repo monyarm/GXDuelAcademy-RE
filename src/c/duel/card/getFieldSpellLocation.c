@@ -4,7 +4,7 @@
 
 u16 TestCardFlagAt(u32 location, enum CardFlag flag);
 
-/* the location of the Field Spell in effect, or LOCATION_NONE */
+/* the one in effect, or LOCATION_NONE */
 u32 GetFieldSpellLocation(void) {
     s32 i;
 

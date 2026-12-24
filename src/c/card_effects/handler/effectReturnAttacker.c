@@ -6,8 +6,8 @@
 
 s32 EffectReturnAttacker(struct CardEffectArgs *args) {
     CleanupCardActions();
-    if (LOCATION_SLOT(LOCATION_CARD(args->unk_4).zone) == ZONE_MONSTER)
-        SendCardToGraveyard(args->unk_4, CARD_DESTINATION_HAND, args->location);
+    if (LOCATION_SLOT(LOCATION_CARD(args->event_value).zone) == ZONE_MONSTER)
+        SendCardToGraveyard(args->event_value, CARD_DESTINATION_HAND, args->location);
     ProcessCardActions();
     return 0;
 }

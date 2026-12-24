@@ -568,7 +568,7 @@ F_0807B3B4:
     cmp	r0, #5
     bne	.L_skip_5
 .L_skip_46:
-    bl	F_08008CF4
+    bl	GetCursorPlace
     bl	GetCardAtPlace
     cmp	r0, #255
     bne	.L_skip_5

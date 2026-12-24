@@ -7,13 +7,13 @@
 #include "structs/ScreenWork.h"
 #include "structs/SysState.h"
 
-void F_080E75E0(u32 duelist);
+void DrawDebugDuelistName(u32 duelist);
 void F_080E7640(u32 category);
 void FadeScreenToBlack(void);
 s32 FadeIn(u32 frames);
 u8 DebugMenuCanvas[] asm("ScreenWork+0x10");
 
-/* sets the debug menu up in three steps; returns 1 at the end */
+/* in three steps; 1 at the end */
 s32 LoadDebugMenu(void) {
     switch (SysState.step_3) {
         case 0: {
@@ -44,7 +44,7 @@ s32 LoadDebugMenu(void) {
             DrawText(16, 96, 7, str_debug_practical_exam);
             DrawText(16, 112, 7, str_debug_event_duel);
             CopyTextToBg((u8 *)&VRAM + 0x4400, 0);
-            F_080E75E0(DebugMenu.duelist);
+            DrawDebugDuelistName(DebugMenu.duelist);
             F_080E7640(DebugMenu.values[5]);
             SysState.step_3++;
             break;

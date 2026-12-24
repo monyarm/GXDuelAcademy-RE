@@ -4,7 +4,6 @@
 
 s32 GetToonClass(u16 card);
 
-/* the player has a face-up Toon monster */
 s32 HasFaceUpToonMonster(u32 player) {
     s32 i;
 

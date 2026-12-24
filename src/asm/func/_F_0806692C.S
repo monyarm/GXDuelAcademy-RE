@@ -172,7 +172,7 @@ F_0806692C:
     add	r1, r7, #0
     movs	r2, #1
     movs	r3, #2
-    bl	F_0801231C
+    bl	CountLinkedCardsNamed
     cmp	r0, #0
     ble	.L_return
     movs	r4, #0

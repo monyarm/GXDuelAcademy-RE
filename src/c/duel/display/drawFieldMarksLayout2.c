@@ -12,7 +12,6 @@ void DrawPlacesToChooseLayout2(void);
 void DrawNegatedMarkLayout2(void);
 void F_08080D10(void);
 
-/* DrawFieldMarks for the duel field's layout 2 */
 void DrawFieldMarksLayout2(void) {
     u32 flipped = 0;
     s32 shown = 0;

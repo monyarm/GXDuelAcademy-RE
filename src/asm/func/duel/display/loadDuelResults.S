@@ -126,20 +126,20 @@ LoadDuelResults:
     cmp	r6, #0
     beq	.L_skip_7
     ldr	r0, =str_duel_results
-    bl	F_080898E0
+    bl	DrawResultTitle
     bl	CalculateDP
     b	.L_skip_8
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     ldr	r0, =str_mid_duel_progress
-    bl	F_080898E0
+    bl	DrawResultTitle
     bl	F_0808A4F8
     b	.L_skip_8
     .ltorg
 .L_skip_2:
     ldr	r0, =str_timed_duel_results
-    bl	F_080898E0
+    bl	DrawResultTitle
     bl	F_0808B51C
     b	.L_skip_8
     .ltorg
@@ -147,13 +147,13 @@ LoadDuelResults:
     cmp	r6, #0
     beq	.L_skip_9
     ldr	r0, =str_practical_exam_decision
-    bl	F_080898E0
+    bl	DrawResultTitle
     bl	F_0808A45C
     b	.L_skip_8
     .ltorg
 .L_skip_9:
     ldr	r0, =str_practical_exam_progress
-    bl	F_080898E0
+    bl	DrawResultTitle
     bl	F_0808A444
 .L_skip_8:
     strh	r0, [r5, #2]

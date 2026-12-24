@@ -45,7 +45,7 @@ F_0806AD8C:
     bl	JustReturnsToo
     add	r0, r4, #0
     movs	r1, #0
-    bl	F_08072ECC
+    bl	PickListCardForAi
     cmp	r0, #0
     beq	.L_skip_4
     ldr	r0, =DuelState

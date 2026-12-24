@@ -6,6 +6,6 @@
 s32 EffectChaosSorcerer(struct CardEffectArgs *args) {
     if (args->target_count == 1 && CanTargetFaceUpMonster(args, args->targets[0]))
         BanishCard(args->player, args->targets[0], LOCATION_CARD(args->location).card);
-    F_08018850(args->location);
+    QueueUseOncePerTurnEffect(args->location);
     return 0;
 }

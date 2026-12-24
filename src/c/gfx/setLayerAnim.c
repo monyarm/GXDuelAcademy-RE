@@ -3,7 +3,7 @@
 #include "game/objanime.h"
 #include "structs/SysState.h"
 
-/* starts an animation of a character's layer; with `keep`, not when it already runs */
+/* with `keep`, not when it already runs */
 void SetLayerAnim(u16 i, u16 anim, u16 keep) {
     struct LayerManager *manager = SysState.layers;
     struct Layer *layer;

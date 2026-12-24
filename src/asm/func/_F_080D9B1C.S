@@ -35,7 +35,7 @@ F_080D9B1C:
     add	r0, r4, #0
     add	r0, #220
     strb	r5, [r0, #0]
-    bl	F_08001D7C
+    bl	GetRandomBlinkTime
     add	r1, r4, #0
     add	r1, #218
     strh	r0, [r1, #0]
@@ -85,7 +85,7 @@ F_080D9B1C:
     strb	r0, [r6, #0]
     movs	r0, #0
     strb	r0, [r2, #0]
-    bl	F_08001D7C
+    bl	GetRandomBlinkTime
     add	r1, r4, #0
     add	r1, #218
     strh	r0, [r1, #0]

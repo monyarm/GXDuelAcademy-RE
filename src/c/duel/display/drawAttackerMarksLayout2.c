@@ -5,7 +5,7 @@
 extern const u8 sprites_field_hands_c[];
 u32 GetPlacePositionLayout2(u16 cursor);
 
-/* marks each monster of the turn player that can attack; with the other end of the field on the screen, at its edge */
+/* with the other end of the field on the screen, at its edge */
 void DrawAttackerMarksLayout2(void) {
     s32 i;
 

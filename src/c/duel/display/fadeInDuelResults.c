@@ -7,7 +7,6 @@ void DrawDuelResultsArrows(void);
 void PlayMusic(u32 song);
 s32 FadeIn(s32 speed);
 
-/* fades the results of a duel in */
 s32 FadeInDuelResults(void) {
     if (DuelEndScreen.final) PlayMusic(11);
     DrawDuelResultsArrows();

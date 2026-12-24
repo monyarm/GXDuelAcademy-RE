@@ -16,7 +16,7 @@ s32 SelectTargetProtectiveSoulAilin(struct CardEffectArgs *args, u32 target) {
                 s32 choices;
                 args->target_count = 0;
                 choices = (u16)TestCardFlagAt(args->location, CARD_FLAG_ONCE_PER_TURN_EFFECT) != 0;
-                if (F_080618F8(args->player, args->location)) choices |= 2;
+                if (CanLinkedCardSpecialSummon(args->player, args->location)) choices |= 2;
                 switch (choices) {
                     case 1:
                     case 2:

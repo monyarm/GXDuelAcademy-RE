@@ -50,7 +50,7 @@ F_0806BF38:
     bl	F_08071180
     b	.L_skip_4
 .L_case_3:
-    bl	F_0806F418
+    bl	RunMonsterRecordSummon
     b	.L_skip_4
 .L_case_5:
     bl	F_0806F530

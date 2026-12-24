@@ -12,7 +12,7 @@
 
 void FastClearMemory(void *dst, u32 size);
 
-/* empties the whole state of a duel; both sides start with 8000 Life Points */
+/* both sides start with 8000 Life Points */
 s32 ClearDuel(void) {
     s32 player, i;
 

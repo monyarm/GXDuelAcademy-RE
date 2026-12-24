@@ -2,14 +2,14 @@
 #include "game/steps.h"
 
 u16 FadeInPuzzleScreen(void);
-u16 F_080EA36C(void);
+u16 RunSlidingPuzzle(void);
 u16 FadeOutPuzzleScreen(void);
 u16 F_080EA444(void);
 
 /* RunPuzzleScreen, whose last step starts another screen */
 const StepFunc puzzle_steps[] = {
     FadeInPuzzleScreen,
-    F_080EA36C,
+    RunSlidingPuzzle,
     FadeOutPuzzleScreen,
     F_080EA444,
 };

@@ -15,7 +15,7 @@ void F_08009FE4(u32 player, u32 zone, u16 shown, u32 a3);
 
 #define OBJECT (&DuelFieldState.screen_object)
 
-/* a player's deck is shuffled, five times over; returns 1 at the end */
+/* five times over; 1 at the end */
 s32 ShowDeckShuffleLayout0(s32 player) {
     switch (DuelState.screen_step) {
         case 0:

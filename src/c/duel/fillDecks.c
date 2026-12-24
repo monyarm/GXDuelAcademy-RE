@@ -7,8 +7,8 @@
 #include "structs/SaveData.h"
 
 void F_0800E1B0(s32 player, s32 slot);
-void F_0800F7D8(u32 location, u32 settings);
-u32 F_0800F898(u32 card);
+void SetCardEffectFlags(u32 location, u32 settings);
+u32 GetCardEffectFlags(u32 card);
 void F_0800FA38(s32 player, s32 index, u8 location);
 void F_0800FBDC(s32 player, s32 index, u8 location);
 
@@ -29,8 +29,8 @@ void FillDecks(s32 player) {
         if (player == 0) {
             u32 index = card - 1;
 
-            F_0800F7D8(location, SaveData.cards[index].unk_8);
-        } else F_0800F7D8(location, F_0800F898(card));
+            SetCardEffectFlags(location, SaveData.cards[index].unk_8);
+        } else SetCardEffectFlags(location, GetCardEffectFlags(card));
         stats = card_stats[card];
         if (CARD_STATS_RACE(stats) <= 20 && CARD_STATS_CATEGORY(stats) == 2)
             F_0800FA38(player, Duelist[player].fusion_deck_count, location);

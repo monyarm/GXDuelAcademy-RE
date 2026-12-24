@@ -13,7 +13,7 @@ s32 ConditionTheCheerfulCoffin(struct CardEffectArgs *args, u32 target);
 void AskYesOrNoQuestion(const char *text);
 void AskQuestion(const char *text);
 s32 PickFieldLocation(u32 mask);
-void F_08019598(u32 player, u32 location, u32 a2);
+void DiscardCard(u32 player, u32 location, u32 a2);
 void PlaySfx(u32 sound);
 
 /* discards up to 3 Monster Cards from the hand */
@@ -44,7 +44,7 @@ s32 EffectTheCheerfulCoffin(struct CardEffectArgs *args, u32 target) {
 
                 if (CARD_STATS_RACE(card_stats[card]) <= 20) {
                     PlaySfx(SOUND_CONFIRM);
-                    F_08019598(args->player, location, 0);
+                    DiscardCard(args->player, location, 0);
                     EffectContext.handler_counter--;
                     return 127;
                 }

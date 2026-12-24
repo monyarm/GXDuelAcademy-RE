@@ -275,7 +275,7 @@ F_080A99A8:
 .endif
     cmp	r0, #0
     beq	.L_skip_14
-    bl	F_080A97F8
+    bl	AddLetterToName
     ldr	r2, =ScreenWork
     ldrb	r0, [r2, #11]
     cmp	r0, #0

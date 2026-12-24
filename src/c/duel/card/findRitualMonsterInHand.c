@@ -6,7 +6,7 @@
 
 extern const struct RitualEntry ritual_table[];
 
-/* where in a player's hand the monster of a Ritual is, LOCATION_NONE if it is not there */
+/* LOCATION_NONE if it is not there */
 s32 FindRitualMonsterInHand(s32 player, s32 ritual) {
     s32 i;
 

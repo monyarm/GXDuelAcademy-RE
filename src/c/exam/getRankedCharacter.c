@@ -5,7 +5,6 @@
 
 u16 GetFlag(u16 flag);
 
-/* the character at a place of StudentRankingScreen.students */
 u32 GetRankedCharacter(u16 place) {
     u32 character = 0;
 

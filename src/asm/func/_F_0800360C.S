@@ -404,7 +404,7 @@ F_0800360C:
     add	r0, ip
     ldr	r0, [r0, #0]
     add	r0, r8
-    bl	F_08003588
+    bl	DrawCardDetailText
     add	sp, #132
     pop	{r3, r4, r5}
     mov	r8, r3

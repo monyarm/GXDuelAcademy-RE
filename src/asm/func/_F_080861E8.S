@@ -10,7 +10,7 @@ F_080861E8:
     lsr	r7, r0, #16
     movs	r0, #0
     add	r1, r7, #0
-    bl	F_08099668
+    bl	IsTimeWarningOn
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     movs	r6, #3

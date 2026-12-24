@@ -5,11 +5,11 @@
 
 void DialogFormatSetup(u32, u32, u32);
 s32 DialogUpdateAndCheckBusy(void);
-void F_080C9B28(void);
+void DrawTimedDuelList(void);
 
 #define SELECT (*(struct TimedDuelSelect *)&TimedDuelScreen)
 
-/* the rules of the timed duels, over the darkened list */
+/* over the darkened list */
 void TimedDuelRulesPopupSm(void) {
     switch (SELECT.list_substep) {
         case 0:
@@ -40,5 +40,5 @@ void TimedDuelRulesPopupSm(void) {
             }
             break;
     }
-    F_080C9B28();
+    DrawTimedDuelList();
 }

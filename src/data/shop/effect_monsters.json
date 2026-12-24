@@ -3,9 +3,9 @@
   "name": "Effect Monsters",
   "price_dp": 150,
   "cards_per_pack": 7,
-  "restock_quantity": 40,
-  "unlock_code": 1,
-  "initial_stock": 15,
+  "restock": 40,
+  "restock_weeks": 1,
+  "daily_sales": 15,
   "sections": [
     [
       "93889755",

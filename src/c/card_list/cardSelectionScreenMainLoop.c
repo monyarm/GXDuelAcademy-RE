@@ -13,11 +13,11 @@ void DrawCardListSprites(void);
 void SaveEditedDeck(void);
 void SaveSideDecking(void);
 
-/* a frame of the card list; 1 when it closes */
+/* 1 when it closes */
 s32 CardSelectionScreenMainLoop(void) {
     u16 done;
 
-    if (CardListQueue.unk_0_1) {
+    if (CardListQueue.menu_open) {
         F_080B5AA0();
         return 0;
     }

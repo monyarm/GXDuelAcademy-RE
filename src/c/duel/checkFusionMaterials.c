@@ -2,14 +2,14 @@
 #include "game/duel.h"
 #include "structs/Duelist.h"
 
-s32 F_08059E90(u16 card);
+s32 FindRitualEntry(u16 card);
 s32 CountEmptyFieldSlots(u32 player);
 u16 CheckRitualTributes(u32 location, u8 *list, s32 count, u16 a3);
 
 /* what is missing for a Fusion Summon with the listed materials: 0 nothing, 4 a free zone, 5 the card has no
    materials */
 s32 CheckFusionMaterials(u32 player, u8 location, u8 *list, s32 count, u16 a4, u16 a5) {
-    s32 record = F_08059E90(LOCATION_CARD(location).card);
+    s32 record = FindRitualEntry(LOCATION_CARD(location).card);
 
     if (IS_TOKEN_SLOT(LOCATION_SLOT(location)) || record < 0) return 5;
     if (CountEmptyFieldSlots(player) == 0) {

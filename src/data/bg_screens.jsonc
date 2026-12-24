@@ -99,7 +99,7 @@
              {"at": "0x1456C48", "width": 30, "rows": 20, "bank_offset": 1, "zero_is_blank": false},
              {"at": "0x14570F8", "width": 30, "rows": 20, "bank_offset": 1, "zero_is_blank": false},
              {"at": "0x14575A8", "width": 30, "rows": 20, "bank_offset": 1, "zero_is_blank": false}]},
-  // PDA background (_F_080C1A1C tiles + banks 1-4; F_080C13CC copies map k
+  // PDA background (_F_080C1A1C tiles + banks 1-4; CopyPdaMap copies map k
   // of the table with +0x1000 per entry)
   "pda": {"run": "pda", "dir": "ui/bg", "tiles": "0x1511EA4", "tiles_size": "0x2000", "first_tile": 0,
     "palettes": [{"at": "0x1513EA4", "colors": 16, "bank": 1}, {"at": "0x1513EC4", "colors": 16, "bank": 2},

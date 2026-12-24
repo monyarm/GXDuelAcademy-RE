@@ -54,7 +54,7 @@ F_08088D08:
     ldr	r0, [r1, #0]
     cmp	r0, #0
     bne	.L_return
-    ldr	r0, =F_080AD820+1
+    ldr	r0, =CopyCardListMaps+1
     str	r0, [r1, #0]
 .L_return:
     pop	{r4, r5, r6, r7}

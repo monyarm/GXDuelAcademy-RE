@@ -27,7 +27,6 @@ void LoadRankingScores(u16 written, u16 skill, u16 practical);
 void DrawRankingScores(u16 row);
 void PlayMusic(u32 song);
 
-/* sets up the ranking after the exams */
 s32 LoadStudentRanking(void) {
     u16 scores[STUDENT_COUNT];
     s32 i, player_row, x;

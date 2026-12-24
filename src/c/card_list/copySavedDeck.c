@@ -3,7 +3,7 @@
 
 void UpdateHeadChecksum(void);
 
-/* copies the cards of the saved deck `from` to `to`, not its name */
+/* not its name */
 void CopySavedDeck(s32 to, s32 from) {
     s32 i;
 

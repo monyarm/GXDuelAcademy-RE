@@ -3,11 +3,11 @@
 
 #include "game/steps.h"
 
-/* the AI's running plan (F_08074A4C, AiRunStep) */
+/* where the AI is in its turn (ai_phase_steps) */
 struct AiState
 {
-    u8 plan;
-    u8 step; /* of the plan; the fields after it start at 0 in each step */
+    u8 phase;
+    u8 step; /* of the phase; the fields after it start at 0 in each step */
     u8 unk_2;
     u8 unk_3;
     u8 unk_4;

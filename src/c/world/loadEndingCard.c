@@ -19,7 +19,6 @@ void ShuffleEndingCards(u8 *out);
 void DrawPictureOnScreen(u32 bg_tile, u32 a1, u32 a2, const void *scene, u32 a4);
 void PlayMusic(u32 song);
 
-/* loads the ending's turning card */
 s32 LoadEndingCard(void) {
     SetTextCanvas(SpecialWinScreen);
     ClearSprites(&ScreenWork);

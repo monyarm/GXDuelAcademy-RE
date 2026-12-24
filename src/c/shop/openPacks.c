@@ -4,7 +4,7 @@
 
 void DrawPackCards(u16 pack, u16 *cards); /* card numbers, the rarity in the top 3 bits */
 
-/* opens packs: draws the cards of each and puts them after those opened before */
+/* draws the cards of each and puts them after those opened before */
 void OpenPacks(u16 pack, u16 count) {
     s32 size = pack_headers[pack].cards;
     s32 i;

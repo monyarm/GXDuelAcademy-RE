@@ -251,7 +251,7 @@ ActionDrawCards:
     mov	r3, r9
     ldrh	r1, [r3, #2]
     mov	r0, r8
-    bl	F_08010248
+    bl	AddTopDeckCardToHand
     mov	r0, sl
     ldrb	r2, [r0, #0]
     lsl	r0, r2, #25

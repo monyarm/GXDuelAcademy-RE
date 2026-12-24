@@ -60,24 +60,24 @@
 .equ DebugMenu, 0x0200A200   @ the debug menu's choices (duelist, category)
 .equ DemoDuel, 0x0200A230   @ the scripted demo duel: the cut-in option it changes, put back at its end
 .equ StudentRankingScreen, 0x02019DB0   @ the ranking after the exams (LoadStudentRanking)
-.equ AiState, 0x02019EF0   @ the AI's running plan: number, step, substep (F_08074A4C)
+.equ AiState, 0x02019EF0   @ where the AI is in its turn: phase, step, substep
 .equ AiWork, 0x0201A550   @ the AI's lists: candidates, chosen materials
 .equ AiSavedDuelists, 0x0201A664   @ copy of both Duelists while the AI tries something out (RestoreDuelistsForAi puts it back)
 .equ DuelEngine, 0x02020630   @ the duel command queue's state and results
 .equ MovingCard, 0x020281F8   @ a card sliding between two places of the field (F_08092210)
 .equ DuelEndScreen, 0x02028210   @ steps of the end of a duel (duel_end_steps)
 .equ ChainBanner, 0x0202822C   @ the "Chain activating" / "resolving" display (F_08081E50)
-.equ CurrentDeckScreen, 0x0202824C   @ the deck_screen_records entry in use (F_080B7F48)
+.equ CurrentDeckScreen, 0x0202824C   @ the deck_screen_records entry in use (DrawDebugMenuSprites)
 .equ SpecialWinScreen, 0x0202B4D0   @ Exodia, Destiny Board and Final Countdown displays; other screens have their text canvas here
 .equ PasswordTextBox, 0x0202B510   @ a TextBox
 .equ NameEntryTextBox, 0x0202B530   @ a TextBox
 .equ PdaTextBox, 0x0202B550   @ a TextBox
 .equ NameEntryCanvas, 0x0202B560   @ the text canvas of the name entry screen
-.equ IslandMapCells, 0x0203B4C0   @ the island map's screen cells, unpacked (F_080EC098)
+.equ IslandMapCells, 0x0203B4C0   @ the island map's screen cells, unpacked (LoadIslandMap)
 .equ CardListTextBox, 0x0203B4F0   @ a TextBox
 .equ MessageText, 0x0203B610   @ buffer for the texts events fill in
 .equ MapMenu, 0x03001860   @ the 7 entries of the island map's menu, 28 bytes each
-.equ RoomTextBox, 0x03001980   @ a TextBox (F_0809DB58)
+.equ RoomTextBox, 0x03001980   @ a TextBox (DrawTextInBox)
 .equ MapLocationPicture, 0x03002E70   @ the picture of the location, sliding in on the map
 .equ MapCharacterIcons, 0x03002E90   @ icons of the characters at a location
 .equ RoomBackdrop, 0x03002EB8   @ scroll position, room and period of the background

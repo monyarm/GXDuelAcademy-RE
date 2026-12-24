@@ -14,8 +14,8 @@ extern const CompareCardListEntries card_list_sorts[];
 /* what the card list is asked to do, one command after the other (F_08087E6C runs them) */
 struct CardListQueue
 {
-    u8 unk_0_0:1; /* a box is opening or closing */
-    u8 unk_0_1:1; /* a menu is open (F_080B5AA0) */
+    u8 box_moving:1;
+    u8 menu_open:1;
     u8 unk_0_2:1;
     u16 first:8 __attribute__((packed));
     u32 end:8;
@@ -41,7 +41,7 @@ extern struct CardListQueue CardListQueue;
         switch (CardListScreen.unk_1901) {            \
             case 0:                                   \
                 init();                               \
-                CardListQueue.unk_0_0 = 1;            \
+                CardListQueue.box_moving = 1;         \
                 CardListScreen.unk_1902 = 0;          \
                 CardListScreen.unk_1901++;            \
                 draw(0);                              \
@@ -49,7 +49,7 @@ extern struct CardListQueue CardListQueue;
             case 1:                                   \
                 if (CardListScreen.unk_1902 > 8) {    \
                     CardListScreen.unk_1818_1 = next; \
-                    CardListQueue.unk_0_0 = 0;        \
+                    CardListQueue.box_moving = 0;     \
                     CardListScreen.unk_1901 = 0;      \
                     CardListScreen.unk_1902 = 0;      \
                     return 1;                         \
@@ -61,26 +61,26 @@ extern struct CardListQueue CardListQueue;
     }
 
 /* sort keys: a monster's ATK or DEF; the cards without a number go last, by kind */
-#define DEFINE_STAT_SORT_KEY(name, stat, STAT)                          \
-    extern const u16 card_total_number;                                 \
-    u16 HasVariableAtkDef(u32 card);                                    \
-    u32 F_080DD924(u32 card); /* the card's record in card_stat_text */ \
-                                                                        \
-    s32 name(u16 card) {                                                \
-        if (card > card_total_number || card == 0) return -4;           \
-        switch ((s32)CARD_STATS_RACE(card_stats[card])) {               \
-            case TYPE_SPELL:                                            \
-                return -2;                                              \
-            case TYPE_TRAP:                                             \
-                return -3;                                              \
-        }                                                               \
-        if (HasVariableAtkDef(card)) {                                  \
-            u32 n = F_080DD924(card);                                   \
-            const struct CardStatText *text = card_stat_text;           \
-                                                                        \
-            if (text[n].stat[0] == '?') return -1;                      \
-        }                                                               \
-        return CARD_STATS_##STAT(card_stats[card]) * 10;                \
+#define DEFINE_STAT_SORT_KEY(name, stat, STAT)                            \
+    extern const u16 card_total_number;                                   \
+    u16 HasVariableAtkDef(u32 card);                                      \
+    u32 FindStatText(u32 card); /* the card's record in card_stat_text */ \
+                                                                          \
+    s32 name(u16 card) {                                                  \
+        if (card > card_total_number || card == 0) return -4;             \
+        switch ((s32)CARD_STATS_RACE(card_stats[card])) {                 \
+            case TYPE_SPELL:                                              \
+                return -2;                                                \
+            case TYPE_TRAP:                                               \
+                return -3;                                                \
+        }                                                                 \
+        if (HasVariableAtkDef(card)) {                                    \
+            u32 n = FindStatText(card);                                   \
+            const struct CardStatText *text = card_stat_text;             \
+                                                                          \
+            if (text[n].stat[0] == '?') return -1;                        \
+        }                                                                 \
+        return CARD_STATS_##STAT(card_stats[card]) * 10;                  \
     }
 
 /* unk_18DE_0 is 0 or 1 while the box DrawPasswordCard draws stands still and 2..5 while it slides (F_080B8BA8);
@@ -106,9 +106,9 @@ struct CardListBoxState
     u16 on_b_released(void), on_b_held(void), on_b(void), on_start(void);                            \
                                                                                                      \
     void name(void) {                                                                                \
-        if (CardListQueue.unk_0_0) return;                                                           \
+        if (CardListQueue.box_moving) return;                                                        \
         if (CardListScreen.text_box_shown) return;                                                   \
-        if (CardListQueue.unk_0_1) return;                                                           \
+        if (CardListQueue.menu_open) return;                                                         \
         idle();                                                                                      \
         if (CARD_LIST_BOX_MOVING) return;                                                            \
         TAKE_KEY(keys_pressed, KEY_L, on_l);                                                         \

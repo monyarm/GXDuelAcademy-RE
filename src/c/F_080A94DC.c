@@ -4,14 +4,14 @@
 
 extern u8 UnkRam_02004CC8;
 
-s32 F_080A94A0(s32);      /* extern */
+s32 CopyEnteredName(s32); /* extern */
 s32 UpdateHeadChecksum(); /* extern */
 extern s32 IrqHandlerTable__s32[] asm("IrqHandlerTable");
 extern u8 ScreenWork__u8[] asm("ScreenWork");
 
 s32 F_080A94DC(void) {
     if (!(1 & ScreenWork__u8[0])) {
-        F_080A94A0(((u32)&UnkRam_02004CC8));
+        CopyEnteredName(((u32)&UnkRam_02004CC8));
         UpdateHeadChecksum();
     }
     *(s16 *)&REG_IME = 0;

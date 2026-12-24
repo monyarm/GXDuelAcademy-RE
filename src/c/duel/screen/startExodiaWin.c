@@ -3,7 +3,7 @@
 s32 FadeOutToWhite(s32 speed);
 void PlayMusic(u32 song);
 
-/* fades to white, then starts the music; 1 when it is done */
+/* 1 when it is done */
 s32 StartExodiaWin(void) {
     s32 done;
 

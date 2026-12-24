@@ -3,13 +3,13 @@
 #include "game/gfx.h"
 #include "structs/SysState.h"
 
-s32 F_08099668(s32 player, u32 time);
+s32 IsTimeWarningOn(s32 player, u32 time);
 
 #define DIGIT_TILE 908
 
 /* draws a time as h:mm:ss at the bottom right, in the second palette every other blink of the warning */
 void DrawTimeLeft(u32 time) {
-    u16 warning = F_08099668(0, time);
+    u16 warning = IsTimeWarningOn(0, time);
     s32 palette = 1;
     u16 hours = time / 3600;
     u16 minutes = time / 60 - hours * 60;

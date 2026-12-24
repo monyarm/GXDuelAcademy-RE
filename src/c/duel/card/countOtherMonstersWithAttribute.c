@@ -5,7 +5,7 @@
 u16 CardMatchesFilter(u32 location, u32, u32, u32);
 u16 CardHasAttribute(u32 location, u32 attribute);
 
-/* a player's face-up monsters of an attribute, but not the one at location */
+/* only face-up ones; all but the one at `location` */
 s32 CountOtherMonstersWithAttribute(u32 player, u32 attribute, u32 location) {
     s32 count = 0;
     s32 i;

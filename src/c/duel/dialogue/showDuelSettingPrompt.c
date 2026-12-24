@@ -4,13 +4,13 @@
 #include "structs/DuelSettings.h"
 #include "strings/system_string.h"
 
-void F_0809B9AC(void);
+void DrawDuelSetup(void);
 void F_0809BBD4(const char *a, const char *b, const char *c);
-u32 F_0809BDDC(void);
+u32 FadeInDuelSetup(void);
 
 /* a link duel's messages while it decides who goes first */
 u16 ShowDuelSettingPrompt(void) {
-    F_0809B9AC();
+    DrawDuelSetup();
     if (DuelSettings.step == 0) {
         switch (DuelState.unk_437_4) {
             case 1:
@@ -39,5 +39,5 @@ u16 ShowDuelSettingPrompt(void) {
         DuelSettings.step++;
         return 0;
     }
-    return F_0809BDDC();
+    return FadeInDuelSetup();
 }

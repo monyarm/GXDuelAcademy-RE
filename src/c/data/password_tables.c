@@ -6,8 +6,8 @@ u16 F_080D7DD0(void);
 u16 F_080D7DF0(void);
 u16 F_080D7E50(void);
 u16 F_080D8280(void);
-u16 F_080D82A4(void);
-u16 F_080D83C4(void);
+u16 LeaveShopPart(void);
+u16 RunShopPackOpening(void);
 u16 F_080D834C(void);
 
 /* by the message to show; 0: none */
@@ -26,7 +26,7 @@ const u16 password_color_ramp[] = {
     RGB(30, 30, 2), RGB(31, 31, 3), RGB(31, 31, 7), RGB(31, 31, 15),
 };
 
-/* pairs of colors (F_080D633C) */
+/* pairs of colors (PulseTwoColors) */
 const u16 D_097F3818[][2] = {
     {RGB(15, 31, 31), RGB(2, 31, 31)}, {RGB(10, 31, 31), RGB(0, 30, 30)}, {RGB(6, 31, 31), RGB(0, 26, 26)},
     {RGB(2, 31, 31), RGB(0, 23, 23)},  {RGB(0, 30, 30), RGB(0, 19, 19)},  {RGB(0, 26, 26), RGB(0, 15, 15)},
@@ -36,7 +36,7 @@ const u16 D_097F3818[][2] = {
 /* tiles of 7 OBJs side by side, less 128 (F_080D6BA8) */
 const u16 D_097F3838[] = {68, 64, 66, 66, 0, 66, 68, 0};
 
-/* F_080D785C */
+/* PulseChosenPalette */
 const u16 D_097F3848[] = {
     RGB(0, 0, 0),  RGB(6, 0, 0),  RGB(12, 0, 0), RGB(19, 0, 0),
     RGB(25, 0, 0), RGB(31, 0, 0), RGB(31, 5, 5), RGB(31, 10, 10),
@@ -44,5 +44,5 @@ const u16 D_097F3848[] = {
 
 /* RunShop; the shop also jumps to the steps behind the end of the list */
 const StepFunc shop_steps[] = {
-    F_080D7DD0, F_080D7DF0, F_080D7E50, F_080D8280, F_080D82A4, NULL, F_080D83C4, NULL, F_080D834C,
+    F_080D7DD0, F_080D7DF0, F_080D7E50, F_080D8280, LeaveShopPart, NULL, RunShopPackOpening, NULL, F_080D834C,
 };

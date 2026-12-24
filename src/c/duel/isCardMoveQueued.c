@@ -1,7 +1,6 @@
 #include "global.h"
 #include "game/action.h"
 
-/* is a move of this card already collected? */
 u16 IsCardMoveQueued(u32 location) {
     s32 i;
     for (i = 0; i < ActionQueue.move_count; i++) {

@@ -10,7 +10,7 @@ void F_080EB160(void);
 void DrawPuzzleLevelMaps(void);
 void F_080EA6E4(u32);
 
-/* loads the puzzle list, with no level chosen yet */
+/* with no level chosen yet */
 s32 InitPuzzleScreen(void) {
     FastClearMemory(&TimedDuelScreen, sizeof TimedDuelScreen);
     UpdatePuzzleUnlocks();

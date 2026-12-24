@@ -5,7 +5,7 @@
 
 s32 GetFieldSpellLocation(void);
 
-/* the id of the Field Spell in effect, or 0 */
+/* the one in effect, or 0 */
 u32 GetFieldSpell(void) {
     s32 location = GetFieldSpellLocation();
 

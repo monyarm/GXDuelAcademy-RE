@@ -2,7 +2,6 @@
 #include "characters.h"
 #include "structs/SaveData.h"
 
-/* the event of talking to Damon, 0 for none */
 u32 GetDamonEvent(void) {
     u32 event = 0;
 

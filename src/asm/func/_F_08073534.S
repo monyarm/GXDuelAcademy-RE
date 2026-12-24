@@ -15,7 +15,7 @@ F_08073534:
     beq	.L_skip
     b	.L_case
 .L_skip:
-    bl	F_08076C54
+    bl	FindAiTargetOfThreeKinds
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     cmp	r7, #255
@@ -181,7 +181,7 @@ F_08073534:
     lsr	r2, r2, #17
     movs	r1, #1
     movs	r3, #255
-    bl	F_080767A8
+    bl	FindWeakestTributeForAi
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     cmp	r5, #255
@@ -206,7 +206,7 @@ F_08073534:
     add	r0, r4, #0
     movs	r1, #1
     movs	r3, #255
-    bl	F_080767A8
+    bl	FindWeakestTributeForAi
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     ldrh	r6, [r6, #36]
@@ -215,7 +215,7 @@ F_08073534:
     add	r0, r4, #0
     movs	r1, #1
     add	r3, r5, #0
-    bl	F_080767A8
+    bl	FindWeakestTributeForAi
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r5, #255

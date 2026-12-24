@@ -232,11 +232,11 @@ F_080A760C:
     and	r0, r4
     cmp	r0, #0
     beq	.L_skip_15
-    bl	F_080A5078
+    bl	ScrollExamPicture
     b	.L_skip_16
     .ltorg
 .L_skip_15:
-    bl	F_080A4E98
+    bl	ScrollExamPictureAround
 .L_skip_16:
     bl	F_080A5AFC
     cmp	r0, #1

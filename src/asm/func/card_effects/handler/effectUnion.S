@@ -79,7 +79,7 @@ EffectUnion:
     ldrb	r2, [r5, #0]
     lsl	r0, r2, #31
     lsr	r0, r0, #31
-    bl	F_08011120
+    bl	FindEmptySpellTrapZone
     ldrb	r1, [r5, #0]
     lsl	r2, r1, #31
     lsr	r2, r2, #31
@@ -96,7 +96,7 @@ EffectUnion:
     movs	r0, #8
     orr	r1, r0
     add	r0, r4, #0
-    bl	F_080188AC
+    bl	ActionMoveCard
     ldrh	r5, [r5, #0]
     lsl	r0, r5, #23
     lsr	r0, r0, #24
@@ -153,7 +153,7 @@ EffectUnion:
     lsl	r0, r2, #31
     lsr	r0, r0, #31
     add	r1, r3, #0
-    bl	F_0801AAA4
+    bl	QueueHighlightCard
     b	.L_skip_17
 .L_skip_8:
     ldr	r6, =0x00001666

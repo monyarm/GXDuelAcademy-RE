@@ -3,7 +3,6 @@
 #include "structs/TextState.h"
 #include "game/name_bar.h"
 
-/* a card's name for the bar at the bottom of the field */
 void DrawCardNameInBar(u16 player, u16 card) {
     const u8 *name = CardName(card);
     s32 length = StringLength(name);

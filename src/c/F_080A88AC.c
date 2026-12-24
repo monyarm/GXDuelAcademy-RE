@@ -15,7 +15,7 @@ struct SB
 
 s32 FastClearMemory(u8 *, s32);
 
-void F_080AA43C(void);
+void InitNameEntryScreen(void);
 
 extern u8 rom_game_code__u8[] asm("rom_game_code");
 
@@ -33,6 +33,6 @@ s32 F_080A88AC(void) {
     } else {
         ((struct SB *)p)->lo = 0;
     }
-    F_080AA43C();
+    InitNameEntryScreen();
     return 1;
 }

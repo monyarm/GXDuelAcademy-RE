@@ -11,7 +11,7 @@ u16 F_080A8B7C(void);
 u16 F_080A9048(void);
 u16 F_080A8DC4(void);
 
-/* a frame of the name entry; 1 when it is over */
+/* 1 when it is over */
 u32 UpdateNameEntry(void) {
     F_080AA26C();
     if (NAME_ENTRY_SCREEN->text_box_shown) {

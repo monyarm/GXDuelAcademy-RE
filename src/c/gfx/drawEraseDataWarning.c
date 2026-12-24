@@ -3,7 +3,7 @@
 #include "strings/system_string.h"
 #include "game/text.h"
 
-/* the title screen's question before a new game erases the save data */
+/* before a new game */
 void DrawEraseDataWarning(void) {
     u16 *map = (u16 *)((u8 *)&VRAM + 0xD000);
     u16 tile = 1;

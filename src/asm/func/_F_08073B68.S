@@ -68,12 +68,12 @@ F_08073B68:
     bne	.L_skip_2
     add	r0, r6, #0
     add	r1, r4, #0
-    bl	F_08031070
+    bl	CanActivateOutsideChain
     cmp	r0, #0
     beq	.L_skip_2
     add	r0, r6, #0
     add	r1, r4, #0
-    bl	F_080738B4
+    bl	AiWantsToActivate
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_2
@@ -94,7 +94,7 @@ F_08073B68:
     cmp	r0, #3
     bne	.L_skip_3
     add	r0, r4, #0
-    bl	F_0807375C
+    bl	HasTargetForAi
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_2

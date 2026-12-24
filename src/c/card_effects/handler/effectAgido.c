@@ -26,7 +26,7 @@ s32 EffectAgido(struct CardEffectArgs *args, u32 target) {
             break;
         case 127:
             if (args->player == 1) {
-                if (F_08072ECC(LOCATION_CARD(args->location).card, args->targets[0])) return 124;
+                if (PickListCardForAi(LOCATION_CARD(args->location).card, args->targets[0])) return 124;
                 break;
             }
             AskYesOrNoQuestion(str_will_you_special_summon_a_monster_to_the);

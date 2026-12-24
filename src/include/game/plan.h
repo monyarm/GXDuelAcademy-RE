@@ -11,13 +11,13 @@
 #define FREE_PERIOD(time) ((time) >> 8)
 
 /* an event script with a character in a room, but for its time */
-#define SET_EVENT(event, character_, room_, script_) \
-    event.character = character_;                    \
-    event.room = room_;                              \
-    event.unk_3_4 = 7;                               \
-    event.kind = SCHEDULE_EVENT;                     \
-    event.unk_6_0 = 1;                               \
-    event.script = script_
+#define SET_EVENT(day_, character_, room_, script_) \
+    day_.character = character_;                    \
+    day_.room = room_;                              \
+    day_.unk_3_4 = 7;                               \
+    day_.kind = SCHEDULE_EVENT;                     \
+    day_.unk_6_0 = 1;                               \
+    day_.event = script_
 
 s32 FindSaveDay(u32 day, u32 period);
 u16 AddSaveDay(struct SaveDay *day);

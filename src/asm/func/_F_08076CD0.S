@@ -112,7 +112,7 @@ F_08076CD0:
     movs	r3, #0
     bl	ShowEffectActivationDialogue
     movs	r0, #1
-    bl	F_08011120
+    bl	FindEmptySpellTrapZone
     add	r1, r0, #0
     movs	r4, #63
     and	r1, r4
@@ -120,9 +120,9 @@ F_08076CD0:
     ldr	r0, =0x00009408
     orr	r1, r0
     add	r0, r5, #0
-    bl	F_080188AC
+    bl	ActionMoveCard
     movs	r0, #1
-    bl	F_08061574
+    bl	PayForChainEnergy
     ldr	r0, [r6, #0]
     lsl	r0, r0, #13
     lsr	r0, r0, #26
@@ -145,7 +145,7 @@ F_08076CD0:
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
-    bl	F_0801112C
+    bl	HasZoneForSpellTrap
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_3
@@ -279,7 +279,7 @@ F_08076CD0:
     beq	.L_skip_17
     add	r0, r6, #0
     add	r1, r5, #0
-    bl	F_08031540
+    bl	CanActivateInResponse
     b	.L_skip_18
     .ltorg
 .L_skip_17:

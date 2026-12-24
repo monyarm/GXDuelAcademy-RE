@@ -32,10 +32,10 @@
   "ui/clock/afternoon": {"run": "ui_clock_sun", "tiles": "0x13EAB24", "count": 27, "width": 3, "bpp": 4, "view_palette": "0x13E9F10", "colors": 16, "sized": true},
   "ui/clock/night": {"run": "ui_clock_sun", "tiles": "0x13EAE94", "count": 27, "width": 3, "bpp": 4, "view_palette": "0x13E9F10", "colors": 16, "sized": true},
   // PDA duelist face icons: 29 hexagon faces (last "?"), normal row above the
-  // highlighted one; F_080ECFA0 copies face n as 4x4 tiles from n * 256
-  // bytes with a row stride of 116 tiles (F_080E3DA8), index from F_080EB584
+  // highlighted one; LoadMapCharacterIcon copies face n as 4x4 tiles from n * 256
+  // bytes with a row stride of 116 tiles (CopyTilesToObjColumns), index from GetMapCharacterIcon
   "ui/pda/duelist_icons": {"run": "ui_pda_duelist_icons", "tiles": "0x14F5A78", "count": 928, "width": 116, "bpp": 8, "palette": "0x1504278", "colors": 128, "transparent": true},
-  // ... and 7 grayed-out faces (F_080C2940, 7 per row; pixels + 32 drawn
+  // ... and 7 grayed-out faces (LoadDuelistIcon, 7 per row; pixels + 32 drawn
   // from OBJ color 32, the palette loaded there by F_080C29F4)
   "ui/pda/duelist_icons_gray": {"run": "ui_pda_duelist_icons_gray", "tiles": "0x15045B8", "count": 224, "width": 28, "bpp": 8, "palette": "0x1507DB8", "colors": 256, "transparent": true},
   // Duel puzzle plates (empty + ticked) in 5 colors (_F_080C9820: tiles from

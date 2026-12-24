@@ -93,7 +93,7 @@ F_080C57E4:
     bhi	.L_skip_4
     b	.L_case_8
 .L_skip_4:
-    bl	F_080C47B8
+    bl	EnablePdaWindow
     ldr	r0, =PdaScreen
     movs	r1, #16
     neg	r1, r1
@@ -121,7 +121,7 @@ F_080C57E4:
     movs	r2, #4
     orr	r1, r2
     strb	r1, [r0, #16]
-    bl	F_080C4800
+    bl	DisablePdaWindow
     b	.L_case_8
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

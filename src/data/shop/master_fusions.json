@@ -3,9 +3,9 @@
   "name": "Master Fusions",
   "price_dp": 200,
   "cards_per_pack": 3,
-  "restock_quantity": 20,
-  "unlock_code": 1,
-  "initial_stock": 15,
+  "restock": 20,
+  "restock_weeks": 1,
+  "daily_sales": 15,
   "sections": [
     [
       "23995346",

@@ -62,7 +62,7 @@ F_080731B8:
     mov	r0, r8
     add	r1, r4, #0
     str	r3, [sp, #8]
-    bl	F_08031070
+    bl	CanActivateOutsideChain
     ldr	r3, [sp, #8]
     cmp	r0, #0
     beq	.L_skip_2
@@ -134,7 +134,7 @@ F_080731B8:
 .L_skip_6:
     mov	r0, r8
     add	r1, r4, #0
-    bl	F_08031070
+    bl	CanActivateOutsideChain
     b	.L_skip_7
 .L_skip_4:
     movs	r0, #127

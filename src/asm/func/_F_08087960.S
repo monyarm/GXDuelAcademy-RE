@@ -242,7 +242,7 @@ F_08087960:
     cmp	r3, #15
     ble	.L_loop_2
 .L_skip_5:
-    bl	F_080878CC
+    bl	LoadListMenuPictures
     ldr	r0, =CardListScreen
     movs	r2, #193
     lsl	r2, r2, #5

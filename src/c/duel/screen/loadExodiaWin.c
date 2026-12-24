@@ -8,7 +8,6 @@ void F_080841EC(u32, u32, u32, const void *scene, u32, u32);
 void FastClearMemory(void *dst, s32 size);
 void PlayMusic(u32);
 
-/* sets up the screen of a win by Exodia */
 void LoadExodiaWin(void) {
     REG_DISPCNT = 0;
     SysState.unk_174 = 1;

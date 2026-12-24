@@ -260,7 +260,7 @@ F_080626DC:
 .L_loop:
     add	r0, r5, #0
     add	r1, r3, #0
-    bl	F_0801AAA4
+    bl	QueueHighlightCard
     b	.L_skip_12
 .L_skip_10:
     movs	r0, #1
@@ -268,7 +268,7 @@ F_080626DC:
     ldr	r6, .L_pool_15
     add	r0, r5, #0
     add	r1, r6, #0
-    bl	F_08010EEC
+    bl	CountMonstersLinkedTo
     cmp	r0, #0
     bgt	.L_skip_13
     b	.L_skip_14
@@ -315,12 +315,12 @@ F_080626DC:
     ldr	r5, .L_pool_15
     add	r0, r4, #0
     add	r1, r5, #0
-    bl	F_08010EEC
+    bl	CountMonstersLinkedTo
     cmp	r0, #1
     bne	.L_skip_16
     add	r0, r4, #0
     add	r1, r5, #0
-    bl	F_08011170
+    bl	FindMonsterLinkedTo
     ldr	r2, .L_pool_19
     movs	r1, #255
     and	r0, r1
@@ -353,7 +353,7 @@ F_080626DC:
     beq	.L_skip_18
     add	r0, r4, #0
     add	r1, r5, #0
-    bl	F_08011170
+    bl	FindMonsterLinkedTo
     ldr	r2, .L_pool_22
     movs	r1, #255
     and	r0, r1

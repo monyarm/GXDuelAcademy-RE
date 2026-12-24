@@ -6,7 +6,7 @@ void DrawRankingRow(u16 rank, u16 score, u16 row, u16 tile, u16 student);
 void CopyMapToTallMap(u16 row, u16 size, u16 *map, const u16 *cells, u8 palette);
 void CopyScreenMap(void *cells, const void *map, u32 size, u32 bank, u32 first_tile);
 
-/* draws the list of the ranked students; returns the row the player is in */
+/* returns the row the player is in */
 s32 DrawRankingList(void) {
     s32 row = 3;
     s32 player_row = 0;

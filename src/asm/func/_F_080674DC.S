@@ -48,7 +48,7 @@ F_080674DC:
     ldr	r0, [r5, #0]
     lsl	r0, r0, #11
     lsr	r0, r0, #24
-    bl	F_080666B8
+    bl	OnAttackNegated
     movs	r0, #59
     cmp	r7, #0
     beq	.L_skip_2
@@ -788,7 +788,7 @@ F_080674DC:
     ldr	r0, [r5, #0]
     lsl	r0, r0, #11
     lsr	r0, r0, #24
-    bl	F_080666B8
+    bl	OnAttackNegated
     movs	r0, #59
     cmp	r7, #0
     beq	.L_skip_73
@@ -992,7 +992,7 @@ F_080674DC:
     ldrh	r4, [r5, #2]
     lsl	r1, r4, #19
     lsr	r1, r1, #24
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     movs	r0, #60
     cmp	r7, #1
     beq	.L_skip_83

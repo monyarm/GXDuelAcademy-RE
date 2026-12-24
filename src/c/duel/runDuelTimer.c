@@ -4,7 +4,7 @@
 #include "structs/SysState.h"
 #include "structs/Unk19EE0.h"
 
-u16 F_080253E4(void);
+u16 IsOtherDuelistsTimeRunning(void);
 u16 CheckDuelPhaseValid(void);
 void QueueDuelCommandTwoArgs(u16 command, u32 a, u32 b);
 
@@ -16,7 +16,7 @@ void RunDuelTimer(void) {
         u16 seconds = SysState.vblank_timer / 60u;
         s32 end = 0;
 
-        if (F_080253E4()) player = 1 - player;
+        if (IsOtherDuelistsTimeRunning()) player = 1 - player;
         SysState.vblank_timer = 0;
         switch (UnkRam_02019EE0.phase_step) {
             case 8:

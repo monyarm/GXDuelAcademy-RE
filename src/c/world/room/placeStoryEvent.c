@@ -23,7 +23,7 @@ u32 PlaceStoryEvent(u32 room) {
     u32 dorm = SaveData.player.dorm;
     u32 rank = SaveData.player.rank;
 
-    DaysToYearMonthDay(SaveData.week_day, &year, &month, &day);
+    DaysToYearMonthDay(SaveData.today, &year, &month, &day);
     switch (room) {
         case ROOM_DUEL_ACADEMY_DUEL_ARENA:
             break;

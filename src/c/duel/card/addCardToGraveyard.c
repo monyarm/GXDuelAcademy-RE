@@ -8,7 +8,6 @@
 void ResetCardStats(u8 location);
 void ClearCardFlag(u32 player, u32 slot, u32 flag);
 
-/* adds a card to its owner's Graveyard */
 void AddCardToGraveyard(u8 location) {
     s32 player = LOCATION_PLAYER(location);
     s32 slot = LOCATION_SLOT(location);

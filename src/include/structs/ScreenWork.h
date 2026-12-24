@@ -9,7 +9,7 @@ struct ScreenWork
     u32 unk_0_0:4;
     u8 unk_0_4:4;
     u8 unk_1_0:7;
-    u8 unk_0_15:1; /* a text box is open (name entry) */
+    u8 text_box_open:1;
     u8 unk_2_0:4;
     u8 unk_2_4:4;
     u8 unk_3;

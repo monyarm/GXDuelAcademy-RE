@@ -4,7 +4,6 @@
 
 void DrawRecordNumber(u16 number, u16 x, u16 y, u16);
 
-/* draws the numbers of the PDA's duel record */
 void DrawPdaDuelRecord(void) {
     s32 y;
 

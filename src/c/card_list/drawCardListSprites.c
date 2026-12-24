@@ -4,14 +4,14 @@
 
 void F_080B8AA4(void);
 void F_080B0FB4(void);
-void F_080ADB9C(void);
+void DrawSortKeyBox(void);
 void DrawOpenSortBox(void);
 void DrawListScrollPointer(u32 entry, u32 count);
 void F_080AC0F4(u16 row);
 void F_080B6710(void);
 void DrawCardListBase(void);
 
-/* draws the sprites of the card list: those of the open box or the scroll bar, then the cursor */
+/* those of the open box or the scroll bar, then the cursor */
 void DrawCardListSprites(void) {
     switch (CardListScreen.unk_1818_1) {
         case 1:
@@ -21,7 +21,7 @@ void DrawCardListSprites(void) {
             F_080B0FB4();
             break;
         case 5:
-            F_080ADB9C();
+            DrawSortKeyBox();
             break;
         case 4:
             DrawOpenSortBox();

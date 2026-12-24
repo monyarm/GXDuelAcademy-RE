@@ -76,7 +76,7 @@ F_080910D8:
     ldr	r1, [r6, #0]
     add	r0, r5, #0
     movs	r2, #1
-    bl	F_08090B64
+    bl	DrawAtkDefValue
     b	.L_skip_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -84,7 +84,7 @@ F_080910D8:
     ldr	r1, [r6, #0]
     add	r0, r5, #0
     movs	r2, #0
-    bl	F_08090B64
+    bl	DrawAtkDefValue
 .L_skip_6:
     ldr	r1, =SysState
     movs	r0, #130
@@ -109,7 +109,7 @@ F_080910D8:
     bhi	.L_skip_8
     add	r0, r4, #0
     ldr	r1, =0x00000808
-    bl	F_080E0CB8
+    bl	DrawTextMaskOnTiles
     b	.L_skip_9
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -141,14 +141,14 @@ F_080910D8:
 .L_skip_10:
     add	r0, r4, #0
     add	r1, r2, #0
-    bl	F_080E0CB8
+    bl	DrawTextMaskOnTiles
     b	.L_skip_9
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     add	r0, r4, #0
     ldr	r1, =0x00000808
-    bl	F_080E0CB8
+    bl	DrawTextMaskOnTiles
 .L_skip_9:
     movs	r1, #148
     lsl	r1, r1, #6

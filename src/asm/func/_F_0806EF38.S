@@ -86,7 +86,7 @@ F_0806EF38:
     movs	r2, #255
     bl	SendCardToGraveyard
     add	r0, r5, #0
-    bl	F_0806EED4
+    bl	TriggerZolgaEffect
     movs	r7, #0
     ldr	r4, =card_number_to_id
     ldr	r3, =Duelist
@@ -139,7 +139,7 @@ F_0806EF38:
     movs	r2, #255
     bl	SendCardToGraveyard
     add	r0, r6, #0
-    bl	F_0806EED4
+    bl	TriggerZolgaEffect
     movs	r5, #0
     ldr	r4, =card_number_to_id
     ldr	r3, =Duelist
@@ -193,7 +193,7 @@ F_0806EF38:
     movs	r2, #255
     bl	SendCardToGraveyard
     mov	r0, r8
-    bl	F_0806EED4
+    bl	TriggerZolgaEffect
     movs	r5, #0
     ldr	r4, =card_number_to_id
     ldr	r3, =Duelist
@@ -261,7 +261,7 @@ F_0806EF38:
     movs	r2, #4
     and	r2, r3
     orr	r1, r2
-    bl	F_080188AC
+    bl	ActionMoveCard
     movs	r0, #59
     mov	r1, sl
     cmp	r1, #0
@@ -335,7 +335,7 @@ F_0806EF38:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     ldrb	r1, [r6, #0]
-    bl	F_0801AAA4
+    bl	QueueHighlightCard
     ldrb	r2, [r4, #3]
     lsl	r0, r2, #31
     lsr	r0, r0, #31
@@ -346,7 +346,7 @@ F_0806EF38:
     ldrb	r4, [r4, #3]
     lsl	r0, r4, #31
     lsr	r0, r0, #31
-    bl	F_080615CC
+    bl	GainFromSolemnWishes
 .L_skip_14:
     ldr	r2, =MonsterRecord
     add	r2, #94

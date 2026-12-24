@@ -6,7 +6,6 @@
 const char *GetTokenName(u16);
 const char *GetTokenNameKana(u16);
 
-/* a Token's name for the bar at the bottom of the field */
 void DrawTokenNameInBar(u16 player, u16 token) {
     const u8 *name = GetTokenName(token);
     s32 length = StringLength(name);

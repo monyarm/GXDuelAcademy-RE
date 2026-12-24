@@ -73,7 +73,7 @@ F_080C395C:
     add	r0, sl
     movs	r1, #0
     movs	r2, #1
-    bl	F_080B64E8
+    bl	CopyCanvasRows
     add	r4, #1
     lsl	r4, r4, #16
     lsr	r4, r4, #11
@@ -84,7 +84,7 @@ F_080C395C:
     add	r0, sl
     movs	r1, #1
     movs	r2, #1
-    bl	F_080B64E8
+    bl	CopyCanvasRows
     movs	r0, #16
     movs	r1, #2
     bl	InitTextCanvas
@@ -101,7 +101,7 @@ F_080C395C:
     add	r0, r5, #0
     movs	r1, #0
     movs	r2, #1
-    bl	F_080B64E8
+    bl	CopyCanvasRows
     movs	r1, #128
     lsl	r1, r1, #1
     add	r4, r4, r1
@@ -110,7 +110,7 @@ F_080C395C:
     add	r0, r4, #0
     movs	r1, #1
     movs	r2, #1
-    bl	F_080B64E8
+    bl	CopyCanvasRows
     movs	r2, #1
     add	r8, r2
 .L_skip:
@@ -198,11 +198,11 @@ F_080C395C:
     ldr	r0, =OBJ_VRAM + 0x4800
     movs	r1, #0
     movs	r2, #1
-    bl	F_080B64E8
+    bl	CopyCanvasRows
     ldr	r0, =OBJ_VRAM + 0x4C00
     movs	r1, #1
     movs	r2, #1
-    bl	F_080B64E8
+    bl	CopyCanvasRows
     movs	r0, #8
     movs	r1, #2
     bl	InitTextCanvas
@@ -230,11 +230,11 @@ F_080C395C:
     ldr	r0, =OBJ_VRAM + 0x4A00
     movs	r1, #0
     movs	r2, #1
-    bl	F_080B64E8
+    bl	CopyCanvasRows
     ldr	r0, =OBJ_VRAM + 0x4E00
     movs	r1, #1
     movs	r2, #1
-    bl	F_080B64E8
+    bl	CopyCanvasRows
 .ifdef REGION_JP
     movs	r0, #2
     mov	r2, sl
@@ -290,11 +290,11 @@ F_080C395C:
     ldr	r0, =0x06015000
     movs	r1, #0
     movs	r2, #1
-    bl	F_080B64E8
+    bl	CopyCanvasRows
     ldr	r0, =0x06015400
     movs	r1, #1
     movs	r2, #1
-    bl	F_080B64E8
+    bl	CopyCanvasRows
     movs	r0, #8
     movs	r1, #2
     bl	InitTextCanvas
@@ -321,11 +321,11 @@ F_080C395C:
     ldr	r0, =0x06015200
     movs	r1, #0
     movs	r2, #1
-    bl	F_080B64E8
+    bl	CopyCanvasRows
     ldr	r0, =0x06015600
     movs	r1, #1
     movs	r2, #1
-    bl	F_080B64E8
+    bl	CopyCanvasRows
     movs	r0, #2
     mov	r1, sl
     ldrb	r1, [r1, #8]
@@ -361,11 +361,11 @@ F_080C395C:
     ldr	r0, =OBJ_VRAM + 0x5800
     movs	r1, #0
     movs	r2, #1
-    bl	F_080B64E8
+    bl	CopyCanvasRows
     ldr	r0, =OBJ_VRAM + 0x5C00
     movs	r1, #1
     movs	r2, #1
-    bl	F_080B64E8
+    bl	CopyCanvasRows
     movs	r0, #8
     movs	r1, #2
     bl	InitTextCanvas
@@ -409,11 +409,11 @@ F_080C395C:
     ldr	r0, =OBJ_VRAM + 0x5A00
     movs	r1, #0
     movs	r2, #1
-    bl	F_080B64E8
+    bl	CopyCanvasRows
     ldr	r0, =OBJ_VRAM + 0x5E00
     movs	r1, #1
     movs	r2, #1
-    bl	F_080B64E8
+    bl	CopyCanvasRows
     mov	r1, sl
     add	r1, #44
     movs	r0, #2

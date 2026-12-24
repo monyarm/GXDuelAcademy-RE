@@ -5,7 +5,7 @@
 u32 F_080A8194(struct ObjWindowPiece **sprites, u32 position, u32 size, u32 tile, u32);
 void MoveSprites(struct ObjWindowPiece **sprites, u32 count, u32 position);
 
-/* the exam's choices spread out from the screen's side to their places; returns 1 at the end */
+/* 1 at the end */
 s32 SpreadExamChoices(void) {
     struct Unk1DC *screen = SysState.unk_1DC;
     s32 done = 0;

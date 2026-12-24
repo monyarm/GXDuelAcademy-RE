@@ -3,6 +3,6 @@
 
 u32 ShowRoundNumber(u32 round);
 
-void F_0800B17C(void) {
+void RunRoundNumberScreen(void) {
     if (ShowRoundNumber(DuelState.screen_param + 1)) DuelState.screen_running = 0;
 }

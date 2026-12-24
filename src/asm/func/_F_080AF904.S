@@ -50,7 +50,7 @@ F_080AF904:
     bl	FastClearMemory
     movs	r0, #0
     movs	r1, #0
-    bl	F_080AF4E8
+    bl	SetListRowHBlank
     b	.L_skip_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -178,7 +178,7 @@ F_080AF904:
 .L_skip_11:
     ldr	r0, [sp, #0]
 .L_loop_2:
-    bl	F_080DD924
+    bl	FindStatText
     ldr	r2, =card_stat_text
     lsl	r1, r0, #2
     add	r1, r1, r0
@@ -442,7 +442,7 @@ F_080AF904:
     add	r2, #1
     cmp	r2, #5
     ble	.L_loop_4
-    bl	F_080AF874
+    bl	MoveCardNameToBg
     movs	r2, #0
     ldr	r3, =CardListScreen + 0x800
     movs	r0, #192
@@ -497,7 +497,7 @@ F_080AF904:
     ldr	r0, [r1, #0]
     cmp	r0, #0
     bne	.L_skip_29
-    ldr	r0, =F_080AD820+1
+    ldr	r0, =CopyCardListMaps+1
     str	r0, [r1, #0]
 .L_skip_29:
     add	sp, #12

@@ -22,7 +22,7 @@ u16 CanTributeLeviaDragonDaedalus(u32 player);
 u16 CanTributeRedEyesBDragon(u32 player);
 u16 CanTributeMonkFighter(u32 player);
 
-/* whether a player can Special Summon a card by the rule in its own text */
+/* by the rule in the card's own text */
 s32 CanSpecialSummonFromHand(s32 player, s32 location) {
     u32 card = LOCATION_CARD(location).card;
 

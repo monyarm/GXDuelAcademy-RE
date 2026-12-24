@@ -63,7 +63,7 @@ EffectFiberJar:
     ldr	r0, =0x00003008
     orr	r1, r0
     add	r0, r4, #0
-    bl	F_080188AC
+    bl	ActionMoveCard
     ldrh	r1, [r7, #0]
     lsl	r0, r1, #23
     lsr	r0, r0, #24
@@ -110,7 +110,7 @@ EffectFiberJar:
     orr	r1, r0
     add	r0, r4, #0
     str	r2, [sp, #8]
-    bl	F_080188AC
+    bl	ActionMoveCard
     ldrh	r1, [r7, #0]
     lsl	r0, r1, #23
     lsr	r0, r0, #24
@@ -160,7 +160,7 @@ EffectFiberJar:
     add	r0, r4, #0
     str	r2, [sp, #8]
     str	r3, [sp, #12]
-    bl	F_080188AC
+    bl	ActionMoveCard
     ldrh	r1, [r7, #0]
     lsl	r0, r1, #23
     lsr	r0, r0, #24
@@ -190,7 +190,7 @@ EffectFiberJar:
     lsl	r0, r7, #23
     lsr	r0, r0, #24
     ldr	r1, =0x00003008
-    bl	F_080188AC
+    bl	ActionMoveCard
 .L_skip_13:
     movs	r0, #127
     b	.L_skip_14

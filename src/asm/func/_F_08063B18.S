@@ -97,7 +97,7 @@ F_08063B18:
     bne	.L_skip_3
     add	r0, r6, #0
     add	r1, r3, #0
-    bl	F_0801AAA4
+    bl	QueueHighlightCard
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -190,7 +190,7 @@ F_08063B18:
     beq	.L_skip_4
     add	r0, r6, #0
     add	r1, r4, #0
-    bl	F_0801AAA4
+    bl	QueueHighlightCard
     add	r0, r6, #0
     add	r1, r4, #0
     movs	r2, #0

@@ -26,7 +26,7 @@ F_08080868:
     str	r2, [sp, #0]
     movs	r2, #4
     movs	r3, #4
-    bl	F_080E3DA8
+    bl	CopyTilesToObjColumns
     lsl	r1, r4, #3
     add	r1, r1, r4
     lsl	r1, r1, #3

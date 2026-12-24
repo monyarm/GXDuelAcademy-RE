@@ -59,7 +59,7 @@ F_080BACC0:
     movs	r0, #127
     and	r0, r1
     movs	r1, #0
-    bl	F_080BA5FC
+    bl	LoadDuelistPortraitObj
     ldrh	r2, [r4, #2]
     lsl	r0, r2, #19
     lsr	r0, r0, #20

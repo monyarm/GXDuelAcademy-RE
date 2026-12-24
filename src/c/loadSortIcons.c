@@ -4,7 +4,7 @@
 #include "structs/CardListData.h"
 extern const u8 ui_deck_sort_icons[];
 
-/* loads the icons of the sort orders the list has, side by side */
+/* of the orders the list has, side by side */
 void LoadSortIcons(void) {
     u16 count = 0;
     s32 i;

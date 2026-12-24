@@ -52,8 +52,8 @@ struct DuelFieldState
     u8 unk_28;
     u8 unk_29;
     u8 unk_2A;
-    u8 unk_2B[2]; /* by player: the first card shown of a hand of more than 10 cards */
-    u8 text_row;  /* the row of tiles its first line is in, of 14 */
+    u8 first_hand_card[2]; /* shown, by player: of a hand of more than 10 cards */
+    u8 text_row;           /* the row of tiles its first line is in, of 14 */
     u16 unk_2E;
     u8 text_top; /* first line shown of a card's text (ShowCardText) */
     s8 text_scroll;

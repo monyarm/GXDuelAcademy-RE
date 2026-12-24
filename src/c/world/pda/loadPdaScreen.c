@@ -15,7 +15,6 @@ void LoadPdaIcons(void);
 void ShowPdaScreen(void);
 void F_080C4BDC(void);
 
-/* loads the PDA's screen */
 void LoadPdaScreen(void) {
     SysState.unk_174 = 1;
     SetTextCanvas(PdaTextBox);

@@ -47,7 +47,7 @@ F_080D1F54:
     orr	r1, r2
     strb	r1, [r0, #0]
 .L_skip:
-    bl	F_080D8898
+    bl	SlideShopWindow
     cmp	r0, #0
     beq	.L_skip_3
     ldr	r0, =ShopState
@@ -420,7 +420,7 @@ F_080D1F54:
     lsl	r0, r0, #10
     lsr	r0, r0, #19
     add	r1, r5, #0
-    bl	F_080D1AD4
+    bl	LoadSmallCardObj
     cmp	r4, #0
     bne	.L_skip_22
     movs	r0, #32
@@ -589,7 +589,7 @@ F_080D1F54:
     add	r0, r4, r2
     ldrh	r2, [r0, #0]
     movs	r0, #14
-    bl	F_080D1B98
+    bl	DrawOpenedPackCard
     b	.L_skip_9
     .ltorg
 .L_case_6:

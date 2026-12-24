@@ -64,7 +64,7 @@ struct SysState
     struct ObjAffine *obj_affine; /* the OAM copy, seen as its affine parameters */
     struct LinkQueue *link_queue;
     struct EventQueue *unk_1C4;
-    struct Dialogue *dialogue; /* F_080BB860 and F_080BB890 find its background's tiles and map */
+    struct Dialogue *dialogue; /* GetDialogueTiles and GetDialogueMap find its background's tiles and map */
     struct LayerManager *layers;
     struct TextBox *text_box; /* the one shown, or NULL */
     u32 unk_1D4;

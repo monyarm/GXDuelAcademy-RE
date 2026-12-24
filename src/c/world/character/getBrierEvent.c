@@ -9,7 +9,6 @@ u16 GetFlag(u32);
 s32 Mod(s32, s32);
 s32 Random(void);
 
-/* the event of talking to Brier, 0 for none */
 u32 GetBrierEvent(s32 room) {
     u32 event = 0;
 

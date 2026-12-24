@@ -26,7 +26,7 @@ s32 FusionRecordIndex(s32 location) {
 }
 
 /* not called; four cut cards, likely the Fusion substitutes */
-s32 F_0804FBDC(u16 id) {
+s32 IsFusionSubstitute(u16 id) {
     switch (id) {
         case CARD_ORD_4115:
         case CARD_ORD_4264:

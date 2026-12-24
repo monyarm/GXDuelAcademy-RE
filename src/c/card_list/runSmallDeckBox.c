@@ -4,7 +4,7 @@
 #include "structs/TrunkScreen.h"
 
 void F_080C14DC(void);
-void F_080C16EC(u16 frame);
+void RaiseTrunkBox(u16 frame);
 
 /* the box that says the deck has under 40 cards: it opens, waits for A or B and closes; 1 when closed */
 s32 RunSmallDeckBox(void) {
@@ -16,15 +16,15 @@ s32 RunSmallDeckBox(void) {
             break;
         case 1:
             if (++CardListScreen.unk_1902 > 7) TrunkScreen.box_step = 2;
-            F_080C16EC(CardListScreen.unk_1902);
+            RaiseTrunkBox(CardListScreen.unk_1902);
             break;
         case 2:
             if (SysState.keys_pressed & (KEY_A | KEY_B)) TrunkScreen.box_step = 3;
-            F_080C16EC(CardListScreen.unk_1902);
+            RaiseTrunkBox(CardListScreen.unk_1902);
             break;
         case 3:
             if (--CardListScreen.unk_1902 == 0) TrunkScreen.box_step = 4;
-            F_080C16EC(CardListScreen.unk_1902);
+            RaiseTrunkBox(CardListScreen.unk_1902);
             break;
         case 4:
             TrunkScreen.box_step = 0;

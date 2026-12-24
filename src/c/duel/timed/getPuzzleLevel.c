@@ -2,7 +2,6 @@
 
 extern u16 lesson_chapter_start[];
 
-/* the level a puzzle belongs to */
 u32 GetPuzzleLevel(u16 puzzle) {
     s32 level;
 

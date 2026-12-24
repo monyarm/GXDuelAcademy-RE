@@ -20,7 +20,7 @@ void ActionChangeLifePoints(u16 gain) {
                 else Duelist[player].life_points = 0;
                 F_0801F3B4(OPPONENT(player), amount);
             }
-            F_08009EC0();
+            DrawBothLifePoints();
         default:
             ActionQueue.running = 0;
             break;

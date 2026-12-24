@@ -16,7 +16,7 @@ u16 RunMessage(void) {
     u16 step = RoomMessage.step;
     switch (step) {
         case 0:
-            F_0809DB58(RoomMessage.text, RoomMessage.size);
+            DrawTextInBox(RoomMessage.text, RoomMessage.size);
             RoomMessage.timer = 30;
             RoomMessage.step++;
             break;

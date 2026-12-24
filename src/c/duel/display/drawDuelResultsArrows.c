@@ -3,7 +3,7 @@
 #include "game/objanime.h"
 #include "structs/DuelEndScreen.h"
 
-/* draws the arrows beside the results of a duel if they do not fit the window */
+/* only if the results do not fit the window */
 void DrawDuelResultsArrows(void) {
     s32 height = DuelEndScreen.height;
 

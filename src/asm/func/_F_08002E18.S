@@ -88,7 +88,7 @@ F_08002E18:
     b	.L_skip_6
 .L_skip_5:
     add	r0, r5, #0
-    bl	F_08002DAC
+    bl	DrawCardDetailStatTexts
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_7
@@ -170,12 +170,12 @@ F_08002E18:
 .L_skip_8:
     mov	r0, r9
     mov	r1, sl
-    bl	F_08002C4C
+    bl	DrawCardDetailStats
     b	.L_skip_4
 .L_skip_6:
     mov	r0, r9
     mov	r1, sl
-    bl	F_08002C4C
+    bl	DrawCardDetailStats
 .L_skip_4:
     add	sp, #68
     pop	{r3, r4, r5}

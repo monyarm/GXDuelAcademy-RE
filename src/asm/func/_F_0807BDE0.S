@@ -7,7 +7,7 @@ F_0807BDE0:
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #28
-    bl	F_08008CF4
+    bl	GetCursorPlace
     lsl	r5, r0, #16
     lsr	r0, r5, #16
     add	r4, r0, #0

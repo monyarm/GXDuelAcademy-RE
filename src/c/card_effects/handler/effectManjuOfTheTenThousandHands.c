@@ -19,7 +19,7 @@ s32 EffectManjuOfTheTenThousandHands(struct CardEffectArgs *args) {
                 return 100;
             }
             if (args->player == 1) {
-                if (F_08072ECC(LOCATION_CARD(args->location).card, 0)) return 126;
+                if (PickListCardForAi(LOCATION_CARD(args->location).card, 0)) return 126;
                 return 0;
             }
             AskYesOrNoQuestion(str_will_you_add_1_ritual_monster_card_or_ri);

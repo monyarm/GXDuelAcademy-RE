@@ -256,7 +256,7 @@ F_080BFB2C:
     str	r0, [r5, #0]
     lsl	r0, r0, #12
     lsr	r0, r0, #24
-    bl	F_080C13CC
+    bl	CopyPdaMap
     movs	r0, #2
     bl	F_080B8B58
     add	r0, r6, #0
@@ -306,7 +306,7 @@ F_080BFB2C:
     str	r0, [r5, #0]
     lsl	r0, r0, #12
     lsr	r0, r0, #24
-    bl	F_080C13CC
+    bl	CopyPdaMap
     movs	r0, #3
     bl	F_080B8B58
     ldr	r1, =CardListScreen
@@ -587,7 +587,7 @@ F_080BFB2C:
     ldrh	r5, [r5, #0]
     lsl	r0, r5, #20
     lsr	r0, r0, #20
-    bl	F_080C1654
+    bl	DrawCopiesOfRow
     add	r0, r4, #0
     bl	CardDisplayRenderer
     movs	r0, #0

@@ -19,9 +19,9 @@ s32 SelectTargetFieldMonster(struct CardEffectArgs *args) {
                     u32 location = DUEL_FIELD->select.field[player][i];
                     if (location != LOCATION_NONE && CallCanTarget(args, location)) {
                         if (args->player) {
-                            s32 pick = F_08072D44(args, 1, args->location);
+                            s32 pick = PickMonsterToDestroyForAi(args, 1, args->location);
                             if (pick != LOCATION_NONE && SelectEffectTarget(args, pick)) return 1;
-                            pick = F_08072D44(args, 0, args->location);
+                            pick = PickMonsterToDestroyForAi(args, 0, args->location);
                             if (pick != LOCATION_NONE && SelectEffectTarget(args, pick)) return 1;
                             SelectEffectTarget(args, location);
                             return 1;

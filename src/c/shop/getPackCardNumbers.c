@@ -4,7 +4,7 @@
 
 u16 CardIdToNumber(u16 id);
 
-/* the card numbers of all cards that can be in a pack; returns how many */
+/* returns how many */
 u16 GetPackCardNumbers(u16 pack, u16 *numbers) {
     u16 count = 0;
     const struct PackHeader *header;

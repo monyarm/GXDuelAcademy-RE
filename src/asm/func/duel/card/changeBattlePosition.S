@@ -60,7 +60,7 @@ ChangeBattlePosition:
     blt	.L_skip_5
     add	r0, r7, #0
     add	r1, r5, #0
-    bl	F_0801AB34
+    bl	QueueShowDeckTopCard
     b	.L_skip_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -136,7 +136,7 @@ ChangeBattlePosition:
 .L_skip_9:
     add	r0, r7, #0
     add	r1, r5, #0
-    bl	F_08031070
+    bl	CanActivateOutsideChain
     cmp	r0, #0
     beq	.L_skip_10
     ldr	r1, [r4, #48]
@@ -214,7 +214,7 @@ ChangeBattlePosition:
     bge	.L_skip_10
     add	r0, r7, #0
     add	r1, r5, #0
-    bl	F_08031070
+    bl	CanActivateOutsideChain
     cmp	r0, #0
     beq	.L_skip_10
     add	r0, r5, #0

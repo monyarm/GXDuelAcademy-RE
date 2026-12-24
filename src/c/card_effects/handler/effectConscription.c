@@ -11,7 +11,7 @@ s32 EffectConscription(struct CardEffectArgs *args, u32 target) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:
                 if (!ConditionConscription(args, target)) return 0;
-                F_0801AA84(args->player, card);
+                QueueShowSummonFromHand(args->player, card);
                 return EFFECT_HANDLER_STEP_127;
             case EFFECT_HANDLER_STEP_127:
                 if (CanBeNormalSummoned(card)) {

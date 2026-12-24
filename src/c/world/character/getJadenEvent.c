@@ -7,7 +7,6 @@
 
 u32 GetDuelStatByType(u32 character, u32 stat);
 
-/* the event of talking to Jaden */
 u32 GetJadenEvent(u32 room) {
     u32 event = 0;
 

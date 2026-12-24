@@ -16,7 +16,6 @@ void F_080A7D64(void *);
 void F_080A17A8(void);
 void F_080BD690(s32 index, s32, u32);
 
-/* sets the room screen's backgrounds up */
 void SetUpRoomBackgrounds(void) {
     u32 i;
 

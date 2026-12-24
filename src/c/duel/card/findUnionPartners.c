@@ -11,7 +11,7 @@ struct UnionPartners
 };
 extern const struct UnionPartners union_partners[];
 
-/* the index of a card's entry, -1 without one */
+/* -1 without one */
 s32 FindUnionPartners(s32 location) {
     u32 i;
 

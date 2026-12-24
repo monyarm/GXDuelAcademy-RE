@@ -7,7 +7,7 @@
 s32 Random(void);
 void BanishCard(u32 player, u32 location, u32);
 
-/* banishes `count` random cards of a hand, one every 10 frames; 1 at the end */
+/* one every 10 frames; 1 at the end */
 s32 BanishRandomHandCards(u32 player, u32 unused, u32 count) {
     s32 at;
     u8 step;

@@ -6,7 +6,7 @@ DrawQuestion:
     push	{r7}
     sub	sp, #4
     movs	r7, #1
-    bl	F_08094FB0
+    bl	InitMessageCanvas
     ldr	r4, =PromptState
     ldrb	r0, [r4, #1]
     cmp	r0, #0
@@ -166,7 +166,7 @@ DrawQuestion:
     str	r2, [sp, #0]
     movs	r2, #2
     movs	r3, #2
-    bl	F_080E3DA8
+    bl	CopyTilesToObjColumns
     b	.L_skip_5
     .ltorg
 .L_skip_4:
@@ -178,7 +178,7 @@ DrawQuestion:
     str	r2, [sp, #0]
     movs	r2, #2
     movs	r3, #2
-    bl	F_080E3DA8
+    bl	CopyTilesToObjColumns
 .L_skip_5:
     ldr	r0, =OBJ_VRAM + 0x880
     ldr	r1, =ui_duel_cursor + 0x200
@@ -186,7 +186,7 @@ DrawQuestion:
     str	r2, [sp, #0]
     movs	r2, #2
     movs	r3, #2
-    bl	F_080E3DA8
+    bl	CopyTilesToObjColumns
     b	.L_case_8
     .ltorg
 .L_case_6:

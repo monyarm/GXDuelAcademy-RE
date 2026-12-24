@@ -3,7 +3,6 @@
 #include "structs/AttackPlan.h"
 #include "structs/Duelist.h"
 
-/* whether an attack is better than the best one found so far */
 s32 IsBetterAttack(struct AttackPlan *best, struct AttackPlan *plan) {
     switch (plan->result) {
         case ATTACK_DESTROYS_NONE:

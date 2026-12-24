@@ -16,7 +16,7 @@ s32 ConditionAbsorb(struct CardEffectArgs *args) {
         if (kind == 6 && LOCATION_SLOT(LOCATION_CARD(location).zone) == ZONE_SPELL_TRAP) found = 1;
     }
     if (found) return 0;
-    if (F_08011120(args->player) == -1) return 0;
+    if (FindEmptySpellTrapZone(args->player) == -1) return 0;
     return (u16)TestCardFlag(LOCATION_PLAYER(args->location), LOCATION_SLOT(args->location),
                              CARD_FLAG_ONCE_PER_TURN_EFFECT);
 }

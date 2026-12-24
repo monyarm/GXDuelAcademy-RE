@@ -7,7 +7,7 @@
 #include "game/text.h"
 
 void F_08088D08(void);
-void F_080AD820(void);
+void CopyCardListMaps(void);
 void F_080E2048(char *dst, const char *template, u32 number, u32 a3, u32 a4);
 
 #define CARDS_LEFT                                                     \
@@ -58,5 +58,5 @@ void DrawChoicesLeft(void) {
     map += 25;
     tile += 22;
     for (i = 0; i <= 6; i++) *map++ = tile++;
-    if (SysState.vblank_callback == NULL) SysState.vblank_callback = F_080AD820;
+    if (SysState.vblank_callback == NULL) SysState.vblank_callback = CopyCardListMaps;
 }

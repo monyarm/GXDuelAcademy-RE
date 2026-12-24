@@ -1465,7 +1465,7 @@ FormatTextProcessor:
     bcs	.L_skip_20
     b	.L_skip_19
 .L_skip_20:
-    bl	F_080BB860
+    bl	GetDialogueTiles
     add	r5, r0, #0
 .ifdef REGION_JP
     mov	r2, r8
@@ -1500,7 +1500,7 @@ FormatTextProcessor:
     neg	r4, r0
     orr	r4, r0
     lsr	r4, r4, #31
-    bl	F_080BB860
+    bl	GetDialogueTiles
     add	r1, r0, #0
 .ifdef REGION_JP
     mov	r6, r8

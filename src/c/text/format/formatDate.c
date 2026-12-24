@@ -11,7 +11,7 @@ void StrCat(char *dst, const char *src);
 void ReplaceIntegerInTemplate(char *dst, const char *template, s32 number);
 void DaysToYearMonthDay(u32 days, s32 *year, s32 *month, s32 *day);
 
-/* writes a day's date, with its weekday when wanted */
+/* with its weekday when wanted */
 void FormatDate(u16 days, char *out, u16 with_weekday) {
     s32 year, month, day;
     u16 week_day = days % 7u;

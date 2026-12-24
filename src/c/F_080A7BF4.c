@@ -12,7 +12,7 @@ s32 F_080A7BF4(void) {
             v1 = F_080A6B24();
             break;
         case 1:
-            v1 = F_080A6B70();
+            v1 = GetPercentRoundedUp();
             break;
         default:
             v1 = 0;

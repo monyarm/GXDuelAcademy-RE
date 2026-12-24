@@ -220,7 +220,7 @@ F_080D2E50:
     bl	PlaySfx
     cmp	r4, #0
     bne	.L_skip_11
-    bl	F_080D2AF0
+    bl	StartOpenedCardList
     movs	r0, #1
     b	.L_return
     .ltorg

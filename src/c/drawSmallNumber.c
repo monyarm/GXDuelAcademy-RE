@@ -1,7 +1,7 @@
 #include "global.h"
 #include "game/gfx.h"
 
-/* draws a number with small digits, from x to the left; three digits use narrower ones */
+/* from x to the left; three digits use narrower ones */
 void DrawSmallNumber(u16 x, u16 y, u16 number) {
     s32 narrow = 0;
 

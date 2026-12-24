@@ -10,16 +10,16 @@ the hook once with `make hooks`).
 
 <!-- coverage:start -->
 ```text
-Literals       : 15901/21292 (74.681%) named in function pools/tables
-  addresses    : 12686/12692 (99.953%) named
-  placeholders : 849 of the named are UnkRam_/unk_ names awaiting review
-Functions in C : 2859/3786 (75.515%)
-Bytes in C     : 423068/990528 (42.711%) of the Thumb code
+Literals       : 15899/21290 (74.678%) named in function pools/tables
+  addresses    : 12684/12690 (99.953%) named
+  placeholders : 809 of the named are UnkRam_/unk_ names awaiting review
+Functions in C : 2860/3786 (75.541%)
+Bytes in C     : 423136/990528 (42.718%) of the Thumb code
 C literals     : 12 raw address constants in 11 src/c files (want a gba.h name or a symbol)
-Function names : 2188/3815 (57.353%) named, rest F_<ADDR>
+Function names : 2577/3815 (67.549%) named, rest F_<ADDR>
 RAM names      : 83/150 (55.333%) named, rest UnkRam_<ADDR>
-Struct fields  : 833/2030 (41.034%) named, rest unk_<off>
-C arguments    : 2485/3088 (80.473%) named, rest a<N>/arg<N>
+Struct fields  : 868/2030 (42.759%) named, rest unk_<off>
+C arguments    : 2502/3088 (81.023%) named, rest a<N>/arg<N>
 C locals       : 3555/3841 (92.554%) named, rest v<N>/p<N>/temp_/var_
 ```
 <!-- coverage:end -->

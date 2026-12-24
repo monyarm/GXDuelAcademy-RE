@@ -2,7 +2,7 @@
 #include "packs.h"
 #include "structs/ShopState.h"
 
-/* the next pack after this one that is in the basket, PACK_COUNT for none */
+/* PACK_COUNT for none */
 u32 GetNextPackInBasket(u16 pack) {
     s32 i;
 

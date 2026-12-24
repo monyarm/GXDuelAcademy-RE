@@ -111,7 +111,7 @@ EffectTheFirstSarcophagus:
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     add	r0, r4, #0
-    bl	F_0801112C
+    bl	HasZoneForSpellTrap
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_6
@@ -219,7 +219,7 @@ EffectTheFirstSarcophagus:
     ldrb	r1, [r6, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    bl	F_08011120
+    bl	FindEmptySpellTrapZone
     ldrb	r2, [r6, #0]
     lsl	r1, r2, #31
     movs	r7, #1
@@ -235,7 +235,7 @@ EffectTheFirstSarcophagus:
     movs	r0, #8
     orr	r1, r0
     add	r0, r4, #0
-    bl	F_080188AC
+    bl	ActionMoveCard
     ldr	r4, =Duelist
     ldr	r2, [r5, #36]
     lsl	r2, r2, #13

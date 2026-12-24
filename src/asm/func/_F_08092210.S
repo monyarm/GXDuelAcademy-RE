@@ -472,7 +472,7 @@ F_08092210:
     movs	r3, #128
     lsl	r3, r3, #6
     mov	r0, r9
-    bl	F_080E347C
+    bl	AddFlippedOamEntry
 .L_skip_26:
     add	sp, #56
     pop	{r3, r4, r5}

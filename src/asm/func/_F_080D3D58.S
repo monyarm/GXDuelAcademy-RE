@@ -24,7 +24,7 @@ F_080D3D58:
     .word .L_case_4
     .word .L_case_5
 .L_case:
-    bl	F_080D3C80
+    bl	InitOpenedCardMenu
     ldr	r1, =CardListScreen
     ldr	r3, =CardListScreen_unk_1902
     add	r2, r1, r3
@@ -95,7 +95,7 @@ F_080D3D58:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_5
-    bl	F_080B2254
+    bl	GetNextShownMenuEntry
     ldr	r2, =CardListScreen
     movs	r3, #193
     lsl	r3, r3, #5

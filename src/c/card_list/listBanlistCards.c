@@ -13,7 +13,7 @@ u16 CardIdToNumber(u16 id);
 u16 CountCardInMainDeck(u32 deck, u32 card);
 u16 CountCardInSideDeck(u32 deck, u32 card);
 
-/* lists the cards of the banlist in use, sorted by how many copies it allows */
+/* of the banlist in use, sorted by how many copies it allows */
 void ListBanlistCards(void) {
     struct CardListHalf *list = &CardListData.unk_0[0];
     u16 count = 0;

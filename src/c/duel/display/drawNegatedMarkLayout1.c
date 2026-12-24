@@ -5,15 +5,14 @@
 #include "structs/Duelist.h"
 
 extern const u8 sprites_field_hands_a[];
-u32 F_08008CF4(void); /* the cursor's place */
+u32 GetCursorPlace(void);
 u32 GetCardAtPlace(u16 place);
 u32 GetFieldCursorPosition(u16 cursor);
 u16 TestCardFlagAt(u32 location, u32 flag);
-void F_080E3DA8(void *dst, const void *tiles, u16 width, u16 height, u16 stride);
+void CopyTilesToObjColumns(void *dst, const void *tiles, u16 width, u16 height, u16 stride);
 
-/* draws the "no" sign over the card under the cursor if it is negated */
 void DrawNegatedMarkLayout1(void) {
-    u16 place = F_08008CF4();
+    u16 place = GetCursorPlace();
     s32 location = GetCardAtPlace(place);
 
     if ((place & 127) > 10u) return;
@@ -23,7 +22,7 @@ void DrawNegatedMarkLayout1(void) {
         u32 position;
         u16 x, y;
 
-        F_080E3DA8((u8 *)&OBJ_VRAM + 0x43C0, sprites_field_hands_a + 0x800, 2, 4, 16);
+        CopyTilesToObjColumns((u8 *)&OBJ_VRAM + 0x43C0, sprites_field_hands_a + 0x800, 2, 4, 16);
         position = GetFieldCursorPosition(DuelFieldState.unk_28 | DuelFieldState.unk_29 << 8);
         x = position;
         y = position >> 16;

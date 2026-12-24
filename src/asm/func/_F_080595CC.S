@@ -56,7 +56,7 @@ F_080595CC:
     b	.L_skip_7
 .L_skip_4:
     ldr	r3, =Duelist
-    ldr	r7, =EffectContext_unk_78C
+    ldr	r7, =EffectContext_respond_to
     add	r0, r5, r7
     ldrh	r0, [r0, #0]
     lsl	r2, r0, #23
@@ -581,7 +581,7 @@ F_080595CC:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     ldrb	r1, [r5, #0]
-    bl	F_0801AAA4
+    bl	QueueHighlightCard
     ldrb	r6, [r6, #0]
     lsl	r0, r6, #31
     lsr	r0, r0, #31
@@ -616,7 +616,7 @@ F_080595CC:
     lsl	r0, r2, #31
     lsr	r0, r0, #31
     ldrb	r1, [r5, #0]
-    bl	F_0801AAA4
+    bl	QueueHighlightCard
     ldrb	r6, [r6, #0]
     lsl	r0, r6, #31
     lsr	r0, r0, #31

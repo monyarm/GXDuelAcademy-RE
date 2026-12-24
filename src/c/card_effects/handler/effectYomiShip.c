@@ -6,12 +6,12 @@
 s32 EffectYomiShip(struct CardEffectArgs *args) {
     if (!args->negated) {
         CleanupCardActions();
-        if (LOCATION_SLOT(LOCATION_CARD(args->unk_4).zone) == ZONE_MONSTER)
-            SendCardToGraveyard(args->unk_4,
+        if (LOCATION_SLOT(LOCATION_CARD(args->event_value).zone) == ZONE_MONSTER)
+            SendCardToGraveyard(args->event_value,
                                 CARD_MOVE_BY(args->player) | CARD_MOVE_DESTROYED | CARD_DESTINATION_GRAVEYARD,
                                 args->location);
-        if (LOCATION_SLOT(LOCATION_CARD(args->unk_6).zone) == ZONE_MONSTER)
-            SendCardToGraveyard(args->unk_6,
+        if (LOCATION_SLOT(LOCATION_CARD(args->event_value_2).zone) == ZONE_MONSTER)
+            SendCardToGraveyard(args->event_value_2,
                                 CARD_MOVE_BY(args->player) | CARD_MOVE_DESTROYED | CARD_DESTINATION_GRAVEYARD,
                                 args->location);
         ProcessCardActions();

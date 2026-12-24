@@ -154,7 +154,7 @@ F_080017E8:
     bl	ObjAnimeSetAnim
     movs	r0, #1
     strh	r0, [r7, #12]
-    bl	F_08001D7C
+    bl	GetRandomBlinkTime
     strh	r0, [r7, #10]
     add	r1, r7, #0
     add	r1, #170

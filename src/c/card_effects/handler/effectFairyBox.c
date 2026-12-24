@@ -4,7 +4,7 @@
 #include "structs/EffectContext.h"
 
 s32 EffectFairyBox(struct CardEffectArgs *args) {
-    u8 attacker = args->unk_4;
+    u8 attacker = args->event_value;
     if (args->negated) return 0;
     if (attacker == LOCATION_NONE) return 0;
     if (LOCATION_SLOT(LOCATION_CARD(attacker).zone) != ZONE_MONSTER) return 0;
@@ -16,7 +16,7 @@ s32 EffectFairyBox(struct CardEffectArgs *args) {
                 return EFFECT_HANDLER_STEP_127;
             case EFFECT_HANDLER_STEP_127:
                 if (DUEL_FIELD->select.unk_46)
-                    QueueActionParam(PLAYER_ACTION(args->player, ACTION_UNK_101), args->unk_4);
+                    QueueActionParam(PLAYER_ACTION(args->player, ACTION_UNK_101), args->event_value);
                 return EFFECT_HANDLER_STEP_10;
         }
     }

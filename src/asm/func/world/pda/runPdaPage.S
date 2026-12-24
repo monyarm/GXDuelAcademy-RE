@@ -76,7 +76,7 @@ RunPdaPage:
     and	r0, r3
     strb	r0, [r4, #0]
 .L_skip_6:
-    bl	F_080C50C8
+    bl	PulsePdaCursor
     bl	DrawPdaMenu
     cmp	r0, #0
     bne	.L_skip_7

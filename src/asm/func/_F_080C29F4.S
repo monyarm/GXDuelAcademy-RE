@@ -189,7 +189,7 @@ F_080C29F4:
     add	r0, r0, r6
     mov	r1, sl
     add	r2, r7, #0
-    bl	F_080C2940
+    bl	LoadDuelistIcon
     add	r5, #4
     lsl	r5, r5, #16
     lsr	r5, r5, #11
@@ -201,7 +201,7 @@ F_080C29F4:
     add	r1, #1
     add	r0, r4, #0
     add	r2, r7, #0
-    bl	F_080C2940
+    bl	LoadDuelistIcon
     movs	r3, #1
     add	r9, r3
     mov	r4, r9

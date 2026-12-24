@@ -24,7 +24,7 @@ F_080C23E4:
     add	r1, sp, #8
     add	r2, r4, #0
     add	r3, r6, #0
-    bl	F_080C23A0
+    bl	GetPdaMail
     ldr	r0, =PdaScreen
     mov	r8, r0
     ldrh	r0, [r0, #18]

@@ -191,7 +191,7 @@ F_0806B8A0:
     add	r1, r1, r2
     ldrh	r1, [r1, #0]
     movs	r2, #1
-    bl	F_08019598
+    bl	DiscardCard
     b	.L_skip_8
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

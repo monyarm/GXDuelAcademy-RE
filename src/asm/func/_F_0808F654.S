@@ -239,7 +239,7 @@ F_0808F654:
     add	r0, r6, #0
     add	r2, r4, #0
     movs	r3, #15
-    bl	F_0808F3B0
+    bl	DrawTileSquare
     add	r0, r7, #0
     bl	DrawOriginalStats
     mov	r0, r9
@@ -250,7 +250,7 @@ F_0808F654:
     mov	r1, r8
     add	r2, r4, #0
     movs	r3, #15
-    bl	F_0808F3B0
+    bl	DrawTileSquare
     movs	r4, #0
     cmp	r4, sl
     bge	.L_skip_18
@@ -271,7 +271,7 @@ F_0808F654:
     lsl	r1, r1, #1
     ldr	r2, =icon_attribute_small_trap
     movs	r3, #15
-    bl	F_0808F3B0
+    bl	DrawTileSquare
     mov	r0, r8
     cmp	r0, #0
     beq	.L_skip_18
@@ -288,7 +288,7 @@ F_0808F654:
     lsl	r1, r1, #1
     ldr	r2, =icon_attribute_small_spell
     movs	r3, #15
-    bl	F_0808F3B0
+    bl	DrawTileSquare
     mov	r1, r8
     cmp	r1, #0
     beq	.L_skip_18

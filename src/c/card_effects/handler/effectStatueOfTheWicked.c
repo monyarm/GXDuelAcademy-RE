@@ -9,7 +9,7 @@ s32 EffectStatueOfTheWicked(struct CardEffectArgs *args, u32 a1) {
         if (ConditionCanActivate(args, a1) != 0) {
             if (CountEmptyFieldSlots(args->player) != 0 &&
                 (args->sub_event == 4 && args->event == CARD_EFFECT_EVENT_SENT_TO_GRAVEYARD))
-                F_0806CB30(args->player, args->player, 6);
+                SummonToken(args->player, args->player, 6);
         }
     }
     return 0;

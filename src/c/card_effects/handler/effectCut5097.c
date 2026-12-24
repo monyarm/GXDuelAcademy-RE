@@ -6,13 +6,13 @@
 #include "structs/EffectContext.h"
 
 u16 CardIdToNumber(u16 id);
-u16 F_0801112C(u32 player, u32 card);
+u16 HasZoneForSpellTrap(u32 player, u32 card);
 s32 EffectCut5097(struct CardEffectArgs *args) {
     char text[128];
     s32 player, i;
     switch (EffectContext.handler_step) {
         case EFFECT_HANDLER_STEP_START:
-            if (F_0801112C(args->player, (u16)CardIdToNumber(CARD_ORD_5098))) {
+            if (HasZoneForSpellTrap(args->player, (u16)CardIdToNumber(CARD_ORD_5098))) {
                 for (player = 0; player <= 1; player++) {
                     for (i = 0; i <= 4; i++) {
                         if (GetMonsterCardNumber(player, i) && IsMonsterFaceUp(player, i))
@@ -28,7 +28,7 @@ s32 EffectCut5097(struct CardEffectArgs *args) {
             return EFFECT_HANDLER_STEP_126;
         case EFFECT_HANDLER_STEP_126:
             if (PickFieldLocation(PICK_BOTH(PICK_FACE_UP_MONSTER))) {
-                F_08011120(args->player);
+                FindEmptySpellTrapZone(args->player);
                 return EFFECT_HANDLER_STEP_125;
             }
             return EFFECT_HANDLER_STEP_126;

@@ -3,7 +3,7 @@
 #include "game/objanime.h"
 #include "structs/TimedDuelScreen.h"
 
-/* draws how many timed duels of a tier are won, with " / 20" after it */
+/* with " / 20" after it */
 void DrawTimedDuelsWon(u16 x, u16 y, u16 tier) {
     u16 won = TIMED_DUEL_SELECT->won[tier];
 

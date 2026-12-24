@@ -2,7 +2,7 @@
 #include "structs/LinkQueue.h"
 #include "structs/SysState.h"
 
-/* whether the packet that starts at a record of the queue has come in completely: its last record follows */
+/* the packet that starts at a record of the queue: its last record follows */
 u32 IsLinkPacketComplete(s32 first) {
     u32 size = (u8)SysState.link_queue->records[first][0] + 6;
     u16 last = (u8)size | 0xB000;

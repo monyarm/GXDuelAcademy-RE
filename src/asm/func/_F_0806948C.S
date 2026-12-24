@@ -214,7 +214,7 @@ F_0806948C:
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     add	r0, r7, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     movs	r0, #59
     cmp	r7, #0
     beq	.L_skip_24
@@ -273,7 +273,7 @@ F_0806948C:
     add	r1, r5, #0
     movs	r2, #1
     movs	r3, #4
-    bl	F_0801231C
+    bl	CountLinkedCardsNamed
     cmp	r0, #0
     beq	.L_skip_17
     movs	r2, #1
@@ -312,7 +312,7 @@ F_0806948C:
     add	r0, sp, #12
     ldrb	r1, [r0, #0]
     add	r0, r7, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
 .L_skip_25:
     add	r0, r4, #0
     movs	r1, #1
@@ -383,7 +383,7 @@ F_0806948C:
     ldrh	r1, [r6, #2]
     lsl	r0, r1, #19
     lsr	r0, r0, #24
-    bl	F_08015B80
+    bl	GetLinkedSpellTrap
     add	r5, r0, #0
     cmp	r5, #255
     beq	.L_skip_28
@@ -460,7 +460,7 @@ F_0806948C:
     and	r2, r3
     lsl	r2, r2, #2
     orr	r1, r2
-    bl	F_080188AC
+    bl	ActionMoveCard
     b	.L_skip_28
     .ltorg
 .L_skip_29:
@@ -562,7 +562,7 @@ F_0806948C:
     and	r2, r3
     lsl	r2, r2, #2
     orr	r1, r2
-    bl	F_080188AC
+    bl	ActionMoveCard
 .L_skip_30:
     movs	r0, #64
     ldr	r1, [sp, #16]
@@ -752,7 +752,7 @@ F_0806948C:
     lsl	r1, r2, #19
     lsr	r1, r1, #24
     add	r0, r7, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     movs	r0, #60
     cmp	r7, #0
     beq	.L_skip_45
@@ -776,7 +776,7 @@ F_0806948C:
     add	r1, r6, #0
     movs	r2, #1
     movs	r3, #4
-    bl	F_0801231C
+    bl	CountLinkedCardsNamed
     cmp	r0, #0
     beq	.L_skip_41
     mov	r0, r9
@@ -813,7 +813,7 @@ F_0806948C:
     beq	.L_skip_46
     add	r1, r0, #0
     add	r0, r5, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
 .L_skip_46:
     add	r0, r7, #0
     movs	r1, #1
@@ -923,7 +923,7 @@ F_0806948C:
     ldr	r0, [r3, #0]
     lsl	r0, r0, #11
     lsr	r0, r0, #24
-    bl	F_08015B80
+    bl	GetLinkedSpellTrap
     add	r5, r0, #0
     cmp	r5, #255
     bne	.L_skip_56
@@ -1037,7 +1037,7 @@ F_0806948C:
     and	r3, r2
     lsl	r3, r3, #2
     orr	r1, r3
-    bl	F_080188AC
+    bl	ActionMoveCard
     movs	r0, #98
     cmp	r7, #0
     beq	.L_skip_59

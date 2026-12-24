@@ -2,7 +2,7 @@
 .thumb
 F_08009DC8:
     push	{lr}
-    bl	F_08009D78
+    bl	GetGridCellLocation
     lsl	r0, r0, #24
     lsr	r2, r0, #24
     cmp	r2, #255
@@ -30,7 +30,7 @@ F_08009DC8:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
     push	{lr}
-    bl	F_08009D78
+    bl	GetGridCellLocation
     lsl	r0, r0, #24
     lsr	r2, r0, #24
     cmp	r2, #255
@@ -58,7 +58,7 @@ F_08009DC8:
     bx	r1
     .ltorg
     push	{lr}
-    bl	F_08009D78
+    bl	GetGridCellLocation
     lsl	r0, r0, #24
     lsr	r2, r0, #24
     cmp	r2, #255

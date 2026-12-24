@@ -63,7 +63,7 @@ F_080D53B8:
     movs	r3, #128
     lsl	r3, r3, #5
     movs	r1, #0
-    bl	F_080E347C
+    bl	AddFlippedOamEntry
 .L_return:
     pop	{r4, r5, r6, r7}
     pop	{r0}

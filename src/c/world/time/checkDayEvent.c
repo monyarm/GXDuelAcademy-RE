@@ -8,10 +8,9 @@
 u16 GetFlag(u32 flag);
 void ClearFlag(u32 flag);
 
-/* whether the event of a day starts on its own */
 s32 CheckDayEvent(u32 day) {
     s32 starts = 0;
-    u32 script = SaveData.days[day].script;
+    u32 script = SaveData.days[day].event;
 
     switch (script) {
         case 350:

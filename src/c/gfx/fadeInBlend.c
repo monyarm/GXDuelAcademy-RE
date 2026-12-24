@@ -2,7 +2,7 @@
 #include "structs/SysState.h"
 #include "game/fade.h"
 
-/* blends the first target back in; 1 once it is fully shown */
+/* 1 once it is fully shown */
 s32 FadeInBlend(s32 speed, u16 control) {
     if (SysState.fade > speed) SysState.fade -= speed;
     else SysState.fade = 0;

@@ -239,7 +239,7 @@ F_080ED890:
     add	r0, r4, #0
     movs	r1, #0
 .L_skip_10:
-    bl	F_080ECFA0
+    bl	LoadMapCharacterIcon
     add	r6, #28
     add	r4, #1
 .L_skip_11:
@@ -356,7 +356,7 @@ F_080ED890:
     bcc	.L_loop_4
 .L_skip_16:
     add	r0, r6, #0
-    bl	F_080ECCDC
+    bl	LoadLocationPicture
     ldr	r0, =MapScreen
     add	r0, #44
     movs	r2, #1
@@ -690,7 +690,7 @@ F_080ED890:
     add	r2, r2, r3
     cmp	r2, #1
     bls	.L_skip_32
-    bl	F_080ECCDC
+    bl	LoadLocationPicture
     add	r1, r4, #0
     add	r1, #44
     movs	r0, #1
@@ -1061,7 +1061,7 @@ F_080ED890:
     and	r0, r6
     cmp	r0, #0
     beq	.L_F_080EE230
-    bl	F_080ECE7C
+    bl	SlideInLocationPicture
 .L_skip_54:
     cmp	r0, #1
     bne	.L_F_080EE230
@@ -1081,7 +1081,7 @@ F_080ED890:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_55
-    bl	F_080ECE7C
+    bl	SlideInLocationPicture
     cmp	r0, #1
     bne	.L_F_080EE230
     movs	r0, #2

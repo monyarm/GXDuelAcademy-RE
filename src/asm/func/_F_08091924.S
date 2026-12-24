@@ -179,7 +179,7 @@ F_08091924:
     lsr	r2, r0, #16
     add	r0, r5, #0
     movs	r1, #128
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
 .L_skip_3:
     add	r7, #1
     cmp	r7, #1

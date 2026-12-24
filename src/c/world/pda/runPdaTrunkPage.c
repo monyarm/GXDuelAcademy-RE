@@ -7,9 +7,8 @@ s32 F_080C09B0(void);
 s32 F_080C0A30(void);
 s32 F_080C0A54(void);
 void LoadPdaScreen(void);
-s32 F_080C51C4(void);
+s32 FadeInPda(void);
 
-/* the PDA's trunk page */
 void RunPdaTrunkPage(void) {
     switch (PdaScreen.page_step) {
         case 0:
@@ -34,7 +33,7 @@ void RunPdaTrunkPage(void) {
             }
             break;
         case 7:
-            if (F_080C51C4()) {
+            if (FadeInPda()) {
                 CLOSE_PDA_PAGE();
             }
             break;

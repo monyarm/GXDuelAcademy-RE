@@ -3,9 +3,9 @@
   "name": "Basic 2-A",
   "price_dp": 120,
   "cards_per_pack": 5,
-  "restock_quantity": 30,
-  "unlock_code": 1,
-  "initial_stock": 10,
+  "restock": 30,
+  "restock_weeks": 1,
+  "daily_sales": 10,
   "sections": [
     [
       "38552107",

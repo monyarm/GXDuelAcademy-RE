@@ -2,7 +2,7 @@
 #include "game/objanime.h"
 #include "structs/ScreenWork.h"
 
-/* draws the cursor of the name entry: on a letter, a page or a button */
+/* on a letter, a page or a button */
 void DrawNameEntryCursor(void) {
     u32 priority = 3;
     u16 y, x;

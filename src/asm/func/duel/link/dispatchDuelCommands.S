@@ -837,7 +837,7 @@ DispatchDuelCommands:
     ldrh	r0, [r4, #4]
     orr	r1, r0
     add	r0, r3, #0
-    bl	F_0800F7D8
+    bl	SetCardEffectFlags
     movs	r1, #211
     lsl	r1, r1, #2
     add	r4, r4, r1
@@ -1208,7 +1208,7 @@ DispatchDuelCommands:
     bl	.L_F_0802938C
     .ltorg
 .L_skip_132:
-    ldr	r4, =EffectContext + EffectContext_unk_78C
+    ldr	r4, =EffectContext + EffectContext_respond_to
     add	r1, r6, #2
     add	r0, r4, #0
     movs	r2, #24
@@ -1326,7 +1326,7 @@ DispatchDuelCommands:
     bl	.L_F_0802939A
     .ltorg
 .L_F_08028868:
-    ldr	r4, =EffectContext + EffectContext_unk_78C + 0x18
+    ldr	r4, =EffectContext + EffectContext_respond_to + 0x18
     add	r1, r6, #2
     add	r0, r4, #0
     movs	r2, #24
@@ -1364,7 +1364,7 @@ DispatchDuelCommands:
     .ltorg
 .L_F_080288C0:
     ldr	r1, =EffectContext
-    ldr	r2, =EffectContext_unk_78C
+    ldr	r2, =EffectContext_respond_to
     add	r0, r1, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
@@ -1550,7 +1550,7 @@ DispatchDuelCommands:
     ldrb	r6, [r1, #0]
     and	r0, r6
     strb	r0, [r1, #0]
-    ldr	r5, =EffectContext + EffectContext_unk_78C
+    ldr	r5, =EffectContext + EffectContext_respond_to
     add	r1, r4, #2
     add	r0, r5, #0
     movs	r2, #24
@@ -1628,7 +1628,7 @@ DispatchDuelCommands:
     ldrb	r4, [r1, #0]
     and	r0, r4
     strb	r0, [r1, #0]
-    ldr	r4, =EffectContext + EffectContext_unk_78C
+    ldr	r4, =EffectContext + EffectContext_respond_to
     add	r1, r6, #2
     add	r0, r4, #0
     movs	r2, #24

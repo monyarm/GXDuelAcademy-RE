@@ -437,7 +437,7 @@ F_08064388:
     bl	QueueActionParam
     mov	r0, r8
     add	r1, r5, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     b	.L_skip_14
     .ltorg
 .L_skip_19:
@@ -756,7 +756,7 @@ F_08064388:
     lsl	r0, r5, #30
     lsr	r0, r0, #31
     add	r1, r3, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     b	.L_skip_100
 .L_skip_6:
     lsr	r0, r2, #31

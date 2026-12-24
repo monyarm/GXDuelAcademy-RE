@@ -10,7 +10,7 @@ s32 RevealCut4764(u16 location); /* sic: it takes the effect first, then the loc
 s32 F_0801A8A4(u16 location, u32);
 void QueueActionParams(u32 action, u32 a, u32 b);
 void QueueLinkCardOrZone(u32 player, u32 card, u32 target, u32 kind);
-void F_08018850(u32 location);
+void QueueUseOncePerTurnEffect(u32 location);
 
 /* the player takes control of the target */
 s32 EffectTakeControl(struct CardEffectArgs *args) {
@@ -23,7 +23,7 @@ s32 EffectTakeControl(struct CardEffectArgs *args) {
             QueueActionParams(PLAYER_ACTION(args->player, 59), args->targets[0], 21);
             QueueLinkCardOrZone(args->player, args->location, args->targets[0], 4);
             if (card_number_to_id[LOCATION_CARD(args->location).card] == CARD_RESHEF_THE_DARK_BEING)
-                F_08018850(args->location);
+                QueueUseOncePerTurnEffect(args->location);
         }
     }
     return 0;

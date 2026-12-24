@@ -80,7 +80,7 @@ F_080B96E8:
     ldr	r0, [r1, #0]
     cmp	r0, #0
     bne	.L_skip_3
-    ldr	r0, =F_080AD820+1
+    ldr	r0, =CopyCardListMaps+1
     str	r0, [r1, #0]
 .L_skip_3:
     add	sp, #8

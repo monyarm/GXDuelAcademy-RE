@@ -136,14 +136,14 @@ F_08006F44:
     .ltorg
 .L_case_6:
     movs	r0, #1
-    bl	F_08011120
+    bl	FindEmptySpellTrapZone
     movs	r1, #63
     and	r1, r0
     lsl	r1, r1, #4
     ldr	r0, =0x00009408
     orr	r1, r0
     movs	r0, #130
-    bl	F_080188AC
+    bl	ActionMoveCard
     b	.L_skip_3
     .ltorg
 .L_case_7:
@@ -409,14 +409,14 @@ F_08006F44:
     cmp	r1, #15
     bne	.L_skip_16
     movs	r0, #0
-    bl	F_08011120
+    bl	FindEmptySpellTrapZone
     movs	r1, #63
     and	r1, r0
     lsl	r1, r1, #4
     ldr	r0, =0x00001408
     orr	r1, r0
     movs	r0, #4
-    bl	F_080188AC
+    bl	ActionMoveCard
     b	.L_skip_16
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

@@ -90,7 +90,7 @@ F_08078688:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r2, =EffectContext + EffectContext_unk_78C
+    ldr	r2, =EffectContext + EffectContext_respond_to
     movs	r0, #0
     b	.L_skip_8
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -297,7 +297,7 @@ F_08078688:
     b	.L_skip_21
     .ltorg
 .L_skip_19:
-    ldr	r2, =EffectContext + EffectContext_unk_78C
+    ldr	r2, =EffectContext + EffectContext_respond_to
     movs	r0, #1
 .L_skip_8:
     movs	r1, #0
@@ -357,7 +357,7 @@ F_08078688:
     cmp	r0, #0
     bge	.L_skip_23
     ldr	r3, =EffectContext
-    ldr	r1, =EffectContext_unk_78C
+    ldr	r1, =EffectContext_respond_to
     add	r0, r3, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
@@ -383,7 +383,7 @@ F_08078688:
     .ltorg
 .L_skip_23:
     ldr	r3, =EffectContext
-    ldr	r2, =EffectContext_unk_78C
+    ldr	r2, =EffectContext_respond_to
     add	r0, r3, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
@@ -599,7 +599,7 @@ F_08078688:
     .ltorg
 .L_skip_28:
     ldr	r0, =EffectContext
-    ldr	r1, =EffectContext_unk_78C
+    ldr	r1, =EffectContext_respond_to
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
@@ -618,7 +618,7 @@ F_08078688:
     b	.L_skip_2
     .ltorg
 .L_case_9:
-    bl	F_080785C0
+    bl	UseFusionGate
     b	.L_return
 .L_case_8:
     ldr	r4, =Duelist

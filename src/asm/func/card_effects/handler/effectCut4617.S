@@ -70,7 +70,7 @@ EffectCut4617:
     bne	.L_skip_3
     lsr	r0, r2, #31
     add	r1, r4, #0
-    bl	F_0801AAD4
+    bl	QueueShowCardToGraveyard
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
@@ -85,7 +85,7 @@ EffectCut4617:
 .L_skip_3:
     lsr	r0, r2, #31
     add	r1, r4, #0
-    bl	F_0801AB34
+    bl	QueueShowDeckTopCard
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31

@@ -7,7 +7,7 @@
 
 void AskMultiple(const char *text, const char *a, const char *b, const char *c);
 
-/* the duel's menu; 1 once an entry is chosen (a link duel has no Status) */
+/* 1 once an entry is chosen (a link duel has no Status) */
 s32 RunDuelMenu(void) {
     switch (DuelFieldState.unk_A) {
         case 0:

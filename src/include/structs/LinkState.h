@@ -58,7 +58,7 @@ struct LinkState
     struct
     {
         u16 unk_0;
-        u16 checksum; /* the complement of the sum of the first 10 halfwords, itself taken as 0 (F_080DDD58) */
+        u16 checksum; /* the complement of the sum of the first 10 halfwords, itself taken as 0 (FillLinkPacket) */
         u16 data[10];
     } packet;
     u16 buffers[3][2][12]; /* what the three point at */

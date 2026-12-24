@@ -63,7 +63,7 @@ F_0801A8A4:
     bge	.L_skip_2
     add	r0, r7, #0
     add	r1, r6, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
 .L_skip:
     movs	r0, #0
     b	.L_skip_3
@@ -114,7 +114,7 @@ F_0801A8A4:
     lsl	r0, r0, #2
     orr	r1, r0
     add	r0, r6, #0
-    bl	F_080188AC
+    bl	ActionMoveCard
     add	r0, r4, #0
     sub	r0, #100
     lsl	r0, r0, #16
@@ -152,7 +152,7 @@ F_0801A8A4:
     bne	.L_skip_7
     add	r0, r5, #0
     add	r1, r6, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     movs	r0, #60
     mov	r3, r9
     cmp	r3, #0
@@ -179,7 +179,7 @@ F_0801A8A4:
     bne	.L_skip_7
     add	r0, r5, #0
     add	r1, r6, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     movs	r0, #60
     mov	r1, r9
     cmp	r1, #0

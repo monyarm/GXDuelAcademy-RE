@@ -2,15 +2,15 @@
 #include "game/canvas.h"
 #include "structs/TextState.h"
 
-void F_080E0CB8(void *dst, u32 background);
+void DrawTextMaskOnTiles(void *dst, u32 background);
 
-/* draws the canvas over the tiles of sprites, 32 to a row; background 0 leaves what is there */
+/* 32 tiles to a row; background 0 leaves what is there */
 void DrawTextOnObj(void *dst, u16 background) {
     s32 row, column, i;
     s32 tile;
 
     if (TextState.tiles_8bpp) {
-        F_080E0CB8(dst, background);
+        DrawTextMaskOnTiles(dst, background);
         return;
     }
     FILL_4BPP(background);

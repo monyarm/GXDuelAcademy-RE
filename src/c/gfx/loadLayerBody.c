@@ -7,10 +7,10 @@ extern const void *const dialog_sprite_palettes_table[];
 
 u32 ReturnsTwo(u32 character);
 void CopyData(void *dst, const void *src, u32 size);
-void F_08001AA4(const void *src, void *dst, u32 first_color, u32 size);
+void BlendPixelRowsWithOffset(const void *src, void *dst, u32 first_color, u32 size);
 void CopyPixelsWithColorOffset(const void *src, void *dst, u32 first_color, u32 size);
 
-/* loads the body of a layer's character: into VRAM, or into a buffer that waits for the next VBlank */
+/* into VRAM, or into a buffer that waits for the next VBlank */
 void LoadLayerBody(u32 index, u32 character, u32 set, u8 *buffer) {
     struct LayerManager *layers = SysState.layers;
     struct Layer *layer;
@@ -24,8 +24,8 @@ void LoadLayerBody(u32 index, u32 character, u32 set, u8 *buffer) {
     if (layers == NULL || index >= layers->count) return;
     layer = &layers->layers[index];
     if (buffer == NULL) {
-        F_08001AA4(dialog_sprite_tiles_table[character][body], (u8 *)&OBJ_VRAM + layer->unk_A4 * 32,
-                   layer->unk_A6, 0x2400);
+        BlendPixelRowsWithOffset(dialog_sprite_tiles_table[character][body],
+                                 (u8 *)&OBJ_VRAM + layer->unk_A4 * 32, layer->unk_A6, 0x2400);
         CopyData((u16 *)&OBJ_PLTT + layer->unk_A6, dialog_sprite_palettes_table[character], 224);
         return;
     }

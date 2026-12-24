@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/CardTrade.h"
 
-/* scrolls the text of the card trade by a pixel and draws the column that comes in */
+/* by a pixel, and draws the column that comes in */
 void ScrollTradeText(void) {
     u8 x = CardTrade.scroll + 48;
 

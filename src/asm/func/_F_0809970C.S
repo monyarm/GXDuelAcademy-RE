@@ -121,7 +121,7 @@ F_0809970C:
     lsl	r3, r3, #6
     ldr	r0, =0x0048000B
     add	r1, r4, #0
-    bl	F_080E347C
+    bl	AddFlippedOamEntry
     ldrb	r6, [r6, #0]
     and	r5, r6
     ldr	r2, =0x00002432
@@ -142,7 +142,7 @@ F_0809970C:
     add	r0, r0, r3
     ldr	r1, [r0, #0]
     add	r0, r5, #0
-    bl	F_08099668
+    bl	IsTimeWarningOn
     lsl	r0, r0, #16
     lsr	r6, r0, #16
     ldr	r4, [sp, #8]
@@ -355,7 +355,7 @@ F_0809970C:
     movs	r4, #208
     lsl	r0, r5, #24
     lsr	r0, r0, #24
-    bl	F_0809947C
+    bl	DrawHandCount
 .L_skip_25:
     cmp	r5, #1
     bne	.L_skip_26

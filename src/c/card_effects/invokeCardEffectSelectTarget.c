@@ -7,7 +7,7 @@
 
 s16 FindCardEffect(u16 card);
 
-/* runs the hook that picks the targets of the pending effect's card; 1 when it is done or the card has none */
+/* 1 when it is done or the card has none */
 s32 InvokeCardEffectSelectTarget(void) {
     switch (DuelEngine.select_target_step) {
         case 0:

@@ -10,7 +10,7 @@ DrawHandLayout0:
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     mov	sl, r0
-    bl	F_08008CF4
+    bl	GetCursorPlace
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     movs	r1, #127
@@ -40,7 +40,7 @@ DrawHandLayout0:
     lsr	r0, r0, #16
     str	r0, [sp, #16]
     mov	r0, sl
-    bl	F_08091F78
+    bl	ClampFirstHandCard
     cmp	r7, #10
     ble	.L_skip
     movs	r7, #10

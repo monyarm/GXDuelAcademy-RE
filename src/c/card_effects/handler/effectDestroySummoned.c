@@ -5,6 +5,6 @@
 
 s32 EffectDestroySummoned(struct CardEffectArgs *args, s32 a1) {
     if (!args->negated && ConditionOpponentSummon(args, a1))
-        DestroyCard(args->player, args->unk_4, args->location);
+        DestroyCard(args->player, args->event_value, args->location);
     return 0;
 }

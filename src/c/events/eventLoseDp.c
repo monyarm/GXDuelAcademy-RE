@@ -11,7 +11,7 @@ void StartMessage(const char *text, u32 size);
 u32 RunMessage(void);
 void DecrementDP(u32 points);
 
-/* takes Duel Points (ten thousands, rest) away and says so */
+/* ten thousands, rest */
 s32 EventLoseDp(const u16 *args) {
     u32 points = args[1] + args[0] * 10000;
     u32 done = 0;

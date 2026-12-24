@@ -18,15 +18,15 @@ void SetFlag(u16 flag);
 void ClearFlag(u16 flag);
 
 /* the calendar holds the year from today on */
-#define DAYS_UNTIL(date)  ((date) - SaveData.week_day)
+#define DAYS_UNTIL(date)  ((date) - SaveData.today)
 #define IN_CALENDAR(date) (DAYS_UNTIL(date) <= 366u)
 
 /* once: the event `plan` on a day counted from the start of the game */
-#define PLAN_DAY(date, flag)                        \
-    if (!GetFlag(flag) && IN_CALENDAR(date)) {      \
-        plan.day = (date) + 64 - SaveData.week_day; \
-        AddSaveDay(&plan);                          \
-        SetFlag(flag);                              \
+#define PLAN_DAY(date, flag)                     \
+    if (!GetFlag(flag) && IN_CALENDAR(date)) {   \
+        plan.day = (date) + 64 - SaveData.today; \
+        AddSaveDay(&plan);                       \
+        SetFlag(flag);                           \
     }
 
 /* the event `plan` but for its day; the three differ in the order of the last fields */
@@ -36,7 +36,7 @@ void ClearFlag(u16 flag);
     plan.unk_3_4 = unk_3_4_;                                           \
     plan.kind = kind_;                                                 \
     plan.character = character_;                                       \
-    plan.script = script_;                                             \
+    plan.event = script_;                                              \
     plan.unk_4_4 = 0;                                                  \
     plan.unk_6_0 = 0
 #define SET_CHAZZ_PLAN(period_, room_, character_, script_) \
@@ -45,7 +45,7 @@ void ClearFlag(u16 flag);
     plan.unk_3_4 = 7;                                       \
     plan.kind = SCHEDULE_EVENT;                             \
     plan.character = character_;                            \
-    plan.script = script_;                                  \
+    plan.event = script_;                                   \
     plan.unk_6_0 = 1;                                       \
     plan.unk_4_4 = 0
 #define SET_SCHOOL_PLAN(period_, room_, kind_, unk_6_0_, character_, script_) \
@@ -56,10 +56,9 @@ void ClearFlag(u16 flag);
     plan.unk_4_4 = 0;                                                         \
     plan.unk_6_0 = unk_6_0_;                                                  \
     plan.character = character_;                                              \
-    plan.script = script_
+    plan.event = script_
 
-/* plans the events with a fixed date that have come within a year; returns 1 if it planned any but the
-   regular ones */
+/* those that have come within a year; returns 1 if it planned any but the regular ones */
 s32 PlanFixedEvents(void) {
     struct SaveDay plan;
     struct Date today;
@@ -107,8 +106,8 @@ s32 PlanFixedEvents(void) {
         s32 left;
 
         /* a bug of the original: DaysToDate was meant, this one wants pointers to the month and day too */
-        ((void (*)(u32, struct Date *))DaysToYearMonthDay)(SaveData.week_day, &today);
-        left = GetNthWeekdayOfMonth(today.year + 1, 11, 3, 5) - SaveData.week_day;
+        ((void (*)(u32, struct Date *))DaysToYearMonthDay)(SaveData.today, &today);
+        left = GetNthWeekdayOfMonth(today.year + 1, 11, 3, 5) - SaveData.today;
         if ((u32)left <= 366) {
             plan.day = left + 64;
             SET_PLAN(PERIOD_MORNING, ROOM_DUEL_ACADEMY_DUEL_ARENA, 7, SCHEDULE_EVENT, CHARACTER_SHEPPARD,
@@ -127,7 +126,7 @@ s32 PlanFixedEvents(void) {
             plan.kind = SCHEDULE_EVENT;
             plan.room = 0;
             plan.character = 0;
-            plan.script = 704;
+            plan.event = 704;
             plan.unk_4_4 = 0;
             plan.unk_6_0 = 0;
             AddSaveDay(&plan);
@@ -171,8 +170,8 @@ s32 PlanFixedEvents(void) {
         /* Chazz comes back: at the first free time from so many days on, but not on a Saturday */
         ahead = 21;
         for (;;) {
-            if ((SaveData.week_day + ahead) % 7 == 6) ahead += 2;
-            if (FindSaveDay(SaveData.week_day + ahead, PERIOD_MORNING)) {
+            if ((SaveData.today + ahead) % 7 == 6) ahead += 2;
+            if (FindSaveDay(SaveData.today + ahead, PERIOD_MORNING)) {
                 ahead++;
                 continue;
             }
@@ -183,10 +182,10 @@ s32 PlanFixedEvents(void) {
         AddSaveDay(&plan);
         ahead = 15;
         for (;;) {
-            if ((SaveData.week_day + ahead) % 7 == 6) ahead += 2;
-            if (FindSaveDay(SaveData.week_day + ahead, PERIOD_NIGHT)) {
+            if ((SaveData.today + ahead) % 7 == 6) ahead += 2;
+            if (FindSaveDay(SaveData.today + ahead, PERIOD_NIGHT)) {
                 ahead++;
-                if ((SaveData.week_day + ahead) % 7 == 6) ahead += 2;
+                if ((SaveData.today + ahead) % 7 == 6) ahead += 2;
                 continue;
             }
             break;
@@ -197,9 +196,9 @@ s32 PlanFixedEvents(void) {
         ahead = 3;
         for (;;) {
             period = PERIOD_MORNING;
-            if ((SaveData.week_day + ahead) % 7 == 6) ahead += 2;
+            if ((SaveData.today + ahead) % 7 == 6) ahead += 2;
             for (; period <= PERIOD_NIGHT; period++) {
-                if (!FindSaveDay(SaveData.week_day + ahead, period)) {
+                if (!FindSaveDay(SaveData.today + ahead, period)) {
                     plan.day = ahead + 64;
                     SET_CHAZZ_PLAN(period, ROOM_DUEL_ACADEMY_CLASSROOM, CHARACTER_JASMINE, 483);
                     AddSaveDay(&plan);
@@ -238,12 +237,12 @@ s32 PlanFixedEvents(void) {
         plan.period = PERIOD_AFTERNOON;
         plan.room = ROOM_DUEL_ACADEMY_TEST_ROOM;
         plan.character = CHARACTER_CHUMLEY;
-        plan.script = 378;
+        plan.event = 378;
         AddSaveDay(&plan);
         plan.period = PERIOD_NIGHT;
         plan.room = ROOM_DUEL_ACADEMY_TEST_ROOM;
         plan.character = CHARACTER_CHUMLEY;
-        plan.script = 360;
+        plan.event = 360;
         AddSaveDay(&plan);
         if (year == 0 && month == 10) {
             plan.day = DAYS_UNTIL(date) + 56;

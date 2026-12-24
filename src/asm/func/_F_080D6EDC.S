@@ -144,7 +144,7 @@ F_080D6EDC:
     add	r0, r6, #5
     orr	r0, r2
     strh	r0, [r1, #0]
-    bl	F_080D6404
+    bl	LoadPasswordGraphics
     movs	r1, #128
     lsl	r1, r1, #19
     movs	r2, #152

@@ -1,6 +1,6 @@
 #include "global.h"
 
-/* resets the transformations of BG2 and BG3 */
+/* of BG2 and BG3 */
 void ResetBgAffine(void) {
     REG_BG2X = 0;
     REG_BG2Y = 0;

@@ -10,7 +10,7 @@ void StartMessage(const char *text, u32 a);
 s32 RunMessage(void);
 void UpdateHeadChecksum(void);
 
-/* mail can now be sent to a character; says so when it is new */
+/* says so when it is new */
 s32 EventUnlockMail(const u16 *args) {
     s32 done = 0;
     s32 character = args[0];

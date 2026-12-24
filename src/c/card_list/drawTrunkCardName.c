@@ -5,7 +5,7 @@
 #include "game/gfx.h"
 #include "game/text.h"
 
-/* a card's name in the trunk's list, right of its mark except in the first column */
+/* right of its mark except in the first column */
 void DrawTrunkCardName(u16 x, u16 y, struct CardListEntry *entry) {
     u32 card = entry->card;
 

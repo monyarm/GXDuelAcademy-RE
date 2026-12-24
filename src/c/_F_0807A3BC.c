@@ -11,10 +11,10 @@ struct W
     u8 c:5;
 };
 
-void F_0807A3BC(void) {
+void RestoreAnimationOptions(void) {
     struct SaveCard *c = &SaveData.cards[0];
     struct W *w = (struct W *)UnkRam_0200A220;
 
-    c->unk_0_3 = w->a;
+    c->animation_speed = w->a;
     c->unk_0_6 = w->b;
 }

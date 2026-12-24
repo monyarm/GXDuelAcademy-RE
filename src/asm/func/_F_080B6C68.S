@@ -97,7 +97,7 @@ F_080B6C68:
     and	r0, r1
     cmp	r0, #40
     bne	.L_skip_11
-    bl	F_08086550
+    bl	LoadCardInfoSprites
 .L_skip_11:
     ldr	r1, =2 * CARD_LIST_HALF_SIZE
     add	r0, r4, r1

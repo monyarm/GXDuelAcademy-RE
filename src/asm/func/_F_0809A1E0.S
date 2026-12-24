@@ -72,7 +72,7 @@ F_0809A1E0:
     movs	r2, #248
     lsl	r2, r2, #3
     bl	LoadDataInWordChuncks
-    bl	F_0809A108
+    bl	GetRoomFrameTiles
     add	r4, r0, #0
     lsl	r4, r4, #16
     ldr	r0, =VRAM + 0xC800
@@ -186,7 +186,7 @@ F_0809A1E0:
     str	r2, [sp, #0]
     movs	r2, #1
     movs	r3, #2
-    bl	F_080E3DA8
+    bl	CopyTilesToObjColumns
     ldr	r0, =OBJ_VRAM + 0x1700
     ldr	r4, =ui_duel_counter_boxes
     add	r1, r4, #0
@@ -243,12 +243,12 @@ F_0809A1E0:
     ldr	r4, =Duelist
     ldr	r1, [r4, #0]
     movs	r0, #0
-    bl	F_08099BD0
+    bl	DrawLifePoints
     ldr	r1, =DUELIST_SIZE
     add	r4, r4, r1
     ldr	r1, [r4, #0]
     movs	r0, #1
-    bl	F_08099BD0
+    bl	DrawLifePoints
     ldr	r0, [r5, #0]
     ldr	r1, =~DuelFieldState_step_MASK
     and	r0, r1

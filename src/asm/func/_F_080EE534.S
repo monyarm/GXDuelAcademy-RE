@@ -212,7 +212,7 @@ F_080EE534:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_2
-    bl	F_080ECE7C
+    bl	SlideInLocationPicture
     cmp	r0, #1
     bne	.L_skip_2
     movs	r0, #2
@@ -259,7 +259,7 @@ F_080EE534:
     bl	ShowMapCursor
     movs	r0, #1
     bl	F_080EC398
-    bl	F_080EC8E0
+    bl	FreeMapMenuSprites
     ldr	r1, =MapScreen
     movs	r0, #0
     str	r0, [r1, #12]
@@ -289,7 +289,7 @@ F_080EE534:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_14
-    bl	F_080ECE7C
+    bl	SlideInLocationPicture
     cmp	r0, #1
     bne	.L_skip_14
     movs	r0, #2

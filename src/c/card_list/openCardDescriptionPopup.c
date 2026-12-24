@@ -15,7 +15,7 @@ s32 OpenCardDescriptionPopup(void) {
         case 0:
             F_080B8B58(4);
             CardListScreen.unk_1818_1 = 7;
-            CardListQueue.unk_0_0 = 1;
+            CardListQueue.box_moving = 1;
             CardListScreen.unk_1901++;
             CardListScreen.unk_1902 = 0;
             CardListScreen.unk_18EA_0 = 0;
@@ -39,7 +39,7 @@ s32 OpenCardDescriptionPopup(void) {
             if (SysState.vblank_callback == NULL) SysState.vblank_callback = F_080B6898;
             break;
         case 4:
-            CardListQueue.unk_0_0 = 0;
+            CardListQueue.box_moving = 0;
             CardListScreen.unk_1901 = 0;
             CardListScreen.unk_1902 = 0;
             return 1;

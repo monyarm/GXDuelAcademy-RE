@@ -14,7 +14,7 @@ s32 EffectCut4691(struct CardEffectArgs *args) {
                 if ((u32)LOCATION_CARD(args->targets[0]).def > 2000) {
                     F_0801A2BC(args->player, args->targets[0], 0);
                 } else {
-                    F_0801AAD4(args->player, args->targets[0]);
+                    QueueShowCardToGraveyard(args->player, args->targets[0]);
                     DestroyCard(args->player, args->targets[0], args->location);
                 }
                 break;

@@ -11,7 +11,6 @@ extern struct Point RoomBackdrop;
 
 void UploadLayers(void);
 
-/* scrolls the room's backgrounds */
 void ScrollRoomBackgrounds(void) {
     UploadLayers();
     if (RoomState.unk_150) RoomState.unk_150();

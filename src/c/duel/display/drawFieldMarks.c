@@ -11,7 +11,6 @@ void DrawPlacesToChoose(void);
 void DrawNegatedMarkLayout1(void);
 void F_0807BDE0(void);
 
-/* draws the cursor and the marks of the duel field */
 void DrawFieldMarks(void) {
     s32 shown = 0;
 

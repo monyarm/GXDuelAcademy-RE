@@ -4,7 +4,7 @@
 #include "game/event.h"
 #include "structs/SaveData.h"
 
-void F_0809C854(u32 room, u32 period);
+void LoadRoomBackground(u32 room, u32 period);
 
 s32 EventBackground(const u16 *args) {
     u32 room = args[0] >> 8;
@@ -12,7 +12,7 @@ s32 EventBackground(const u16 *args) {
 
     if (room == 26) room = SaveData.room;
     if (period == 3) period = SaveData.period;
-    F_0809C854(room, period);
+    LoadRoomBackground(room, period);
     RoomState.unk_154_3 = 0;
     return 1;
 }

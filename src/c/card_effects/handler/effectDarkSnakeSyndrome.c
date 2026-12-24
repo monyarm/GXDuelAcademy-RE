@@ -24,7 +24,8 @@ s32 EffectDarkSnakeSyndrome(struct CardEffectArgs *args) {
             damaged[i] = 1;
             if (FindCardInZones(CARD_DES_WOMBAT, LOCATION_NONE, (u16)PLAYER_MASK(i), ZONE_MASK_MONSTER,
                                 STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE, 1, &found)) {
-                if (found != LOCATION_NONE) QueueActionParams(PLAYER_ACTION(i, ACTION_UNK_87), found, 1);
+                if (found != LOCATION_NONE)
+                    QueueActionParams(PLAYER_ACTION(i, ACTION_HIGHLIGHT_CARD), found, 1);
                 damaged[i] = 0;
             } else {
                 QueueActionParams(PLAYER_ACTION(i, ACTION_DAMAGE), (u16)damage, (u16)((u32)damage >> 16));
@@ -35,7 +36,7 @@ s32 EffectDarkSnakeSyndrome(struct CardEffectArgs *args) {
             i = FindCardInZones(CARD_DARK_ROOM_OF_NIGHTMARE, LOCATION_NONE, (u16)PLAYER_MASK(args->player),
                                 ZONE_MASK_SPELL_TRAP, STATE_FACE_UP | STATE_ATTACK | STATE_UNK_8, 0, &found);
             if (i > 0 && found != LOCATION_NONE) {
-                QueueActionParams(PLAYER_ACTION(args->player == 0, ACTION_UNK_87), found, 1);
+                QueueActionParams(PLAYER_ACTION(args->player == 0, ACTION_HIGHLIGHT_CARD), found, 1);
                 QueueActionParams(PLAYER_ACTION(args->player == 0, ACTION_DAMAGE), (u16)(i * 300), 0);
             }
         }

@@ -16,7 +16,6 @@ u32 GetJadenEvent(u32 room), GetSyrusEvent(u32 room), GetChumleyEvent(u32 room),
         event = get(room);   \
         break
 
-/* sets the event of talking to the character who is in a room */
 void SetRoomEvent(s32 character, s32 room) {
     u32 event = 0;
 

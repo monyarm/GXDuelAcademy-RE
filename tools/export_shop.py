@@ -16,8 +16,8 @@ ROM layout (see RE/research/shop_pack_data.md and format_shop.py):
   0x17F0DCC..0x17F2844 card lists + rarity directories
   0x17F2844..0x17F2B44 header table, one 16-byte record per pack:
                        {blob_off u16; marker 0x097F; cards_per_pack;
-                        price_dp; restock_quantity; unlock_code;
-                        initial_stock; 0}
+                        price_dp; restock; restock_weeks;
+                        daily_sales; 0}
 
 With --verify <ref>, compares against a reference JSON (a list of packs or
 {"packs": [...]}), filling the "No message" defaults.
@@ -73,16 +73,20 @@ def extract() -> list:
         packs.append({'name': name, 'dorothy': dorothy, 'sadie': sadie})
     assert pos == len(data), (hex(pos), hex(len(data)))
 
-    # Header table + card lists.
+    # Header table + card lists.  The restocking offset is code (RestockPacks), not in the tables:
+    # kept from shop/.
+    offsets = {p['id']: p['restock_offset'] for p in shop.packs() if 'restock_offset' in p}
     for i in range(NUM_PACKS):
         rec = header[i * 16:(i + 1) * 16]
         fields = [int.from_bytes(rec[j:j + 2], 'little') for j in range(0, 16, 2)]
-        blob_off, marker, cpp, price, restock, unlock, stock, zero = fields
+        blob_off, marker, cpp, price, restock, weeks, sales, zero = fields
         assert marker == 0x097F and zero == 0, (i, fields)
         p = packs[i]
         p.update({'price_dp': price, 'cards_per_pack': cpp,
-                  'restock_quantity': restock, 'unlock_code': unlock,
-                  'initial_stock': stock})
+                  'restock': restock, 'restock_weeks': weeks})
+        if i in offsets:
+            p['restock_offset'] = offsets[i]
+        p['daily_sales'] = sales
 
         sections = []
         dir_off = BLOB_BASE + blob_off

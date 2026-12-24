@@ -2,13 +2,13 @@
 #include "structs/CardListScreen.h"
 #include "structs/RelatedCards.h"
 
-struct RelatedCards *F_080B5C7C(u16 card);
+struct RelatedCards *GetRelatedCards(u16 card);
 u16 FindRelatedCardsInList(struct RelatedCards *related, u16 player, u16 copy, u16 card);
 u16 F_080B5CEC(struct RelatedCards *related, u16 player, u16 copy, u16 card);
 
-/* prepares the "Related Cards" of a card; 0 if none of them can be shown */
+/* 0 if none of them can be shown */
 u32 OpenRelatedCards(u16 player, u16 copy, u16 card) {
-    struct RelatedCards *related = F_080B5C7C(card);
+    struct RelatedCards *related = GetRelatedCards(card);
 
     if (related != NULL) {
         CardListScreen.related_card = (player & 1) << 13 | (copy & 1) << 12 | (card & 0xFFF);

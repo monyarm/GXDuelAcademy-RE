@@ -41,7 +41,7 @@ F_080B8AA4:
     orr	r2, r0
     movs	r0, #0
     add	r1, r4, #0
-    bl	F_080AE5A8
+    bl	DrawNameBubble
     pop	{r4, r5}
     pop	{r0}
     bx	r0

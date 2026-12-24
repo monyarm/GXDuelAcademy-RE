@@ -11,7 +11,7 @@ F_0808C2F8:
     lsl	r1, r2, #20
     lsr	r1, r1, #20
     movs	r2, #4
-    bl	F_0808C2A0
+    bl	DrawNumberOnObj
     ldr	r1, =REG_BG1HOFS
     movs	r0, #208
     strh	r0, [r1, #0]

@@ -3,7 +3,7 @@
 
 #define SLIDE RoomNpcs.slides[index]
 
-/* a step of a room character's slide, which slows down; returns 1 once it is there */
+/* it slows down; 1 once it is there */
 s32 SlideRoomNpc(s32 index) {
     s32 left = SLIDE.frames_left * (SLIDE.frames_left + 1);
     s32 total = SLIDE.frames * (SLIDE.frames + 1);

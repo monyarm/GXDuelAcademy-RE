@@ -11,7 +11,7 @@ void F_080A6224(u32 a0, u16 a1);
 void F_080A60A0(s16 text, void *tiles, u16 color, u32);
 void F_080A6260(s16 text, void *tiles, u16 color, u32);
 u32 F_080A8194(struct ObjWindowPiece **sprites, u32 position, u32 size, u32 tile, u32);
-void F_080A47AC(u16);
+void ShowChoiceInColor(u16);
 
 /* loads the pictures of the cards that a question offers, and makes their sprites */
 void ExamDuelDisplayCardIcons(void) {
@@ -33,5 +33,5 @@ void ExamDuelDisplayCardIcons(void) {
             piece->unk_14 &= 31;
         }
     }
-    F_080A47AC(screen->choice);
+    ShowChoiceInColor(screen->choice);
 }

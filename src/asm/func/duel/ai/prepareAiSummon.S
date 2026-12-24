@@ -75,7 +75,7 @@ PrepareAiSummon:
     movs	r1, #1
     movs	r2, #0
     movs	r3, #255
-    bl	F_080767A8
+    bl	FindWeakestTributeForAi
     add	r6, r0, #0
     cmp	r6, #255
     bne	.L_skip_5
@@ -104,13 +104,13 @@ PrepareAiSummon:
     movs	r1, #1
     movs	r2, #0
     movs	r3, #255
-    bl	F_080767A8
+    bl	FindWeakestTributeForAi
     add	r6, r0, #0
     add	r0, r4, #0
     movs	r1, #1
     movs	r2, #0
     add	r3, r6, #0
-    bl	F_080767A8
+    bl	FindWeakestTributeForAi
     add	r2, r0, #0
     cmp	r6, #255
     bne	.L_skip_7
@@ -229,7 +229,7 @@ PrepareAiSummon:
     bne	.L_skip_11
     movs	r0, #1
     add	r1, r4, #0
-    bl	F_08031070
+    bl	CanActivateOutsideChain
     cmp	r0, #0
     beq	.L_skip_11
     add	r0, r5, #0
@@ -308,7 +308,7 @@ PrepareAiSummon:
     bne	.L_skip_13
     movs	r0, #1
     add	r1, r4, #0
-    bl	F_08031070
+    bl	CanActivateOutsideChain
     cmp	r0, #0
     beq	.L_skip_13
     add	r0, r5, #0
@@ -382,7 +382,7 @@ PrepareAiSummon:
 .L_skip_15:
     movs	r0, #1
     add	r1, r4, #0
-    bl	F_08031070
+    bl	CanActivateOutsideChain
     cmp	r0, #0
     beq	.L_skip_17
     add	r0, r5, #0
@@ -510,7 +510,7 @@ PrepareAiSummon:
     blt	.L_skip_24
     movs	r0, #1
     add	r1, r4, #0
-    bl	F_08031070
+    bl	CanActivateOutsideChain
     cmp	r0, #0
     beq	.L_skip_24
     add	r0, r5, #0

@@ -36,7 +36,7 @@ F_08000E88:
     .word .L_case_5
 .L_case:
     ldr	r0, =boot_screen_konami
-    bl	F_08000E28
+    bl	ShowBitmapScreen
     ldr	r1, =REG_BG2CNT
     movs	r0, #1
     strh	r0, [r1, #0]
@@ -112,7 +112,7 @@ F_08000E88:
     cmp	r0, #0
     beq	.L_skip_5
     ldr	r0, =boot_screen_jp
-    bl	F_08000E28
+    bl	ShowBitmapScreen
     ldr	r1, =SysState
     ldr	r0, =0x000001F3
     add	r6, r1, r0

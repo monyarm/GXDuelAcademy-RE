@@ -7,7 +7,6 @@
 s32 GetDuelStatByType(u32 character, u32 kind);
 u16 GetFlag(u32 flag);
 
-/* 1 once a pack that is not sold from the start can be bought */
 s32 IsThemePackForSale(u16 pack) {
     switch (pack) {
         case PACK_THE_HERO:

@@ -2,7 +2,6 @@
 
 u8 *StrCat(u8 *dst, u8 *src);
 
-/* appends a number in full-width digits */
 void AppendFullWidthNumber(u8 *text, s32 number) {
     u16 digits[12];
     s32 i;

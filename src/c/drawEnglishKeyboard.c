@@ -20,7 +20,7 @@ void DrawEnglishKeyboard(void) {
                 done = 1;
                 break;
             }
-            F_080A9C7C(0, key, x, y);
+            DrawShadowedCharacter(0, key, x, y);
             x += 8;
         }
         if (done) break;

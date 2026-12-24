@@ -23,7 +23,7 @@ s32 F_080048A8(void) {
                 DUEL_FIELD->select.unk_24_15++;
                 return 0;
             case SCRIPTED_DUEL:
-                F_080079F4();
+                SetUpCyberEndDemo2();
                 break;
         }
     }

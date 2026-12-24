@@ -40,7 +40,7 @@ SelectTargetGraveyardCard:
     lsl	r0, r1, #17
     lsr	r0, r0, #17
     movs	r1, #0
-    bl	F_08072ECC
+    bl	PickListCardForAi
     cmp	r0, #0
     bne	.L_skip_2
     b	.L_skip_3
@@ -150,7 +150,7 @@ SelectTargetGraveyardCard:
     lsl	r0, r1, #17
     lsr	r0, r0, #17
     movs	r1, #0
-    bl	F_08072ECC
+    bl	PickListCardForAi
     cmp	r0, #0
     bne	.L_skip_13
     b	.L_skip_3

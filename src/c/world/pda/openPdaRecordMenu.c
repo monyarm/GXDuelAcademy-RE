@@ -24,7 +24,7 @@ void F_080C388C(void);
 void F_080C395C(void);
 void F_080C40B4(void);
 
-/* loads the PDA's menu of records; 1 once it is shown */
+/* 1 once it is shown */
 s32 OpenPdaRecordMenu(u16 *step) {
     switch (*step) {
         case 0:

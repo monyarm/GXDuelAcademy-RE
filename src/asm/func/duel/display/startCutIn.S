@@ -30,7 +30,7 @@ StartCutIn:
     and	r0, r1
     strh	r0, [r2, #0]
     ldr	r1, =IrqHandlerTable
-    ldr	r0, =F_08094378+1
+    ldr	r0, =AnnounceMoveHBlank+1
     str	r0, [r1, #4]
     movs	r4, #1
     strh	r4, [r3, #0]
@@ -114,7 +114,7 @@ StartCutIn:
     str	r2, [sp, #0]
     movs	r2, #16
     movs	r3, #16
-    bl	F_0809469C
+    bl	CopyTilesToPaletteBank
     add	r4, r7, #0
     add	r4, #56
     ldr	r0, =cutin_layouts_table

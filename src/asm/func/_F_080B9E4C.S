@@ -255,7 +255,7 @@ F_080B9E4C:
     movs	r0, #1
     bl	F_080B2F24
 .L_skip_16:
-    bl	F_080B9698
+    bl	DrawBothLists
 .L_return:
     pop	{r3}
     mov	r8, r3

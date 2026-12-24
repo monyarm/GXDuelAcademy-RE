@@ -19,8 +19,8 @@ struct Deck
     u32 time_limit;     /* in seconds */
     const struct DeckCard *cards;
     s32 card_count;
-    const struct DeckCard *unk_10;
-    u32 unk_14; /* entries of unk_10 */
+    const struct DeckCard *cards_2;
+    u32 card_count_2;
 }; /* size 0x18 */
 
 /* One deck_pool_table entry (ROM; tools/format_decks.py tsize/tier) */

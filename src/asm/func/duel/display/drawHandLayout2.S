@@ -28,7 +28,7 @@ DrawHandLayout2:
     movs	r1, #8
 .L_skip_2:
     add	r6, r1, #0
-    bl	F_08008CF4
+    bl	GetCursorPlace
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     movs	r1, #127
@@ -58,7 +58,7 @@ DrawHandLayout2:
     lsr	r0, r0, #16
     str	r0, [sp, #12]
     mov	r0, r9
-    bl	F_08091F78
+    bl	ClampFirstHandCard
     cmp	r7, #10
     ble	.L_skip_3
     movs	r7, #10
@@ -263,7 +263,7 @@ DrawHandLayout2:
     movs	r1, #128
     movs	r3, #128
     lsl	r3, r3, #6
-    bl	F_080E347C
+    bl	AddFlippedOamEntry
     b	.L_skip_28
     .ltorg
 .L_skip_25:
@@ -291,7 +291,7 @@ DrawHandLayout2:
     movs	r1, #128
     movs	r3, #128
     lsl	r3, r3, #6
-    bl	F_080E347C
+    bl	AddFlippedOamEntry
 .L_skip_28:
     mov	r1, r8
     mov	r2, sl

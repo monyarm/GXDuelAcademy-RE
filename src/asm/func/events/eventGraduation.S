@@ -131,7 +131,7 @@ EventGraduation:
 .L_case_130:
     ldr	r0, =str_save_game_data_ok
     movs	r1, #12
-    bl	F_0809DB58
+    bl	DrawTextInBox
     ldr	r2, =RoomTextBox
     ldr	r0, [r2, #20]
     movs	r1, #4

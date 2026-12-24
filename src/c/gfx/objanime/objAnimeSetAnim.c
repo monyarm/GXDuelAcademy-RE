@@ -3,7 +3,6 @@
 #include "game/objanime.h"
 #include "strings/debug_strings.h"
 
-/* starts animation number ANIM */
 void ObjAnimeSetAnim(struct ObjAnime *obj, u16 anim, u16 loop) {
     const struct SpriteSection *anims = (const void *)obj->layout + obj->layout->anims;
     const u32 *offsets = anims->offsets;

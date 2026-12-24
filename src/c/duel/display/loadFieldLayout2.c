@@ -8,10 +8,10 @@
 extern const u8 ui_duel_field_zones_c[], sprites_field_card_back_c[], sprites_field_card_icon[],
     sprites_field_hands_c[];
 extern const void *const *const duel_field_designs[];
-void F_080E3DA8(void *dst, const void *tiles, u16 width, u16 height, u16 stride);
+void CopyTilesToObjColumns(void *dst, const void *tiles, u16 width, u16 height, u16 stride);
 void SetFieldViewScroll(void);
 
-/* loads the duel field in layout 2, of which only a part fits on the screen */
+/* only a part of it fits on the screen */
 void LoadFieldLayout2(void) {
     const u16 *src;
     u16 *dst;
@@ -25,9 +25,9 @@ void LoadFieldLayout2(void) {
     DRAW_FIELD_MAP(dst, src, row, column, 24);
     LoadTiles2D((u8 *)&OBJ_VRAM + 0x680, sprites_field_card_back_c, 4, 4);
     LoadTiles2D((u8 *)&OBJ_VRAM + 0x700, sprites_field_card_icon, 4, 4);
-    F_080E3DA8((u8 *)&OBJ_VRAM + 0x1C0, sprites_field_hands_c + 0x1000, 4, 4, 16);
-    F_080E3DA8((u8 *)&OBJ_VRAM + 0x1800, sprites_field_hands_c, 2, 4, 16);
-    F_080E3DA8((u8 *)&OBJ_VRAM + 0x1900, sprites_field_hands_c + 0x4000, 2, 2, 16);
+    CopyTilesToObjColumns((u8 *)&OBJ_VRAM + 0x1C0, sprites_field_hands_c + 0x1000, 4, 4, 16);
+    CopyTilesToObjColumns((u8 *)&OBJ_VRAM + 0x1800, sprites_field_hands_c, 2, 4, 16);
+    CopyTilesToObjColumns((u8 *)&OBJ_VRAM + 0x1900, sprites_field_hands_c + 0x4000, 2, 2, 16);
     switch (DuelFieldState.unk_29 >> 1) {
         case 0:
             FieldView.scroll = 80;

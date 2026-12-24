@@ -9,7 +9,7 @@
 extern const StepFunc battle_steps[];
 s32 HandleWinCondition(void);
 
-/* an attack: runs its steps; returns 1 once it is over */
+/* 1 once the attack is over */
 s32 RunBattleSteps(void *work) {
     if (battle_steps[BattleState.step] != NULL) {
         if (((s16 (*)(void *))battle_steps[BattleState.step])(work)) {

@@ -479,7 +479,7 @@ F_0806359C:
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     mov	r0, r9
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     movs	r0, #59
     mov	r1, r9
     cmp	r1, #0

@@ -96,7 +96,7 @@ F_08075E6C:
     beq	.L_skip_7
     add	r0, r4, #0
     str	r3, [sp, #156]
-    bl	F_08059F90
+    bl	GetMonsterLevelAt
     ldr	r3, [sp, #156]
     cmp	r0, #0
     ble	.L_skip_7
@@ -131,7 +131,7 @@ F_08075E6C:
     beq	.L_skip_8
     add	r0, r4, #0
     str	r1, [sp, #152]
-    bl	F_08059F90
+    bl	GetMonsterLevelAt
     ldr	r1, [sp, #152]
     cmp	r0, #0
     ble	.L_skip_8

@@ -6,7 +6,7 @@ void F_080B8B58(u32);
 void ShowCardAtCursor(void);
 void PlaySfx(u32 id);
 
-/* moves the cursor of the list shown one column on; 0 at the end of the row */
+/* 0 at the end of the row */
 s32 MoveCardListCursorRight(void) {
     s32 cursor = CardListScreen.scroll[CardListData.unk_E188_15].cursor;
     s32 column;

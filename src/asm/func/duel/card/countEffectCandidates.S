@@ -4041,7 +4041,7 @@ CountEffectCandidates:
     lsl	r1, r0, #17
     lsr	r1, r1, #17
     mov	r0, r8
-    bl	F_0801112C
+    bl	HasZoneForSpellTrap
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_F_0805D014_skip_2

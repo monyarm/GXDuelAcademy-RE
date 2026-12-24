@@ -4,9 +4,9 @@
 #include "game/bg.h"
 #include "structs/SysState.h"
 
-void F_080E347C(u32 position, u16 shape, u16 tile, u16 flip);
+void AddFlippedOamEntry(u32 position, u16 shape, u16 tile, u16 flip);
 
-/* draws the option picker: once into the BG's map, or each frame as sprites */
+/* once into the BG's map, or each frame as sprites */
 void DrawOptionPicker(void) {
     struct OptionPicker *picker = SysState.option_picker;
     s32 i;
@@ -123,8 +123,8 @@ void DrawOptionPicker(void) {
         if (picker->option < picker->count - 1) {
             if (!picker->moved_right) shape = picker->changing ? 0x200 : 0;
             else shape = mosaic;
-            F_080E347C((u16)x | picker->y << 16, shape | 0x40,
-                       picker->palette << 12 | picker->priority << 10 | picker->tile, 0x1000);
+            AddFlippedOamEntry((u16)x | picker->y << 16, shape | 0x40,
+                               picker->palette << 12 | picker->priority << 10 | picker->tile, 0x1000);
         }
     }
 }

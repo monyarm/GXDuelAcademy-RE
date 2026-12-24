@@ -14,7 +14,7 @@ void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
         *dst++ = (left & 15) | (right & 15) << 4; \
     }
 
-/* copies the tiles of a calendar's days `first` to `last`, Saturdays and Sundays on another ground */
+/* Saturdays and Sundays on another ground */
 void CopyCalendarDayTiles(u8 *dst, const u8 *src, u16 first, u16 last, u16 week_day) {
     s32 size = 32;
     s32 day, i;

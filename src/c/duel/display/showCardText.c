@@ -9,7 +9,7 @@ u16 ScrollCardTextKeys(void);
 void DrawCardText(u16 shown);
 void DrawCardArtWithDescription(u8 location);
 
-/* shows a card with its text over the duel while R is held; 1 when it is over */
+/* while R is held; 1 when it is over */
 s32 ShowCardText(u8 location) {
     if (DuelState.screen_running || PromptState.unk_0_0) {
         DuelFieldState.unk_6 = 0;

@@ -97,7 +97,7 @@ F_080B56F4:
     ldr	r0, [r5, #0]
     lsl	r0, r0, #13
     lsr	r0, r0, #24
-    bl	F_0808591C
+    bl	ShowTokenAt
 .L_skip_8:
     movs	r0, #0
     bl	F_080B8B58
@@ -121,7 +121,7 @@ F_080B56F4:
     add	r0, r5, r1
     ldrb	r1, [r0, #0]
     movs	r0, #1
-    bl	F_080AF4E8
+    bl	SetListRowHBlank
 .L_skip_9:
     ldr	r2, =0x0000E189
     add	r1, r6, r2

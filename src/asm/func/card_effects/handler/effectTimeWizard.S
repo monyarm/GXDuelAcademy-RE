@@ -114,7 +114,7 @@ EffectTimeWizard:
     ldrh	r1, [r6, #0]
     lsl	r0, r1, #23
     lsr	r0, r0, #24
-    bl	F_08018850
+    bl	QueueUseOncePerTurnEffect
     ldrb	r6, [r6, #0]
     lsl	r0, r6, #31
     lsr	r0, r0, #31

@@ -10,12 +10,12 @@ u16 GetCardListCard(u16 list, u32 entry);
 void OpenCardDetailScreen(u16 card, u16 a, void *b, void *text_canvas);
 void F_080B8B58(u32);
 u16 RunCardDetailScreen(void);
-void F_080AF4E8(u16 on, u16 kind);
+void SetListRowHBlank(u16 on, u16 kind);
 void LoadBanlistScreen(void);
 s32 F_080C0974(void);
 void DrawTrunkSprites(void);
 
-/* shows the details of the trunk's chosen card and comes back */
+/* then comes back */
 void ShowTrunkCardDetail(void) {
     struct CardListData *data = &CardListData;
 
@@ -35,7 +35,7 @@ void ShowTrunkCardDetail(void) {
             break;
         case 2:
             if (RunCardDetailScreen()) {
-                if (CardListScreen.unk_18D8_0) F_080AF4E8(1, CardListScreen.unk_18DA);
+                if (CardListScreen.unk_18D8_0) SetListRowHBlank(1, CardListScreen.unk_18DA);
                 LoadBanlistScreen();
                 F_080B8B58(0);
                 TrunkScreen.box_step = 3;

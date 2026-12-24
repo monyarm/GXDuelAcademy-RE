@@ -4,7 +4,7 @@
 #include "game/field.h"
 #include "game/gfx.h"
 
-/* draws a line of the chain: the frame of its card and the name */
+/* the frame of its card and the name */
 void DrawChainLine(s32 line, s32 height) {
     s32 first = 0;
     s32 i;

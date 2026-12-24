@@ -56,7 +56,7 @@ F_08090BF4:
     lsl	r2, r2, #4
     str	r2, [sp, #0]
     mov	r2, sl
-    bl	F_080023F8
+    bl	ShowCardOrTokenPicture
     add	r5, #1
     mov	r1, r9
     lsl	r0, r1, #6
@@ -165,7 +165,7 @@ F_08090BF4:
     ldr	r1, =VRAM + 0x43C0
     add	r0, r0, r1
     ldr	r1, =0x00000808
-    bl	F_080E0CB8
+    bl	DrawTextMaskOnTiles
     add	r6, r4, #0
     b	.L_skip_4
     .ltorg
@@ -194,7 +194,7 @@ F_08090BF4:
     ldr	r1, =0x00000808
 .L_skip_5:
     add	r0, r3, #0
-    bl	F_080E0CB8
+    bl	DrawTextMaskOnTiles
 .L_skip_4:
     ldr	r7, =Duelist
     movs	r0, #127

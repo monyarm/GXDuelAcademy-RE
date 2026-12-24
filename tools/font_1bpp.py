@@ -4,7 +4,7 @@
   debug8   file 0x144C9CC, 256 characters (F_080DFD34 reads character c at
            c * 8) -> debug_font.S
   stat8    file 0x10BDC58, 16 characters: 0-9, "AT" "K/" "DE" "F/" "?" "X"
-           (the small ATK/DEF figures, drawn by F_080DFCE0) -> stat_font.S
+           (the small ATK/DEF figures, drawn by DrawDebugGlyph) -> stat_font.S
 
   python3 tools/font_1bpp.py export [--force] -> src/png/font/<name>.png
       (16 characters per row, white ink on black)

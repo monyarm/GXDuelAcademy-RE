@@ -3,9 +3,9 @@
   "name": "Basic 1-C",
   "price_dp": 150,
   "cards_per_pack": 5,
-  "restock_quantity": 20,
-  "unlock_code": 1,
-  "initial_stock": 10,
+  "restock": 20,
+  "restock_weeks": 1,
+  "daily_sales": 10,
   "sections": [
     [
       "41392891",

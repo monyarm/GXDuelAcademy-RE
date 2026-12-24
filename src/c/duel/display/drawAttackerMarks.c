@@ -4,7 +4,6 @@
 extern const u8 sprites_field_hands_a[];
 u32 GetFieldCursorPosition(u16 cursor);
 
-/* marks each monster of the turn player that can attack */
 void DrawAttackerMarks(void) {
     s32 i;
 

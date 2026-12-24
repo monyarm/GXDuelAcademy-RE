@@ -39,7 +39,7 @@ F_080C05E0:
     bl	ShowTrunkCardDetail
     b	.L_skip_2
 .L_case_5:
-    bl	F_080C0504
+    bl	ScrollTrunkBox
     b	.L_skip_2
 .L_case_3:
     ldr	r0, =CardListScreen

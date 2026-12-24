@@ -3457,7 +3457,7 @@ F_08012460:
     ldr	r0, [sp, #56]
     movs	r1, #11
     movs	r2, #255
-    bl	F_08010CDC
+    bl	CountOtherMonstersOfType
     movs	r1, #200
     mul	r1, r0
     ldr	r0, [r7, #4]
@@ -4137,7 +4137,7 @@ F_08012460:
 .L_skip_444:
     movs	r0, #0
     movs	r1, #13
-    bl	F_08010D64
+    bl	CountMonstersOfType
     movs	r4, #100
     add	r1, r0, #0
     mul	r1, r4
@@ -4146,7 +4146,7 @@ F_08012460:
     str	r0, [r7, #4]
     movs	r0, #1
     movs	r1, #13
-    bl	F_08010D64
+    bl	CountMonstersOfType
     add	r1, r0, #0
     mul	r1, r4
     bl	.L_F_080152AA
@@ -4225,7 +4225,7 @@ F_08012460:
     ldr	r0, [sp, #56]
     movs	r1, #1
     ldr	r2, [sp, #44]
-    bl	F_08010CDC
+    bl	CountOtherMonstersOfType
     lsl	r1, r0, #5
     sub	r1, r1, r0
     lsl	r1, r1, #2
@@ -4292,7 +4292,7 @@ F_08012460:
 .L_skip_455:
     movs	r0, #0
     movs	r1, #7
-    bl	F_08010D64
+    bl	CountMonstersOfType
     movs	r4, #100
     add	r1, r0, #0
     mul	r1, r4
@@ -4301,7 +4301,7 @@ F_08012460:
     str	r0, [r7, #4]
     movs	r0, #1
     movs	r1, #7
-    bl	F_08010D64
+    bl	CountMonstersOfType
     add	r1, r0, #0
     mul	r1, r4
     bl	.L_F_080152AA
@@ -4468,7 +4468,7 @@ F_08012460:
 .L_skip_468:
     movs	r0, #0
     movs	r1, #10
-    bl	F_08010D64
+    bl	CountMonstersOfType
     movs	r4, #200
     add	r1, r0, #0
     mul	r1, r4
@@ -4477,7 +4477,7 @@ F_08012460:
     str	r0, [r7, #4]
     movs	r0, #1
     movs	r1, #10
-    bl	F_08010D64
+    bl	CountMonstersOfType
     add	r1, r0, #0
     mul	r1, r4
     bl	.L_F_080152AA
@@ -6072,7 +6072,7 @@ F_08012460:
     ble	.L_skip_557
     movs	r0, #0
     movs	r1, #15
-    bl	F_08010D64
+    bl	CountMonstersOfType
     movs	r1, #200
     mul	r4, r1
     add	r1, r0, #0
@@ -6082,7 +6082,7 @@ F_08012460:
     str	r0, [r7, #4]
     movs	r0, #1
     movs	r1, #15
-    bl	F_08010D64
+    bl	CountMonstersOfType
     add	r1, r0, #0
     mul	r1, r4
     ldr	r0, [r7, #4]
@@ -6090,7 +6090,7 @@ F_08012460:
     str	r0, [r7, #4]
     movs	r0, #0
     movs	r1, #18
-    bl	F_08010D64
+    bl	CountMonstersOfType
     add	r1, r0, #0
     mul	r1, r4
     ldr	r0, [r7, #4]
@@ -6098,7 +6098,7 @@ F_08012460:
     str	r0, [r7, #4]
     movs	r0, #1
     movs	r1, #18
-    bl	F_08010D64
+    bl	CountMonstersOfType
     add	r1, r0, #0
     mul	r1, r4
     ldr	r0, [r7, #4]

@@ -28,7 +28,7 @@ F_08078E44:
     and	r0, r2
     cmp	r0, #0
     beq	.L_skip
-    ldr	r2, =EffectContext + EffectContext_unk_78C
+    ldr	r2, =EffectContext + EffectContext_respond_to
     movs	r0, #0
     add	r1, r6, #0
     bl	F_0803123C
@@ -42,9 +42,9 @@ F_08078E44:
     and	r0, r3
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r0, =EffectContext + EffectContext_unk_78C + 0x18
+    ldr	r0, =EffectContext + EffectContext_respond_to + 0x18
     add	r1, r6, #0
-    bl	F_08031540
+    bl	CanActivateInResponse
     cmp	r0, #0
     beq	.L_skip_3
 .L_skip_2:
@@ -80,7 +80,7 @@ F_08078E44:
     bne	.L_skip_9
     movs	r0, #0
     add	r1, r7, #0
-    bl	F_0801112C
+    bl	HasZoneForSpellTrap
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_10
@@ -88,7 +88,7 @@ F_08078E44:
 .L_skip_10:
     movs	r0, #0
     add	r1, r6, #0
-    bl	F_08031070
+    bl	CanActivateOutsideChain
     cmp	r0, #0
     beq	.L_skip_11
     movs	r5, #128
@@ -125,7 +125,7 @@ F_08078E44:
 .L_skip_8:
     movs	r0, #0
     add	r1, r7, #0
-    bl	F_0801112C
+    bl	HasZoneForSpellTrap
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_15
@@ -285,13 +285,13 @@ F_08078E44:
 .L_skip_27:
     movs	r0, #0
     add	r1, r7, #0
-    bl	F_0801112C
+    bl	HasZoneForSpellTrap
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_28
     movs	r0, #0
     add	r1, r6, #0
-    bl	F_08031070
+    bl	CanActivateOutsideChain
     cmp	r0, #0
     beq	.L_skip_28
     movs	r0, #0
@@ -312,7 +312,7 @@ F_08078E44:
 .L_skip_25:
     movs	r0, #0
     add	r1, r6, #0
-    bl	F_08031070
+    bl	CanActivateOutsideChain
     cmp	r0, #0
     beq	.L_skip_28
     movs	r0, #128
@@ -387,13 +387,13 @@ F_08078E44:
     bne	.L_skip_31
     movs	r0, #0
     add	r1, r7, #0
-    bl	F_0801112C
+    bl	HasZoneForSpellTrap
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_31
     movs	r0, #0
     add	r1, r6, #0
-    bl	F_08031070
+    bl	CanActivateOutsideChain
     cmp	r0, #0
     beq	.L_skip_31
     movs	r0, #128

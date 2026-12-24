@@ -364,7 +364,7 @@ F_08030834:
     lsl	r0, r3, #31
     lsr	r0, r0, #31
     add	r1, r6, #0
-    bl	F_0801112C
+    bl	HasZoneForSpellTrap
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_18

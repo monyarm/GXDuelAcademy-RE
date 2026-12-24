@@ -38,7 +38,7 @@ F_0808BE1C:
     movs	r2, #178
     lsl	r2, r2, #1
     movs	r1, #128
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
     ldr	r0, =0x00780030
     ldr	r1, =0x00004040
     ldr	r2, =0x00007388

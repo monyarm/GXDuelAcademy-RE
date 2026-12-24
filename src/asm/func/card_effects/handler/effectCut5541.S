@@ -126,7 +126,7 @@ EffectCut5541:
     ldr	r2, =0x000028A4
     add	r1, r1, r2
     ldrb	r1, [r1, #0]
-    bl	F_0801AB34
+    bl	QueueShowDeckTopCard
     cmp	r5, #0
     beq	.L_skip_2
     mov	r0, r9

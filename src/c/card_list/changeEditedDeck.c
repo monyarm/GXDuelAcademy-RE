@@ -13,13 +13,13 @@ void F_080ABE58(void);
 void F_080AE8F4(void);
 void F_080B31B4(void);
 
-/* changes the deck being edited; 1 once it is shown (or for a number that is no deck's) */
+/* 1 once it is shown (or for a number that is no deck's) */
 s32 ChangeEditedDeck(u16 deck) {
     if (deck > 7) return 1;
     switch (CardListScreen.unk_1902) {
         case 0:
             if (CardListScreen.deck != deck) {
-                CardListQueue.unk_0_0 = 1;
+                CardListQueue.box_moving = 1;
                 CardListScreen.deck = deck;
                 F_080AC14C(0);
                 CardListScreen.unk_1902++;
@@ -33,7 +33,7 @@ s32 ChangeEditedDeck(u16 deck) {
             F_080ABE58();
             if (CardListScreen.scroll[1].unk_0_5) F_080AE8F4();
             else F_080B31B4();
-            CardListQueue.unk_0_0 = 0;
+            CardListQueue.box_moving = 0;
             CardListScreen.unk_1902 = 0;
             return 1;
     }

@@ -3,9 +3,9 @@
   "name": "Be Quick",
   "price_dp": 700,
   "cards_per_pack": 3,
-  "restock_quantity": 10,
-  "unlock_code": 4,
-  "initial_stock": 10,
+  "restock": 10,
+  "restock_weeks": 4,
+  "daily_sales": 10,
   "sections": [
     [
       "12206212",

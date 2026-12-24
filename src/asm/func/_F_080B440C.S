@@ -234,7 +234,7 @@ F_080B440C:
     movs	r1, #0
     b	.L_skip_4
 .L_case_3:
-    bl	F_080B2254
+    bl	GetNextShownMenuEntry
     add	r1, r0, #0
     lsl	r1, r1, #24
     lsr	r1, r1, #24
@@ -261,7 +261,7 @@ F_080B440C:
     bl	PushCardListCommand
     b	.L_case_4
 .L_case_5:
-    bl	F_080B7B84
+    bl	GetNextSortOrder
     lsl	r0, r0, #16
     lsr	r3, r0, #16
     movs	r0, #28

@@ -133,7 +133,7 @@ F_080C6EF8:
     orr	r0, r1
     movs	r1, #128
     movs	r2, #116
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
 .L_skip_11:
     ldr	r0, =CardTrade
     ldrb	r1, [r0, #0]

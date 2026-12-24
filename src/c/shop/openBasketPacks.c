@@ -6,7 +6,6 @@
 void F_080D4558(void);
 void OpenPacks(s32 pack, u16 count);
 
-/* opens the packs in the basket */
 s32 OpenBasketPacks(void) {
     s32 pack;
     u32 middle = (24 + 144) / 2;

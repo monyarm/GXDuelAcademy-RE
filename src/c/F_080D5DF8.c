@@ -3,7 +3,7 @@
 #include "structs/ScreenWork.h"
 #include "structs/SysState.h"
 
-void F_080D583C(void);
+void ShowPasswordMessage(void);
 void F_080D5940(void);
 u16 F_080D5B88(void);
 void F_080D5C3C(void);
@@ -38,7 +38,7 @@ s32 F_080D5DF8(void) {
             break;
         case 5:
             if (PASSWORD_SCREEN->frames > 128) {
-                F_080D583C();
+                ShowPasswordMessage();
                 PASSWORD_SCREEN->frames = 0;
             } else PASSWORD_SCREEN->frames++;
             break;

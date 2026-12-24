@@ -26,7 +26,7 @@ void LinkCardOrZone(u32 player, u32 kind, u32 location, u32 linked);
 void UnlinkCard(u32 location);
 void RefreshAllCardStats(void);
 void F_0801F3B4(u32 player, u32 amount); /* the running LP balance at 0x02019EEC */
-void F_08009EC0(void);
+void DrawBothLifePoints(void);
 
 /* a parameter pair: a word queued as two halfwords, low one first */
 #define ACTION_PARAM_WORD(n) (ActionQueue.current.params[(n) + 1] << 16 | ActionQueue.current.params[n])

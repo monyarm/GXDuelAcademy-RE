@@ -123,7 +123,7 @@ F_0808CC3C:
     ldrh	r1, [r4, #8]
     lsl	r0, r1, #20
     lsr	r0, r0, #20
-    bl	F_0800F898
+    bl	GetCardEffectFlags
     ldr	r1, [r4, #16]
     orr	r1, r0
     str	r1, [r4, #16]
@@ -145,7 +145,7 @@ F_0808CC3C:
     and	r0, r5
     cmp	r0, #0
     beq	.L_skip_13
-    bl	F_0800DC84
+    bl	GetActivationSettingFlags
     ldr	r1, =ScreenWork
     str	r0, [r1, #16]
 .L_skip_13:

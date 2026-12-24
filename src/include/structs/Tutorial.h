@@ -8,7 +8,7 @@ struct Tutorial
     u8 unk_0_1:7;
     u8 unk_1;
     u16 unk_2_0:1;
-    u16 unk_2_1:12; /* bits 0..6 the portrait of who talks (duelist_bmp_root), bit 7 set */
+    u16 portrait:12; /* of who talks: bits 0..6 the slot (duelist_bmp_root), bit 7 set */
     u16 unk_2_13:1;
     u16 unk_2_14:1;
     u16 unk_2_15:1;
@@ -21,7 +21,7 @@ struct Tutorial
     u8 unk_A_4:4;
     u8 unk_B;
     void *unk_C;
-    /* the hand pointing at something (F_080BAFF8) */
+    /* the hand pointing at something (ShowTutorialHand) */
     u8 hand_step;
     u8 unk_11;
     u8 hand_frames;

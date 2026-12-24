@@ -8,7 +8,6 @@
 extern const u16 ai_group_chain_responses[];
 u16 F_08077078(struct CardEffectArgs *response, struct CardEffectArgs *args, u16 card);
 
-/* whether the AI answers an effect of the player with one of its cards that negate */
 s32 AiNegatesEffect(struct CardEffectArgs *args) {
     struct CardEffectArgs response = *args;
     u32 i;

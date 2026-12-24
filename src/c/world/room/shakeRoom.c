@@ -4,7 +4,7 @@
 
 s32 Mod(s32, s32);
 
-/* shakes the room: frames * 100 + pixels (0: 40 frames, 16 pixels); 1 once it is over */
+/* frames * 100 + pixels (0: 40 frames, 16 pixels); 1 once it is over */
 s32 ShakeRoom(s32 shake) {
     s32 frames = Div(shake, 100);
     s32 distance = Mod(shake, 100);

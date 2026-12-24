@@ -131,7 +131,7 @@ F_0809B1E4:
     lsl	r3, r3, #5
     movs	r1, #0
     add	r2, r5, #0
-    bl	F_080E347C
+    bl	AddFlippedOamEntry
 .L_skip_6:
     ldr	r5, =DuelSettings
     ldrb	r1, [r5, #0]
@@ -143,7 +143,7 @@ F_0809B1E4:
     cmp	r2, #4
     bne	.L_skip_9
     ldr	r0, [sp, #0]
-    bl	F_0809A9EC
+    bl	DrawTurnOrderBox
     movs	r3, #40
     movs	r4, #88
 .L_skip_9:

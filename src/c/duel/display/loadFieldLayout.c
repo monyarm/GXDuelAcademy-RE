@@ -6,7 +6,7 @@ void LoadFieldLayout0(void);
 void LoadFieldLayout1(void);
 void LoadFieldLayout2(void);
 
-/* loads the duel field in the layout in use */
+/* the one in use */
 void LoadFieldLayout(void) {
     BgResetOffsets();
     switch (DuelFieldState.layout) {

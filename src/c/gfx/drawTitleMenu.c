@@ -4,7 +4,7 @@
 void F_080E841C(u32 position, u32 chosen);
 void F_080E843C(u32 position, u32 chosen);
 
-/* draws the title menu: one entry in the middle without a saved game, else two */
+/* one entry in the middle without a saved game, else two */
 void DrawTitleMenu(void) {
     if (TITLE_SCREEN->has_save == 1) {
         switch (TITLE_SCREEN->choice) {

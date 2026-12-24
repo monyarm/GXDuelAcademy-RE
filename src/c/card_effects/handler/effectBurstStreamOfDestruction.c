@@ -20,7 +20,7 @@ s32 EffectBurstStreamOfDestruction(struct CardEffectArgs *args) {
                                     args->location);
         }
         ProcessCardActions();
-        Duelist[args->player].unk_2AF0_3 = 1;
+        Duelist[args->player].burst_stream_used = 1;
     }
     return 0;
 }

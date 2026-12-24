@@ -6,10 +6,10 @@
 s32 FadeOut(s32 speed);
 s16 GetPlayingSong(void);
 void RoomCleanupForMenu(u32);
-u16 F_080C8AB4(void);
+u16 InitTimedDuelSelect(void);
 u16 RunTimedDuelSelect(void);
 
-/* opens the choice of the timed duel from a room; ends the choice's steps, not the room's */
+/* ends the choice's steps, not the room's */
 s32 RunRoomTimedDuelSelect(void) {
     switch (SysState.step_2) {
         case 0:
@@ -21,7 +21,7 @@ s32 RunRoomTimedDuelSelect(void) {
             }
             break;
         case 1:
-            if (F_080C8AB4() == 1) SysState.step_2++;
+            if (InitTimedDuelSelect() == 1) SysState.step_2++;
             break;
         case 2:
             if (RunTimedDuelSelect() == 1) SysState.step_2++;

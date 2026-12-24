@@ -34,8 +34,8 @@ void DrawDuelAppointment(u16 days, u16 period) {
     name = LoadDuelistFullName(character);
 #endif
     DrawCenteredText(0, 44, 2, name, 8, 7);
-    if (IS_JAPANESE_ROM()) FormatDate(SaveData.week_day + days + 1, text, 1);
-    else PdaFormatTime(SaveData.week_day + days + 1, text, 1);
+    if (IS_JAPANESE_ROM()) FormatDate(SaveData.today + days + 1, text, 1);
+    else PdaFormatTime(SaveData.today + days + 1, text, 1);
     DrawText(44 - GetTextWidth(text) / 2, 28, 7, text);
     icons = period_icons;
     icon = period % 3;

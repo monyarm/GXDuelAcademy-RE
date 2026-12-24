@@ -22,7 +22,7 @@ s32 EventNpcFadeOut(const u16 *args) {
         RoomState.wait_frames = 0;
         RoomState.command_started = 1;
         for (i = 0; i <= 1; i++) {
-            if (RoomNpcs.manager.layers[i].unk_0 == character || character == EVERYONE) {
+            if (RoomNpcs.manager.layers[i].character == character || character == EVERYONE) {
                 F_08001A08(i, 3);
                 found = 1;
             }
@@ -41,7 +41,7 @@ s32 EventNpcFadeOut(const u16 *args) {
         switch (RoomState.wait_frames) {
             case 0:
                 for (i = 0; i <= 1; i++) {
-                    if (RoomNpcs.manager.layers[i].unk_0 == character || character == EVERYONE) {
+                    if (RoomNpcs.manager.layers[i].character == character || character == EVERYONE) {
                         RoomNpcs.slides[i].x = table_17D6F8C[1];
                         RoomNpcs.slides[i].y = 88;
                         F_08002024(i, table_17D6F8C[1] | 88 << 16);
@@ -51,7 +51,7 @@ s32 EventNpcFadeOut(const u16 *args) {
                 break;
             case -1:
                 for (i = 0; i <= 1; i++)
-                    if (RoomNpcs.manager.layers[i].unk_0 == character || character == EVERYONE)
+                    if (RoomNpcs.manager.layers[i].character == character || character == EVERYONE)
                         F_08001A08(i, 1);
                 REG_BLDALPHA = BLDALPHA_BUILD(16, 16);
                 REG_BLDCNT = 0x3F3F;

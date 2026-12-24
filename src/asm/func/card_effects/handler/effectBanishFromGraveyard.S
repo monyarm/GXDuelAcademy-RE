@@ -146,7 +146,7 @@ EffectBanishFromGraveyard:
     lsl	r0, r1, #17
     lsr	r0, r0, #17
     movs	r1, #0
-    bl	F_08072ECC
+    bl	PickListCardForAi
     cmp	r0, #0
     bne	.L_skip_17
     b	.L_skip_4

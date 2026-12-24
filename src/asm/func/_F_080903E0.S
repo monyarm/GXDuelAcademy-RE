@@ -239,7 +239,7 @@ F_080903E0:
     add	r0, r4, #0
     add	r1, r5, #0
     add	r2, r6, #0
-    bl	F_080E347C
+    bl	AddFlippedOamEntry
     ldr	r0, =0x00008080
     mov	r8, r0
     movs	r7, #128
@@ -263,7 +263,7 @@ F_080903E0:
     add	r2, r7, #0
     movs	r3, #128
     lsl	r3, r3, #5
-    bl	F_080E347C
+    bl	AddFlippedOamEntry
     add	r6, #40
     sub	r5, #1
     cmp	r5, #0

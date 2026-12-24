@@ -6,7 +6,7 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
 
-/* All three Magnet Warriors usable as tributes for Valkyrion, from the field and then the hand */
+/* all three for Valkyrion, from the field and then the hand */
 s32 CanTributeMagnetWarriors(s32 player, s32 source) {
     u16 found = 0;
     s32 i;

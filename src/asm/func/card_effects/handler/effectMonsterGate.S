@@ -149,7 +149,7 @@ EffectMonsterGate:
     ldrb	r4, [r1, #0]
     lsr	r0, r0, #31
     add	r1, r4, #0
-    bl	F_0801AAD4
+    bl	QueueShowCardToGraveyard
     ldrh	r0, [r5, #0]
     lsl	r2, r0, #23
     lsr	r2, r2, #24
@@ -215,7 +215,7 @@ EffectMonsterGate:
 .L_loop_3:
     lsr	r0, r0, #31
     ldrb	r1, [r5, #9]
-    bl	F_0801AAD4
+    bl	QueueShowCardToGraveyard
     ldrb	r0, [r5, #9]
     ldrh	r5, [r5, #0]
     lsl	r2, r5, #23

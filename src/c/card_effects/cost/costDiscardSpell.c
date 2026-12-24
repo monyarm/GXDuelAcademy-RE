@@ -8,7 +8,6 @@
 #include "game/duel.h"
 #include "game/effect_list.h"
 
-/* discard a Spell Card */
 s32 CostDiscardSpell(struct CardEffectArgs *args) {
     s32 i;
 
@@ -26,7 +25,7 @@ s32 CostDiscardSpell(struct CardEffectArgs *args) {
                 if (LOCATION_U8_CARD(location).race == TYPE_SPELL && location != args->location)
                     AddLocationToCardList(location);
             }
-            EffectContext.unk_7D8 = args->location;
+            EffectContext.listing_location = args->location;
             OpenEffectCardList(1, 1);
             EffectContext.cost_step++;
             return 0;

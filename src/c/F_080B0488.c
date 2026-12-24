@@ -5,7 +5,7 @@
 
 void F_080B01AC(void);
 void F_080AB400(u16 list, u16 deck);
-void F_080AB528(u16 list, u16 deck);
+void FillListWithSavedSideDeck(u16 list, u16 deck);
 void F_080ABE58(void);
 void F_080BA09C(void);
 
@@ -14,7 +14,7 @@ s32 F_080B0488(void) {
     CardListData.unk_E188_11 = 3;
     CardListData.deck = SAVE_DECK;
     F_080AB400(0, CardListData.deck);
-    F_080AB528(1, CardListData.deck);
+    FillListWithSavedSideDeck(1, CardListData.deck);
     CardListScreen.unk_1903_0 = SaveData.player.dorm;
     CardListData.unk_E188_15 = 0;
     CardListScreen.unk_180C_1 = 1;

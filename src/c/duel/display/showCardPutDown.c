@@ -19,7 +19,7 @@ extern const struct SpriteLayout *const sprites_field_cards_a_layouts_table[];
 
 #define OBJECT (&DuelFieldState.screen_object)
 
-/* a card is put down on its place of the field; returns 1 at the end */
+/* 1 at the end */
 s32 ShowCardPutDown(void) {
     u32 player = DuelState.screen_to.player;
     u32 zone = DuelState.screen_to.zone;

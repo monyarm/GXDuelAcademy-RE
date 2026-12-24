@@ -10,7 +10,7 @@ void F_080B8AA4(void);
 void DrawListScrollPointer(u16 entry, u16 count);
 void F_080B6710(void);
 void F_080B86A8(u32);
-void F_080B8578(void);
+void DrawColumnCounts(void);
 void F_080B8548(void);
 void F_080D51D8(void);
 void F_080B8BA8(void);
@@ -18,7 +18,6 @@ void F_080ADC6C(void);
 void F_080D5180(u32 row);
 void F_080D53B8(void);
 
-/* draws the sprites of the pack-opening screen's card list */
 void DrawPackOpeningList(void) {
     s32 arrows = 0, cursor = 0;
 
@@ -43,7 +42,7 @@ void DrawPackOpeningList(void) {
             break;
     }
     F_080B86A8(PackOpening.unk_17A4_9 == 1);
-    F_080B8578();
+    DrawColumnCounts();
     F_080B8548();
     F_080D51D8();
     F_080B8BA8();

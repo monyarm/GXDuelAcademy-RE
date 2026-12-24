@@ -19,7 +19,6 @@ u32 GetJadenAppointmentEvent(void), GetSyrusAppointmentEvent(void), GetChumleyAp
         event = get();       \
         break
 
-/* sets the event of the duel appointment with a character in a room */
 u32 SetRoomAppointmentEvent(s32 character, s32 room) {
     u32 event = 0;
 

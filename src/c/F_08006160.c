@@ -5,7 +5,7 @@ s32 F_08006160(void) {
     if (F_08009EB0() == 0) {
         v0 = 0;
     } else {
-        F_0807A3BC();
+        RestoreAnimationOptions();
         v0 = 1;
     }
     return v0;

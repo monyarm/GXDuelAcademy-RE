@@ -1,6 +1,6 @@
 #include "global.h"
 
-/* writes a number of `digits` digits into a screen map; stars from 10000 on */
+/* stars from 10000 on */
 void WriteNumberToMap(u16 *map, u16 number, u16 digits, u16 show_zeros) {
     s32 i;
     u16 divisor = 1;

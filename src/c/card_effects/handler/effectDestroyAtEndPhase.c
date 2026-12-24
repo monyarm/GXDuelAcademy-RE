@@ -4,12 +4,13 @@
 #include "structs/Duelist.h"
 
 s32 EffectDestroyAtEndPhase(struct CardEffectArgs *args) {
-    switch (LOCATION_SLOT(LOCATION_CARD(args->unk_6).zone)) {
+    switch (LOCATION_SLOT(LOCATION_CARD(args->event_value_2).zone)) {
         case ZONE_MONSTER:
         case ZONE_SPELL_TRAP:
         case ZONE_FIELD:
-            QueueActionParam(ACTION_REFRESH_SELECTED_CARD, args->unk_6);
-            if (!LOCATION_CARD(args->unk_6).lifetime) QueueActionParams(ACTION_SET_LIFETIME, args->unk_6, 5);
+            QueueActionParam(ACTION_REFRESH_SELECTED_CARD, args->event_value_2);
+            if (!LOCATION_CARD(args->event_value_2).lifetime)
+                QueueActionParams(ACTION_SET_LIFETIME, args->event_value_2, 5);
     }
     return 0;
 }

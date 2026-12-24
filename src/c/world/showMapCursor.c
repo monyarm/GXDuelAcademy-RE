@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/MapCursor.h"
 
-/* shows (1) or hides (0) the island map's cursor */
+/* or hides it (0) */
 void ShowMapCursor(u16 shown) {
     u32 i;
 

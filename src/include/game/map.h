@@ -23,7 +23,7 @@
                 break;                                        \
             case 1:                                           \
                 MapScreen.unk_C = 0;                          \
-                MapScreen.unk_1538 = next;                    \
+                MapScreen.next_screen = next;                 \
                 SysState.step_1 = 10;                         \
                 SaveData.room = next_room;                    \
                 done = 1;                                     \

@@ -231,7 +231,7 @@ F_08071E94:
 .L_skip_22:
     movs	r0, #1
     add	r1, r5, #0
-    bl	F_08031070
+    bl	CanActivateOutsideChain
     cmp	r0, #0
     bne	.L_skip_23
 .L_skip_21:

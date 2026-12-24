@@ -2,7 +2,6 @@
 #include "structs/SysState.h"
 void F_080F0884(void);
 
-/* the VBlank interrupt's handler */
 void VBlankIntr(void) {
     SysState.vblank_flags |= 1;
     SysState.vblank_count++;

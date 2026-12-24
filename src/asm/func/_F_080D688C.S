@@ -39,32 +39,32 @@ F_080D688C:
     movs	r1, #26
     movs	r2, #1
     movs	r3, #8
-    bl	F_080DFCE0
+    bl	DrawDebugGlyph
     add	r0, r4, #0
     add	r0, #8
     movs	r1, #34
     movs	r2, #1
     movs	r3, #8
-    bl	F_080DFCE0
+    bl	DrawDebugGlyph
     add	r0, r4, #0
     add	r0, #16
     movs	r1, #64
     movs	r2, #1
     movs	r3, #8
-    bl	F_080DFCE0
+    bl	DrawDebugGlyph
     add	r4, #24
     add	r0, r4, #0
     movs	r1, #72
     movs	r2, #1
     movs	r3, #8
-    bl	F_080DFCE0
+    bl	DrawDebugGlyph
     add	r0, r5, #0
     bl	HasVariableAtkDef
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_3
     add	r0, r5, #0
-    bl	F_080DD924
+    bl	FindStatText
     add	r7, r0, #0
     lsl	r4, r7, #2
     add	r4, r4, r7
@@ -105,7 +105,7 @@ F_080D688C:
     sub	r1, r1, r2
     movs	r2, #1
     movs	r3, #8
-    bl	F_080DFCE0
+    bl	DrawDebugGlyph
     sub	r4, #1
     add	r5, #1
     cmp	r5, r6
@@ -150,7 +150,7 @@ F_080D688C:
     sub	r1, r1, r2
     movs	r2, #1
     movs	r3, #8
-    bl	F_080DFCE0
+    bl	DrawDebugGlyph
     sub	r4, #1
     add	r5, #1
     cmp	r5, r6
@@ -177,7 +177,7 @@ F_080D688C:
     sub	r1, r1, r2
     movs	r2, #1
     movs	r3, #8
-    bl	F_080DFCE0
+    bl	DrawDebugGlyph
 .L_skip_13:
     add	r0, r6, #0
     movs	r1, #10
@@ -206,7 +206,7 @@ F_080D688C:
     sub	r1, r1, r2
     movs	r2, #1
     movs	r3, #8
-    bl	F_080DFCE0
+    bl	DrawDebugGlyph
 .L_skip_15:
     add	r0, r7, #0
     movs	r1, #10
@@ -222,7 +222,7 @@ F_080D688C:
     ldr	r1, =VRAM + 0x4040
     add	r0, r0, r1
     ldr	r1, =0x00000808
-    bl	F_080E0CB8
+    bl	DrawTextMaskOnTiles
 .L_return:
     pop	{r4, r5, r6, r7}
 .L_return_2:

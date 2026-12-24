@@ -4,7 +4,7 @@
 u32 F_080B72D4(u32 key, u32 b);
 void SortCardListRange(u32 list, u16 *rows, u32 first, s32 last, u32 e);
 
-/* sorts a list by a key: numbers the rows first, so that equal ones keep their order */
+/* numbers the rows first, so that equal ones keep their order */
 void SortCardListByKey(u16 list, s32 sort, u32 key, u16 e) {
     struct CardListHalf *half = &CardListData.unk_0[list];
     s32 i;

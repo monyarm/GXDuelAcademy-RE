@@ -6,7 +6,7 @@ u8 *StrCat(u8 *dst, const u8 *src);
 void AppendFullWidthNumber(u8 *dst, s32 number);
 void StringConcatenateWithInt(u8 *dst, s32 number);
 
-/* copies a text with its first %d replaced by a number */
+/* its first %d */
 void ReplaceNumberInTemplate(u8 *dst, const u8 *template, s32 number) {
     const u8 *src = template;
 

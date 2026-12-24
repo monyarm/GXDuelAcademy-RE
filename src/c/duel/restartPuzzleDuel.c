@@ -12,7 +12,7 @@ void F_080061E8(void);
 void RestartPuzzleDuel(void) {
     s32 seconds_0 = Duelist[0].timer;
     s32 seconds_1 = Duelist[1].timer;
-    s32 retries = TargetSelect.unk_20_11;
+    s32 retries = TargetSelect.puzzle_retries;
 
     SysState.duel_step = 0;
     SysState.duel_substep = 1;
@@ -30,7 +30,7 @@ void RestartPuzzleDuel(void) {
     if (!SysState.unk_224_23) {
         retries++;
         if (retries > 10) retries = 10;
-        TargetSelect.unk_20_11 = retries;
+        TargetSelect.puzzle_retries = retries;
     }
     F_080061E8();
 }

@@ -5,7 +5,6 @@
 #include "game/duel.h"
 extern const u32 card_stats[];
 
-/* how many monsters are in a player's Graveyard */
 s32 CountMonstersInGraveyard(s32 player) {
     s32 count = 0;
     s32 i;

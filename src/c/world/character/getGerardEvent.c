@@ -2,7 +2,6 @@
 #include "game/character_event.h"
 #include "characters.h"
 
-/* the event of talking to Gerard */
 u32 GetGerardEvent(void) {
     s32 event = 0;
     u32 rank = SaveData.player.rank; /* not used, but needed to match */

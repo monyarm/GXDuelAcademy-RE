@@ -2,7 +2,7 @@
 #include "characters.h"
 #include "structs/SysState.h"
 
-/* sends the mail that follows an event, if there is one */
+/* if there is one */
 u32 SendMailOfEvent(s32 event) {
     u32 mail = 0, character = 0, value = 0;
 

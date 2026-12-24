@@ -42,7 +42,7 @@ F_08077FA8:
     ldrb	r2, [r4, #27]
     lsl	r0, r2, #30
     lsr	r0, r0, #31
-    bl	F_08011120
+    bl	FindEmptySpellTrapZone
     ldr	r3, =0x0000566C
     add	r3, r3, r7
     mov	sl, r3
@@ -133,7 +133,7 @@ F_08077FA8:
     lsl	r3, r3, #6
     orr	r2, r3
     orr	r1, r2
-    bl	F_080188AC
+    bl	ActionMoveCard
     b	.L_skip_10
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -162,13 +162,13 @@ F_08077FA8:
     and	r4, r3
     lsl	r4, r4, #3
     orr	r1, r4
-    bl	F_080188AC
+    bl	ActionMoveCard
 .L_skip_10:
     ldr	r0, =DuelState
     ldrb	r0, [r0, #27]
     lsl	r0, r0, #30
     lsr	r0, r0, #31
-    bl	F_08061574
+    bl	PayForChainEnergy
     ldr	r2, =Duelist
     ldr	r0, =0x00005668
     add	r2, r2, r0
@@ -193,7 +193,7 @@ F_08077FA8:
     lsl	r0, r6, #30
     lsr	r0, r0, #31
     add	r1, r3, #0
-    bl	F_0801AAA4
+    bl	QueueHighlightCard
     b	.L_skip_12
 .L_skip_7:
     mov	r1, r8

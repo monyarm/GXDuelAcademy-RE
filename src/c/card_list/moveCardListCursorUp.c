@@ -7,7 +7,7 @@ void F_080B8B58(u32);
 void ShowCardAtCursor(void);
 void PlaySfx(u32 id);
 
-/* moves the cursor of the list shown up; 0 at the top */
+/* 0 at the top */
 s32 MoveCardListCursorUp(void) {
     if (CardListScreen.scroll[CardListData.unk_E188_15].cursor != 0) {
         CardListScreen.scroll[CardListData.unk_E188_15].cursor--;

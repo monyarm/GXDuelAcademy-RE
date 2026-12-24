@@ -7,9 +7,9 @@ extern u8 UnkRam_02028230[4];
 extern const u8 ui_duel_field_zones_a[], sprites_field_card_back_a[], sprites_field_card_slot[],
     sprites_field_hands_a[];
 extern const void *const *const duel_field_designs[];
-void F_080E3DA8(void *dst, const void *tiles, u16 width, u16 height, u16 stride);
+void CopyTilesToObjColumns(void *dst, const void *tiles, u16 width, u16 height, u16 stride);
 
-/* loads the duel field in layout 1: its mat, zones, card backs and hands */
+/* its mat, zones, card backs and hands */
 void LoadFieldLayout1(void) {
     const u16 *src;
     u16 *dst;
@@ -23,7 +23,7 @@ void LoadFieldLayout1(void) {
     DRAW_FIELD_MAP(dst, src, row, column, 20);
     LoadTiles2D((u8 *)&OBJ_VRAM + 0x700, sprites_field_card_back_a, 2, 4);
     LoadTiles2D((u8 *)&OBJ_VRAM + 0x740, sprites_field_card_slot, 2, 4);
-    F_080E3DA8((u8 *)&OBJ_VRAM + 0x1C0, sprites_field_hands_a + 0x1000, 4, 4, 16);
-    F_080E3DA8((u8 *)&OBJ_VRAM + 0x1800, sprites_field_hands_a, 2, 4, 16);
-    F_080E3DA8((u8 *)&OBJ_VRAM + 0x1900, sprites_field_hands_a + 0x3800, 2, 2, 16);
+    CopyTilesToObjColumns((u8 *)&OBJ_VRAM + 0x1C0, sprites_field_hands_a + 0x1000, 4, 4, 16);
+    CopyTilesToObjColumns((u8 *)&OBJ_VRAM + 0x1800, sprites_field_hands_a, 2, 4, 16);
+    CopyTilesToObjColumns((u8 *)&OBJ_VRAM + 0x1900, sprites_field_hands_a + 0x3800, 2, 2, 16);
 }

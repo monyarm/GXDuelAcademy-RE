@@ -72,7 +72,7 @@ F_0806FF54:
     .ltorg
 .L_skip_9:
     add	r0, r7, #0
-    bl	F_0806FD38
+    bl	FindBanishRow
     add	r6, r0, #0
     movs	r0, #1
     neg	r0, r0
@@ -102,7 +102,7 @@ F_0806FF54:
     strb	r0, [r1, #0]
 .L_skip:
     add	r0, r7, #0
-    bl	F_0806FD38
+    bl	FindBanishRow
     add	r6, r0, #0
     ldr	r1, =Duelist
     ldr	r2, =ai_special_bank
@@ -193,7 +193,7 @@ F_0806FF54:
     .ltorg
 .L_skip_6:
     add	r0, r7, #0
-    bl	F_0806FD38
+    bl	FindBanishRow
     add	r6, r0, #0
     movs	r0, #6
     movs	r1, #0
@@ -311,7 +311,7 @@ F_0806FF54:
     .ltorg
 .L_skip_8:
     add	r0, r7, #0
-    bl	F_0806FD38
+    bl	FindBanishRow
     add	r6, r0, #0
     ldr	r1, =ai_special_bank
     lsl	r0, r6, #3

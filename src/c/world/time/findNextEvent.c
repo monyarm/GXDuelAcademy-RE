@@ -1,6 +1,6 @@
 #include "global.h"
 #include "structs/SaveData.h"
-void SortSaveDays(void); /* sorts the days */
+void SortSaveDays(void);
 void UpdateHeadChecksum(void);
 
 /* the last record that lies after the current day and period; 0 if there is none */

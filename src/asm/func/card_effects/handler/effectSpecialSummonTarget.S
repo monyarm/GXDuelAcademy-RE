@@ -278,7 +278,7 @@ EffectSpecialSummonTarget:
     .ltorg
 .L_skip_29:
     lsr	r0, r7, #24
-    bl	F_08018850
+    bl	QueueUseOncePerTurnEffect
     ldrb	r4, [r4, #0]
     lsl	r0, r4, #31
     lsr	r0, r0, #31

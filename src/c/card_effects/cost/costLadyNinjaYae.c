@@ -25,7 +25,7 @@ s32 CostLadyNinjaYae(struct CardEffectArgs *args) {
                     (u16)CardHasAttribute(location, 6))
                     AddLocationToCardList(location);
             }
-            EffectContext.unk_7D8 = args->location;
+            EffectContext.listing_location = args->location;
             OpenEffectCardList(1, 1);
             EffectContext.cost_step++;
             break;

@@ -31,7 +31,7 @@ F_080C0B00:
     orr	r0, r5
     ldr	r2, =0x00004431
     movs	r1, #0
-    bl	F_080E347C
+    bl	AddFlippedOamEntry
     movs	r5, #0
     lsl	r6, r6, #16
     ldr	r7, =CardListScreen + 0x1822

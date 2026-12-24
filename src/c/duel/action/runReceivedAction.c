@@ -7,7 +7,7 @@ s32 RunAction(void);
 void F_0801F4C0(void);
 void QueueDuelCommandOneArg(u16 command, u16 arg);
 
-/* runs the action the other side of a link duel sent; 0 when it is done */
+/* from the other side of a link duel; 0 when it is done */
 s32 RunReceivedAction(void) {
     switch (DuelEngine.action_step) {
         case 0:

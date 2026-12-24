@@ -554,7 +554,7 @@ F_080B148C:
     blt	.L_skip_46
     ldr	r0, [sp, #4]
     ldr	r1, [sp, #16]
-    bl	F_080B33F8
+    bl	DrawListRow
 .L_skip_46:
     ldr	r1, [sp, #20]
     cmp	r1, #0

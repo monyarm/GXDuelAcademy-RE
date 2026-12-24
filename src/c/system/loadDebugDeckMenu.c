@@ -13,7 +13,6 @@ void FadeScreenToBlack(void);
 void F_080E27CC(void);
 void DrawStringOnMap(u16 width, u16 position, u32 color, const char *text);
 
-/* shows the debug menu's list of decks */
 s32 LoadDebugDeckMenu(void) {
     u16 *map;
     u16 tile;

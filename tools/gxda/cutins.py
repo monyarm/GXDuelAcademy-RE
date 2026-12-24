@@ -6,7 +6,7 @@ character, immediately followed by what it points to:
   TILES     -> per character {block 0, block 1} -> 0x4000-byte blocks
   PALETTES  -> 256-byte palettes
   LAYOUTS   -> per character {layout 0, layout 1} -> sprite layouts
-The loader (F_0809469C) adds the palette's OBJ slot (112) to every nonzero
+The loader (CopyTilesToPaletteBank) adds the palette's OBJ slot (112) to every nonzero
 pixel, so a pixel value v is color v of the character's palette.
 Characters are characters.json ids 1..N in table order.
 """

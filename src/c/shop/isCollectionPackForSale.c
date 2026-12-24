@@ -2,7 +2,7 @@
 #include "packs.h"
 #include "structs/SaveData.h"
 
-/* 1 once a pack of a kind of effect is for sale: at rank 8, for a solved puzzle or for having used such cards */
+/* at rank 8, for a solved puzzle or for having used such cards */
 s32 IsCollectionPackForSale(u16 pack) {
     if (SaveData.player.rank <= 7u) return 1;
     switch (pack) {

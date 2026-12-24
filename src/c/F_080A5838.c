@@ -6,6 +6,6 @@ s32 F_080A5838(void) {
     struct Unk1DC *screen = SysState.unk_1DC;
     u32 i;
 
-    for (i = 0; i < screen->unk_52C; i++) screen->unk_51C[i]->flags |= 0x200;
+    for (i = 0; i < screen->picture_sprite_count; i++) screen->picture_sprites[i]->flags |= 0x200;
     return 1;
 }

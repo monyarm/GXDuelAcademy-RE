@@ -29,7 +29,7 @@ F_080BA09C:
     and	r0, r1
     strh	r0, [r2, #0]
     ldr	r1, =IrqHandlerTable
-    ldr	r0, =F_080AF5D8+1
+    ldr	r0, =CardListVCount+1
     str	r0, [r1, #4]
     movs	r0, #1
     strh	r0, [r3, #0]

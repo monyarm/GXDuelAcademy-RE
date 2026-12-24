@@ -12,10 +12,10 @@
 
 s32 SelectTargetSeveralMonsters(struct CardEffectArgs *args) {
     if (args->player) {
-        s32 location = F_08072D44(args, 1, -1);
+        s32 location = PickMonsterToDestroyForAi(args, 1, -1);
         args->target_count = 0;
         if (location != LOCATION_NONE && SelectEffectTarget(args, location)) {
-            s32 second = F_08072D44(args, 1, location);
+            s32 second = PickMonsterToDestroyForAi(args, 1, location);
             if (second != LOCATION_NONE) SelectEffectTarget(args, second);
         }
         return 1;

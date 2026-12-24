@@ -2,7 +2,7 @@
 .thumb
 F_080E745C:
     push	{r4, r5, lr}
-    bl	F_080039B4
+    bl	FadeOutCardDetail
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip

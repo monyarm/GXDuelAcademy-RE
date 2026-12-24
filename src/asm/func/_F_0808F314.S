@@ -42,7 +42,7 @@ F_0808F314:
     mov	r3, sl
     add	r1, r3, r7
     ldr	r3, [sp, #0]
-    bl	F_0808F2A4
+    bl	SetObjPixel8bpp
 .L_skip:
     movs	r0, #240
     ldrb	r1, [r6, #0]
@@ -59,7 +59,7 @@ F_0808F314:
     mov	r3, sl
     add	r1, r3, r7
     ldr	r3, [sp, #0]
-    bl	F_0808F2A4
+    bl	SetObjPixel8bpp
 .L_skip_2:
     add	r6, #1
     add	r5, #2

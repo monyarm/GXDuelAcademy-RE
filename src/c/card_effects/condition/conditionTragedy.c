@@ -5,8 +5,8 @@
 
 s32 ConditionTragedy(struct CardEffectArgs *args) {
     if (args->event == CARD_EFFECT_EVENT_POSITION_CHANGED &&
-        LOCATION_PLAYER(LOCATION_CARD(args->unk_4).zone) != args->player &&
-        LOCATION_CARD(args->unk_4).defense_position && LOCATION_CARD(args->unk_4).face_up)
+        LOCATION_PLAYER(LOCATION_CARD(args->event_value).zone) != args->player &&
+        LOCATION_CARD(args->event_value).defense_position && LOCATION_CARD(args->event_value).face_up)
         return 1;
     return 0;
 }

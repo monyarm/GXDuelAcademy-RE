@@ -4,7 +4,7 @@
 
 extern const char *const lesson_titles[];
 
-/* the titles of the lessons, each 2 rows of tiles */
+/* each 2 rows of tiles */
 void DrawPuzzleLevelTitles(void) {
     s32 i;
 

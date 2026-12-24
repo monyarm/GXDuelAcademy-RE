@@ -62,7 +62,7 @@ F_080AC5E8:
     lsr	r2, r2, #16
     add	r0, r4, #0
     movs	r3, #8
-    bl	F_080AC43C
+    bl	FormatNumberedText
     lsl	r0, r6, #2
     add	r0, r8
     str	r4, [r0, #0]
@@ -184,7 +184,7 @@ F_080AC5E8:
     lsr	r0, r5, #28
     cmp	r0, #6
     bls	.L_skip_15
-    bl	F_080C4800
+    bl	DisablePdaWindow
     ldr	r1, =CardListScreen_unk_1901
     add	r1, r8
     movs	r0, #0
@@ -260,7 +260,7 @@ F_080AC5E8:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
-    bl	F_080C4800
+    bl	DisablePdaWindow
     ldr	r1, =CardListScreen_unk_1901
     add	r1, r8
     movs	r0, #4
@@ -315,7 +315,7 @@ F_080AC5E8:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_24
-    bl	F_080C4800
+    bl	DisablePdaWindow
     cmp	r4, #1
     bne	.L_skip_25
     ldr	r0, =CardListScreen
@@ -370,7 +370,7 @@ F_080AC5E8:
     b	.L_skip_4
     .ltorg
 .L_skip_19:
-    bl	F_080C47B8
+    bl	EnablePdaWindow
     ldr	r1, =CardListScreen
     ldr	r0, =CardListScreen_text_box_shown
     add	r1, r1, r0
@@ -381,7 +381,7 @@ F_080AC5E8:
     b	.L_skip_4
     .ltorg
 .L_skip_21:
-    bl	F_080C4800
+    bl	DisablePdaWindow
     ldr	r1, =CardListScreen
     ldr	r0, =CardListScreen_text_box_shown
     add	r1, r1, r0

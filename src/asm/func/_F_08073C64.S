@@ -101,7 +101,7 @@ F_08073C64:
     beq	.L_skip_3
     movs	r0, #1
     add	r1, r4, #0
-    bl	F_08031070
+    bl	CanActivateOutsideChain
     ldr	r3, [sp, #4]
     cmp	r0, #0
     beq	.L_skip_3
@@ -188,7 +188,7 @@ F_08073C64:
     bne	.L_skip_6
     movs	r0, #1
     add	r1, r5, #0
-    bl	F_08031070
+    bl	CanActivateOutsideChain
     cmp	r0, #0
     beq	.L_skip_6
     b	.L_skip_7
@@ -329,7 +329,7 @@ F_08073C64:
     lsr	r2, r2, #17
     movs	r1, #1
     movs	r3, #255
-    bl	F_080767A8
+    bl	FindWeakestTributeForAi
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     cmp	r5, #255
@@ -359,7 +359,7 @@ F_08073C64:
     add	r0, r4, #0
     movs	r1, #1
     movs	r3, #255
-    bl	F_080767A8
+    bl	FindWeakestTributeForAi
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     ldrh	r7, [r7, #36]
@@ -368,7 +368,7 @@ F_08073C64:
     add	r0, r4, #0
     movs	r1, #1
     add	r3, r5, #0
-    bl	F_080767A8
+    bl	FindWeakestTributeForAi
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r5, #255
@@ -447,7 +447,7 @@ F_08073C64:
     bge	.L_skip_16
     add	r1, r5, #0
     movs	r0, #1
-    bl	F_08031070
+    bl	CanActivateOutsideChain
     cmp	r0, #0
     beq	.L_skip_16
     ldrb	r1, [r4, #4]

@@ -4,7 +4,7 @@
 #include "game/card.h"
 #include "structs/Duelist.h"
 
-/* a monster attacks directly; the attack of a Blue-Eyes White Dragon or Red-Eyes B. Dragon rules out Burst Stream of Destruction
+/* the attack of a Blue-Eyes White Dragon or Red-Eyes B. Dragon rules out Burst Stream of Destruction
    or Inferno Fire Blast this turn */
 void ActionAttackDirectly(void) {
     switch (ActionQueue.step) {
@@ -17,11 +17,11 @@ void ActionAttackDirectly(void) {
                 switch (card_number_to_id[LOCATION_CARD(ActionQueue.current.params[0]).card]) {
                     case CARD_BLUE_EYES_WHITE_DRAGON:
                         Duelist[LOCATION_PLAYER(LOCATION_CARD(ActionQueue.current.params[0]).zone)]
-                            .unk_2AF0_2 = 1;
+                            .blue_eyes_attacked = 1;
                         break;
                     case CARD_RED_EYES_B_DRAGON:
                         Duelist[LOCATION_PLAYER(LOCATION_CARD(ActionQueue.current.params[0]).zone)]
-                            .unk_2AF0_4 = 1;
+                            .red_eyes_attacked = 1;
                         break;
                 }
             }

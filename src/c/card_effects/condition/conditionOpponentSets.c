@@ -3,9 +3,8 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
 
-/* the opponent Sets a monster */
 u32 ConditionOpponentSets(struct CardEffectArgs *args) {
-    s32 location = args->unk_4;
+    s32 location = args->event_value;
     u32 zone, opponent;
 
     if (args->event != CARD_EFFECT_EVENT_MONSTER_SET) return 0;

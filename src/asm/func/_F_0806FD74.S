@@ -19,7 +19,7 @@ F_0806FD74:
     ldrh	r2, [r2, #36]
     lsl	r0, r2, #17
     lsr	r0, r0, #17
-    bl	F_0806FD38
+    bl	FindBanishRow
     add	r2, r0, #0
     movs	r0, #1
     neg	r0, r0

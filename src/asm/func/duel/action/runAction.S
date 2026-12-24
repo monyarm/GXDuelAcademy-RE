@@ -342,7 +342,7 @@ RunAction:
     bl	ActionRollDie
     b	.L_skip_2
 .L_case_27:
-    bl	F_0801EABC
+    bl	ActionSetLifePoints
     b	.L_skip_2
 .L_case_28:
     bl	F_0801EB1C
@@ -363,7 +363,7 @@ RunAction:
     bl	F_0801CE1C
     b	.L_skip_2
 .L_case_34:
-    bl	F_0801F164
+    bl	ActionChangeField
     b	.L_skip_2
 .L_case_35:
     bl	ActionBlockMonsterZone
@@ -406,19 +406,19 @@ RunAction:
     bl	ActionSkipBattle
     b	.L_skip_2
 .L_case_49:
-    bl	F_0801DDF8
+    bl	ActionEndBattlePhase
     b	.L_skip_2
 .L_case_50:
-    bl	F_0801DE4C
+    bl	ActionForbidPositionChanges
     b	.L_skip_2
 .L_case_51:
-    bl	F_0801DEA4
+    bl	ActionSetSummonLimits
     b	.L_skip_2
 .L_case_52:
     bl	ActionLimitNextSummons
     b	.L_skip_2
 .L_case_53:
-    bl	F_0801E01C
+    bl	ActionListLocation
     b	.L_skip_2
 .L_case_54:
     bl	ActionCardEffect
@@ -523,7 +523,7 @@ RunAction:
     movs	r4, #1
     b	.L_skip_2
 .L_case_73:
-    bl	F_0801C4F4
+    bl	ActionLinkEquipCard
     movs	r4, #1
     b	.L_skip_2
 .L_case_74:
@@ -584,7 +584,7 @@ RunAction:
     bl	F_0801ED74
     b	.L_skip_2
 .L_case_91:
-    bl	F_0801C7E0
+    bl	ActionSetCardEffectFlags
     b	.L_skip_2
 .L_case_92:
     bl	F_0801B85C
@@ -620,7 +620,7 @@ RunAction:
     bl	ActionNegateAttack
     b	.L_skip_2
 .L_case_104:
-    bl	F_0801F304
+    bl	ActionShowCutIn
     b	.L_skip_2
 .L_case_105:
     bl	F_0801F35C

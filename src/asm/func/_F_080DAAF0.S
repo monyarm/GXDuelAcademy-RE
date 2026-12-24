@@ -175,7 +175,7 @@ F_080DAAF0:
     add	r0, r4, #0
     add	r1, r6, #0
     movs	r2, #0
-    bl	F_080DA7AC
+    bl	DrawEndingTextRow
     add	r4, #3
     b	.L_skip_12
     .hword 0x0000   @ pad to 4-byte boundary before the pool

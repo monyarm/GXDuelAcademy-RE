@@ -12,7 +12,7 @@ void RunBlockZoneScreen(void);
 void RunPhaseScreen(void);
 void RunBattlePhaseScreen(void);
 void RunDuelTextScreen(void);
-void F_0800B17C(void);
+void RunRoundNumberScreen(void);
 void RunShowCardScreen(void);
 void RunMessageScreen(void);
 void F_0800B0DC(void);
@@ -27,7 +27,7 @@ void RunCoinsScreen(void);
 void RunDieScreen(void);
 void F_0800B398(void);
 
-/* runs a frame of the current screen; 0 when none is running */
+/* 0 when none is running */
 s32 RunDuelScreenState(void) {
     if (DuelState.screen_running) {
         switch (DuelState.screen_state) {
@@ -76,7 +76,7 @@ s32 RunDuelScreenState(void) {
                 RunDuelTextScreen();
                 break;
             case DUEL_SCREEN_UNK_23:
-                F_0800B17C();
+                RunRoundNumberScreen();
                 break;
             case DUEL_SCREEN_SHOW_CARD:
                 RunShowCardScreen();

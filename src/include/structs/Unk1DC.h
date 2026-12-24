@@ -46,7 +46,7 @@ struct Unk1DC
     u16 unk_50;
     s16 unk_52;
     u16 unk_54;
-    u16 unk_56;
+    u16 picture_scroll;
     u8 unk_58[0x208];
     u16 choice_count;
     u8 unk_262[0xA];
@@ -65,8 +65,8 @@ struct Unk1DC
     struct ObjWindowPiece *arrows[4];
     u8 unk_4E4[0x1C];
     void *unk_500[7];
-    struct ObjWindowPiece *unk_51C[4]; /* unk_52C of them in use */
-    u16 unk_52C;
+    struct ObjWindowPiece *picture_sprites[4];
+    u16 picture_sprite_count;
     u8 unk_52E[2];
     struct ObjWindowPiece *unk_530[3];
     u16 unk_53C;

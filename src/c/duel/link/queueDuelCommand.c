@@ -4,7 +4,7 @@
 
 u16 EnqueueDuelPacket(void *packet, u32 size);
 
-/* sends a command with `size` bytes of data to the other GBA in a link duel */
+/* with `size` bytes of data, to the other GBA in a link duel */
 u32 QueueDuelCommand(u16 command, const void *data, s32 size) {
     u16 packet[128];
 

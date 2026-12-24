@@ -322,7 +322,7 @@ F_080B3480:
     add	r0, r4, #0
     mov	r1, sp
     bl	F_080E1C9C
-    bl	F_080AD820
+    bl	CopyCardListMaps
 .L_skip_2:
     ldr	r3, =0x00002B8C
     add	sp, r3

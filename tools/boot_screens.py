@@ -2,7 +2,7 @@
 """Boot screens: full-screen mode-4 bitmaps (file 0x5EF6F8, 0x5F8D20,
 0x602348; the next starts where one ends).  The first, an unused
 "KONAMI Computer Entertainment Japan" logo, nothing loads; the other two
-are loaded by F_08000E28.  Format:
+are loaded by ShowBitmapScreen.  Format:
 u32 color count, BGR555 colors, u16 width, u16 height, width*height
 palette indices (linear, not tiled), padded to 4.
 

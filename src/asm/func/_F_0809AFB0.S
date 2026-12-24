@@ -180,7 +180,7 @@ F_0809AFB0:
     cmp	r0, #0
     bne	.L_skip_15
     mov	r0, sl
-    bl	F_0809A9EC
+    bl	DrawTurnOrderBox
     movs	r3, #40
     movs	r2, #88
     str	r2, [sp, #4]

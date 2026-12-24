@@ -8,14 +8,14 @@ u16 F_08087E6C(void);
 u16 F_08087780(void) {
     u32 result;
 
-    if (CardListQueue.unk_0_1) {
+    if (CardListQueue.menu_open) {
         F_080B5AA0();
         return 0;
     }
     if (CardListScreen.text_box_shown && RunTextBox(0)) {
         CardListScreen.text_box_shown = 0;
         LoadDuelUiGraphics080ad728();
-        F_08086550();
+        LoadCardInfoSprites();
     }
     F_08087454();
     result = F_08087E6C();

@@ -3,9 +3,9 @@
   "name": "Power Destructions.",
   "price_dp": 250,
   "cards_per_pack": 5,
-  "restock_quantity": 40,
-  "unlock_code": 2,
-  "initial_stock": 30,
+  "restock": 40,
+  "restock_weeks": 2,
+  "daily_sales": 30,
   "sections": [
     [
       "97590747",

@@ -1,8 +1,8 @@
 #include "global.h"
 #include "structs/SaveData.h"
-void SortSaveDays(void); /* sorts the days */
+void SortSaveDays(void);
 
-/* the record of the current day and period; 0 if there is none */
+/* 0 if there is none */
 u32 GetCurrentDayEvent(void) {
     struct SaveData *save = &SaveData;
     u32 i;

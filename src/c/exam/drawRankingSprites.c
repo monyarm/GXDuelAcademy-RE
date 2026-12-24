@@ -4,7 +4,7 @@
 #include "game/objanime.h"
 #include "structs/StudentRankingScreen.h"
 
-/* draws the title and the arrow of the page shown */
+/* the title and the arrow of the page shown */
 void DrawRankingSprites(void) {
     s32 i;
 
@@ -52,7 +52,7 @@ void DrawRankingSprites(void) {
     }
 }
 
-/* a character's place in StudentRankingScreen.students, 0 for the others (unused) */
+/* 0 for a character who is not ranked (unused) */
 u32 GetRankedPlace(u16 character) {
     u32 place = 0;
 

@@ -22,7 +22,6 @@ void F_0809BF84(void);
 s32 RoomMenuTransitionUpdate(u32, u32);
 void FadeScreenToBlack(void);
 
-/* gives the player a booster pack, which is opened */
 s32 EventGivePack(const u16 *args) {
     s32 done = 0;
     u32 pack = args[0];

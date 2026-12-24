@@ -7,7 +7,7 @@
 
 const char *LoadPlaceName(u32 room);
 
-/* draws an entry of the map's menu with the name of a place of an area */
+/* with the name of a place of an area */
 void LoadMapMenuEntry(u32 index, u32 area, u32 choice) {
     struct MapMenuEntry *entry = MapMenu;
     const u16 *menu = table_17D7A7C[area].menu;

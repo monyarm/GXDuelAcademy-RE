@@ -181,7 +181,7 @@ EffectRitualSummon:
     ldrh	r0, [r0, #36]
     lsl	r0, r0, #17
     lsr	r0, r0, #17
-    bl	F_08059E90
+    bl	FindRitualEntry
     ldr	r2, =0x00000809
     add	r1, r5, r2
     strb	r0, [r1, #0]
@@ -241,7 +241,7 @@ EffectRitualSummon:
     cmp	r4, r2
     beq	.L_skip_9
     add	r0, r4, #0
-    bl	F_08059F90
+    bl	GetMonsterLevelAt
     cmp	r0, #0
     ble	.L_skip_9
     add	r0, r4, #0
@@ -281,7 +281,7 @@ EffectRitualSummon:
     add	r0, r8
     ldrb	r4, [r0, #0]
     add	r0, r4, #0
-    bl	F_08059F90
+    bl	GetMonsterLevelAt
     cmp	r0, #0
     ble	.L_skip_10
     add	r0, r4, #0

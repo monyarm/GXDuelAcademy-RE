@@ -87,7 +87,7 @@ F_0806F530:
     movs	r2, #4
     and	r2, r3
     orr	r1, r2
-    bl	F_080188AC
+    bl	ActionMoveCard
     movs	r0, #59
     mov	r1, r9
     cmp	r1, #0

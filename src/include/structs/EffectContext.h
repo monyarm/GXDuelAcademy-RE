@@ -37,7 +37,7 @@ struct EffectContext
     u8 unk_788_0:1;
     u8 pending_count:7;
     u8 unk_789[3];
-    struct CardEffectArgs unk_78C[2]; /* what the player is asked to respond to */
+    struct CardEffectArgs respond_to[2];
     u32 unk_7BC_0:1;
     u16 unk_7BC_1:8;
     u32 unk_7BC_9:1;
@@ -61,7 +61,7 @@ struct EffectContext
     s16 effect_index;
     u8 unk_7D2[2];
     u32 (*handler)(struct CardEffectArgs *args, struct CardEffectArgs *target);
-    u8 unk_7D8; /* location of the card whose cost or target list is open */
+    u8 listing_location; /* the card whose cost or target list is open */
     u8 unk_7D9[3];
     EffectHook cost_hook; /* called with DuelEngine.effect and .effect_target */
     EffectHook select_target_hook;

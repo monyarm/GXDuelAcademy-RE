@@ -10,7 +10,7 @@ void FadeScreenToBlack(void);
 void MoveSprites(struct ObjWindowPiece **sprites, u32 count, u32 position);
 void FreeSprite(struct ObjWindowPiece *sprite);
 
-/* shows the date in the middle of the screen; returns 1 when it is gone */
+/* in the middle of the screen; 1 when it is gone */
 u32 ShowDate(struct ObjWindowPiece **sprites, u32 count, u32 *step, s32 *timer) {
     u32 done = 0;
     /* the first sprite's scale_x holds the width of the text (CreateDateSprites) */

@@ -92,7 +92,7 @@ F_080D7978:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     movs	r1, #192
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
 .L_skip_2:
     lsl	r0, r7, #6
     movs	r1, #100
@@ -176,7 +176,7 @@ F_080D7978:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     mov	r0, r9
-    bl	F_080E30D8
+    bl	AddOamEntry8bpp
 .L_return:
     pop	{r3, r4, r5}
     mov	r8, r3

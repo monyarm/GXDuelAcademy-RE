@@ -230,7 +230,7 @@ F_0806E7A8:
     b	.L_skip_35
 .L_skip_11:
     add	r0, r5, #0
-    bl	F_0806DFE8
+    bl	HasAllThreeCutCards
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_2

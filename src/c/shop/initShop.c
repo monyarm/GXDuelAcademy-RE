@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/calendar.h"
 #include "audio_ids.h"
 #include "packs.h"
 #include "game/bg.h"
@@ -12,13 +13,13 @@ s32 GetPackKind(u32 pack);
 void ShopHBlankHandler(void);
 void PlayMusic(u32 song);
 
-/* opens the shop: whose day it is, and the packs on sale */
+/* whose day it is, and the packs on sale */
 void InitShop(void) {
     u16 count = 0;
     s32 pack;
 
     FastClearMemory(&ShopState, 228);
-    ShopState.sadie = SaveData.week_day % 7 == 6 ? 1 : 0;
+    ShopState.sadie = WEEKDAY(SaveData.today) == SATURDAY ? 1 : 0;
     switch (ShopState.sadie) {
         case 0:
             break;

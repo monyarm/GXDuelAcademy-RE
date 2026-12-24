@@ -15,7 +15,7 @@ u16 F_080A88FC(void);
 u16 F_080A9458(void);
 u16 F_080A947C(void);
 u16 F_080A94DC(void);
-s32 F_080A94A0(u8 *name);
+s32 CopyEnteredName(u8 *name);
 void F_0809BF5C(void);
 void F_0809BF84(void);
 s32 RoomMenuTransitionUpdate(u32, u32);
@@ -60,7 +60,7 @@ s32 EventNameEntry(const u16 *args) {
             break;
         case 5:
             if (F_080A94DC() != 1) break;
-            if (F_080A94A0((u8 *)SaveData.player.name) == 1) RoomState.name_entered = 1;
+            if (CopyEnteredName((u8 *)SaveData.player.name) == 1) RoomState.name_entered = 1;
             else RoomState.name_entered = 0;
             F_0809BF5C();
             F_0809BF84();

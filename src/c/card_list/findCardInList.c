@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/CardListData.h"
 
-/* the index of a card in a list, the list's length without one */
+/* the list's length without one */
 u32 FindCardInList(u16 list, u16 card) {
     struct CardListHalf *half = &CardListData.unk_0[list];
     s32 i;

@@ -118,7 +118,7 @@ F_080A9D9C:
     lsr	r3, r3, #16
     movs	r0, #1
     add	r1, r5, #0
-    bl	F_080A9C7C
+    bl	DrawShadowedCharacter
     b	.L_skip_8
     .ltorg
 .L_skip_7:
@@ -131,7 +131,7 @@ F_080A9D9C:
     lsr	r4, r4, #16
     movs	r0, #0
     add	r3, r4, #0
-    bl	F_080A9C7C
+    bl	DrawShadowedCharacter
     lsr	r1, r5, #8
     add	r2, r6, #0
     add	r2, #8
@@ -139,7 +139,7 @@ F_080A9D9C:
     lsr	r2, r2, #16
     movs	r0, #0
     add	r3, r4, #0
-    bl	F_080A9C7C
+    bl	DrawShadowedCharacter
 .L_skip_8:
     add	r6, #16
     cmp	r7, #4
@@ -194,7 +194,7 @@ F_080A9D9C:
     lsr	r2, r2, #16
     movs	r0, #1
     lsr	r3, r4, #16
-    bl	F_080A9C7C
+    bl	DrawShadowedCharacter
     add	r6, #16
     add	r5, #2
     add	r7, #1
@@ -204,7 +204,7 @@ F_080A9D9C:
     lsr	r2, r2, #16
     movs	r0, #0
     lsr	r3, r4, #16
-    bl	F_080A9C7C
+    bl	DrawShadowedCharacter
     add	r6, #8
     add	r5, #1
 .L_skip_15:
@@ -252,7 +252,7 @@ F_080A9D9C:
     lsl	r3, r0, #16
     lsr	r3, r3, #16
     movs	r0, #1
-    bl	F_080A9C7C
+    bl	DrawShadowedCharacter
     add	r6, #16
     add	r5, #2
     add	r7, #1
@@ -264,7 +264,7 @@ F_080A9D9C:
     lsl	r3, r0, #16
     lsr	r3, r3, #16
     movs	r0, #0
-    bl	F_080A9C7C
+    bl	DrawShadowedCharacter
     add	r6, #8
     add	r5, #1
 .L_skip_21:

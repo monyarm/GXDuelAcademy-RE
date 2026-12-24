@@ -450,7 +450,7 @@ RunAiSummon:
     movs	r3, #1
     bl	RecordMonsterSet
     movs	r0, #0
-    bl	F_08061574
+    bl	PayForChainEnergy
     ldr	r0, =SysState
     movs	r4, #130
     lsl	r4, r4, #2
@@ -520,16 +520,16 @@ RunAiSummon:
     bl	ShowEffectActivationDialogue
     ldrb	r4, [r5, #0]
     movs	r0, #1
-    bl	F_08011120
+    bl	FindEmptySpellTrapZone
     movs	r1, #63
     and	r1, r0
     lsl	r1, r1, #4
     ldr	r0, =0x00009408
     orr	r1, r0
     add	r0, r4, #0
-    bl	F_080188AC
+    bl	ActionMoveCard
     movs	r0, #1
-    bl	F_08061574
+    bl	PayForChainEnergy
     b	.L_skip_35
     .ltorg
 .L_skip_33:
@@ -623,16 +623,16 @@ RunAiSummon:
     bl	ShowEffectActivationDialogue
     ldrb	r4, [r6, #0]
     movs	r0, #1
-    bl	F_08011120
+    bl	FindEmptySpellTrapZone
     movs	r1, #63
     and	r1, r0
     lsl	r1, r1, #4
     ldr	r0, =0x00009408
     orr	r1, r0
     add	r0, r4, #0
-    bl	F_080188AC
+    bl	ActionMoveCard
     movs	r0, #1
-    bl	F_08061574
+    bl	PayForChainEnergy
     b	.L_skip_40
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

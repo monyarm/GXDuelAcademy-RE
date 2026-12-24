@@ -4,7 +4,7 @@
 
 u16 GetPuzzleId(u16 level, u16 number);
 
-/* draws the plates of a level's puzzles, 4 in a row; at the start the rows slide in from the right */
+/* 4 in a row; at the start the rows slide in from the right */
 void DrawPuzzlePlates(u16 level, u16 count, u16 frame) {
     s32 row, column;
 

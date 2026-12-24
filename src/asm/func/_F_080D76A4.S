@@ -40,7 +40,7 @@ F_080D76A4:
     lsl	r3, r3, #6
     movs	r1, #64
     add	r2, r4, #0
-    bl	F_080E347C
+    bl	AddFlippedOamEntry
 .L_skip:
     movs	r4, #78
     movs	r3, #100
@@ -70,7 +70,7 @@ F_080D76A4:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     add	r0, r4, #0
-    bl	F_080E347C
+    bl	AddFlippedOamEntry
 .L_skip_2:
     movs	r4, #113
     mov	r5, r8

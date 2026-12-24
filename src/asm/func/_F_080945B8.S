@@ -4,7 +4,7 @@ F_080945B8:
     push	{r4, r5, r6, lr}
     ldr	r4, =DuelFieldState
     ldrh	r0, [r4, #30]
-    bl	F_0809451C
+    bl	DrawSlidingMessage
     add	r5, r4, #0
     add	r5, #96
     ldrb	r1, [r5, #0]

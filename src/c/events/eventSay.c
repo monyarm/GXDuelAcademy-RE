@@ -27,7 +27,8 @@ s32 EventSay(const u16 *args) {
         }
         DialogFormatSetup(text, 0xB01, 0x81D);
         for (i = 0; i <= 1; i++) {
-            if (RoomNpcs.manager.layers[i].unk_0 == speaker || speaker == 36) RoomNpcs.slides[i].speaking = 1;
+            if (RoomNpcs.manager.layers[i].character == speaker || speaker == 36)
+                RoomNpcs.slides[i].speaking = 1;
             else RoomNpcs.slides[i].speaking = 0;
             if (speaker == 0) RoomNpcs.slides[i].speaking = 0;
         }

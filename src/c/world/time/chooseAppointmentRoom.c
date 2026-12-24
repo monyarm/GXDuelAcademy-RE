@@ -11,7 +11,7 @@
 u32 ChooseAppointmentRoom(u32 days, u32 period, u32 character) {
     u32 list[26];
     u32 open = 0;
-    u32 weekday = (SaveData.week_day + days) % 7;
+    u32 weekday = (SaveData.today + days) % 7;
     u32 dorm = SaveData.player.dorm;
     u32 rooms = ALL_ROOMS;
     u32 i;

@@ -7,7 +7,7 @@ s32 Div(s32 a, s32 b);
 void ClearOptionPicker(void);
 void DrawPickerOption(u32 option);
 
-/* changes to another option of the option picker; 1 once it is shown */
+/* 1 once it is shown */
 u32 ChangePickerOption(u32 option) {
     struct OptionPicker *picker = SysState.option_picker;
     u32 done = 0;

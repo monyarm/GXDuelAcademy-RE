@@ -66,7 +66,7 @@ F_080D50C4:
     bl	F_080D5068
     add	r0, r4, #0
     bl	CardDisplayRenderer
-    bl	F_080D4984
+    bl	DarkenOtherRows
     pop	{r4, r5, r6}
     pop	{r0}
     bx	r0

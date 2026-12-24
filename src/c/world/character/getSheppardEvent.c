@@ -4,7 +4,6 @@
 
 u16 GetFlag(u32 flag);
 
-/* the event of talking to Sheppard */
 u32 GetSheppardEvent(void) {
     u32 event = 0;
 

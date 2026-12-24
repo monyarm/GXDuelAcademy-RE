@@ -180,14 +180,14 @@ F_08007A08:
     orr	r0, r3
     strb	r0, [r1, #0]
     movs	r0, #0
-    bl	F_08011120
+    bl	FindEmptySpellTrapZone
     movs	r1, #63
     and	r1, r0
     lsl	r1, r1, #4
     ldr	r0, =0x00001408
     orr	r1, r0
     movs	r0, #4
-    bl	F_080188AC
+    bl	ActionMoveCard
     movs	r0, #1
     movs	r1, #4
     movs	r2, #1
@@ -196,7 +196,7 @@ F_08007A08:
     bl	AnnounceMove
     movs	r0, #0
     movs	r1, #4
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     ldr	r4, =0x00005634
     add	r3, r5, r4
     b	.L_skip_7

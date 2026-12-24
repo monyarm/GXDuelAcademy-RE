@@ -569,7 +569,7 @@ F_0800624C:
     add	r1, r4, r2
     ldr	r1, [r1, #0]
     movs	r2, #1
-    bl	F_0808C658
+    bl	OpenActivationSettings
     ldr	r0, =DuelState_unk_434_0
     add	r4, r4, r0
     ldrb	r2, [r4, #0]
@@ -884,7 +884,7 @@ F_0800624C:
     b	.L_F_08006DD2
     .ltorg
 .L_case_37:
-    bl	F_0800DB20
+    bl	FadeOutDuelSetup
     cmp	r0, #0
     bne	.L_skip_50
     b	.L_F_08006DD2
@@ -1048,7 +1048,7 @@ F_0800624C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_44:
-    bl	F_08009D20
+    bl	LoadLinkErrorStep
     cmp	r0, #0
     bne	.L_skip_61
     b	.L_F_08006DD2
@@ -1060,10 +1060,10 @@ F_0800624C:
     b	.L_skip_62
     .ltorg
 .L_case_45:
-    bl	F_08009D30
+    bl	FadeInLinkError
     b	.L_skip_63
 .L_case_46:
-    bl	F_08009D4C
+    bl	WaitOnLinkError
     cmp	r0, #0
     bne	.L_skip_64
     b	.L_F_08006DD2
@@ -1076,7 +1076,7 @@ F_0800624C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_47:
-    bl	F_08009D5C
+    bl	FadeOutLinkError
 .L_skip_63:
     cmp	r0, #0
     bne	.L_skip_60
@@ -1235,7 +1235,7 @@ F_0800624C:
     add	r0, r0, r1
     movs	r1, #0
     str	r1, [r0, #0]
-    bl	F_08008178
+    bl	SetUpPuzzleField
     ldr	r4, =DuelState
     ldrb	r6, [r4, #31]
     lsr	r0, r6, #6

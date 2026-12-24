@@ -2,8 +2,8 @@
 #include "game/event.h"
 #include "structs/SaveData.h"
 
-/* closes the window around the middle of the screen; 1 once it is shut */
-s32 F_080A16D4(void) {
+/* 1 once it is shut */
+s32 CloseMiddleWindow(void) {
     s32 width, dark;
 
     EventWork.frames_left -= SAVE_ANIMATION_SPEED + 1;

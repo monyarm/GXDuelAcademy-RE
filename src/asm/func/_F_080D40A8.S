@@ -86,7 +86,7 @@ F_080D40A8:
     and	r0, r3
     cmp	r0, #0
     beq	.L_skip_3
-    bl	F_080B7B20
+    bl	GetPreviousSortOrder
     ldr	r2, .L_pool_10
     ldr	r5, .L_pool_11
     add	r2, r2, r5
@@ -111,7 +111,7 @@ F_080D40A8:
     and	r0, r5
     cmp	r0, #0
     beq	.L_skip_4
-    bl	F_080B7B84
+    bl	GetNextSortOrder
     ldr	r2, .L_pool_10
     ldr	r1, .L_pool_11
     add	r2, r2, r1
@@ -327,7 +327,7 @@ F_080D40A8:
     lsl	r0, r0, #20
     lsr	r0, r0, #20
     bl	F_080D5068
-    bl	F_080D4984
+    bl	DarkenOtherRows
     ldr	r0, [r4, #0]
     ldr	r1, .L_pool_37
     and	r0, r1

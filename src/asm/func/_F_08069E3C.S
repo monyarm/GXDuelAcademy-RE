@@ -212,7 +212,7 @@ F_08069E50:
 .L_skip_25:
     lsr	r1, r4, #24
     add	r0, r7, #0
-    bl	F_0801AAA4
+    bl	QueueHighlightCard
     mov	r3, r9
     ldr	r1, [r3, #0]
     lsl	r1, r1, #11
@@ -289,7 +289,7 @@ F_08069E50:
 .L_skip_30:
     lsr	r1, r4, #24
     add	r0, r7, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     mov	r4, r9
     ldrh	r4, [r4, #2]
     lsl	r0, r4, #19
@@ -367,7 +367,7 @@ F_08069E50:
 .L_skip_34:
     lsr	r1, r4, #24
     add	r0, r7, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     mov	r4, r9
     ldrh	r4, [r4, #2]
     lsl	r0, r4, #19
@@ -383,7 +383,7 @@ F_08069E50:
 .L_loop:
     add	r0, r7, #0
     add	r1, r3, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     b	.L_skip_35
 .L_skip_12:
     ldr	r1, =BattleState
@@ -775,7 +775,7 @@ F_08069E50:
     mov	r2, r8
     lsr	r1, r2, #24
     add	r0, r3, #0
-    bl	F_0801AAA4
+    bl	QueueHighlightCard
     ldrb	r1, [r4, #16]
     add	r0, r7, #0
     movs	r2, #0
@@ -841,7 +841,7 @@ F_08069E50:
     mov	r3, r8
     lsr	r1, r3, #24
     add	r0, r7, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     mov	r4, sl
     ldr	r0, [r4, #0]
     lsl	r0, r0, #11
@@ -912,7 +912,7 @@ F_08069E50:
     mov	r4, r8
     lsr	r1, r4, #24
     add	r0, r7, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     mov	r1, sl
     ldr	r0, [r1, #0]
     lsl	r0, r0, #11
@@ -1006,7 +1006,7 @@ F_08069E50:
 .L_loop_3:
     add	r0, r7, #0
     add	r1, r3, #0
-    bl	F_0801AA84
+    bl	QueueShowSummonFromHand
     b	.L_skip_84
 .L_skip_59:
     movs	r0, #1

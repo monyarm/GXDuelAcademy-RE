@@ -36,7 +36,7 @@ EffectPatroid:
     ldrh	r1, [r5, #0]
     lsl	r0, r1, #23
     lsr	r0, r0, #24
-    bl	F_08018850
+    bl	QueueUseOncePerTurnEffect
     movs	r4, #0
     ldr	r6, =TargetSelect
 .L_loop:

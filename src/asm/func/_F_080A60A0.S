@@ -195,7 +195,7 @@ F_080A60A0:
     ldr	r0, [sp, #0]
     mov	r1, r9
     ldr	r2, [sp, #4]
-    bl	F_080A6038
+    bl	LoadCardPictureColors
     add	sp, #20
     pop	{r3, r4, r5}
     mov	r8, r3

@@ -14,7 +14,6 @@ u16 F_080B06F4(void);
 s32 RoomMenuTransitionUpdate(u32, u32);
 void FadeScreenToBlack(void);
 
-/* event opcode 42: the card list */
 s32 EventCardListScreen(void) {
     s32 done = 0;
     u32 i;

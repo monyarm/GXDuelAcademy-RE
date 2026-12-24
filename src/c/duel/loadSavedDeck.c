@@ -4,7 +4,7 @@
 
 void F_0800F9DC(u32 player, u16 card);
 
-/* gives player 0 the cards of the deck in use */
+/* into player 0's Deck */
 void LoadSavedDeck(void) {
     u32 deck = SAVE_DECK;
     s32 i;

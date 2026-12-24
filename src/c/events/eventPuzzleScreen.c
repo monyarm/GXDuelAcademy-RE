@@ -15,7 +15,6 @@ void F_0809BF84(void);
 s32 RoomMenuTransitionUpdate(u32, u32);
 void FadeScreenToBlack(void);
 
-/* event opcode 45: the list of duel puzzles */
 s32 EventPuzzleScreen(void) {
     s32 done = 0;
     u32 i;

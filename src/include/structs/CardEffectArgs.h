@@ -42,9 +42,9 @@ struct CardEffectArgs
     u8 unk_2_4:1; /* set beside `negated` when action 80 has a parameter */
     u8 unk_2_5:3;
     u8 unk_3;
-    u16 unk_4; /* event-dependent payload: location for DestroySummoned, LP amount for GainLpOnBattleDamage,
+    u16 event_value; /* event-dependent payload: location for DestroySummoned, LP amount for GainLpOnBattleDamage,
                   packed [player, slot] for Cut4657, or the first operand for the event's trigger */
-    u16 unk_6; /* second event-dependent payload: location for SasukeSamurai4 and MechaDogMarron */
+    u16 event_value_2; /* second event-dependent payload: location for SasukeSamurai4 and MechaDogMarron */
     u8 target_count:4;
     u8 unk_8_4:4;
     u8 targets[8]; /* their locations */
@@ -73,6 +73,6 @@ struct CardChain
 /* sub_event as the code tests it, through byte 1 */
 #define CARD_EFFECT_ARGS_SUB_EVENT_IS(args, v) ((0x1E & ((u8 *)(args))[1]) == (v) << 1)
 /* ATTACK_DECLARED payload: the attacking monster's player in the low byte and its slot in the high byte */
-#define CARD_EFFECT_ARGS_ATTACKER_PLAYER(args) ((args)->unk_4 & 0xFF)
-#define CARD_EFFECT_ARGS_ATTACKER_SLOT(args)   ((args)->unk_4 >> 8)
+#define CARD_EFFECT_ARGS_ATTACKER_PLAYER(args) ((args)->event_value & 0xFF)
+#define CARD_EFFECT_ARGS_ATTACKER_SLOT(args)   ((args)->event_value >> 8)
 #endif

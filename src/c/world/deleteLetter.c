@@ -7,7 +7,6 @@ void F_080AA048(void);
 void DrawEnteredName(void);
 void PlaySfx(u32 id);
 
-/* takes the last letter of the name away */
 s32 DeleteLetter(void) {
     if (NAME_ENTRY_SCREEN->length == 0) {
         PlaySfx(SOUND_ERROR);

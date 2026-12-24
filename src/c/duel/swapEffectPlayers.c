@@ -22,25 +22,27 @@ void SwapEffectPlayers(struct CardEffectArgs *args) {
         case CARD_EFFECT_EVENT_BEFORE_DAMAGE_CALCULATION:
         case 18:
         case CARD_EFFECT_EVENT_DAMAGE_STEP:
-            args->unk_4 = LOCATION_WITH_PLAYER(args->unk_4, LOCATION_PLAYER(args->unk_4) ^ 1);
-            args->unk_6 = LOCATION_WITH_PLAYER(args->unk_6, LOCATION_PLAYER(args->unk_6) ^ 1);
+            args->event_value =
+                LOCATION_WITH_PLAYER(args->event_value, LOCATION_PLAYER(args->event_value) ^ 1);
+            args->event_value_2 =
+                LOCATION_WITH_PLAYER(args->event_value_2, LOCATION_PLAYER(args->event_value_2) ^ 1);
             break;
         case CARD_EFFECT_EVENT_DESTROYED:
         case CARD_EFFECT_EVENT_DESTROYED_IN_BATTLE:
         case CARD_EFFECT_EVENT_SENT_TO_GRAVEYARD:
-            args->unk_4 = SwapLocationPlayers(args->unk_4);
-            args->unk_6 = SwapLocationPlayers(args->unk_6);
+            args->event_value = SwapLocationPlayers(args->event_value);
+            args->event_value_2 = SwapLocationPlayers(args->event_value_2);
             break;
         case CARD_EFFECT_EVENT_DAMAGE:
-            args->unk_6 = 1 - (args->unk_6 & 1);
+            args->event_value_2 = 1 - (args->event_value_2 & 1);
             break;
         case CARD_EFFECT_EVENT_BATTLE_DAMAGE: {
-            u8 first = args->unk_6;
-            u8 second = args->unk_6 >> 8;
+            u8 first = args->event_value_2;
+            u8 second = args->event_value_2 >> 8;
 
             first = LOCATION_WITH_PLAYER(first, LOCATION_PLAYER(first) ^ 1);
             second = LOCATION_WITH_PLAYER(second, LOCATION_PLAYER(second) ^ 1);
-            args->unk_6 = second << 8 | first;
+            args->event_value_2 = second << 8 | first;
             break;
         }
     }

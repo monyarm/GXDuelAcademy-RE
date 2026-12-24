@@ -7,10 +7,10 @@ void F_080D3130(void);
 u16 F_080D3D58(void);
 void F_080D3850(void);
 void F_080D40A8(void);
-void F_080D3AF4(void);
+void RunOpenedCardText(void);
 void OpenedCardsScrollBarKeys(void);
 void F_080D36AC(void);
-void F_080D4374(void);
+void RunOpenedCardSettings(void);
 
 s32 F_080D3BBC(void) {
     switch (PackOpening.unk_17A4_9) {
@@ -26,7 +26,7 @@ s32 F_080D3BBC(void) {
             F_080D40A8();
             break;
         case 7:
-            F_080D3AF4();
+            RunOpenedCardText();
             break;
         case 9:
             F_080D36AC();
@@ -38,7 +38,7 @@ s32 F_080D3BBC(void) {
             if (!CARD_LIST_BOX_MOVING) OpenedCardsScrollBarKeys();
             break;
         case 10:
-            F_080D4374();
+            RunOpenedCardSettings();
             break;
         default:
             return 1;

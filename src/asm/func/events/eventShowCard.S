@@ -68,11 +68,11 @@ EventShowCard:
 .L_case:
     movs	r0, #1
     movs	r1, #40
-    bl	F_080A2D48
+    bl	StartRoomBlend
     b	.L_skip_5
 .L_case_2:
     movs	r0, #40
-    bl	F_080A2E58
+    bl	RunRoomBlend
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -96,7 +96,7 @@ EventShowCard:
     lsl	r1, r1, #2
     add	r0, r4, #0
     movs	r2, #80
-    bl	F_0809D590
+    bl	LoadCardPictureObj
     b	.L_skip_5
 .L_case_5:
     movs	r6, #0
@@ -590,7 +590,7 @@ EventShowCard:
 .L_skip_12:
     ldr	r0, =MessageText
     movs	r1, #10
-    bl	F_0809DB58
+    bl	DrawTextInBox
     ldr	r0, =RoomState
     movs	r1, #90
     strh	r1, [r0, #18]
@@ -1016,7 +1016,7 @@ EventShowCard:
     bne	.L_F_080A3882
     movs	r0, #0
     movs	r1, #40
-    bl	F_080A2D48
+    bl	StartRoomBlend
     ldrh	r0, [r4, #16]
     add	r0, #1
     strh	r0, [r4, #16]
@@ -1024,7 +1024,7 @@ EventShowCard:
     .ltorg
 .L_case_12:
     movs	r0, #40
-    bl	F_080A2F04
+    bl	CrossFadeRoomPictures
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1

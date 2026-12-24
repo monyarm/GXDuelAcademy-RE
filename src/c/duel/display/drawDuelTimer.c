@@ -2,13 +2,13 @@
 #include "game/gfx.h"
 #include "structs/SysState.h"
 
-s32 F_08099668(s32 player, u32 time);
+s32 IsTimeWarningOn(s32 player, u32 time);
 
 #define DIGIT(number) (palette << 12 | (number) % 10 + 999)
 
 /* draws the time a duel has left as h:mm:ss; its colour blinks during a warning */
 void DrawDuelTimer(u32 seconds) {
-    u16 warning = F_08099668(0, seconds);
+    u16 warning = IsTimeWarningOn(0, seconds);
     s32 palette = 9;
     u16 hours = seconds / 3600;
     u16 minutes = seconds / 60 - hours * 60;

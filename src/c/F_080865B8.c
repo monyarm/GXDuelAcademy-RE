@@ -13,7 +13,7 @@ void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
 void BgResetOffsets(void);
 void F_080BA09C(void);
 void RenderDuelFieldBackground(void);
-void F_08086550(void);
+void LoadCardInfoSprites(void);
 
 void F_080865B8(void) {
     SysState.vblank_callback = NULL;
@@ -29,7 +29,7 @@ void F_080865B8(void) {
     LoadDataInWordChuncks((u8 *)&VRAM + 0xDB80, ui_card_list_count_gems, 2 * 32);
     LoadDataInWordChuncks((u8 *)&PLTT + 0x1C0, ui_card_list_frame_parts_pal, 32);
     LoadDataInWordChuncks((u8 *)&VRAM + 0xDBC0, ui_card_list_frame_parts, 8 * 32);
-    F_08086550();
+    LoadCardInfoSprites();
     CardListParams.unk_0_0 = 1;
     REG_BG1CNT = 0x309;
     REG_DISPCNT |= DISPCNT_BG1;

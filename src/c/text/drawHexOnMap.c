@@ -5,7 +5,7 @@
 extern const u32 font_desc_width[2][2];
 void DrawAsciiGlyphOnMap(u16 a0, u16 position, void *map, u32 letter);
 
-/* draws a number in hexadecimal, its last digit at `position` */
+/* the last digit at `position` */
 void DrawHexOnMap(u16 a0, u16 position, void *map, u16 value) {
     s32 width = font_desc_width[1][TextState.large];
     s32 x = (u8)position;

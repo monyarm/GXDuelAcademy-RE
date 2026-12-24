@@ -33,7 +33,8 @@ s32 EffectCut5101(struct CardEffectArgs *args, u32 target) {
                 return EFFECT_HANDLER_STEP_121;
             case EFFECT_HANDLER_STEP_121:
                 for (i = 0; i <= 2; i++) {
-                    if (i != EffectContext.handler_location) F_080195A8(args->player, args->targets[i], 0, 0);
+                    if (i != EffectContext.handler_location)
+                        DiscardHandCard(args->player, args->targets[i], 0, 0);
                 }
                 return EFFECT_HANDLER_STEP_120;
             case EFFECT_HANDLER_STEP_120:

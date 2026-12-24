@@ -6,7 +6,7 @@ void PushCardListCommand(u16 command, u16 a1, u16 a2, u16 a3) {
     u16 next;
     s32 end;
 
-    if (CardListQueue.unk_0_1) return;
+    if (CardListQueue.menu_open) return;
     end = CardListQueue.end;
     end = (u16)((end + 1) % 32);
     next = end;

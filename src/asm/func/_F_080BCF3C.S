@@ -140,7 +140,7 @@ F_080BCF3C:
     neg	r4, r0
     orr	r4, r0
     lsr	r4, r4, #31
-    bl	F_080BB890
+    bl	GetDialogueMap
     ldrb	r2, [r5, #16]
     lsl	r1, r2, #1
     add	r0, r0, r1

@@ -6,9 +6,9 @@ s32 F_080C23E4(u32 mail, u32 character, u32 kind, u32 value);
 s32 F_080C2624(void);
 s32 ScrollDuelistBio(void);
 s32 F_080C27A8(void);
-s32 F_080C2804(void);
+s32 CloseNewMail(void);
 
-/* the PDA rings with a new mail about a duelist */
+/* the PDA rings */
 void RunPdaNewMail(void) {
     switch (PdaScreen.page_step) {
         case 0:
@@ -39,7 +39,7 @@ void RunPdaNewMail(void) {
             }
             break;
         case 5:
-            if (F_080C2804()) {
+            if (CloseNewMail()) {
                 SysState.mail_waiting = 0;
                 PdaScreen.substep = 0;
                 CLOSE_PDA_PAGE();

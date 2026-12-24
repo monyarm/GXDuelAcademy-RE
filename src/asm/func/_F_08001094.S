@@ -132,7 +132,7 @@ F_08001094:
     b	.L_skip_5
 .L_skip_4:
     ldr	r0, =boot_screen_konami
-    bl	F_08000E28
+    bl	ShowBitmapScreen
     ldr	r1, =REG_BG2CNT
     movs	r0, #1
     strh	r0, [r1, #0]

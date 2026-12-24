@@ -4,7 +4,6 @@
 
 const void *GetPackName(u32 pack);
 
-/* the name of a pack */
 void ShowPackName(u16 pack) {
     u16 *map;
     u16 tile;

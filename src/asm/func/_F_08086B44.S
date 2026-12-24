@@ -204,7 +204,7 @@ F_08086B44:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    bl	F_080B7B20
+    bl	GetPreviousSortOrder
     lsl	r0, r0, #16
     lsr	r1, r0, #16
     movs	r0, #28

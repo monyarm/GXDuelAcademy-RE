@@ -6,7 +6,7 @@ void DialogFormatSetup(u32 a0, u32 position, u32 size);
 void DialogSetTextAlignment(u32 alignment);
 void F_0809C9FC(u32 size, u32 a1);
 
-/* opens the dialogue window over 10 frames */
+/* over 10 frames */
 s32 EventWindowOpen(void) {
     if (!RoomState.command_started) {
         if (RoomDialog.open) goto done;

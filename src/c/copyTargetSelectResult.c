@@ -2,7 +2,7 @@
 
 extern u16 UnkRam_020278A6[];
 
-/* copies locations, which are two to a halfword */
+/* two locations to a halfword */
 void CopyTargetSelectResult(u8 *locations, s32 count) {
     s32 i;
 

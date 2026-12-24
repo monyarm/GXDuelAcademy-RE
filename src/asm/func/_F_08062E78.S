@@ -34,7 +34,7 @@ F_08062E78:
 .L_loop:
     add	r0, r5, #0
     add	r1, r3, #0
-    bl	F_0801AAA4
+    bl	QueueHighlightCard
     b	.L_skip_8
 .L_skip_4:
     ldr	r2, =0x0000131D
@@ -129,7 +129,7 @@ F_08062E78:
 .L_loop_3:
     add	r0, r5, #0
     add	r1, r3, #0
-    bl	F_0801AAA4
+    bl	QueueHighlightCard
     b	.L_skip_14
 .L_skip_11:
     add	r0, r5, #0

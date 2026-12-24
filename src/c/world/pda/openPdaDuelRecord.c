@@ -13,7 +13,6 @@ s32 GetDuelStatByType(u32 character, u32 kind);
 void F_080C68AC(void);
 void DrawPdaDuelRecord(void);
 
-/* opens the PDA's page of the player's duel record */
 s32 OpenPdaDuelRecord(void) {
     PdaScreen.cards_collected = GetCardCollectionCount(0) * 1000 / card_total_number;
     PdaScreen.timed_duels_cleared = GetTimedDuelClearCount() * 5;
