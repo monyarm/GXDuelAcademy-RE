@@ -122,10 +122,12 @@
    "jp": "守備力が８００ポイント以下の表側表示モンスター１体を破壊する。"
   },
   {
+   "label": "str_randomly_select_and_discard_1_card",
    "en": "Randomly select and discard 1 card in your opponent's hand.",
    "jp": "相手の手札をランダムに１枚選択して捨てる。"
   },
   {
+   "label": "str_discard_top_2_cards_on_your_opponents_deck",
    "en": "Discard top 2 cards on your opponent's Deck to the Graveyard.",
    "jp": "相手のデッキの上から２枚を墓地へ送る。"
   },
@@ -146,6 +148,7 @@
    "jp": "自分フィールド上モンスターを１体選択して破壊する。"
   },
   {
+   "label": "str_effect_does_not_activate",
    "en": "Effect does not activate",
    "jp": "効果を発動しない"
   },

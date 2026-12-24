@@ -1410,7 +1410,7 @@ REMOTE_DIR = '.cache/gxda-lift'     # on the remote host, relative to its home
 # what a lift run reads (tools/agbcc: the prebuilt compilers, whose ELF interpreter must exist
 # on the host, e.g. the same glibc copied with `nix copy --to ssh-ng://HOST <glibc path>`)
 REMOTE_INPUTS = ['tools/lift.py', 'tools/gxda', 'tools/agbcc', 'tools/asmlift', 'tools/m2c', 'tools/pyenv', 'src/include', 'src/asm', 'src/c',
-                 'src/ld', 'src/linker.ld', 'src/data', 'decomp.yaml', 'tmp/rebuilt.elf', 'tmp/generated']
+                 'src/ld', 'src/linker.ld', 'src/data', 'decomp.yaml', 'tmp/rebuilt.elf']
 
 
 @functools.lru_cache(maxsize=None)
@@ -1474,6 +1474,9 @@ def remote_sync(host: str, extra: list = ()) -> None:
     subprocess.run(['ssh', host, f'mkdir -p {REMOTE_DIR}/tmp/preprocessed/asm {REMOTE_DIR}/tmp/lift'], check=True)
     subprocess.run(['rsync', '-a', '--relative', '--delete', '--exclude', '__pycache__', *REMOTE_INPUTS, *extra,
                     f'{host}:{REMOTE_DIR}/'], cwd=ROOT, check=True)
+    # tmp/generated may be a symlink here, and a plain folder there
+    subprocess.run(['ssh', host, f'cd {REMOTE_DIR}/tmp && if [ -L generated ]; then rm generated; fi'], check=True)
+    subprocess.run(['rsync', '-a', '--delete', 'tmp/generated/', f'{host}:{REMOTE_DIR}/tmp/generated/'], cwd=ROOT, check=True)
     # the preprocessed tree links to src/asm by absolute paths: copy the files instead
     subprocess.run(['rsync', '-aL', '--delete', 'tmp/preprocessed/asm/', f'{host}:{REMOTE_DIR}/tmp/preprocessed/asm/'],
                    cwd=ROOT, check=True)
