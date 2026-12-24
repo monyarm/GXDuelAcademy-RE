@@ -360,7 +360,7 @@ F_08095FF8:
     add	r7, #1
     cmp	r7, #20
     ble	.L_loop
-    ldr	r1, =type_ptr_table_main
+    ldr	r1, =type_names
     ldr	r0, =PromptState
     ldr	r2, =PromptState_unk_814
     add	r0, r0, r2
@@ -431,7 +431,7 @@ F_08095FF8:
     add	r7, #1
     cmp	r7, #6
     ble	.L_loop_2
-    ldr	r1, =type_ptr_table_main + 0x64
+    ldr	r1, =attribute_names
     ldr	r0, =PromptState
     ldr	r3, =PromptState_unk_814
     add	r0, r0, r3

@@ -31,7 +31,7 @@
 #include "structs/BattleState.h"
 #include "structs/MonsterRecord.h"
 #include "structs/CardStats.h"
-#include "structs/AiSpecialCard.h"
+#include "structs/BanishCost.h"
 #include "structs/CardEffect.h"
 #include "structs/CardStatText.h"
 #include "structs/DeckPool.h"

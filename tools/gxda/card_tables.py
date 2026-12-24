@@ -31,7 +31,7 @@ Other cards are named by their card_ordinal slug ("ord_<n>" for cut cards).
                    card (binary searched by _F_080C07CC, the column picked
                    by a setting); [a, b, c], values 1-3 (meaning of each
                    value not confirmed).
-  ai               0x17DFF44 (ai_special_bank): {"param_a", "param_b"},
+  ai               0x17DFF44 (banish_costs): {"param_a", "param_b"},
                    {u16 card, u16 a, u16 b, u16 0}, sorted by card; read by
                    the AI (_F_0806FD38, _F_0806FF54, ...), meaning unknown.
   related_cards    0x17EDE50: four tables of 28-byte records {u32 bits 0-3
@@ -372,7 +372,7 @@ def emit(cards: list, cut: list) -> dict:
     def wa(label):
         return asmout.Writer().raw(asmout.header('format_card_tables.py')).label(label)
     fus, rit, upk, stx = w('card_type_category_lut'), w('ritual_table'), w('upkeep_costs'), w('card_stat_text')
-    uni, bank, con, ban = w('union_partners'), w('ai_special_bank'), w('ai_group_dragon_cannon_materials'), w('banlist')
+    uni, bank, con, ban = w('union_partners'), w('banish_costs'), w('ai_group_dragon_cannon_materials'), w('banlist')
     eff, labels, pw = w('card_effect_table'), _labels(), w('password_costs')
     eff_exprs, eff_externs = [], set()
 
@@ -447,7 +447,7 @@ def emit(cards: list, cut: list) -> dict:
     for name, cd in (('related_cards', rel), ('fusions', fus), ('rituals', rit),
                      ('upkeep_costs', upk), ('card_stat_text', stx),
                      ('same_name_cards', same), ('union_partners', uni),
-                     ('ai_special_bank', bank), ('contact_fusions', con),
+                     ('banish_costs', bank), ('contact_fusions', con),
                      ('banlist', ban), ('password_costs', pw), ('field_bonus', fb),
                      ('card_effects', eff)):
         out[f'c_src/{name}.c'] = cd.render('format_card_tables.py')

@@ -448,7 +448,7 @@ DrawQuestion:
     ldr	r0, [r1, #0]
     str	r0, [r2, #4]
     ldr	r2, =0x0000200B
-    ldr	r0, =type_ptr_table_main
+    ldr	r0, =type_names
     lsl	r4, r5, #2
     add	r4, r4, r0
     ldr	r3, [r4, #0]
@@ -508,7 +508,7 @@ DrawQuestion:
     ldr	r0, [r1, #0]
     str	r0, [r2, #4]
     ldr	r2, =0x0000200B
-    ldr	r0, =type_ptr_table_main + 0x64
+    ldr	r0, =attribute_names
     lsl	r4, r5, #2
     add	r4, r4, r0
     ldr	r3, [r4, #0]

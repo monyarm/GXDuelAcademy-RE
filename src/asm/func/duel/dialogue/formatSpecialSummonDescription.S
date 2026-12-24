@@ -28,7 +28,7 @@ FormatSpecialSummonDescription:
     mov	r0, sp
     add	r1, r5, #0
     bl	ReplaceStringInTemplate2
-    ldr	r1, =type_ptr_table_main + 0x64
+    ldr	r1, =attribute_names
     ldrb	r2, [r4, #8]
     lsl	r0, r2, #2
     add	r0, r0, r1
@@ -36,7 +36,7 @@ FormatSpecialSummonDescription:
     add	r0, r6, #0
     mov	r1, sp
     bl	ReplaceStringInTemplate2
-    ldr	r1, =type_ptr_table_main
+    ldr	r1, =type_names
     ldrh	r2, [r4, #8]
     lsr	r0, r2, #8
     lsl	r0, r0, #2

@@ -8,7 +8,7 @@ tmp/generated/:
   types_attr_names_2.S      post-bios attribute copy, labeled
   types_subtype_names.S     ST-subtype run, labeled (system_string.S)
   types_race_names_2.S      post-bios type list, labeled (system_string.S)
-  types_ptr_table_main.S    39-entry type/attr/subtype pointer table (placed by src/linker.ld)
+  types_ptr_table_main.S    the names of the types, attributes and Spell/Trap subtypes by number (placed by src/linker.ld)
   types_ptr_table_ui.S      120-entry UI label pointer table (placed by src/linker.ld)
   types.inc                 TYPE_*/ATTR_*/CATEGORY_*/SUBTYPE_* equates
   include/card_types.h      the same names as C enums (enum Type, Attribute, CardCategory, SpellTrapSubtype)
@@ -128,18 +128,18 @@ TABLE_UI_TAIL = (
 
 
 def emit_ptr_table_main(t) -> str:
-    slots = (
-        ['@sentinel']
-        + [f'type_name_{r["key"].replace("-", "_")}' for r in t.coded_races()]
-        + ['str_tournament_ticket', 'str_divine_beast_type', '@sentinel']
-        + [f'attr_name_{a["key"]}' for a in t.attributes]
-        + ['@sentinel']
-        + [f'subtype_name_{s["key"].replace("-", "_")}' for s in t.subtypes if s['code'] != 0]
-    )
-    assert len(slots) == 39, len(slots)
-    exprs = [f'(u32){SENTINEL} + 2' if s == '@sentinel' else f'(u32){s}' for s in slots]
-    externs = {SENTINEL if s == '@sentinel' else s for s in slots}
-    return cdata.CData().label('type_ptr_table_main').expr_words(exprs, externs).render('format_types.py')
+    names = {
+        'type_names': [f'type_name_{r["key"].replace("-", "_")}' for r in t.coded_races()]
+                      + ['str_tournament_ticket', 'str_divine_beast_type'],
+        'attribute_names': [f'attr_name_{a["key"]}' for a in t.attributes],
+        'spelltrap_subtype_names': [f'subtype_name_{s["key"].replace("-", "_")}'
+                                    for s in t.subtypes if s['code'] != 0],
+    }
+    w = cdata.CData()
+    for label, slots in names.items():  # number 0 has no name
+        w.label(label).expr_words([f'(u32){SENTINEL} + 2'] + [f'(u32){s}' for s in slots],
+                                  {SENTINEL, *slots})
+    return w.render('format_types.py')
 
 
 def emit_ptr_table_ui(t) -> str:

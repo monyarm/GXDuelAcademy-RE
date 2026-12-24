@@ -38,7 +38,7 @@ F_0800360C:
     lsr	r1, r1, #17
     cmp	r1, #0
     beq	.L_skip_2
-    ldr	r0, =type_ptr_table_main + 0x80
+    ldr	r0, =spelltrap_subtype_names
     lsl	r1, r1, #2
     add	r1, r1, r0
     ldr	r1, [r1, #0]
@@ -60,7 +60,7 @@ F_0800360C:
     b	.L_skip_4
     .ltorg
 .L_skip:
-    ldr	r2, =type_ptr_table_main
+    ldr	r2, =type_names
     ldr	r4, =card_stats
     lsl	r5, r6, #2
     add	r4, r5, r4

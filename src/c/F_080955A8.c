@@ -3,18 +3,19 @@
 #include "game/gfx.h"
 #include "game/text.h"
 #include "structs/PromptState.h"
-extern const char *const type_ptr_table_main[];
+extern const char *const type_names[];
+extern const char *const attribute_names[];
 extern const u8 ui_duel_cursor_pal[];
 void F_080955A8(s32 a0) {
     u16 color = 15;
     const char *text;
     if (a0) {
-        const char *const *names = type_ptr_table_main + 25;
+        const char *const *names = attribute_names;
         u32 type = PromptState.unk_814;
         type++;
         text = names[type];
     } else {
-        const char *const *names = type_ptr_table_main;
+        const char *const *names = type_names;
         u32 type = PromptState.unk_814;
         type++;
         text = names[type];

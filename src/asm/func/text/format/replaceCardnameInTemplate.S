@@ -67,7 +67,7 @@ ReplaceCardnameInTemplate:
     bhi	.L_skip_10
     cmp	r4, #9
     bhi	.L_skip_11
-    ldr	r1, =type_ptr_table_main + 0x64
+    ldr	r1, =attribute_names
     lsl	r0, r4, #2
     b	.L_skip_12
     .ltorg
@@ -76,7 +76,7 @@ ReplaceCardnameInTemplate:
     sub	r0, #100
     cmp	r0, #29
     bhi	.L_skip_13
-    ldr	r1, =type_ptr_table_main
+    ldr	r1, =type_names
     lsl	r0, r0, #2
 .L_skip_12:
     add	r0, r0, r1

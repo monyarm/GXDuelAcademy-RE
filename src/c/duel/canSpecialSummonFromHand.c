@@ -15,7 +15,7 @@ s32 CountOtherTributableMonsters(u32 player, u32 location, u32 states, u16 exclu
 s32 CountEmptyFieldSlots(u32 player);
 s32 CountMonsters(u32 player);
 u16 CanTributeMagnetWarriors(u32 player, u32 source);
-u16 CanAiSummonByBanishing(u32 player, u32 card);
+u16 CanSummonByBanishing(u32 player, u32 card);
 u16 CanSummonArchlordZerato(u32 player);
 u16 CanSummonMegarockDragon(u32 player);
 u16 CanTributeLeviaDragonDaedalus(u32 player);
@@ -66,7 +66,7 @@ s32 CanSpecialSummonFromHand(s32 player, s32 location) {
         case CARD_ORD_5222: /* a cut card without the ai record the others have: always refused */
             SUMMONED_BY_BANISHING_CASES
             if (NoEmptyFieldSlots(player)) return 0;
-            return CanAiSummonByBanishing(player, card);
+            return CanSummonByBanishing(player, card);
         case CARD_GILASAURUS:
             if (CountEmptyFieldSlots(player) > 0) return 1;
             return 0;
