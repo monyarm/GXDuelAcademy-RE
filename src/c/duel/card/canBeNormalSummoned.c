@@ -1,7 +1,6 @@
 #include "global.h"
 #include "game/card.h"
 #include "game/duel.h"
-#include "card_categories.h"
 #include "card_ids.h"
 #include "card_predicates/can_be_normal_summoned_cases.inc"
 #include "structs/Duelist.h"

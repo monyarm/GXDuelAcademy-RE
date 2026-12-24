@@ -1,6 +1,6 @@
 #include "global.h"
 
-#ifdef REGION_JP
+#if REGION_JP
 typedef u32 Value; /* JP leaves the second argument and the result untruncated */
 #else
 typedef u16 Value;

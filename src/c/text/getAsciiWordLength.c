@@ -21,12 +21,12 @@ s32 GetAsciiWordLength(const char *text) {
             case ':':
             case ';':
             case '?':
-#ifdef REGION_JP
+#if REGION_JP
             case '.':
 #endif
                 length++;
                 goto end;
-#ifndef REGION_JP
+#if !REGION_JP
             case '.':
                 length++;
                 if (text[1] == '.') break;

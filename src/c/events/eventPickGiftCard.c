@@ -89,11 +89,7 @@ s32 EventPickGiftCard(void) {
             CommandWork.step++;
             break;
         case 8:
-#ifdef REGION_JP
-            if (SAVE_JAPANESE_NAMES)
-#else
-            if (IS_JAPANESE_ROM() && SAVE_JAPANESE_NAMES)
-#endif
+            if ((REGION_JP || IS_JAPANESE_ROM()) && SAVE_JAPANESE_NAMES)
                 ReplaceStringInTemplate2(text, str_gave_card_as_present,
                                          card_names_jp + card_name_offsets_jp[CommandWork.counters[0]]);
             else

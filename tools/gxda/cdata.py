@@ -326,7 +326,7 @@ def region_branches(source) -> str:
     for region in ('jp', 'eu'):
         text = source(region)
         if text != base:
-            out += f'{word} defined(REGION_{region.upper()})\n{text}'
+            out += f'{word} REGION_{region.upper()}\n{text}'
             word = '#elif'
     return f'{out}#else\n{base}#endif\n' if out else base
 

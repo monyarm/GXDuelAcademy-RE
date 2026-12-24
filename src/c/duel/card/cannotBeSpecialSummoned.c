@@ -1,6 +1,5 @@
 #include "global.h"
 #include "game/card.h"
-#include "card_categories.h"
 #include "card_ids.h"
 #include "card_predicates/cannot_be_special_summoned_cases.inc"
 

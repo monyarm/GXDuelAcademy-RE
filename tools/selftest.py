@@ -3,6 +3,7 @@
 
 import json
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -1135,6 +1136,17 @@ class PackConditionTest(unittest.TestCase):
         self.assertEqual(format_enums.sale_test({'any_flag': ['a', 'b']}), f'{flag("A")} || {flag("B")}')
         self.assertEqual(format_enums.sale_test({'puzzle': [1, 2], 'flag': 'a'}),
                          f'(SaveData.puzzles[1].won && SaveData.puzzles[2].won) || {flag("A")}')
+
+
+class RegionFlagTest(unittest.TestCase):
+    def test_c_tests_the_value(self):
+        """REGION_<R> is 0 or 1 in C, so #ifdef and defined() are always true there."""
+        bad = re.compile(r'(#\s*ifn?def\s+|defined\s*\(?\s*)REGION_')
+        for top in ('src/c', 'src/include'):
+            for folder, _, names in os.walk(os.path.join(paths.ROOT, top)):
+                for name in names:
+                    with open(os.path.join(folder, name), encoding='utf-8') as f:
+                        self.assertIsNone(bad.search(f.read()), name)
 
 
 if __name__ == '__main__':

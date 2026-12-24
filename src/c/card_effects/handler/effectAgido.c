@@ -33,11 +33,8 @@ s32 EffectAgido(struct CardEffectArgs *args, u32 target) {
             return 126;
         case 126:
             if (PromptState.answer == 0) break;
-#ifdef REGION_JP
-            AskYesOrNoQuestion(str_select_monster_in_the_list_to_special_su_3);
-#else
-            AskQuestion(str_select_monster_in_the_list_to_special_su_3);
-#endif
+            if (REGION_JP) AskYesOrNoQuestion(str_select_monster_in_the_list_to_special_su_3);
+            else AskQuestion(str_select_monster_in_the_list_to_special_su_3);
             return 125;
         case 125:
             FusionSummonDialogue(args->player, 18, card_number_to_id[LOCATION_CARD(args->location).card],

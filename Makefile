@@ -170,14 +170,15 @@ AGBCC_FOR = $(AGBCC_DIR)/$(or $(shell head -1 $(1) | sed -n 's@^// compiler: \(a
 
 # cpp records the headers each file really includes (-MD -MP), so a header edit
 # rebuilds only the files that include it.
-# $(1): extra cpp flags (a region's -DREGION_<R>=1), $(2): the dependency file.
+# $(1): the region of an object only it builds, $(2): the dependency file.
+C_REGION_FLAGS = -DREGION_EU=$(if $(filter eu,$(1)),1,0) -DREGION_JP=$(if $(filter jp,$(1)),1,0)
 define COMPILE_C
 	@mkdir -p $(@D)
-	set -o pipefail; $(CC) -E -P -x c $(1) -I src/include -I $(GENERATED_ASM_DIR)/include -MD -MP -MT $@ -MF $(2) $< | $(call AGBCC_FOR,$<) $(call AGBCC_FLAGS,$<) -o - \
+	set -o pipefail; $(CC) -E -P -x c $(call C_REGION_FLAGS,$(1)) -I src/include -I $(GENERATED_ASM_DIR)/include -MD -MP -MT $@ -MF $(2) $< | $(call AGBCC_FOR,$<) $(call AGBCC_FLAGS,$<) -o - \
 	  | sed -e '/^\.gcc2_compiled\./d' -e '/^\.text$$/d' -e '/^\s*\.section\s\+\.rodata$$/d' -e 's/\.L\([0-9A-Za-z_]\+\)/.L_c_$(subst /,_,$*)_\1/g' \
 	    $(if $(findstring agbcc_arm,$(call AGBCC_FOR,$<)),-e '1i .arm') > $@
 endef
-$(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS) $(STAMP_DIR)/format_card_traits.stamp $(STAMP_DIR)/format_card_categories.stamp $(STAMP_DIR)/format_location_titles.stamp $(STAMP_DIR)/format_effect_event_names.stamp $(STAMP_DIR)/format_character_pda_icons.stamp
+$(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS) $(STAMP_DIR)/format_card_traits.stamp $(STAMP_DIR)/format_location_titles.stamp $(STAMP_DIR)/format_effect_event_names.stamp $(STAMP_DIR)/format_character_pda_icons.stamp
 	$(call COMPILE_C,,$(@:.s=.d))
 $(GENERATED_ASM_DIR)/c/%.s: $(GENERATED_ASM_DIR)/c_src/%.c | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS)
 	$(call COMPILE_C,,$(@:.s=.d))
@@ -847,13 +848,6 @@ $(STAMP_DIR)/format_card_traits.stamp: tools/format_card_traits.py tools/gxda/ca
 	python3 tools/format_card_traits.py
 	@touch $@
 
-# Card category property macros and generated category monster predicates
-# (tools/format_card_categories.py) from src/data/card_category_properties.jsonc.
-$(STAMP_DIR)/format_card_categories.stamp: tools/format_card_categories.py tools/gxda/types.py tools/gxda/jsonc.py $(DATA_DIR)/card_category_properties.jsonc $(TYPES_CSVS)
-	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)/include
-	python3 tools/format_card_categories.py
-	@touch $@
-
 # Starter decks (tools/export_starter_decks.py): committed .ydk files under
 # src/data/decks/starter (`make export-starter-decks` resets to vanilla).
 $(STAMP_DIR)/starter_decks.stamp: tools/format_starter_decks.py $(CARD_JSON) $(DATA_DIR)/decks/starter/fire.ydk $(wildcard $(DATA_DIR)/decks/starter/*.ydk)
@@ -1130,11 +1124,11 @@ REGION_DEF_$(1) := REGION_$(shell echo $(1) | tr a-z A-Z)=1
 REGION_OBJECTS_$(1) := $$(REGION_OVERRIDES_$(1):%=tmp/region_obj/$(1)/%.o)
 REGION_LINK_OBJS_$(1) := $$(filter-out $$(REGION_OVERRIDES_$(1):%=tmp/obj/%.o),$$(ROM_OBJS)) $$(REGION_OBJECTS_$(1))
 tmp/region_obj/$(1)/c/%.s: $(GENERATED_ASM_DIR)/regions/$(1)/c_src/%.c
-	$$(call COMPILE_C,-D$$(REGION_DEF_$(1)),$$(@:.s=.s.d))
+	$$(call COMPILE_C,$(1),$$(@:.s=.s.d))
 tmp/region_obj/$(1)/c/%.s: $(C_DIR)/%.c
-	$$(call COMPILE_C,-D$$(REGION_DEF_$(1)),$$(@:.s=.s.d))
+	$$(call COMPILE_C,$(1),$$(@:.s=.s.d))
 tmp/region_obj/$(1)/c/%.s: $(GENERATED_ASM_DIR)/c_src/%.c
-	$$(call COMPILE_C,-D$$(REGION_DEF_$(1)),$$(@:.s=.s.d))
+	$$(call COMPILE_C,$(1),$$(@:.s=.s.d))
 tmp/region_obj/$(1)/%.o: $(GENERATED_ASM_DIR)/regions/$(1)/%.bin
 	@mkdir -p $$(@D)
 	$(OBJCOPY) -I binary -O elf32-littlearm -B arm --set-section-alignment=.data=4 \

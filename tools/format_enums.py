@@ -59,6 +59,8 @@ def header(name: str, enums: list, registry: dict) -> str:
     out = [BANNER, f'#ifndef {guard}', f'#define {guard}', '']
     for tag, key, prefix in enums:
         fwd = registry[key][0]
+        if key == 'character':    # a character without a name has its number
+            fwd = {i: fwd.get(i, str(i)) for i in range(min(fwd), max(fwd) + 1)}
         out += [f'enum {tag}', '{']
         out += [f'    {prefix}{fwd[v].upper()} = {v},' for v in sorted(fwd)]
         if key in ('pack', 'flag', 'counter'):
@@ -67,7 +69,8 @@ def header(name: str, enums: list, registry: dict) -> str:
             out.append(f'    {prefix}TWO_BYTES = 0xFFF, /* no value: gives the packed enum its size */')
         out += ['} __attribute__((packed));' if tag in TWO_BYTES or tag in ONE_BYTE else '};', '']
         if key == 'character':
-            out += [*cdata.upper_names([fwd[v].upper() for v in sorted(fwd)]), '', *each_character(fwd), '']
+            out += [*cdata.upper_names([fwd[v].upper() for v in sorted(fwd) if not fwd[v].isdigit()]),
+                    *(f'#define UPPER_Character{v} {v}' for v in sorted(fwd) if fwd[v].isdigit()), '', each_character(fwd), '']
     out.append('#endif')
     return '\n'.join(out) + '\n'
 
@@ -159,15 +162,13 @@ def each_room(registry: dict) -> str:
                                                           if 0 < number < 26)]) + '\n'
 
 
-def each_character(names: dict) -> list[str]:
+def each_character(names: dict) -> str:
     """EACH_CHARACTER(X): X(<Name>) for the characters of characters.json with `room_events`, which can be found
     in a room; one without a name is Character<number>."""
     with open(os.path.join(paths.DATA_DIR, 'characters.json'), encoding='utf-8') as f:
         found = [i for i, c in enumerate(json.load(f)) if c.get('room_events')]
-    unnamed = [i for i in found if i not in names]
-    calls = [f'X({"".join(w.capitalize() for w in names[i].split("_")) if i in names else f"Character{i}"})' for i in found]
-    return [*(f'#define UPPER_Character{i} {i}\n#define CHARACTER_{i} {i}' for i in unnamed),
-            ' \\\n    '.join(['#define EACH_CHARACTER(X)', *calls])]
+    calls = [f'X({f"Character{i}" if names[i].isdigit() else "".join(w.capitalize() for w in names[i].split("_"))})' for i in found]
+    return ' \\\n    '.join(['#define EACH_CHARACTER(X)', *calls])
 
 
 def new_pack_days(packs: list, registry: dict) -> str:

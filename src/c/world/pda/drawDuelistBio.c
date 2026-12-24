@@ -22,11 +22,7 @@ void DrawDuelistBio(u16 duelist) {
     if ((s32)PdaRecordScreen.known >> duelist & 1) {
         TextState.large = 0;
         DrawText(4, 20, 8, char_bio_table[duelist]);
-#ifdef REGION_JP
-        name = LoadDuelistFullName(character);
-#else
-        name = LoadDuelistShortName(character);
-#endif
+        name = REGION_JP ? LoadDuelistFullName(character) : LoadDuelistShortName(character);
     } else {
         name = str_item;
     }

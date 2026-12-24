@@ -17,20 +17,20 @@ void F_080C4BA4(void);
 /* the text of an appointed duel on the PDA: with whom, on what day and in what period */
 void DrawDuelAppointment(u16 days, u16 period) {
     char text[0x200];
-#ifdef REGION_JP
+#if REGION_JP
     u16 character = table_17F322C[PdaRecordScreen.duelist];
 #endif
     const char *name;
     const char **icons;
     u16 icon;
 
-#ifndef REGION_JP
+#if !REGION_JP
     name = LoadDuelistShortName(table_17F322C[PdaRecordScreen.duelist]);
 #endif
     TextState.large = 1;
     TextState.pixels_4bpp = 1;
     InitTextCanvasWrap(11, 13, 1, 2);
-#ifdef REGION_JP
+#if REGION_JP
     name = LoadDuelistFullName(character);
 #endif
     DrawCenteredText(0, 44, 2, name, 8, 7);

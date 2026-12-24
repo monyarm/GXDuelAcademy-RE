@@ -135,9 +135,9 @@ const StepFunc exam_steps[] = {
 /* offsets of texts from pack_bitmap_table - 2, which F_080A843C searches for the entered name */
 const u32 D_097EDB44[] = {
     0,
-#if defined(REGION_EU)
+#if REGION_EU
     0x376D48,
-#elif !defined(REGION_JP)
+#elif !REGION_JP
     0x3768B0,
 #endif
 };

@@ -13,7 +13,7 @@ s32 F_080E8C70(void) {
     FastClearMemory(&VRAM, sizeof(VRAM));
     SysState.unk_174 = 0x1001;
     ResetBgAffine();
-#ifdef REGION_JP
+#if REGION_JP
     ((void (*)(void))ClearSprites)();
 #endif
     ClearSprites(UnkRam_0203B120);

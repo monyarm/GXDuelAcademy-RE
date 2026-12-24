@@ -5,11 +5,7 @@
 #include "structs/ShopState.h"
 #include "structs/SysState.h"
 
-#ifdef REGION_JP
-#define SADIE_TEXT 24
-#else
-#define SADIE_TEXT 34
-#endif
+#define SADIE_TEXT (REGION_JP ? 24 : 34)
 
 void DrawYesNoAnswers(u16 choice);
 void PlaySfx(u32 id);

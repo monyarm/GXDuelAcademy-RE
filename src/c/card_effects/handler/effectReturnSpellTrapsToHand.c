@@ -12,11 +12,8 @@ s32 EffectReturnSpellTrapsToHand(struct CardEffectArgs *args) {
         for (player = 0; player <= 1; player++) {
             for (i = 0; i <= 10; i++) {
                 u32 location = DUEL_FIELD->select.field[player][i];
-                if (location != LOCATION_NONE && CallCanTarget(args, location)
-#ifndef REGION_JP
-                    && !TestCardFlagAt(location, CARD_FLAG_IN_CHAIN)
-#endif
-                )
+                if (location != LOCATION_NONE && CallCanTarget(args, location) &&
+                    (REGION_JP || !TestCardFlagAt(location, CARD_FLAG_IN_CHAIN)))
                     SendCardToGraveyard(location, CARD_DESTINATION_HAND, args->location);
             }
         }

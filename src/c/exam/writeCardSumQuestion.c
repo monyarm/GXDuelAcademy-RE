@@ -19,11 +19,7 @@ void WriteCardSumQuestion(void) {
         StrCopy(screen->question_text, str_open_bracket);
         StrCat(screen->question_text, str_text_color_2);
         for (i = 0; i < screen->question_card_count; i++) {
-#ifdef REGION_JP
-            if (SAVE_JAPANESE_NAMES)
-#else
-            if (IS_JAPANESE_ROM() && SAVE_JAPANESE_NAMES)
-#endif
+            if ((REGION_JP || IS_JAPANESE_ROM()) && SAVE_JAPANESE_NAMES)
                 StrCat(screen->question_text,
                        card_names_jp + card_name_offsets_jp[CardIdToNumber(screen->question_cards[i])]);
             else

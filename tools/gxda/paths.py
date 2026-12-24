@@ -111,6 +111,8 @@ def rom_objects() -> list:
     return out
 
 
-def c_include_args() -> list:
-    """The -I options every C compile of the game code uses (the Makefile's C rule too)."""
-    return ['-I', INCLUDE_DIR, '-I', GENERATED_INCLUDE_DIR]
+def c_include_args(region: str = 'us') -> list:
+    """The preprocessor options every C compile of the game code uses (the Makefile's C rule too): the
+    include path, and REGION_EU and REGION_JP as 0 or 1."""
+    return ['-I', INCLUDE_DIR, '-I', GENERATED_INCLUDE_DIR,
+            *(f'-DREGION_{r.upper()}={int(r == region)}' for r in ('eu', 'jp'))]

@@ -52,11 +52,7 @@ void InitTextCanvasClip(s32 width, s32 height, u16 clip, s32 line_gap);
 /* the same for 256-color tiles */
 void InitTextCanvas8bpp(s32 width, s32 height);
 /* half-width letters, for every language but Japanese (JP: from the save, as it holds the English texts too) */
-#ifdef REGION_JP
-#define USES_ASCII_FONT() (SAVE_LANGUAGE != 0)
-#else
-#define USES_ASCII_FONT() (!IS_JAPANESE_ROM())
-#endif
+#define USES_ASCII_FONT() (REGION_JP ? SAVE_LANGUAGE != 0 : !IS_JAPANESE_ROM())
 /* the options most texts set after that */
 #define SET_TEXT_FONT(wrapped, is_large, gap) \
     do {                                      \
