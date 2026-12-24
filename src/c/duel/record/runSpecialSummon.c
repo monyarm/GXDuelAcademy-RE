@@ -1,5 +1,6 @@
 #include "global.h"
 #include "game/action.h"
+#include "game/duel.h"
 #include "structs/DuelCard.h"
 #include "structs/MonsterRecord.h"
 
@@ -13,8 +14,8 @@ s32 RunSpecialSummon(void) {
     switch (MonsterRecord.step) {
         case 0:
             ActionMoveCard(MonsterRecord.location,
-                           MonsterRecord.player << 15 | (MonsterRecord.zone & 63) << 4 |
-                               MonsterRecord.face_up << 3 | MonsterRecord.defense_position << 2);
+                           CARD_PLACE(MonsterRecord.player, MonsterRecord.zone, MonsterRecord.face_up,
+                                      MonsterRecord.defense_position));
             QueueActionParams(PLAYER_ACTION(MonsterRecord.player, ACTION_SET_CARD_FLAG),
                               MonsterRecord.location, CARD_FLAG_SUMMONED_THIS_TURN);
             MonsterRecord.step++;

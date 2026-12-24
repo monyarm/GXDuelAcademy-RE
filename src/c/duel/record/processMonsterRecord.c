@@ -15,7 +15,7 @@ void ProcessMonsterRecord(void) {
     switch (MonsterRecord.kind) {
         case MONSTER_RECORD_SPECIAL_SUMMON:
         case MONSTER_RECORD_SPECIAL_SUMMON_ASK_POSITION:
-        case MONSTER_RECORD_SET:
+        case MONSTER_RECORD_SPECIAL_SUMMON_WITH_TRIBUTES:
         case MONSTER_RECORD_TOKEN:
         case MONSTER_RECORD_TOKEN_ASK_POSITION:
             if (!CanPlayerSpecialSummon(MonsterRecord.player)) return;
@@ -47,7 +47,7 @@ void ProcessMonsterRecord(void) {
         case MONSTER_RECORD_FLIP_SUMMON:
         case MONSTER_RECORD_SPECIAL_SUMMON:
         case MONSTER_RECORD_SPECIAL_SUMMON_ASK_POSITION:
-        case MONSTER_RECORD_SET:
+        case MONSTER_RECORD_SPECIAL_SUMMON_WITH_TRIBUTES:
             QueueActionParams(8, MonsterRecord.location, 1);
             break;
         case MONSTER_RECORD_NORMAL_SUMMON:

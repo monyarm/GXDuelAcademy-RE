@@ -1,0 +1,61 @@
+#include "global.h"
+#include "game/action.h"
+#include "game/duel.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/DuelCard.h"
+#include "structs/MonsterRecord.h"
+
+void ActionMoveCard(u32 location, u32 settings);
+void CleanupCardActions(void);
+void ProcessCardActions(void);
+void SendCardToGraveyard(u32 location, u32 reason, u32 a2);
+void F_080185D4(void);
+s32 FinishSummon(u32 player, u32 location, u32 kind, u32 flags);
+void QueueActionParams(u16 action, u16 a, u16 b);
+void TriggerCardEffectEvent(u32 player, u16 event, u32 cards);
+
+s32 RunSpecialSummonWithTributes(void) {
+    struct CardEffectArgs unused;
+    u32 player = MonsterRecord.player;
+    u32 tributes = MonsterRecord.tributes;
+    u8 first = tributes;
+    u8 second = (u16)tributes >> 8;
+    u8 third = tributes >> 16;
+
+    switch (MonsterRecord.step) {
+        case 0:
+            CleanupCardActions();
+            if (first != LOCATION_NONE) SendCardToGraveyard(first, 129, 255);
+            if (second != LOCATION_NONE) SendCardToGraveyard(second, 129, 255);
+            if (third != LOCATION_NONE) SendCardToGraveyard(third, 129, 255);
+            ProcessCardActions();
+            ActionMoveCard(MonsterRecord.location,
+                           CARD_PLACE(player, MonsterRecord.zone, MonsterRecord.face_up,
+                                      MonsterRecord.defense_position));
+            QueueActionParams(PLAYER_ACTION(player, ACTION_SET_CARD_FLAG), MonsterRecord.location,
+                              CARD_FLAG_SUMMONED_THIS_TURN);
+            MonsterRecord.step++;
+            return 0;
+        case 1:
+            F_080185D4();
+            MonsterRecord.step++;
+            return 0;
+        case 2:
+            if (!MonsterRecord.face_up) {
+                TriggerCardEffectEvent(0, CARD_EFFECT_EVENT_MONSTER_SET, MonsterRecord.location);
+                MonsterRecord.step = 10;
+                return 0;
+            }
+            QueueActionParams(85, MonsterRecord.location, 1);
+            MonsterRecord.finish_step = 0;
+            MonsterRecord.step++;
+            return 0;
+        case 3:
+            if (!FinishSummon(player, MonsterRecord.location, MonsterRecord.kind, MonsterRecord.flags))
+                return 0;
+            MonsterRecord.finish_step = 0;
+            MonsterRecord.step++;
+            return 0;
+    }
+    return 1;
+}

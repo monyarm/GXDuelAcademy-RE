@@ -7,7 +7,7 @@ s32 RunNormalSummon(void);
 s32 FlipMonsterFaceUp(void);
 s32 RunSpecialSummon(void);
 s32 RunSpecialSummonAskPosition(void);
-s32 RunNormalSet(void);
+s32 RunSpecialSummonWithTributes(void);
 s32 RunTokenSummon(void);
 s32 RunTokenSummonAskPosition(void);
 void QueueActionParams(u16 action, u16 a, u16 b);
@@ -31,8 +31,8 @@ s32 RunMonsterRecord(void) {
                 case MONSTER_RECORD_SPECIAL_SUMMON:
                     if (!RunSpecialSummon()) return 1;
                     break;
-                case MONSTER_RECORD_SET:
-                    if (!RunNormalSet()) return 1;
+                case MONSTER_RECORD_SPECIAL_SUMMON_WITH_TRIBUTES:
+                    if (!RunSpecialSummonWithTributes()) return 1;
                     break;
                 case MONSTER_RECORD_TOKEN:
                     if (!RunTokenSummon()) return 1;
