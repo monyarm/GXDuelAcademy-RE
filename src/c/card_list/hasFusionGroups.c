@@ -11,7 +11,8 @@ u16 HasFusionGroups(void) {
         default:
             return 0;
         case LIST_SCREEN_DECK_EDITOR:
-            if (CardListScreen.unk_180C_5 != 3 || (&data->lists[data->active_list])->source != CARD_LIST_DECK)
+            if (CardListScreen.deck_part != DECK_PART_FUSION ||
+                (&data->lists[data->active_list])->source != CARD_LIST_DECK)
                 return 0;
             return 1;
         case LIST_SCREEN_DUEL:

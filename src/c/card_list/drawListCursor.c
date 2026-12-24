@@ -7,7 +7,7 @@
 void DrawListCursor(u16 index) {
     u32 x, y;
 
-    if (CardListScreen.view == LIST_VIEW_HALVES) {
+    if (CardListScreen.view == LIST_VIEW_BOTH) {
         x = (u16)(index % 7u) * 16;
         y = (u16)(index / 7u) * 16 + 32;
         if (CardListData.active_list == 1) x += 120;

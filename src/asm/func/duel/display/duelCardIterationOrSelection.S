@@ -119,7 +119,7 @@ DuelCardIterationOrSelection:
     mov	r0, sl
     mov	r1, r8
     add	r2, r5, #0
-    bl	F_080B148C
+    bl	MoveCardToOtherList
     movs	r0, #5
     bl	PlaySfx
     movs	r0, #1

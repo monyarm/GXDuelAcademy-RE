@@ -16,32 +16,32 @@ void DrawCardListBase(void);
 
 /* by what the list is doing */
 void DrawDuelCardListSprites(void) {
-    switch (CardListScreen.unk_1818_1) {
-        case 1:
+    switch (CardListScreen.mode) {
+        case LIST_MODE_GROUPS:
             DrawChosenColumnName();
             break;
-        case 2:
+        case LIST_MODE_MENU:
             F_080B0FB4();
             break;
-        case 4:
+        case LIST_MODE_SORT_BOX:
             DrawOpenSortBox();
             break;
-        case 8:
-            DrawListScrollPointer(CardListScreen.unk_18EC,
+        case LIST_MODE_SCROLL_BAR:
+            DrawListScrollPointer(CardListScreen.scroll_bar_entry,
                                   CardListData.lists[CardListData.active_list]
                                       .group_counts[CardListData.lists[CardListData.active_list].group]);
             break;
-        case 7:
+        case LIST_MODE_DESCRIPTION:
             if (CardListScreen.unk_18E4_1) F_080B6710();
             break;
     }
     /* asked twice: once, old_agbcc shifts the field out instead of masking it */
     if (CardListParams.unk_8_0 == 7 && CardListParams.unk_8_0 == 7) {
-        switch (CardListScreen.unk_1818_1) {
-            case 0:
-            case 2:
-            case 4:
-            case 5:
+        switch (CardListScreen.mode) {
+            case LIST_MODE_CARDS:
+            case LIST_MODE_MENU:
+            case LIST_MODE_SORT_BOX:
+            case LIST_MODE_DECK_PARTS:
                 if (!CardListScreen.text_box_shown) {
                     DrawListScrollArrows(CardListScreen.scroll[0].top, CardListScreen.scroll[0].cursor,
                                          CardListData.lists[0].count);

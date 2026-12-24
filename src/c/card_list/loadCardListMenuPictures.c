@@ -15,7 +15,7 @@ void LoadCardListMenuPictures(void) {
                 CopySheetDigit(ui_deck_edit_commands, &OBJ_VRAM[0x1400] + (u16)(count * 3) * 32, 32, 21);
             } else {
                 CopySheetDigit(ui_deck_edit_commands, &OBJ_VRAM[0x1400] + (u16)(count * 3) * 32, 32, i);
-                if (CardListScreen.unk_1820_14 && i == 0)
+                if (CardListScreen.has_menu_halves && i == 0)
                     CopySheetDigit(ui_deck_edit_commands, &OBJ_VRAM[0x17A0], 32, 16);
             }
             count++;

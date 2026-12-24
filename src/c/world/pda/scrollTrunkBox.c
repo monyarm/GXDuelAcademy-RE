@@ -15,10 +15,11 @@ void ScrollTrunkBox(void) {
             if (OpenCardDescriptionPopup()) TrunkScreen.box_step = 2;
             break;
         case 2: {
-            u16 top = CardListScreen.unk_18E8;
+            u16 top = CardListScreen.text_line;
 
             if (SysState.keys_pressed & KEY_UP && top != 0) ScrollCardTextUp();
-            if (SysState.keys_pressed & KEY_DOWN && top + 12 < CardListScreen.unk_18E6) ScrollCardTextDown();
+            if (SysState.keys_pressed & KEY_DOWN && top + 12 < CardListScreen.text_lines)
+                ScrollCardTextDown();
             if (!(SysState.keys_held & KEY_R)) TrunkScreen.box_step = 4;
             break;
         }

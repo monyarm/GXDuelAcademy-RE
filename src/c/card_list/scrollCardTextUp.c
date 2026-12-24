@@ -4,12 +4,12 @@
 void CopyCanvasRows(void *, u32, u32);
 
 s32 ScrollCardTextUp(void) {
-    if (CardListScreen.unk_18E8) {
+    if (CardListScreen.text_line) {
         u16 row;
         u8 *dst;
 
-        CardListScreen.unk_18E8--;
-        row = CardListScreen.unk_18E8;
+        CardListScreen.text_line--;
+        row = CardListScreen.text_line;
         dst = (u8 *)&OBJ_VRAM + 0x2C00;
         dst += (u16)(row % 14u) * 512;
         CopyCanvasRows(dst, row, 1);

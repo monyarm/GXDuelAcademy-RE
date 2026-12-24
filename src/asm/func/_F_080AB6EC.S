@@ -194,7 +194,7 @@ F_080AB6EC:
 .L_skip_11:
     movs	r0, #2
 .L_skip_12:
-    bl	F_080B9D58
+    bl	ShowCardListMessage
 .L_skip_6:
     movs	r0, #0
     b	.L_skip_13

@@ -13,24 +13,24 @@ void DarkenOtherRows(void);
 
 /* 1 when the list is back */
 u16 ClosePackListBox(void) {
-    switch (CardListScreen.unk_1901) {
+    switch (CardListScreen.box_step) {
         case 0:
-            if (++CardListScreen.unk_1902 <= 2) {
-                F_080B6854(2 - CardListScreen.unk_1902);
+            if (++CardListScreen.box_frame <= 2) {
+                F_080B6854(2 - CardListScreen.box_frame);
                 break;
             }
             F_080B6854(0);
-            CardListScreen.unk_1902 = 0;
-            CardListScreen.unk_1901++;
+            CardListScreen.box_frame = 0;
+            CardListScreen.box_step++;
             break;
         case 1:
-            if (++CardListScreen.unk_1902 <= 4) {
-                F_080B6828(4 - CardListScreen.unk_1902);
+            if (++CardListScreen.box_frame <= 4) {
+                F_080B6828(4 - CardListScreen.box_frame);
                 break;
             }
             CardListScreen.unk_18E4_1 = 0;
-            CardListScreen.unk_1902 = 0;
-            CardListScreen.unk_1901++;
+            CardListScreen.box_frame = 0;
+            CardListScreen.box_step++;
             break;
         case 2:
             REG_BLDCNT = 0;
@@ -38,8 +38,8 @@ u16 ClosePackListBox(void) {
             REG_BLDY = 0;
             F_080D47C8();
             CardDisplayRenderer(&CardListData.lists[0].entries[CardListData.lists[0].chosen]);
-            CardListScreen.unk_1902 = 0;
-            CardListScreen.unk_1901++;
+            CardListScreen.box_frame = 0;
+            CardListScreen.box_step++;
             break;
         case 3:
             SetCardMotion(5);
@@ -48,8 +48,8 @@ u16 ClosePackListBox(void) {
             CardListScreen.unk_1818_0 = 1;
             REG_DISPCNT &= ~DISPCNT_WIN0;
             REG_DISPCNT |= DISPCNT_BG0;
-            CardListScreen.unk_1902 = 0;
-            CardListScreen.unk_1901 = 0;
+            CardListScreen.box_frame = 0;
+            CardListScreen.box_step = 0;
             return 1;
     }
     return 0;

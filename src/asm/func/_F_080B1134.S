@@ -75,7 +75,7 @@ F_080B1134:
     ldrb	r2, [r0, #0]
     orr	r1, r2
     strb	r1, [r0, #0]
-    ldr	r3, =CardListScreen_unk_180C_0
+    ldr	r3, =CardListScreen_no_groups
     add	r0, r6, r3
     movs	r1, #30
     ldrb	r0, [r0, #0]
@@ -123,7 +123,7 @@ F_080B1134:
     mov	r1, ip
     add	r6, r0, r1
     add	r2, r5, #0
-    ldr	r0, =CardListScreen_unk_180C_0
+    ldr	r0, =CardListScreen_no_groups
     add	r0, ip
     movs	r1, #30
     ldrb	r0, [r0, #0]
@@ -142,7 +142,7 @@ F_080B1134:
 .L_skip_10:
     movs	r4, #28
 .L_skip_11:
-    ldr	r0, =CardListScreen_unk_180C_0
+    ldr	r0, =CardListScreen_no_groups
     add	r0, ip
     movs	r1, #30
     ldrb	r0, [r0, #0]

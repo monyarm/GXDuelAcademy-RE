@@ -10,7 +10,7 @@ void DrawListScrollPointer(u16 row, u16 rows) {
 
     y += 29;
     y += 76 / (rows * 2);
-    x = CardListScreen.view == LIST_VIEW_HALVES && CardListData.active_list == 0 ? 110 : 230;
+    x = CardListScreen.view == LIST_VIEW_BOTH && CardListData.active_list == 0 ? 110 : 230;
     AddOamEntry((x - 38) | y << 16, OBJ_32x8, OBJ_TILE(0xA0, 1, 0));
     AddOamEntry((x - 38) | (y + 8) << 16, OBJ_32x8, OBJ_TILE(0xA4, 1, 0));
     AddOamEntry((x - 2) | (y + 4) << 16, OBJ_8x8, OBJ_TILE(0x51, 1, 4));

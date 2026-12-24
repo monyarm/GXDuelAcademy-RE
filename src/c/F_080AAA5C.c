@@ -9,7 +9,7 @@ void F_080AAA5C(u16 half) {
     struct CardListHalf *list = &CardListData.lists[half];
     s32 i;
 
-    if (list->source == CARD_LIST_DECK) GroupCardListEntries(half, CardListScreen.unk_180C_5);
+    if (list->source == CARD_LIST_DECK) GroupCardListEntries(half, CardListScreen.deck_part);
     FastClearMemory(list->group_counts, sizeof(list->group_counts));
     for (i = 0; i < list->count; i++) AddToCardGroups(list, GetCardListCard(half, i), i);
 }

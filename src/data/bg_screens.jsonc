@@ -87,7 +87,7 @@
     "palettes": [{"at": "0x14501EC", "colors": 16, "bank": 0}, {"at": "0x145020C", "colors": 16, "bank": 1},
                  {"at": "0x145022C", "colors": 16, "bank": 2}, {"at": "0x145024C", "colors": 16, "bank": 3},
                  {"at": "0x145026C", "colors": 16, "bank": 4}]},
-  // Deck editor background (_F_080BA09C tiles + palette set chosen by the
+  // Deck editor background (LoadCardListScreen tiles + palette set chosen by the
   // low 2 bits of 0x0200A2A0+0x1903; CopyDeckEditMap copies map k of the table
   // with +0x1000 per entry)
   "deck_edit": {"run": "deck_edit", "dir": "ui/bg", "tiles": "0x1453D00", "tiles_size": "0x2000", "first_tile": 0,

@@ -149,7 +149,7 @@ F_080AB268:
     blt	.L_loop_3
 .L_skip_3:
     ldr	r0, =CardListScreen
-    ldr	r1, =CardListScreen_unk_180C_0
+    ldr	r1, =CardListScreen_no_groups
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     lsl	r1, r0, #23

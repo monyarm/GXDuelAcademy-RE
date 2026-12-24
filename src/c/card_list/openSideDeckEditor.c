@@ -7,7 +7,7 @@ void ClearCardList(void);
 void F_080AB400(u16 list, u16 deck);
 void FillListWithSavedSideDeck(u16 list, u16 deck);
 void F_080ABE58(void);
-void F_080BA09C(void);
+void LoadCardListScreen(void);
 
 s32 OpenSideDeckEditor(void) {
     ClearCardList();
@@ -17,10 +17,10 @@ s32 OpenSideDeckEditor(void) {
     FillListWithSavedSideDeck(1, CardListData.deck);
     CardListScreen.unk_1903_0 = SaveData.player.dorm;
     CardListData.active_list = 0;
-    CardListScreen.view = LIST_VIEW_HALVES;
+    CardListScreen.view = LIST_VIEW_BOTH;
     F_080ABE58();
     CardListData.unk_E198 = CardListData.unk_E194;
     CardListData.unk_E19A = CardListData.unk_E195;
-    F_080BA09C();
+    LoadCardListScreen();
     return 1;
 }

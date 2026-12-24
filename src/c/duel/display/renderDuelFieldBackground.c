@@ -51,7 +51,6 @@ void RenderDuelFieldBackground(void) {
     FastClearMemory((u8 *)&CardListScreen + 0x880, 128);
     scene = scene_card_list_filters_types;
     if (CardListParams.unk_8_0 == 0 && (CardListParams.unk_8_12 & 15) == 1) scene = scene_card_list_filters;
-    if (!CardListScreen.unk_180C_0)
-        CardPileBackgroundLoad((u8 *)&CardListScreen + 0x800, 2, 64, 5, 78, scene);
+    if (!CardListScreen.no_groups) CardPileBackgroundLoad((u8 *)&CardListScreen + 0x800, 2, 64, 5, 78, scene);
     if (SysState.vblank_callback == NULL) SysState.vblank_callback = CopyCardListMaps;
 }

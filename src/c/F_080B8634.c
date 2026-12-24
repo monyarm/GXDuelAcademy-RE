@@ -7,7 +7,7 @@ void DrawSmallNumber(u32 x, u32 y, u32 value);
 void F_080B8634(void) {
     struct CardListData *data = &CardListData;
 
-    if (CardListScreen.unk_180C_0) return;
+    if (CardListScreen.no_groups) return;
     switch (data->screen) {
         case LIST_SCREEN_DECK_EDITOR:
         case LIST_SCREEN_SIDE_DECK_EDITOR:

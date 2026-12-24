@@ -34,7 +34,7 @@ void DrawPackOpeningList(void) {
             cursor = 1;
             break;
         case 8:
-            DrawListScrollPointer(CardListScreen.unk_18EC,
+            DrawListScrollPointer(CardListScreen.scroll_bar_entry,
                                   CardListData.lists[0].group_counts[CardListData.lists[0].group]);
             break;
         case 7:

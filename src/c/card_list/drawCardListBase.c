@@ -22,18 +22,18 @@ void DrawCardListBase(void) {
 
     F_080AE0F8(SysState.vblank_count >> 4);
     PulsePaletteColor(1, 10, SysState.vblank_count >> 2);
-    if (!CardListScreen.unk_180C_0) F_080B86A8(CardListScreen.unk_1818_1 == 1 ? 1 : 0);
+    if (!CardListScreen.no_groups) F_080B86A8(CardListScreen.mode == LIST_MODE_GROUPS ? 1 : 0);
     DrawColumnCounts();
     F_080B8634();
     F_080B8548();
     F_080B8BA8();
     F_080ADC6C();
     cursor_shown = 0;
-    switch (CardListScreen.unk_1818_1) {
-        case 0:
-        case 2:
-        case 4:
-        case 5:
+    switch (CardListScreen.mode) {
+        case LIST_MODE_CARDS:
+        case LIST_MODE_MENU:
+        case LIST_MODE_SORT_BOX:
+        case LIST_MODE_DECK_PARTS:
             if (CardListScreen.unk_1822_6) {
                 F_080AC0F4(CardListScreen.deck);
                 break;
@@ -45,12 +45,12 @@ void DrawCardListBase(void) {
             }
             if (!CardListScreen.text_box_shown) cursor_shown = 1;
             break;
-        case 9:
+        case LIST_MODE_EMPTY:
             DrawCursorBar(2);
             break;
     }
     if (cursor_shown) {
-        switch (CardListScreen.scroll[CardListData.active_list].unk_0_5) {
+        switch (CardListScreen.scroll[CardListData.active_list].as_pictures) {
             case 0:
                 DrawCursorBar(CardListScreen.scroll[CardListData.active_list].cursor);
                 break;

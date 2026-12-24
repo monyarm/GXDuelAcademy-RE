@@ -4,8 +4,8 @@
 #include "game/card_list.h"
 void F_080B5AA0(void);
 void F_080B05BC(void);
-void F_080B4C8C(void);
-u16 CardMenuStateMachine(void);
+void HandleDeckListKeys(void);
+u16 RunDeckListCommands(void);
 void F_080B3884(void);
 void F_080B002C(void);
 void DuelUiWithCardDisplay(void);
@@ -22,8 +22,8 @@ s32 CardSelectionScreenMainLoop(void) {
         return 0;
     }
     if (CardListScreen.text_box_shown) F_080B05BC();
-    F_080B4C8C();
-    done = CardMenuStateMachine();
+    HandleDeckListKeys();
+    done = RunDeckListCommands();
     F_080B3884();
     F_080B002C();
     DuelUiWithCardDisplay();

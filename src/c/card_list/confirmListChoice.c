@@ -16,13 +16,13 @@ s32 ConfirmListChoice(void) {
     switch (CardListParams.unk_8_0) {
         case 5:
             if (!CheckChosenMaterials()) {
-                CardListScreen.unk_1818_1 = 0;
+                CardListScreen.mode = LIST_MODE_CARDS;
                 return 0;
             }
             break;
         case 6:
             if (!F_0808919C()) {
-                CardListScreen.unk_1818_1 = 0;
+                CardListScreen.mode = LIST_MODE_CARDS;
                 return 0;
             }
         default:

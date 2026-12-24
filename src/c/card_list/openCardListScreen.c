@@ -7,7 +7,7 @@ u32 InitCardListScreen(u32 type, u32 a1, void *a2, u32 a3);
 void F_080B5AA0(void);
 s32 F_080BACC0(void);
 void F_080BB228(void);
-u16 F_08087E6C(void);
+u16 RunDuelListCommands(void);
 void F_080B3884(void);
 void F_080B002C(void);
 void DrawCardListSprites(void);
@@ -31,7 +31,7 @@ s32 RunDeckEditorFrame(void) {
         if (F_080BACC0()) Tutorial.running = 0;
     } else {
         F_080BB228();
-        result = F_08087E6C();
+        result = RunDuelListCommands();
     }
     F_080B3884();
     F_080B002C();

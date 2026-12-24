@@ -25,7 +25,7 @@ F_080B2D54:
     b	.L_skip_2
 .L_skip:
     ldr	r0, =CardListScreen
-    ldr	r2, =CardListScreen_unk_180C_0
+    ldr	r2, =CardListScreen_no_groups
     add	r1, r0, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #27

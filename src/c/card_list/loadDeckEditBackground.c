@@ -15,10 +15,10 @@ void LoadDeckEditBackground(void) {
             break;
         default:
             switch (CardListScreen.view) {
-                case LIST_VIEW_PICTURES:
+                case LIST_VIEW_FIRST:
                     CopyDeckEditMap(0);
                     break;
-                case LIST_VIEW_HALVES:
+                case LIST_VIEW_BOTH:
                     if (CardListData.active_list == 1) CopyDeckEditMap(2);
                     else CopyDeckEditMap(1);
                     break;

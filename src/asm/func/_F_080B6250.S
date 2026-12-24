@@ -172,7 +172,7 @@ F_080B6250:
     ldr	r0, [sp, #8]
     mov	r1, r8
     add	r2, r7, #0
-    bl	F_080B148C
+    bl	MoveCardToOtherList
     movs	r0, #0
     mov	r1, sl
     strb	r0, [r1, #0]

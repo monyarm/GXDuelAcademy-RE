@@ -13,7 +13,7 @@ s32 MoveCardListCursorLeft(void) {
     u16 column;
     s32 moved;
 
-    if (CardListScreen.view != LIST_VIEW_HALVES) {
+    if (CardListScreen.view != LIST_VIEW_BOTH) {
         if (CardListScreen.view == LIST_VIEW_SMALL_PICTURES) column = cursor % 9;
         else column = cursor % 14;
     } else column = cursor % 7;

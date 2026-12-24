@@ -19,7 +19,7 @@ F_080AE6A0:
     movs	r2, #1
     mov	r8, r2
     ldr	r0, =CardListScreen
-    ldr	r1, =CardListScreen_unk_180C_0
+    ldr	r1, =CardListScreen_no_groups
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -77,7 +77,7 @@ F_080AE6A0:
     add	r0, #128
     str	r0, [sp, #4]
     ldr	r1, =CardListScreen
-    ldr	r2, =CardListScreen_unk_180C_0
+    ldr	r2, =CardListScreen_no_groups
     add	r3, r1, r2
     movs	r0, #30
     mov	r8, r0

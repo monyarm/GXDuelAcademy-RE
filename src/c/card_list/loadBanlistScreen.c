@@ -51,7 +51,7 @@ void LoadBanlistScreen(void) {
     LoadDataInWordChuncks((u8 *)&VRAM + 0x4000, bg_pda, 0x2000);
     LoadDataInWordChuncks((u16 *)&PLTT + 16, bg_pda_pal_0, 128);
     CopyPdaMap(CardListData.lists[0].group);
-    if (CardListScreen.scroll[0].unk_0_5) F_080AE6A0();
+    if (CardListScreen.scroll[0].as_pictures) F_080AE6A0();
     else F_080B3150();
     F_080C1508(1);
     if (CardListData.lists[0].group_counts[CardListData.lists[0].group]) {

@@ -12,7 +12,7 @@ F_080B56F4:
     ldr	r1, =CARD_LIST_HALF_SIZE
     mov	r8, r1
     ldr	r5, =CardListScreen
-    ldr	r2, =CardListScreen_unk_1901
+    ldr	r2, =CardListScreen_box_step
     add	r7, r5, r2
     ldrb	r4, [r7, #0]
     cmp	r4, #2
@@ -134,12 +134,12 @@ F_080B56F4:
     b	.L_skip_11
     .ltorg
 .L_skip_10:
-    bl	F_080BA09C
+    bl	LoadCardListScreen
 .L_skip_11:
     movs	r0, #0
     bl	SetCardMotion
     ldr	r0, =CardListScreen
-    ldr	r1, =CardListScreen_unk_1901
+    ldr	r1, =CardListScreen_box_step
     add	r0, r0, r1
     movs	r1, #3
     strb	r1, [r0, #0]

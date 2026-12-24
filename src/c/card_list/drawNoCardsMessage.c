@@ -9,7 +9,7 @@ void DrawNoCardsMessage(u16 list) {
     TextState.large = 1;
     InitTextCanvasClip(29, 2, 1, 12);
     switch (CardListScreen.view) {
-        case LIST_VIEW_HALVES:
+        case LIST_VIEW_BOTH:
             x = (112 - GetTextWidth(str_there_are_no_cards)) / 2 + 1;
             break;
         case LIST_VIEW_SMALL_PICTURES:

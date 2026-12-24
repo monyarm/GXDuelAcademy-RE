@@ -16,7 +16,7 @@ void DrawCardDescriptionPopup(struct CardListEntry *entry) {
         drawn = 1;
     }
     if (!drawn) DrawText(2, 0, 7, card_descriptions + card_desc_offsets_lookup[entry->card]);
-    CardListScreen.unk_18E6 = (TextState.bottom + 7) / 8;
+    CardListScreen.text_lines = (TextState.bottom + 7) / 8;
     CopyCanvasRows((u8 *)&OBJ_VRAM + 0x2C00, 0, 14);
     TextState.pixels_4bpp = 0;
     CardListScreen.unk_18E4_0 = 1;

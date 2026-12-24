@@ -11,13 +11,13 @@ void DrawCardDescriptionPopup(struct CardListEntry *entry);
 
 /* opens the box with the chosen card's text: clears it, draws it and lets F_080B6898 move it in; returns 1 at the end */
 s32 OpenCardDescriptionPopup(void) {
-    switch (CardListScreen.unk_1901) {
+    switch (CardListScreen.box_step) {
         case 0:
             SetCardMotion(4);
-            CardListScreen.unk_1818_1 = 7;
+            CardListScreen.mode = LIST_MODE_DESCRIPTION;
             CardListQueue.box_moving = 1;
-            CardListScreen.unk_1901++;
-            CardListScreen.unk_1902 = 0;
+            CardListScreen.box_step++;
+            CardListScreen.box_frame = 0;
             CardListScreen.unk_18EA_0 = 0;
             CardListScreen.unk_18E4_1 = 0;
             CardListScreen.unk_18E4_0 = 0;
@@ -40,8 +40,8 @@ s32 OpenCardDescriptionPopup(void) {
             break;
         case 4:
             CardListQueue.box_moving = 0;
-            CardListScreen.unk_1901 = 0;
-            CardListScreen.unk_1902 = 0;
+            CardListScreen.box_step = 0;
+            CardListScreen.box_frame = 0;
             return 1;
     }
     return 0;

@@ -33,8 +33,8 @@ s32 FindRelatedCardsInList(struct RelatedCards *related, u16 sort, u16 list, u16
     else {
         for (i = 0; i < count; i++) CardListScreen.related_indices[i] = found[i];
         CardListScreen.related_count = count;
-        CardListScreen.unk_1818_1 = 16;
-        CardListScreen.unk_1901 = 0;
+        CardListScreen.mode = LIST_MODE_RELATED_CARDS;
+        CardListScreen.box_step = 0;
         CardListQueue.menu_open = 1;
         CardListQueue.end = 0;
         CardListQueue.first = 0;

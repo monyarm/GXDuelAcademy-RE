@@ -5,14 +5,14 @@ void PlaySfx(u32 sound);
 
 /* chooses an entry of the menu, the low byte, if the menu shows it */
 s32 ChooseListMenuEntry(u16 choice) {
-    u8 entry = choice;
+    u32 entry = (u8)choice;
     u8 up = choice >> 8;
 
     if (CardListScreen.menu_entries >> entry & 1) {
         CardListScreen.menu_entry = entry;
         if (entry == 0) {
-            if (up) CardListScreen.unk_1820_15 = 1;
-            else CardListScreen.unk_1820_15 = 0;
+            if (up) CardListScreen.lower_menu_half = 1;
+            else CardListScreen.lower_menu_half = 0;
         }
         LoadListButton(1, CardListScreen.menu_entry);
         PlaySfx(0);

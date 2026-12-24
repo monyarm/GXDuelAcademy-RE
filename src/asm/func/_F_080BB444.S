@@ -49,7 +49,7 @@ F_080BB444:
     and	r0, r1
     str	r0, [r5, #0]
     ldr	r2, =CardListScreen
-    ldr	r1, =CardListScreen_unk_180C_0
+    ldr	r1, =CardListScreen_no_groups
     add	r2, r2, r1
     movs	r0, #31
     neg	r0, r0
@@ -59,7 +59,7 @@ F_080BB444:
     orr	r0, r1
     strb	r0, [r2, #0]
     bl	F_080ABE58
-    bl	F_080BA09C
+    bl	LoadCardListScreen
     movs	r0, #1
     pop	{r4, r5}
     pop	{r1}

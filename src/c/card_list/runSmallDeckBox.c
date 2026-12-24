@@ -11,20 +11,20 @@ s32 RunSmallDeckBox(void) {
     switch (TrunkScreen.box_step) {
         case 0:
             LoadDeckWarningBox();
-            CardListScreen.unk_1902 = 0;
+            CardListScreen.box_frame = 0;
             TrunkScreen.box_step = 1;
             break;
         case 1:
-            if (++CardListScreen.unk_1902 > 7) TrunkScreen.box_step = 2;
-            RaiseTrunkBox(CardListScreen.unk_1902);
+            if (++CardListScreen.box_frame > 7) TrunkScreen.box_step = 2;
+            RaiseTrunkBox(CardListScreen.box_frame);
             break;
         case 2:
             if (SysState.keys_pressed & (KEY_A | KEY_B)) TrunkScreen.box_step = 3;
-            RaiseTrunkBox(CardListScreen.unk_1902);
+            RaiseTrunkBox(CardListScreen.box_frame);
             break;
         case 3:
-            if (--CardListScreen.unk_1902 == 0) TrunkScreen.box_step = 4;
-            RaiseTrunkBox(CardListScreen.unk_1902);
+            if (--CardListScreen.box_frame == 0) TrunkScreen.box_step = 4;
+            RaiseTrunkBox(CardListScreen.box_frame);
             break;
         case 4:
             TrunkScreen.box_step = 0;

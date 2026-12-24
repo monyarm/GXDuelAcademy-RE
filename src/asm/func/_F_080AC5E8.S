@@ -8,7 +8,7 @@ F_080AC5E8:
     movs	r5, #0
     movs	r6, #0
     ldr	r4, =CardListScreen
-    ldr	r0, =CardListScreen_unk_1901
+    ldr	r0, =CardListScreen_box_step
     add	r7, r4, r0
     ldrb	r3, [r7, #0]
     cmp	r3, #1
@@ -185,7 +185,7 @@ F_080AC5E8:
     cmp	r0, #6
     bls	.L_skip_15
     bl	DisablePdaWindow
-    ldr	r1, =CardListScreen_unk_1901
+    ldr	r1, =CardListScreen_box_step
     add	r1, r8
     movs	r0, #0
     strb	r0, [r1, #0]
@@ -253,7 +253,7 @@ F_080AC5E8:
     movs	r1, #120
     movs	r2, #128
     bl	PickYesOrNo
-    ldr	r0, =CardListScreen_unk_1901
+    ldr	r0, =CardListScreen_box_step
     add	r0, r8
     strb	r4, [r0, #0]
     b	.L_skip_13
@@ -261,7 +261,7 @@ F_080AC5E8:
     .ltorg
 .L_skip_17:
     bl	DisablePdaWindow
-    ldr	r1, =CardListScreen_unk_1901
+    ldr	r1, =CardListScreen_box_step
     add	r1, r8
     movs	r0, #4
     strb	r0, [r1, #0]
@@ -319,7 +319,7 @@ F_080AC5E8:
     cmp	r4, #1
     bne	.L_skip_25
     ldr	r0, =CardListScreen
-    ldr	r1, =CardListScreen_unk_1901
+    ldr	r1, =CardListScreen_box_step
     add	r0, r0, r1
     movs	r1, #4
     strb	r1, [r0, #0]
@@ -328,7 +328,7 @@ F_080AC5E8:
     .ltorg
 .L_skip_25:
     ldr	r2, =CardListScreen
-    ldr	r0, =CardListScreen_unk_1901
+    ldr	r0, =CardListScreen_box_step
     add	r1, r2, r0
     movs	r0, #0
     strb	r0, [r1, #0]

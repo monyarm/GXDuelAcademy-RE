@@ -8,8 +8,8 @@ void DrawNameBubble(u32, u32 entry, u32 position);
 void DrawSortKeyBox(void) {
     u16 y = 68;
 
-    DrawNameBubble(2, CardListScreen.unk_1820_10, (CardListScreen.unk_1820_10 * 24 + 36) | 48 << 16);
-    F_080B0D7C(CardListScreen.unk_1820_10 * 24 + 23, 67);
+    DrawNameBubble(2, CardListScreen.box_choice, (CardListScreen.box_choice * 24 + 36) | 48 << 16);
+    F_080B0D7C(CardListScreen.box_choice * 24 + 23, 67);
     AddOamEntry(SCREEN_POSITION(24, y), OBJ_64x32, OBJ_TILE(0xA0, 1, 3));
     AddOamEntry(SCREEN_POSITION(88, y), OBJ_32x32, OBJ_TILE(0xA8, 1, 3));
     y = 64;

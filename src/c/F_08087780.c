@@ -4,7 +4,7 @@
 #include "structs/CardListParams.h"
 #include "structs/CardListScreen.h"
 
-u16 F_08087E6C(void);
+u16 RunDuelListCommands(void);
 u16 F_08087780(void) {
     u32 result;
 
@@ -17,8 +17,8 @@ u16 F_08087780(void) {
         LoadDuelUiGraphics080ad728();
         LoadCardInfoSprites();
     }
-    F_08087454();
-    result = F_08087E6C();
+    HandleDuelListKeys();
+    result = RunDuelListCommands();
     if (result) {
         CardListScreen.unk_1818_0 = 0;
         REG_DISPCNT &= ~0x100;

@@ -14,7 +14,7 @@ void ClearCardList(void) {
     FastClearMemory(&CardListQueue, 8);
     CardListScreen.vblank_callback = SysState.vblank_callback;
     SysState.vblank_callback = NULL;
-    CardListScreen.unk_1818_1 = 1;
+    CardListScreen.mode = LIST_MODE_GROUPS;
     CardListScreen.draw_entry = DrawListCardName;
     CardListScreen.unk_1814 = DrawNoCardsMessage;
 }

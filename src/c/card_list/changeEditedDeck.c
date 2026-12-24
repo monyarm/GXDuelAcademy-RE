@@ -16,13 +16,13 @@ void F_080B31B4(void);
 /* 1 once it is shown (or for a number that is no deck's) */
 s32 ChangeEditedDeck(u16 deck) {
     if (deck > 7) return 1;
-    switch (CardListScreen.unk_1902) {
+    switch (CardListScreen.box_frame) {
         case 0:
             if (CardListScreen.deck != deck) {
                 CardListQueue.box_moving = 1;
                 CardListScreen.deck = deck;
                 F_080AC14C(0);
-                CardListScreen.unk_1902++;
+                CardListScreen.box_frame++;
                 PlaySfx(SOUND_CURSOR);
             }
             break;
@@ -31,10 +31,10 @@ s32 ChangeEditedDeck(u16 deck) {
             if (CardListData.unk_E188_0) F_080BB140(1, deck);
             else F_080AB268(1, deck);
             F_080ABE58();
-            if (CardListScreen.scroll[1].unk_0_5) F_080AE8F4();
+            if (CardListScreen.scroll[1].as_pictures) F_080AE8F4();
             else F_080B31B4();
             CardListQueue.box_moving = 0;
-            CardListScreen.unk_1902 = 0;
+            CardListScreen.box_frame = 0;
             return 1;
     }
     return 0;

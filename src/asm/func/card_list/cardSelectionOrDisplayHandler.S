@@ -76,7 +76,7 @@ CardSelectionOrDisplayHandler:
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
-    ldr	r3, =CardListScreen_unk_180C_0
+    ldr	r3, =CardListScreen_no_groups
     add	r2, r4, r3
     movs	r0, #31
     neg	r0, r0

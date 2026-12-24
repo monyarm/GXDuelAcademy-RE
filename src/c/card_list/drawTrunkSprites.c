@@ -24,7 +24,7 @@ void DrawTrunkSprites(void) {
             if (!TrunkScreen.small_deck_box) cursor_shown = 1;
             break;
         case 8:
-            DrawListScrollPointer(CardListScreen.unk_18EC,
+            DrawListScrollPointer(CardListScreen.scroll_bar_entry,
                                   CardListData.lists[0].group_counts[CardListData.lists[0].group]);
             break;
         case 7:

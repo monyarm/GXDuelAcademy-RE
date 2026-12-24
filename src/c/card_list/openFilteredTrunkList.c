@@ -5,7 +5,7 @@
 
 void ClearCardList(void);
 void FillListWithUnusedCards(u16 list, u16 b, u16 c, u16 d, u16 e);
-void F_080BA09C(void);
+void LoadCardListScreen(void);
 
 s32 OpenFilteredTrunkList(u16 a, u16 b, u16 c, u16 d, u16 e) {
     ClearCardList();
@@ -14,6 +14,6 @@ s32 OpenFilteredTrunkList(u16 a, u16 b, u16 c, u16 d, u16 e) {
     FillListWithUnusedCards(0, b, c, d, e);
     CardListData.lists[1].source = CARD_LIST_OTHER;
     CardListScreen.unk_1903_0 = SaveData.player.dorm;
-    F_080BA09C();
+    LoadCardListScreen();
     return 1;
 }

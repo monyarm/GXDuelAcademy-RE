@@ -36,7 +36,7 @@ F_080BFB2C:
     ldrh	r7, [r1, #0]
     and	r0, r7
     strh	r0, [r1, #0]
-    ldr	r0, =CardListScreen_unk_180C_0
+    ldr	r0, =CardListScreen_no_groups
     add	r2, r6, r0
     ldr	r0, [r2, #0]
     ldr	r1, =0xFFFC07FF
@@ -69,7 +69,7 @@ F_080BFB2C:
     ldrh	r2, [r1, #0]
     and	r0, r2
     strh	r0, [r1, #0]
-    ldr	r7, =CardListScreen_unk_180C_0
+    ldr	r7, =CardListScreen_no_groups
     add	r2, r6, r7
     ldr	r0, [r2, #0]
     ldr	r1, =0xFFFC07FF
@@ -95,7 +95,7 @@ F_080BFB2C:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r7, =CardListScreen_unk_180C_0
+    ldr	r7, =CardListScreen_no_groups
     add	r4, r6, r7
     ldr	r3, [r4, #0]
     lsl	r2, r3, #14
@@ -129,7 +129,7 @@ F_080BFB2C:
     ldr	r0, [r4, #0]
     and	r0, r7
     str	r0, [r4, #0]
-    bl	F_080B4ED4
+    bl	OpenListScrollBar
     ldr	r2, =TrunkScreen
     movs	r0, #15
     ldrb	r4, [r2, #3]
@@ -194,10 +194,10 @@ F_080BFB2C:
     strb	r0, [r2, #0]
     and	r4, r7
     strh	r4, [r5, #0]
-    ldr	r3, =CardListScreen_unk_180C_0
+    ldr	r3, =CardListScreen_no_groups
     add	r2, r6, r3
     ldr	r0, [r2, #0]
-    ldr	r1, =~CardListScreen_unk_180C_11_MASK
+    ldr	r1, =~CardListScreen_b_held_frames_MASK
     and	r0, r1
     str	r0, [r2, #0]
     ldr	r2, =TrunkScreen
@@ -676,10 +676,10 @@ F_080BFB2C:
     ldrh	r4, [r1, #0]
     and	r0, r4
     strh	r0, [r1, #0]
-    ldr	r7, =CardListScreen_unk_180C_0
+    ldr	r7, =CardListScreen_no_groups
     add	r2, r2, r7
     ldr	r0, [r2, #0]
-    ldr	r1, =~CardListScreen_unk_180C_11_MASK
+    ldr	r1, =~CardListScreen_b_held_frames_MASK
     and	r0, r1
     str	r0, [r2, #0]
     movs	r0, #2

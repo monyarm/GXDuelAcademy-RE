@@ -12,7 +12,7 @@ void F_080D4038(void) {
     u16 *available = &data->unk_E18C;
 
     *available = orders | MASK_BIT(9) | MASK_BIT(11);
-    CardListScreen.unk_1820_10 = data->lists[0].group_orders[data->lists[0].group];
+    CardListScreen.box_choice = data->lists[0].group_orders[data->lists[0].group];
     LoadSortIcons();
-    LoadListButton(3, CardListScreen.unk_1820_10);
+    LoadListButton(3, CardListScreen.box_choice);
 }

@@ -13,7 +13,7 @@ s32 FadeInActivationSettings(void);
 s32 F_0808CC3C(void);
 s32 CloseActivationSettings(s32 a);
 void SetListRowHBlank(u16 on, u16 kind);
-void F_080BA09C(void);
+void LoadCardListScreen(void);
 void F_080B986C(void);
 void DrawCardListSprites(void);
 
@@ -22,7 +22,7 @@ void ShowListCardSettings(void) {
     struct CardListHalf *half = &CardListData.lists[CardListData.active_list];
     u16 card;
 
-    switch (CardListScreen.unk_1901) {
+    switch (CardListScreen.box_step) {
         case 0:
             if (CardListScreen.card_motion > 1) {
                 DrawCardListSprites();
@@ -36,26 +36,26 @@ void ShowListCardSettings(void) {
             card = GetCardListCard(CardListData.active_list, half->chosen);
             OpenActivationSettings(card, SaveData.cards[card - 1].unk_8, 0);
             SetCardMotion(0);
-            CardListScreen.unk_1901 = 1;
+            CardListScreen.box_step = 1;
             break;
         case 1:
-            if (FadeInActivationSettings()) CardListScreen.unk_1901 = 2;
+            if (FadeInActivationSettings()) CardListScreen.box_step = 2;
             break;
         case 2:
-            if (F_0808CC3C()) CardListScreen.unk_1901 = 3;
+            if (F_0808CC3C()) CardListScreen.box_step = 3;
             break;
         case 3:
             if (CloseActivationSettings(0)) {
                 if (CardListScreen.unk_18D8_0) SetListRowHBlank(1, CardListScreen.unk_18DA);
-                F_080BA09C();
+                LoadCardListScreen();
                 SetCardMotion(0);
-                CardListScreen.unk_1901 = 4;
+                CardListScreen.box_step = 4;
             }
             break;
         case 4:
             if (FadeInCardList()) {
-                CardListScreen.unk_1901 = 0;
-                CardListScreen.unk_1818_1 = 0;
+                CardListScreen.box_step = 0;
+                CardListScreen.mode = LIST_MODE_CARDS;
                 SetCardMotion(5);
                 F_080B986C();
                 CardListQueue.menu_open = 0;

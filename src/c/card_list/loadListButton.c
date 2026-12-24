@@ -31,7 +31,7 @@ void LoadListButton(u16 kind, u16 button) {
                     else button = 17;
                 } else if (CardListScreen.related_shown) {
                     button = 18;
-                } else if (CardListScreen.unk_1820_14 && CardListScreen.unk_1820_15) {
+                } else if (CardListScreen.has_menu_halves && CardListScreen.lower_menu_half) {
                     button = 16;
                 }
             }

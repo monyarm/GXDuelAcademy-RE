@@ -77,7 +77,7 @@ F_080B8D90:
     movs	r0, #240
     mov	r9, r0
 .L_skip:
-    ldr	r2, =CardListScreen_unk_180C_0
+    ldr	r2, =CardListScreen_no_groups
     add	r0, r3, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -147,7 +147,7 @@ F_080B8D90:
     blt	.L_skip_8
     b	.L_skip_9
 .L_skip_8:
-    ldr	r0, =CardListScreen_unk_180C_0
+    ldr	r0, =CardListScreen_no_groups
     add	r0, sl
     movs	r2, #30
     ldrb	r0, [r0, #0]
@@ -257,7 +257,7 @@ F_080B8D90:
     ldr	r1, =CardListScreen_unk_18E2_0
     add	r1, sl
     strh	r0, [r1, #0]
-    ldr	r1, =CardListScreen_unk_180C_0
+    ldr	r1, =CardListScreen_no_groups
     add	r1, sl
     movs	r0, #30
     ldrb	r1, [r1, #0]
@@ -404,7 +404,7 @@ F_080B8D90:
     lsl	r0, r1, #1
     add	r4, r4, r0
     movs	r6, #29
-    ldr	r1, =CardListScreen_unk_180C_0
+    ldr	r1, =CardListScreen_no_groups
     add	r1, sl
     movs	r0, #30
     ldrb	r1, [r1, #0]

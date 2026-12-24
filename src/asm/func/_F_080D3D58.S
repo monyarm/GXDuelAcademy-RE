@@ -3,7 +3,7 @@
 F_080D3D58:
     push	{r4, lr}
     ldr	r1, =CardListScreen
-    ldr	r2, =CardListScreen_unk_1901
+    ldr	r2, =CardListScreen_box_step
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     add	r2, r1, #0
@@ -26,11 +26,11 @@ F_080D3D58:
 .L_case:
     bl	InitOpenedCardMenu
     ldr	r1, =CardListScreen
-    ldr	r3, =CardListScreen_unk_1902
+    ldr	r3, =CardListScreen_box_frame
     add	r2, r1, r3
     movs	r0, #0
     strb	r0, [r2, #0]
-    ldr	r4, =CardListScreen_unk_1901
+    ldr	r4, =CardListScreen_box_step
     add	r1, r1, r4
     movs	r0, #1
     strb	r0, [r1, #0]
@@ -58,7 +58,7 @@ F_080D3D58:
     add	r0, #1
     strb	r0, [r3, #0]
     add	r0, r1, #0
-    bl	F_080B0EB4
+    bl	DrawListMenuBox
     b	.L_skip_2
 .L_case_3:
     ldr	r0, =SysState
@@ -70,7 +70,7 @@ F_080D3D58:
     and	r0, r3
     cmp	r0, #0
     beq	.L_skip_4
-    bl	F_080B21F4
+    bl	GetPreviousShownMenuEntry
     ldr	r2, =CardListScreen
     movs	r1, #193
     lsl	r1, r1, #5
@@ -136,11 +136,11 @@ F_080D3D58:
     and	r0, r4
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r0, =CardListScreen_unk_1902
+    ldr	r0, =CardListScreen_box_frame
     add	r1, r3, r0
     movs	r0, #0
     strb	r0, [r1, #0]
-    ldr	r1, =CardListScreen_unk_1901
+    ldr	r1, =CardListScreen_box_step
     add	r3, r3, r1
     movs	r0, #3
     strb	r0, [r3, #0]
@@ -162,10 +162,10 @@ F_080D3D58:
     orr	r0, r1
     strb	r0, [r2, #0]
     ldr	r0, =CardListScreen
-    ldr	r2, =CardListScreen_unk_1902
+    ldr	r2, =CardListScreen_box_frame
     add	r1, r0, r2
     strb	r3, [r1, #0]
-    ldr	r3, =CardListScreen_unk_1901
+    ldr	r3, =CardListScreen_box_step
     add	r0, r0, r3
     movs	r1, #3
     strb	r1, [r0, #0]
@@ -190,7 +190,7 @@ F_080D3D58:
     movs	r0, #8
     ldrb	r1, [r4, #0]
     sub	r0, r0, r1
-    bl	F_080B0EB4
+    bl	DrawListMenuBox
     ldrb	r0, [r4, #0]
     add	r0, #1
     strb	r0, [r4, #0]
@@ -236,7 +236,7 @@ F_080D3D58:
     b	.L_skip_14
     .ltorg
 .L_skip_10:
-    bl	F_080B88E8
+    bl	StartChoosingGroup
     ldr	r0, [r4, #0]
     ldr	r1, =0xFFFE01FF
     and	r0, r1

@@ -24,14 +24,14 @@ void F_080AE8F4(void);
 void F_080B31B4(void);
 
 void AskEraseDeck(void) {
-    switch (CardListScreen.unk_1901) {
+    switch (CardListScreen.box_step) {
         case 0:
             InitTextBox(&CardListTextBox, &ScreenWork, 0x120, 5, TEXT_BOX_LARGE_FONT | TEXT_BOX_WAIT);
             ShowTextBoxFitted(TEXT_BOX_SIZE(20, 10), 0, str_this_deck_will_be_erased_ok);
             InitOptionPicker(&UnkRam_0203B4D0, &ScreenWork, 0x220, 6, 22, 2);
             PickYesOrNo(1, 120, 128);
             CardListScreen.option_picker_shown = 0;
-            CardListScreen.unk_1901 = 2;
+            CardListScreen.box_step = 2;
             break;
         case 2: {
             u16 picked = CardListScreen.option_picker_shown ? RunOptionPicker() : GetPickedOption();
@@ -44,11 +44,11 @@ void AskEraseDeck(void) {
                     ClearSavedDeckName(CardListScreen.deck);
                     F_080AB268(1, CardListScreen.deck);
                     F_080ABE58();
-                    if (CardListScreen.scroll[1].unk_0_5) F_080AE8F4();
+                    if (CardListScreen.scroll[1].as_pictures) F_080AE8F4();
                     else F_080B31B4();
                 }
-                CardListScreen.unk_1901 = 0;
-                CardListScreen.unk_1818_1 = 11;
+                CardListScreen.box_step = 0;
+                CardListScreen.mode = LIST_MODE_DECKS;
                 CardListQueue.menu_open = 0;
                 CardListQueue.end = 0;
                 CardListQueue.first = 0;

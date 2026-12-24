@@ -29,7 +29,7 @@ F_080AE8F4:
     b	.L_skip_2
 .L_skip:
     ldr	r2, =CardListScreen
-    ldr	r4, =CardListScreen_unk_180C_0
+    ldr	r4, =CardListScreen_no_groups
     add	r0, r2, r4
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -104,7 +104,7 @@ F_080AE8F4:
     add	r3, #128
     str	r3, [sp, #4]
     ldr	r0, =CardListScreen
-    ldr	r1, =CardListScreen_unk_180C_0
+    ldr	r1, =CardListScreen_no_groups
     add	r3, r0, r1
     movs	r2, #30
     mov	r8, r2

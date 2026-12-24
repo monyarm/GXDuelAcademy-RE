@@ -33,13 +33,13 @@ s32 ShowCardListGroup(u16 group) {
     F_080B84CC();
     LoadListButton(0, name);
     if (CardListData.active_list == 1) {
-        if (CardListScreen.scroll[1].unk_0_5) F_080AE8F4();
+        if (CardListScreen.scroll[1].as_pictures) F_080AE8F4();
         else F_080B31B4();
     } else {
-        if (CardListScreen.scroll[0].unk_0_5) F_080AE6A0();
+        if (CardListScreen.scroll[0].as_pictures) F_080AE6A0();
         else F_080B3150();
     }
-    if (CardListScreen.unk_1818_1 == 0) {
+    if (CardListScreen.mode == LIST_MODE_CARDS) {
         ShowCardAtCursor();
         SetCardMotion(2);
     }

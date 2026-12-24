@@ -13,30 +13,30 @@ void DrawCardListBase(void);
 
 /* those of the open box or the scroll bar, then the cursor */
 void DrawCardListSprites(void) {
-    switch (CardListScreen.unk_1818_1) {
-        case 1:
+    switch (CardListScreen.mode) {
+        case LIST_MODE_GROUPS:
             DrawChosenColumnName();
             break;
-        case 2:
+        case LIST_MODE_MENU:
             F_080B0FB4();
             break;
-        case 5:
+        case LIST_MODE_DECK_PARTS:
             DrawSortKeyBox();
             break;
-        case 4:
+        case LIST_MODE_SORT_BOX:
             DrawOpenSortBox();
             break;
-        case 8:
-            DrawListScrollPointer(CardListScreen.unk_18EC,
+        case LIST_MODE_SCROLL_BAR:
+            DrawListScrollPointer(CardListScreen.scroll_bar_entry,
                                   CardListData.lists[CardListData.active_list]
                                       .group_counts[CardListData.lists[CardListData.active_list].group]);
             break;
-        case 11:
-        case 13:
+        case LIST_MODE_DECKS:
+        case LIST_MODE_ERASE_DECK:
         case 14:
             F_080AC0F4(CardListScreen.deck);
             break;
-        case 7:
+        case LIST_MODE_DESCRIPTION:
             if (CardListScreen.unk_18E4_1) F_080B6710();
             break;
     }

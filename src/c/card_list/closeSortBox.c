@@ -7,26 +7,26 @@ void DrawSortOrderBox(u16 width);
 
 /* 1 once it is closed */
 s32 CloseSortBox(void) {
-    switch (CardListScreen.unk_1901) {
+    switch (CardListScreen.box_step) {
         case 0:
             CardListQueue.box_moving = 1;
-            CardListScreen.unk_1818_1 = 0;
-            CardListScreen.unk_1902 = 0;
-            CardListScreen.unk_1901++;
+            CardListScreen.mode = LIST_MODE_CARDS;
+            CardListScreen.box_frame = 0;
+            CardListScreen.box_step++;
             DrawSortOrderBox(8);
             break;
         case 1:
-            if (CardListScreen.unk_1902 > 8) {
+            if (CardListScreen.box_frame > 8) {
                 if (CardListData.lists[CardListData.active_list]
                         .group_counts[CardListData.lists[CardListData.active_list].group] == 0)
-                    CardListScreen.unk_1818_1 = 9;
+                    CardListScreen.mode = LIST_MODE_EMPTY;
                 CardListQueue.box_moving = 0;
-                CardListScreen.unk_1901 = 0;
-                CardListScreen.unk_1902 = 0;
+                CardListScreen.box_step = 0;
+                CardListScreen.box_frame = 0;
                 return 1;
             }
-            DrawSortOrderBox(8 - CardListScreen.unk_1902);
-            CardListScreen.unk_1902++;
+            DrawSortOrderBox(8 - CardListScreen.box_frame);
+            CardListScreen.box_frame++;
             break;
     }
     return 0;

@@ -15,9 +15,10 @@ void RunOpenedCardText(void) {
             if (OpenCardDescriptionPopup()) PackOpening.unk_17AC = 2;
             break;
         case 2: {
-            s32 line = CardListScreen.unk_18E8;
+            s32 line = CardListScreen.text_line;
             if (SysState.keys_pressed & KEY_UP && line != 0) ScrollCardTextUp();
-            if (SysState.keys_pressed & KEY_DOWN && line + 12 < CardListScreen.unk_18E6) ScrollCardTextDown();
+            if (SysState.keys_pressed & KEY_DOWN && line + 12 < CardListScreen.text_lines)
+                ScrollCardTextDown();
             if (!(SysState.keys_held & KEY_R)) PackOpening.unk_17AC = 4;
             break;
         }

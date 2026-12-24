@@ -12,7 +12,7 @@ void DrawColumnCounts(void) {
     u16 *counts = list->group_counts;
     s32 low = 4, columns = 10, i;
 
-    if (CardListScreen.unk_180C_0) return;
+    if (CardListScreen.no_groups) return;
     if (CardListData.screen == LIST_SCREEN_SIDE_DECK_EDITOR || list->source == CARD_LIST_DECK)
         counts = list->group_card_counts;
     if (HasFusionGroups()) {

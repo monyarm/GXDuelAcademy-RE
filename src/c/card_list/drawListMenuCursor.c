@@ -11,7 +11,7 @@ void DrawListMenuCursor(void) {
     for (i = 0; i < 16; i++) {
         if (CardListScreen.menu_entries >> i & 1) {
             if (CardListScreen.menu_entry == i) {
-                if (CardListScreen.unk_1820_14 && i == 0 && CardListScreen.unk_1820_15) x += 24;
+                if (CardListScreen.has_menu_halves && i == 0 && CardListScreen.lower_menu_half) x += 24;
                 F_080B0D7C(row * 24 + 23, x);
                 break;
             }

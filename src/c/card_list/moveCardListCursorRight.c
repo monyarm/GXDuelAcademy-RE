@@ -11,13 +11,13 @@ s32 MoveCardListCursorRight(void) {
     s32 cursor = CardListScreen.scroll[CardListData.active_list].cursor;
     s32 column;
 
-    if (CardListScreen.view != LIST_VIEW_HALVES) {
+    if (CardListScreen.view != LIST_VIEW_BOTH) {
         if (CardListScreen.view == LIST_VIEW_SMALL_PICTURES) column = (u16)(cursor % 9);
         else column = (u16)(cursor % 14);
     } else {
         column = (u16)(cursor % 7);
     }
-    if (CardListScreen.view != LIST_VIEW_HALVES) {
+    if (CardListScreen.view != LIST_VIEW_BOTH) {
         if (CardListScreen.view == LIST_VIEW_SMALL_PICTURES) {
             if (column <= 7) goto move;
             goto end;

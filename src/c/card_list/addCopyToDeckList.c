@@ -15,7 +15,7 @@ s32 AddCopyToDeckList(u16 redraw, u16 side, struct CardListEntry *entries, u16 i
         if (redraw) {
             u16 count = entry->location;
 
-            switch (CardListScreen.unk_180C_5) {
+            switch (CardListScreen.deck_part) {
                 case 1:
                     count = count - entry->unk_0_19;
                     break;
@@ -23,7 +23,7 @@ s32 AddCopyToDeckList(u16 redraw, u16 side, struct CardListEntry *entries, u16 i
                     count = entry->unk_0_19;
                     break;
             }
-            if (count == 1) F_080AA8DC(entries, CardListScreen.unk_180C_5, index);
+            if (count == 1) F_080AA8DC(entries, CardListScreen.deck_part, index);
         }
         return 1;
     }

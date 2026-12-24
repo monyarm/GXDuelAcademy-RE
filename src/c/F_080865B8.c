@@ -11,7 +11,7 @@ extern const u8 ui_card_list_count_gems[], ui_card_list_count_gems_pal[];
 extern const u8 ui_card_list_frame_parts[], ui_card_list_frame_parts_pal[];
 void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
 void BgResetOffsets(void);
-void F_080BA09C(void);
+void LoadCardListScreen(void);
 void RenderDuelFieldBackground(void);
 void LoadCardInfoSprites(void);
 
@@ -19,7 +19,7 @@ void F_080865B8(void) {
     SysState.vblank_callback = NULL;
     BgResetOffsets();
     FastClearMemory(CardListScreen.bg_maps[1], sizeof(CardListScreen.bg_maps[1]));
-    F_080BA09C();
+    LoadCardListScreen();
     RenderDuelFieldBackground();
     LoadDataInWordChuncks((u8 *)&PLTT + 0x1E0, ui_card_list_check_icon_pal, 32);
     LoadDataInWordChuncks((u8 *)&VRAM + 0xDB00, ui_card_list_check_icon, 4 * 32);

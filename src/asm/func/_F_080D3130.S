@@ -37,7 +37,7 @@ F_080D3130:
     ldrh	r2, [r1, #0]
     and	r0, r2
     strh	r0, [r1, #0]
-    ldr	r2, =CardListScreen_unk_180C_0
+    ldr	r2, =CardListScreen_no_groups
     add	r2, r8
     ldr	r0, [r2, #0]
     ldr	r1, =0xFFFC07FF
@@ -70,7 +70,7 @@ F_080D3130:
     ldrh	r2, [r1, #0]
     and	r0, r2
     strh	r0, [r1, #0]
-    ldr	r2, =CardListScreen_unk_180C_0
+    ldr	r2, =CardListScreen_no_groups
     add	r2, r8
     ldr	r0, [r2, #0]
     ldr	r1, =0xFFFC07FF
@@ -96,7 +96,7 @@ F_080D3130:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r4, =CardListScreen_unk_180C_0
+    ldr	r4, =CardListScreen_no_groups
     add	r4, r8
     ldr	r3, [r4, #0]
     lsl	r2, r3, #14
@@ -130,7 +130,7 @@ F_080D3130:
     ldr	r0, [r4, #0]
     and	r0, r6
     str	r0, [r4, #0]
-    bl	F_080B4ED4
+    bl	OpenListScrollBar
     ldr	r2, =PackOpening
     ldr	r7, =0x000017A4
     add	r2, r2, r7
@@ -186,10 +186,10 @@ F_080D3130:
     strb	r0, [r1, #0]
     and	r4, r6
     strh	r4, [r5, #0]
-    ldr	r2, =CardListScreen_unk_180C_0
+    ldr	r2, =CardListScreen_no_groups
     add	r2, r8
     ldr	r0, [r2, #0]
-    ldr	r1, =~CardListScreen_unk_180C_11_MASK
+    ldr	r1, =~CardListScreen_b_held_frames_MASK
     and	r0, r1
     str	r0, [r2, #0]
     ldr	r2, =PackOpening
@@ -304,7 +304,7 @@ F_080D3130:
     ldr	r1, =0xFFFC07FF
     and	r0, r1
     str	r0, [r2, #0]
-    bl	F_080B88E8
+    bl	StartChoosingGroup
     ldr	r7, =0x000017A4
     add	r2, r6, r7
     ldr	r0, [r2, #0]
@@ -577,7 +577,7 @@ F_080D3130:
     ldr	r1, =0xFFFC07FF
     and	r0, r1
     str	r0, [r2, #0]
-    bl	F_080B88E8
+    bl	StartChoosingGroup
     ldr	r2, =PackOpening
     ldr	r0, =0x000017A4
     add	r2, r2, r0

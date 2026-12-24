@@ -41,7 +41,7 @@ F_080BB4F4:
     bne	.L_skip_4
     bl	F_080BB228
 .L_skip_4:
-    bl	CardMenuStateMachine
+    bl	RunDeckListCommands
     lsl	r0, r0, #16
     lsr	r5, r0, #16
 .L_skip_3:

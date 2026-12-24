@@ -14,7 +14,7 @@ s32 GoToNextListEntry(u16 next) {
     u16 position = CardListScreen.scroll[0].top + CardListScreen.scroll[0].cursor;
     u16 entry;
 
-    CardListScreen.unk_1818_1 = 0;
+    CardListScreen.mode = LIST_MODE_CARDS;
     switch (CardListParams.unk_8_0) {
         case 7:
             entry = position;
@@ -25,17 +25,17 @@ s32 GoToNextListEntry(u16 next) {
                 PlaySfx(SOUND_ERROR);
                 return 0;
             }
-            PushCardListCommand(40, entry, 0, 0);
+            PushCardListCommand(LIST_COMMAND_MOVE_CARD, entry, 0, 0);
             break;
         case 0:
             return 0;
         case 8:
         case 9:
-            if (next) PushCardListCommand(41, data->lists[0].chosen, 0, 0);
-            else PushCardListCommand(42, data->lists[0].chosen, 0, 0);
+            if (next) PushCardListCommand(LIST_COMMAND_ADD_COUNTER, data->lists[0].chosen, 0, 0);
+            else PushCardListCommand(LIST_COMMAND_REMOVE_COUNTER, data->lists[0].chosen, 0, 0);
             break;
         default:
-            PushCardListCommand(39, data->lists[0].chosen, 0, 0);
+            PushCardListCommand(LIST_COMMAND_TOGGLE_CARD, data->lists[0].chosen, 0, 0);
             break;
     }
     return 1;

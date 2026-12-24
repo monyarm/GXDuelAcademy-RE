@@ -8,7 +8,7 @@ struct CardListScroll
 {
     u8 unk_0_0:1;
     u8 unk_0_1:4;
-    u8 unk_0_5:1;
+    u8 as_pictures:1; /* else a card in a row, with its name */
     u16 top:12 __attribute__((packed));
     u16 cursor:8; /* below it */
     u32 unk_0_26:6;
@@ -19,9 +19,36 @@ struct RelatedCards;
 /* how the lists are shown */
 enum CardListView
 {
-    LIST_VIEW_PICTURES = 0,       /* 14 in a row */
-    LIST_VIEW_HALVES = 1,         /* both lists side by side */
+    LIST_VIEW_FIRST = 0, /* only one of the lists, 14 cards in a row */
+    LIST_VIEW_BOTH = 1,  /* side by side, 7 in a row */
+    LIST_VIEW_SECOND = 2,
     LIST_VIEW_SMALL_PICTURES = 3, /* 9 in a row */
+};
+
+/* what the keys move */
+enum CardListMode
+{
+    LIST_MODE_CARDS = 0,
+    LIST_MODE_GROUPS = 1,
+    LIST_MODE_MENU = 2,
+    LIST_MODE_SORT_BOX = 4,
+    LIST_MODE_DECK_PARTS = 5,
+    LIST_MODE_DESCRIPTION = 7,
+    LIST_MODE_SCROLL_BAR = 8,
+    LIST_MODE_EMPTY = 9,
+    LIST_MODE_CARD_SETTINGS = 10,
+    LIST_MODE_DECKS = 11,
+    LIST_MODE_ERASE_DECK = 13,
+    LIST_MODE_NAME_DECK = 15,
+    LIST_MODE_RELATED_CARDS = 16,
+};
+
+enum DeckPart
+{
+    DECK_PART_ALL = 0,
+    DECK_PART_MAIN = 1,
+    DECK_PART_SIDE = 2,
+    DECK_PART_FUSION = 3,
 };
 
 struct CardListScreen
@@ -29,26 +56,26 @@ struct CardListScreen
     u16 bg_maps[3][32][32];        /* three 32x32 BG screen maps (u16 cells); the code writes single cells */
     void (*vblank_callback)(void); /* SysState's, which the screen replaced */
     struct CardListScroll scroll[2];
-    u8 unk_180C_0:1;
+    u8 no_groups:1;
     u8 view:4; /* enum CardListView */
-    u16 unk_180C_5:4;
-    u8 unk_180C_9:1;
-    u8 unk_180C_10:1;
-    u32 unk_180C_11:7;
-    u16 unk_180C_18:7 __attribute__((packed));
+    u16 deck_part:4;
+    u8 b_pressed:1;
+    u8 r_pressed:1;
+    u16 b_held_frames:7 __attribute__((packed));
+    u16 r_held_frames:7 __attribute__((packed));
     u32 unk_180C_25:7;
     void (*draw_entry)(s32 x, s32 y, struct CardListEntry *entry);
     void (*unk_1814)(u32);
     u8 unk_1818_0:1;
-    u8 unk_1818_1:5;
+    u8 mode:5;
     u8 unk_1818_6:2;
     u8 unk_1819[3];
     u32 menu_entries; /* a bit per entry the menu shows, by its number */
-    u16 menu_entry:5;
-    u16 unk_1820_5:5;
-    u8 unk_1820_10:4;
-    u16 unk_1820_14:1;
-    u8 unk_1820_15:1;
+    u8 menu_entry:5;
+    u16 unk_1820_5:5 __attribute__((packed));
+    u16 box_choice:4;
+    u16 has_menu_halves:1;
+    u8 lower_menu_half:1;
     u8 related_shown:1; /* the menu has "Related Cards" */
     u8 unk_1822_1:1;
     u8 deck:4; /* the deck being edited */
@@ -75,12 +102,12 @@ struct CardListScreen
     u8 unk_18E4_1:1;
     u8 unk_18E4_2:6;
     u8 unk_18E5[1];
-    u16 unk_18E6;
-    u16 unk_18E8;
+    u16 text_lines;
+    u16 text_line;
     u8 unk_18EA_0:4;
     u8 unk_18EA_4:4;
     u8 unk_18EB[1];
-    u16 unk_18EC;
+    u16 scroll_bar_entry;
     u16 text_box_shown:1;
     u16 option_picker_shown:1;
     u16 unk_18EE_2:1;
@@ -94,8 +121,8 @@ struct CardListScreen
     u8 related_count:4;    /* those of them with cards in the list */
     u8 related_indices[5]; /* and which they are */
     u8 unk_18FE[3];
-    u8 unk_1901;
-    u8 unk_1902;
+    u8 box_step;
+    u8 box_frame;
     u8 unk_1903_0:2;
     u8 unk_1903_2:6;
     u8 unk_1904[4];

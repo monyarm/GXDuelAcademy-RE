@@ -39,7 +39,7 @@ F_080AF39C:
     add	r0, r0, r1
     ldrh	r6, [r0, #0]
     ldr	r1, =CardListScreen
-    ldr	r4, =CardListScreen_unk_180C_0
+    ldr	r4, =CardListScreen_no_groups
     add	r0, r1, r4
     movs	r3, #30
     ldrb	r0, [r0, #0]

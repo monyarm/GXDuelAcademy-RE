@@ -36,7 +36,7 @@ F_08088494:
     mov	sl, r1
     cmp	r0, #0
     bge	.L_skip
-    ldr	r0, =CardListScreen_unk_180C_0
+    ldr	r0, =CardListScreen_no_groups
     add	r0, sl
     movs	r1, #30
     ldrb	r0, [r0, #0]
@@ -161,7 +161,7 @@ F_08088494:
     mov	sl, r6
     cmp	r0, #0
     bge	.L_skip_10
-    ldr	r1, =CardListScreen_unk_180C_0
+    ldr	r1, =CardListScreen_no_groups
     add	r0, r6, r1
     movs	r1, #30
     ldrb	r0, [r0, #0]
