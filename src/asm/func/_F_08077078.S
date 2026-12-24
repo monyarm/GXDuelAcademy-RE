@@ -75,7 +75,7 @@ F_08077078:
     ldr	r1, [sp, #0]
     movs	r2, #1
     add	r3, r5, #0
-    bl	F_0803146C
+    bl	CanActivateAsCard
     cmp	r0, #0
     beq	.L_skip_4
     movs	r0, #1
@@ -175,7 +175,7 @@ F_08077078:
     ldr	r1, [sp, #0]
     movs	r2, #1
     add	r3, r5, #0
-    bl	F_0803146C
+    bl	CanActivateAsCard
     cmp	r0, #0
     beq	.L_skip_6
     ldr	r0, =0x00008026

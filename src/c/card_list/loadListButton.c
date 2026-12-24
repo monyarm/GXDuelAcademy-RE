@@ -48,6 +48,6 @@ void LoadListButton(u16 kind, u16 button) {
             return;
     }
     tiles += button * 768;
-    CardListScreen.unk_1822_1++;
-    LoadTiles2D((u8 *)&OBJ_VRAM + ((u16)(CardListScreen.unk_1822_1 * 2) * 32 + 20) * 32, tiles, 12, 2);
+    CardListScreen.button_copy++;
+    LoadTiles2D((u8 *)&OBJ_VRAM + ((u16)(CardListScreen.button_copy * 2) * 32 + 20) * 32, tiles, 12, 2);
 }

@@ -164,7 +164,7 @@ F_080731B8:
     ldr	r1, [sp, #4]
     mov	r2, r8
     add	r3, r4, #0
-    bl	F_0803146C
+    bl	CanActivateAsCard
 .L_skip_7:
     cmp	r0, #0
     beq	.L_skip_3

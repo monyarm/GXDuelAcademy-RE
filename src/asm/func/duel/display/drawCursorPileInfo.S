@@ -1,6 +1,6 @@
-.file "_F_08097558.S"
+.file "drawCursorPileInfo.S"
 .thumb
-F_08097558:
+DrawCursorPileInfo:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -26,7 +26,7 @@ F_08097558:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_3
-    bl	F_08096E18
+    bl	ClearCursorInfo
     movs	r0, #4
     ldrh	r1, [r5, #4]
     orr	r0, r1

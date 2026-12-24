@@ -293,7 +293,7 @@ F_0801AE7C:
     add	r0, r6, #0
     add	r1, r4, #0
     movs	r2, #1
-    bl	F_0801AB64
+    bl	MillCards
 .L_skip_18:
     ldr	r7, =0x000014ED
     mov	r0, r9
@@ -461,7 +461,7 @@ F_0801AE7C:
     add	r0, r6, #0
     movs	r1, #1
     movs	r2, #1
-    bl	F_0801AB64
+    bl	MillCards
 .L_skip_2:
     add	sp, #16
     pop	{r3, r4, r5}

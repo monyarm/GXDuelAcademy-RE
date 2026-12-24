@@ -20,6 +20,6 @@ void F_080BA538(void) {
     Tutorial.unk_2_14 = 0;
     Tutorial.unk_2_15 = 0;
     Tutorial.unk_4_0 = 0;
-    Tutorial.unk_6 = 0;
+    Tutorial.text_end = 0;
     Tutorial.unk_A_0 = 15;
 }

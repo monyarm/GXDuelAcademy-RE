@@ -2,7 +2,7 @@
 #include "structs/ScreenWork.h"
 
 void PulseColor(u32);
-void F_080D62A0(u32);
+void CyclePasswordGlow(u32);
 void PulseTwoColors(u32);
 
 void F_080D638C(void) {
@@ -27,6 +27,6 @@ void F_080D638C(void) {
             break;
     }
     if (a) PulseColor(a);
-    if (b) F_080D62A0(b);
+    if (b) CyclePasswordGlow(b);
     if (c) PulseTwoColors(c);
 }

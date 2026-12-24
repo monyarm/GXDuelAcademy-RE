@@ -124,7 +124,7 @@ F_080D9D68:
     bl	LoadDataInWordChuncks
     movs	r0, #19
     movs	r1, #11
-    bl	F_080D9874
+    bl	DrawShopLabelBox
     ldr	r5, =VRAM + 0x1800
     movs	r0, #186
     movs	r1, #128

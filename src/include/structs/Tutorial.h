@@ -15,7 +15,7 @@ struct Tutorial
     u8 unk_4_0:1;
     u8 unk_4_1:7;
     u8 unk_5;
-    u16 unk_6;
+    u16 text_end; /* where the text ends: the column, the line in the upper byte */
     u16 unk_8;
     u8 unk_A_0:4;
     u8 unk_A_4:4;

@@ -174,7 +174,7 @@ F_0801F980:
     b	.L_skip_24
 .L_skip_23:
     add	r0, r7, #0
-    bl	F_0801F928
+    bl	OpponentHasOnlyDefenders
 .L_skip_24:
     lsl	r0, r0, #16
     cmp	r0, #0

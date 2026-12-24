@@ -200,7 +200,7 @@ F_08076CD0:
     movs	r1, #0
     movs	r2, #1
     add	r3, r5, #0
-    bl	F_0803146C
+    bl	CanActivateAsCard
     cmp	r0, #0
     beq	.L_skip_11
     movs	r0, #1
@@ -287,7 +287,7 @@ F_08076CD0:
     movs	r1, #0
     movs	r2, #1
     add	r3, r5, #0
-    bl	F_0803146C
+    bl	CanActivateAsCard
 .L_skip_18:
     lsl	r0, r0, #16
     lsr	r3, r0, #16

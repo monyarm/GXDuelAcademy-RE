@@ -6,9 +6,9 @@
 u16 GetCursorPlace(void);
 u8 GetCardAtPlace(u16 place);
 s32 IsHandRevealed(s32 player);
-void F_08096E18(void);
-void F_08097100(u32 location);
-void F_08097558(u32 player, u32 zone);
+void ClearCursorInfo(void);
+void DrawCursorCardInfo(u32 location);
+void DrawCursorPileInfo(u32 player, u32 zone);
 
 void DrawFieldCursor(void) {
     u16 place = GetCursorPlace();
@@ -23,27 +23,28 @@ void DrawFieldCursor(void) {
         zone = 0;
     }
     if (DuelFieldState.flags & 0x8400) {
-        if (DuelFieldState.flags & 0x400) F_08096E18();
+        if (DuelFieldState.flags & 0x400) ClearCursorInfo();
         return;
     }
     switch (zone) {
         case ZONE_HAND:
-            if (location == LOCATION_NONE) F_08096E18();
-            else if (player == 0 || player == 1 && IsHandRevealed(1)) F_08097100(location);
-            else F_08096E18();
+            if (location == LOCATION_NONE) ClearCursorInfo();
+            else if (player == 0 || player == 1 && IsHandRevealed(1)) DrawCursorCardInfo(location);
+            else ClearCursorInfo();
             break;
         case ZONE_FUSION_DECK:
         case ZONE_DECK:
         case ZONE_GRAVEYARD:
         case ZONE_REMOVED:
-            F_08097558(player, zone);
+            DrawCursorPileInfo(player, zone);
             break;
         case ZONE_MONSTER:
         case ZONE_SPELL_TRAP:
         case ZONE_FIELD:
-            if (location == LOCATION_NONE) F_08096E18();
-            else if (player == 0 || player == 1 && LOCATION_CARD(location).face_up) F_08097100(location);
-            else F_08096E18();
+            if (location == LOCATION_NONE) ClearCursorInfo();
+            else if (player == 0 || player == 1 && LOCATION_CARD(location).face_up)
+                DrawCursorCardInfo(location);
+            else ClearCursorInfo();
             break;
     }
 }

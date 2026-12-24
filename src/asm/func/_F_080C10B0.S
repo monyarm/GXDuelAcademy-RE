@@ -86,7 +86,7 @@ F_080C10B0:
     strb	r0, [r1, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #27
-    bl	F_080C0AA4
+    bl	LoadPdaDeckMenuButton
     movs	r0, #0
     bl	PlaySfx
 .L_skip_4:
@@ -111,7 +111,7 @@ F_080C10B0:
     strb	r0, [r1, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #27
-    bl	F_080C0AA4
+    bl	LoadPdaDeckMenuButton
     movs	r0, #0
     bl	PlaySfx
 .L_skip_5:

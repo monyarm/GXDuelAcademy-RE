@@ -11,7 +11,7 @@ struct UnionPartners
 };
 extern const struct UnionPartners union_partners[];
 s32 FindUnionPartners(s32 location);
-s32 F_0806178C(s32 location);
+s32 FindEquippedUnion(s32 location);
 s32 FindEmptySpellTrapZone(s32 player);
 u16 TestCardFlagAt(u32 location, u32 flag);
 
@@ -24,7 +24,7 @@ s32 CanEquipUnionMonster(s32 player, s32 location, s32 target) {
         card_number_to_id[LOCATION_CARD(target).card] != union_partners[i].partners[1])
         return 0;
     if ((LOCATION_CARD(target).zone & 127) != ZONE_MONSTER || !LOCATION_CARD(target).face_up) return 0;
-    if (F_0806178C(target) != LOCATION_NONE || FindEmptySpellTrapZone(player) == -1) return 0;
+    if (FindEquippedUnion(target) != LOCATION_NONE || FindEmptySpellTrapZone(player) == -1) return 0;
     if (!TestCardFlagAt(location, CARD_FLAG_ONCE_PER_TURN_EFFECT_2)) return 0;
     return 1;
 }

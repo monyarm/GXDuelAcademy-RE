@@ -3,7 +3,7 @@
 #include "structs/CardListScreen.h"
 
 void LoadDeckMenuIcons(void);
-void F_080C0AA4(u32 entry);
+void LoadPdaDeckMenuButton(u32 entry);
 
 /* sets up the menu's entries: the second only while a card can still be added */
 void InitDeckMenuEntries(void) {
@@ -28,5 +28,5 @@ void InitDeckMenuEntries(void) {
         }
     }
     LoadDeckMenuIcons();
-    F_080C0AA4(CardListScreen.menu_entry);
+    LoadPdaDeckMenuButton(CardListScreen.menu_entry);
 }

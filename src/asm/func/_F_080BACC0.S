@@ -273,7 +273,7 @@ F_080BACC0:
     and	r0, r2
     cmp	r0, #0
     bne	.L_skip_26
-    bl	F_080BA708
+    bl	DrawTutorialTextArrow
 .L_skip_26:
     bl	F_080BA818
     b	.L_skip_4

@@ -26,7 +26,7 @@ void SetUpTutorialTextBox(u16 mode) {
             map += 32;
         }
     }
-    Tutorial.unk_6 = 0;
+    Tutorial.text_end = 0;
     REG_WIN0H = 80 | 80 << 8;
     REG_WIN0V = (y + 14) | (u8)(y - 1) << 8;
     Tutorial.unk_8 = y << 8 | 80;

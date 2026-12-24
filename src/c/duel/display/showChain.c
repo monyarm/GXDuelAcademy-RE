@@ -3,7 +3,7 @@
 #include "structs/DuelState.h"
 
 void F_08081E50(void);
-s32 F_08096E18(void);
+s32 ClearCursorInfo(void);
 
 s32 ShowChain(struct CardChain *chain, u16 a1) {
     DuelState.chain = chain;
@@ -16,5 +16,5 @@ s32 ShowChain(struct CardChain *chain, u16 a1) {
     DuelState.unk_0_0 = 3;
     REG_BLDCNT = 0xCE;
     REG_BLDY = 0;
-    return F_08096E18();
+    return ClearCursorInfo();
 }

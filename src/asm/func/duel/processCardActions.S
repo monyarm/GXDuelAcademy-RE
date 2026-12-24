@@ -489,7 +489,7 @@ ProcessCardActions:
     .ltorg
 .L_skip_10:
     add	r0, r6, #0
-    bl	F_0806178C
+    bl	FindEquippedUnion
     add	r5, r0, #0
     cmp	r5, #255
     beq	.L_skip_8

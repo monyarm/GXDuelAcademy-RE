@@ -1,6 +1,6 @@
-.file "_F_08097100.S"
+.file "drawCursorCardInfo.S"
 .thumb
-F_08097100:
+DrawCursorCardInfo:
     push	{r4, r5, r6, lr}
     lsl	r0, r0, #24
     lsr	r6, r0, #24
@@ -16,7 +16,7 @@ F_08097100:
     and	r0, r4
     cmp	r0, #0
     bne	.L_skip_3
-    bl	F_08096E18
+    bl	ClearCursorInfo
     movs	r0, #4
     ldrh	r1, [r5, #4]
     orr	r0, r1
@@ -170,7 +170,7 @@ F_08097100:
     b	.L_skip_7
     .ltorg
 .L_skip_9:
-    bl	F_08096E18
+    bl	ClearCursorInfo
     ldr	r2, =card_stats
     ldrh	r4, [r4, #36]
     lsl	r1, r4, #17

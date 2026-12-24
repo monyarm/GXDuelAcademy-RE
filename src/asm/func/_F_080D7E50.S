@@ -249,7 +249,7 @@ F_080D7E50:
     bne	.L_skip_15
     b	.L_skip_2
 .L_skip_15:
-    bl	F_080D98C8
+    bl	DrawShopLabelBoxes
     bl	LoadShownPacks
     movs	r0, #0
     movs	r1, #0

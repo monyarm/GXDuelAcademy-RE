@@ -3,7 +3,7 @@
 #include "structs/CardEffectArgs.h"
 
 s32 EffectNeedleWorm(struct CardEffectArgs *args) {
-    if (!args->negated) F_0801AB64(OPPONENT(args->player), 5, 1);
+    if (!args->negated) MillCards(OPPONENT(args->player), 5, 1);
     return 0;
 }
 /* nothing refers to it */

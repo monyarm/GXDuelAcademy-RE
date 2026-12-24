@@ -106,7 +106,7 @@ F_08079630:
     add	r0, r3, #0
     movs	r2, #0
     add	r3, r6, #0
-    bl	F_0803146C
+    bl	CanActivateAsCard
 .L_skip_12:
     cmp	r0, #0
     bne	.L_skip_15

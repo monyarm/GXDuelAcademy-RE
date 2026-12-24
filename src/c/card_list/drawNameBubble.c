@@ -39,6 +39,6 @@ void DrawNameBubble(u16 kind, u16 name, u32 position) {
     else AddFlippedOamEntry(x | (y + 13) << 16, 0, 0x4431, flip);
     for (i = 0; i < 3; i++) {
         AddOamEntry((left + i * 32) | y << 16, OBJ_32x16,
-                    (u16)((i * 4 + (CardListScreen.unk_1822_1) * 64 + 20) | 0x4400));
+                    (u16)((i * 4 + (CardListScreen.button_copy) * 64 + 20) | 0x4400));
     }
 }

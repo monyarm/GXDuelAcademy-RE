@@ -487,7 +487,7 @@ F_0806948C:
     ldrh	r1, [r5, #2]
     lsl	r0, r1, #19
     lsr	r0, r0, #24
-    bl	F_0806178C
+    bl	FindEquippedUnion
     cmp	r0, #255
     beq	.L_skip_30
     movs	r2, #1
@@ -955,7 +955,7 @@ F_0806948C:
     ldr	r0, [r1, #0]
     lsl	r0, r0, #11
     lsr	r0, r0, #24
-    bl	F_0806178C
+    bl	FindEquippedUnion
     add	r5, r0, #0
     cmp	r5, #255
     beq	.L_skip_51

@@ -135,7 +135,7 @@ F_08062E78:
     add	r0, r5, #0
     add	r1, r6, #0
     movs	r2, #1
-    bl	F_0801AB64
+    bl	MillCards
 .L_skip_9:
     movs	r7, #153
     lsl	r7, r7, #5

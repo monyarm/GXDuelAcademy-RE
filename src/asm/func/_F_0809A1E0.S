@@ -235,7 +235,7 @@ F_0809A1E0:
     orr	r2, r0
     strh	r2, [r5, #4]
     ldrb	r0, [r5, #20]
-    bl	F_08097100
+    bl	DrawCursorCardInfo
     ldrb	r0, [r5, #20]
     movs	r1, #1
     bl	F_0800BB70
