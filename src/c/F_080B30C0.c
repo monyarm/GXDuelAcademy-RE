@@ -9,7 +9,8 @@ extern const u16 card_total_number;
 void F_080B30C0(s32 row, struct CardListEntry *entry) {
     s32 tile;
 
-    if (CardListData.unk_E188_11 != 1 && CardListData.unk_E188_11 != 3) return;
+    if (CardListData.screen != LIST_SCREEN_DECK_EDITOR && CardListData.screen != LIST_SCREEN_SIDE_DECK_EDITOR)
+        return;
     row %= 6;
     TextState.large = 1;
     InitTextCanvasClip(29, 2, 1, 12);

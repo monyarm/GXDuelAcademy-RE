@@ -153,10 +153,10 @@ F_080ABE58:
     add	r0, r0, r1
     mov	r8, r0
     movs	r4, #0
-    ldr	r2, =CARD_LIST_HALF_SIZE + CardListHalf_unk_12D4
+    ldr	r2, =CARD_LIST_HALF_SIZE + CardListHalf_group_card_counts
     add	r2, r1, r2
     str	r2, [sp, #0]
-    ldr	r7, =CARD_LIST_HALF_SIZE + CardListHalf_unk_12C0
+    ldr	r7, =CARD_LIST_HALF_SIZE + CardListHalf_group_counts
     add	r1, r1, r7
     mov	sl, r1
 .L_loop_4:
@@ -254,13 +254,13 @@ F_080ABE58:
     bne	.L_skip_2
     mov	r8, r7
     movs	r4, #0
-    ldr	r1, =CardListHalf_unk_12D4
+    ldr	r1, =CardListHalf_group_card_counts
     add	r1, r8
     mov	r9, r1
     movs	r5, #150
     lsl	r5, r5, #5
     add	r5, r8
-    ldr	r2, =CardListHalf_unk_12E8
+    ldr	r2, =CardListHalf_groups
     add	r2, r8
     mov	sl, r2
 .L_loop_6:

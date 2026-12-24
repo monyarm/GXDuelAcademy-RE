@@ -5,7 +5,7 @@
 
 /* unless it is in it already */
 void AddLocationToCardList(u8 location) {
-    struct CardListHalf *list = CardListData.unk_0;
+    struct CardListHalf *list = CardListData.lists;
     s32 i;
 
     for (i = 0; i < list->count; i++)

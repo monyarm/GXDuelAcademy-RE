@@ -11,9 +11,9 @@ void LoadListButton(u32, u32);
 void ShowRelatedCardsEntry(u16 shown) {
     if (CardListScreen.related_shown == shown) return;
     if (shown == 0) CardListScreen.related_shown = 0;
-    else if (CardListData.unk_E188_11 == 1 &&
-             GetRelatedCards(GetCardListCard(CardListData.unk_E188_15,
-                                             CardListData.unk_0[CardListData.unk_E188_15].unk_70C0_0)))
+    else if (CardListData.screen == LIST_SCREEN_DECK_EDITOR &&
+             GetRelatedCards(GetCardListCard(CardListData.active_list,
+                                             CardListData.lists[CardListData.active_list].chosen)))
         CardListScreen.related_shown = shown;
     if (CardListScreen.related_shown == shown && CardListScreen.menu_entry == 0)
         LoadListButton(1, CardListScreen.menu_entry);

@@ -18,6 +18,8 @@ static inline u16 OtherPlayer(u16 player) {
 #define LOCATION_SLOT(location) ((location) & 0x7F)
 #define LOCATION_CARD(location) (Duelist[LOCATION_PLAYER(location)].cards[LOCATION_SLOT(location)])
 #define LOCATION(player, slot)  (((player) & 1) << 7 | (slot) & 0x7F)
+/* of an entry of DuelCard.linked_by */
+#define LINK_KIND(entry) ((u8)((entry) >> 8) & 15)
 /* a DuelCard.zone value: the player in bit 7, enum Zone below */
 #define PLAYER_ZONE(player, zone) (((player) << 7) & 0x80 | (zone))
 /* the same for a location held in a u8, where the code shifts bit 7 down without masking it */

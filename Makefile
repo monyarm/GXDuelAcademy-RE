@@ -146,20 +146,14 @@ C_S_FILES += $(SYSTEM_STRING_S) $(SHOP_STRINGS_S) $(CARD_NAMES_S) $(CARD_NAMES_J
 C_S_FILES += $(addprefix $(GENERATED_ASM_DIR)/c/,$(addsuffix .s,duels keyboard))
 C_S_FILES += $(addprefix $(GENERATED_ASM_DIR)/c/,$(addsuffix .s,related_cards fusions rituals upkeep_costs card_stat_text same_name_cards union_partners ai_special_bank contact_fusions banlist password_costs field_bonus card_effects))
 C_S_FILES += $(GENERATED_ASM_DIR)/c/tokens_jp.s $(GENERATED_ASM_DIR)/c/tokens.s $(GENERATED_ASM_DIR)/c/token_thumbs.s
+C_S_FILES += $(patsubst $(DATA_DIR)/misc/%.json,$(GENERATED_ASM_DIR)/c/data/rom/%.s,$(wildcard $(DATA_DIR)/misc/*.json))
 C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/event_text.s
 C_S_FILES += $(addprefix $(GENERATED_ASM_DIR)/c/data/text/debug_strings,.s _2.s _3.s)
 C_S_FILES += $(GENERATED_ASM_DIR)/c/data/text/duelist_names.s
-C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/L_0817D7B06.s
-C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/table_17D7A44.s
-C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/str_licensed_by_nintendo.s
-C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/table_17EDD44.s
 C_S_FILES += $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_SORT_RANK_S) $(GENERATED_ASM_DIR)/c/math_tables.s $(GENERATED_ASM_DIR)/c/toupper_table.s $(GENERATED_ASM_DIR)/c/mask_bit_lists.s $(GENERATED_ASM_DIR)/c/npc_schedules.s
-C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/deck_screen_records.s $(GENERATED_ASM_DIR)/c/data/rom/lesson_titles.s $(GENERATED_ASM_DIR)/c/data/rom/rom_152AAA8.s $(GENERATED_ASM_DIR)/c/data/rom/rom_17D6184.s $(GENERATED_ASM_DIR)/c/data/rom/rom_17D633C.s
-C_S_FILES +=        $(GENERATED_ASM_DIR)/c/data/rom/D_097F2D84.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F2F8C.s   $(GENERATED_ASM_DIR)/c/data/rom/blue_box_set.s $(GENERATED_ASM_DIR)/c/data/rom/clock_day_icons.s $(GENERATED_ASM_DIR)/c/data/rom/color_ramp_153DD54.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_just_a_moment_layouts.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_just_a_moment_tiles.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_phases_layouts.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_phases_tiles.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_surrender_layouts.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_surrender_tiles.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_time_is_up_layouts.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_time_is_up_tiles.s $(GENERATED_ASM_DIR)/c/data/rom/island_map_sprites_a.s $(GENERATED_ASM_DIR)/c/data/rom/island_map_sprites_b.s $(GENERATED_ASM_DIR)/c/data/rom/island_map_sprites_c.s $(GENERATED_ASM_DIR)/c/data/rom/island_map_sprites_d.s $(GENERATED_ASM_DIR)/c/data/rom/location_banner_set.s $(GENERATED_ASM_DIR)/c/data/rom/message_window_set.s $(GENERATED_ASM_DIR)/c/data/rom/palettes_unused_126FD70.s $(GENERATED_ASM_DIR)/c/data/rom/palettes_unused_14F4664.s $(GENERATED_ASM_DIR)/c/data/rom/puzzle_plate_palettes.s $(GENERATED_ASM_DIR)/c/data/rom/puzzle_plate_tiles.s $(GENERATED_ASM_DIR)/c/data/rom/result_banner_images.s $(GENERATED_ASM_DIR)/c/data/rom/result_banner_palettes.s $(GENERATED_ASM_DIR)/c/data/rom/rom_1467B80.s $(GENERATED_ASM_DIR)/c/data/rom/rom_17F0CE8.s $(GENERATED_ASM_DIR)/c/data/rom/skip_arrows_ptrs.s  $(GENERATED_ASM_DIR)/c/data/rom/tile_grid_unused.s
 C_S_FILES += $(addprefix $(GENERATED_ASM_DIR)/c/,$(addsuffix .s,island_areas pda_mails sfx_direct field_stamps help_texts_table calendar_tables credits_tables demo_duels_tables debug_menu_tables starter_decks starter_deck_table))
 C_S_FILES += $(PACK_DATA_S) $(PACK_ART_S) $(SHOP_OFFSETS_S) $(DUELIST_ART_S)
 C_S_FILES += $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S)
-C_S_FILES +=        $(GENERATED_ASM_DIR)/c/data/rom/table_17F322C.s 
 # The game code matches old_agbcc.  A file whose first line is `// compiler: agbcc` (the sound
 # library) is built with pret's newer agbcc, `// compiler: agbcc_arm` with its ARM-mode build
 # (its output gets `.arm`: the object wrapper is Thumb).  A `// flags: ...` line among the first
@@ -168,6 +162,10 @@ AGBCC_DIR := tools/agbcc/bin
 AGBCC_FLAGS = -mthumb-interwork $(or $(shell head -2 $(1) | sed -n 's|^// flags: ||p'),-O2)
 AGBCC_FOR = $(AGBCC_DIR)/$(or $(shell head -1 $(1) | sed -n 's@^// compiler: \(agbcc\|agbcc_arm\)$$@\1@p'),old_agbcc)
 
+# Code and const data go into one section, in the order of the source; a file with the line
+# "// rodata: separate" (among its first three) keeps its .rodata, which its linker line then places.
+RODATA_FILTER = $(if $(shell head -3 $(1) | grep -x '// rodata: separate'),-e 's/^\.text$$/.section .rom/',-e '/^\.text$$/d' -e '/^\s*\.section\s\+\.rodata$$/d')
+
 # cpp records the headers each file really includes (-MD -MP), so a header edit
 # rebuilds only the files that include it.
 # $(1): the region of an object only it builds, $(2): the dependency file.
@@ -175,7 +173,7 @@ C_REGION_FLAGS = -DREGION_EU=$(if $(filter eu,$(1)),1,0) -DREGION_JP=$(if $(filt
 define COMPILE_C
 	@mkdir -p $(@D)
 	set -o pipefail; $(CC) -E -P -x c $(call C_REGION_FLAGS,$(1)) -I src/include -I $(GENERATED_ASM_DIR)/include -MD -MP -MT $@ -MF $(2) $< | $(call AGBCC_FOR,$<) $(call AGBCC_FLAGS,$<) -o - \
-	  | sed -e '/^\.gcc2_compiled\./d' -e '/^\.text$$/d' -e '/^\s*\.section\s\+\.rodata$$/d' -e 's/\.L\([0-9A-Za-z_]\+\)/.L_c_$(subst /,_,$*)_\1/g' \
+	  | sed -e '/^\.gcc2_compiled\./d' $(call RODATA_FILTER,$<) -e 's/\.L\([0-9A-Za-z_]\+\)/.L_c_$(subst /,_,$*)_\1/g' \
 	    $(if $(findstring agbcc_arm,$(call AGBCC_FOR,$<)),-e '1i .arm') > $@
 endef
 $(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS) $(STAMP_DIR)/format_card_traits.stamp $(STAMP_DIR)/format_location_titles.stamp $(STAMP_DIR)/format_character_pda_icons.stamp

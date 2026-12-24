@@ -51,7 +51,7 @@ F_080C0D10:
     orr	r0, r1
     strb	r0, [r7, #0]
     ldr	r2, =CardListData
-    ldr	r3, =CardListHalf_unk_70C0_0
+    ldr	r3, =CardListHalf_chosen
     add	r0, r2, r3
     ldr	r1, [r0, #0]
     movs	r0, #3
@@ -148,7 +148,7 @@ F_080C0D10:
     ldrb	r0, [r7, #1]
     lsl	r2, r0, #28
     ldr	r1, =CardListData
-    ldr	r3, =CardListHalf_unk_70C0_0
+    ldr	r3, =CardListHalf_chosen
     add	r1, r1, r3
     mov	r8, r1
     lsr	r2, r2, #30
@@ -227,7 +227,7 @@ F_080C0D10:
     lsl	r0, r0, #5
     add	r2, r2, r0
     ldr	r1, =CardListData
-    ldr	r3, =CardListHalf_unk_12E8
+    ldr	r3, =CardListHalf_groups
     add	r0, r1, r3
     add	r2, r2, r0
     ldrh	r2, [r2, #0]

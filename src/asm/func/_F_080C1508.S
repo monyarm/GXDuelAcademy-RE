@@ -59,7 +59,7 @@ F_080C1508:
     bne	.L_loop_2
 .L_skip:
     ldr	r0, =CardListData
-    ldr	r1, =CardListHalf_unk_70C0_0
+    ldr	r1, =CardListHalf_chosen
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12

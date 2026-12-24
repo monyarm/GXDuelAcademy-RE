@@ -19,7 +19,7 @@ void DrawCardListSprites(void);
 
 /* then comes back to the list */
 void ShowListCardSettings(void) {
-    struct CardListHalf *half = &CardListData.unk_0[CardListData.unk_E188_15];
+    struct CardListHalf *half = &CardListData.lists[CardListData.active_list];
     u16 card;
 
     switch (CardListScreen.unk_1901) {
@@ -33,7 +33,7 @@ void ShowListCardSettings(void) {
             REG_IME = 0;
             REG_IE &= ~IE_HBLANK;
             REG_IME = 1;
-            card = GetCardListCard(CardListData.unk_E188_15, half->unk_70C0_0);
+            card = GetCardListCard(CardListData.active_list, half->chosen);
             OpenActivationSettings(card, SaveData.cards[card - 1].unk_8, 0);
             SetCardMotion(0);
             CardListScreen.unk_1901 = 1;

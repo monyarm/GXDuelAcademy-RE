@@ -11,9 +11,9 @@ void StartOpenedCardList(void) {
     struct CardListData *list = &CardListData;
 
     PackOpening.unk_17A4_9 = 9;
-    CardListScreen.scroll[list->unk_E188_15].top = 0;
-    CardListScreen.scroll[list->unk_E188_15].cursor = 2;
-    list->unk_0[0].unk_70C0_0 = 0xFFF;
+    CardListScreen.scroll[list->active_list].top = 0;
+    CardListScreen.scroll[list->active_list].cursor = 2;
+    list->lists[0].chosen = 0xFFF;
     F_080AF904(0);
     SetCardMotion(4);
     DarkenOtherRows();

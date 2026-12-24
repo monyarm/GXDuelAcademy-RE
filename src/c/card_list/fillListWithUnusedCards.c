@@ -8,7 +8,7 @@ extern u16 card_total_number;
 /* fills a list with the cards CountUnusedCards counts for a condition */
 void FillListWithUnusedCards(u16 list, u16 a1, u16 a2, u16 a3, u16 a4) {
     u16 counts[card_total_number + 1];
-    struct CardListHalf *half = &CardListData.unk_0[list];
+    struct CardListHalf *half = &CardListData.lists[list];
     u16 row = 0;
     s32 card;
 
@@ -21,10 +21,10 @@ void FillListWithUnusedCards(u16 list, u16 a1, u16 a2, u16 a3, u16 a4) {
             entry->location = count;
             entry->card = card;
             entry->unk_0_19 = 0;
-            AddToCardGroups(&CardListData.unk_0[list], card, row);
+            AddToCardGroups(&CardListData.lists[list], card, row);
             row++;
         }
     }
-    CardListData.unk_0[list].count = row;
-    CardListData.unk_0[list].unk_70BC_0 = 0;
+    CardListData.lists[list].count = row;
+    CardListData.lists[list].source = CARD_LIST_TRUNK;
 }

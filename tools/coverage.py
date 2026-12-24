@@ -237,9 +237,8 @@ def template_func_names(srcs: list) -> dict:
                              for s in srcs))
     parts = (pre.stdout.split(C_MARK)[1:] if pre.returncode == 0
              else [preprocess(read(s)).stdout for s in srcs])
-    # a macro that declares before it defines puts both on one line: take the name it was given
-    given = {s: re.search(r'^DEFINE_\w+\((\w+)', read(s), re.M) for s in srcs}
-    return {s: c_func_name(t) or (given[s] and given[s][1]) for s, t in zip(srcs, parts, strict=True)}
+    # a macro that declares before it defines puts both on one line
+    return {s: c_func_name(re.sub(r';[ \t]*', ';\n', t)) for s, t in zip(srcs, parts, strict=True)}
 
 
 def code_stats(objects, elf=ELF):

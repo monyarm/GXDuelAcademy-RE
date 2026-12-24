@@ -11,7 +11,7 @@ void LoadCardListMenuPictures(void) {
 
     for (i = 0; i < 16; i++) {
         if (CardListScreen.menu_entries >> i & 1) {
-            if (CardListData.unk_E188_11 == 3 && i == 0) {
+            if (CardListData.screen == LIST_SCREEN_SIDE_DECK_EDITOR && i == 0) {
                 CopySheetDigit(ui_deck_edit_commands, &OBJ_VRAM[0x1400] + (u16)(count * 3) * 32, 32, 21);
             } else {
                 CopySheetDigit(ui_deck_edit_commands, &OBJ_VRAM[0x1400] + (u16)(count * 3) * 32, 32, i);

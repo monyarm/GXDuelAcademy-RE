@@ -1,0 +1,58 @@
+#include "global.h"
+#include "structs/DuelEngine.h"
+
+s32 QueueDuelCommand(u16 command, const void *data, u32 size);
+s32 QueueDuelCommandNoArgs(u16 command);
+s32 QueueDuelCommandThreeArgs(u16 command, u16 a, u16 b, u16 c);
+u16 PromptEffectQuestion(void);
+u16 InvokeCardEffectCost(void);
+u16 InvokeCardEffectSelectTarget(void);
+u16 InvokeCardEffectHandler(void);
+s32 PromptChainResponse(void);
+s32 F_080084A4(void);
+
+/* runs what the other GBA asked for and answers when it is done; 0 if there is nothing to do */
+s32 AdvanceCardEffectPipeline(void) {
+    if (DuelEngine.question_asked && !DuelEngine.unk_34F_4) {
+        if (PromptEffectQuestion()) {
+            DuelEngine.question_asked = 0;
+            QueueDuelCommandThreeArgs(0xF058, DuelEngine.question_answer, DuelEngine.unk_59E,
+                                      DuelEngine.unk_5A0);
+        }
+        return 1;
+    }
+    if (DuelEngine.cost_asked) {
+        if (InvokeCardEffectCost()) {
+            DuelEngine.cost_asked = 0;
+            DuelEngine.effect.player = 1;
+            QueueDuelCommand(0xF092, &DuelEngine.effect, sizeof(DuelEngine.effect));
+        }
+        return 1;
+    }
+    if (DuelEngine.select_target_asked) {
+        if (InvokeCardEffectSelectTarget()) {
+            DuelEngine.select_target_asked = 0;
+            QueueDuelCommand(0xF082, &DuelEngine.effect, sizeof(DuelEngine.effect));
+        }
+        return 1;
+    }
+    if (DuelEngine.chain_response_asked && !DuelEngine.unk_34F_4) {
+        if (PromptChainResponse()) DuelEngine.chain_response_asked = 0;
+        return 1;
+    }
+    if (DuelEngine.handler_asked) {
+        if (InvokeCardEffectHandler()) {
+            DuelEngine.handler_asked = 0;
+            QueueDuelCommandNoArgs(0xF073);
+        }
+        return 1;
+    }
+    if (DuelEngine.unk_351_7) {
+        if (!F_080084A4()) {
+            DuelEngine.unk_351_7 = 0;
+            QueueDuelCommandNoArgs(0xF065);
+        }
+        return 1;
+    }
+    return 0;
+}

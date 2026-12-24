@@ -11,7 +11,7 @@ s32 ConditionAbsorb(struct CardEffectArgs *args) {
         s32 kind;
         u8 location;
         if (found) return 0;
-        kind = (LOCATION_CARD(args->location).linked_by[i] >> 8) & 15;
+        kind = LINK_KIND(LOCATION_CARD(args->location).linked_by[i]);
         location = LOCATION_CARD(args->location).linked_by[i];
         if (kind == 6 && LOCATION_SLOT(LOCATION_CARD(location).zone) == ZONE_SPELL_TRAP) found = 1;
     }

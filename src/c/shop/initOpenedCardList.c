@@ -27,7 +27,7 @@ s32 InitOpenedCardList(void) {
     ListOpenedCards();
     CardListScreen.draw_entry = DrawPackCardName;
     CardListScreen.unk_1814 = F_080D4C44;
-    CardListData.unk_E188_11 = 7;
+    CardListData.screen = LIST_SCREEN_OPENED_CARDS;
     PackOpening.unk_17A4_9 = 1;
     F_080D55B8();
     return 1;

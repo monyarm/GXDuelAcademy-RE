@@ -9,7 +9,7 @@ struct SecondHalf
     u8 deck:4; /* CardListData.deck */
 };
 void GroupCardListEntries(u32 half, u32 a1);
-void SortCardListByKey(u32 half, u32 a1, u32 a2, u32 a3);
+void SortCardListByKey(u32 list, u32 group, u32 key, u32);
 void ClearSavedDeck(s32 deck);
 void AddCardToSideDeck(u32 deck, u16 card);
 void AddCardToMainDeck(u32 deck, u16 card);
@@ -17,14 +17,14 @@ void UpdateHeadChecksum(void);
 
 /* writes the edited deck back to the save data: of each card the side deck's copies, then the main deck's */
 void SaveEditedDeck(void) {
-    struct CardListHalf *list = &CardListData.unk_0[1];
+    struct CardListHalf *list = &CardListData.lists[1];
     s32 i, copy;
 
     GroupCardListEntries(1, 0);
-    SortCardListByKey(1, 0, 0, 0);
+    SortCardListByKey(1, CARD_GROUP_ALL, 0, 0);
     ClearSavedDeck(((struct SecondHalf *)list)->deck);
-    for (i = 0; i < list->unk_12C0[0]; i++) {
-        struct CardListEntry *entry = &list->entries[list->unk_12E8[0][i]];
+    for (i = 0; i < list->group_counts[0]; i++) {
+        struct CardListEntry *entry = &list->entries[list->groups[CARD_GROUP_ALL][i]];
 
         for (copy = 0; copy < entry->location; copy++) {
             if (entry->unk_0_19 > copy) AddCardToSideDeck(CardListData.deck, entry->card);

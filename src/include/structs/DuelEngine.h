@@ -53,21 +53,25 @@ struct DuelEngine
     u32 unk_350_0:1;
     u32 unk_350_1:1;
     u32 unk_350_2:1;
-    u32 unk_350_3:1;
+    u32 chain_response_asked:1; /* by the other GBA, as are the next ones */
     u32 unk_350_4:4;
     u32 unk_351_0:1;
-    u32 unk_351_1:1;
+    u32 select_target_asked:1;
     u32 unk_351_2:1;
-    u32 unk_351_3:1;
-    u32 unk_351_4:2;
+    u32 cost_asked:1;
+    u32 unk_351_4:1;
+    u32 handler_asked:1;
     u32 handler_done:1; /* the effect handler of the resolving link, on either GBA */
     u32 unk_351_7:1;
     u32 chain_shown:1; /* by the other GBA */
     u32 unk_352_1:7;
-    u8 unk_353[0x247];
+    u8 unk_353[0x245];
+    u32 question_asked:1;
+    u32 unk_598_1:15;
     u16 question_step; /* PromptEffectQuestion */
     u16 question_card;
-    u8 unk_59E[4];
+    u16 unk_59E;
+    u16 unk_5A0;
     u16 question_answer;
     struct CardEffectArgs effect;
     struct CardEffectArgs effect_target; /* the chain link it answers, if any */

@@ -84,7 +84,7 @@ struct DuelState
     u8 unk_428_0:4;
     u8 unk_428_4:1;
     u8 unk_428_5:1;
-    u16 unk_428_6:7;
+    u16 chain_line_height:7;
     u32 unk_428_13:8;
     u32 unk_428_21:8;
     u16 location:8 __attribute__((packed)); /* of the card shown, LOCATION_NONE for none */

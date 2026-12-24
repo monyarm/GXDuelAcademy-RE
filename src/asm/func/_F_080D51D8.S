@@ -8,7 +8,7 @@ F_080D51D8:
     push	{r5, r6, r7}
     ldr	r0, =CardListData
     mov	r8, r0
-    ldr	r0, =CardListHalf_unk_70C0_0
+    ldr	r0, =CardListHalf_chosen
     add	r0, r8
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12
@@ -124,7 +124,7 @@ F_080D51D8:
     mov	r3, r9
     add	r2, r7, r3
     ldr	r1, =CardListData
-    ldr	r4, =CardListHalf_unk_70C0_0
+    ldr	r4, =CardListHalf_chosen
     add	r0, r1, r4
     ldr	r0, [r0, #0]
     lsl	r3, r0, #12
@@ -163,7 +163,7 @@ F_080D51D8:
     mov	r5, r9
 .L_loop_2:
     add	r0, r4, r7
-    ldr	r1, =CardListHalf_unk_12E8
+    ldr	r1, =CardListHalf_groups
     add	r1, r8
     add	r1, r1, r0
     ldrh	r1, [r1, #0]

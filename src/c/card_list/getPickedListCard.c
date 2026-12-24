@@ -5,8 +5,8 @@
 s32 GetPickedListCard(void) {
     struct CardListEntry entry;
 
-    if (CardListData.unk_E188_11 == 4) {
-        entry = CardListData.unk_0[1].entries[0];
+    if (CardListData.screen == LIST_SCREEN_TRUNK_LIST) {
+        entry = CardListData.lists[1].entries[0];
         return entry.card;
     }
     return 0;

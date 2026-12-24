@@ -42,7 +42,7 @@ F_080B2BC0:
     lsr	r0, r0, #28
     mov	r9, r0
 .L_skip_4:
-    ldr	r0, =CardListHalf_unk_70C0_0
+    ldr	r0, =CardListHalf_chosen
     add	r0, sl
     ldr	r0, [r0, #0]
     lsl	r2, r0, #12
@@ -131,7 +131,7 @@ F_080B2BC0:
     add	r5, r2, #0
     cmp	r5, #4
     ble	.L_loop_3
-    ldr	r0, =CardListHalf_unk_70C0_0
+    ldr	r0, =CardListHalf_chosen
     add	r0, sl
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12

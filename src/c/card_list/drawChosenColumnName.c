@@ -2,15 +2,15 @@
 #include "structs/CardListData.h"
 #include "structs/DeckEditBox.h"
 
-u16 F_080B8454(void);
+u16 HasFusionGroups(void);
 void DrawNameBubble(u32 kind, u32 name, u32 position);
 
 /* its name over the chosen column */
 void DrawChosenColumnName(void) {
-    struct CardListHalf *list = &CardListData.unk_0[CardListData.unk_E188_15];
-    s32 name = list->unk_70C0_12;
+    struct CardListHalf *list = &CardListData.lists[CardListData.active_list];
+    s32 name = list->group;
 
-    if (F_080B8454()) {
+    if (HasFusionGroups()) {
         switch (name) {
             case 4:
             case 5:
@@ -19,5 +19,5 @@ void DrawChosenColumnName(void) {
                 break;
         }
     }
-    DrawNameBubble(0, name, (deck_edit_card_columns[list->unk_70C0_12] + 6) | 36 << 16);
+    DrawNameBubble(0, name, (deck_edit_card_columns[list->group] + 6) | 36 << 16);
 }

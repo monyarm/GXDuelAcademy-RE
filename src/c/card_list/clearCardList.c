@@ -6,7 +6,7 @@
 
 void FastClearMemory(void *dst, s32 size);
 void DrawListCardName(s32 x, s32 y, struct CardListEntry *entry);
-void F_080B2F24(u32);
+void DrawNoCardsMessage(u32);
 
 void ClearCardList(void) {
     FastClearMemory(&CardListData, sizeof(CardListData));
@@ -16,5 +16,5 @@ void ClearCardList(void) {
     SysState.vblank_callback = NULL;
     CardListScreen.unk_1818_1 = 1;
     CardListScreen.draw_entry = DrawListCardName;
-    CardListScreen.unk_1814 = F_080B2F24;
+    CardListScreen.unk_1814 = DrawNoCardsMessage;
 }

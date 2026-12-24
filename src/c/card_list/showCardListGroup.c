@@ -3,7 +3,7 @@
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 
-u16 F_080B8454(void);
+u16 HasFusionGroups(void);
 void F_080B84CC(void);
 void LoadListButton(u32, u32 sort);
 void F_080AE8F4(void);
@@ -14,25 +14,25 @@ void ShowCardAtCursor(void);
 void SetCardMotion(u32);
 void PlaySfx(u32 sound);
 
-/* shows a list in another sort order, from its top */
-s32 SortShownCardList(u16 order) {
-    struct CardListHalf *list = &CardListData.unk_0[CardListData.unk_E188_15];
-    u16 shown = order;
+/* shows another group of a list, from its top */
+s32 ShowCardListGroup(u16 group) {
+    struct CardListHalf *list = &CardListData.lists[CardListData.active_list];
+    u16 name = group;
 
-    if (F_080B8454()) {
-        switch (shown) {
+    if (HasFusionGroups()) {
+        switch (name) {
             case 4:
             case 5:
             case 6:
-                shown += 6;
+                name += 6;
         }
     }
-    list->unk_70C0_12 = order;
-    CardListScreen.scroll[CardListData.unk_E188_15].top = 0;
-    CardListScreen.scroll[CardListData.unk_E188_15].cursor = 0;
+    list->group = group;
+    CardListScreen.scroll[CardListData.active_list].top = 0;
+    CardListScreen.scroll[CardListData.active_list].cursor = 0;
     F_080B84CC();
-    LoadListButton(0, shown);
-    if (CardListData.unk_E188_15 == 1) {
+    LoadListButton(0, name);
+    if (CardListData.active_list == 1) {
         if (CardListScreen.scroll[1].unk_0_5) F_080AE8F4();
         else F_080B31B4();
     } else {

@@ -15,7 +15,7 @@ void F_080B8548(void);
 void F_080D51D8(void);
 void F_080B8BA8(void);
 void F_080ADC6C(void);
-void F_080D5180(u32 row);
+void DrawPackListCursorBar(u32 row);
 void F_080D53B8(void);
 
 void DrawPackOpeningList(void) {
@@ -35,7 +35,7 @@ void DrawPackOpeningList(void) {
             break;
         case 8:
             DrawListScrollPointer(CardListScreen.unk_18EC,
-                                  CardListData.unk_0[0].unk_12C0[CardListData.unk_0[0].unk_70C0_12]);
+                                  CardListData.lists[0].group_counts[CardListData.lists[0].group]);
             break;
         case 7:
             if (CardListScreen.unk_18E4_1) F_080B6710();
@@ -47,6 +47,6 @@ void DrawPackOpeningList(void) {
     F_080D51D8();
     F_080B8BA8();
     F_080ADC6C();
-    if (cursor) F_080D5180(CardListScreen.scroll[CardListData.unk_E188_15].cursor);
+    if (cursor) DrawPackListCursorBar(CardListScreen.scroll[CardListData.active_list].cursor);
     if (arrows) F_080D53B8();
 }

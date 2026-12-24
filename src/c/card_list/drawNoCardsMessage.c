@@ -4,15 +4,15 @@
 #include "structs/CardListScreen.h"
 #include "game/text.h"
 
-void F_080B2F24(u16 list) {
+void DrawNoCardsMessage(u16 list) {
     s32 x;
     TextState.large = 1;
     InitTextCanvasClip(29, 2, 1, 12);
-    switch (CardListScreen.unk_180C_1) {
-        case 1:
+    switch (CardListScreen.view) {
+        case LIST_VIEW_HALVES:
             x = (112 - GetTextWidth(str_there_are_no_cards)) / 2 + 1;
             break;
-        case 3:
+        case LIST_VIEW_SMALL_PICTURES:
             x = (152 - GetTextWidth(str_there_are_no_cards)) / 2 + 1;
             break;
         default:

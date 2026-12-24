@@ -1,7 +1,6 @@
 #ifndef CARD_LIST_DATA_H
 #define CARD_LIST_DATA_H
 
-/* One card-list entry (CardListHalf.unk_0) */
 struct CardListEntry
 {
     u32 card:11;
@@ -11,33 +10,78 @@ struct CardListEntry
 };
 ASSERT_SIZE(CardListEntry, 0x4);
 
-/* One of the two lists (CARD_LIST_HALF_SIZE; the index is CardListData.unk_E188 bits 15..18) */
+/* what a list holds */
+enum CardListSource
+{
+    CARD_LIST_TRUNK = 0,
+    CARD_LIST_DECK = 1,
+    CARD_LIST_SIDE_DECK = 3,
+    CARD_LIST_DUEL = 4,
+    CARD_LIST_OTHER = 5,
+};
+
+/* the columns of a list; a card is in every group it fits */
+enum CardListGroup
+{
+    CARD_GROUP_ALL = 0,
+    CARD_GROUP_LOW_LEVEL = 1, /* up to 4 */
+    CARD_GROUP_MID_LEVEL = 2, /* up to 6 */
+    CARD_GROUP_HIGH_LEVEL = 3,
+    CARD_GROUP_SPELL = 4,
+    CARD_GROUP_TRAP = 5,
+    CARD_GROUP_NORMAL = 6,
+    CARD_GROUP_EFFECT = 7,
+    CARD_GROUP_FUSION = 8,
+    CARD_GROUP_RITUAL = 9,
+    CARD_GROUPS = 10,
+    /* the last ones of a list of Fusion Monsters (HasFusionGroups) */
+    CARD_GROUP_TWO_MATERIALS = 4,
+    CARD_GROUP_MORE_MATERIALS = 5,
+    CARD_GROUP_EFFECT_FUSION = 6,
+    FUSION_CARD_GROUPS = 7,
+    /* of a duel's list */
+    CARD_GROUP_DUEL_MONSTERS = 6,
+};
+
+/* One of the two lists (CARD_LIST_HALF_SIZE) */
 struct CardListHalf
 {
     struct CardListEntry entries[1200];
-    u16 unk_12C0[10];
-    u16 unk_12D4[10];
-    u16 unk_12E8[10][1200];
-    u16 unk_70A8[10];
-    u8 unk_70BC_0:4;
+    u16 group_counts[CARD_GROUPS];      /* entries */
+    u16 group_card_counts[CARD_GROUPS]; /* with every copy */
+    u16 groups[CARD_GROUPS][1200];      /* places in `entries` */
+    u16 group_orders[CARD_GROUPS];      /* what each is sorted by (card_list_sorts) */
+    u8 source:4;                        /* enum CardListSource */
     u8 unk_70BC_4:4;
     u8 unk_70BD[1];
     u16 count;
-    u32 unk_70C0_0:12;
-    u16 unk_70C0_12:8 __attribute__((packed));
+    u32 chosen:12;                       /* place in `entries`, 0xFFF for none */
+    u16 group:8 __attribute__((packed)); /* enum CardListGroup, the one shown */
     u32 unk_70C0_20:12;
 };
 ASSERT_SIZE(CardListHalf, 0x70C4);
 
+#define ADD_TO_GROUP(list, group, entry) (list)->groups[group][(list)->group_counts[group]++] = entry
+
+enum CardListScreenKind
+{
+    LIST_SCREEN_DECK_EDITOR = 1,
+    LIST_SCREEN_SIDE_DECK_EDITOR = 3,
+    LIST_SCREEN_TRUNK_LIST = 4,
+    LIST_SCREEN_DUEL = 5,
+    LIST_SCREEN_TRUNK = 6,
+    LIST_SCREEN_OPENED_CARDS = 7,
+};
+
 struct CardListData
 {
-    struct CardListHalf unk_0[2];
+    struct CardListHalf lists[2];
     u8 unk_E188_0:1;
     u16 unk_E188_1:1;
     u16 unk_E188_2:1;
     u16 step:8;
-    u8 unk_E188_11:4;
-    u16 unk_E188_15:4 __attribute__((packed));
+    u8 screen:4; /* enum CardListScreenKind */
+    u16 active_list:4 __attribute__((packed));
     u16 deck:4;
     u32 unk_E188_23:9;
     u16 unk_E18C;

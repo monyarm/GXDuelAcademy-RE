@@ -4,17 +4,17 @@
 
 u16 IsDeckEditorList(void);
 
-u16 F_080B8454(void) {
+u16 HasFusionGroups(void) {
     struct CardListData *data = &CardListData;
 
-    switch (data->unk_E188_11) {
+    switch (data->screen) {
         default:
             return 0;
-        case 1:
-            if (CardListScreen.unk_180C_5 != 3 || (&data->unk_0[data->unk_E188_15])->unk_70BC_0 != 1)
+        case LIST_SCREEN_DECK_EDITOR:
+            if (CardListScreen.unk_180C_5 != 3 || (&data->lists[data->active_list])->source != CARD_LIST_DECK)
                 return 0;
             return 1;
-        case 5:
+        case LIST_SCREEN_DUEL:
             return IsDeckEditorList();
     }
 }

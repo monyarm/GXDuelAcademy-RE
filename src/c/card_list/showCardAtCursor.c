@@ -9,17 +9,16 @@ void F_080B986C(void);
 
 /* chooses the entry the cursor is on and shows its card */
 void ShowCardAtCursor(void) {
-    struct CardListHalf *half = &CardListData.unk_0[CardListData.unk_E188_15];
+    struct CardListHalf *half = &CardListData.lists[CardListData.active_list];
     struct CardListEntry *entry;
 
-    half->unk_70C0_0 =
-        half->unk_12E8[half->unk_70C0_12][CardListScreen.scroll[CardListData.unk_E188_15].top +
-                                          CardListScreen.scroll[CardListData.unk_E188_15].cursor] &
-        0xFFF;
-    entry = &CardListData.unk_0[CardListData.unk_E188_15]
-                 .entries[CardListData.unk_0[CardListData.unk_E188_15].unk_70C0_0];
+    half->chosen = half->groups[half->group][CardListScreen.scroll[CardListData.active_list].top +
+                                             CardListScreen.scroll[CardListData.active_list].cursor] &
+                   0xFFF;
+    entry = &CardListData.lists[CardListData.active_list]
+                 .entries[CardListData.lists[CardListData.active_list].chosen];
     F_080AF904(entry);
-    F_080AFE70(CardListData.unk_E188_15, half->unk_70C0_0);
+    F_080AFE70(CardListData.active_list, half->chosen);
     CardDisplayRenderer(entry);
     F_080B986C();
 }

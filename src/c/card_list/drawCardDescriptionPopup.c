@@ -11,7 +11,7 @@ void DrawCardDescriptionPopup(struct CardListEntry *entry) {
     TextState.large = 1;
     TextState.pixels_4bpp = 1;
     InitTextCanvasWrap(16, 64, 1, 2);
-    if (CardListData.unk_E188_11 == 5 && FormatSpecialCardDescription(entry, text)) {
+    if (CardListData.screen == LIST_SCREEN_DUEL && FormatSpecialCardDescription(entry, text)) {
         DrawText(2, 0, 7, text);
         drawn = 1;
     }

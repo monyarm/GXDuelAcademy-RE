@@ -9,8 +9,7 @@ void LoadListButton(u32, u32);
 
 void InitOpenedCardMenu(void) {
     s32 i;
-    u16 card =
-        GetCardListCard(CardListData.unk_E188_15, CardListData.unk_0[CardListData.unk_E188_15].unk_70C0_0);
+    u16 card = GetCardListCard(CardListData.active_list, CardListData.lists[CardListData.active_list].chosen);
 
     CardListScreen.menu_entries = 0x2018;
     if (ShouldConfirmActivation(card)) CardListScreen.menu_entries |= 0x1000;

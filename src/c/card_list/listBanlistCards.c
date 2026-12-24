@@ -15,7 +15,7 @@ u16 CountCardInSideDeck(u32 deck, u32 card);
 
 /* of the banlist in use, sorted by how many copies it allows */
 void ListBanlistCards(void) {
-    struct CardListHalf *list = &CardListData.unk_0[0];
+    struct CardListHalf *list = &CardListData.lists[0];
     u16 count = 0;
     s32 banlist = SaveData.banlist;
     const struct BanlistEntry *entry;
@@ -32,7 +32,7 @@ void ListBanlistCards(void) {
 
             listed->card = number;
             listed->unk_0_19 = row;
-            list->unk_12E8[row][list->unk_12C0[row]++] = count;
+            list->groups[row][list->group_counts[row]++] = count;
             in_deck = CountCardInMainDeck(SAVE_DECK, number);
             in_deck += CountCardInSideDeck(SAVE_DECK, number);
             listed->location = in_deck;

@@ -19,7 +19,7 @@ extern u8 CardListTextBox[];
    shows what is wrong */
 s32 CheckChosenMaterials(void) {
     char message[512];
-    struct CardListHalf *list = CardListData.unk_0;
+    struct CardListHalf *list = CardListData.lists;
     s32 count = 0;
     s32 i;
 

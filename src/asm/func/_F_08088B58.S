@@ -8,7 +8,7 @@ F_08088B58:
     push	{r5, r6, r7}
     ldr	r0, =CardListData
     mov	r8, r0
-    ldr	r0, =CardListHalf_unk_70C0_0
+    ldr	r0, =CardListHalf_chosen
     add	r0, r8
     ldr	r2, [r0, #0]
     lsl	r2, r2, #12

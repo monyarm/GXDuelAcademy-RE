@@ -9,7 +9,7 @@ F_080AE6A0:
     sub	sp, #12
     ldr	r0, =CardListData
     mov	sl, r0
-    ldr	r0, =CardListHalf_unk_70C0_0
+    ldr	r0, =CardListHalf_chosen
     add	r0, sl
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12
@@ -54,7 +54,7 @@ F_080AE6A0:
     bge	.L_loop
 .L_skip_4:
     ldr	r1, =CardListData
-    ldr	r2, =CardListHalf_unk_70C0_0
+    ldr	r2, =CardListHalf_chosen
     add	r0, r1, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12
@@ -206,7 +206,7 @@ F_080AE6A0:
     sub	r0, r0, r1
     lsl	r0, r0, #5
     add	r2, r2, r0
-    ldr	r0, =CardListHalf_unk_12E8
+    ldr	r0, =CardListHalf_groups
     add	r0, sl
     add	r0, r0, r2
     ldrh	r1, [r0, #0]

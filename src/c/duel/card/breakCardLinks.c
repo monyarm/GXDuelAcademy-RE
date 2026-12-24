@@ -12,7 +12,7 @@ void BreakCardLinks(u16 location) {
     for (i = 0; i < LOCATION_CARD(location).linked_by_count;) {
         s32 ends = 0;
 
-        switch (LOCATION_CARD(location).linked_by[i] >> 8 & 15) {
+        switch (LINK_KIND(LOCATION_CARD(location).linked_by[i])) {
             case 1:
             case 2:
             case 3:

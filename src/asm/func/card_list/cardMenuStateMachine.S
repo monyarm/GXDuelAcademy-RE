@@ -353,7 +353,7 @@ CardMenuStateMachine:
     b	.L_skip_36
 .L_case_3:
     add	r0, r4, #0
-    bl	SortShownCardList
+    bl	ShowCardListGroup
     b	.L_skip_7
 .L_case_4:
     ldr	r0, =0x00007FFF

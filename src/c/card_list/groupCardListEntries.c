@@ -10,10 +10,10 @@ void AddFusionToCardGroups(struct CardListHalf *list, u16 card, u16 entry);
 /* sorts the entries of a list into its groups; which: 1 only cards not all in the side deck, 2 only cards in it,
    3 only Fusion Monsters (1 and 2 leave them out), else all */
 void GroupCardListEntries(u16 half, u16 which) {
-    struct CardListHalf *list = &CardListData.unk_0[half];
+    struct CardListHalf *list = &CardListData.lists[half];
     s32 i;
 
-    FastClearMemory(list->unk_12C0, sizeof(list->unk_12C0));
+    FastClearMemory(list->group_counts, sizeof(list->group_counts));
     for (i = 0; i < list->count; i++) {
         u16 card = GetCardListCard(half, i);
         u32 copies = list->entries[i].location;

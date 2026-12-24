@@ -127,42 +127,42 @@ struct CardListBoxState
     }
 
 /* the scroll bar's keys while a button is held: a 36th of the list per press; `stop` ends it when the button is let go */
-#define DEFINE_SCROLL_BAR_KEYS(name, stop)                                             \
-    void F_080B4F80(u32 entry);                                                        \
-    void F_080B50B4(u32 entry);                                                        \
-    void PlaySfx(u32 id);                                                              \
-                                                                                       \
-    void name(void) {                                                                  \
-        s32 moved = 0;                                                                 \
-        u16 entry = CardListScreen.unk_18EC;                                           \
-        u16 count = CardListData.unk_0[0].unk_12C0[CardListData.unk_0[0].unk_70C0_12]; \
-        u16 step = count / 36u;                                                        \
-                                                                                       \
-        if (step == 0) step = 1;                                                       \
-        if (SysState.keys_pressed & KEY_UP) {                                          \
-            if (entry >= step) {                                                       \
-                F_080B4F80(entry - step);                                              \
-                moved = 1;                                                             \
-            } else if (entry != 0) {                                                   \
-                F_080B4F80(0);                                                         \
-                moved = 1;                                                             \
-            }                                                                          \
-        }                                                                              \
-        if (SysState.keys_pressed & KEY_DOWN) {                                        \
-            if (entry < count - step) {                                                \
-                F_080B4F80(entry + step);                                              \
-                moved = 1;                                                             \
-            } else if (entry < count - 1) {                                            \
-                F_080B4F80(count - 1);                                                 \
-                moved = 1;                                                             \
-            }                                                                          \
-        }                                                                              \
-        if (moved) PlaySfx(SOUND_CURSOR);                                              \
-        if (!(SysState.keys_held & KEY_B)) {                                           \
-            F_080B50B4(CardListScreen.unk_18EC);                                       \
-            stop;                                                                      \
-            PlaySfx(SOUND_CONFIRM);                                                    \
-        }                                                                              \
+#define DEFINE_SCROLL_BAR_KEYS(name, stop)                                           \
+    void F_080B4F80(u32 entry);                                                      \
+    void F_080B50B4(u32 entry);                                                      \
+    void PlaySfx(u32 id);                                                            \
+                                                                                     \
+    void name(void) {                                                                \
+        s32 moved = 0;                                                               \
+        u16 entry = CardListScreen.unk_18EC;                                         \
+        u16 count = CardListData.lists[0].group_counts[CardListData.lists[0].group]; \
+        u16 step = count / 36u;                                                      \
+                                                                                     \
+        if (step == 0) step = 1;                                                     \
+        if (SysState.keys_pressed & KEY_UP) {                                        \
+            if (entry >= step) {                                                     \
+                F_080B4F80(entry - step);                                            \
+                moved = 1;                                                           \
+            } else if (entry != 0) {                                                 \
+                F_080B4F80(0);                                                       \
+                moved = 1;                                                           \
+            }                                                                        \
+        }                                                                            \
+        if (SysState.keys_pressed & KEY_DOWN) {                                      \
+            if (entry < count - step) {                                              \
+                F_080B4F80(entry + step);                                            \
+                moved = 1;                                                           \
+            } else if (entry < count - 1) {                                          \
+                F_080B4F80(count - 1);                                               \
+                moved = 1;                                                           \
+            }                                                                        \
+        }                                                                            \
+        if (moved) PlaySfx(SOUND_CURSOR);                                            \
+        if (!(SysState.keys_held & KEY_B)) {                                         \
+            F_080B50B4(CardListScreen.unk_18EC);                                     \
+            stop;                                                                    \
+            PlaySfx(SOUND_CONFIRM);                                                  \
+        }                                                                            \
     }
 
 #endif

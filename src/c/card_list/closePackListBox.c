@@ -37,7 +37,7 @@ u16 ClosePackListBox(void) {
             REG_BLDALPHA = 0;
             REG_BLDY = 0;
             F_080D47C8();
-            CardDisplayRenderer(&CardListData.unk_0[0].entries[CardListData.unk_0[0].unk_70C0_0]);
+            CardDisplayRenderer(&CardListData.lists[0].entries[CardListData.lists[0].chosen]);
             CardListScreen.unk_1902 = 0;
             CardListScreen.unk_1901++;
             break;

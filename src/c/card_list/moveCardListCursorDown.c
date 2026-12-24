@@ -9,18 +9,18 @@ void ShowCardAtCursor(void);
 
 /* moves the card list's cursor down, scrolling at the fifth row; 0 at the end of the list */
 s32 MoveCardListCursorDown(void) {
-    u16 count = CardListData.unk_0[CardListData.unk_E188_15]
-                    .unk_12C0[CardListData.unk_0[CardListData.unk_E188_15].unk_70C0_12];
+    u16 count = CardListData.lists[CardListData.active_list]
+                    .group_counts[CardListData.lists[CardListData.active_list].group];
 
-    if (CardListScreen.scroll[CardListData.unk_E188_15].cursor <= 3u &&
-        CardListScreen.scroll[CardListData.unk_E188_15].cursor < count - 1) {
-        CardListScreen.scroll[CardListData.unk_E188_15].cursor++;
+    if (CardListScreen.scroll[CardListData.active_list].cursor <= 3u &&
+        CardListScreen.scroll[CardListData.active_list].cursor < count - 1) {
+        CardListScreen.scroll[CardListData.active_list].cursor++;
     } else {
-        if (CardListScreen.scroll[CardListData.unk_E188_15].top >= count - 5) {
+        if (CardListScreen.scroll[CardListData.active_list].top >= count - 5) {
             PlaySfx(3);
             return 0;
         }
-        CardListScreen.scroll[CardListData.unk_E188_15].top++;
+        CardListScreen.scroll[CardListData.active_list].top++;
         F_080B3314();
     }
     SetCardMotion(3);

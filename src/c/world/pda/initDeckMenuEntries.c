@@ -7,7 +7,7 @@ void F_080C0AA4(u32 entry);
 
 /* sets up the menu's entries: the second only while a card can still be added */
 void InitDeckMenuEntries(void) {
-    struct CardListHalf *list = &CardListData.unk_0[0];
+    struct CardListHalf *list = &CardListData.lists[0];
     s32 i;
 
     CardListScreen.menu_entries = 5;

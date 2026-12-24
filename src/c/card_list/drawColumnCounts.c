@@ -3,18 +3,19 @@
 #include "structs/TextState.h"
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
-u16 F_080B8454(void);
+u16 HasFusionGroups(void);
 void DrawSmallNumber(u32 x, u32 y, u32 number);
 
 /* draws the number of cards under each column of the deck editor */
 void DrawColumnCounts(void) {
-    struct CardListHalf *list = &CardListData.unk_0[CardListData.unk_E188_15];
-    u16 *counts = list->unk_12C0;
+    struct CardListHalf *list = &CardListData.lists[CardListData.active_list];
+    u16 *counts = list->group_counts;
     s32 low = 4, columns = 10, i;
 
     if (CardListScreen.unk_180C_0) return;
-    if (CardListData.unk_E188_11 == 3 || list->unk_70BC_0 == 1) counts = list->unk_12D4;
-    if (F_080B8454()) {
+    if (CardListData.screen == LIST_SCREEN_SIDE_DECK_EDITOR || list->source == CARD_LIST_DECK)
+        counts = list->group_card_counts;
+    if (HasFusionGroups()) {
         low = (u16)(columns - 1);
         columns = 7;
     }

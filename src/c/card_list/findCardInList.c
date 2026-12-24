@@ -3,7 +3,7 @@
 
 /* the list's length without one */
 u32 FindCardInList(u16 list, u16 card) {
-    struct CardListHalf *half = &CardListData.unk_0[list];
+    struct CardListHalf *half = &CardListData.lists[list];
     s32 i;
 
     for (i = 0; i < half->count; i++) {

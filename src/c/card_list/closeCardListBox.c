@@ -18,8 +18,8 @@ s32 CloseCardListBox(void) {
         case 1:
             if (CardListScreen.unk_1902 > 8) {
                 if (CardListScreen.unk_1822_6) CardListScreen.unk_1818_1 = 11;
-                else if (CardListData.unk_0[CardListData.unk_E188_15]
-                             .unk_12C0[CardListData.unk_0[CardListData.unk_E188_15].unk_70C0_12] == 0)
+                else if (CardListData.lists[CardListData.active_list]
+                             .group_counts[CardListData.lists[CardListData.active_list].group] == 0)
                     CardListScreen.unk_1818_1 = 9;
                 CardListQueue.box_moving = 0;
                 CardListScreen.unk_1901 = 0;

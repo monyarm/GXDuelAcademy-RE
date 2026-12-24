@@ -4,7 +4,7 @@ u32 GetCardListCard(u16 list, s32 index);
 
 /* counts one more copy of `card` in the card list (the location field holds the copies here); returns its entry */
 u16 AddCopyToCardList(u16 card) {
-    struct CardListHalf *list = CardListData.unk_0;
+    struct CardListHalf *list = CardListData.lists;
     struct CardListEntry *entry;
     s32 i;
 

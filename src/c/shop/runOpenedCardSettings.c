@@ -29,7 +29,7 @@ void RunOpenedCardSettings(void) {
             REG_IME = 0;
             REG_IE &= ~2;
             REG_IME = 1;
-            card = GetCardListCard(0, data->unk_0[0].unk_70C0_0);
+            card = GetCardListCard(0, data->lists[0].chosen);
             OpenActivationSettings(card, SaveData.cards[card - 1].unk_8);
             SetCardMotion(0);
             PackOpening.unk_17A4_8 = 1;

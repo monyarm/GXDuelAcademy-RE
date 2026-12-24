@@ -11,7 +11,7 @@ void F_080B8BA8(void);
 void F_080ADC6C(void);
 void F_080C1734(void);
 void F_080C1788(void);
-void F_080B3788(u32 cursor);
+void DrawListCursorBar(u32 cursor);
 
 /* the scroll bar or a box, and the cursor while nothing else has the keys */
 void DrawTrunkSprites(void) {
@@ -25,7 +25,7 @@ void DrawTrunkSprites(void) {
             break;
         case 8:
             DrawListScrollPointer(CardListScreen.unk_18EC,
-                                  CardListData.unk_0[0].unk_12C0[CardListData.unk_0[0].unk_70C0_12]);
+                                  CardListData.lists[0].group_counts[CardListData.lists[0].group]);
             break;
         case 7:
             if (CardListScreen.unk_18E4_1) F_080B6710();
@@ -35,5 +35,5 @@ void DrawTrunkSprites(void) {
     F_080ADC6C();
     F_080C1734();
     F_080C1788();
-    if (cursor_shown) F_080B3788(CardListScreen.scroll[CardListData.unk_E188_15].cursor);
+    if (cursor_shown) DrawListCursorBar(CardListScreen.scroll[CardListData.active_list].cursor);
 }

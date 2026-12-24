@@ -4,8 +4,8 @@
 
 void F_080C195C(void);
 
-#define ENTRY_COUNT CardListData.unk_0[0].unk_12C0[CardListData.unk_0[0].unk_70C0_12]
-#define SCROLL      (CardListScreen.scroll[CardListData.unk_E188_15])
+#define ENTRY_COUNT CardListData.lists[0].group_counts[CardListData.lists[0].group]
+#define SCROLL      (CardListScreen.scroll[CardListData.active_list])
 
 /* after one of its entries is gone */
 void ClampTrunkScroll(void) {

@@ -53,7 +53,7 @@ F_080B4200:
     b	.L_skip_3
     .ltorg
 .L_skip_2:
-    bl	F_080B8454
+    bl	HasFusionGroups
     movs	r1, #9
     cmp	r0, #0
     beq	.L_skip_3

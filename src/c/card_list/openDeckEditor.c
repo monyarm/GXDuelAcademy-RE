@@ -12,13 +12,13 @@ void F_080BA09C(void);
 s32 OpenDeckEditor(u16 a) {
     ClearCardList();
     CardListData.deck = SAVE_DECK;
-    CardListData.unk_E188_11 = 1;
+    CardListData.screen = LIST_SCREEN_DECK_EDITOR;
     LoadTrunkIntoList(0);
     F_080AB268(1, CardListData.deck);
     CardListData.unk_E188_1 = a;
     CardListScreen.unk_1903_0 = SaveData.player.dorm;
-    CardListData.unk_E188_15 = 0;
-    CardListScreen.unk_180C_1 = 1;
+    CardListData.active_list = 0;
+    CardListScreen.view = LIST_VIEW_HALVES;
     F_080ABE58();
     F_080BA09C();
     return 1;

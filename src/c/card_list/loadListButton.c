@@ -18,15 +18,15 @@ void LoadListButton(u16 kind, u16 button) {
             tiles = ui_deck_buttons_filters[0];
             break;
         case 1:
-            if (CardListData.unk_E188_11 == 5) {
+            if (CardListData.screen == LIST_SCREEN_DUEL) {
                 if (button <= 1) {
                     tiles = ui_deck_buttons_sort_order[0];
                     break;
                 }
             } else if (button == 0) {
-                if (CardListData.unk_E188_11 == 3) {
-                    if (CardListData.unk_E188_15 == 0) button = 16;
-                } else if (CardListData.unk_E188_15 == 1) {
+                if (CardListData.screen == LIST_SCREEN_SIDE_DECK_EDITOR) {
+                    if (CardListData.active_list == 0) button = 16;
+                } else if (CardListData.active_list == 1) {
                     if (CardListScreen.related_shown) button = 19;
                     else button = 17;
                 } else if (CardListScreen.related_shown) {

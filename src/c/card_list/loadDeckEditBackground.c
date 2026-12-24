@@ -7,25 +7,25 @@ void CopyDeckEditMap(u16 part);
 void CardPileBackgroundLoad(void *map, u32 bank, u32 tile, u32 x, u32 y, const void *scene);
 
 void LoadDeckEditBackground(void) {
-    switch (CardListData.unk_E188_11) {
-        case 4:
+    switch (CardListData.screen) {
+        case LIST_SCREEN_TRUNK_LIST:
             CopyDeckEditMap(5);
             break;
-        case 5:
+        case LIST_SCREEN_DUEL:
             break;
         default:
-            switch (CardListScreen.unk_180C_1) {
-                case 0:
+            switch (CardListScreen.view) {
+                case LIST_VIEW_PICTURES:
                     CopyDeckEditMap(0);
                     break;
-                case 1:
-                    if (CardListData.unk_E188_15 == 1) CopyDeckEditMap(2);
+                case LIST_VIEW_HALVES:
+                    if (CardListData.active_list == 1) CopyDeckEditMap(2);
                     else CopyDeckEditMap(1);
                     break;
                 case 2:
                     CopyDeckEditMap(3);
                     break;
-                case 3:
+                case LIST_VIEW_SMALL_PICTURES:
                     CopyDeckEditMap(4);
                     break;
             }

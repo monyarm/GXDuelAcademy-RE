@@ -9,21 +9,21 @@ void FastClearMemory(void *dst, u32 size);
 
 /* puts every entry of the card list into its sort orders; Tokens have their own keys */
 void SortCardList(u16 half) {
-    struct CardListHalf *list = CardListData.unk_0;
+    struct CardListHalf *list = CardListData.lists;
     s32 i;
 
     if (!IsDeckEditorList()) {
-        FastClearMemory(list->unk_12C0, sizeof(list->unk_12C0));
+        FastClearMemory(list->group_counts, sizeof(list->group_counts));
         for (i = 0; i < list->count; i++) {
             /* the whole entry, once: its fields read separately load it again */
-            u32 entry = *(u32 *)&CardListData.unk_0[0].entries[i];
+            u32 entry = *(u32 *)&CardListData.lists[0].entries[i];
 
             if ((((entry << 13) >> 24) & 127) - 100 <= 26)
                 AddMonsterToLevelGroup(list, (entry << 13) >> 24, i);
             else AddToCardGroups(list, (entry << 21) >> 21, i);
         }
     } else {
-        FastClearMemory(list->unk_12C0, sizeof(list->unk_12C0));
+        FastClearMemory(list->group_counts, sizeof(list->group_counts));
         for (i = 0; i < list->count; i++) AddFusionToCardGroups(list, GetCardListCard(half, i), i);
     }
 }

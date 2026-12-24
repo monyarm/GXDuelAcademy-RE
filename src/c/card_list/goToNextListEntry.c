@@ -19,7 +19,7 @@ s32 GoToNextListEntry(u16 next) {
         case 7:
             entry = position;
             if (next) {
-                if (entry < data->unk_0[0].count - 1) entry++;
+                if (entry < data->lists[0].count - 1) entry++;
             } else if (entry != 0) entry--;
             if (entry == position) {
                 PlaySfx(SOUND_ERROR);
@@ -31,11 +31,11 @@ s32 GoToNextListEntry(u16 next) {
             return 0;
         case 8:
         case 9:
-            if (next) PushCardListCommand(41, data->unk_0[0].unk_70C0_0, 0, 0);
-            else PushCardListCommand(42, data->unk_0[0].unk_70C0_0, 0, 0);
+            if (next) PushCardListCommand(41, data->lists[0].chosen, 0, 0);
+            else PushCardListCommand(42, data->lists[0].chosen, 0, 0);
             break;
         default:
-            PushCardListCommand(39, data->unk_0[0].unk_70C0_0, 0, 0);
+            PushCardListCommand(39, data->lists[0].chosen, 0, 0);
             break;
     }
     return 1;

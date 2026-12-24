@@ -14,7 +14,7 @@ void DrawChoicesLeft(void);
 
 /* puts a Spell Counter more or fewer on the card of an entry, of those there are to share out; 1 when it could */
 s32 ChangeEntryCounters(u16 index, u16 more) {
-    struct CardListEntry *entry = &CardListData.unk_0[0].entries[index];
+    struct CardListEntry *entry = &CardListData.lists[0].entries[index];
     s32 step = 1;
     s32 counters, moved;
     const char *error;

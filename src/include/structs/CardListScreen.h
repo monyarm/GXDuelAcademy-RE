@@ -16,13 +16,21 @@ struct CardListScroll
 
 struct RelatedCards;
 
+/* how the lists are shown */
+enum CardListView
+{
+    LIST_VIEW_PICTURES = 0,       /* 14 in a row */
+    LIST_VIEW_HALVES = 1,         /* both lists side by side */
+    LIST_VIEW_SMALL_PICTURES = 3, /* 9 in a row */
+};
+
 struct CardListScreen
 {
     u16 bg_maps[3][32][32];        /* three 32x32 BG screen maps (u16 cells); the code writes single cells */
     void (*vblank_callback)(void); /* SysState's, which the screen replaced */
     struct CardListScroll scroll[2];
     u8 unk_180C_0:1;
-    u8 unk_180C_1:4;
+    u8 view:4; /* enum CardListView */
     u16 unk_180C_5:4;
     u8 unk_180C_9:1;
     u8 unk_180C_10:1;

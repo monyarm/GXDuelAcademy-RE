@@ -236,7 +236,7 @@ F_080BFB2C:
     cmp	r0, #0
     beq	.L_skip_8
     ldr	r0, =CardListData
-    ldr	r1, =CardListHalf_unk_70C0_0
+    ldr	r1, =CardListHalf_chosen
     add	r5, r0, r1
     ldr	r4, [r5, #0]
     lsl	r0, r4, #12
@@ -286,7 +286,7 @@ F_080BFB2C:
     cmp	r0, #0
     beq	.L_skip_11
     ldr	r4, =CardListData
-    ldr	r7, =CardListHalf_unk_70C0_0
+    ldr	r7, =CardListHalf_chosen
     add	r5, r4, r7
     ldr	r4, [r5, #0]
     lsl	r0, r4, #12
@@ -453,7 +453,7 @@ F_080BFB2C:
     lsl	r0, r0, #22
     lsr	r0, r0, #24
     add	r1, r1, r0
-    ldr	r7, =CardListHalf_unk_70C0_0
+    ldr	r7, =CardListHalf_chosen
     add	r0, r2, r7
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12
@@ -572,7 +572,7 @@ F_080BFB2C:
     ldr	r1, =0x00000FFF
     ldrh	r0, [r0, #0]
     and	r1, r0
-    ldr	r0, =~CardListHalf_unk_70C0_0_MASK
+    ldr	r0, =~CardListHalf_chosen_MASK
     ldrh	r2, [r3, #0]
     and	r0, r2
     orr	r0, r1

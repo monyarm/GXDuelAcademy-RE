@@ -19,8 +19,8 @@ void DarkenOtherRows(void) {
         FastClearMemory(cell, 8 * 2);
         cell += 8;
         for (x = 0; x < 21; x++) {
-            if (y >= CardListScreen.scroll[CardListData.unk_E188_15].cursor * 2 &&
-                y < (CardListScreen.scroll[CardListData.unk_E188_15].cursor + 1) * 2)
+            if (y >= CardListScreen.scroll[CardListData.active_list].cursor * 2 &&
+                y < (CardListScreen.scroll[CardListData.active_list].cursor + 1) * 2)
                 *cell = 0;
             else *cell = 2;
             cell++;

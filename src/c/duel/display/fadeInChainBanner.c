@@ -7,6 +7,6 @@
 s32 FadeInChainBanner(void) {
     if (ChainBanner.level > 15) return 1;
     ChainBanner.level += 1 << SAVE_ANIMATION_SPEED;
-    DuelState.unk_428_6 = ChainBanner.level;
+    DuelState.chain_line_height = ChainBanner.level;
     return 0;
 }

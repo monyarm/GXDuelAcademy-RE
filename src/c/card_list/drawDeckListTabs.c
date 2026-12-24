@@ -9,8 +9,9 @@ void DrawDeckListTabs(void) {
     u16 tile = 2;
     s32 row, column;
 
-    if (CardListData.unk_E188_11 == 1 || CardListData.unk_E188_11 == 3) {
-        if (CardListData.unk_E188_15 == 1) {
+    if (CardListData.screen == LIST_SCREEN_DECK_EDITOR ||
+        CardListData.screen == LIST_SCREEN_SIDE_DECK_EDITOR) {
+        if (CardListData.active_list == 1) {
             for (row = 0; row <= 1; row++) {
                 for (column = 0; column < 9 - row; column++) MAP(row, column) = tile;
                 MAP(row, column++) = 4;

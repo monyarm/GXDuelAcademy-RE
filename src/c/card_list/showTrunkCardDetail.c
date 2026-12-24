@@ -27,8 +27,7 @@ void ShowTrunkCardDetail(void) {
             REG_IME = 0;
             REG_IE &= ~2;
             REG_IME = 1;
-            OpenCardDetailScreen(GetCardListCard(0, data->unk_0[0].unk_70C0_0), 0, UnkRam_0203B0C0,
-                                 &ScreenWork);
+            OpenCardDetailScreen(GetCardListCard(0, data->lists[0].chosen), 0, UnkRam_0203B0C0, &ScreenWork);
             SetCardMotion(0);
             TrunkScreen.detail_shown = 1;
             TrunkScreen.box_step = 2;

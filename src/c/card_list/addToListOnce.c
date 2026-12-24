@@ -6,7 +6,7 @@
 /* adds the card at a location to the list unless it holds the same card already */
 void AddToListOnce(u8 location) {
     s32 i = 0;
-    struct CardListHalf *list = CardListData.unk_0;
+    struct CardListHalf *list = CardListData.lists;
     s32 count = list->count;
 
     for (; i < count; i++) {

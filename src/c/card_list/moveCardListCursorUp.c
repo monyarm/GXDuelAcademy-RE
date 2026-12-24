@@ -9,14 +9,14 @@ void PlaySfx(u32 id);
 
 /* 0 at the top */
 s32 MoveCardListCursorUp(void) {
-    if (CardListScreen.scroll[CardListData.unk_E188_15].cursor != 0) {
-        CardListScreen.scroll[CardListData.unk_E188_15].cursor--;
+    if (CardListScreen.scroll[CardListData.active_list].cursor != 0) {
+        CardListScreen.scroll[CardListData.active_list].cursor--;
     } else {
-        if (CardListScreen.scroll[CardListData.unk_E188_15].top == 0) {
+        if (CardListScreen.scroll[CardListData.active_list].top == 0) {
             PlaySfx(3);
             return 0;
         }
-        CardListScreen.scroll[CardListData.unk_E188_15].top--;
+        CardListScreen.scroll[CardListData.active_list].top--;
         F_080B3230();
     }
     SetCardMotion(2);

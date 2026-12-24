@@ -15,7 +15,7 @@ void DrawListCardName(u16 x, u16 y, struct CardListEntry *entry) {
     u16 color = 11;
     u16 outline;
 
-    if (CardListData.unk_E188_11 == 1 && limit) color = limit + 1;
+    if (CardListData.screen == LIST_SCREEN_DECK_EDITOR && limit) color = limit + 1;
     outline = (u8)color | TEXT_OUTLINE;
     DrawText(x, y, outline, CardName(card));
     DrawText(x, y, 10, CardName(card));

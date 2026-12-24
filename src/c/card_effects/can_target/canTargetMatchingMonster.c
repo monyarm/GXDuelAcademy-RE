@@ -19,7 +19,7 @@ s32 CanTargetMatchingMonster(struct CardEffectArgs *args, u16 target) {
             case CARD_ETERNAL_REST:
             case CARD_REALLY_ETERNAL_REST:
                 for (i = 0; i < LOCATION_CARD(target).linked_by_count; i++) {
-                    s32 kind = LOCATION_CARD(target).linked_by[i] >> 8 & 15;
+                    s32 kind = LINK_KIND(LOCATION_CARD(target).linked_by[i]);
 
                     switch (kind) {
                         case 1:

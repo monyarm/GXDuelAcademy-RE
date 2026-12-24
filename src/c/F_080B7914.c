@@ -8,10 +8,10 @@ void LoadListButton(u32, u32);
 
 void F_080B7914(void) {
     struct CardListData *data = &CardListData;
-    struct CardListHalf *list = &data->unk_0[data->unk_E188_15];
+    struct CardListHalf *list = &data->lists[data->active_list];
 
     data->unk_E18C = F_080B72F4();
-    CardListScreen.unk_1820_10 = list->unk_70A8[list->unk_70C0_12];
+    CardListScreen.unk_1820_10 = list->group_orders[list->group];
     LoadSortIcons();
     LoadListButton(3, CardListScreen.unk_1820_10);
 }

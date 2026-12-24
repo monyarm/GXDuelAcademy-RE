@@ -7,7 +7,7 @@ void EndLinksOfTurn(u16 location) {
     s32 i, j;
 
     for (i = 0; i < LOCATION_CARD(location).linked_by_count;) {
-        s32 kind = LOCATION_CARD(location).linked_by[i] >> 8 & 15;
+        s32 kind = LINK_KIND(LOCATION_CARD(location).linked_by[i]);
         u16 linked = (u8)LOCATION_CARD(location).linked_by[i];
         s32 ends = 0;
 

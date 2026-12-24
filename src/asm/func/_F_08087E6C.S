@@ -177,7 +177,7 @@ F_08087E6C:
     lsr	r0, r0, #24
     add	r4, r1, r0
     ldr	r1, =CardListData
-    ldr	r7, =CardListHalf_unk_70C0_0
+    ldr	r7, =CardListHalf_chosen
     add	r0, r1, r7
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #20
@@ -416,7 +416,7 @@ F_08087E6C:
     orr	r0, r2
     strb	r0, [r1, #0]
     add	r0, r5, #0
-    bl	SortShownCardList
+    bl	ShowCardListGroup
     b	.L_case_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -506,7 +506,7 @@ F_08087E6C:
     b	.L_case_5
 .L_case_14:
     ldr	r0, =CardListData
-    ldr	r7, =CardListHalf_unk_70C0_0
+    ldr	r7, =CardListHalf_chosen
     add	r0, r0, r7
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #20

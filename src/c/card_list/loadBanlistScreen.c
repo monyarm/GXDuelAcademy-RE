@@ -50,15 +50,15 @@ void LoadBanlistScreen(void) {
     F_080AD53C(11);
     LoadDataInWordChuncks((u8 *)&VRAM + 0x4000, bg_pda, 0x2000);
     LoadDataInWordChuncks((u16 *)&PLTT + 16, bg_pda_pal_0, 128);
-    CopyPdaMap(CardListData.unk_0[0].unk_70C0_12);
+    CopyPdaMap(CardListData.lists[0].group);
     if (CardListScreen.scroll[0].unk_0_5) F_080AE6A0();
     else F_080B3150();
     F_080C1508(1);
-    if (CardListData.unk_0[0].unk_12C0[CardListData.unk_0[0].unk_70C0_12]) {
-        struct CardListEntry *entry = &CardListData.unk_0[0].entries[CardListData.unk_0[0].unk_70C0_0];
+    if (CardListData.lists[0].group_counts[CardListData.lists[0].group]) {
+        struct CardListEntry *entry = &CardListData.lists[0].entries[CardListData.lists[0].chosen];
 
         F_080AF904(entry);
-        DrawCopiesOfRow(CardListData.unk_0[0].unk_70C0_0);
+        DrawCopiesOfRow(CardListData.lists[0].chosen);
         CardDisplayRenderer(entry);
         SetCardMotion(5);
     }

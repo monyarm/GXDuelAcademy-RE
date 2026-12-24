@@ -5,7 +5,7 @@ void AddToCardGroups(struct CardListHalf *list, u16 card, s32 index);
 
 /* returns its index */
 u16 AddOpenedCardToList(u16 pack, u16 rarity, u16 card, u16 unk) {
-    struct CardListHalf *list = &CardListData.unk_0[0];
+    struct CardListHalf *list = &CardListData.lists[0];
     struct CardListEntry *entry = &list->entries[list->count++];
 
     entry->card = card;

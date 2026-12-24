@@ -9,7 +9,7 @@ u16 F_0808919C(void);
 
 /* confirms the choice in a list opened during a duel: hands over the entries that are marked; 0 when it is not enough */
 s32 ConfirmListChoice(void) {
-    struct CardListHalf *list = &CardListData.unk_0[0];
+    struct CardListHalf *list = &CardListData.lists[0];
     s32 single = 0;
     s32 i, count;
 
@@ -30,7 +30,7 @@ s32 ConfirmListChoice(void) {
             break;
     }
     if (single) {
-        struct CardListEntry *entry = &list->entries[list->unk_70C0_0];
+        struct CardListEntry *entry = &list->entries[list->chosen];
 
         LoadDataInWordChuncks(CardListParams.chosen_entries, entry, 4);
         CardListParams.chosen_count = 1;

@@ -8,14 +8,14 @@ u16 AddOpenedCardToList(u16 pack, u16 rarity, u16 card, u16 unk);
 
 /* of the chosen pack, or of all */
 void ListOpenedCards(void) {
-    struct CardListHalf *list = &CardListData.unk_0[0];
+    struct CardListHalf *list = &CardListData.lists[0];
     u8 pack = PackOpening.pack;
     u8 all = pack == PACK_COUNT;
     s32 i;
 
-    list->unk_70BC_0 = 5;
+    list->source = CARD_LIST_OTHER;
     list->count = 0;
-    FastClearMemory(list->unk_12C0, sizeof(list->unk_12C0));
+    FastClearMemory(list->group_counts, sizeof(list->group_counts));
     for (i = 0; i < PackOpening.card_count; i++) {
         u8 from = PackOpening.cards[i].pack;
 
@@ -25,5 +25,5 @@ void ListOpenedCards(void) {
             AddOpenedCardToList(from, PackOpening.cards[i].rarity, number, PackOpening.cards[i].count);
         }
     }
-    for (i = 0; i < 10; i++) list->unk_70A8[i] = 9;
+    for (i = 0; i < 10; i++) list->group_orders[i] = 9;
 }

@@ -31,11 +31,11 @@ s32 CardSelectionScreenMainLoop(void) {
     if (done) {
         CardListScreen.unk_1818_0 = 0;
         REG_DISPCNT &= ~DISPCNT_BG0;
-        switch (CardListData.unk_E188_11) {
-            case 1:
+        switch (CardListData.screen) {
+            case LIST_SCREEN_DECK_EDITOR:
                 SaveEditedDeck();
                 break;
-            case 3:
+            case LIST_SCREEN_SIDE_DECK_EDITOR:
                 SaveSideDecking();
                 break;
         }

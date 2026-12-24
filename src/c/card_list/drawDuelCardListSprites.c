@@ -10,7 +10,7 @@ void F_080B0FB4(void);
 void DrawOpenSortBox(void);
 void DrawListScrollPointer(u32 entry, u32 count);
 void F_080B6710(void);
-void F_08086374(u32 top, u32 cursor, u16 count);
+void DrawListScrollArrows(u32 top, u32 cursor, u16 count);
 void F_080861E8(u16 seconds);
 void DrawCardListBase(void);
 
@@ -28,8 +28,8 @@ void DrawDuelCardListSprites(void) {
             break;
         case 8:
             DrawListScrollPointer(CardListScreen.unk_18EC,
-                                  CardListData.unk_0[CardListData.unk_E188_15]
-                                      .unk_12C0[CardListData.unk_0[CardListData.unk_E188_15].unk_70C0_12]);
+                                  CardListData.lists[CardListData.active_list]
+                                      .group_counts[CardListData.lists[CardListData.active_list].group]);
             break;
         case 7:
             if (CardListScreen.unk_18E4_1) F_080B6710();
@@ -43,8 +43,8 @@ void DrawDuelCardListSprites(void) {
             case 4:
             case 5:
                 if (!CardListScreen.text_box_shown) {
-                    F_08086374(CardListScreen.scroll[0].top, CardListScreen.scroll[0].cursor,
-                               CardListData.unk_0[0].count);
+                    DrawListScrollArrows(CardListScreen.scroll[0].top, CardListScreen.scroll[0].cursor,
+                                         CardListData.lists[0].count);
                 }
                 break;
         }

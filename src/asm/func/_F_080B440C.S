@@ -46,7 +46,7 @@ F_080B440C:
     lsl	r0, r0, #12
     lsr	r3, r0, #24
     add	r4, r3, #1
-    bl	F_080B8454
+    bl	HasFusionGroups
     cmp	r0, #0
     beq	.L_skip_2
     add	r0, r4, #0

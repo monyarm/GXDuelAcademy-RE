@@ -15,18 +15,17 @@ s32 F_080B4B78(void) {
             CardListScreen.unk_180C_9 = 0;
             CardListScreen.unk_180C_18 = 0;
             CardListScreen.unk_180C_11 = 0;
-            switch (CardListData.unk_E188_11) {
-                case 1:
+            switch (CardListData.screen) {
+                case LIST_SCREEN_DECK_EDITOR:
                     if (CardListData.deck == 7) {
                         F_080B9D58(0);
                         return 1;
                     }
-                case 3:
-                    PushCardListCommand(
-                        24,
-                        GetCardListCard(CardListData.unk_E188_15,
-                                        CardListData.unk_0[CardListData.unk_E188_15].unk_70C0_0),
-                        0, 0);
+                case LIST_SCREEN_SIDE_DECK_EDITOR:
+                    PushCardListCommand(24,
+                                        GetCardListCard(CardListData.active_list,
+                                                        CardListData.lists[CardListData.active_list].chosen),
+                                        0, 0);
                     break;
             }
         }

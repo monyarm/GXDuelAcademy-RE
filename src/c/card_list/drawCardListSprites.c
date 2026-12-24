@@ -28,8 +28,8 @@ void DrawCardListSprites(void) {
             break;
         case 8:
             DrawListScrollPointer(CardListScreen.unk_18EC,
-                                  CardListData.unk_0[CardListData.unk_E188_15]
-                                      .unk_12C0[CardListData.unk_0[CardListData.unk_E188_15].unk_70C0_12]);
+                                  CardListData.lists[CardListData.active_list]
+                                      .group_counts[CardListData.lists[CardListData.active_list].group]);
             break;
         case 11:
         case 13:

@@ -14,8 +14,8 @@ void SortCardListRange(u16 half, u16 *entries, s32 first, s32 last, u16 descendi
         s32 order = ((s32 (*)(u32, u32, u32))CardListData.unk_E190)(half, entries[i], entries[first]);
 
         if (order == 0) {
-            const struct CardListEntry *a = &CardListData.unk_0[half].entries[entries[i]];
-            const struct CardListEntry *b = &CardListData.unk_0[half].entries[entries[first]];
+            const struct CardListEntry *a = &CardListData.lists[half].entries[entries[i]];
+            const struct CardListEntry *b = &CardListData.lists[half].entries[entries[first]];
 
             order = a->count - b->count;
             if (descending) order = -order;

@@ -12,7 +12,7 @@ void F_080B8548(void);
 void F_080B8BA8(void);
 void F_080ADC6C(void);
 void F_080AC0F4(u16 row);
-void F_080B3850(u16 rows);
+void DrawCursorBar(u16 rows);
 void DrawListCursor(u16 index);
 u32 GetCardListCard(u32 list, u32 entry);
 
@@ -38,24 +38,24 @@ void DrawCardListBase(void) {
                 F_080AC0F4(CardListScreen.deck);
                 break;
             }
-            if (!GetCardListCard(CardListData.unk_E188_15,
-                                 CardListData.unk_0[CardListData.unk_E188_15].unk_70C0_0)) {
-                F_080B3850(2);
+            if (!GetCardListCard(CardListData.active_list,
+                                 CardListData.lists[CardListData.active_list].chosen)) {
+                DrawCursorBar(2);
                 break;
             }
             if (!CardListScreen.text_box_shown) cursor_shown = 1;
             break;
         case 9:
-            F_080B3850(2);
+            DrawCursorBar(2);
             break;
     }
     if (cursor_shown) {
-        switch (CardListScreen.scroll[CardListData.unk_E188_15].unk_0_5) {
+        switch (CardListScreen.scroll[CardListData.active_list].unk_0_5) {
             case 0:
-                F_080B3850(CardListScreen.scroll[CardListData.unk_E188_15].cursor);
+                DrawCursorBar(CardListScreen.scroll[CardListData.active_list].cursor);
                 break;
             case 1:
-                DrawListCursor(CardListScreen.scroll[CardListData.unk_E188_15].cursor);
+                DrawListCursor(CardListScreen.scroll[CardListData.active_list].cursor);
                 break;
         }
     }

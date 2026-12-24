@@ -11,7 +11,7 @@ void ClearChosenEntries(void) {
         case 7:
         case 8:
         case 9:
-            count = CardListData.unk_0[0].count;
+            count = CardListData.lists[0].count;
     }
     for (i = 0; i < count; i++) {
         struct CardListEntry *entry = &CardListParams.chosen_entries[i];

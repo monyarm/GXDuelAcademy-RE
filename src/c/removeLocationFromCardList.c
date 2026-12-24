@@ -2,7 +2,7 @@
 #include "structs/CardListData.h"
 
 void RemoveLocationFromCardList(u8 location) {
-    struct CardListHalf *list = &CardListData.unk_0[0];
+    struct CardListHalf *list = &CardListData.lists[0];
     s32 i;
 
     for (i = 0; i < list->count; i++) {

@@ -50,7 +50,7 @@ F_080D3850:
     strh	r0, [r2, #0]
     movs	r0, #1
     strh	r0, [r3, #0]
-    ldr	r1, =CardListHalf_unk_70C0_0
+    ldr	r1, =CardListHalf_chosen
     add	r0, r7, r1
     ldrh	r0, [r0, #0]
     lsl	r1, r0, #20

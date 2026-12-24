@@ -9,19 +9,19 @@ void PlaySfx(u32);
 
 /* 0 if the cursor is in the first column */
 s32 MoveCardListCursorLeft(void) {
-    s32 cursor = CardListScreen.scroll[CardListData.unk_E188_15].cursor;
+    s32 cursor = CardListScreen.scroll[CardListData.active_list].cursor;
     u16 column;
     s32 moved;
 
-    if (CardListScreen.unk_180C_1 != 1) {
-        if (CardListScreen.unk_180C_1 == 3) column = cursor % 9;
+    if (CardListScreen.view != LIST_VIEW_HALVES) {
+        if (CardListScreen.view == LIST_VIEW_SMALL_PICTURES) column = cursor % 9;
         else column = cursor % 14;
     } else column = cursor % 7;
     if (column == 0) {
         PlaySfx(SOUND_ERROR);
         moved = 0;
     } else {
-        CardListScreen.scroll[CardListData.unk_E188_15].cursor = cursor - 1;
+        CardListScreen.scroll[CardListData.active_list].cursor = cursor - 1;
         SetCardMotion(2);
         ShowCardAtCursor();
         PlaySfx(SOUND_CURSOR);

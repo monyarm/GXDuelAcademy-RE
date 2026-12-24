@@ -30,8 +30,8 @@ s32 OpenCardDescriptionPopup(void) {
             FastClearMemory((u8 *)&VRAM + 0x1000, 0x380);
             CardListScreen.unk_1818_0 = 0;
             SysState.vblank_callback = F_080B6898;
-            DrawCardDescriptionPopup(&CardListData.unk_0[CardListData.unk_E188_15]
-                                          .entries[CardListData.unk_0[CardListData.unk_E188_15].unk_70C0_0]);
+            DrawCardDescriptionPopup(&CardListData.lists[CardListData.active_list]
+                                          .entries[CardListData.lists[CardListData.active_list].chosen]);
             break;
         case 1:
         case 2:

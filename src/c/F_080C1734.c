@@ -5,7 +5,7 @@
 s32 __modsi3(s32 a0, s32 a1);
 
 void F_080C1734(void) {
-    u32 t = CardListData.unk_0[0].unk_70C0_12;
+    u32 t = CardListData.lists[0].group;
     s32 i = 0;
     s32 x = 0x80;
     u32 r;
