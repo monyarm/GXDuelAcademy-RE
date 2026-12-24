@@ -7,7 +7,7 @@ extern char MessageText[];
 u16 F_08001518(u16 layer, u16 character, u16 pose, u16 face, char *text);
 void F_08001990(u16 layer);
 void SetLayerBlinking(u16 layer, u16 on);
-void F_08001A08(u16 layer, u32 on);
+void SetLayerPriority(u16 layer, u32 on);
 
 /* puts a character into the room; the one that stood there leaves first */
 s32 EventNpc(const u16 *args) {
@@ -28,7 +28,7 @@ s32 EventNpc(const u16 *args) {
         RoomNpcs.slides[index].x = table_17D6F8C[place];
         RoomNpcs.slides[index].y = 88;
         SetLayerBlinking(index, 1);
-        F_08001A08(index, 1);
+        SetLayerPriority(index, 1);
         return 1;
     }
 wait:

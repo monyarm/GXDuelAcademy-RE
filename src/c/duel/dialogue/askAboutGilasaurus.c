@@ -18,11 +18,11 @@ u32 AskAboutGilasaurus(void) {
         DUEL_FIELD->select.unk_46 = 1;
         return 1;
     }
-    if (!DUEL_FIELD->select.unk_44) {
+    if (!DUEL_FIELD->select.action_step) {
         ReplaceStringInTemplate2(question, str_your_opponent_has_special_summoned_5_s_7,
                                  GetCardNameFromOrdId(CardIdToNumber(CARD_GILASAURUS)));
         AskYesOrNoQuestion(question);
-        DUEL_FIELD->select.unk_44++;
+        DUEL_FIELD->select.action_step++;
         return 0;
     }
     DUEL_FIELD->select.unk_46 = PromptState.answer;

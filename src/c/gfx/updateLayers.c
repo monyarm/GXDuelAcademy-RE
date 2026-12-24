@@ -38,9 +38,9 @@ void UpdateLayers(void) {
                 ObjAnimeUpdate(&layer->mouth);
             }
             if (!(manager->unk_6 & 1)) {
-                ObjAnimeDraw(&layer->mouth, layer->x | layer->y << 16, 0, *(u8 *)&layer->unk_A8);
-                ObjAnimeDraw(&layer->eyes, layer->x | layer->y << 16, 0, *(u8 *)&layer->unk_A8);
-                ObjAnimeDraw(&layer->body, layer->x | layer->y << 16, 0, *(u8 *)&layer->unk_A8);
+                ObjAnimeDraw(&layer->mouth, layer->x | layer->y << 16, 0, *(u8 *)&layer->priority);
+                ObjAnimeDraw(&layer->eyes, layer->x | layer->y << 16, 0, *(u8 *)&layer->priority);
+                ObjAnimeDraw(&layer->body, layer->x | layer->y << 16, 0, *(u8 *)&layer->priority);
             }
         }
     }

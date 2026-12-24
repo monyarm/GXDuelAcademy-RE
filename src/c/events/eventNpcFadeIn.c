@@ -6,7 +6,7 @@
 #define FADE_FRAMES 20
 
 extern const u16 table_17D6F8C[];
-void F_08001A08(u16 layer, u32 on);
+void SetLayerPriority(u16 layer, u32 on);
 void F_08002024(u16 layer, u32 position);
 
 /* at a place */
@@ -23,7 +23,7 @@ s32 EventNpcFadeIn(const u16 *args) {
         RoomState.command_started = 1;
         for (i = 0; i <= 1; i++) {
             if (RoomNpcs.manager.layers[i].character == character) {
-                F_08001A08(i, 3);
+                SetLayerPriority(i, 3);
                 found = 1;
             }
         }
@@ -49,7 +49,7 @@ s32 EventNpcFadeIn(const u16 *args) {
     }
     if (RoomState.wait_frames == 0) {
         for (i = 0; i <= 1; i++)
-            if (RoomNpcs.manager.layers[i].character == character) F_08001A08(i, 1);
+            if (RoomNpcs.manager.layers[i].character == character) SetLayerPriority(i, 1);
     } else if (RoomState.wait_frames == -1) {
         REG_BLDALPHA = BLDALPHA_BUILD(16, 16);
         REG_BLDCNT = 0x3F3F;

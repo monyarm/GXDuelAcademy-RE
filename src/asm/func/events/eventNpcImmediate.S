@@ -73,7 +73,7 @@ EventNpcImmediate:
     bl	SetLayerBlinking
     add	r0, r4, #0
     movs	r1, #1
-    bl	F_08001A08
+    bl	SetLayerPriority
     movs	r0, #1
     add	sp, #4
     pop	{r3, r4, r5}

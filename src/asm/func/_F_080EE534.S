@@ -279,7 +279,7 @@ F_080EE534:
     cmp	r7, #0
     bne	.L_skip_13
     bl	F_080EC850
-    bl	F_080ED030
+    bl	PlaceMapCharacterIcons
 .L_skip_13:
     ldr	r0, =MapScreen
     add	r4, r0, #0

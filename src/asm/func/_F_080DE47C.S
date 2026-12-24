@@ -97,7 +97,7 @@ F_080DE47C:
     add	r2, r2, r4
     add	r1, r1, r2
     lsl	r3, r3, #1
-    ldr	r7, =LinkState + LinkState_unk_414
+    ldr	r7, =LinkState + LinkState_packet_index
     add	r3, r3, r7
     ldrh	r7, [r3, #0]
     lsl	r2, r7, #1
@@ -109,7 +109,7 @@ F_080DE47C:
     bl	CpuSet
     ldrh	r1, [r5, #0]
     lsl	r0, r1, #1
-    ldr	r2, =LinkState + LinkState_unk_414
+    ldr	r2, =LinkState + LinkState_packet_index
     add	r0, r0, r2
     ldrh	r1, [r0, #0]
     add	r1, #1
@@ -178,7 +178,7 @@ F_080DE47C:
     strh	r2, [r1, #0]
     ldrh	r3, [r5, #0]
     lsl	r0, r3, #1
-    ldr	r4, =LinkState + LinkState_unk_414
+    ldr	r4, =LinkState + LinkState_packet_index
     add	r0, r0, r4
     strh	r2, [r0, #0]
     ldrh	r0, [r5, #0]

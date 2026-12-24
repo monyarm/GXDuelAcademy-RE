@@ -30,7 +30,7 @@ SendLinkRecord:
     ldr	r0, [r4, #0]
     add	r0, r0, r5
     movs	r1, #14
-    bl	F_080DDFF8
+    bl	StartLinkTransfer
     cmp	r0, #0
     beq	.L_skip
     ldr	r1, [r4, #0]

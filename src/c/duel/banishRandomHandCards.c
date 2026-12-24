@@ -13,11 +13,11 @@ s32 BanishRandomHandCards(u32 player, u32 unused, u32 count) {
     u8 step;
 
     if (Duelist[player].hand_count == 0) return 1;
-    step = DUEL_FIELD->select.unk_44;
+    step = DUEL_FIELD->select.action_step;
     if (step == 0) {
         EffectContext.unk_804 = step;
         EffectContext.unk_805 = count;
-        DUEL_FIELD->select.unk_44++;
+        DUEL_FIELD->select.action_step++;
         return 0;
     }
     if (EffectContext.unk_805 != 0) {

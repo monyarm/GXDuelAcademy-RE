@@ -180,7 +180,7 @@
   "digits": {"run": "big_digits", "dir": "ui/card_info", "tiles": "0x1271090", "size": "0x160", "width": 11, "palettes_from": "frame"},
   "lr_buttons": {"run": {"tiles": "big_digits", "palettes": "lr_buttons"}, "dir": "ui/card_info", "tiles": "0x1271810", "size": "0x180", "width": 6, "palettes": "0x1514D40"},
   "hands_a": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x12729B0", "size": "0x3C00", "width": 16, "palettes_from": "number_glyphs/normal"},   // ShowHandLayout1, DrawAttackerMarks (CopyTilesToObjColumns, 16-tile rows)
-  "hands_c": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x129BEA0", "size": "0x4400", "width": 16, "palettes_from": "number_glyphs/normal"},   // F_08080868, DrawAttackerMarksLayout2
+  "hands_c": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x129BEA0", "size": "0x4400", "width": 16, "palettes_from": "number_glyphs/normal"},   // AnimateOpeningHand, DrawAttackerMarksLayout2
   "zones_a": {"run": "big_digits", "dir": "ui/duel_field", "tiles": "0x1271D90", "size": "0xA20", "width": 9, "palettes_from": "number_glyphs"},   // BG tiles 0xD0+ drawn by the field stamps (LoadFieldLayout1); BG banks 0-6 = number_glyphs
   "zones_b": {"run": "big_digits", "dir": "ui/duel_field", "tiles": "0x1279440", "size": "0x3D60", "width": 16, "palettes_from": "number_glyphs"},   // LoadFieldLayout0
   "zones_c": {"run": "big_digits", "dir": "ui/duel_field", "tiles": "0x129A9E0", "size": "0x10C0", "width": 16, "palettes_from": "number_glyphs"},   // LoadFieldLayout2

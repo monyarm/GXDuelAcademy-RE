@@ -15,11 +15,11 @@ void QueueActionParams(u32 action, u32 a, u32 b);
 s32 CallCoinToss(s32 player) {
     char text[128];
 
-    switch (DUEL_FIELD->select.unk_44) {
+    switch (DUEL_FIELD->select.action_step) {
         case 0:
             if (player) PromptState.answer = Random() & 1;
             else AskMultiple(str_select_heads_or_tails, str_heads, str_tails, NULL);
-            DUEL_FIELD->select.unk_44++;
+            DUEL_FIELD->select.action_step++;
             return 0;
         case 1: {
             u16 toss = Random() & 1;
@@ -28,20 +28,20 @@ s32 CallCoinToss(s32 player) {
             QueueActionParams(player ? 0x8009 : 9, toss, call);
             if (toss == call) DUEL_FIELD->select.unk_46 = 1;
             else DUEL_FIELD->select.unk_46 = 0;
-            DUEL_FIELD->select.unk_44++;
+            DUEL_FIELD->select.action_step++;
             return 0;
         }
         case 2:
             if (F_0806A9D0(player) > 4) {
                 if (player) *(vu16 *)&DUEL_FIELD->select.unk_46; /* read and dropped */
                 else AskYesOrNoQuestion(str_redo_coin_toss);
-                DUEL_FIELD->select.unk_44++;
+                DUEL_FIELD->select.action_step++;
                 return 0;
             }
             break;
         case 3:
             if (PromptState.answer) {
-                DUEL_FIELD->select.unk_44 = 0;
+                DUEL_FIELD->select.action_step = 0;
                 return 0;
             }
             break;

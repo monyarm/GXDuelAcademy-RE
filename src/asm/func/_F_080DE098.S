@@ -40,7 +40,7 @@ F_080DE098:
 .L_skip_3:
     movs	r0, #0
     str	r0, [sp, #60]
-    ldr	r1, =LinkState + LinkState_unk_414
+    ldr	r1, =LinkState + LinkState_packet_index
     mov	r9, r1
     add	r2, sp, #32
     mov	sl, r2
@@ -111,7 +111,7 @@ F_080DE098:
     and	r0, r4
     movs	r1, #0
     strh	r0, [r3, #0]
-    ldr	r2, =LinkState + LinkState_unk_410
+    ldr	r2, =LinkState + LinkState_packet_count
     add	r4, r5, r2
     ldrh	r2, [r3, #0]
     add	r0, r2, #0
@@ -178,7 +178,7 @@ F_080DE098:
     .ltorg
 .L_skip_16:
     ldrh	r0, [r4, #0]
-    ldr	r2, =LinkState + LinkState_unk_410
+    ldr	r2, =LinkState + LinkState_packet_count
     add	r1, r5, r2
     ldrh	r1, [r1, #0]
     sub	r1, #1
@@ -221,7 +221,7 @@ F_080DE098:
 .L_skip_7:
     ldr	r7, =LinkState
     lsl	r0, r6, #1
-    ldr	r2, =LinkState + LinkState_unk_410
+    ldr	r2, =LinkState + LinkState_packet_count
     add	r1, r0, r2
     ldrh	r1, [r1, #0]
     add	r5, r0, #0
@@ -309,7 +309,7 @@ F_080DE098:
     .ltorg
 .L_skip_21:
     ldrh	r0, [r2, #0]
-    ldr	r2, =LinkState + LinkState_unk_410
+    ldr	r2, =LinkState + LinkState_packet_count
     add	r1, r5, r2
     ldrh	r1, [r1, #0]
     sub	r1, #1
@@ -468,7 +468,7 @@ F_080DE098:
     add	r0, r2, r0
     movs	r3, #0
     strh	r3, [r0, #0]
-    ldr	r0, =LinkState_unk_414
+    ldr	r0, =LinkState_packet_index
     add	r1, r1, r0
     add	r2, r2, r1
     strh	r3, [r2, #0]

@@ -9,7 +9,7 @@ extern struct
 } DuelStateScreen asm("DuelState");
 u16 F_0807FC98(u32 screen);
 u16 F_080806B0(u32 player);
-u16 F_08080868(u32 player);
+u16 AnimateOpeningHand(u32 player);
 u16 F_080808F0(u32 card);
 
 u32 F_080809C4(void) {
@@ -22,7 +22,7 @@ u32 F_080809C4(void) {
             return F_080806B0(ACTION_PLAYER());
         case 6:
         case 7:
-            return F_08080868(ACTION_PLAYER());
+            return AnimateOpeningHand(ACTION_PLAYER());
         case 3:
             return F_080808F0(ActionQueue.current.params[0]);
     }

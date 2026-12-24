@@ -65,9 +65,9 @@ struct LinkState
     u32 serial_data;       /* REG_SIODATA32 and the next register, as the interrupt read them */
     u32 unk_408;
     u16 (*swapped)[12];
-    u16 unk_410[2];
-    u16 unk_414[2];
-    u16 unk_418[2];
+    u16 packet_count[2];  /* that the record being sent takes */
+    u16 packet_index[2];  /* of them */
+    u16 transfer_size[2]; /* of the record in bytes, and 1; 0 when none is being sent */
     /* the counters and pointers of the loops over the packets */
     s32 player;
     u32 halfword;

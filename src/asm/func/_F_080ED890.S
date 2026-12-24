@@ -1132,7 +1132,7 @@ F_080ED890:
 .L_F_080EE230:
     bl	RunMapAreaName
     bl	F_080EC850
-    bl	F_080ED030
+    bl	PlaceMapCharacterIcons
     ldr	r0, [sp, #0]
     add	sp, #12
     pop	{r3, r4, r5}

@@ -318,7 +318,7 @@ F_080EE254:
     cmp	r0, #0
     bne	.L_skip_21
     bl	F_080EC850
-    bl	F_080ED030
+    bl	PlaceMapCharacterIcons
 .L_skip_21:
     mov	r0, r8
     pop	{r3}

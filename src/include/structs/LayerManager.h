@@ -19,7 +19,7 @@ struct Layer
     u8 unk_4C[0x58];
     u16 unk_A4;
     u16 unk_A6;
-    u16 unk_A8;
+    u16 priority; /* of its OBJs */
     u8 in_use:1;
     u8 unk_AA_1:1;
     u8 blinking:1;

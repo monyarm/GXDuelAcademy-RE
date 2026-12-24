@@ -10,7 +10,7 @@ void FlushTargetSelectRequest(void) {
     u16 data[9];
 
     DUEL_FIELD->select.unk_30_9 = 1;
-    DUEL_FIELD->select.unk_44 = 0;
+    DUEL_FIELD->select.action_step = 0;
     DUEL_FIELD->select.unk_45 = 0;
     DUEL_FIELD->select.unk_30_8 = 0;
     DUEL_FIELD->select.unk_30_11 = 0;

@@ -1,0 +1,20 @@
+#include "global.h"
+#include "structs/LinkState.h"
+
+void FillLinkPacket(u16 *packet);
+
+u32 StartLinkTransfer(const void *src, s32 size) {
+    u32 player = LinkState.sio.multi.is_child;
+
+    if (LinkState.transfer_size[player] != 0) return 0;
+    if ((u32)(size - 1) <= 255) {
+        LinkState.packet_count[player] = (size + 16) / 16;
+        LinkState.transfer_size[player] = size + 1;
+        LinkState.packet_index[player] = 0;
+        if (size <= 14) LinkState.unk_8 = size | 0x3000;
+        else LinkState.unk_8 = size | 0x2000;
+        CpuSet(src, LinkState.unk_A, size / 2 & 0x1FFFFF);
+        FillLinkPacket(&LinkState.unk_8);
+    }
+    return 1;
+}

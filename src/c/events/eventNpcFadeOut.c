@@ -7,7 +7,7 @@
 #define EVERYONE    36
 
 extern const u16 table_17D6F8C[];
-void F_08001A08(u16 layer, u32 on);
+void SetLayerPriority(u16 layer, u32 on);
 void F_08002024(u16 layer, u32 position);
 
 /* fades out a character of the room, or everyone; they end up beside the screen */
@@ -23,7 +23,7 @@ s32 EventNpcFadeOut(const u16 *args) {
         RoomState.command_started = 1;
         for (i = 0; i <= 1; i++) {
             if (RoomNpcs.manager.layers[i].character == character || character == EVERYONE) {
-                F_08001A08(i, 3);
+                SetLayerPriority(i, 3);
                 found = 1;
             }
         }
@@ -52,7 +52,7 @@ s32 EventNpcFadeOut(const u16 *args) {
             case -1:
                 for (i = 0; i <= 1; i++)
                     if (RoomNpcs.manager.layers[i].character == character || character == EVERYONE)
-                        F_08001A08(i, 1);
+                        SetLayerPriority(i, 1);
                 REG_BLDALPHA = BLDALPHA_BUILD(16, 16);
                 REG_BLDCNT = 0x3F3F;
                 done = 1;

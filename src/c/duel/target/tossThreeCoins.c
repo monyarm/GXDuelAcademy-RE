@@ -7,7 +7,7 @@ u32 Random(void);
 s32 TossThreeCoins(u32 player) {
     s32 i, heads, tails;
 
-    if (DUEL_FIELD->select.unk_44 == 0) {
+    if (DUEL_FIELD->select.action_step == 0) {
         heads = 0;
         tails = 0;
         for (i = 0; i <= 2; i++) {
@@ -17,7 +17,7 @@ s32 TossThreeCoins(u32 player) {
         QueueActionParam(PLAYER_ACTION(player, ACTION_TOSS_THREE_COINS), heads);
         DUEL_FIELD->select.unk_46 = tails;
         DUEL_FIELD->select.unk_48 = heads;
-        DUEL_FIELD->select.unk_44++;
+        DUEL_FIELD->select.action_step++;
         return 0;
     }
     return 1;
