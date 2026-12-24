@@ -6,7 +6,7 @@ s32 F_080A7B28(void) {
     v0 = FadeOut(SAVE_ANIMATION_SPEED + 1);
     if (v0 == 1) {
         REG_DISPCNT = 0;
-        F_080E6E10();
+        FadeOutMusic();
     }
     return v0;
 }

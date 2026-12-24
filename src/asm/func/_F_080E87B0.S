@@ -27,7 +27,7 @@ F_080E87B0:
     bl	FadeOutToWhite
     cmp	r0, #0
     beq	.L_skip_7
-    bl	F_080E6E10
+    bl	FadeOutMusic
     ldrb	r0, [r4, #24]
     add	r0, #1
     strb	r0, [r4, #24]

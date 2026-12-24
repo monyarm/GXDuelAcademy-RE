@@ -17,7 +17,7 @@ u32 FindUnionFusionMaterials(u16 location, struct AiSummon *summon) {
     for (i = 0; i < 5; i++) {
         u32 at = DUEL_FIELD->select.field[1][i];
 
-        if (at == LOCATION_NONE || LOCATION_SLOT(at) - 100 <= 26u) continue;
+        if (at == LOCATION_NONE || IS_TOKEN_SLOT_U32(LOCATION_SLOT(at))) continue;
         if (!CanTributeCard(at, 2, (u8)location)) continue;
         switch (card_number_to_id[LOCATION_U8_CARD(at).card]) {
             case CARD_X_HEAD_CANNON:

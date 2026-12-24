@@ -26,5 +26,5 @@ void F_0807C6D4(u8 kind, u8 player, u8 zone, u8 index, u16 frame) {
         x -= 16;
         y -= 16;
     }
-    AddOamEntry(x | y << 16, 128, 142);
+    AddOamEntry(x | y << 16, OBJ_32x32, 142);
 }

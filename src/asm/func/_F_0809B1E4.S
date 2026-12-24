@@ -79,7 +79,7 @@ F_0809B1E4:
     orr	r0, r5
     strb	r0, [r1, #18]
     ldr	r0, [sp, #0]
-    bl	F_0809A98C
+    bl	DrawQuestionTitleBar
     mov	r0, r8
     ldrb	r0, [r0, #0]
     cmp	r0, #3

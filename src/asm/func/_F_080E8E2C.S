@@ -69,7 +69,7 @@ F_080E8E2C:
     bl	FadeOutToWhite
     cmp	r0, #0
     beq	.L_skip_6
-    bl	F_080E2584
+    bl	SetScreenWhite
     ldr	r1, =REG_BG2VOFS
     movs	r0, #30
     strh	r0, [r1, #0]

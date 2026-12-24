@@ -23,7 +23,7 @@ void F_08008624(void) {
         u8 at = DUEL_FIELD->select.field[1][i];
 
         if (at == LOCATION_NONE) continue;
-        if ((u32)(LOCATION_SLOT(at) - 100) <= 26) continue;
+        if (IS_TOKEN_SLOT_U32(LOCATION_SLOT(at))) continue;
         if (!LOCATION_U8_CARD(at).face_up) continue;
         atk = LOCATION_U8_CARD(at).atk;
         if (atk > best && LOCATION_U8_PLAYER(at) == 1) {

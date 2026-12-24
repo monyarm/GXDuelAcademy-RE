@@ -20,13 +20,6 @@ u32 GetPileCard(s32 player, s32 zone, s32 index);
 /* the frame a card at a location is drawn with: its monster category, or a CARD_FRAME_ value */
 u16 GetCardFrame(s32 location);
 
-enum CardFrame
-{
-    CARD_FRAME_SPELL = 4,
-    CARD_FRAME_TRAP = 5,
-    CARD_FRAME_TOKEN = 7,
-};
-
 /* where card n of a player's hand is drawn: the player's own from the left, the opponent's from the right;
    `step` apart, or squeezed into `width` when there are more than 5 */
 #define DEFINE_HAND_POSITION(name, x0, y0, step0, width0, x1, y1, step1, width1) \

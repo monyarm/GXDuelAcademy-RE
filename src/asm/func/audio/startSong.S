@@ -37,7 +37,7 @@ StartSong:
     ldrb	r0, [r0, #0]
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r2, =SoundDriver_unk_381
+    ldr	r2, =SoundDriver_target_volume
     add	r1, r5, r2
     movs	r0, #0
     strb	r0, [r1, #0]
@@ -45,7 +45,7 @@ StartSong:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r3, =SoundDriver_unk_386
+    ldr	r3, =SoundDriver_fade_in_speed
     add	r0, r5, r3
     ldrb	r1, [r0, #0]
     cmp	r1, #0
@@ -54,7 +54,7 @@ StartSong:
     add	r0, r5, r1
     movs	r1, #16
     strb	r1, [r0, #0]
-    ldr	r2, =SoundDriver_unk_381
+    ldr	r2, =SoundDriver_target_volume
     add	r0, r5, r2
     strb	r1, [r0, #0]
     b	.L_skip_4
@@ -65,12 +65,12 @@ StartSong:
     lsl	r3, r3, #2
     add	r0, r5, r3
     strb	r1, [r0, #0]
-    ldr	r0, =SoundDriver_unk_381
+    ldr	r0, =SoundDriver_target_volume
     add	r1, r5, r0
     movs	r0, #16
     strb	r0, [r1, #0]
 .L_skip_4:
-    ldr	r2, =SoundDriver_unk_37E
+    ldr	r2, =SoundDriver_volume
     add	r1, r5, r2
     movs	r0, #0
     strb	r0, [r1, #0]

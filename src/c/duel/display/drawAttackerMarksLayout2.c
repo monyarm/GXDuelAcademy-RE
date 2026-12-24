@@ -1,45 +1,33 @@
 #include "global.h"
-#include "game/duel.h"
-u32 GetCardAtPlace(u16 place); /* a u8 in game/field.h */
-#include "game/gfx.h"
-#include "structs/DuelFieldState.h"
-#include "structs/DuelField.h"
-#include "structs/SysState.h"
+#include "game/field_marks.h"
 #include "structs/FieldView.h"
 
 extern const u8 sprites_field_hands_c[];
-u16 PlaceToCursor(u32 place);
 u32 GetPlacePositionLayout2(u16 cursor);
-u16 TestCardFlagAt(u32 location, u32 flag);
-void F_080E3DA8(void *dst, const void *tiles, u16 width, u16 height, u16 stride);
 
-/* draws a marker over the monsters of the duelist whose turn it is that can attack */
+/* marks each monster of the turn player that can attack; with the other end of the field on the screen, at its edge */
 void DrawAttackerMarksLayout2(void) {
     s32 i;
 
-    if (!(DuelFieldState.flags & 128)) {
-        F_080E3DA8((u8 *)&OBJ_VRAM + 0x1180,
-                   sprites_field_hands_c + (DUEL_FIELD->select.turn_player * 4 + 24) * 512, 2, 4, 16);
-        DuelFieldState.flags |= 128;
-    }
+    LOAD_ATTACKER_MARK(sprites_field_hands_c, 24, 4);
     for (i = 0; i <= 4; i++) {
-        u32 card = GetCardAtPlace((u8)PLAYER_ZONE(DUEL_FIELD->select.turn_player & 1, 0) | (u8)i << 8);
+        u32 location = GetCardAtPlace(ATTACKER_PLACE(i));
         u32 position;
         u16 x, y;
         s32 bounce;
 
-        if (card == LOCATION_NONE || !TestCardFlagAt(card, CARD_FLAG_CAN_ATTACK)) continue;
-        position = GetPlacePositionLayout2(
-            PlaceToCursor((u8)PLAYER_ZONE(DUEL_FIELD->select.turn_player & 1, 0) | (u8)i << 8));
-        x = position;
-        y = position >> 16;
+        if (location == LOCATION_NONE || !TestCardFlagAt(location, CARD_FLAG_CAN_ATTACK)) continue;
+        position = GetPlacePositionLayout2(PlaceToCursor(ATTACKER_PLACE(i)));
+        x = SCREEN_X(position);
+        y = SCREEN_Y(position);
         if (DUEL_FIELD->select.turn_player == 0) {
-            if (FieldView.view == 3) y = 135;
+            if (FieldView.view == FIELD_VIEW_UPPER) y = 135;
         } else {
-            if (FieldView.view == 1) y = 496;
+            if (FieldView.view == FIELD_VIEW_LOWER) y = 512 - 16;
         }
-        bounce = SysState.frame_count >> 2 & 3;
+        bounce = MARK_BOUNCE_STEP;
         if (bounce == 3) bounce = 1;
-        AddOamEntry((x - 7) | (y - 12 + bounce) << 16, 0x8080, 0x48C);
+        AddOamEntry((x - 7) | (y - MARK_HEIGHT + bounce) << 16, OBJ_16x32,
+                    OBJ_TILE(ATTACKER_MARK_TILE, 1, 0));
     }
 }

@@ -16,5 +16,5 @@ void F_080D1B98(u16 x, u16 y, u16 index) {
     }
     F_080E30D8((x + 4) | (y + 12) << 16, 128, tile >> 17 | 0x800);
     palette = index * 3 + 1;
-    AddOamEntry(x | y << 16, 192, palette << 12 >> 0 | 0x802);
+    AddOamEntry(x | y << 16, OBJ_64x64, palette << 12 >> 0 | 0x802);
 }

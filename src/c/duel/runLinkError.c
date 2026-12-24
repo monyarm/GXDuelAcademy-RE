@@ -4,7 +4,7 @@
 
 s32 QueueDuelCommandNoArgs(u16 command);
 u32 FadeOut(s32 speed);
-void F_080E6E10(void);
+void FadeOutMusic(void);
 void BgResetOffsets(void);
 void F_08029430(void);
 s32 F_08009D20(void);
@@ -21,7 +21,7 @@ s32 RunLinkError(void) {
         case 0:
             QueueDuelCommandNoArgs(0xE700);
             if (FadeOut(4)) {
-                F_080E6E10();
+                FadeOutMusic();
                 REG_DISPCNT = 0;
                 SysState.vblank_callback = NULL;
                 REG_IME = 0;

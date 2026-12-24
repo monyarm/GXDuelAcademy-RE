@@ -14,7 +14,7 @@ void F_080785C0(void) {
     for (player = 0; player < 2; player++) {
         u32 location = DUEL_FIELD->select.field[player][10];
         if (location == LOCATION_NONE) continue;
-        if (LOCATION_SLOT(location) - 100 <= 26u) continue; /* a Token */
+        if (IS_TOKEN_SLOT_U32(LOCATION_SLOT(location))) continue;
         if (TestCardFlagAt(location, CARD_FLAG_UNK_31)) continue;
         if (card_number_to_id[LOCATION_CARD(location).card] == CARD_FUSION_GATE) {
             TriggerCardEffectEventAtLocation(location | 0xC00000, 0);

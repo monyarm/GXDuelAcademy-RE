@@ -44,6 +44,7 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/AiState.h"
 #include "structs/AiSummon.h"
+#include "structs/AiWork.h"
 #include "structs/CardDetailScreen.h"
 #include "structs/CardPosition.h"
 #include "structs/CardTrade.h"

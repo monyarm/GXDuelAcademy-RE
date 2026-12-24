@@ -14,7 +14,7 @@ void F_080D7584(u16 pack);
 
 static inline void DrawRisingPack(void) {
     if (ShopState.unk_70_25) {
-        u32 y = ShopState.unk_70_27 + 48;
+        u32 y = ShopState.text_box_offset + 48;
 
         if (y > 80) y = 80;
         F_080D7620(ShopState.pack);
@@ -24,7 +24,7 @@ static inline void DrawRisingPack(void) {
 
 /* draws the sprites of the shop's step */
 void DrawShopStepSprites(void) {
-    if (ShopState.unk_77_5) F_080D7354(SaveData.duel_points);
+    if (ShopState.points_shown) F_080D7354(SaveData.duel_points);
     switch (ShopState.substep) {
         case 4:
         case 5:
@@ -44,7 +44,7 @@ void DrawShopStepSprites(void) {
             DrawPackFigures(ShopState.pack);
             break;
         case 1:
-            if (ShopState.unk_E2 == 9) DrawRisingPack();
+            if (ShopState.next_substep == 9) DrawRisingPack();
             break;
         case 9:
             F_080D7584(ShopState.pack);

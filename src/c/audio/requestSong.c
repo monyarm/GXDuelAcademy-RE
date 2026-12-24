@@ -4,7 +4,7 @@
 
 void RequestSong(u32 song, u32 a) {
     SoundDriver.requested_song = song;
-    SoundDriver.unk_386 = a;
+    SoundDriver.fade_in_speed = a;
     SoundDriver.unk_38B = 0;
     SoundDriver.unk_10 = 0;
     SoundDriver.unk_39C = 255;

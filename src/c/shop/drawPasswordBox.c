@@ -22,7 +22,7 @@ void DrawPasswordBox(u16 frame, u16 frames) {
     } else {
         rise = frame * 24 / frames;
     }
-    AddOamEntry(502 | (rise + 232) % 256 << 16, 0x40C0, 0x8498);
+    AddOamEntry(502 | (rise + 232) % 256 << 16, OBJ_64x32, OBJ_TILE(0x98, 1, 8));
     F_080E347C(53 | (rise + 232) % 256 << 16, 0x40C0, 0x8498, 0x1000);
     if (open) {
         F_080E347C(502 | 144 << 16, 0x4080, 0x8498, 0x2000);

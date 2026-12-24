@@ -17,9 +17,9 @@ void F_080D7620(u16 pack) {
     u32 first = pack_headers[pack].cards;
     u32 second = pack_headers[pack].unk_6;
 
-    AddOamEntry(SCREEN_POSITION(72, 84), 0x4000, 0x101C);
+    AddOamEntry(SCREEN_POSITION(72, 84), OBJ_16x8, OBJ_TILE(0x1C, 0, 1));
     DrawObjNumber(first, 102, 84, 2, 1, 1);
-    AddOamEntry(SCREEN_POSITION(111, 84), 0, 0x101E);
+    AddOamEntry(SCREEN_POSITION(111, 84), OBJ_8x8, OBJ_TILE(0x1E, 0, 1));
     DrawObjNumber(second, 154, 84, 5, 0, 1);
-    AddOamEntry(SCREEN_POSITION(154, 84), 0x4000, 0x101A);
+    AddOamEntry(SCREEN_POSITION(154, 84), OBJ_16x8, OBJ_TILE(0x1A, 0, 1));
 }

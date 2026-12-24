@@ -85,7 +85,7 @@ F_0809B488:
     orr	r0, r2
     strb	r0, [r4, #18]
     add	r0, r7, #0
-    bl	F_0809A98C
+    bl	DrawQuestionTitleBar
     ldr	r7, =DuelSettings
     movs	r0, #1
     mov	r8, r0

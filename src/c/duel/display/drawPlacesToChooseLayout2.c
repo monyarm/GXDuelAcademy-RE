@@ -1,35 +1,36 @@
 #include "global.h"
-#include "game/gfx.h"
-#include "structs/DuelFieldState.h"
-#include "structs/SysState.h"
+#include "game/field_marks.h"
 #include "structs/FieldView.h"
 
-u16 PlaceToCursor(u32 place);
+#define ARROW_TILE 0xC8
+#define DRAW_ARROW() \
+    AddOamEntry((x - 7) | (y - MARK_HEIGHT + bounce) << 16, OBJ_16x16, OBJ_TILE(ARROW_TILE, 1, 0))
+
 u32 GetPlacePositionLayout2(u16 cursor);
 
-/* draws the arrows over the places to choose from */
+/* draws an arrow over each of the places to choose from that are on the screen */
 void DrawPlacesToChooseLayout2(void) {
     s32 i;
 
-    for (i = 0; i < DuelFieldState.unk_62; i++) {
+    for (i = 0; i < DuelFieldState.place_count; i++) {
         u16 place = DuelFieldState.places[i];
         u32 position = GetPlacePositionLayout2(PlaceToCursor(place));
-        u16 x = position;
-        s32 y = position >> 16;
-        u16 bounce = SysState.frame_count >> 2 & 3;
+        u16 x = SCREEN_X(position);
+        s32 y = SCREEN_Y(position);
+        u16 bounce = MARK_BOUNCE_STEP;
 
         switch (FieldView.view) {
-            case 1:
-                if (place & 128) break;
-                AddOamEntry((x - 7) | (y - 12 + bounce) << 16, 64, 0x4C8);
+            case FIELD_VIEW_LOWER:
+                if (place & LOCATION_PLAYER_BIT) break;
+                DRAW_ARROW();
                 break;
-            case 2:
-                if ((u8)place == 133) break;
-                if ((place & 127) == 5) y += 32;
-                AddOamEntry((x - 7) | (y - 12 + bounce) << 16, 64, 0x4C8);
+            case FIELD_VIEW_MIDDLE:
+                if ((u8)place == PLAYER_ZONE(1, ZONE_SPELL_TRAP)) break;
+                if ((place & 0x7F) == ZONE_SPELL_TRAP) y += 32;
+                DRAW_ARROW();
                 break;
-            case 3:
-                if (place & 128) AddOamEntry((x - 7) | (y - 12 + bounce) << 16, 64, 0x4C8);
+            case FIELD_VIEW_UPPER:
+                if (place & LOCATION_PLAYER_BIT) DRAW_ARROW();
                 break;
         }
     }

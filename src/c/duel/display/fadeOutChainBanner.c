@@ -13,7 +13,7 @@ s32 FadeOutChainBanner(void) {
         DuelState.unk_428_6 = ChainBanner.level;
         done = 0;
     } else {
-        DuelFieldState.flags &= ~0x40;
+        DuelFieldState.flags &= ~FIELD_COVERED;
         done = 1;
     }
     return done;

@@ -5,7 +5,7 @@
 
 /* the location of the card at a place of a player's zone; -1 when no card is there */
 s32 GetCardLocationAtSlot(s32 player, u32 zone, s32 index) {
-    u16 place = (player & 1) << 7 | (zone & 127);
+    u16 place = LOCATION(player, zone);
     s32 i, j;
 
     switch (zone) {
@@ -27,7 +27,7 @@ s32 GetCardLocationAtSlot(s32 player, u32 zone, s32 index) {
     for (i = 0; i <= 1; i++) {
         for (j = 0; j < Duelist[i].slots_used; j++) {
             if (Duelist[i].cards[j].zone == place && Duelist[i].cards[j].zone_index == index)
-                return (i & 1) << 7 | (j & 127);
+                return LOCATION(i, j);
         }
     }
     return -1;

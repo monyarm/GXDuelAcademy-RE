@@ -188,7 +188,7 @@ F_08022868:
     movs	r0, #231
     lsl	r0, r0, #8
     bl	QueueDuelCommandNoArgs
-    bl	F_080E6E10
+    bl	FadeOutMusic
     ldr	r1, =Duelist
     ldr	r2, =0x00005630
     add	r1, r1, r2

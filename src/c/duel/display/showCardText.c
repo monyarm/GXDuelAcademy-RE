@@ -16,13 +16,13 @@ s32 ShowCardText(u8 location) {
         DuelFieldState.unk_0_17 = 0;
         DuelFieldState.step = 0;
         REG_DISPCNT &= ~(DISPCNT_WIN0 | DISPCNT_WIN1);
-        DuelFieldState.flags &= ~64;
+        DuelFieldState.flags &= ~FIELD_COVERED;
         ClearScreenFade();
         return 1;
     }
     switch (DuelFieldState.step) {
         case 0:
-            DuelFieldState.flags |= 64;
+            DuelFieldState.flags |= FIELD_COVERED;
             REG_WIN0H = 240;
             REG_WIN0V = 0x90A0;
             REG_WIN1H = 0x10E8;
@@ -84,7 +84,7 @@ s32 ShowCardText(u8 location) {
             DuelFieldState.step++;
             return 0;
         case 8:
-            DuelFieldState.flags &= ~64;
+            DuelFieldState.flags &= ~FIELD_COVERED;
             DuelFieldState.step++;
             return 0;
         default:

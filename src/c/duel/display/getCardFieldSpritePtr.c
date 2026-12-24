@@ -10,6 +10,7 @@ extern const u8 *token_pointer_table[];
 const u8 *GetCardFieldSpritePtr(const struct CardListEntry *entry) {
     u32 location = entry->location;
 
-    if (LOCATION_SLOT(location) - 100 <= 26u) return token_pointer_table[LOCATION_CARD(location).card] + 128;
+    if (IS_TOKEN_SLOT_U32(LOCATION_SLOT(location)))
+        return token_pointer_table[LOCATION_CARD(location).card] + 128;
     return card_bitmaps[entry->card];
 }

@@ -51,7 +51,7 @@ DrawCoinCall:
     orr	r0, r5
     strb	r0, [r4, #18]
     add	r0, r3, #0
-    bl	F_0809A98C
+    bl	DrawQuestionTitleBar
     ldr	r1, =DuelSettings
     movs	r0, #1
     ldrb	r2, [r1, #2]

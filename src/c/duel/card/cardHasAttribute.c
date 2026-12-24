@@ -8,7 +8,7 @@
 /* Elemental Mistress Doriado has the four elements besides her own attribute */
 s32 CardHasAttribute(s32 location, s32 attribute) {
     if (location != LOCATION_NONE) {
-        if (LOCATION_SLOT(location) - 100 > 26u &&
+        if (!IS_TOKEN_SLOT_U32(LOCATION_SLOT(location)) &&
             card_number_to_id[LOCATION_CARD(location).card] == CARD_ELEMENTAL_MISTRESS_DORIADO) {
             switch (attribute) {
                 case ATTR_WATER:

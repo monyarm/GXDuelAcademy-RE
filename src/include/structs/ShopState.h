@@ -3,26 +3,26 @@
 
 struct ShopState
 {
-    u32 unk_0;
-    u16 unk_4;
-    u16 basket[49]; /* copies of each pack in the basket */
-    u32 unk_68;
-    u32 unk_6C;
-    u8 unk_70_0:1; /* only one pack is on sale */
-    u8 pack:6;     /* the one shown */
+    u32 basket_price;
+    u16 basket_count;  /* packs, at most 99 */
+    u16 basket[49];    /* copies of each pack in the basket */
+    u32 packs_on_sale; /* a bit per pack, 32 to 63 in the second */
+    u32 packs_on_sale_2;
+    u8 single_pack:1;
+    u8 pack:6; /* the one shown */
     u32 unk_70_7:6;
     u16 yes_no_choice:4 __attribute__((packed)); /* 0 yes, 1 no */
     u8 pack_place:2;                             /* its place on the wheel of four */
     u32 pack_names_width:6;                      /* tiles the widest pack name needs, and 2 */
     u8 unk_70_25:2;
-    u16 unk_70_27:10 __attribute__((packed));
-    u16 unk_74_5:10;
+    u16 text_box_offset:10 __attribute__((packed)); /* lines the box is below its place */
+    u16 pack_opened:10; /* share of the shown pack's cards the player has, in 0.1% */
     u16 unk_74_15:1;
     u8 slide:2; /* 0 out, 1 moving in, 2 in, 3 moving out (F_080D8898) */
     u16 slide_position:8 __attribute__((packed));
     u8 unk_77_2:2;
-    u8 unk_77_4:1;
-    u8 unk_77_5:1;
+    u8 text_box_moving:1;
+    u8 points_shown:1;
     u8 unk_77_6:2;
     u8 unk_78;
     u8 unk_79;
@@ -33,19 +33,19 @@ struct ShopState
     u8 unk_C4_1:7;
     u8 unk_C5[0x13];
     u8 sadie:1; /* on Saturdays Sadie is behind the counter, not Dorothy */
-    u8 unk_D8_1:4;
-    u8 unk_D8_5:1;
-    u8 unk_D8_6:1;
+    u8 expression:4;
+    u8 blinking:1;
+    u8 speaking:1;
     u8 unk_D8_7:1;
     u8 unk_D9[1];
-    u16 unk_DA;
-    u8 unk_DC;
-    u8 unk_DD;
+    u16 blink_timer;
+    u8 eye_frame;
+    u8 mouth_frame;
     u8 substep;
     u8 step;
-    u8 unk_E0;
-    u8 unk_E1;
-    u8 unk_E2;
+    u8 text_box_step;
+    u8 next_step; /* after the current one is left */
+    u8 next_substep;
     u8 unk_E3[1];
     u8 unk_E4_0:1;
     u8 unk_E4_1:2;

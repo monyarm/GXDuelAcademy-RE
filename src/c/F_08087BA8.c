@@ -15,7 +15,7 @@ extern CardListParamsT CardListParams_ asm("CardListParams");
 
 s32 F_08088850(void);
 s32 F_08088AB4(void);
-s32 F_08089524(void);
+s32 ConfirmListChoice(void);
 
 u16 F_08087BA8(void) {
     s32 type = CardListParams_.type;
@@ -30,7 +30,7 @@ u16 F_08087BA8(void) {
             v = F_08088AB4();
             break;
         default:
-            v = F_08089524();
+            v = ConfirmListChoice();
             break;
     }
     return (u16)v;

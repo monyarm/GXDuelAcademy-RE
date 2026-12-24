@@ -1,6 +1,6 @@
-.file "_F_08083BA8.S"
+.file "showExodiaHand.S"
 .thumb
-F_08083BA8:
+ShowExodiaHand:
     push	{r4, r5, r6, r7, lr}
     sub	sp, #8
     ldr	r1, =SpecialWinScreen

@@ -101,7 +101,7 @@ F_0809AFB0:
     orr	r0, r2
     strb	r0, [r4, #18]
     mov	r0, sl
-    bl	F_0809A98C
+    bl	DrawQuestionTitleBar
     ldr	r7, =DuelSettings
     ldrb	r3, [r7, #0]
     cmp	r3, #2

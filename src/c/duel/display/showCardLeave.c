@@ -13,8 +13,7 @@ extern const struct FieldPosition field_positions_0[2][15];
 extern const void *const sprites_field_cards_a_tiles_table[];
 extern const struct SpriteLayout *const sprites_field_cards_a_layouts_table[];
 
-#define CARD_FRAME_TOKEN 7
-#define OBJECT           (&DuelFieldState.screen_object)
+#define OBJECT (&DuelFieldState.screen_object)
 
 /* a card leaves its place of the field, for duel screens 1 and 2; returns 1 at the end */
 s32 ShowCardLeave(u8 screen) {

@@ -4,14 +4,14 @@
 #include "structs/SysState.h"
 u16 FadeOut(u32 speed);
 void F_080E84C0(void);
-void F_080E6E10(void);
+void FadeOutMusic(void);
 
 /* fades out and picks the next step by what was chosen */
 u32 F_080E9230(void) {
     u16 done = FadeOut(SAVE_ANIMATION_SPEED + 1);
 
     F_080E84C0();
-    F_080E6E10();
+    FadeOutMusic();
     if (done == 1) {
         REG_DISPCNT &= 0xF0FF;
         switch (TITLE_SCREEN->choice) {

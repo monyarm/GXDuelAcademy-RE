@@ -63,7 +63,7 @@ F_0809B6B4:
     orr	r0, r6
     strb	r0, [r4, #18]
     mov	r0, ip
-    bl	F_0809A98C
+    bl	DrawQuestionTitleBar
     ldr	r1, =DuelSettings
     movs	r0, #1
     ldrb	r2, [r1, #2]

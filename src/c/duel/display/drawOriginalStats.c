@@ -17,10 +17,10 @@ void DrawOriginalStats(u8 location) {
     s32 atk, def;
     s32 dimmed = 0;
 
-    if ((u8)(LOCATION_SLOT(location) - 100) <= 26)
+    if (IS_TOKEN_SLOT(LOCATION_SLOT(location)))
         atk = token_records_lookup[LOCATION_CARD(location).card - 1].atk;
     else atk = CARD_STATS_ATK(card_stats[card]) * 10;
-    if ((u8)(LOCATION_SLOT(location) - 100) <= 26)
+    if (IS_TOKEN_SLOT(LOCATION_SLOT(location)))
         def = token_records_lookup[LOCATION_CARD(location).card - 1].def;
     else def = CARD_STATS_DEF(card_stats[card]) * 10;
     InitTextCanvas8bpp(14, 2);

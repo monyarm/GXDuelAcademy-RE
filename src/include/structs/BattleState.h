@@ -6,7 +6,9 @@ struct BattleSide
 {
     s32 damage; /* to the player */
     u8 unk_4[8];
-    u8 unk_C[0xC];
+    s32 values[2]; /* only of the second: what the battle compares, by player */
+    u16 unk_14;
+    u8 unk_16[2];
 };
 
 /* the attack being carried out (the battle steps _F_08062E78, _F_08067E60, ... run) */

@@ -14,16 +14,21 @@ static inline u16 OtherPlayer(u16 player) {
 #define LOCATION_PLAYER(location) (((location) & LOCATION_PLAYER_BIT) >> 7)
 #define LOCATION_SLOT(location)   ((location) & 0x7F)
 #define LOCATION_CARD(location)   (Duelist[LOCATION_PLAYER(location)].cards[LOCATION_SLOT(location)])
+#define LOCATION(player, slot)    (((player) & 1) << 7 | (slot) & 0x7F)
 /* a DuelCard.zone value: the player in bit 7, enum Zone below */
 #define PLAYER_ZONE(player, zone) (((player) << 7) & 0x80 | (zone))
 /* the same for a location held in a u8, where the code shifts bit 7 down without masking it */
 #define LOCATION_U8_PLAYER(location) ((location) >> 7)
 #define LOCATION_U8_CARD(location)   (Duelist[LOCATION_U8_PLAYER(location)].cards[LOCATION_SLOT(location)])
 
-/* players as a bit mask (bit = player): FindCardInZones and friends */
 /* slots 100..126 of Duelist.cards hold Tokens: their card field counts from 1 into token_records */
-#define IS_TOKEN_SLOT(slot) ((slot) >= 100 && (slot) <= 126)
+#define TOKEN_SLOT_FIRST    100
+#define TOKEN_SLOT_COUNT    27
+#define IS_TOKEN_SLOT(slot) ((slot) >= TOKEN_SLOT_FIRST && (slot) < TOKEN_SLOT_FIRST + TOKEN_SLOT_COUNT)
+/* the same where the code does not narrow the slot to its type before the test */
+#define IS_TOKEN_SLOT_U32(slot) ((slot) - TOKEN_SLOT_FIRST <= TOKEN_SLOT_COUNT - 1u)
 
+/* players as a bit mask (bit = player): FindCardInZones and friends */
 #define PLAYER_MASK(player) MASK_BIT(player)
 #define PLAYER_MASK_BOTH    3
 
@@ -48,6 +53,14 @@ enum CardMoveFlag
 
 /* the top bit of the same flags: the player who moves the card */
 #define CARD_MOVE_BY(player) ((player) << 15)
+
+/* the frame a card is drawn with (GetCardFrame): a monster's is its category */
+enum CardFrame
+{
+    CARD_FRAME_SPELL = 4,
+    CARD_FRAME_TRAP = 5,
+    CARD_FRAME_TOKEN = 7,
+};
 
 /* the zones of a duelist's field and piles (DuelCard.zone); the field zones are slot ranges
    of TargetSelect: monsters 0..4, Spell/Trap 5..9, field 10 */

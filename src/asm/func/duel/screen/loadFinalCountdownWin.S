@@ -8,7 +8,7 @@ LoadFinalCountdownWin:
     lsl	r1, r1, #7
     add	r0, r4, #0
     bl	FastClearMemory
-    bl	F_080E2584
+    bl	SetScreenWhite
     movs	r1, #128
     lsl	r1, r1, #19
     movs	r0, #0

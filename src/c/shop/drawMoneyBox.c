@@ -15,17 +15,17 @@ void DrawMoneyBox(u16 shown) {
     frame = (SysState.vblank_count >> 4) % 3u;
     switch (ShopState.slide) {
         case 0:
-            AddOamEntry(SCREEN_POSITION(x + 8, 139), 0, (frame + 184) | 0x1000);
+            AddOamEntry(SCREEN_POSITION(x + 8, 139), OBJ_8x8, (frame + 184) | 0x1000);
             break;
         case 2:
             F_080E347C(SCREEN_POSITION(x + 11, 139), 0, (frame + 184) | 0x1000);
             break;
     }
-    AddOamEntry(x | y << 16, 0x40C0, 128);
+    AddOamEntry(x | y << 16, OBJ_64x32, 128);
     x += 64;
     if (x > 239) return;
-    AddOamEntry(x | y << 16, 0x8080, 136);
+    AddOamEntry(x | y << 16, OBJ_16x32, 136);
     x += 16;
     if (x > 239) return;
-    AddOamEntry(x | y << 16, 0x40C0, 138);
+    AddOamEntry(x | y << 16, OBJ_64x32, 138);
 }

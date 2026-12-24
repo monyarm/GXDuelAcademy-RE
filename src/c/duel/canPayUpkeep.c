@@ -30,7 +30,7 @@ s32 CanPayUpkeep(u32 player, u32 location) {
             for (i = 0; i < 10; i++) {
                 u8 at = DUEL_FIELD->select.field[player][i];
 
-                if (at != LOCATION_NONE && (u32)(LOCATION_SLOT(at) - 100) > 26)
+                if (at != LOCATION_NONE && !IS_TOKEN_SLOT_U32(LOCATION_SLOT(at)))
                     counters += LOCATION_U8_CARD(at).spell_counters;
             }
             DebugPrintf(str_d_duelmagic_c_3, counters);

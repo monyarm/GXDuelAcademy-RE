@@ -3,6 +3,16 @@
 
 #include "structs/ObjAnime.h"
 
+/* DuelFieldState.flags */
+enum DuelFieldFlag
+{
+    FIELD_CHANGING_LAYOUT = 0x1,
+    FIELD_MARKS_HIDDEN = 0x20, /* neither the cursor nor the marks over the attackers are drawn */
+    FIELD_COVERED = 0x40,      /* by a card's text, the cards of a battle or a chain's banner */
+    FIELD_ATTACKER_MARK_LOADED = 0x80,
+    FIELD_CURSOR_SHOWN = 0x100,
+};
+
 struct DuelFieldState
 {
     u8 unk_0_0:1;
@@ -53,7 +63,7 @@ struct DuelFieldState
     struct ObjAnime screen_object; /* of the current duel screen state */
     u8 unk_60;
     u8 unk_61;
-    u8 unk_62;
+    u8 place_count;
     u8 unk_63[1];
     u16 places[16];
     u8 unk_84[0xC];

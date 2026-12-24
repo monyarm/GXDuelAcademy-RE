@@ -11,7 +11,8 @@ u16 NextOpenPack(u16 pack, u16 back) {
     if (back) {
         for (i = 1; i < PACK_COUNT; i++) {
             next = (pack + PACK_COUNT - i) % PACK_COUNT;
-            if (next > 31 ? (ShopState.unk_6C >> (next - 32)) & 1 : (ShopState.unk_68 >> next) & 1) {
+            if (next > 31 ? (ShopState.packs_on_sale_2 >> (next - 32)) & 1
+                          : (ShopState.packs_on_sale >> next) & 1) {
                 result = next;
                 break;
             }
@@ -19,7 +20,8 @@ u16 NextOpenPack(u16 pack, u16 back) {
     } else {
         for (i = 1; i < PACK_COUNT; i++) {
             next = (pack + i) % PACK_COUNT;
-            if (next > 31 ? (ShopState.unk_6C >> (next - 32)) & 1 : (ShopState.unk_68 >> next) & 1) {
+            if (next > 31 ? (ShopState.packs_on_sale_2 >> (next - 32)) & 1
+                          : (ShopState.packs_on_sale >> next) & 1) {
                 result = next;
                 break;
             }

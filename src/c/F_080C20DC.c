@@ -11,7 +11,7 @@ void F_080C20DC(u16 row) {
     for (i = 0; i < (row + 1) * 6; i++) {
         s32 column = i % 3;
 
-        AddOamEntry((column * 32 + 134) | y << 16, 0x4040, (u16)(tile + 0x200));
+        AddOamEntry((column * 32 + 134) | y << 16, OBJ_32x8, (u16)(tile + 0x200));
         tile += 4;
         tile = (u32)tile % 192;
         if (column == 2) y += 8;

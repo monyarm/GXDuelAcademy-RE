@@ -14,7 +14,7 @@ s32 F_0806DFE8(s32 set) {
         u8 location = DUEL_FIELD->select.field[set][i];
 
         if (location == 255) continue;
-        if ((u32)(LOCATION_SLOT(location) - 100) <= 26) continue;
+        if (IS_TOKEN_SLOT_U32(LOCATION_SLOT(location))) continue;
         if (!LOCATION_U8_CARD(location).face_up) continue;
         switch (card_number_to_id[LOCATION_U8_CARD(location).card]) {
             case CARD_ORD_4377:

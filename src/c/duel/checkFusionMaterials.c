@@ -11,7 +11,7 @@ u16 CheckRitualTributes(u32 location, u8 *list, s32 count, u16 a3);
 s32 CheckFusionMaterials(u32 player, u8 location, u8 *list, s32 count, u16 a4, u16 a5) {
     s32 record = F_08059E90(LOCATION_CARD(location).card);
 
-    if ((u8)(LOCATION_SLOT(location) - 100) <= 26 || record < 0) return 5;
+    if (IS_TOKEN_SLOT(LOCATION_SLOT(location)) || record < 0) return 5;
     if (CountEmptyFieldSlots(player) == 0) {
         s32 frees = 0;
         s32 i;

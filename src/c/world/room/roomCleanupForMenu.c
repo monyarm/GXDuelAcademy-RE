@@ -7,7 +7,7 @@ u16 F_080019CC(u16 layer);
 void F_08001990(u16 layer);
 void BgResetOffsets(void);
 u16 GetPlayingSong(void);
-void F_080E6E10(void);
+void FadeOutMusic(void);
 
 /* puts the room away for another screen; music: its song too */
 void RoomCleanupForMenu(u16 music) {
@@ -29,6 +29,6 @@ void RoomCleanupForMenu(u16 music) {
     RoomState.unk_155_3 = 0;
     if (music == 1) {
         RoomState.unk_144 = GetPlayingSong();
-        F_080E6E10();
+        FadeOutMusic();
     }
 }

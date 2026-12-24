@@ -10,7 +10,7 @@ F_08025CA8:
     and	r0, r2
     cmp	r0, #0
     bne	.L_skip
-    bl	F_080E6E10
+    bl	FadeOutMusic
 .L_skip:
     ldr	r0, =DuelState
     movs	r3, #135

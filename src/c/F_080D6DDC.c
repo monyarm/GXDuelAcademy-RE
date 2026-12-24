@@ -1,14 +1,12 @@
 #include "global.h"
+#include "game/gfx.h"
 
-s32 AddOamEntry(s32, s32, s32);     /* extern */
-s32 F_080E347C(s32, s32, s32, s32); /* extern */
+void F_080E347C(u32 position, u16 shape, u16 tile, u16 flip);
 
-void F_080D6DDC(s32 arg0) {
-    s32 temp_r4;
-
-    temp_r4 = arg0 << 0x10;
-    AddOamEntry(temp_r4, 0x4040, 0x8040);
-    AddOamEntry(0x20 | temp_r4, 0x4040, 0x8041);
-    AddOamEntry(0x40 | temp_r4, 0x4040, 0x8041);
-    F_080E347C(temp_r4 | 0x60, 0x4000, 0x8040, 0x1000);
+/* draws a frame's edge 112 pixels wide in a line */
+void F_080D6DDC(s32 y) {
+    AddOamEntry(0 | y << 16, OBJ_32x8, OBJ_TILE(0x40, 0, 8));
+    AddOamEntry(32 | y << 16, OBJ_32x8, OBJ_TILE(0x41, 0, 8));
+    AddOamEntry(64 | y << 16, OBJ_32x8, OBJ_TILE(0x41, 0, 8));
+    F_080E347C(96 | y << 16, OBJ_16x8, OBJ_TILE(0x40, 0, 8), OBJ_ATTR1_HFLIP);
 }

@@ -19,7 +19,7 @@ F_080EEEB4:
     movs	r0, #1
     neg	r0, r0
     strh	r0, [r1, #0]
-    ldr	r1, =SoundDriver_unk_37E
+    ldr	r1, =SoundDriver_volume
     add	r0, r4, r1
     strb	r3, [r0, #0]
     ldr	r3, =0x0000037F

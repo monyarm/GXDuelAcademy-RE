@@ -15,8 +15,7 @@ extern const struct FieldPosition field_positions_3[2][15];
 extern const void *const sprites_field_cards_b_tiles_table[];
 extern const struct SpriteLayout *const sprites_field_cards_b_layouts_table[];
 
-#define CARD_FRAME_TOKEN 7
-#define OBJECT           (&DuelFieldState.screen_object)
+#define OBJECT (&DuelFieldState.screen_object)
 
 /* a card is put down on its place of the field seen from the side; returns 1 at the end */
 s32 ShowCardPutDownLayout0(void) {

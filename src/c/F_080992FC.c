@@ -1,7 +1,8 @@
 #include "global.h"
+#include "game/gfx.h"
 
 void F_080992FC(void) {
-    AddOamEntry(2097192, 140 << 4, 128 << 2);
-    AddOamEntry(2097256, 35008, 129 << 2);
-    F_080E347C(2097288, 140 << 4, 128 << 2, 128 << 5);
+    AddOamEntry(SCREEN_POSITION(40, 32), OBJ_64x64 | OBJ_ATTR0_WINDOW, 512);
+    AddOamEntry(SCREEN_POSITION(104, 32), OBJ_32x64 | OBJ_ATTR0_WINDOW, 516);
+    F_080E347C(2097288, OBJ_64x64 | OBJ_ATTR0_WINDOW, 128 << 2, 128 << 5);
 }

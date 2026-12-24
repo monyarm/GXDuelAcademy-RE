@@ -12,17 +12,17 @@ void F_08003004(u16 card) {
     u32 subtype = CARD_STATS_SUBTYPE(card_stats[card]);
     s32 i;
 
-    AddOamEntry(0x60056, 64, 0x73E2);
+    AddOamEntry(SCREEN_POSITION(86, 6), OBJ_16x16, OBJ_TILE(0x3E2, 0, 7));
     switch (race) {
         case TYPE_DRAGON ... TYPE_REPTILE:
             for (i = 0; i < level; i++) {
-                if (level <= 9u) AddOamEntry((92 - i * 8) | 22 << 16, 0, 1);
-                else AddOamEntry((i * 80 / level + 20) | 22 << 16, 0, 1);
+                if (level <= 9u) AddOamEntry((92 - i * 8) | 22 << 16, OBJ_8x8, 1);
+                else AddOamEntry((i * 80 / level + 20) | 22 << 16, OBJ_8x8, 1);
             }
             break;
         case TYPE_SPELL:
         case TYPE_TRAP:
-            if (subtype != 0) AddOamEntry(0x150058, 0, 0x83E6);
+            if (subtype != 0) AddOamEntry(SCREEN_POSITION(88, 21), OBJ_8x8, OBJ_TILE(0x3E6, 0, 8));
             break;
     }
 }

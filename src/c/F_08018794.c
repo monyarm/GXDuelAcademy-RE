@@ -12,7 +12,7 @@ s32 F_08018794(s32 location) {
     if (IsOncePerTurnEffectMonster(location)) {
         QueueActionParams(PLAYER_ACTION(LOCATION_CARD(location).zone & 128, ACTION_SET_CARD_FLAG),
                           (u16)location, CARD_FLAG_ONCE_PER_TURN_EFFECT);
-        if (!((u32)(LOCATION_SLOT(location) - 100) <= 26))
+        if (!(IS_TOKEN_SLOT_U32(LOCATION_SLOT(location))))
             switch (card_number_to_id[LOCATION_CARD(location).card]) {
                 case CARD_BAZOO_THE_SOUL_EATER:
                     QueueActionParams(PLAYER_ACTION(LOCATION_CARD(location).zone & 128, 83), (u16)location,

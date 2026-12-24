@@ -2,13 +2,13 @@
 #include "structs/SpecialWin.h"
 #include "structs/SysState.h"
 
-u16 F_08083A38(void);
+u16 StartExodiaWin(void);
 u16 OpenExodiaPicture(void);
-u16 F_08083BA8(void);
-u16 F_08083DF0(void);
+u16 ShowExodiaHand(void);
+u16 ShowExodiaAttack(void);
 s32 FadeInFromWhite(s32 speed);
 void BgResetOffsets(void);
-void F_080E6E10(void);
+void FadeOutMusic(void);
 
 #define NEXT_PICTURE()                \
     do {                              \
@@ -21,7 +21,7 @@ s32 RunExodiaWin(void) {
     if (!(SysState.keys_pressed & KEY_B)) {
         switch (SpecialWinScreen.step) {
             case 0:
-                if (F_08083A38()) NEXT_PICTURE();
+                if (StartExodiaWin()) NEXT_PICTURE();
                 return 0;
             case 1:
                 if (OpenExodiaPicture()) {
@@ -30,10 +30,10 @@ s32 RunExodiaWin(void) {
                 }
                 return 0;
             case 2:
-                if (F_08083BA8()) NEXT_PICTURE();
+                if (ShowExodiaHand()) NEXT_PICTURE();
                 return 0;
             case 3:
-                if (F_08083DF0()) NEXT_PICTURE();
+                if (ShowExodiaAttack()) NEXT_PICTURE();
                 return 0;
             case 4:
                 REG_DISPCNT = DISPCNT_WIN0;
@@ -45,6 +45,6 @@ s32 RunExodiaWin(void) {
                 return 0;
         }
     }
-    F_080E6E10();
+    FadeOutMusic();
     return 1;
 }

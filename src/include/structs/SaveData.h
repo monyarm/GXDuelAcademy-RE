@@ -96,13 +96,13 @@ struct SaveDay
     u16 day;
     u8 period:2; /* enum Period; 3 for none */
     u8 character:5;
-    u16 unk_2_7:5 __attribute__((packed));
+    u16 room:5 __attribute__((packed)); /* enum Room (its first 32), 0: where the player is */
     u8 unk_3_4:3;
     u8 unk_3_7:1;
     u8 kind:4; /* 3: with the character's name (F_080BE89C) */
     u16 unk_4_4:12;
     u16 unk_6_0:1;
-    u16 unk_6_1:15;
+    u16 script:15; /* the event */
 };
 
 /* The save data, at the EWRAM base: F_080E1B9C reads it from SRAM at boot, the game plays in

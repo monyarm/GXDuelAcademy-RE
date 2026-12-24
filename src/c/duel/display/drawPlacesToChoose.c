@@ -1,24 +1,22 @@
 #include "global.h"
-#include "game/gfx.h"
-#include "structs/DuelFieldState.h"
-#include "structs/SysState.h"
+#include "game/field_marks.h"
 
-u16 PlaceToCursor(u32 place);
+#define ARROW_TILE 0xC8
+
 u32 GetFieldCursorPosition(u16 cursor);
 
-/* draws an arrow that bobs up and down over each of the places to choose from */
+/* draws an arrow over each of the places to choose from */
 void DrawPlacesToChoose(void) {
     s32 i;
 
-    for (i = 0; i < DuelFieldState.unk_62; i++) {
+    for (i = 0; i < DuelFieldState.place_count; i++) {
         u32 position = GetFieldCursorPosition(PlaceToCursor(DuelFieldState.places[i]));
-        u32 x = (u16)position;
-        u16 y = position >> 16;
-        s32 bounce = SysState.frame_count >> 2;
+        u32 x = SCREEN_X(position);
+        u16 y = SCREEN_Y(position);
+        s32 rise = MARK_BOUNCE_STEP;
 
-        bounce &= 3;
         x -= 4;
-        bounce -= 12;
-        AddOamEntry(x | (y + bounce) << 16, 64, 200);
+        rise -= MARK_HEIGHT;
+        AddOamEntry(x | (y + rise) << 16, OBJ_16x16, ARROW_TILE);
     }
 }

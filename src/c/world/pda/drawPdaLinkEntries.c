@@ -31,9 +31,9 @@ u16 DrawPdaLinkEntries(void) {
             }
             Draw24x24Picture(x, y, (u16)(i * 3) + 920, 9);
             if (ready && i == PdaScreen.unk_0_10) {
-                AddOamEntry(x - 1 | (y - 1) << 16, 128, 0xE394);
-                AddOamEntry(x | y << 16, 128, 0xF390);
-            } else AddOamEntry(x | y << 16, 128, 0xF38C);
+                AddOamEntry(x - 1 | (y - 1) << 16, OBJ_32x32, OBJ_TILE(0x394, 0, 14));
+                AddOamEntry(x | y << 16, OBJ_32x32, OBJ_TILE(0x390, 0, 15));
+            } else AddOamEntry(x | y << 16, OBJ_32x32, OBJ_TILE(0x38C, 0, 15));
         }
     }
     return ready;

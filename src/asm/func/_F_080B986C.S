@@ -15,7 +15,7 @@ F_080B986C:
     ldr	r3, =0x00000A06
     add	r0, r3, #0
     strh	r0, [r1, #0]
-    bl	F_080B87C0
+    bl	DrawDeckListTabs
     movs	r4, #128
     lsl	r4, r4, #1
     add	r5, r5, r4

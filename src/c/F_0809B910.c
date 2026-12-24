@@ -7,7 +7,7 @@
 
 extern const u16 ui_duel_number_glyphs_pal_token[];
 void PulsePalette(u16 *dst, const u16 *src, u8 count, u32 pulse);
-void F_0809A98C(s32 x);
+void DrawQuestionTitleBar(s32 x);
 
 void F_0809B910(void) {
     s32 x = 0;
@@ -26,5 +26,5 @@ void F_0809B910(void) {
 
         object->palette = palette;
     }
-    F_0809A98C(x - 64);
+    DrawQuestionTitleBar(x - 64);
 }

@@ -34,5 +34,5 @@ void DrawPointingHand(u8 kind, u8 player, u8 zone, u8 index, u16 frame) {
         x -= 24;
         y -= 24;
     }
-    if (!(FieldView.moving)) AddOamEntry(x | y << 16, 128, 142);
+    if (!(FieldView.moving)) AddOamEntry(x | y << 16, OBJ_32x32, 142);
 }

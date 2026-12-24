@@ -19,7 +19,7 @@ s32 F_080C2624(void) {
         PdaScreen.unk_12 += 6;
         x = (640 - PdaScreen.unk_12) % 256;
         if (x > 128) x += 256;
-        AddOamEntry(x | 72 << 16, 0x4080, 0xA74C);
+        AddOamEntry(x | 72 << 16, OBJ_32x16, OBJ_TILE(0x34C, 1, 10));
         return 0;
     }
 }

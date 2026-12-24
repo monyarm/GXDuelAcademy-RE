@@ -143,7 +143,7 @@ RoomMenuInputHandler:
     b	.L_skip_3
     .ltorg
 .L_skip_4:
-    bl	F_080E6E10
+    bl	FadeOutMusic
     ldr	r1, =SaveData
     ldr	r0, =0x0000384D
     add	r2, r1, r0

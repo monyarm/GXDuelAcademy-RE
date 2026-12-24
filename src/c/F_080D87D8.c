@@ -17,8 +17,8 @@ s32 F_080D87D8(void) {
         F_080D7190(1);
     }
     if (SysState.keys_pressed & KEY_A) {
-        if (ShopState.yes_no_choice == 0) ShopState.unk_E1 = 8;
-        else ShopState.unk_E1 = 0;
+        if (ShopState.yes_no_choice == 0) ShopState.next_step = 8;
+        else ShopState.next_step = 0;
         PlaySfx(1);
         return 1;
     }

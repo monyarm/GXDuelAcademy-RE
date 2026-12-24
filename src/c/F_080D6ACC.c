@@ -8,8 +8,11 @@ void F_080D6ACC(void) {
 
     for (i = 0; i <= PASSWORD_SCREEN->last; i++) {
         if (i == PASSWORD_SCREEN->cursor)
-            AddOamEntry((i * 12 + 128) | 71 << 16, 64, (PASSWORD_SCREEN->digits[i] * 2 + 128) | 0x7400);
-        else AddOamEntry((i * 12 + 128) | 71 << 16, 64, (PASSWORD_SCREEN->digits[i] * 2 + 128) | 0x6400);
+            AddOamEntry((i * 12 + 128) | 71 << 16, OBJ_16x16,
+                        (PASSWORD_SCREEN->digits[i] * 2 + 128) | 0x7400);
+        else
+            AddOamEntry((i * 12 + 128) | 71 << 16, OBJ_16x16,
+                        (PASSWORD_SCREEN->digits[i] * 2 + 128) | 0x6400);
     }
-    for (; i <= 7; i++) AddOamEntry((i * 12 + 128) | 71 << 16, 64, 0x5480);
+    for (; i <= 7; i++) AddOamEntry((i * 12 + 128) | 71 << 16, OBJ_16x16, OBJ_TILE(0x80, 1, 5));
 }

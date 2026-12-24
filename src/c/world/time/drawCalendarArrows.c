@@ -10,17 +10,17 @@ void F_080E347C(u32 position, u16 shape, u16 tile, u16 flip);
 void DrawCalendarArrows(void) {
     if (CanMoveInCalendar(CALENDAR_SCREEN->day, 5)) {
         u32 tile = SysState.keys_held & KEY_L ? 0xA6E4 : 0xA6E0;
-        AddOamEntry(SCREEN_POSITION(16, 21), 64, tile);
+        AddOamEntry(SCREEN_POSITION(16, 21), OBJ_16x16, tile);
     }
     if (CanMoveInCalendar(CALENDAR_SCREEN->day, 4)) {
         u32 tile = SysState.keys_held & KEY_R ? 0xA6E6 : 0xA6E2;
-        AddOamEntry(SCREEN_POSITION(88, 21), 64, tile);
+        AddOamEntry(SCREEN_POSITION(88, 21), OBJ_16x16, tile);
     }
     if (CALENDAR_SCREEN->text_top) {
         u32 tile = 5;
 
         if (CALENDAR_SCREEN->text_shown && SysState.keys_held & KEY_UP) tile = 6;
-        AddOamEntry(SCREEN_POSITION(232, 24), 0x8000, tile | 0xA680);
+        AddOamEntry(SCREEN_POSITION(232, 24), OBJ_8x16, tile | 0xA680);
     }
     if (CALENDAR_SCREEN->text_top + 16 < CALENDAR_SCREEN->text_height) {
         u32 tile = 5;

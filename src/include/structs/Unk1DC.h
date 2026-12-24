@@ -49,7 +49,8 @@ struct Unk1DC
     u16 unk_56;
     u8 unk_58[0x208];
     u16 choice_count;
-    u8 unk_262[0x1A];
+    u8 unk_262[0xA];
+    const char *choice_texts[4];
     s16 choice_cards[4]; /* when the choices are cards */
     u8 unk_284[0x200];
     struct ObjWindowPiece *choice_sprites[4][4];

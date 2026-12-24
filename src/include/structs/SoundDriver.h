@@ -38,11 +38,12 @@ struct SoundDriver
     u16 unk_378;
     u16 unk_37A;
     u16 unk_37C;
-    u16 unk_37E;
-    u8 unk_380;
-    u8 unk_381;
-    u8 unk_382[4];
-    u8 unk_386;
+    u16 volume;    /* of the song, 8.8 fixed point, 16 = full; moves to target_volume */
+    u8 fade_speed; /* in 1/16 a frame */
+    u8 target_volume;
+    u8 unk_382[3];
+    u8 previous_volume;
+    u8 fade_in_speed; /* of the requested song, 0 to start at full volume */
     u8 unk_387;
     u8 unk_388;
     u8 unk_389[1];

@@ -18,10 +18,10 @@ s32 F_080D83C4(void) {
             break;
         case 1:
             if (F_080D7DF0()) {
-                ShopState.unk_70_27 = 0;
-                ShopState.unk_E0 = 0;
+                ShopState.text_box_offset = 0;
+                ShopState.text_box_step = 0;
                 ShopState.substep = 1;
-                ShopState.unk_E2 = 11;
+                ShopState.next_substep = 11;
                 ShopState.step = 2;
             }
             break;

@@ -13,5 +13,5 @@ void ShopDialogueShow(const char *text, u16 a1, u16 a2) {
     DialogSetTextAlignment(0);
     if (a2 == 0 && SysState.unk_1C8 != NULL) SysState.unk_1C8->unk_198_4 = 1;
     F_080D9B1C(a1, 0);
-    ShopState.unk_D8_6 = 1;
+    ShopState.speaking = 1;
 }

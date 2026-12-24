@@ -18,12 +18,6 @@ extern const u16 activation_setting_events[];
 s32 GetActivationSettingCount(void);
 const char *GetEffectEventName(u32 event);
 
-#ifdef REGION_JP
-#define IN_ENGLISH (SAVE_LANGUAGE != 0)
-#else
-#define IN_ENGLISH (!IS_JAPANESE_ROM())
-#endif
-
 static inline void *BG_TILE(u32 tile) {
     return (u8 *)&VRAM + 0x4DE0 + tile * 32;
 }
@@ -43,7 +37,7 @@ void DrawActivationSettingRow(s32 row) {
     if (!(mask & WORK->settings)) color = 2;
     if (GetTextWidth(name) > 208) small = 1;
     InitTextCanvasWrap(26, 4, 1, 2);
-    TextState.ascii = IN_ENGLISH;
+    TextState.ascii = USES_ASCII_FONT();
     TextState.large = 1;
     SELECT_FONT_GLYPHS();
     TextState.pixels_4bpp = 1;

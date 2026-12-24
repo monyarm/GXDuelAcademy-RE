@@ -14,7 +14,7 @@ s32 CheckBoardDestinyFiveCards(s32 player) {
         u8 location = DUEL_FIELD->select.field[player][i];
 
         if (location == LOCATION_NONE) continue;
-        if (LOCATION_SLOT(location) - 100 <= 26u) continue; /* a Token */
+        if (IS_TOKEN_SLOT_U32(LOCATION_SLOT(location))) continue; /* a Token */
         switch (card_number_to_id[LOCATION_U8_CARD(location).card]) {
             case CARD_DESTINY_BOARD:
                 found |= MASK_BIT(0);

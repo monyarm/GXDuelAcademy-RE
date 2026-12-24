@@ -22,5 +22,5 @@ void OpenBattleCardDisplay(u8 mine, u8 theirs) {
     REG_BLDCNT = 0xCE;
     REG_BLDY = 8;
     REG_DISPCNT |= DISPCNT_WIN0;
-    DuelFieldState.flags |= 0x40;
+    DuelFieldState.flags |= FIELD_COVERED;
 }

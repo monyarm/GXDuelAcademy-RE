@@ -6,16 +6,16 @@ s32 DialogUpdateAndCheckBusy(void);
 
 s32 F_080D9794(void) {
     if (F_080BD608() != NULL) {
-        ShopState.unk_D8_6 = 1;
+        ShopState.speaking = 1;
     } else {
-        ShopState.unk_D8_6 = 0;
-        ShopState.unk_DD = 0;
-        F_080D99E0(ShopState.unk_D8_1, ShopState.unk_DC, 0);
+        ShopState.speaking = 0;
+        ShopState.mouth_frame = 0;
+        F_080D99E0(ShopState.expression, ShopState.eye_frame, 0);
     }
     if (DialogUpdateAndCheckBusy()) {
-        ShopState.unk_D8_6 = 0;
-        ShopState.unk_DD = 0;
-        F_080D99E0(ShopState.unk_D8_1, ShopState.unk_DC, 0);
+        ShopState.speaking = 0;
+        ShopState.mouth_frame = 0;
+        F_080D99E0(ShopState.expression, ShopState.eye_frame, 0);
         return 1;
     }
     return 0;

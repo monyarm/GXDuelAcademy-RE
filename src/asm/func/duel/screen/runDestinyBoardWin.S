@@ -11,7 +11,7 @@ RunDestinyBoardWin:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    bl	F_080E6E10
+    bl	FadeOutMusic
     movs	r0, #1
     b	.L_return
 .L_pool:
@@ -950,7 +950,7 @@ RunDestinyBoardWin:
     .word 0xFFFFF00F
 .L_skip_4:
 .ifdef REGION_JP
-    bl	F_080E6E10
+    bl	FadeOutMusic
     movs	r0, #1
 .else
     .hword 0xF061

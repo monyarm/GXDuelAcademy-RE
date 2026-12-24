@@ -19,7 +19,7 @@ void DrawTimedDuelMedals(u16 page, u16 frame) {
             if (x >= 240) break;
             if (!SaveData.timed_duels[number].open) picture = 2;
             else if (SaveData.timed_duels[number].won) picture = IS_JAPANESE_ROM() ? 1 : 3;
-            AddOamEntry(x | (row * 3 + 5) * 8 << 16, 0x40C0,
+            AddOamEntry(x | (row * 3 + 5) * 8 << 16, OBJ_64x32,
                         (u16)((s16)((picture & 1) * 8 + (picture >> 1) * 128 + 1) | (s16)0x8800));
         }
     }

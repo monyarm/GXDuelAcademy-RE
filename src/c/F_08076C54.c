@@ -1,14 +1,11 @@
 #include "global.h"
 #include "game/duel.h"
+#include "structs/AiWork.h"
+
 void F_08076660(void);
 u32 F_0807685C(u32, u32, u32 kind);
 u32 F_08076A7C(u32, u32, u32 kind);
 void JustReturnsToo(void);
-extern struct
-{
-    u16 unk_0;
-    u16 unk_2;
-} AiWork;
 
 /* the first location found for one of three kinds, LOCATION_NONE for none */
 u32 F_08076C54(void) {
@@ -34,7 +31,7 @@ u32 F_08076C54(void) {
         }
         found = F_0807685C(1, 1, kind);
         if ((u16)found == LOCATION_NONE) ok = 0;
-        if (AiWork.unk_2 > found >> 16) found = F_08076A7C(1, 1, kind);
+        if (AiWork.best_attacker[0] >> 16 > found >> 16) found = F_08076A7C(1, 1, kind);
         kind = (u16)found;
         if (kind == LOCATION_NONE) {
             ok = 0;

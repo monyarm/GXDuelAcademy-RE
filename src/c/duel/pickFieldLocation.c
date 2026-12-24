@@ -12,7 +12,7 @@ s32 PickFieldLocation(u32 mask) {
     u16 keys = SysState.keys_pressed;
 
     if (DuelFieldState.unk_0_1 == 0) {
-        DuelFieldState.flags |= 0x100;
+        DuelFieldState.flags |= FIELD_CURSOR_SHOWN;
         F_0809366C(mask);
         if (keys & KEY_A) {
             u16 place = F_08008CF4();

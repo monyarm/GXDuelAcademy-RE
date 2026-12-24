@@ -38,7 +38,7 @@ void F_080816A8(void) {
         position = GetPlacePositionLayout2(DuelFieldState.unk_28 | DuelFieldState.unk_29 << 8);
         x = position;
         y = position >> 16;
-        AddOamEntry((x - 16) | (y - 8) << 16, 0x8080, 0x61E);
-        AddOamEntry(x | (y - 8) << 16, 0x80B0, 0x61E);
+        AddOamEntry((x - 16) | (y - 8) << 16, OBJ_16x32, OBJ_TILE(0x21E, 1, 0));
+        AddOamEntry(x | (y - 8) << 16, OBJ_16x32 | OBJ_FLIP_X | OBJ_FLIP_Y, OBJ_TILE(0x21E, 1, 0));
     }
 }

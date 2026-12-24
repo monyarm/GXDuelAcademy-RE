@@ -15,7 +15,7 @@ u32 IsHandRevealed(s32 player) {
             u32 location = DUEL_FIELD->select.field[i][j];
 
             if (location == LOCATION_NONE) continue;
-            if ((u32)(LOCATION_SLOT(location) - 100) <= 26) continue;
+            if (IS_TOKEN_SLOT_U32(LOCATION_SLOT(location))) continue;
             if (!LOCATION_U8_CARD(location).face_up) continue;
             switch (card_number_to_id[LOCATION_U8_CARD(location).card]) {
                 case CARD_CEREMONIAL_BELL:

@@ -11,7 +11,7 @@ s32 ChangeFieldLayout(u16 layout) {
     switch (DuelFieldState.step) {
         case 0:
             REG_DISPCNT &= ~(DISPCNT_BG1 | DISPCNT_BG2);
-            DuelFieldState.flags |= 1;
+            DuelFieldState.flags |= FIELD_CHANGING_LAYOUT;
             DuelFieldState.step++;
             break;
         case 1:
@@ -30,8 +30,8 @@ s32 ChangeFieldLayout(u16 layout) {
             break;
         case 3:
             REG_DISPCNT |= DISPCNT_BG1 | DISPCNT_BG2;
-            DuelFieldState.flags &= ~1;
-            DuelFieldState.flags &= ~0x80;
+            DuelFieldState.flags &= ~FIELD_CHANGING_LAYOUT;
+            DuelFieldState.flags &= ~FIELD_ATTACKER_MARK_LOADED;
             DuelFieldState.step = 0;
             return 1;
     }

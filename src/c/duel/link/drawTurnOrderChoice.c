@@ -7,7 +7,7 @@
 #include "game/objanime.h"
 #include "game/save.h"
 
-void F_0809A98C(s32 x);
+void DrawQuestionTitleBar(s32 x);
 void F_0809AAB4(s32 x, s32 y, u32 tile);
 void F_0809AB18(s32 x, s32 y, u32 tile);
 
@@ -30,7 +30,7 @@ void DrawTurnOrderChoice(void) {
     if (DuelSettings.step == 1) chosen = DuelSettings.timer >> 2 & 1 ? 4 : 0;
     else chosen = color;
     ObjAnimeSetPalette(&DuelFieldState.unk_38, color);
-    F_0809A98C(out);
+    DrawQuestionTitleBar(out);
     ObjAnimeSetPalette(&DuelFieldState.unk_38, DuelSettings.choice ? 0 : chosen);
     F_0809AAB4(choices_out, 48, 0x290);
     ObjAnimeSetPalette(&DuelFieldState.unk_38, DuelSettings.choice ? chosen : 0);

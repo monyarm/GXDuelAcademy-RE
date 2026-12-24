@@ -10,7 +10,7 @@
 // INCLUDEd by src/ld; per part {"tiles": .., "palettes": ..} when they lie apart);
 // an entry without one is new data, linked after the original data (gxda.ldruns).
 {
-  // Exodia's special win (_F_08083BA8): the OBJ sheet of the rising
+  // Exodia's special win (ShowExodiaHand): the OBJ sheet of the rising
   // Exodia (arranged by the _F_080835E4 state machine, not traced) ...
   "fx/exodia/sprites": {"run": "fx_exodia_sprites", "tiles": "0x118ED38", "count": 512, "width": 16, "bpp": 8, "palette": "0x118EB78", "colors": 224, "transparent": true},
   // ... and the two frames of its attack, drawn through a sequential

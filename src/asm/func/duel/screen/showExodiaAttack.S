@@ -1,6 +1,6 @@
-.file "_F_08083DF0.S"
+.file "showExodiaAttack.S"
 .thumb
-F_08083DF0:
+ShowExodiaAttack:
     push	{r4, r5, r6, lr}
     sub	sp, #8
     ldr	r1, =SpecialWinScreen

@@ -11,11 +11,11 @@ void F_080ADB9C(void) {
 
     F_080AE5A8(2, CardListScreen.unk_1820_10, (CardListScreen.unk_1820_10 * 24 + 36) | 48 << 16);
     F_080B0D7C(CardListScreen.unk_1820_10 * 24 + 23, 67);
-    AddOamEntry(SCREEN_POSITION(24, y), 0x40C0, 0x34A0);
-    AddOamEntry(SCREEN_POSITION(88, y), 128, 0x34A8);
+    AddOamEntry(SCREEN_POSITION(24, y), OBJ_64x32, OBJ_TILE(0xA0, 1, 3));
+    AddOamEntry(SCREEN_POSITION(88, y), OBJ_32x32, OBJ_TILE(0xA8, 1, 3));
     y = 64;
-    AddOamEntry(SCREEN_POSITION(16, y), 0x8040, 0x4420);
-    AddOamEntry(SCREEN_POSITION(24, y), 0x40C0, 0x4421);
-    AddOamEntry(SCREEN_POSITION(88, y), 128, 0x4421);
-    AddOamEntry(SCREEN_POSITION(120, y), 0x8040, 0x442B);
+    AddOamEntry(SCREEN_POSITION(16, y), OBJ_8x32, OBJ_TILE(0x20, 1, 4));
+    AddOamEntry(SCREEN_POSITION(24, y), OBJ_64x32, OBJ_TILE(0x21, 1, 4));
+    AddOamEntry(SCREEN_POSITION(88, y), OBJ_32x32, OBJ_TILE(0x21, 1, 4));
+    AddOamEntry(SCREEN_POSITION(120, y), OBJ_8x32, OBJ_TILE(0x2B, 1, 4));
 }

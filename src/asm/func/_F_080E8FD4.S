@@ -10,7 +10,7 @@ F_080E8FD4:
     lsr	r0, r0, #30
     cmp	r0, #2
     bls	.L_skip
-    bl	F_080E6E10
+    bl	FadeOutMusic
     ldr	r0, =SysState
     movs	r3, #249
     lsl	r3, r3, #1

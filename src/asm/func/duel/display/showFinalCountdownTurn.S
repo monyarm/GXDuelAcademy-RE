@@ -1,6 +1,6 @@
-.file "_F_0808233C.S"
+.file "showFinalCountdownTurn.S"
 .thumb
-F_0808233C:
+ShowFinalCountdownTurn:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r9
     mov	r6, r8

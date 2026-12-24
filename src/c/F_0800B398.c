@@ -8,11 +8,11 @@ s32 RunSpecialWin(void);
 s32 F_08084430(void);
 s32 F_08009E7C(void);
 s32 F_08009E90(void);
-void F_08084440(void);
-s32 F_08084460(u32 letter);
+void ResetDestinyBoardLetter(void);
+s32 ShowDestinyBoardLetter(u32 letter);
 s32 FadeInSpecialWin(void);
-void F_0808231C(void);
-s32 F_0808233C(u32 turn);
+void ResetFinalCountdownTurn(void);
+s32 ShowFinalCountdownTurn(u32 turn);
 
 void F_0800B398(void) {
     u16 param = DuelState.screen_param;
@@ -53,18 +53,18 @@ void F_0800B398(void) {
         case DUEL_SCREEN_DESTINY_BOARD:
             switch (DuelState.screen_step) {
                 case 0:
-                    F_08084440();
-                    DuelFieldState.flags |= 0x40;
+                    ResetDestinyBoardLetter();
+                    DuelFieldState.flags |= FIELD_COVERED;
                     DuelState.screen_step++;
                     break;
                 case 1:
-                    if (F_08084460(param)) {
+                    if (ShowDestinyBoardLetter(param)) {
                         DuelState.screen_step++;
                         if (param == 5) DuelState.screen_step++;
                     }
                     break;
                 case 2:
-                    DuelFieldState.flags &= ~0x40;
+                    DuelFieldState.flags &= ~FIELD_COVERED;
                     DuelState.screen_running = 0;
                     break;
                 case 3:
@@ -98,18 +98,18 @@ void F_0800B398(void) {
         case DUEL_SCREEN_FINAL_COUNTDOWN:
             switch (DuelState.screen_step) {
                 case 0:
-                    F_0808231C();
-                    DuelFieldState.flags |= 0x40;
+                    ResetFinalCountdownTurn();
+                    DuelFieldState.flags |= FIELD_COVERED;
                     DuelState.screen_step++;
                     break;
                 case 1:
-                    if (F_0808233C(param)) {
+                    if (ShowFinalCountdownTurn(param)) {
                         DuelState.screen_step++;
                         if (param == 20) DuelState.screen_step++;
                     }
                     break;
                 case 2:
-                    DuelFieldState.flags &= ~0x40;
+                    DuelFieldState.flags &= ~FIELD_COVERED;
                     DuelState.screen_running = 0;
                     break;
                 case 3:

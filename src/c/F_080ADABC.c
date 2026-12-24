@@ -8,13 +8,13 @@ void F_080ADABC(u16 width) {
     s32 y = 64;
     s32 i;
 
-    AddOamEntry((pitch * 3 + 48) | y << 16, 0x8040, 0x442B);
+    AddOamEntry((pitch * 3 + 48) | y << 16, OBJ_8x32, OBJ_TILE(0x2B, 1, 4));
     for (i = 3; i >= 0; i--) {
-        AddOamEntry(x | 68 << 16, 0x8080, (i * 3 + 160) | 0x3400);
-        AddOamEntry((x + 16) | 68 << 16, 0x8040, (i * 3 + 162) | 0x3400);
-        AddOamEntry(x | y << 16, 0x8080, 0x4421);
-        AddOamEntry((x + 16) | y << 16, 0x8040, 0x4421);
+        AddOamEntry(x | 68 << 16, OBJ_16x32, (i * 3 + 160) | 0x3400);
+        AddOamEntry((x + 16) | 68 << 16, OBJ_8x32, (i * 3 + 162) | 0x3400);
+        AddOamEntry(x | y << 16, OBJ_16x32, OBJ_TILE(0x21, 1, 4));
+        AddOamEntry((x + 16) | y << 16, OBJ_8x32, OBJ_TILE(0x21, 1, 4));
         x -= pitch;
     }
-    AddOamEntry(y << 16 | 16, 0x8040, 0x4420);
+    AddOamEntry(y << 16 | 16, OBJ_8x32, OBJ_TILE(0x20, 1, 4));
 }

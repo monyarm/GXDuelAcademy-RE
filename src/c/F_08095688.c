@@ -13,7 +13,7 @@ void F_08095688(s32 x, s32 y, const char *text) {
     if (width % 32) count++;
     drawn = count * 32;
     for (i = 0; i < count; i++) {
-        AddOamEntry(x | y << 16, 0x4080, tile);
+        AddOamEntry(x | y << 16, OBJ_32x16, tile);
         x += 32;
         tile += 4;
     }
@@ -23,7 +23,7 @@ void F_08095688(s32 x, s32 y, const char *text) {
         width &= 15;
         if (width) count++;
         for (i = 0; i < count; i++) {
-            AddOamEntry(x | y << 16, 64, tile);
+            AddOamEntry(x | y << 16, OBJ_16x16, tile);
             x += 16;
             tile += 2;
         }

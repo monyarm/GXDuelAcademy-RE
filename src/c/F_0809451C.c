@@ -22,7 +22,7 @@ void F_0809451C(u16 x) {
     } else count = x / 32 + 1;
     if (count > 9) count = 9;
     for (i = 0; i < count; i++) {
-        AddOamEntry((0x2F0 - x + i * 32) | 0x910000, 0x4080, tile + piece * 4);
+        AddOamEntry((0x2F0 - x + i * 32) | 0x910000, OBJ_32x16, tile + piece * 4);
         piece++;
         if (piece > 7) {
             piece = 0;

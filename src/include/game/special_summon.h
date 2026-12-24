@@ -15,31 +15,31 @@ u16 CanTributeCard(u32 location, u32 a1, u32 a2);
 void TributeCard(u32 player, u32 location, u32 source);
 
 /* asks the player to Tribute a monster by name for a Special Summon from the hand; 1 once it is Tributed */
-#define DEFINE_OFFER_MONSTER(name, offered, mask)                                                 \
-    s32 name(void) {                                                                              \
-        char text[256];                                                                           \
-                                                                                                  \
-        switch (DUEL_FIELD->select.unk_5A_1) {                                                    \
-            case 0:                                                                               \
-                ReplaceStringInTemplate2(text, str_select_5_s_7_to_offer,                         \
-                                         GetCardNameFromOrdId((u16)CardIdToNumber(offered)));     \
-                AskQuestion(text);                                                                \
-                DUEL_FIELD->select.unk_5A_1++;                                                    \
-                return 0;                                                                         \
-            case 1:                                                                               \
-                if (PickFieldLocation(mask)) {                                                    \
-                    u32 location = DUEL_FIELD->select.picked_location;                            \
-                                                                                                  \
-                    if (location != LOCATION_NONE && (u32)(LOCATION_SLOT(location) - 100) > 26 && \
-                        card_number_to_id[LOCATION_CARD(location).card] == offered &&             \
-                        CanTributeCard(location, 1, LOCATION_NONE)) {                             \
-                        TributeCard(LOCATION_PLAYER(LOCATION_CARD(location).zone), location,      \
-                                    DuelState.unk_1C_9);                                          \
-                        return 1;                                                                 \
-                    }                                                                             \
-                }                                                                                 \
-                return 0;                                                                         \
-        }                                                                                         \
+#define DEFINE_OFFER_MONSTER(name, offered, mask)                                                   \
+    s32 name(void) {                                                                                \
+        char text[256];                                                                             \
+                                                                                                    \
+        switch (DUEL_FIELD->select.unk_5A_1) {                                                      \
+            case 0:                                                                                 \
+                ReplaceStringInTemplate2(text, str_select_5_s_7_to_offer,                           \
+                                         GetCardNameFromOrdId((u16)CardIdToNumber(offered)));       \
+                AskQuestion(text);                                                                  \
+                DUEL_FIELD->select.unk_5A_1++;                                                      \
+                return 0;                                                                           \
+            case 1:                                                                                 \
+                if (PickFieldLocation(mask)) {                                                      \
+                    u32 location = DUEL_FIELD->select.picked_location;                              \
+                                                                                                    \
+                    if (location != LOCATION_NONE && !IS_TOKEN_SLOT_U32(LOCATION_SLOT(location)) && \
+                        card_number_to_id[LOCATION_CARD(location).card] == offered &&               \
+                        CanTributeCard(location, 1, LOCATION_NONE)) {                               \
+                        TributeCard(LOCATION_PLAYER(LOCATION_CARD(location).zone), location,        \
+                                    DuelState.unk_1C_9);                                            \
+                        return 1;                                                                   \
+                    }                                                                               \
+                }                                                                                   \
+                return 0;                                                                           \
+        }                                                                                           \
     }
 
 #endif

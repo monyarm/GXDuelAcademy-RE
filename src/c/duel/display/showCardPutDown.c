@@ -12,7 +12,6 @@
 /* returns a u8 in game/field.h, but this function takes the whole word */
 u32 GetCardAtPlace(u16 place);
 u16 GetCardFrame(s32 location);
-#define CARD_FRAME_TOKEN 7
 
 extern const struct FieldPosition field_positions_0[2][15];
 extern const void *const sprites_field_cards_a_tiles_table[];

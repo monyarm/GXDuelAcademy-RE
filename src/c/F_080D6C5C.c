@@ -1,5 +1,6 @@
 #include "global.h"
+#include "game/gfx.h"
 
-void F_080D6C5C(u16 a0) {
-    AddOamEntry(6357183, 128, (u16)(a0 << 12 | 1172), 1172);
+void F_080D6C5C(u16 palette) {
+    AddOamEntry(SCREEN_POSITION(191, 97), OBJ_32x32, OBJ_TILE(0x94, 1, palette));
 }

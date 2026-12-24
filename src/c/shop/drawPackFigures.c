@@ -22,22 +22,22 @@ void DrawPackFigures(u16 pack) {
     u16 taken = ShopState.basket[pack];
     u16 left = owned - taken;
 
-    AddOamEntry(SCREEN_POSITION(72, 84), 0x4000, 0x101C);
+    AddOamEntry(SCREEN_POSITION(72, 84), OBJ_16x8, OBJ_TILE(0x1C, 0, 1));
     DrawObjNumber(cards, 102, 84, 2, 1, 1);
-    AddOamEntry(SCREEN_POSITION(111, 84), 0, 0x101E);
+    AddOamEntry(SCREEN_POSITION(111, 84), OBJ_8x8, OBJ_TILE(0x1E, 0, 1));
     DrawObjNumber(price, 154, 84, 5, 0, 1);
-    AddOamEntry(SCREEN_POSITION(154, 84), 0x4000, 0x101A);
-    AddOamEntry(SCREEN_POSITION(176, 84), 0, 0x101F);
+    AddOamEntry(SCREEN_POSITION(154, 84), OBJ_16x8, OBJ_TILE(0x1A, 0, 1));
+    AddOamEntry(SCREEN_POSITION(176, 84), OBJ_8x8, OBJ_TILE(0x1F, 0, 1));
     DrawObjNumber(left, 199, 84, 2, 1, 3);
     {
         s32 x = 70;
         s32 y = 96;
 
         x |= y << 16;
-        AddOamEntry(x, 64, 0x1038);
-        AddOamEntry(y | y << 16, 0x8000, (taken / 10u + 1) | 0x2000);
+        AddOamEntry(x, OBJ_16x16, OBJ_TILE(0x38, 0, 1));
+        AddOamEntry(y | y << 16, OBJ_8x16, (taken / 10u + 1) | 0x2000);
         x = 104;
         x |= y << 16;
-        AddOamEntry(x, 0x8000, (taken % 10u + 1) | 0x2000);
+        AddOamEntry(x, OBJ_8x16, (taken % 10u + 1) | 0x2000);
     }
 }

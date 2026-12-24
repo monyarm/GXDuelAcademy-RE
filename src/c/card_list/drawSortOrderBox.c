@@ -1,7 +1,6 @@
 #include "global.h"
+#include "game/gfx.h"
 #include "structs/CardListData.h"
-
-void AddOamEntry(u32 position, u32 attr, u16 tile);
 
 /* draws the box of sort orders, 2 * `width` pixels an entry */
 void DrawSortOrderBox(u16 width) {
@@ -14,15 +13,15 @@ void DrawSortOrderBox(u16 width) {
     for (i = 0; i < 12; i++)
         if (CardListData.unk_E18C >> i & 1) count++;
     x = pitch * (count - 1) + 24;
-    AddOamEntry((x + 16) | (y - 8) << 16, 0x8040, 0x442B);
+    AddOamEntry((x + 16) | (y - 8) << 16, OBJ_8x32, OBJ_TILE(0x2B, 1, 4));
     place = count - 1;
     for (i = 11; i >= 0; i--) {
         if (CardListData.unk_E18C >> i & 1) {
-            AddOamEntry(x | y << 16, 0x40, (place * 2 + 160) | 0x3400);
-            AddOamEntry(x | (y - 8) << 16, 0x8080, 0x4421);
+            AddOamEntry(x | y << 16, OBJ_16x16, (place * 2 + 160) | 0x3400);
+            AddOamEntry(x | (y - 8) << 16, OBJ_16x32, OBJ_TILE(0x21, 1, 4));
             x -= pitch;
             place--;
         }
     }
-    AddOamEntry(16 | (y - 8) << 16, 0x8040, 0x4420);
+    AddOamEntry(16 | (y - 8) << 16, OBJ_8x32, OBJ_TILE(0x20, 1, 4));
 }

@@ -1,8 +1,7 @@
 #include "global.h"
-
-extern u32 AiWork;
+#include "structs/AiWork.h"
 
 s32 F_0807351C(void) {
-    FastClearMemory(&AiWork, 22448);
+    FastClearMemory(&AiWork, sizeof(AiWork));
     return 1;
 }

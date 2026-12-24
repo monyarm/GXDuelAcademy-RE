@@ -1,8 +1,7 @@
 #include "global.h"
+#include "game/gfx.h"
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
-
-void AddOamEntry(u32 position, u32 shape, u32 tile);
 
 /* draws the cursor on card `index` of the list, 7 cards in a row when two lists are shown, else 14 */
 void F_080AEB80(u16 index) {
@@ -16,6 +15,6 @@ void F_080AEB80(u16 index) {
         x = (u16)(index % 14u) * 16 + 8;
         y = (u16)(index / 14u) * 16 + 32;
     }
-    AddOamEntry(x | y << 16, 0x8000, 0x1B60);
-    AddOamEntry((x + 8) | y << 16, 0x8000, 0x1B65);
+    AddOamEntry(x | y << 16, OBJ_8x16, OBJ_TILE(0x360, 2, 1));
+    AddOamEntry((x + 8) | y << 16, OBJ_8x16, OBJ_TILE(0x365, 2, 1));
 }

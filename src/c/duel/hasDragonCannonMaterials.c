@@ -23,7 +23,7 @@ s32 HasDragonCannonMaterials(s32 player, u16 card) {
     for (i = 0; (s32)i <= 9; i++) {
         u32 location = DUEL_FIELD->select.field[player][i];
 
-        if (location == LOCATION_NONE || (u32)(LOCATION_SLOT(location) - 100) <= 26) continue;
+        if (location == LOCATION_NONE || IS_TOKEN_SLOT_U32(LOCATION_SLOT(location))) continue;
         if (card_number_to_id[LOCATION_U8_CARD(location).card] ==
             ai_group_dragon_cannon_materials[found].materials[0])
             present |= 1;

@@ -16,11 +16,11 @@ void DrawDuelTimer(u32 seconds) {
     s32 i;
 
     if (warning && SysState.frame_count >> 2 & 1) palette = 10;
-    AddOamEntry(SCREEN_POSITION(15, 116), 0, DIGIT(hours));
+    AddOamEntry(SCREEN_POSITION(15, 116), OBJ_8x8, DIGIT(hours));
     for (i = 0; i <= 1; i++) {
-        AddOamEntry(SCREEN_POSITION(27 - i * 5, 116), 0, DIGIT(minutes));
+        AddOamEntry(SCREEN_POSITION(27 - i * 5, 116), OBJ_8x8, DIGIT(minutes));
         minutes /= 10;
-        AddOamEntry(SCREEN_POSITION(39 - i * 5, 116), 0, DIGIT(rest));
+        AddOamEntry(SCREEN_POSITION(39 - i * 5, 116), OBJ_8x8, DIGIT(rest));
         rest /= 10;
     }
 }

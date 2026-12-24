@@ -18,7 +18,9 @@ void DrawFieldMarksLayout2(void) {
     s32 shown = 0;
 
     if (FieldView.moving) return;
-    if ((DuelFieldState.flags & 0x120) == 0x100 && !DuelState.screen_running) shown = 1;
+    if ((DuelFieldState.flags & (FIELD_CURSOR_SHOWN | FIELD_MARKS_HIDDEN)) == FIELD_CURSOR_SHOWN &&
+        !DuelState.screen_running)
+        shown = 1;
     if (shown || DuelState.unk_1C_29) {
         u32 x = GetPlacePositionLayout2(DuelFieldState.unk_28 | DuelFieldState.unk_29 << 8) & 0xFFFF;
         u32 y = GetPlacePositionLayout2(DuelFieldState.unk_28 | DuelFieldState.unk_29 << 8) >> 16;
@@ -32,16 +34,16 @@ void DrawFieldMarksLayout2(void) {
                 y -= 4;
                 break;
         }
-        AddOamEntry(x | y << 16, 128, flipped << 10 | 14);
+        AddOamEntry(x | y << 16, OBJ_32x32, flipped << 10 | 14);
     } else {
-        DuelFieldState.flags &= ~0x100;
+        DuelFieldState.flags &= ~FIELD_CURSOR_SHOWN;
     }
     if (!DuelState.screen_running || DuelState.unk_1C_29) F_080981B4();
-    if ((DUEL_FIELD->select.phase == PHASE_BATTLE && !(DuelFieldState.flags & 32) &&
+    if ((DUEL_FIELD->select.phase == PHASE_BATTLE && !(DuelFieldState.flags & FIELD_MARKS_HIDDEN) &&
          !DuelState.screen_running) ||
         DuelState.unk_1C_29)
         DrawAttackerMarksLayout2();
-    else DuelFieldState.flags &= ~128;
+    else DuelFieldState.flags &= ~FIELD_ATTACKER_MARK_LOADED;
     if (!DuelState.screen_running || DuelState.unk_1C_29) {
         DrawPlacesToChooseLayout2();
         F_080816A8();

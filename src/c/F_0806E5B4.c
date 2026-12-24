@@ -16,7 +16,7 @@ s32 F_0806E5B4(u32 player) {
         if (location != LOCATION_NONE) {
             u32 slot = LOCATION_SLOT(location);
 
-            if (slot - 100 > 26u) {
+            if (!IS_TOKEN_SLOT_U32(slot)) {
                 u16 id = card_number_to_id[Duelist[location >> 7].cards[slot].card];
 
                 if (id == CARD_LEVIA_DRAGON_DAEDALUS && (u16)CanTributeCard(location, 1, LOCATION_NONE))

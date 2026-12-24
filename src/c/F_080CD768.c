@@ -10,7 +10,7 @@ u32 F_080CD768(u32 from, u32 to, u32 value) {
         u32 day = SaveData.days[i].day;
 
         i--;
-        if (day >= from && day <= to && SaveData.days[index].unk_6_1 == value &&
+        if (day >= from && day <= to && SaveData.days[index].script == value &&
             SaveData.days[index].unk_3_7 != 1)
             return index;
     } while (i != 0);
