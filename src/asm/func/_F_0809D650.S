@@ -100,7 +100,7 @@ F_0809D650:
     lsl	r0, r0, #2
     str	r0, [sp, #0]
     add	r0, r5, #0
-    bl	F_080A8194
+    bl	CreateSprites
     add	r1, r5, #0
     sub	r1, #36
     strh	r0, [r1, #20]
@@ -209,7 +209,7 @@ F_0809D650:
     movs	r4, #128
     lsl	r4, r4, #2
     str	r4, [sp, #0]
-    bl	F_080A8194
+    bl	CreateSprites
     strh	r0, [r5, #22]
     movs	r4, #0
     movs	r2, #22

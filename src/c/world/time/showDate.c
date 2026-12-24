@@ -7,11 +7,9 @@
 s32 FadeIn(u32 speed);
 s32 FadeOut(u32 speed);
 void FadeScreenToBlack(void);
-void MoveSprites(struct ObjWindowPiece **sprites, u32 count, u32 position);
-void FreeSprite(struct ObjWindowPiece *sprite);
 
 /* in the middle of the screen; 1 when it is gone */
-u32 ShowDate(struct ObjWindowPiece **sprites, u32 count, u32 *step, s32 *timer) {
+u32 ShowDate(struct Sprite **sprites, u32 count, u32 *step, s32 *timer) {
     u32 done = 0;
     /* the first sprite's scale_x holds the width of the text (CreateDateSprites) */
     s32 x = (240 - sprites[0]->scale_x) >> 1;

@@ -6,7 +6,7 @@
 /* the icons of the characters at a location of the map */
 struct MapIcon
 {
-    struct ObjWindowPiece *sprite;
+    struct Sprite *sprite;
     u16 unk_4;
     u16 unk_6;
 };

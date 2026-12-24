@@ -2,6 +2,7 @@
 #define MAP_SCREEN_H
 
 #include "structs/PdaMail.h"
+#include "structs/Sprite.h"
 #include "game/screen.h"
 
 struct MapScreen
@@ -20,22 +21,7 @@ struct MapScreen
     u8 unk_2C_0:1;
     u8 unk_2C_1:7;
     u8 unk_2D[3];
-    u8 unk_30[4];
-    u16 unk_34;
-    u16 unk_36;
-    u16 unk_38;
-    u16 unk_3A;
-    u8 unk_3C[2];
-    u8 unk_3E;
-    u8 unk_3F[1];
-    u32 unk_40;
-    u8 unk_44_0:1;
-    u8 unk_44_1:7;
-    u8 unk_45_0:3;
-    u8 unk_45_3:5;
-    u8 unk_46[0x1E];
-    u32 unk_64;
-    u8 unk_68[0x14D0];
+    struct SpriteList sprites;
     ScreenFunc next_screen; /* NULL: the room */
     u8 unk_153C[4];
     u32 unk_1540;

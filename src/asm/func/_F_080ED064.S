@@ -12,7 +12,7 @@ F_080ED064:
     bl	AllocateSprite
     ldr	r4, =MapBand
     str	r0, [r4, #0]
-    ldr	r1, =table_17D7178
+    ldr	r1, =sprite_shapes
     ldrh	r1, [r1, #12]
     strh	r1, [r0, #10]
     ldr	r1, [r4, #0]
@@ -48,7 +48,7 @@ F_080ED064:
     lsl	r0, r0, #3
     str	r0, [sp, #0]
     add	r0, r5, #0
-    bl	F_080A8194
+    bl	CreateSprites
     strh	r0, [r4, #34]
     add	sp, #4
     pop	{r4, r5}

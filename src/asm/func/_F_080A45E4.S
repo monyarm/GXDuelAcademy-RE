@@ -107,7 +107,7 @@ F_080A45E4:
     ldr	r1, =0x005A0064
     ldr	r2, =0x00050005
     mov	r3, sl
-    bl	F_080A8194
+    bl	CreateSprites
     add	r6, r0, #0
     movs	r5, #0
     add	r7, #1

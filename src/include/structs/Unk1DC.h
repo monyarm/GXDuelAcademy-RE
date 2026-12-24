@@ -1,25 +1,7 @@
 #ifndef UNK_1DC_H
 #define UNK_1DC_H
 
-/* a sprite made by AllocateSprite */
-struct ObjWindowPiece
-{
-    s16 x;
-    s16 y;
-    u16 unk_4;
-    u16 unk_6;
-    u16 unk_8_0:12;
-    u16 unk_8_12:4;
-    u16 tile;
-    u16 flags;   /* 0x200: not drawn */
-    u16 scale_x; /* 0x100: full size */
-    u16 scale_y;
-    u16 unk_12;
-    u16 unk_14;
-    u8 unk_16[2];
-    u32 unk_18;
-};
-struct ObjWindowPiece *AllocateSprite(s16 x, s16 y, u16 tile);
+#include "structs/Sprite.h"
 
 /* what SysState.unk_1DC points at in the screens at 0x080A4000..0x080A8000 */
 struct Unk1DC
@@ -53,7 +35,7 @@ struct Unk1DC
     const char *choice_texts[4];
     s16 choice_cards[4]; /* when the choices are cards */
     u8 unk_284[0x200];
-    struct ObjWindowPiece *choice_sprites[4][4];
+    struct Sprite *choice_sprites[4][4];
     u16 unk_4C4;
     u16 unk_4C6;
     s16 unk_4C8;
@@ -62,13 +44,13 @@ struct Unk1DC
     s16 unk_4CE;
     u16 unk_4D0;
     u16 unk_4D2;
-    struct ObjWindowPiece *arrows[4];
+    struct Sprite *arrows[4];
     u8 unk_4E4[0x1C];
     void *unk_500[7];
-    struct ObjWindowPiece *picture_sprites[4];
+    struct Sprite *picture_sprites[4];
     u16 picture_sprite_count;
     u8 unk_52E[2];
-    struct ObjWindowPiece *unk_530[3];
+    struct Sprite *unk_530[3];
     u16 unk_53C;
     u16 unk_53E;
     u32 unk_540;

@@ -6,13 +6,12 @@
 #include "structs/SysState.h"
 
 s32 RunRoom(void);
-void F_080A80C0(void);
 void AddToCounter(u32, u32);
 void SetFlag(u32);
 void StartScreen(ScreenFunc);
 
 s32 LeaveMapScreen(void) {
-    F_080A80C0();
+    CloseSprites();
     SysState.vblank_callback = NULL;
     REG_DISPCNT = 0;
     if (MapScreen.next_screen != NULL) StartScreen(MapScreen.next_screen);

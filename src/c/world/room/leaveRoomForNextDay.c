@@ -7,7 +7,6 @@
 void ClearDialogueFunction(s32 index);
 void F_0809C030(void);
 void F_080A1814(void);
-void F_080A80C0(void);
 u16 AdvanceTime(void);
 s32 RunDay(void);
 
@@ -19,7 +18,7 @@ s32 LeaveRoomForNextDay(void) {
     for (i = 0; i < 3; i++) ClearDialogueFunction(i);
     F_0809C030();
     F_080A1814();
-    F_080A80C0();
+    CloseSprites();
     SysState.vblank_callback = NULL;
     if (RoomState.next_screen != NULL) {
         StartScreen(RoomState.next_screen);

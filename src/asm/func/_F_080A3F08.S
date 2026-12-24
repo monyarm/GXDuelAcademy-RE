@@ -98,7 +98,7 @@ F_080A3F08:
     str	r0, [r5, #0]
     mov	r2, r8
     ldr	r0, [r2, #0]
-    ldr	r1, =table_17D7178
+    ldr	r1, =sprite_shapes
     ldrh	r2, [r1, #16]
     strh	r2, [r0, #10]
     mov	r3, sl

@@ -1,6 +1,5 @@
 #include "global.h"
-
-void FreeSprite(void *);
+#include "structs/Sprite.h"
 
 extern struct
 {

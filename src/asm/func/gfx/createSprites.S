@@ -1,6 +1,6 @@
-.file "_F_080A8194.S"
+.file "createSprites.S"
 .thumb
-F_080A8194:
+CreateSprites:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -76,7 +76,7 @@ F_080A8194:
     cmp	r4, r0
     blt	.L_loop_2
 .L_skip_5:
-    ldr	r2, =table_17D7178
+    ldr	r2, =sprite_shapes
     mov	sl, r2
     ldr	r0, =0x0000FFFF
     mov	ip, r0
@@ -143,7 +143,7 @@ F_080A8194:
     ldr	r3, [sp, #40]
     ldr	r0, [r6, #0]
     mov	sl, r0
-    ldr	r1, =table_17D7178
+    ldr	r1, =sprite_shapes
     mov	r2, r8
     add	r0, r2, r5
     lsl	r0, r0, #1

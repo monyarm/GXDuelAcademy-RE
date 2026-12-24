@@ -12,7 +12,7 @@ void LoadMapCharacterIcon(u32 i, u32 character, u32 unused, u32 icon) {
     const u8 *tiles;
 
     if (character == 0) {
-        slot->sprite->flags |= 0x200;
+        HIDE_SPRITE(slot->sprite);
         return;
     }
     if (icon != 36) {
@@ -21,6 +21,6 @@ void LoadMapCharacterIcon(u32 i, u32 character, u32 unused, u32 icon) {
     }
     icon = GetMapCharacterIcon(icon);
     tiles = icon * 256 + ui_pda_duelist_icons;
-    CopyTilesToObjColumns((u8 *)&OBJ_VRAM + slot->sprite->unk_8_0 * 64, tiles, 8, 4, 232);
-    slot->sprite->flags &= 0xFCFF;
+    CopyTilesToObjColumns((u8 *)&OBJ_VRAM + slot->sprite->tile * 64, tiles, 8, 4, 232);
+    SHOW_SPRITE(slot->sprite);
 }

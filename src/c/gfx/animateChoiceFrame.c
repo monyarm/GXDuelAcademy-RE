@@ -4,7 +4,6 @@
 
 s32 Div(s32 a, s32 b);
 void ShowChoiceInColor(u32 n);
-void MoveSprites(void *sprites, u32 count, u32 position);
 
 /* moves the four corners of the frame to the choice made and lets its colours go round */
 void AnimateChoiceFrame(u16 has_cards) {

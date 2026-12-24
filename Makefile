@@ -183,14 +183,14 @@ $(GENERATED_ASM_DIR)/c/%.s: $(GENERATED_ASM_DIR)/c_src/%.c | $(TYPES_H) $(ENUM_H
 	$(call COMPILE_C,,$(@:.s=.d))
 
 $(GENERATED_ASM_DIR)/c_src/%.c: $(STAMP_DIR)/format_%.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 $(GENERATED_ASM_DIR)/c_src/data/rom/%.c: $(DATA_DIR)/misc/%.json tools/format_data_file.py tools/gxda/cdata.py
 	@mkdir -p $(@D)
 	python3 tools/format_data_file.py $< $@
 $(GENERATED_ASM_DIR)/c_src/pda_markers7.c $(GENERATED_ASM_DIR)/c_src/pda_markers8.c: $(STAMP_DIR)/format_pda_points.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 $(GENERATED_ASM_DIR)/c_src/related_cards.c $(GENERATED_ASM_DIR)/c_src/fusions.c $(GENERATED_ASM_DIR)/c_src/rituals.c $(GENERATED_ASM_DIR)/c_src/upkeep_costs.c $(GENERATED_ASM_DIR)/c_src/card_stat_text.c $(GENERATED_ASM_DIR)/c_src/same_name_cards.c $(GENERATED_ASM_DIR)/c_src/union_partners.c $(GENERATED_ASM_DIR)/c_src/ai_special_bank.c $(GENERATED_ASM_DIR)/c_src/contact_fusions.c $(GENERATED_ASM_DIR)/c_src/banlist.c $(GENERATED_ASM_DIR)/c_src/password_costs.c $(GENERATED_ASM_DIR)/c_src/field_bonus.c $(GENERATED_ASM_DIR)/c_src/card_effects.c : $(STAMP_DIR)/card_tables.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 $(C_S_FILES:.s=.d): ;
 -include $(C_S_FILES:.s=.d)
@@ -259,7 +259,7 @@ ICON_SETS_S := $(foreach s,$(ICON_SET_NAMES),$(GENERATED_ASM_DIR)/c/icon_set_$(s
 ICON_ASSETS := $(foreach key,$(addprefix type/,$(ICON_KEYS)) $(ICON_SET_KEYS),$(PNG_DIR)/icons/$(key).png)
 
 $(ICON_ASSETS): $(STAMP_DIR)/export_icons.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 # Card artwork: extracted PNGs named after the zero-padded
 # card passwords (see tools/export_card_art.py).  Stems come from the
@@ -276,7 +276,7 @@ $(STAMP_DIR)/export_card_art.stamp: tools/export_card_art.py $(CARD_JSON) $(ORIG
 CARD_ART_ASSETS := $(foreach d,cards card_thumbs,$(foreach stem,$(CARD_ART_STEMS),$(PNG_DIR)/$(d)/$(stem).png))
 
 $(CARD_ART_ASSETS): $(STAMP_DIR)/export_card_art.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 .SECONDEXPANSION:
 
@@ -313,7 +313,7 @@ $(STAMP_DIR)/export_card_packs.stamp: tools/export_card_packs.py $(SHOP_PACKS) $
 PACK_ART_ASSETS := $(foreach stem,$(PACK_ART_STEMS),$(PNG_DIR)/packs/$(stem).png $(PNG_DIR)/packs/small/$(stem).png)
 
 $(PACK_ART_ASSETS): $(STAMP_DIR)/export_card_packs.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 # Pack images are trimmed of blank right/bottom space; pad them back first.
 $(GFX_DIR)/packs/small/%.8bpp $(GFX_DIR)/packs/small/%.gbapal &: \
@@ -352,7 +352,7 @@ $(STAMP_DIR)/export_duelists.stamp: tools/export_duelists.py tools/gxda/characte
 DUELIST_ASSETS := $(foreach a,$(DUELIST_ART),$(PNG_DIR)/duelists/$(a).png)
 
 $(DUELIST_ASSETS): $(STAMP_DIR)/export_duelists.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 $(GFX_DIR)/duelists/%.8bpp $(GFX_DIR)/duelists/%.gbapal &: \
 		$(PNG_DIR)/duelists/%.png tools/pngtobin
@@ -468,14 +468,14 @@ $(STAMP_DIR)/struct_offsets.stamp: $(wildcard src/include/*.h src/include/gba/*.
 	PYTHONPATH=tools python3 -m gxda.structs
 	@touch $@
 $(STRUCT_OFFSETS_INC): $(STAMP_DIR)/struct_offsets.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 # one file per struct (struct_offsets/<Struct>.inc, rewritten only when it changes): the object
 # wrapper includes the ones its source names, so a header edit reassembles only their users
 $(GENERATED_ASM_DIR)/struct_offsets/%.inc: $(STAMP_DIR)/struct_offsets.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 $(TYPES_C) $(TYPES_INC) $(TYPES_H): $(STAMP_DIR)/format_types.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 $(STAMP_DIR)/format_cards.stamp: $(CARD_JSON) $(FORMAT_CARDS) $(TYPES_CSVS) $(DATA_DIR)/regions.jsonc tools/gxda/cards.py tools/gxda/cardtext.py tools/gxda/cdata.py tools/gxda/jsonc.py tools/gxda/textcodec.py $(CARD_ART_BINS)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
@@ -483,7 +483,7 @@ $(STAMP_DIR)/format_cards.stamp: $(CARD_JSON) $(FORMAT_CARDS) $(TYPES_CSVS) $(DA
 	@touch $@
 
 $(CARD_NAMES_C) $(CARD_NAMES_JP_C) $(CARD_DESCS_C) $(CARD_STATS_C) $(CARD_ORDINALS_C) $(CARD_PASSWORD_KEYS_C) $(CARD_SORT_RANK_C) $(CARD_ART_BIN): $(STAMP_DIR)/format_cards.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 # The generated art binaries concatenate the derived card-art bins.
 $(CARD_ART_BIN): $(CARD_ART_BINS)
@@ -494,7 +494,7 @@ $(PACK_ART_C): $(PACK_ART_BINS)
 
 C_S_FILES += $(LOC_THUMBS_S) $(ISLAND_MAP_S)
 $(LOC_THUMBS_C): tools/format_locations.py tools/gxda/cdata.py $(DATA_DIR)/locations.jsonc $(STAMP_DIR)/format_locations.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 $(STAMP_DIR)/format_locations.stamp: tools/format_locations.py tools/gxda/locations.py tools/gxda/cdata.py $(DATA_DIR)/locations.jsonc $(STAMP_DIR)/locations_bins.stamp
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
@@ -502,7 +502,7 @@ $(STAMP_DIR)/format_locations.stamp: tools/format_locations.py tools/gxda/locati
 	@touch $@
 
 $(ISLAND_MAP_C): $(STAMP_DIR)/island_map.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 $(STAMP_DIR)/format_location_titles.stamp: tools/format_location_titles.py tools/gxda/locations.py $(DATA_DIR)/locations.jsonc
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
@@ -510,11 +510,11 @@ $(STAMP_DIR)/format_location_titles.stamp: tools/format_location_titles.py tools
 	@touch $@
 
 $(LOCATION_TITLE_C): $(STAMP_DIR)/format_location_titles.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 C_S_FILES += $(LOCATION_TITLE_S)
 
 $(DUELIST_ART_C): tools/format_duelists.py $(CHARACTERS_JSON) $(STAMP_DIR)/format_duelists.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 $(STAMP_DIR)/format_duelists.stamp: tools/format_duelists.py tools/gxda/characters.py tools/gxda/duelists.py $(CHARACTERS_JSON) $(DUELIST_BINS)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
@@ -530,10 +530,10 @@ $(STAMP_DIR)/export_sound_direct.stamp: tools/export_sound.py tools/gxda/sound.p
 	@touch $@
 
 $(SOUND_DIRECT_WAVS): $(STAMP_DIR)/export_sound_direct.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 $(SOUND_DIRECT_S) $(SOUND_ARCHIVE_S): $(STAMP_DIR)/format_sound.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 $(STAMP_DIR)/format_sound.stamp: tools/format_sound.py tools/gxda/sound.py tools/gxda/elfobj.py $(DATA_DIR)/sfx_direct.json $(ORIG_ROM) $(SOUND_SAMPLE_FILES) $(SOUND_DIRECT_WAVS)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
@@ -546,7 +546,7 @@ $(STAMP_DIR)/format_shop.stamp: $(PACK_ART_BINS) $(SHOP_PACKS) $(FORMAT_SHOP) $(
 	@touch $@
 
 $(SHOP_STRINGS_C) $(PACK_DATA_C) $(PACK_ART_C) $(SHOP_OFFSETS_C): $(STAMP_DIR)/format_shop.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 ROSTER_FILES := $(ROSTER_NAMES_C) $(ROSTER_TABLES_C) $(ROSTER_BIO_PTRS_C) $(ROSTER_REPLY_PTRS_C) $(ROSTER_QUOTE_TABLE_C) $(addprefix $(GENERATED_ASM_DIR)/include/cdata/,roster_en_bios.inc roster_en_duel_quotes.inc)
 C_S_FILES += $(ROSTER_TABLES_S) $(ROSTER_BIO_PTRS_S) $(ROSTER_REPLY_PTRS_S) $(ROSTER_QUOTE_TABLE_S)
@@ -557,7 +557,7 @@ $(STAMP_DIR)/format_characters.stamp: $(CHARACTERS_JSON) $(DATA_DIR)/duel_quote_
 	@touch $@
 
 $(ROSTER_FILES): $(STAMP_DIR)/format_characters.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 $(STAMP_DIR)/format_decks.stamp: $(CHAR_DECKS_YDK) $(GEN_DECKS_YDK) $(STORY_DECKS_YDK) $(EVENT_IDS_JSONC) $(CARD_JSON) $(CHARACTERS_JSON) $(FORMAT_DECKS) tools/gxda/story_decks.py $(STAMP_DIR)/format_cards.stamp
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
@@ -565,7 +565,7 @@ $(STAMP_DIR)/format_decks.stamp: $(CHAR_DECKS_YDK) $(GEN_DECKS_YDK) $(STORY_DECK
 	@touch $@
 
 $(DECKS_C) $(DECKS_STORY_C) $(DECKS_STORY2_C): $(STAMP_DIR)/format_decks.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 $(STAMP_DIR)/format_ai_groups.stamp: $(wildcard $(DATA_DIR)/ai_groups/*.json) $(wildcard $(DATA_DIR)/ai_groups/jp/*.json) $(CARD_JSON) tools/format_ai_groups.py tools/gxda/ai_lists.py tools/gxda/events.py $(STAMP_DIR)/format_cards.stamp
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
@@ -573,7 +573,7 @@ $(STAMP_DIR)/format_ai_groups.stamp: $(wildcard $(DATA_DIR)/ai_groups/*.json) $(
 	@touch $@
 
 $(AI_GROUPS_PRE_C) $(AI_GROUPS_POST_C): $(STAMP_DIR)/format_ai_groups.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 # Tiled scenes: composed PNG + JSON per `.include "<dir>/<name>.S"   @ 0xOFFSET`
 # entry of src/linker.ld or include of a data source, dir scenes or ui (tools/export_scenes.py, tools/gxda/scenes.py).
@@ -597,21 +597,21 @@ $(SCENE_SRC): $(STAMP_DIR)/export_scenes.stamp
 # list them as dependencies (as --MD).
 SCENE_BINS := $(foreach f,$(SCENE_FILES),$(GFX_DIR)/$(f).gbapal $(GFX_DIR)/$(f).4bpp $(GFX_DIR)/$(f).8bpp $(wildcard $(GFX_DIR)/$(f)_part*.4bpp))
 $(SCENE_BINS): $(STAMP_DIR)/format_scenes.stamp ;
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 $(STAMP_DIR)/format_scenes.stamp: tools/format_scenes.py tools/gxda/scenes.py tools/gxda/pngio.py tools/gxda/cdata.py $(SCENES_LAYOUT) $(DATA_DIR)/scene_tables.jsonc $(SCENE_SRC)
 	@mkdir -p $(STAMP_DIR)
 	python3 tools/format_scenes.py
 	@touch $@
 $(SCENE_C): $(STAMP_DIR)/format_scenes.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 $(STAMP_DIR)/format_icon_sets.stamp: tools/format_icon_sets.py tools/export_icons.py $(DATA_DIR)/icon_sets.jsonc $(ICON_BINS)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)/c_src
 	python3 tools/format_icon_sets.py
 	@touch $@
 $(ICON_SETS_C): $(STAMP_DIR)/format_icon_sets.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 C_S_FILES += $(ICON_SETS_S)
 
 # UI/sprite tile sheets: one PNG per palette
@@ -627,7 +627,7 @@ $(STAMP_DIR)/export_ui_gfx.stamp: tools/export_ui_gfx.py tools/gxda/ui_gfx.py to
 	@touch $@
 
 $(UI_ASSETS) $(UI_LAYOUTS): $(STAMP_DIR)/export_ui_gfx.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 $(GFX_DIR)/ui/%.8bpp $(GFX_DIR)/ui/%.gbapal &: $(PNG_DIR)/ui/%.png tools/pngtobin
 	python3 tools/pngpad.py "$<" "$(GFX_DIR)/ui/$*.png" --ui-gfx ui/$*
@@ -650,7 +650,7 @@ $(STAMP_DIR)/format_ui_gfx.stamp: tools/format_ui_gfx.py tools/gxda/ui_gfx.py to
 	python3 tools/format_ui_gfx.py
 	@touch $@
 $(UI_C): $(STAMP_DIR)/format_ui_gfx.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 # Duel cut-ins: 8bpp sheet PNG + darkFunction layouts per character
 # (tools/export_cutins.py, tools/gxda/cutins.py; names from characters.json).
@@ -664,7 +664,7 @@ $(STAMP_DIR)/export_cutins.stamp: tools/export_cutins.py tools/gxda/cutins.py to
 	@touch $@
 
 $(CUTIN_SRC): $(STAMP_DIR)/export_cutins.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 $(GFX_DIR)/cutins/%.8bpp $(GFX_DIR)/cutins/%.gbapal &: $(PNG_DIR)/cutins/%.png tools/pngtobin tools/pngpad.py
 	python3 tools/pngpad.py "$<" "$(GFX_DIR)/cutins/$*.png"
@@ -675,7 +675,7 @@ $(STAMP_DIR)/format_cutins.stamp: tools/format_cutins.py tools/gxda/cutins.py to
 	python3 tools/format_cutins.py
 	@touch $@
 $(GENERATED_ASM_DIR)/c_src/cutins.c: $(STAMP_DIR)/format_cutins.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 C_S_FILES += $(GENERATED_ASM_DIR)/c/cutins.s
 
 # Character dialog sprites: 8bpp body+face images, palette swatches and
@@ -692,7 +692,7 @@ $(STAMP_DIR)/export_dialog_sprites.stamp: tools/export_dialog_sprites.py tools/g
 	@touch $@
 
 $(DIALOG_SRC): $(STAMP_DIR)/export_dialog_sprites.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 $(GFX_DIR)/dialog_sprites/%.8bpp $(GFX_DIR)/dialog_sprites/%.gbapal &: $(PNG_DIR)/dialog_sprites/%.png tools/pngtobin tools/pngpad.py
 	@mkdir -p $(@D)
@@ -704,7 +704,7 @@ $(STAMP_DIR)/format_dialog_sprites.stamp: tools/format_dialog_sprites.py tools/g
 	python3 tools/format_dialog_sprites.py
 	@touch $@
 $(GENERATED_ASM_DIR)/c_src/dialog_sprites.c: $(STAMP_DIR)/format_dialog_sprites.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 C_S_FILES += $(GENERATED_ASM_DIR)/c/dialog_sprites.s
 
 # Shopkeeper art (src/data/shop.json "shopkeepers"): body + face sheet
@@ -720,7 +720,7 @@ $(STAMP_DIR)/export_shopkeepers.stamp: tools/export_shopkeepers.py tools/gxda/sc
 	@touch $@
 
 $(SHOPKEEPER_SRC): $(STAMP_DIR)/export_shopkeepers.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 SHOPKEEPER_C := $(foreach k,$(SHOPKEEPERS),$(GENERATED_ASM_DIR)/c_src/shopkeepers/$(k).c)
 SHOPKEEPER_S := $(foreach k,$(SHOPKEEPERS),$(GENERATED_ASM_DIR)/c/shopkeepers/$(k).s)
@@ -730,7 +730,7 @@ $(STAMP_DIR)/format_shopkeepers.stamp: tools/format_shopkeepers.py tools/format_
 	python3 tools/format_shopkeepers.py
 	@touch $@
 $(SHOPKEEPER_C): $(STAMP_DIR)/format_shopkeepers.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 # Committed semantic/rule/config JSON datasets plus the text-bearing ones
 # still extracted from the ROM.  Every formatter reads src/data/<name>.json;
@@ -749,18 +749,18 @@ $(foreach d,$(if $(filter-out jp,$(BASE_REGION)),$(if $(wildcard $(ROM_jp)),$(JP
 $(STAMP_DIR)/format_demo_duels.stamp: $(CHARACTERS_JSON) $(CARD_JSON) tools/gxda/events.py
 $(STAMP_DIR)/format_exam.stamp: $(CARD_JSON) tools/gxda/events.py tools/gxda/strtab.py tools/gxda/cdata.py tools/gxda/textcodec.py
 $(EXAM_QUESTIONS_C): $(STAMP_DIR)/format_exam.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 TUTORIAL_C := $(GENERATED_ASM_DIR)/c_src/tutorial.c
 TUTORIAL_S := $(GENERATED_ASM_DIR)/c/tutorial.s
 C_S_FILES += $(TUTORIAL_S)
 $(TUTORIAL_C): $(STAMP_DIR)/format_tutorial.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 SCENE_PALETTE_NAMES := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); import scene_palette_steps as s; print(" ".join(s.registry()))')
 SCENE_PALETTE_C := $(foreach n,$(SCENE_PALETTE_NAMES),$(GENERATED_ASM_DIR)/c_src/$(n).c)
 SCENE_PALETTE_S := $(foreach n,$(SCENE_PALETTE_NAMES),$(GENERATED_ASM_DIR)/c/$(n).s)
 C_S_FILES += $(SCENE_PALETTE_S)
 $(SCENE_PALETTE_C): $(STAMP_DIR)/scene_palette_steps.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 $(STAMP_DIR)/format_island_areas.stamp: $(DATA_DIR)/locations.jsonc tools/gxda/locations.py
 $(STAMP_DIR)/format_duels.stamp: $(CHARACTERS_JSON) tools/gxda/duels.py tools/gxda/events.py
@@ -792,16 +792,16 @@ $(STAMP_DIR)/string_headers.stamp: tools/format_string_header.py $(STRING_SOURCE
 	python3 tools/format_string_header.py
 	@touch $@
 $(STRING_HEADERS): $(STAMP_DIR)/string_headers.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 $(STAMP_DIR)/format_system_strings.stamp: tools/format_system_strings.py tools/gxda/cdata.py tools/gxda/textcodec.py tools/gxda/paths.py $(STRING_JSON_SOURCES)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)/c_src/data/text
 	python3 tools/format_system_strings.py
 	@touch $@
 $(SYSTEM_STRING_C): $(STAMP_DIR)/format_system_strings.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 EVENT_TEXT_C := $(GENERATED_ASM_DIR)/c_src/data/rom/event_text.c
 $(EVENT_TEXT_C): $(STAMP_DIR)/format_text_pool.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 DUELIST_NAMES_C := $(GENERATED_ASM_DIR)/c_src/data/text/duelist_names.c
 DUELIST_NAMES_S := $(GENERATED_ASM_DIR)/c/data/text/duelist_names.s
 DEBUG_STRINGS_C := $(GENERATED_ASM_DIR)/c_src/data/text/debug_strings.c
@@ -811,14 +811,14 @@ $(STAMP_DIR)/format_debug_strings.stamp: tools/format_debug_strings.py tools/gxd
 	python3 tools/format_debug_strings.py
 	@touch $@
 $(DEBUG_STRINGS_C): $(STAMP_DIR)/format_debug_strings.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 $(STAMP_DIR)/format_duelist_names.stamp: tools/format_duelist_names.py tools/format_debug_menu.py tools/gxda/cdata.py tools/gxda/textcodec.py $(DATA_DIR)/duelist_names.json $(DATA_DIR)/debug_menu.json
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)/c_src/data/text
 	python3 tools/format_duelist_names.py
 	@touch $@
 $(DUELIST_NAMES_C): $(STAMP_DIR)/format_duelist_names.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 CARD_IDS_H := $(GENERATED_ASM_DIR)/include/card_ids.h
 # Pattern-rule prerequisites expand at parse time, before these header lists
 # are defined, so attach them explicitly here (fresh-clone C builds).
@@ -831,9 +831,9 @@ $(STAMP_DIR)/format_enums.stamp: tools/format_enums.py tools/gxda/events.py tool
 	python3 tools/format_enums.py
 	@touch $@
 $(ENUM_HEADERS): $(STAMP_DIR)/format_enums.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 $(CARD_IDS_H): $(STAMP_DIR)/card_tables.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 $(STAMP_DIR)/card_tables.stamp: tools/format_card_tables.py tools/gxda/card_tables.py tools/gxda/archetypes.py tools/gxda/events.py $(DATA_DIR)/archetypes.jsonc $(CARD_JSON) $(wildcard $(DATA_DIR)/cut_cards.json)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
@@ -888,7 +888,7 @@ C_S_FILES += $(GENERATED_ASM_DIR)/c/sound_tables.s
 # so a change there forces the format step).
 LOCATION_BACKGROUNDS_OBJ := $(GENERATED_ASM_DIR)/obj/location_backgrounds.o
 $(LOCATION_BACKGROUNDS_OBJ): $(STAMP_DIR)/location_backgrounds.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 $(STAMP_DIR)/location_backgrounds.stamp: tools/format_location_backgrounds.py tools/export_location_backgrounds.py tools/gxda/location_bgs.py tools/gxda/scenes.py tools/gxda/elfobj.py $(if $(shell find $(PNG_DIR)/location_backgrounds -newer $(STAMP_DIR)/location_backgrounds.stamp 2>/dev/null | head -1),FORCE)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_location_backgrounds.py
@@ -909,7 +909,7 @@ $(STAMP_DIR)/duel_fields.stamp: tools/duel_fields.py tools/gxda/cdata.py $(CARD_
 	python3 tools/duel_fields.py format
 	@touch $@
 $(DUEL_FIELDS_C) $(DUEL_FIELD_MAPS_C): $(STAMP_DIR)/duel_fields.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 EXAM_UI_C := $(GENERATED_ASM_DIR)/c_src/exam_ui.c
 EXAM_UI_S := $(GENERATED_ASM_DIR)/c/exam_ui.s
@@ -919,7 +919,7 @@ $(STAMP_DIR)/exam_ui.stamp: tools/exam_ui.py tools/gxda/cdata.py $(DATA_DIR)/exa
 	python3 tools/exam_ui.py format
 	@touch $@
 $(EXAM_UI_C): $(STAMP_DIR)/exam_ui.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 # Plain tile pictures (src/data/tile_images.jsonc, tools/tile_images.py).
 TILE_IMAGES := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); import tile_images; print(" ".join(tile_images.images()))' 2>/dev/null)
@@ -927,7 +927,7 @@ TILE_IMAGES := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); impo
 # PNG-to-bin pattern rules never try to rebuild them from src/png.
 TILE_IMAGE_BINS := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); import tile_images; print(" ".join("$(GFX_DIR)/" + k + "." + str(e["bpp"]) + "bpp" for k, e in tile_images.images().items()))' 2>/dev/null)
 $(TILE_IMAGE_BINS): $(STAMP_DIR)/tile_images.stamp ;
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 TILE_OBJECTS := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); import tile_images; print(" ".join(o for _, o, _, _ in tile_images.ld_objects()))')
 TILE_C := $(addprefix $(GENERATED_ASM_DIR)/c_src/,$(patsubst c/%,%.c,$(TILE_OBJECTS)))
 TILE_S := $(addprefix $(GENERATED_ASM_DIR)/c/,$(patsubst c/%,%.s,$(TILE_OBJECTS)))
@@ -937,7 +937,7 @@ $(STAMP_DIR)/tile_images.stamp: tools/tile_images.py tools/gxda/ldruns.py tools/
 	python3 tools/tile_images.py format
 	@touch $@
 $(TILE_C): $(STAMP_DIR)/tile_images.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 # Character PDA face-sheet indices (tools/format_character_pda_icons.py) from
 # characters.json "pda_icon".
@@ -964,16 +964,16 @@ MUSIC_C := $(GENERATED_ASM_DIR)/c_src/music.c
 MUSIC_S := $(GENERATED_ASM_DIR)/c/music.s
 C_S_FILES += $(MUSIC_S)
 $(MUSIC_C): $(STAMP_DIR)/format_music.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 EVENTS_C := $(GENERATED_ASM_DIR)/c_src/events.c
 EVENTS_S := $(GENERATED_ASM_DIR)/c/events.s
 C_S_FILES += $(EVENTS_S)
 $(EVENTS_C): $(STAMP_DIR)/format_events.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 $(GENERATED_ASM_DIR)/c_src/tokens_jp.c $(GENERATED_ASM_DIR)/c_src/tokens.c $(GENERATED_ASM_DIR)/c_src/token_thumbs.c: $(STAMP_DIR)/format_tokens.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 EVENT_DEPS := tools/export_events.py $(addprefix tools/gxda/,events.py eventfile.py eventlib.py eventcheck.py eventids.py eventtext.py duels.py rom.py textpool.py) \
               $(addprefix $(DATA_DIR)/,event_opcodes.jsonc event_ids.jsonc event_labels.jsonc event_names.jsonc sfx_direct.json flags.jsonc duels.json locations.jsonc text_pool.jsonc pda_mails.json strings/05_rank_system.json) \
@@ -991,7 +991,7 @@ $(STAMP_DIR)/format_text_pool.stamp: $(TEXT_POOL_DEPS) $(wildcard $(DATA_DIR)/te
 	python3 tools/format_text_pool.py
 	@touch $@
 $(TEXT_POOL_H): $(STAMP_DIR)/format_text_pool.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 # Songs: lossless MIDI files src/audio/music/<name>.mid (export_sound.py midi),
 # compiled back by tools/format_music.py (gxda/songs.py).
@@ -1011,7 +1011,7 @@ $(STAMP_DIR)/bg_screens.stamp: tools/bg_screens.py tools/gxda/ldruns.py tools/gx
 	python3 tools/bg_screens.py format
 	@touch $@
 $(BG_C): $(STAMP_DIR)/bg_screens.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 # Scene palette animation steps (tools/scene_palette_steps.py).
 $(STAMP_DIR)/scene_palette_steps.stamp: tools/scene_palette_steps.py tools/gxda/cdata.py $(DATA_DIR)/scene_palette_steps.jsonc $(wildcard $(PNG_DIR)/*/*_steps_*.* $(PNG_DIR)/*/*/*_palettes.*)
@@ -1028,7 +1028,7 @@ $(STAMP_DIR)/boot_screens.stamp: tools/boot_screens.py tools/gxda/cdata.py $(DAT
 	python3 tools/boot_screens.py format
 	@touch $@
 $(BOOT_SCREENS_C): $(STAMP_DIR)/boot_screens.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 $(EXTRACTED_JSON_DATASETS:%=$(DATA_DIR)/%.json): $(DATA_DIR)/%.json: | tools/export_%.py
 	python3 tools/export_$*.py
@@ -1055,7 +1055,7 @@ $(STAMP_DIR)/export_font.stamp: tools/export_font.py tools/gxda/font.py $(ORIG_R
 	@touch $@
 
 $(FONT_PNGS): $(STAMP_DIR)/export_font.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 $(FONT_C) $(FONT_DESC_C) &: tools/format_font.py tools/gxda/font.py tools/gxda/textcodec.py tools/gxda/cdata.py tools/gxda/asmout.py $(FONT_SRC)
 	@mkdir -p $(@D)

@@ -6,7 +6,7 @@
 /* the picture of a location that slides in on the island map */
 struct MapLocationPicture
 {
-    struct ObjWindowPiece *sprites[2];
+    struct Sprite *sprites[2];
     u16 x;
     u16 y;
     u16 frames_left;

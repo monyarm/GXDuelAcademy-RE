@@ -6,10 +6,10 @@
 /* the island map's cursor */
 struct MapCursor
 {
-    struct ObjWindowPiece *sprite;
+    struct Sprite *sprite;
     s32 x; /* in 1/16 pixels */
     s32 y;
-    struct ObjWindowPiece *others[4];
+    struct Sprite *others[4];
     u8 unk_1C[2];
     u16 ways;          /* a bit per next_areas that is not -1 */
     s16 next_areas[4]; /* the nearest one above, below, left and right; -1 for none */

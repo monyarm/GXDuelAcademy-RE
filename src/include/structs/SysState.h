@@ -7,6 +7,7 @@
 #include "structs/EventQueue.h"
 #include "structs/OptionPicker.h"
 #include "structs/Dialogue.h"
+#include "structs/Sprite.h"
 
 /* the parameters of one affine transformation lie between the attributes of four OAM entries */
 struct ObjAffine
@@ -66,8 +67,8 @@ struct SysState
     struct EventQueue *unk_1C4;
     struct Dialogue *dialogue; /* GetDialogueTiles and GetDialogueMap find its background's tiles and map */
     struct LayerManager *layers;
-    struct TextBox *text_box; /* the one shown, or NULL */
-    u32 unk_1D4;
+    struct TextBox *text_box;   /* the one shown, or NULL */
+    struct SpriteList *sprites; /* the ones AllocateSprite and DrawSprites use, or NULL */
     struct OptionPicker *option_picker;
     struct Unk1DC *unk_1DC;
     ScreenFunc screen;

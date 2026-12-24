@@ -10,7 +10,6 @@ extern const struct
 void F_080A6224(u32 a0, u16 a1);
 void F_080A60A0(s16 text, void *tiles, u16 color, u32);
 void F_080A6260(s16 text, void *tiles, u16 color, u32);
-u32 F_080A8194(struct ObjWindowPiece **sprites, u32 position, u32 size, u32 tile, u32);
 void ShowChoiceInColor(u16);
 
 /* loads the pictures of the cards that a question offers, and makes their sprites */
@@ -24,13 +23,13 @@ void ExamDuelDisplayCardIcons(void) {
 
         F_080A60A0(screen->choice_cards[i], (u8 *)&OBJ_VRAM + table_17D7124.unk_0[i] * 32, 32, 1);
         F_080A6260(screen->choice_cards[i], (u8 *)&OBJ_VRAM + (tile = table_17D7124.unk_8[i]) * 32, 96, 1);
-        count = F_080A8194(screen->choice_sprites[i], 90 << 16 | 100, 0x50005, tile >> 1, 0x2200);
+        count = CreateSprites(screen->choice_sprites[i], 90 << 16 | 100, 0x50005, tile >> 1, 0x2200);
         for (j = 0; j < count; j++) {
-            struct ObjWindowPiece *piece = screen->choice_sprites[i][j];
+            struct Sprite *piece = screen->choice_sprites[i][j];
 
-            piece->unk_14 = (piece->unk_14 & 96) | 2;
+            SET_SPRITE_ORDER(piece, 2);
             piece = screen->choice_sprites[i][j];
-            piece->unk_14 &= 31;
+            SET_SPRITE_PRIORITY(piece, 0);
         }
     }
     ShowChoiceInColor(screen->choice);

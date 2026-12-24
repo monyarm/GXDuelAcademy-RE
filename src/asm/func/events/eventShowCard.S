@@ -163,7 +163,7 @@ EventShowCard:
     orr	r0, r1
     strh	r0, [r2, #20]
     ldmia	r4!, {r1}
-    ldr	r0, =table_17D7178
+    ldr	r0, =sprite_shapes
     ldrh	r0, [r0, #10]
     strh	r0, [r1, #10]
     movs	r2, #1
@@ -230,7 +230,7 @@ EventShowCard:
     orr	r0, r3
     strh	r0, [r1, #12]
     ldmia	r4!, {r0}
-    ldr	r1, =table_17D7178
+    ldr	r1, =sprite_shapes
     ldrh	r2, [r1, #10]
     mov	r1, sp
     strh	r2, [r1, #4]
@@ -279,7 +279,7 @@ EventShowCard:
     orr	r0, r5
     strb	r0, [r1, #9]
     ldr	r0, [r2, #0]
-    ldr	r1, =table_17D7178
+    ldr	r1, =sprite_shapes
     ldrh	r1, [r1, #12]
     mov	r9, r1
     strh	r1, [r0, #10]
@@ -341,7 +341,7 @@ EventShowCard:
     orr	r0, r5
     strb	r0, [r1, #9]
     ldr	r1, [r2, #0]
-    ldr	r5, =table_17D7178
+    ldr	r5, =sprite_shapes
     ldrh	r0, [r5, #8]
     strh	r0, [r1, #10]
     movs	r6, #1
@@ -408,7 +408,7 @@ EventShowCard:
     orr	r0, r6
     strb	r0, [r1, #9]
     ldr	r0, [r2, #0]
-    ldr	r1, =table_17D7178
+    ldr	r1, =sprite_shapes
     ldrh	r5, [r1, #4]
     strh	r5, [r0, #10]
     movs	r2, #1

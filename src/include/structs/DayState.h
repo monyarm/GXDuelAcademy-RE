@@ -10,9 +10,9 @@ struct DayState
 {
     ScreenFunc next_screen;
     u16 sprite_count;
-    s16 timer;                         /* of ShowDate */
-    struct ObjWindowPiece *sprites[8]; /* the date */
-    u16 character_events[36];          /* the story event a character waits with (PlaceStoryEvent), or 0 */
+    s16 timer;                 /* of ShowDate */
+    struct Sprite *sprites[8]; /* the date */
+    u16 character_events[36];  /* the story event a character waits with (PlaceStoryEvent), or 0 */
 };
 
 extern struct DayState DayState asm("NextScreen");

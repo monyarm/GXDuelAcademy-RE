@@ -6,9 +6,8 @@
 
 extern u8 UnkRam_0202C5D0[];
 void SetTextCanvas(void *pixels);
-void F_080A7D64(void *sprites);
 void FadeScreenToBlack(void);
-u32 CreateDateSprites(u32 day, u32 tile, u32 palette, struct ObjWindowPiece **sprites);
+u32 CreateDateSprites(u32 day, u32 tile, u32 palette, struct Sprite **sprites);
 
 /* skips it if today's date was shown already */
 s32 InitDateDisplay(void) {
@@ -16,7 +15,7 @@ s32 InitDateDisplay(void) {
         if (SysState.days_passed) SysState.days_passed--;
         SysState.days_passed = 0; /* so only the last of the days that passed is shown */
         SetTextCanvas(UnkRam_0202C5D0);
-        F_080A7D64(&ScreenWork);
+        InitSprites(&ScreenWork);
         FadeScreenToBlack();
         DayState.sprite_count =
             CreateDateSprites(SaveData.today - SysState.days_passed, 0, 0, DayState.sprites);

@@ -1,8 +1,6 @@
 #include "global.h"
 #include "structs/MapMenu.h"
 
-void FreeSprite(struct ObjWindowPiece *sprite);
-
 void FreeMapMenuSprites(void) {
     struct MapMenuEntry *entry = MapMenu;
     u32 i, j;

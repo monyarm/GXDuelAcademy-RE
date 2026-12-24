@@ -26,6 +26,6 @@ s32 OpenIslandMap(void) {
     CreateLocationPictureSprites();
     CreateCharacterIcons();
     F_080EBB70();
-    MapCursor.sprite->flags &= 0xFCFF;
+    SHOW_SPRITE(MapCursor.sprite);
     return 1;
 }

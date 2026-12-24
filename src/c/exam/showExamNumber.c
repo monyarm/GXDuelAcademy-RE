@@ -7,7 +7,6 @@ extern const u8 *const exam_ui_tiles_table[];
 extern const u16 *const exam_ui_palettes_table[];
 void CallsFastClearMemory(void *dst, u32 size);
 void CopyData(void *dst, const void *src, u32 size);
-u32 F_080A8194(struct ObjWindowPiece **sprites, u32 position, u32 size, u32 tile, u32);
 
 /* shows a number of 1 to 99 in the middle of the exam's screen, behind its picture (13) */
 s32 ShowExamNumber(u32 number) {
@@ -39,9 +38,9 @@ s32 ShowExamNumber(u32 number) {
     }
     CopyData(&OBJ_PLTT, exam_ui_palettes_table[13], 32);
     screen->picture_sprite_count =
-        F_080A8194(screen->picture_sprites, SCREEN_POSITION(64, 24), 0x40008, 0x174, 0x200);
+        CreateSprites(screen->picture_sprites, SCREEN_POSITION(64, 24), 0x40008, 0x174, 0x200);
     for (i = 0; i < screen->picture_sprite_count; i++) {
-        screen->picture_sprites[i]->unk_14 &= 31;
-        screen->picture_sprites[i]->unk_14 &= 96;
+        SET_SPRITE_PRIORITY(screen->picture_sprites[i], 0);
+        SET_SPRITE_ORDER(screen->picture_sprites[i], 0);
     }
 }

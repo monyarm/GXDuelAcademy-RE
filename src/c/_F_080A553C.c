@@ -1,6 +1,5 @@
 #include "global.h"
 #include "structs/SysState.h"
-void FreeSprite(u32);
 void F_080A553C(void) {
     u32 i;
     u32 *p;

@@ -323,7 +323,7 @@ F_080EB7C4:
     orr	r0, r1
     strb	r0, [r2, #9]
     ldr	r1, [r4, #0]
-    ldr	r6, =table_17D7178
+    ldr	r6, =sprite_shapes
     ldrh	r0, [r6, #10]
     strh	r0, [r1, #10]
     ldr	r0, [r4, #0]

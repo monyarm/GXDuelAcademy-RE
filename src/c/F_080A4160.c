@@ -2,7 +2,6 @@
 #include "structs/SysState.h"
 #include "structs/Unk1DC.h"
 
-void FreeSprite(void *);
 void CallsFastClearMemory(void *dst, u32 size);
 
 void F_080A4160(void) {

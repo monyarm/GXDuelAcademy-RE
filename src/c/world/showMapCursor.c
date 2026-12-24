@@ -6,9 +6,9 @@ void ShowMapCursor(u16 shown) {
     u32 i;
 
     if (shown) {
-        MapCursor.sprite->flags &= ~(3 << 8);
+        SHOW_SPRITE(MapCursor.sprite);
         return;
     }
-    MapCursor.sprite->flags |= 2 << 8;
-    for (i = 0; i < 4; i++) MapCursor.others[i]->flags |= 2 << 8;
+    HIDE_SPRITE(MapCursor.sprite);
+    for (i = 0; i < 4; i++) HIDE_SPRITE(MapCursor.others[i]);
 }

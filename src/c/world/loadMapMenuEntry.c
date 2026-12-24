@@ -44,7 +44,7 @@ void LoadMapMenuEntry(u32 index, u32 area, u32 choice) {
     DrawText(4, 2, 0x101, LoadPlaceName(*menu));
     DrawTextOnObj((u8 *)&OBJ_VRAM + 0x4000 + index * 0x800, 0);
     for (i = 0; i < 4; i++) {
-        entry->sprites[i]->tile = table_17D7178[6];
-        entry->sprites[i]->unk_14 &= 31;
+        entry->sprites[i]->shape = SPRITE_SHAPE(32, 16);
+        SET_SPRITE_PRIORITY(entry->sprites[i], 0);
     }
 }

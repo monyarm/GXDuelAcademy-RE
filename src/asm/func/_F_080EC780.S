@@ -55,7 +55,7 @@ F_080EC780:
     orr	r1, r2
     strb	r1, [r0, #9]
     ldr	r1, [r4, #0]
-    ldr	r0, =table_17D7178
+    ldr	r0, =sprite_shapes
     ldrh	r0, [r0, #12]
     strh	r0, [r1, #10]
     ldr	r1, [r4, #0]

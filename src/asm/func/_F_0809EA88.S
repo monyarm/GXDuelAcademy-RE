@@ -49,7 +49,7 @@ F_0809EA88:
     bl	AllocateSprite
     ldr	r3, =RoomState
     str	r0, [r3, #36]
-    ldr	r1, =table_17D7178
+    ldr	r1, =sprite_shapes
     ldrh	r1, [r1, #12]
     strh	r1, [r0, #10]
     ldr	r2, [r3, #36]
@@ -191,7 +191,7 @@ F_0809EA88:
     movs	r4, #128
     lsl	r4, r4, #3
     str	r4, [sp, #0]
-    bl	F_080A8194
+    bl	CreateSprites
     strh	r0, [r5, #20]
     ldr	r1, =SysState
     ldr	r3, =0x000001F3

@@ -44,7 +44,7 @@ F_080EC3F4:
     ldr	r0, [r4, #0]
     strh	r6, [r0, #6]
     ldr	r1, [r4, #0]
-    ldr	r0, =table_17D7178
+    ldr	r0, =sprite_shapes
     ldrh	r0, [r0, #12]
     strh	r0, [r1, #10]
     ldr	r2, [r4, #0]

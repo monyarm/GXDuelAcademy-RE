@@ -11,14 +11,14 @@ void CreateCharacterIcons(void) {
 
     for (i = 0; i < 7; icon++, i++) {
         icon->sprite = AllocateSprite(-192, i * 16 + 16, (i & 3) * 4 + (u16)((i >> 2) * 64 + 128));
-        icon->sprite->unk_8_12 = 0;
-        icon->sprite->tile = 128;
-        icon->sprite->unk_14 &= 31;
-        icon->sprite->unk_14 = (icon->sprite->unk_14 & 96) | (((7 - i) * 2 + 2) & 31);
-        icon->sprite->flags |= 0x200;
-        icon->sprite->flags |= 0x2000;
-        icon->sprite->unk_4 = 16;
-        icon->sprite->unk_6 = 0;
+        icon->sprite->palette = 0;
+        icon->sprite->shape = 128; /* 32x32 */
+        SET_SPRITE_PRIORITY(icon->sprite, 0);
+        SET_SPRITE_ORDER(icon->sprite, ((7 - i) * 2 + 2) & 31);
+        HIDE_SPRITE(icon->sprite);
+        icon->sprite->flags |= SPRITE_8BPP;
+        icon->sprite->origin_x = 16;
+        icon->sprite->origin_y = 0;
         icon->unk_6 = 0;
         icon->unk_4 = 0;
     }

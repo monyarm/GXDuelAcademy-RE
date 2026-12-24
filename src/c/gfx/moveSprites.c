@@ -1,19 +1,15 @@
 #include "global.h"
+#include "structs/Sprite.h"
 
-struct Point
-{
-    s16 x, y;
-};
-
-/* moves a group of points so that the first is at a position (y << 16 | x) */
-void MoveSprites(struct Point **points, u32 count, u32 position) {
-    s32 x = points[0]->x, y = points[0]->y;
+/* moves a group of sprites so that the first is at a position (y << 16 | x) */
+void MoveSprites(struct Sprite **sprites, u32 count, u32 position) {
+    s32 x = sprites[0]->x, y = sprites[0]->y;
     u32 i;
 
     for (i = 0; i < count; i++) {
-        struct Point *point = *points;
+        struct Sprite *sprite = *sprites;
 
-        point->x = position + (point->x - x);
-        point->y = (position >> 16) + ((*points++)->y - y);
+        sprite->x = position + (sprite->x - x);
+        sprite->y = (position >> 16) + ((*sprites++)->y - y);
     }
 }

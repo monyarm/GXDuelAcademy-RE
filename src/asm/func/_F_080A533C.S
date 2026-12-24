@@ -27,7 +27,7 @@ F_080A533C:
     add	r2, r6, r3
     add	r2, r2, r1
     str	r0, [r2, #0]
-    ldr	r1, =table_17D7178
+    ldr	r1, =sprite_shapes
     ldrh	r1, [r1, #10]
     strh	r1, [r0, #10]
     ldr	r1, [r2, #0]

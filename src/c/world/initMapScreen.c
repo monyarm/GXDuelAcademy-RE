@@ -10,7 +10,6 @@ void ResetBgAffine(void);
 void BgResetOffsets(void);
 void FadeScreenToBlack(void);
 void SetTextCanvas(void *canvas);
-void F_080A7D64(void *layers);
 void ScrollMapBg(void);
 u16 ChooseMail(struct NewMail *out);
 
@@ -36,7 +35,7 @@ s32 InitMapScreen(void) {
         }
     }
     SetTextCanvas(&ScreenWork);
-    F_080A7D64(MapScreen.unk_30);
+    InitSprites(&MapScreen.sprites);
     MapScreen.next_screen = NULL;
     MapScreen.mail_event = ChooseMail(&MapScreen.new_mail);
     SysState.vblank_callback = ScrollMapBg;
