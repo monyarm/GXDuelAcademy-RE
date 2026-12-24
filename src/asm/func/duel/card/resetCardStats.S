@@ -103,7 +103,7 @@ ResetCardStats:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     mov	r9, r0
-    bl	F_0800ED68
+    bl	BreakCardLinks
     pop	{r3, r4, r5}
     mov	r8, r3
     mov	r9, r4

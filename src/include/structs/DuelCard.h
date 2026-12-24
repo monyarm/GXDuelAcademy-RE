@@ -76,7 +76,7 @@ struct DuelCard
     u8 linked_by_count:4;
     u8 unk_1A_4:4;
     u8 unk_1B;
-    u16 linked_by[16]; /* cards linked to this one: card-location byte | kind << 8 (_F_0800ED68) */
+    u16 linked_by[16]; /* cards linked to this one: card-location byte | kind << 8 (BreakCardLinks) */
     u32 flags[5];
 }; /* size 0x50 */
 

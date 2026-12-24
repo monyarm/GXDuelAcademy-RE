@@ -327,7 +327,7 @@ F_08077544:
     lsl	r1, r1, #17
     lsr	r1, r1, #17
     movs	r0, #0
-    bl	F_08070450
+    bl	AskSummonWithoutTribute
     cmp	r0, #0
     bne	.L_skip_37
     b	.L_F_08077F52

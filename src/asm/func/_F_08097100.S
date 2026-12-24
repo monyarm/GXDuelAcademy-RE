@@ -68,7 +68,7 @@ F_08097100:
     ldrh	r2, [r4, #36]
     lsl	r1, r2, #17
     lsr	r1, r1, #17
-    bl	F_08096FB0
+    bl	DrawTokenNameInBar
     ldr	r0, =OBJ_VRAM + 0x180
     add	r4, #48
     ldrb	r2, [r4, #0]
@@ -124,7 +124,7 @@ F_08097100:
     ldrh	r2, [r4, #36]
     lsl	r1, r2, #17
     lsr	r1, r1, #17
-    bl	F_08096E58
+    bl	DrawCardNameInBar
     add	r5, r4, #0
     add	r5, #48
     ldrb	r0, [r5, #0]

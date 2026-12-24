@@ -90,7 +90,8 @@ struct SysState
     u16 vblank_timer_on:1;
     u16 unk_200;
     u8 unk_202_0:1;
-    u8 unk_202_1:7;
+    u8 unk_202_1:1;
+    u8 unk_202_2:6;
     u8 unk_203[1];
     u16 (*run_duel)(void); /* the duel StartDuel set up: a step until it returns 1 */
     u16 duel_kind:3;

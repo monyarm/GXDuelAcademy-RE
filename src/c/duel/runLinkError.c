@@ -1,0 +1,67 @@
+#include "global.h"
+#include "structs/SysState.h"
+#include "game/screen.h"
+
+s32 QueueDuelCommandNoArgs(u16 command);
+u32 FadeOut(s32 speed);
+void F_080E6E10(void);
+void BgResetOffsets(void);
+void F_08029430(void);
+s32 F_08009D20(void);
+s32 F_08009D30(void);
+s32 F_08009D4C(void);
+s32 F_08009D5C(void);
+void StopMusic(void);
+
+#define NEXT_STEP() SysState.duel_substep++
+
+/* the link has failed: shows the error; 1 at the end */
+s32 RunLinkError(void) {
+    switch (SysState.duel_substep) {
+        case 0:
+            QueueDuelCommandNoArgs(0xE700);
+            if (FadeOut(4)) {
+                F_080E6E10();
+                REG_DISPCNT = 0;
+                SysState.vblank_callback = NULL;
+                REG_IME = 0;
+                REG_IE &= ~IE_HBLANK;
+                REG_IME = 1;
+                REG_IME = 0;
+                REG_IE &= ~IE_HBLANK;
+                IrqHandlerTable[1] = 0;
+                REG_IME = 1;
+                BgResetOffsets();
+                F_08029430();
+                NEXT_STEP();
+            }
+            return 0;
+        case 1:
+            if (F_08009D20()) {
+                F_08029430();
+                NEXT_STEP();
+            }
+            return 0;
+        case 2:
+            if (F_08009D30()) {
+                F_08029430();
+                NEXT_STEP();
+            }
+            return 0;
+        case 3:
+            if (F_08009D4C()) {
+                F_08029430();
+                NEXT_STEP();
+            }
+            return 0;
+        case 4:
+            if (F_08009D5C()) {
+                F_08029430();
+                StopMusic();
+                SysState.unk_202_1 = 1;
+                NEXT_STEP();
+            }
+            return 0;
+    }
+    return 1;
+}

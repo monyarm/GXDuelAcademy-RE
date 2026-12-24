@@ -1,0 +1,49 @@
+#include "global.h"
+#include "structs/Duelist.h"
+#include "strings/system_string.h"
+#include "structs/DuelField.h"
+#include "structs/DuelState.h"
+#include "structs/PromptState.h"
+#include "structs/TargetSelect.h"
+#include "game/duel.h"
+
+s32 CountEmptyFieldSlots(u32 player);
+s32 CountOtherTributableMonsters(u32 player, u32 location, u32 states, u16 exclude);
+void AskYesOrNoQuestion(const char *text);
+
+#define WITHOUT_TRIBUTE 1
+#define TWO_TRIBUTES    2
+
+#define OFFER_TWO_MONSTERS()                                          \
+    AskYesOrNoQuestion(str_you_must_offer_2_monsters_to_summon_this); \
+    DUEL_FIELD->select.unk_5C = 0;                                    \
+    DUEL_FIELD->select.unk_5A_1 = 0;                                  \
+    DUEL_FIELD->select.unk_59_1 = 2;                                  \
+    return 0
+
+/* for a monster that needs no Tribute as the only card in the hand: how to summon it; 1 without a Tribute */
+s32 AskSummonWithoutTribute(s32 player) {
+    u32 step = DUEL_FIELD->select.unk_5A_1;
+
+    if (step == 0) {
+        s32 ways = 0;
+
+        if ((LOCATION_CARD(DuelState.unk_1C_9).zone & 127) == ZONE_HAND && Duelist[player].hand_count == 1 &&
+            CountEmptyFieldSlots(player) > 0)
+            ways = WITHOUT_TRIBUTE;
+        if (CountOtherTributableMonsters(player, 255, 1, 255) > 1) ways |= TWO_TRIBUTES;
+        switch (ways) {
+            default:
+                AskYesOrNoQuestion(str_you_can_summon_this_card_without_a_tribu);
+                DUEL_FIELD->select.unk_5A_1++;
+                return 0;
+            case TWO_TRIBUTES:
+                OFFER_TWO_MONSTERS();
+            case WITHOUT_TRIBUTE:
+                break;
+        }
+    } else if (PromptState.answer) {
+        OFFER_TWO_MONSTERS();
+    }
+    return 1;
+}
