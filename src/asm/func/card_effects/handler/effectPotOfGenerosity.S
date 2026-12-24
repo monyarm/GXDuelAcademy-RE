@@ -42,7 +42,7 @@ EffectPotOfGenerosity:
 .L_skip_2:
     movs	r0, #5
     movs	r1, #0
-    bl	ClearZoneEffects
+    bl	StartEffectCardList
     ldr	r4, =DuelState + 0x24
     movs	r0, #0
     movs	r1, #2

@@ -34,7 +34,7 @@ s32 EffectGoodGoblinHousekeeping(struct CardEffectArgs *args, u32 target) {
             AskQuestion(text);
             return 126;
         case 126:
-            ClearZoneEffects(5, 0);
+            StartEffectCardList(EFFECT_LIST_HAND, 0);
             OpenEffectCardList(1, 1);
             return 125;
         case 125:

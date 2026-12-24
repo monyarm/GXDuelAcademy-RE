@@ -244,7 +244,7 @@ EffectFusionFromGraveyard:
 .L_step125_pick_materials:
     movs	r0, #6
     movs	r1, #0
-    bl	ClearZoneEffects
+    bl	StartEffectCardList
     movs	r4, #0
     ldr	r1, =EffectContext
     ldr	r2, =EffectContext_unk_80A

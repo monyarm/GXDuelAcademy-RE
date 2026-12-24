@@ -375,7 +375,7 @@ F_08051298:
     add	r1, r5, #0
     movs	r2, #3
     add	r3, r5, #0
-    bl	F_08026B74
+    bl	RequestTribute
     b	.L_skip_24
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -399,7 +399,7 @@ F_08051298:
     lsl	r0, r0, #16
     lsr	r0, r0, #23
     movs	r1, #1
-    bl	RequestTargetSelectEquippedMonster
+    bl	RequestSpellCounters
 .L_skip_24:
     mov	r5, r9
     ldrb	r3, [r5, #0]

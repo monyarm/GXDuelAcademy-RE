@@ -12,6 +12,6 @@ s32 AskCardType(void) {
         DUEL_FIELD->select.action_step++;
         return 0;
     }
-    DUEL_FIELD->select.answer = PromptState.answer;
+    DUEL_FIELD->select.answers[0] = PromptState.answer;
     return 1;
 }

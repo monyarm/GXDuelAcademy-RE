@@ -15,9 +15,11 @@ static inline u16 OtherPlayer(u16 player) {
 /* the same place on the side of another player */
 #define LOCATION_WITH_PLAYER(location, player) \
     ((location) != LOCATION_NONE ? (player) << 7 | ((location) & 0x7F) : LOCATION_NONE)
-#define LOCATION_SLOT(location) ((location) & 0x7F)
-#define LOCATION_CARD(location) (Duelist[LOCATION_PLAYER(location)].cards[LOCATION_SLOT(location)])
-#define LOCATION(player, slot)  (((player) & 1) << 7 | (slot) & 0x7F)
+/* the location as the other GBA counts the players: its player is the opponent there */
+#define LOCATION_SWAP_PLAYER(location) LOCATION_WITH_PLAYER(location, LOCATION_PLAYER(location) ^ 1)
+#define LOCATION_SLOT(location)        ((location) & 0x7F)
+#define LOCATION_CARD(location)        (Duelist[LOCATION_PLAYER(location)].cards[LOCATION_SLOT(location)])
+#define LOCATION(player, slot)         (((player) & 1) << 7 | (slot) & 0x7F)
 /* of an entry of DuelCard.linked_by */
 #define LINK_KIND(entry) ((u8)((entry) >> 8) & 15)
 /* a DuelCard.zone value: the player in bit 7, enum Zone below */
@@ -277,5 +279,16 @@ void QueueActionParam(u16 action, u16 param);
     DuelProgress.phase_step = DUEL_STEP_FINISH_DUEL; \
     DUEL_FIELD->select.phase_state = 0;              \
     DUEL_FIELD->select.phase_frames = 0
+
+/* what StartEffectCardList fills the card list with before */
+enum EffectListSource
+{
+    EFFECT_LIST_FUSION_DECK = 1,
+    EFFECT_LIST_DECK = 2,
+    EFFECT_LIST_GRAVEYARD = 3,
+    EFFECT_LIST_REMOVED = 4,
+    EFFECT_LIST_HAND = 5,
+    EFFECT_LIST_EMPTY = 6,
+};
 
 #endif

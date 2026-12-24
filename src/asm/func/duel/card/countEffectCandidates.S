@@ -17,7 +17,7 @@ CountEffectCandidates:
     str	r1, [sp, #132]
     movs	r0, #6
     movs	r1, #0
-    bl	ClearZoneEffects
+    bl	StartEffectCardList
     ldr	r0, =CARD_KINGS_KNIGHT
     cmp	r4, r0
     bne	.L_skip
@@ -11997,7 +11997,7 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_08061288_loop
 .L_F_08061382:
-    bl	F_0800B858
+    bl	GetCardListCount
     cmp	r0, #0
     bne	.L_F_08061288_skip_6
     movs	r0, #0
@@ -12056,7 +12056,7 @@ CountEffectCandidates:
 .L_F_08061288_skip_10:
     add	r6, #1
 .L_F_08061288_skip_9:
-    bl	F_0800B858
+    bl	GetCardListCount
     cmp	r6, r0
     blt	.L_F_08061288_loop_2
 .L_F_08061288_skip_8:
@@ -12114,11 +12114,11 @@ CountEffectCandidates:
 .L_F_08061288_skip_14:
     add	r6, #1
 .L_F_08061288_skip_11:
-    bl	F_0800B858
+    bl	GetCardListCount
     cmp	r6, r0
     blt	.L_F_08061288_loop_3
 .L_F_08061486:
-    bl	F_0800B858
+    bl	GetCardListCount
 .L_F_0806148A:
     add	sp, #156
     pop	{r3, r4, r5}

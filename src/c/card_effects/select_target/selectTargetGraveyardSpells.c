@@ -17,7 +17,7 @@ s32 SelectTargetGraveyardSpells(struct CardEffectArgs *args) {
             EffectContext.select_target_step++;
             return 0;
         case 1:
-            ClearZoneEffects(6, 0);
+            StartEffectCardList(EFFECT_LIST_EMPTY, 0);
             CountEffectCandidates(args->player, card_number_to_id[LOCATION_CARD(args->location).card],
                                   0xFFFF);
             OpenEffectCardList(2, 1);

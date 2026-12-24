@@ -12,11 +12,11 @@ s32 EffectGamble(struct CardEffectArgs *args) {
     if (!args->negated) {
         if (EffectContext.handler_step != EFFECT_HANDLER_STEP_127) {
             if (EffectContext.handler_step == EFFECT_HANDLER_STEP_START) {
-                SetTargetSelectRequest(args->player, 21, 0, 0);
+                SetTargetSelectRequest(args->player, REQUEST_COIN_CALL, 0, 0);
                 return EFFECT_HANDLER_STEP_127;
             }
         } else {
-            if (DUEL_FIELD->select.answer != 0) {
+            if (DUEL_FIELD->select.answers[0] != 0) {
 
                 if (Duelist[args->player].hand_count <= 4u)
                     DrawCards(args->player, 5 - Duelist[args->player].hand_count);

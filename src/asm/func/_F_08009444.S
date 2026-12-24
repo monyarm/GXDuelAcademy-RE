@@ -83,7 +83,7 @@ F_08009444:
     lsl	r1, r0, #30
     lsr	r1, r1, #31
     movs	r0, #1
-    bl	ClearZoneEffects
+    bl	StartEffectCardList
     ldrb	r4, [r4, #27]
     lsl	r1, r4, #30
     lsr	r1, r1, #31
@@ -97,7 +97,7 @@ F_08009444:
     lsl	r1, r2, #30
     lsr	r1, r1, #31
     movs	r0, #2
-    bl	ClearZoneEffects
+    bl	StartEffectCardList
     ldrb	r4, [r4, #27]
     lsl	r1, r4, #30
     lsr	r1, r1, #31
@@ -152,7 +152,7 @@ F_08009444:
 .L_skip_10:
     movs	r0, #3
     add	r1, r5, #0
-    bl	ClearZoneEffects
+    bl	StartEffectCardList
     movs	r0, #3
 .L_loop:
     add	r1, r5, #0
@@ -161,7 +161,7 @@ F_08009444:
 .L_skip_14:
     movs	r0, #4
     add	r1, r5, #0
-    bl	ClearZoneEffects
+    bl	StartEffectCardList
     movs	r0, #4
     b	.L_loop
 .L_skip_12:

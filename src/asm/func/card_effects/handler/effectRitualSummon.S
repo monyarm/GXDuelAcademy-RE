@@ -79,7 +79,7 @@ EffectRitualSummon:
 .L_skip_3:
     movs	r0, #6
     movs	r1, #0
-    bl	ClearZoneEffects
+    bl	StartEffectCardList
     ldrb	r1, [r6, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
@@ -204,7 +204,7 @@ EffectRitualSummon:
 .L_case_6:
     movs	r0, #6
     movs	r1, #0
-    bl	ClearZoneEffects
+    bl	StartEffectCardList
     movs	r7, #0
     movs	r5, #0
     ldr	r0, =Duelist

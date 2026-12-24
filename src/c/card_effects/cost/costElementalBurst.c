@@ -19,7 +19,7 @@ s32 CostElementalBurst(struct CardEffectArgs *args) {
             EffectContext.cost_step++;
             break;
         case 1:
-            ClearZoneEffects(6, 0);
+            StartEffectCardList(EFFECT_LIST_EMPTY, 0);
             for (i = 0; i < 5; i++) {
                 u32 location = TargetSelect.field[args->player][i];
                 if (location != LOCATION_NONE && (u16)CanTributeCard(location, 3, args->location))

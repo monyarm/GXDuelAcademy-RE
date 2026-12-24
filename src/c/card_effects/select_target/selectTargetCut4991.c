@@ -19,11 +19,11 @@ s32 SelectTargetCut4991(struct CardEffectArgs *args) {
             EffectContext.select_target_step++;
             return 0;
         case 5:
-            SetTargetSelectRequest(OPPONENT(args->player), 14, DUEL_FIELD->select.answer,
-                                   DUEL_FIELD->select.unk_48);
+            SetTargetSelectRequest(OPPONENT(args->player), 14, DUEL_FIELD->select.answers[0],
+                                   DUEL_FIELD->select.answers[1]);
             EffectContext.select_target_step++;
             return 0;
     }
-    AddEffectTarget(args, DUEL_FIELD->select.answer + 1);
+    AddEffectTarget(args, DUEL_FIELD->select.answers[0] + 1);
     return 1;
 }

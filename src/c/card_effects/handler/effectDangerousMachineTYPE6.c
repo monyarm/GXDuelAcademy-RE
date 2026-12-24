@@ -41,10 +41,10 @@ s32 EffectDangerousMachineTYPE6(struct CardEffectArgs *args) {
             }
             break;
         case 120:
-            F_08026A3C(args->player, 1, 0, 0);
+            RequestDiscard(args->player, 1, 0, 0);
             return 10;
         case 110:
-            F_08026A3C(OPPONENT(args->player), 1, 0, 1);
+            RequestDiscard(OPPONENT(args->player), 1, 0, 1);
             return 10;
         case 100:
             AskQuestion(str_select_opponents_monster_to_destroy);

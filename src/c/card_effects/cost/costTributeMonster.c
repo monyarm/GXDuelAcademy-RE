@@ -14,7 +14,7 @@ s32 CostTributeMonster(struct CardEffectArgs *args) {
     switch (EffectContext.cost_step) {
         case 0:
             if (args->player) {
-                F_08026B74(args->player, 255, 3, args->location);
+                RequestTribute(args->player, 255, 3, args->location);
                 EffectContext.cost_step = 10;
                 break;
             }

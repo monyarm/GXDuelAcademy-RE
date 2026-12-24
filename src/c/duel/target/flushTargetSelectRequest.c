@@ -17,7 +17,7 @@ void FlushTargetSelectRequest(void) {
     if (DUEL_FIELD->select.request_player && SysState.duel_linked) {
         u32 request = DUEL_FIELD->select.request;
 
-        if (request != 3) {
+        if (request != REQUEST_RANDOM_DISCARD) {
             data[0] = request;
             LoadDataInWordChuncks(&data[1], DUEL_FIELD->select.request_args,
                                   sizeof(DUEL_FIELD->select.request_args));

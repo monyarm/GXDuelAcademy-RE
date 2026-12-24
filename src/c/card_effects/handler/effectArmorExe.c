@@ -37,7 +37,7 @@ s32 EffectArmorExe(struct CardEffectArgs *args) {
             DestroyCard(args->player, args->location, args->location);
             break;
         case 127:
-            ClearZoneEffects(6, 0);
+            StartEffectCardList(EFFECT_LIST_EMPTY, 0);
             for (i = 0; i <= 9; i++) {
                 u32 location = DUEL_FIELD->select.field[args->player][i];
 

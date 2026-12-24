@@ -818,7 +818,7 @@ RunStandbyPhase:
 .L_skip_47:
     movs	r0, #6
     movs	r1, #0
-    bl	ClearZoneEffects
+    bl	StartEffectCardList
     movs	r5, #0
     ldr	r1, =EffectContext
     ldr	r2, =EffectContext_order_count

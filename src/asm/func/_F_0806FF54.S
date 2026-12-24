@@ -197,7 +197,7 @@ F_0806FF54:
     add	r6, r0, #0
     movs	r0, #6
     movs	r1, #0
-    bl	ClearZoneEffects
+    bl	StartEffectCardList
     movs	r7, #0
     mov	r1, r8
     mul	r1, r4

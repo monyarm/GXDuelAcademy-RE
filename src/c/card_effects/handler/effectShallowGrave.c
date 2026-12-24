@@ -31,21 +31,22 @@ s32 EffectShallowGrave(struct CardEffectArgs *args) {
                 CountEffectCandidates(EffectContext.handler_counter,
                                       card_number_to_id[LOCATION_CARD(args->location).card],
                                       args->location) > 0) {
-                SetTargetSelectRequest(EffectContext.handler_counter, 17, LOCATION_CARD(args->location).card,
-                                       args->location);
+                SetTargetSelectRequest(EffectContext.handler_counter, REQUEST_MONSTER_TO_SUMMON,
+                                       LOCATION_CARD(args->location).card, args->location);
                 return 126;
             }
             return 124;
         case 126:
-            QueueActionParam(ACTION_SHOW_CARD, DUEL_FIELD->select.answer);
+            QueueActionParam(ACTION_SHOW_CARD, DUEL_FIELD->select.answers[0]);
             return 125;
         case 125:
             switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
                 case CARD_ORD_4923:
-                    RecordMonsterSet(EffectContext.handler_counter, DUEL_FIELD->select.answer, 0, 16);
+                    RecordMonsterSet(EffectContext.handler_counter, DUEL_FIELD->select.answers[0], 0, 16);
                     break;
                 case CARD_THE_SHALLOW_GRAVE:
-                    RecordMonsterSummon(EffectContext.handler_counter, DUEL_FIELD->select.answer, 1, 0, 48);
+                    RecordMonsterSummon(EffectContext.handler_counter, DUEL_FIELD->select.answers[0], 1, 0,
+                                        48);
                     break;
             }
             return 124;

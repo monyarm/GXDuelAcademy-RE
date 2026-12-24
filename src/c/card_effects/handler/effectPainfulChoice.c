@@ -15,7 +15,7 @@ s32 EffectPainfulChoice(struct CardEffectArgs *args, u32 target) {
                 AskQuestion(str_select_5_cards_in_the_deck);
                 return EFFECT_HANDLER_STEP_127;
             case EFFECT_HANDLER_STEP_127:
-                ClearZoneEffects(2, 0);
+                StartEffectCardList(EFFECT_LIST_DECK, 0);
                 InitCardListScreen(0, 5, DuelState.chosen, 1);
                 DuelState.unk_1C_30 = 0;
                 DuelState.unk_0_0 = 2;
@@ -24,12 +24,13 @@ s32 EffectPainfulChoice(struct CardEffectArgs *args, u32 target) {
                 for (i = 0; i <= 4; i++) EffectContext.handler_cards[i] = DuelState.chosen[i].location;
                 return EFFECT_HANDLER_STEP_125;
             case EFFECT_HANDLER_STEP_125:
-                ApplyTargetSelectRequest(OPPONENT(args->player), 15, EffectContext.handler_cards, 3);
+                ApplyTargetSelectRequest(OPPONENT(args->player), REQUEST_PAINFUL_CHOICE,
+                                         EffectContext.handler_cards, 3);
                 return EFFECT_HANDLER_STEP_124;
             case EFFECT_HANDLER_STEP_124:
                 CleanupCardActions();
                 for (i = 0; i <= 4; i++) {
-                    if (EffectContext.handler_cards[i] == TargetSelect.answer)
+                    if (EffectContext.handler_cards[i] == TargetSelect.answers[0])
                         SendCardToGraveyard(EffectContext.handler_cards[i], CARD_DESTINATION_HAND,
                                             args->location);
                     else

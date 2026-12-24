@@ -8,11 +8,11 @@ s32 SelectTargetDeclareType(struct CardEffectArgs *args) {
     switch (EffectContext.select_target_step) {
         case 0:
             args->target_count = 0;
-            SetTargetSelectRequest(args->player, 11, 0, 0);
+            SetTargetSelectRequest(args->player, REQUEST_TYPE, 0, 0);
             EffectContext.select_target_step++;
             return 0;
         case 1:
-            AddEffectTarget(args, DUEL_FIELD->select.answer);
+            AddEffectTarget(args, DUEL_FIELD->select.answers[0]);
             EffectContext.select_target_step++;
             return 0;
     }

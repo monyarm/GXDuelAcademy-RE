@@ -12,10 +12,10 @@ s32 EffectFairyBox(struct CardEffectArgs *args) {
     if (args->event == CARD_EFFECT_EVENT_ATTACK_DECLARED) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:
-                SetTargetSelectRequest(args->player, 21, 0, 0);
+                SetTargetSelectRequest(args->player, REQUEST_COIN_CALL, 0, 0);
                 return EFFECT_HANDLER_STEP_127;
             case EFFECT_HANDLER_STEP_127:
-                if (DUEL_FIELD->select.answer)
+                if (DUEL_FIELD->select.answers[0])
                     QueueActionParam(PLAYER_ACTION(args->player, ACTION_UNK_101), args->event_value);
                 return EFFECT_HANDLER_STEP_10;
         }

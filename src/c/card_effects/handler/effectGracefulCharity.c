@@ -12,7 +12,7 @@ s32 EffectGracefulCharity(struct CardEffectArgs *args, u32 a1) {
                 }
             }
         } else {
-            F_08026A3C(args->player, 2, 0, 0);
+            RequestDiscard(args->player, 2, 0, 0);
             return EFFECT_HANDLER_STEP_126;
         }
     }

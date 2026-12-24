@@ -1,6 +1,6 @@
-.file "_F_0807303C.S"
+.file "pickDiscardForAi.S"
 .thumb
-F_0807303C:
+PickDiscardForAi:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9

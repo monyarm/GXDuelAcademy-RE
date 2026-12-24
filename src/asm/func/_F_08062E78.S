@@ -472,7 +472,7 @@ F_08062E78:
     add	r3, r1, #0
     add	r0, r5, #0
     movs	r2, #3
-    bl	F_08026B74
+    bl	RequestTribute
     b	.L_skip_5
 .L_skip_22:
     lsr	r0, r4, #24

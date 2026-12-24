@@ -11,7 +11,7 @@ void AskYesOrNoQuestion(const char *text);
 s32 F_0806A9D0(s32 player);
 void QueueActionParams(u32 action, u32 a, u32 b);
 
-/* a called coin toss: TargetSelect.answer gets whether the player was right */
+/* a called coin toss: TargetSelect.answers[0] gets whether the player was right */
 s32 CallCoinToss(s32 player) {
     char text[128];
 
@@ -26,14 +26,14 @@ s32 CallCoinToss(s32 player) {
             u16 call = 1 - PromptState.answer;
 
             QueueActionParams(player ? 0x8009 : 9, toss, call);
-            if (toss == call) DUEL_FIELD->select.answer = 1;
-            else DUEL_FIELD->select.answer = 0;
+            if (toss == call) DUEL_FIELD->select.answers[0] = 1;
+            else DUEL_FIELD->select.answers[0] = 0;
             DUEL_FIELD->select.action_step++;
             return 0;
         }
         case 2:
             if (F_0806A9D0(player) > 4) {
-                if (player) *(vu16 *)&DUEL_FIELD->select.answer; /* read and dropped */
+                if (player) *(vu16 *)&DUEL_FIELD->select.answers[0]; /* read and dropped */
                 else AskYesOrNoQuestion(str_redo_coin_toss);
                 DUEL_FIELD->select.action_step++;
                 return 0;

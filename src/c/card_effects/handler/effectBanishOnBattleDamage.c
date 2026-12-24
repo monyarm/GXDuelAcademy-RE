@@ -16,7 +16,7 @@ void SendCardToGraveyard(u32 location, u32 reason, u32 source);
 void CleanupCardActions(void);
 void ProcessCardActions(void);
 u32 GetCardListLocation(u32 i);
-s32 F_0800B858(void);
+s32 GetCardListCount(void);
 
 /* removes monsters in the opponent's Graveyard from play: up to 2 for Kycoo, up to 3 for Dark Blade the Dragon
    Knight */
@@ -41,7 +41,7 @@ s32 EffectBanishOnBattleDamage(struct CardEffectArgs *args) {
                 return 0;
             if (args->player == 1) {
                 CleanupCardActions();
-                for (i = 0; i < count && i < F_0800B858(); i++)
+                for (i = 0; i < count && i < GetCardListCount(); i++)
                     SendCardToGraveyard(GetCardListLocation(i), CARD_DESTINATION_REMOVED, LOCATION_NONE);
                 ProcessCardActions();
                 return 0;

@@ -11,11 +11,11 @@ s32 EffectCut5044(struct CardEffectArgs *args, u32 target) {
             if (!args->negated) {
                 switch (EffectContext.handler_step) {
                     case EFFECT_HANDLER_STEP_START:
-                        if (Duelist[args->player].hand_count) F_08026A3C(args->player, 1, 0, 0);
+                        if (Duelist[args->player].hand_count) RequestDiscard(args->player, 1, 0, 0);
                         return EFFECT_HANDLER_STEP_127;
                     case EFFECT_HANDLER_STEP_127:
                         if (Duelist[OPPONENT(args->player)].hand_count)
-                            F_08026A3C(OPPONENT(args->player), 1, 0, 1);
+                            RequestDiscard(OPPONENT(args->player), 1, 0, 1);
                         return EFFECT_HANDLER_STEP_126;
                 }
             }

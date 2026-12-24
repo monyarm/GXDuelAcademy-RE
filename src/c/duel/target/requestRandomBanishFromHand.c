@@ -1,12 +1,11 @@
 #include "global.h"
-#include "structs/Duelist.h"
+#include "structs/DuelField.h"
 
-void RequestRandomBanishFromHand(u32 a0, u32 a1) {
-    u16 *p0;
-    p0 = (u16 *)&Duelist;
-    if ((((s32 *)&Duelist)[5520] & 258560) == 164 << 7) {
-        p0[11043] = p0[11043] + a1;
-    } else {
-        SetTargetSelectRequest(a0, 5, 0, (u16)a1);
-    }
+void SetTargetSelectRequest(u32, u32, u16, u16);
+
+/* a second request before the first one is answered only raises its number of cards */
+void RequestRandomBanishFromHand(u32 player, u32 count) {
+    if (DUEL_FIELD->select.asking && DUEL_FIELD->select.request == REQUEST_RANDOM_BANISH)
+        DUEL_FIELD->select.request_args[1] += count;
+    else SetTargetSelectRequest(player, REQUEST_RANDOM_BANISH, 0, count);
 }

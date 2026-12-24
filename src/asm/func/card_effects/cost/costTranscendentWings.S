@@ -167,7 +167,7 @@ CostTranscendentWings:
     movs	r1, #2
     movs	r2, #0
     movs	r3, #0
-    bl	DuelPromptPostDiscardCost
+    bl	RequestDiscardExcept
     ldr	r2, =EffectContext
     movs	r0, #248
     lsl	r0, r0, #3

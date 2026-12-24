@@ -10,7 +10,7 @@ s32 EffectAncientTelescope(struct CardEffectArgs *args) {
     if (!args->negated) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:
-                ClearZoneEffects(6, 0);
+                StartEffectCardList(EFFECT_LIST_EMPTY, 0);
                 for (i = 0; i < Duelist[OPPONENT(args->player)].deck_count && i <= 4; i++)
                     AddLocationToCardList(Duelist[OPPONENT(args->player)].deck[i]);
                 InitCardListScreen(0, i, DuelState.chosen, 0);

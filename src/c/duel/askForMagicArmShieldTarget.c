@@ -31,9 +31,10 @@ s32 AskForMagicArmShieldTarget(void) {
             PlaySfx(SOUND_CONFIRM);
             QueueActionParams(PLAYER_ACTION(DUEL_FIELD->select.request_player, ACTION_REFRESH_SELECTED_CARD),
                               location, 1);
-            DUEL_FIELD->select.answer = location;
+            DUEL_FIELD->select.answers[0] = location;
             if (DUEL_FIELD->select.linked && !DUEL_FIELD->select.request_player)
-                DUEL_FIELD->select.answer = LOCATION_WITH_PLAYER(location, LOCATION_U8_PLAYER(location) ^ 1);
+                DUEL_FIELD->select.answers[0] =
+                    LOCATION_WITH_PLAYER(location, LOCATION_U8_PLAYER(location) ^ 1);
             return 1;
         }
     }

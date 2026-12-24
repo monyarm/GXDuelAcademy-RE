@@ -32,7 +32,7 @@ s32 CostRemoveSpellCounters(struct CardEffectArgs *args) {
             EffectContext.cost_step++;
             return 0;
         case 1:
-            ClearZoneEffects(6, 0);
+            StartEffectCardList(EFFECT_LIST_EMPTY, 0);
             for (i = 0; i < 10; i++) {
                 u32 location = DUEL_FIELD->select.field[args->player][i];
                 if (location != LOCATION_NONE && !IS_TOKEN_SLOT(LOCATION_SLOT(location)) &&

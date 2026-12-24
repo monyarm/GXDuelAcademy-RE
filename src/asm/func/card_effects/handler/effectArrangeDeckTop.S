@@ -110,7 +110,7 @@ EffectArrangeDeckTop:
     movs	r0, #6
     movs	r1, #0
     str	r3, [sp, #0]
-    bl	ClearZoneEffects
+    bl	StartEffectCardList
     movs	r4, #0
     ldr	r3, [sp, #0]
     cmp	r4, r5

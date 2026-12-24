@@ -116,7 +116,7 @@ EffectTheUnfriendlyAmazon:
     lsr	r1, r3, #24
     add	r3, r1, #0
     movs	r2, #3
-    bl	F_08026B74
+    bl	RequestTribute
     movs	r0, #126
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool

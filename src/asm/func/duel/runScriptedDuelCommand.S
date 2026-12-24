@@ -161,7 +161,7 @@ RunScriptedDuelCommand:
     add	r1, r6, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_08026A3C
+    bl	RequestDiscard
     b	.L_skip_15
 .L_skip_13:
     ldr	r1, =Duelist

@@ -14,9 +14,9 @@ s32 EffectThestalosTheFirestormMonarch(struct CardEffectArgs *args) {
                 }
                 break;
             case EFFECT_HANDLER_STEP_120:
-                if ((u32)LOCATION_CARD(DUEL_FIELD->select.answer).race <= TYPE_REPTILE)
+                if ((u32)LOCATION_CARD(DUEL_FIELD->select.answers[0]).race <= TYPE_REPTILE)
                     InflictDamage(OPPONENT(args->player),
-                                  LOCATION_CARD(DUEL_FIELD->select.answer).level * 100);
+                                  LOCATION_CARD(DUEL_FIELD->select.answers[0]).level * 100);
                 break;
         }
     }

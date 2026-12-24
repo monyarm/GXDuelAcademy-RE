@@ -10,11 +10,11 @@ s32 EffectCut4435(struct CardEffectArgs *args) {
             case EFFECT_HANDLER_STEP_START:
                 QueueActionParams(PLAYER_ACTION(args->player, ACTION_CLEAR_CARD_FLAG), args->location,
                                   CARD_FLAG_ONCE_PER_TURN_EFFECT);
-                SetTargetSelectRequest(args->player, 21, 0, 0);
+                SetTargetSelectRequest(args->player, REQUEST_COIN_CALL, 0, 0);
                 return EFFECT_HANDLER_STEP_127;
             case EFFECT_HANDLER_STEP_127:
                 QueueLinkCardOrZone(args->player, LOCATION_CARD(args->location).card, args->location,
-                                    (u8)DUEL_FIELD->select.answer << 8 | 4);
+                                    (u8)DUEL_FIELD->select.answers[0] << 8 | 4);
                 return EFFECT_HANDLER_STEP_10;
         }
     }

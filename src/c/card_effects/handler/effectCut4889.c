@@ -9,7 +9,7 @@ s32 EffectCut4889(struct CardEffectArgs *args) {
             case EFFECT_HANDLER_STEP_START:
                 if (CountOtherTributableMonsters(OPPONENT(args->player), LOCATION_NONE, 3, args->location))
                     return 0;
-                F_08026B74(OPPONENT(args->player), LOCATION_NONE, 3, args->location);
+                RequestTribute(OPPONENT(args->player), LOCATION_NONE, 3, args->location);
                 return EFFECT_HANDLER_STEP_127;
             case EFFECT_HANDLER_STEP_127:
                 return EFFECT_HANDLER_STEP_120;

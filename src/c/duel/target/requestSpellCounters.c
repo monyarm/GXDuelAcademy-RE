@@ -3,9 +3,9 @@
 
 void FlushTargetSelectRequest(void);
 
-void RequestTargetSelectCardDetails(u32 player, u32 a, u32 b) {
+void RequestSpellCounters(u32 player, u32 count) {
     DUEL_FIELD->select.request_player = player;
-    DUEL_FIELD->select.request = 19;
-    DUEL_FIELD->select.request_args[0] = (u8)a | (u8)b << 8;
+    DUEL_FIELD->select.request = REQUEST_SPELL_COUNTERS;
+    DUEL_FIELD->select.request_args[0] = count;
     FlushTargetSelectRequest();
 }

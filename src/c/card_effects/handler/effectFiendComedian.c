@@ -11,14 +11,14 @@ s32 EffectFiendComedian(struct CardEffectArgs *args) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:
                 if (Duelist[OPPONENT(args->player)].graveyard_count) {
-                    SetTargetSelectRequest(args->player, 21, 0, 0);
+                    SetTargetSelectRequest(args->player, REQUEST_COIN_CALL, 0, 0);
                     return EFFECT_HANDLER_STEP_127;
                 }
                 break;
             case EFFECT_HANDLER_STEP_127:
                 count = Duelist[OPPONENT(args->player)].graveyard_count;
                 CleanupCardActions();
-                if (DUEL_FIELD->select.answer) {
+                if (DUEL_FIELD->select.answers[0]) {
                     for (i = 0; i < count; i++)
                         SendCardToGraveyard(Duelist[OPPONENT(args->player)].graveyard[i],
                                             CARD_DESTINATION_REMOVED, args->location);

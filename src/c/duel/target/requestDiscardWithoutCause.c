@@ -1,0 +1,8 @@
+#include "global.h"
+#include "structs/TargetSelect.h"
+
+void SetTargetSelectRequest(u32, u32, u16, u16);
+
+void RequestDiscardWithoutCause(u32 player, u8 count, u8 except) {
+    SetTargetSelectRequest(player, REQUEST_DISCARD_EXCEPT, count | (except << 8), 0);
+}

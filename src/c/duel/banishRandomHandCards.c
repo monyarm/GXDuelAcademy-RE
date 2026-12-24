@@ -15,21 +15,21 @@ s32 BanishRandomHandCards(u32 player, u32 unused, u32 count) {
     if (Duelist[player].hand_count == 0) return 1;
     step = DUEL_FIELD->select.action_step;
     if (step == 0) {
-        EffectContext.unk_804 = step;
-        EffectContext.unk_805 = count;
+        EffectContext.request_frames = step;
+        EffectContext.cards_left = count;
         DUEL_FIELD->select.action_step++;
         return 0;
     }
-    if (EffectContext.unk_805 != 0) {
-        if (EffectContext.unk_804 < 10) {
-            EffectContext.unk_804++;
+    if (EffectContext.cards_left != 0) {
+        if (EffectContext.request_frames < 10) {
+            EffectContext.request_frames++;
             return 0;
         }
         at = Random() % Duelist[player].hand_count;
         QueueActionParam(PLAYER_ACTION(player, ACTION_REFRESH_SELECTED_CARD), Duelist[player].hand[at]);
         BanishCard(player, Duelist[player].hand[at], 0);
-        EffectContext.unk_805--;
-        EffectContext.unk_804 = 0;
+        EffectContext.cards_left--;
+        EffectContext.request_frames = 0;
         return 0;
     }
     return 1;

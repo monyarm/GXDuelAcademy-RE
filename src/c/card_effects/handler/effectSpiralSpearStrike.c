@@ -15,7 +15,7 @@ s32 EffectSpiralSpearStrike(struct CardEffectArgs *args, u32 a1) {
             }
         }
     } else {
-        F_08026A3C(args->player, 1, 0, 0);
+        RequestDiscard(args->player, 1, 0, 0);
         return EFFECT_HANDLER_STEP_126;
     }
     return 0;

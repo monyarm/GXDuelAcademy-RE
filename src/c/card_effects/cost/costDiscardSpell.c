@@ -18,7 +18,7 @@ s32 CostDiscardSpell(struct CardEffectArgs *args) {
             EffectContext.cost_step++;
             return 0;
         case 1:
-            ClearZoneEffects(6, 0);
+            StartEffectCardList(EFFECT_LIST_EMPTY, 0);
             for (i = 0; i < Duelist[args->player].hand_count; i++) {
                 u32 location = Duelist[args->player].hand[i];
 

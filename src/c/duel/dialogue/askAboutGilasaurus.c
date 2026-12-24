@@ -15,7 +15,7 @@ u32 AskAboutGilasaurus(void) {
     char question[256];
 
     if (DUEL_FIELD->select.request_player) {
-        DUEL_FIELD->select.answer = 1;
+        DUEL_FIELD->select.answers[0] = 1;
         return 1;
     }
     if (!DUEL_FIELD->select.action_step) {
@@ -25,6 +25,6 @@ u32 AskAboutGilasaurus(void) {
         DUEL_FIELD->select.action_step++;
         return 0;
     }
-    DUEL_FIELD->select.answer = PromptState.answer;
+    DUEL_FIELD->select.answers[0] = PromptState.answer;
     return 1;
 }

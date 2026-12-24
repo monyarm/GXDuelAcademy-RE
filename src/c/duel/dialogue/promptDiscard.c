@@ -1,7 +1,8 @@
 #include "global.h"
+#include "game/duel.h"
 
-s32 DuelPromptPostDiscardCost(s32, s32, u16, u16, s32); /* extern */
+void RequestDiscardExcept(u32 player, u32 count, u16 unused, u16 by_opponent, u32 except);
 
-void PromptDiscard(s32 arg0, s32 arg1, u16 arg2, u16 arg3) {
-    DuelPromptPostDiscardCost(arg0, arg1, arg2, arg3, 0xFF);
+void PromptDiscard(u32 player, u32 count, u16 unused, u16 by_opponent) {
+    RequestDiscardExcept(player, count, unused, by_opponent, LOCATION_NONE);
 }

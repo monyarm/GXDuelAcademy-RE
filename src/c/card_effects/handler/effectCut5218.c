@@ -11,11 +11,11 @@ s32 EffectCut5218(struct CardEffectArgs *args) {
                 SetTargetSelectRequest(args->player, 6, 0, 0);
                 return EFFECT_HANDLER_STEP_127;
             case EFFECT_HANDLER_STEP_127:
-                args->targets[0] = DUEL_FIELD->select.answer;
+                args->targets[0] = DUEL_FIELD->select.answers[0];
                 SetTargetSelectRequest(OPPONENT(args->player), 6, 0, 0);
                 return EFFECT_HANDLER_STEP_126;
             case EFFECT_HANDLER_STEP_126:
-                args->targets[1] = DUEL_FIELD->select.answer;
+                args->targets[1] = DUEL_FIELD->select.answers[0];
                 return 100;
         }
     }

@@ -949,7 +949,7 @@ RunEndPhase:
     mov	r0, r8
     movs	r2, #0
     movs	r3, #0
-    bl	F_08026A3C
+    bl	RequestDiscard
 .L_skip_105:
     movs	r0, #1
 .L_skip_103:

@@ -72,8 +72,8 @@ struct EffectContext
     /* another card's effect that a handler runs in place of its own (RunBorrowedEffect) */
     struct CardEffectArgs borrowed_effect;
     EffectHook borrowed_handler;
-    u8 unk_804;
-    u8 unk_805;
+    u8 request_frames; /* since the computer removed the last card from the hand */
+    u8 cards_left;     /* that the computer still has to remove */
     u8 unk_806[2];
     u8 unk_808; /* read by the fusion/ritual summon effects */
     u8 unk_809;

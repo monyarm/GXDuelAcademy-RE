@@ -29,11 +29,11 @@ s32 SelectTargetScrollOfBewitchment(struct CardEffectArgs *args) {
             }
             return 0;
         case 2:
-            SetTargetSelectRequest(args->player, 12, args->targets[0],
+            SetTargetSelectRequest(args->player, REQUEST_ATTRIBUTE, args->targets[0],
                                    LOCATION_CARD(args->targets[0]).attribute);
             EffectContext.select_target_step++;
             return 0;
     }
-    AddEffectTarget(args, DUEL_FIELD->select.answer);
+    AddEffectTarget(args, DUEL_FIELD->select.answers[0]);
     return 1;
 }
