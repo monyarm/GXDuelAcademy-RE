@@ -15,7 +15,7 @@ s32 FadeOut(s32 speed);
 s32 FadeIn(s32 speed);
 void RoomCleanupForMenu(u32);
 void F_080D9098(u32, u32, u32 pack, u32);
-u16 F_080D16F0(void);
+u16 OpenBasketPacks(void);
 u16 RunPackOpening(void);
 void F_0809BF5C(void);
 void F_0809BF84(void);
@@ -51,7 +51,7 @@ s32 EventGivePack(const u16 *args) {
             F_080D9098(1, 1, pack, 1);
             break;
         case 2:
-            if (F_080D16F0() != 1) break;
+            if (OpenBasketPacks() != 1) break;
             RoomState.step++;
             break;
         case 3:

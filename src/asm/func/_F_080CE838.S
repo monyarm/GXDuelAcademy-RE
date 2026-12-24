@@ -675,7 +675,7 @@ F_080CE838:
     bhi	.L_skip_14
     add	r0, r4, #0
     movs	r1, #0
-    bl	F_080CE7DC
+    bl	MoveEventEarlier
     ldr	r0, [r5, #0]
     sub	r0, r4, r0
     add	r0, #64
@@ -756,7 +756,7 @@ F_080CE838:
     bhi	.L_skip_15
     add	r0, r4, #0
     movs	r1, #0
-    bl	F_080CE7DC
+    bl	MoveEventEarlier
     ldr	r0, [r5, #0]
     sub	r0, r4, r0
     add	r0, #64

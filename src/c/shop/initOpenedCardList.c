@@ -9,7 +9,7 @@
 void SortOpenedCards(void);
 void F_080D2914(void);
 s32 F_080D2550(void);
-u32 F_080D2514(u16 pack);
+u32 GetNextPackInBasket(u16 pack);
 void ListOpenedCards(void);
 void F_080D55B8(void);
 void DrawPackCardName(s32 x, s32 y, struct CardListEntry *entry);
@@ -24,7 +24,7 @@ s32 InitOpenedCardList(void) {
     SortOpenedCards();
     F_080D2914();
     if (F_080D2550() <= 1) PackOpening.unk_17A4_0 = 1;
-    PackOpening.pack = F_080D2514(PACK_COUNT - 1);
+    PackOpening.pack = GetNextPackInBasket(PACK_COUNT - 1);
     ListOpenedCards();
     CardListScreen.draw_entry = DrawPackCardName;
     CardListScreen.unk_1814 = F_080D4C44;

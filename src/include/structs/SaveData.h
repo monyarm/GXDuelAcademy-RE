@@ -16,8 +16,9 @@ struct SaveCharacter
     u8 unk_0_0:1; /* set and cleared together with met by the met / unmet events */
     u8 mail_unlocked:1;
     u8 met:1;
-    u8 unk_0_3:5;
-    u8 unk_1[3];
+    u16 room:6 __attribute__((packed)); /* where they are, 0 for nowhere */
+    u8 unk_1_1:7;
+    u8 unk_2[2];
     u16 wins;
     u16 losses;
     u16 ties;
@@ -73,13 +74,13 @@ struct SavePack
     u8 unk_1[3];
 };
 
-struct SaveUnk4E9C
+struct SaveRoom
 {
     u8 unk_0_0:1;
     u8 unk_0_1:1;
-    u8 unk_0_2:6;
+    u8 character:6; /* who is there */
     u8 unk_1[1];
-    u16 unk_2;
+    u16 event; /* of talking to them */
 };
 
 struct SaveTimedDuel
@@ -94,12 +95,12 @@ struct SaveTimedDuel
 struct SaveDay
 {
     u16 day;
-    u8 period:2; /* enum Period; 3 for none */
-    u8 character:5;
-    u16 room:5 __attribute__((packed)); /* enum Room (its first 32), 0: where the player is */
-    u8 unk_3_4:3;
-    u8 unk_3_7:1;
-    u8 kind:4; /* 3: with the character's name (F_080BE89C) */
+    u16 period:2; /* enum Period; 3 for none */
+    u16 character:5;
+    u16 room:5; /* enum Room (its first 32), 0: where the player is */
+    u16 unk_3_4:3;
+    u16 unk_3_7:1;
+    u16 kind:4; /* 3: with the character's name (F_080BE89C) */
     u16 unk_4_4:12;
     u16 unk_6_0:1;
     u16 script:15; /* the event */
@@ -151,8 +152,8 @@ struct SaveData
     u16 duel_feats:11 __attribute__((packed)); /* DUEL_FEAT_*: what the shop sells the packs of kind 1 for */
     u8 unk_4CEB_2:6;
     struct SaveCharacter characters[36];
-    struct SaveUnk4E9C unk_4E9C[26]; /* the first is not used */
-    struct SaveDay days[384];        /* by day of the year, 1 to 383 (F_080E6328) */
+    struct SaveRoom rooms[26]; /* by enum Room; the first is not used */
+    struct SaveDay days[384];  /* by day of the year, 1 to 383 (F_080E6328) */
     u16 unk_5B04;
     u16 unk_5B06;
     u16 flags[12]; /* the event flags, one bit each (flags.jsonc) */

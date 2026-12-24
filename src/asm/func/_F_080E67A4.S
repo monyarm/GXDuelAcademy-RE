@@ -244,7 +244,7 @@ F_080E67A4:
     ldr	r0, =0x0000017F
     cmp	r4, r0
     bls	.L_loop
-    bl	F_080E64BC
+    bl	SortSaveDays
     movs	r4, #0
     ldr	r0, =SaveData
     ldr	r2, =SaveData_card_counts

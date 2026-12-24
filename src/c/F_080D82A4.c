@@ -3,7 +3,7 @@
 #include "structs/SaveData.h"
 #include "structs/ShopState.h"
 void FadeOutMusic(void);
-void F_080D16F0(void);
+void OpenBasketPacks(void);
 void F_080D57A8(void);
 
 /* leaves the shop's part: pays for the packs, or goes on with another part */
@@ -13,7 +13,7 @@ s32 F_080D82A4(void) {
         case 6:
             if (SaveData.duel_points < ShopState.basket_price) SaveData.duel_points = 0;
             else SaveData.duel_points -= ShopState.basket_price;
-            F_080D16F0();
+            OpenBasketPacks();
             ShopState.step = 6;
             break;
         case 8:

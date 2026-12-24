@@ -38,8 +38,8 @@
       "2": "syrus_sighting",            // set in the unfinished event 542, read nowhere
       "3": "chazz_anger_cooldown",      // no second ambush (546) while it runs
       "4": "test_timer",                // the test event 0
-      "5": "sartyr_missed",             // 30 days without a word: he is serious (584, F_080CB56C)
-      "9": "wins_against_jaden",        // EventDuel; with 10-12, Banner's real duel (610, F_080CB494)
+      "5": "sartyr_missed",             // 30 days without a word: he is serious (584, GetSartyrEvent)
+      "9": "wins_against_jaden",        // EventDuel; with 10-12, Banner's real duel (610, GetBannerEvent)
       "10": "wins_against_syrus",
       "11": "wins_against_chumley",
       "12": "wins_against_banner",

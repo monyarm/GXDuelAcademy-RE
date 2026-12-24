@@ -93,7 +93,7 @@ F_080D1F54:
     cmp	r0, #0
     beq	.L_skip_6
     add	r0, r6, #0
-    bl	F_080D2514
+    bl	GetNextPackInBasket
     movs	r1, #189
     lsl	r1, r1, #5
     add	r2, r4, r1
@@ -112,7 +112,7 @@ F_080D1F54:
     .ltorg
 .L_skip_6:
     movs	r0, #PACK_COUNT - 1
-    bl	F_080D2514
+    bl	GetNextPackInBasket
     movs	r2, #189
     lsl	r2, r2, #5
     add	r1, r4, r2
@@ -199,7 +199,7 @@ F_080D1F54:
     and	r0, r3
     strb	r0, [r1, #0]
     movs	r0, #PACK_COUNT - 1
-    bl	F_080D2514
+    bl	GetNextPackInBasket
     movs	r2, #189
     lsl	r2, r2, #5
     add	r1, r4, r2
@@ -600,7 +600,7 @@ F_080D1F54:
     cmp	r0, #4
     bls	.L_skip_27
     add	r0, r6, #0
-    bl	F_080D2514
+    bl	GetNextPackInBasket
     movs	r1, #189
     lsl	r1, r1, #5
     add	r2, r5, r1

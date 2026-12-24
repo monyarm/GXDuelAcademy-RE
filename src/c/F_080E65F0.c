@@ -1,6 +1,6 @@
 #include "global.h"
 #include "structs/SaveData.h"
-void F_080E64BC(void); /* sorts the days */
+void SortSaveDays(void); /* sorts the days */
 void UpdateHeadChecksum(void);
 
 /* the last record that lies after the current day and period; 0 if there is none */
@@ -9,7 +9,7 @@ u32 F_080E65F0(void) {
     u32 i, found;
 
     if (save->unk_5B04 & 0x8000) {
-        F_080E64BC();
+        SortSaveDays();
         UpdateHeadChecksum();
     }
     found = 0;

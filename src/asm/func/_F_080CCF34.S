@@ -89,7 +89,7 @@ F_080CCF34:
     bls	.L_loop_2
     movs	r2, #0
     ldr	r0, =SaveData
-    ldr	r7, =SaveData_unk_4E9C
+    ldr	r7, =SaveData_rooms
     add	r1, r0, r7
     movs	r7, #3
 .L_loop_3:

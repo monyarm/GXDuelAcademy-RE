@@ -78,7 +78,7 @@ F_080CF798:
     bl	AddSaveDay
 .L_skip:
     add	r0, sp, #4
-    bl	F_080CF460
+    bl	ListFreeTimes
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     ldr	r0, =0x00004D1C
@@ -366,7 +366,7 @@ F_080CF798:
     strh	r0, [r2, #6]
     add	r0, sp, #4
     add	r1, r7, #0
-    bl	F_080CF514
+    bl	PlanAtAnyTime
     add	r2, r0, #0
     cmp	r2, r7
     beq	.L_skip_14
@@ -451,7 +451,7 @@ F_080CF798:
     strh	r0, [r2, #6]
     add	r0, sp, #4
     add	r1, r7, #0
-    bl	F_080CF514
+    bl	PlanAtAnyTime
     add	r2, r0, #0
     cmp	r2, r7
     beq	.L_skip_13
@@ -637,7 +637,7 @@ F_080CF798:
     bne	.L_skip_28
     add	r0, sp, #4
     mov	r1, r8
-    bl	F_080CF4D8
+    bl	RemoveFreeTime
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     cmp	r8, r9
@@ -711,7 +711,7 @@ F_080CF798:
     bne	.L_skip_17
     add	r0, sp, #4
     mov	r1, r9
-    bl	F_080CF4D8
+    bl	RemoveFreeTime
     lsl	r0, r0, #16
     lsr	r7, r0, #16
 .L_skip_17:
@@ -891,7 +891,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #2
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     beq	.L_skip_32
@@ -933,7 +933,7 @@ F_080CF798:
     movs	r0, #64
     movs	r1, #71
     movs	r2, #6
-    bl	F_080CD7DC
+    bl	FindLastAppointment
     cmp	r0, #0
     bne	.L_skip_48
     add	r2, sp, #36
@@ -976,7 +976,7 @@ F_080CF798:
     add	r0, sp, #4
     add	r1, r7, #0
     movs	r3, #0
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     beq	.L_skip_48
@@ -1156,7 +1156,7 @@ F_080CF798:
     bne	.L_skip_64
     add	r0, sp, #4
     add	r1, r6, #0
-    bl	F_080CF4D8
+    bl	RemoveFreeTime
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     cmp	r6, r8
@@ -1233,7 +1233,7 @@ F_080CF798:
     bne	.L_skip_62
     add	r0, sp, #4
     mov	r1, r8
-    bl	F_080CF4D8
+    bl	RemoveFreeTime
     lsl	r0, r0, #16
     lsr	r7, r0, #16
 .L_skip_62:
@@ -1303,7 +1303,7 @@ F_080CF798:
     add	r0, sp, #4
     add	r1, r7, #0
     movs	r3, #2
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     beq	.L_skip_67
@@ -1370,7 +1370,7 @@ F_080CF798:
     add	r0, sp, #4
     add	r1, r7, #0
     movs	r3, #0
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     beq	.L_skip_68
@@ -1437,7 +1437,7 @@ F_080CF798:
     add	r0, sp, #4
     add	r1, r7, #0
     movs	r3, #2
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     beq	.L_skip_69
@@ -1546,7 +1546,7 @@ F_080CF798:
     add	r0, sp, #4
     add	r1, r7, #0
     movs	r3, #2
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     beq	.L_skip_70
@@ -1634,7 +1634,7 @@ F_080CF798:
     add	r0, sp, #4
     add	r1, r7, #0
     movs	r3, #0
-    bl	F_080CF620
+    bl	PlanAfter
     add	r2, r0, #0
     cmp	r2, r7
     beq	.L_skip_71
@@ -1725,7 +1725,7 @@ F_080CF798:
     add	r0, sp, #4
     add	r1, r7, #0
     movs	r3, #1
-    bl	F_080CF620
+    bl	PlanAfter
     add	r2, r0, #0
     cmp	r2, r7
     beq	.L_skip_73
@@ -1794,7 +1794,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #0
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     bne	.L_skip_75
@@ -1803,7 +1803,7 @@ F_080CF798:
     add	r1, r7, #0
     movs	r2, #0
     movs	r3, #1
-    bl	F_080CF620
+    bl	PlanAfter
     add	r2, r0, #0
     cmp	r2, r7
     beq	.L_skip_74
@@ -1881,7 +1881,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #0
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     bne	.L_skip_77
@@ -1898,7 +1898,7 @@ F_080CF798:
     add	r1, r7, #0
     movs	r2, #0
     movs	r3, #1
-    bl	F_080CF620
+    bl	PlanAfter
     add	r2, r0, #0
     cmp	r2, r7
     beq	.L_skip_76
@@ -1970,7 +1970,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #0
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     bne	.L_skip_79
@@ -1979,7 +1979,7 @@ F_080CF798:
     add	r1, r7, #0
     movs	r2, #0
     movs	r3, #1
-    bl	F_080CF620
+    bl	PlanAfter
     add	r2, r0, #0
     cmp	r2, r7
     beq	.L_skip_78
@@ -2078,7 +2078,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #0
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     bne	.L_skip_82
@@ -2087,7 +2087,7 @@ F_080CF798:
     add	r1, r7, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080CF620
+    bl	PlanAfter
     add	r2, r0, #0
     cmp	r2, r7
     beq	.L_skip_80
@@ -2172,7 +2172,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #0
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     bne	.L_skip_84
@@ -2180,7 +2180,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #1
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     bne	.L_skip_84
@@ -2188,7 +2188,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #2
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     beq	.L_skip_83
@@ -2262,7 +2262,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #0
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     bne	.L_skip_87
@@ -2270,7 +2270,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #2
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     bne	.L_skip_87
@@ -2286,7 +2286,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #1
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     beq	.L_skip_85
@@ -2363,7 +2363,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #0
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     bne	.L_skip_89
@@ -2371,7 +2371,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #1
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     bne	.L_skip_89
@@ -2379,7 +2379,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #2
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     beq	.L_skip_88
@@ -2463,7 +2463,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #0
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     bne	.L_skip_92
@@ -2471,7 +2471,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #1
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     bne	.L_skip_92
@@ -2479,7 +2479,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #2
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     beq	.L_skip_90
@@ -2568,7 +2568,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #1
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     bne	.L_skip_94
@@ -2576,7 +2576,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #0
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     bne	.L_skip_94
@@ -2584,7 +2584,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #2
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     beq	.L_skip_93
@@ -2659,7 +2659,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #1
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     bne	.L_skip_96
@@ -2667,7 +2667,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #2
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     bne	.L_skip_96
@@ -2675,7 +2675,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #0
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     beq	.L_skip_95
@@ -2861,7 +2861,7 @@ F_080CF798:
     bne	.L_skip_98
     add	r0, sp, #4
     add	r1, r5, #0
-    bl	F_080CF4D8
+    bl	RemoveFreeTime
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     movs	r0, #174
@@ -3002,7 +3002,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #0
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     bne	.L_skip_120
@@ -3010,7 +3010,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #1
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     bne	.L_skip_120
@@ -3018,7 +3018,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #2
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     beq	.L_skip_110
@@ -3116,7 +3116,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #0
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     bne	.L_skip_123
@@ -3124,7 +3124,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #1
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     bne	.L_skip_123
@@ -3132,7 +3132,7 @@ F_080CF798:
     add	r1, r7, #0
     add	r2, r4, #0
     movs	r3, #2
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     beq	.L_skip_121
@@ -3196,7 +3196,7 @@ F_080CF798:
     add	r0, sp, #4
     add	r1, r7, #0
     movs	r3, #1
-    bl	F_080CF57C
+    bl	PlanInPeriod
     add	r2, r0, #0
     cmp	r2, r7
     beq	.L_skip_124
@@ -3670,7 +3670,7 @@ F_080CF798:
     strh	r0, [r2, #6]
     add	r0, sp, #4
     add	r1, r7, #0
-    bl	F_080CF698
+    bl	PlanOnFreeDay
     add	r2, r0, #0
     cmp	r2, r7
     bne	.L_skip_146

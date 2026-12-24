@@ -205,7 +205,7 @@ F_080CC45C:
     lsr	r4, r4, #27
     add	r0, r4, #0
     add	r1, r6, #0
-    bl	F_080CD9F0
+    bl	SetRoomAppointmentEvent
     mov	r9, r0
     lsl	r1, r6, #2
     add	r1, r1, r5
@@ -580,7 +580,7 @@ F_080CC45C:
     strb	r0, [r2, #0]
     movs	r0, #33
     movs	r1, #6
-    bl	F_080CB938
+    bl	SetRoomEvent
 .L_skip_24:
     ldr	r0, =SaveData
     ldr	r5, =SaveData_dorm
@@ -707,7 +707,7 @@ F_080CC45C:
     strb	r0, [r2, #0]
     add	r0, r6, #0
     add	r1, r4, #0
-    bl	F_080CB938
+    bl	SetRoomEvent
     b	.L_skip_31
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

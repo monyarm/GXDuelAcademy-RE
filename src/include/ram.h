@@ -66,7 +66,6 @@
 #include "structs/MapLocationPicture.h"
 #include "structs/MapMenu.h"
 #include "structs/Mixer.h"
-#include "structs/NewDay.h"
 #include "structs/ObjAnime.h"
 #include "structs/OptionPicker.h"
 #include "structs/PackOpening.h"

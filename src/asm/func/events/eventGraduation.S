@@ -112,7 +112,7 @@ EventGraduation:
     movs	r3, #0
     movs	r1, #3
     neg	r1, r1
-    ldr	r0, =SaveData_unk_4E9C
+    ldr	r0, =SaveData_rooms
     add	r4, r4, r0
 .L_loop_2:
     add	r0, r1, #0

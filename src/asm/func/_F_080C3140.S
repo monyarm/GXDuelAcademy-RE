@@ -680,7 +680,7 @@ F_080C3140:
     add	r1, r5, #0
     add	r2, r6, #0
     add	r3, r7, #0
-    bl	F_080CD51C
+    bl	PlanAppointment
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     neg	r1, r0
