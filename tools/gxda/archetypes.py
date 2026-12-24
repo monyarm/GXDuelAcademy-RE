@@ -56,6 +56,9 @@ class Archetypes:
         return self._exclude(key, named | extra, a)
 
     def _case_list(self, key: str, u: dict) -> list:
+        if 'cards' in u:
+            self._keys(key, u, {'cards'})
+            return sorted(self._ordinals(key, u['cards']))
         if 'same_name' in u:
             self._keys(key, u, {'same_name', 'exclude'})
             card, = self._ordinals(key, [u['same_name']])

@@ -22,3 +22,9 @@ AlignConsecutiveMacros: true
 IndentCaseLabels: true
 SpaceAfterCStyleCast: false
 AlignEscapedNewlines: Left
+SpaceBeforeParens: ControlStatementsExceptControlMacros
+ForEachMacros:
+  - SWITCH_CARDS_IN_PILE
+  - SWITCH_LOCATIONS_IN_PILE
+  - SWITCH_CARDS_IN_ZONES
+  - SWITCH_CARDS_IN_ZONES_IF

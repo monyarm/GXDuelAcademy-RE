@@ -16,4 +16,11 @@ struct AiSummon
 /* a card at `location` that is sent to `zone` (enum Zone) for the summon */
 #define AI_MATERIAL(location, zone) ((location) | (zone) << 8)
 
+/* in a switch on the id of the card at `at`: it is material n of `summon`, bit n of `found` */
+#define AI_MATERIAL_CASE(card, n, at, zone)           \
+    case card:                                        \
+        found |= MASK_BIT(n);                         \
+        summon->materials[n] = AI_MATERIAL(at, zone); \
+        break;
+
 #endif

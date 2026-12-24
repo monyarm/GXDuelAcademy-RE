@@ -1001,6 +1001,11 @@ class TestArchetypes(unittest.TestCase):
             with self.assertRaises(ValueError):
                 archetypes.Archetypes(registry={'archetypes': {'ninja': entry}})
 
+    def test_explicit_card_list(self):
+        self.assertEqual(archetypes.Archetypes().case_lists()['gate_guardian_material'], [4377, 4378, 4379])
+        with self.assertRaises(ValueError):
+            archetypes.Archetypes(registry={'archetypes': {}, 'case_lists': {'x': {'cards': ['no_such_card']}}})
+
     def test_same_name_list(self):
         a = archetypes.Archetypes()
         name = {c['ordinal']: c['name'] for c in a.cards}

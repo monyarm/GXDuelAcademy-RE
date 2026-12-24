@@ -14,6 +14,7 @@ u16 ConditionMokeyMokeyKing(struct CardEffectArgs *args, u32 target);
 s32 EffectMokeyMokeyKing(struct CardEffectArgs *args, u32 target) {
     char text[256];
     s32 i;
+    u8 location;
 
     if (args->negated) return 0;
     switch (EffectContext.handler_step) {
@@ -28,14 +29,10 @@ s32 EffectMokeyMokeyKing(struct CardEffectArgs *args, u32 target) {
             if (PromptState.answer == 0) break;
         case 126:
             if (CountEmptyFieldSlots(args->player) == 0) return 0;
-            for (i = 0; i < Duelist[args->player].graveyard_count; i++) {
-                u32 location = Duelist[args->player].graveyard[i];
-
-                switch (card_number_to_id[LOCATION_U8_CARD(location).card]) {
-                    case CARD_MOKEY_MOKEY:
-                        RecordMonsterSet(args->player, location, 1, 4);
-                        return 126;
-                }
+            SWITCH_LOCATIONS_IN_PILE(i, location, args->player, graveyard) {
+                case CARD_MOKEY_MOKEY:
+                    RecordMonsterSet(args->player, location, 1, 4);
+                    return 126;
             }
             break;
     }

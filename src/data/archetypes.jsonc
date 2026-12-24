@@ -33,7 +33,7 @@
   // card_predicates/<key>_cases.inc with the macro <KEY>_CASES for a switch, and <KEY>_SUM(f) =
   // f(card) + f(card) + ... for a count per card, <KEY>_MARK_CASES(found) for one bit of `found` per
   // card, in ordinal order, and <KEY>_ALL = all those bits): its members minus the cards that function
-  // leaves out.  "same_name": the cards treated as having that card's name (card.json same_name_group)
+  // leaves out.  "cards": exactly these cards, for a function that names them one by one.  "same_name": the cards treated as having that card's name (card.json same_name_group)
   // instead of an archetype.
   "case_lists": {
     "ninja": {"archetype": "ninja"},
@@ -43,6 +43,19 @@
     "named_harpie_lady": {"same_name": "harpie_lady"},
     // Valkyrion needs all three
     "magnet_warrior": {"archetype": "magnet_warrior"},
+    // the five cards that win the duel in the hand; Contract with Exodia needs them in the Graveyard
+    "exodia_piece": {
+      "cards": [
+        "right_leg_of_the_forbidden_one", "left_leg_of_the_forbidden_one", "right_arm_of_the_forbidden_one",
+        "left_arm_of_the_forbidden_one", "exodia_the_forbidden_one"
+      ]
+    },
+    // the five cards that win the duel in the Spell & Trap Zones
+    "destiny_board": {
+      "cards": ["destiny_board", "spirit_message_i", "spirit_message_n", "spirit_message_a", "spirit_message_l"]
+    },
+    // the cut materials of the cut Gate Guardian
+    "gate_guardian_material": {"cards": ["ord_4377", "ord_4378", "ord_4379"]},
     // Green, Yellow and Black, for Ojama Delta Hurricane!!
     "ojama_trio": {
       "archetype": "ojama",

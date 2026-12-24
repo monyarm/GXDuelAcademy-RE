@@ -11,11 +11,9 @@ s32 ConditionRedEyesBChick(struct CardEffectArgs *args, u32 a1) {
     if (!LOCATION_CARD(args->location).face_up) return 0;
     if (!ConditionCanActivate(args, a1)) return 0;
     if (!ConditionSendToGraveyard(args, a1)) return 0;
-    for (i = 0; i < (s32)Duelist[args->player].hand_count; i++) {
-        switch (card_number_to_id[LOCATION_CARD(Duelist[args->player].hand[i]).card]) {
-            case CARD_RED_EYES_B_DRAGON:
-                return 1;
-        }
+    SWITCH_CARDS_IN_PILE(i, args->player, hand) {
+        case CARD_RED_EYES_B_DRAGON:
+            return 1;
     }
     return 0;
 }

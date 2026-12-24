@@ -21,6 +21,26 @@ static inline u16 OtherPlayer(u16 player) {
 #define LOCATION_U8_PLAYER(location) ((location) >> 7)
 #define LOCATION_U8_CARD(location)   (Duelist[LOCATION_U8_PLAYER(location)].cards[LOCATION_SLOT(location)])
 
+/* Searches for given cards: a loop header, followed by the body of a switch on each card's id,
+   SWITCH_CARDS_IN_PILE(i, player, hand) { case CARD_X: return 1; }
+   pile is hand, deck, graveyard, ...; <KEY>_MARK_CASES(found) of card_predicates/<key>_cases.inc finds sets of cards */
+#define SWITCH_CARDS_IN_PILE(i, player, pile)          \
+    for (i = 0; i < Duelist[player].pile##_count; i++) \
+        switch (card_number_to_id[LOCATION_CARD(Duelist[player].pile[i]).card])
+/* the same, with each card's location in the u8 `location` for the body to use */
+#define SWITCH_LOCATIONS_IN_PILE(i, location, player, pile) \
+    for (i = 0; i < Duelist[player].pile##_count; i++)      \
+        switch (location = Duelist[player].pile[i], card_number_to_id[LOCATION_U8_CARD(location).card])
+/* the same for the cards (not Tokens) in the zones first..last of a player's field (structs/DuelField.h); _IF looks
+   only at those that meet a condition on `location` */
+#define SWITCH_CARDS_IN_ZONES_IF(i, location, player, first, last, condition)    \
+    for (i = first; i <= last; i++)                                              \
+        if ((location = DUEL_FIELD->select.field[player][i]) != LOCATION_NONE && \
+            !IS_TOKEN_SLOT_U32(LOCATION_SLOT(location)) && (condition))          \
+            switch (card_number_to_id[LOCATION_U8_CARD(location).card])
+#define SWITCH_CARDS_IN_ZONES(i, location, player, first, last) \
+    SWITCH_CARDS_IN_ZONES_IF(i, location, player, first, last, 1)
+
 /* slots 100..126 of Duelist.cards hold Tokens: their card field counts from 1 into token_records */
 #define TOKEN_SLOT_FIRST    100
 #define TOKEN_SLOT_COUNT    27

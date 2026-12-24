@@ -20,18 +20,9 @@ u32 FindGateGuardianMaterials(u16 location, struct AiSummon *summon) {
         if (at == LOCATION_NONE || IS_TOKEN_SLOT_U32(LOCATION_SLOT(at))) continue;
         if (!CanTributeCard(at, 2, (u8)location)) continue;
         switch (card_number_to_id[LOCATION_CARD(at).card]) {
-            case CARD_ORD_4377:
-                found |= 1;
-                summon->materials[0] = AI_MATERIAL(at, ZONE_GRAVEYARD);
-                break;
-            case CARD_ORD_4378:
-                found |= 2;
-                summon->materials[1] = AI_MATERIAL(at, ZONE_GRAVEYARD);
-                break;
-            case CARD_ORD_4379:
-                found |= 4;
-                summon->materials[2] = AI_MATERIAL(at, ZONE_GRAVEYARD);
-                break;
+            AI_MATERIAL_CASE(CARD_ORD_4377, 0, at, ZONE_GRAVEYARD)
+            AI_MATERIAL_CASE(CARD_ORD_4378, 1, at, ZONE_GRAVEYARD)
+            AI_MATERIAL_CASE(CARD_ORD_4379, 2, at, ZONE_GRAVEYARD)
         }
         if (found == 7) return 1;
     }

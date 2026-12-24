@@ -1,6 +1,7 @@
 #include "global.h"
 #include "structs/TextState.h"
 #include "card_ids.h"
+#include "card_predicates/gate_guardian_material_cases.inc"
 #include "game/duel.h"
 #include "structs/DuelField.h"
 extern const u16 card_number_to_id[];
@@ -9,25 +10,12 @@ extern const u16 card_number_to_id[];
 s32 F_0806DFE8(s32 set) {
     u16 found = 0;
     s32 i;
+    u8 location;
 
-    for (i = 0; i < 5; i++) {
-        u8 location = DUEL_FIELD->select.field[set][i];
-
-        if (location == 255) continue;
-        if (IS_TOKEN_SLOT_U32(LOCATION_SLOT(location))) continue;
-        if (!LOCATION_U8_CARD(location).face_up) continue;
-        switch (card_number_to_id[LOCATION_U8_CARD(location).card]) {
-            case CARD_ORD_4377:
-                found |= 1;
-                break;
-            case CARD_ORD_4378:
-                found |= 2;
-                break;
-            case CARD_ORD_4379:
-                found |= 4;
-                break;
-        }
+    SWITCH_CARDS_IN_ZONES_IF(i, location, set, ZONE_MONSTER, ZONE_MONSTER + 4,
+                             LOCATION_U8_CARD(location).face_up) {
+        GATE_GUARDIAN_MATERIAL_MARK_CASES(found)
     }
-    if (found == 7) return 1;
+    if (found == GATE_GUARDIAN_MATERIAL_ALL) return 1;
     return 0;
 }

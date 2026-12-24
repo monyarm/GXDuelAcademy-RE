@@ -13,6 +13,7 @@
 s32 EffectTADPOLE(struct CardEffectArgs *args) {
     char text[256];
     s32 i;
+    u8 location;
 
     if (args->negated) return 0;
     switch (EffectContext.handler_step) {
@@ -28,14 +29,10 @@ s32 EffectTADPOLE(struct CardEffectArgs *args) {
             return 10;
         case 127:
             if (PromptState.answer != 0) {
-                for (i = 0; i < Duelist[args->player].deck_count; i++) {
-                    u32 location = Duelist[args->player].deck[i];
-
-                    switch (card_number_to_id[LOCATION_U8_CARD(location).card]) {
-                        case CARD_T_A_D_P_O_L_E:
-                            MoveCardToHand(args->player, location, args->location);
-                            return 10;
-                    }
+                SWITCH_LOCATIONS_IN_PILE(i, location, args->player, deck) {
+                    case CARD_T_A_D_P_O_L_E:
+                        MoveCardToHand(args->player, location, args->location);
+                        return 10;
                 }
             }
             return 10;

@@ -23,11 +23,10 @@ s32 EffectGoodGoblinHousekeeping(struct CardEffectArgs *args, u32 target) {
         case 128:
             if (!ConditionCanDraw(args, target)) return 0;
             count = 1;
-            for (i = 0; i < Duelist[args->player].graveyard_count; i++)
-                switch (card_number_to_id[LOCATION_CARD(Duelist[args->player].graveyard[i]).card]) {
-                    case CARD_GOOD_GOBLIN_HOUSEKEEPING:
-                        count++;
-                }
+            SWITCH_CARDS_IN_PILE(i, args->player, graveyard) {
+                case CARD_GOOD_GOBLIN_HOUSEKEEPING:
+                    count++;
+            }
             DrawCards(args->player, count);
             return 127;
         case 127:

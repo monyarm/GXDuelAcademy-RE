@@ -28,24 +28,14 @@ u32 FindValkyrionMaterials(u16 location, struct AiSummon *summon) {
         u32 at = Duelist[1].hand[i];
 
         switch (card_number_to_id[LOCATION_U8_CARD(at).card]) {
-            case CARD_ALPHA_THE_MAGNET_WARRIOR:
-                found |= 1;
-                summon->materials[0] = AI_MATERIAL(at, ZONE_GRAVEYARD);
-                break;
-            case CARD_BETA_THE_MAGNET_WARRIOR:
-                found |= 2;
-                summon->materials[1] = AI_MATERIAL(at, ZONE_GRAVEYARD);
-                break;
-            case CARD_GAMMA_THE_MAGNET_WARRIOR:
-                found |= 4;
-                summon->materials[2] = AI_MATERIAL(at, ZONE_GRAVEYARD);
-                break;
+            AI_MATERIAL_CASE(CARD_ALPHA_THE_MAGNET_WARRIOR, 0, at, ZONE_GRAVEYARD)
+            AI_MATERIAL_CASE(CARD_BETA_THE_MAGNET_WARRIOR, 1, at, ZONE_GRAVEYARD)
+            AI_MATERIAL_CASE(CARD_GAMMA_THE_MAGNET_WARRIOR, 2, at, ZONE_GRAVEYARD)
         }
     }
     if (found == 7 && has_room) return 1;
     for (i = 0; i < 5; i++) {
         u32 at = DUEL_FIELD->select.field[1][i];
-
         if (at == LOCATION_NONE || IS_TOKEN_SLOT_U32(LOCATION_SLOT(at))) continue;
         if (!CanTributeCard(at, 2, (u8)location)) continue;
         switch (card_number_to_id[LOCATION_U8_CARD(at).card]) {

@@ -10,14 +10,9 @@
 s32 ConditionOjamaDeltaHurricane(struct CardEffectArgs *args) {
     u16 found = 0;
     s32 i;
-    for (i = 0; i <= 4; i++) {
-        u8 location = DUEL_FIELD->select.field[args->player][i];
-        if (location != LOCATION_NONE) {
-            u32 slot = LOCATION_SLOT(location);
-            if (!IS_TOKEN_SLOT(slot)) {
-                switch (card_number_to_id[LOCATION_U8_CARD(location).card]) { OJAMA_TRIO_MARK_CASES(found) }
-            }
-        }
+    u8 location;
+    SWITCH_CARDS_IN_ZONES(i, location, args->player, ZONE_MONSTER, ZONE_MONSTER + 4) {
+        OJAMA_TRIO_MARK_CASES(found)
     }
     if (found == OJAMA_TRIO_ALL) return 1;
     return 0;

@@ -7,15 +7,11 @@
 
 s32 ConditionCanDraw(struct CardEffectArgs *args) {
     s32 i;
-    for (i = 0; i < 5; i++) {
-        u32 location = DUEL_FIELD->select.field[OPPONENT(args->player)][i];
-        if (location != LOCATION_NONE && !IS_TOKEN_SLOT(LOCATION_SLOT(location)) &&
-            LOCATION_U8_CARD(location).face_up) {
-            switch (card_number_to_id[LOCATION_U8_CARD(location).card]) {
-                case CARD_PROTECTOR_OF_THE_SANCTUARY:
-                    return 0;
-            }
-        }
+    u8 location;
+    SWITCH_CARDS_IN_ZONES_IF(i, location, OPPONENT(args->player), ZONE_MONSTER, ZONE_MONSTER + 4,
+                             LOCATION_U8_CARD(location).face_up) {
+        case CARD_PROTECTOR_OF_THE_SANCTUARY:
+            return 0;
     }
     return 1;
 }

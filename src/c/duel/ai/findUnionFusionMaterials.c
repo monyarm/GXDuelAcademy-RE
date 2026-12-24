@@ -13,26 +13,12 @@ u16 CanTributeCard(u32 location, u32 kind, u32 except);
 u32 FindUnionFusionMaterials(u16 location, struct AiSummon *summon) {
     u32 found = 0;
     s32 i;
+    u8 at;
 
-    for (i = 0; i < 5; i++) {
-        u32 at = DUEL_FIELD->select.field[1][i];
-
-        if (at == LOCATION_NONE || IS_TOKEN_SLOT_U32(LOCATION_SLOT(at))) continue;
-        if (!CanTributeCard(at, 2, (u8)location)) continue;
-        switch (card_number_to_id[LOCATION_U8_CARD(at).card]) {
-            case CARD_X_HEAD_CANNON:
-                found |= 1;
-                summon->materials[0] = AI_MATERIAL(at, ZONE_REMOVED);
-                break;
-            case CARD_Y_DRAGON_HEAD:
-                found |= 2;
-                summon->materials[1] = AI_MATERIAL(at, ZONE_REMOVED);
-                break;
-            case CARD_Z_METAL_TANK:
-                found |= 4;
-                summon->materials[2] = AI_MATERIAL(at, ZONE_REMOVED);
-                break;
-        }
+    SWITCH_CARDS_IN_ZONES_IF(i, at, 1, ZONE_MONSTER, ZONE_MONSTER + 4, CanTributeCard(at, 2, (u8)location)) {
+        AI_MATERIAL_CASE(CARD_X_HEAD_CANNON, 0, at, ZONE_REMOVED)
+        AI_MATERIAL_CASE(CARD_Y_DRAGON_HEAD, 1, at, ZONE_REMOVED)
+        AI_MATERIAL_CASE(CARD_Z_METAL_TANK, 2, at, ZONE_REMOVED)
     }
     switch (card_number_to_id[LOCATION_CARD((u8)location).card]) {
         case CARD_XY_DRAGON_CANNON:

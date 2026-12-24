@@ -14,6 +14,7 @@ s32 ConditionKingsKnight(struct CardEffectArgs *args, u32 target);
 s32 EffectKingsKnight(struct CardEffectArgs *args, u32 target) {
     char text[256];
     s32 i;
+    u8 location;
 
     if (args->negated) return 0;
     switch (EffectContext.handler_step) {
@@ -31,14 +32,10 @@ s32 EffectKingsKnight(struct CardEffectArgs *args, u32 target) {
             if (PromptState.answer == 0) return 0;
             else return 126;
         case 126:
-            for (i = 0; i < Duelist[args->player].deck_count; i++) {
-                u32 location = Duelist[args->player].deck[i];
-
-                switch (card_number_to_id[LOCATION_U8_CARD(location).card]) {
-                    case CARD_JACKS_KNIGHT:
-                        RecordMonsterSet(args->player, location, 1, 0);
-                        return 10;
-                }
+            SWITCH_LOCATIONS_IN_PILE(i, location, args->player, deck) {
+                case CARD_JACKS_KNIGHT:
+                    RecordMonsterSet(args->player, location, 1, 0);
+                    return 10;
             }
             return 0;
     }

@@ -20,11 +20,10 @@ s32 EffectDesFrog(struct CardEffectArgs *args, u32 target) {
     switch (EffectContext.handler_step) {
         case 128:
             EffectContext.handler_counter = 0;
-            for (i = 0; i < Duelist[args->player].graveyard_count; i++)
-                switch (card_number_to_id[LOCATION_CARD(Duelist[args->player].graveyard[i]).card]) {
-                    case CARD_T_A_D_P_O_L_E:
-                        EffectContext.handler_counter++;
-                }
+            SWITCH_CARDS_IN_PILE(i, args->player, graveyard) {
+                case CARD_T_A_D_P_O_L_E:
+                    EffectContext.handler_counter++;
+            }
             if (EffectContext.handler_counter == 0) return 0;
             EffectContext.handler_step--;
         case 127:

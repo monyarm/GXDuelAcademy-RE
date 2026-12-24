@@ -10,10 +10,8 @@
 s32 GraveyardHasMagnetWarriors(struct CardEffectArgs *args) {
     s32 found = 0;
     s32 i;
-    for (i = 0; i < Duelist[args->player].graveyard_count; i++) {
-        switch (card_number_to_id[LOCATION_CARD(Duelist[args->player].graveyard[i]).card]) {
-            MAGNET_WARRIOR_MARK_CASES(found)
-        }
+    SWITCH_CARDS_IN_PILE(i, args->player, graveyard) {
+        MAGNET_WARRIOR_MARK_CASES(found)
     }
     if (found != MAGNET_WARRIOR_ALL) return 0;
     return 1;
