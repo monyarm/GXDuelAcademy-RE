@@ -324,13 +324,13 @@ RunAction:
     bl	F_0801F024
     b	.L_skip_2
 .L_case_18:
-    bl	F_0801F074
+    bl	ActionShowDestinyBoard
     b	.L_skip_2
 .L_case_19:
-    bl	F_0801F0C4
+    bl	ActionShowFinalCountdown
     b	.L_skip_2
 .L_case_20:
-    bl	F_0801F114
+    bl	ActionShowTimeUp
     b	.L_skip_2
 .L_case_9:
     bl	ActionTossCoin

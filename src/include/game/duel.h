@@ -132,6 +132,9 @@ enum Action
     ACTION_TOSS_COIN = 9,    /* parameters: the side it falls on, the side that was called */
     ACTION_ROLL_DIE = 11,    /* parameter: the number it shows */
     ACTION_END_DUEL = 15,
+    ACTION_SHOW_DESTINY_BOARD = 18, /* parameter: the number of letters */
+    ACTION_SHOW_FINAL_COUNTDOWN = 19,
+    ACTION_SHOW_TIME_UP = 20,
     ACTION_ENTER_DRAW_PHASE = 21, /* these six: enum Phase + 21 */
     ACTION_ENTER_STANDBY_PHASE = 22,
     ACTION_ENTER_MAIN_PHASE_1 = 23,

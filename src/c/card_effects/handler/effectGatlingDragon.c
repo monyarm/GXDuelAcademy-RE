@@ -1,0 +1,77 @@
+#include "global.h"
+#include "structs/TargetSelect.h"
+#include "audio_ids.h"
+#include "strings/system_string.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/DuelField.h"
+#include "structs/Duelist.h"
+#include "structs/EffectContext.h"
+#include "game/duel.h"
+#include "game/gfx.h"
+
+s32 SelectEffectTarget(struct CardEffectArgs *args, u32 target);
+void SetTargetSelectRequest(u32 player, u32 request, u32 a2, u32 a3);
+s32 CountCardInZones(u32 card, u32 except, u32 players, u32 zones, u32 states, u32 a5);
+s32 F_08072D44(struct CardEffectArgs *args, u32 a1, u32 source);
+void F_08018850(u32 location);
+
+/* tosses 3 coins and destroys as many monsters as came up heads */
+s32 EffectGatlingDragon(struct CardEffectArgs *args) {
+    s32 location;
+    s32 player, i;
+
+    if (args->negated) return 0;
+    switch (EffectContext.handler_step) {
+        case 128:
+            F_08018850(args->location);
+            SetTargetSelectRequest(args->player, 22, 0, 0);
+            return 127;
+        case 127:
+            if (DUEL_FIELD->select.unk_46 == 0) return 0;
+            EffectContext.handler_counter = DUEL_FIELD->select.unk_46;
+            EffectContext.handler_step--;
+        case 126:
+            if (EffectContext.handler_counter == 0) return 0;
+            if (CountCardInZones(0, LOCATION_NONE, PLAYER_MASK_BOTH, ZONE_MASK_MONSTER,
+                                 STATE_FACE_DOWN | STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE, 0) == 0)
+                return 0;
+            if (args->player == 1) {
+                location = F_08072D44(args, 1, args->location);
+                if (location != LOCATION_NONE && SelectEffectTarget(args, location)) {
+                    DestroyCard(args->player, location, args->location);
+                    if (--EffectContext.handler_counter == 0) return 0;
+                    return 126;
+                }
+                location = F_08072D44(args, 0, args->location);
+                if (location != LOCATION_NONE && SelectEffectTarget(args, location)) {
+                    DestroyCard(args->player, location, args->location);
+                    if (--EffectContext.handler_counter == 0) return 0;
+                    return 126;
+                }
+                for (player = 0; player <= 1; player++)
+                    for (i = 0; i <= 4; i++) {
+                        location = TargetSelect.field[player][i];
+                        if (location != LOCATION_NONE && SelectEffectTarget(args, location)) {
+                            DestroyCard(args->player, location, args->location);
+                            if (--EffectContext.handler_counter == 0) return 0;
+                            return 126;
+                        }
+                    }
+                return 0;
+            }
+            AskQuestion(str_select_monster_to_destroy);
+            return 125;
+        case 125:
+            if (PickFieldLocation(PICK_BOTH(PICK_MONSTER))) {
+                u32 location = DUEL_FIELD->select.picked_location;
+                if (SelectEffectTarget(args, location)) {
+                    DestroyCard(args->player, location, args->location);
+                    if (--EffectContext.handler_counter == 0) return 0;
+                    return 126;
+                }
+                PlaySfx(SOUND_ERROR);
+            }
+            return 125;
+    }
+    return 0;
+}

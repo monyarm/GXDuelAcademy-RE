@@ -1,0 +1,59 @@
+#include "global.h"
+#include "card_ids.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/DuelField.h"
+#include "structs/Duelist.h"
+#include "structs/EffectContext.h"
+#include "game/card.h"
+#include "game/duel.h"
+
+s32 CountEmptyFieldSlots(u32 player);
+void SetTargetSelectRequest(u32 player, u32 request, u32 card, u32 source);
+void RecordMonsterSummon(u32 player, u32 location, u32 a2, u32 a3, u32 a4);
+
+/* each player, the turn player first, puts a monster from their own Graveyard on the field: face-down for The Shallow
+   Grave, face-up for the cut card */
+s32 EffectShallowGrave(struct CardEffectArgs *args) {
+    u32 turn_player;
+
+    if (args->negated) return 0;
+    if (card_number_to_id[LOCATION_CARD(args->location).card] == CARD_ORD_4923 && args->sub_event != 4) {
+        QueueActionParams(PLAYER_ACTION(args->player, ACTION_SET_CARD_FLAG), args->location,
+                          CARD_FLAG_ONCE_PER_TURN_EFFECT);
+        return 0;
+    }
+    switch (EffectContext.handler_step) {
+        case 128:
+            EffectContext.handler_counter = DUEL_FIELD->select.turn_player;
+            EffectContext.handler_step--;
+        case 127:
+            if (CountEmptyFieldSlots(EffectContext.handler_counter) > 0 &&
+                CountEffectCandidates(EffectContext.handler_counter,
+                                      card_number_to_id[LOCATION_CARD(args->location).card],
+                                      args->location) > 0) {
+                SetTargetSelectRequest(EffectContext.handler_counter, 17, LOCATION_CARD(args->location).card,
+                                       args->location);
+                return 126;
+            }
+            return 124;
+        case 126:
+            QueueActionParam(ACTION_SHOW_CARD, DUEL_FIELD->select.unk_46);
+            return 125;
+        case 125:
+            switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
+                case CARD_ORD_4923:
+                    RecordMonsterSet(EffectContext.handler_counter, DUEL_FIELD->select.unk_46, 0, 16);
+                    break;
+                case CARD_THE_SHALLOW_GRAVE:
+                    RecordMonsterSummon(EffectContext.handler_counter, DUEL_FIELD->select.unk_46, 1, 0, 48);
+                    break;
+            }
+            return 124;
+        case 124:
+            EffectContext.handler_counter = OPPONENT(EffectContext.handler_counter);
+            turn_player = DUEL_FIELD->select.turn_player;
+            if (EffectContext.handler_counter != turn_player) return 127;
+            return 100;
+    }
+    return 0;
+}
