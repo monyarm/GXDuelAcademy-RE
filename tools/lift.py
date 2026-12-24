@@ -1067,7 +1067,7 @@ def permute(stem: str, cfile: str = None, seconds: int = 600, jobs: int = 4) -> 
     open(sh, 'w').write(f'#!/bin/sh\nset -e\n"{os.path.join(ROOT, "tools", "agbcc", "bin", cc)}" {" ".join(opt)} -mthumb-interwork '
                         f'"$1" -o "$3.s"\n{" ".join(AS)} "$3.s" -o "$3"\nrm -f "$3.s"\n')
     os.chmod(sh, 0o755)
-    name = json.load(open(os.path.join(OUT, 'results.json'))).get(stem, {}).get('name', stem.lstrip('_'))
+    name = re.search(r'^([A-Za-z_]\w*):', open(src_path(stem)).read(), re.M)[1]
     # the gcc profile damps passes written for IDO; agbcc's register allocation does react to
     # self/duplicate assignments, condition rewrites and masks (pret's matching tricks)
     open(os.path.join(pd, 'settings.toml'), 'w').write(
@@ -1092,13 +1092,15 @@ def permute(stem: str, cfile: str = None, seconds: int = 600, jobs: int = 4) -> 
         proc = subprocess.Popen([py if algo else sys.executable, os.path.join(ROOT, 'tools', 'permuter', 'permuter.py'),
                                  pd, '-j', str(jobs), '--stop-on-zero', *algo], env=env, start_new_session=True,
                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-        log = proc.communicate(timeout=seconds)[0]
+        log, err = proc.communicate(timeout=seconds)
     except subprocess.TimeoutExpired:
         os.killpg(proc.pid, signal.SIGTERM)
-        log = proc.communicate()[0] or ''
+        log, err = proc.communicate()
     shutil.rmtree(scratch, ignore_errors=True)
     base = re.search(r'base score = (\d+)', log)
     outs = sorted((int(m[1]), o) for o in os.listdir(pd) if (m := re.match(r'output-(\d+)-', o)))
+    if not base:
+        print(log[-1000:], err[-1000:])
     print(f'base score: {base[1] if base else "?"}; '
           + (f'best: {outs[0][0]} in {os.path.join(pd, outs[0][1])}' if outs else 'no improvement'))
     return 0 if (outs and outs[0][0] == 0) or (base and base[1] == '0') else 1
