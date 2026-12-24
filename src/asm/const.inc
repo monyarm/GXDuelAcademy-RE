@@ -140,6 +140,7 @@
 .equ UnkRam_0202B500, 0x0202B500
 .equ UnkRam_0202B540, 0x0202B540
 .equ UnkRam_0202C5D0, 0x0202C5D0
+.equ ExamScreen, 0x0203B0C0       @ the written exam; other screens use this memory too
 .equ UnkRam_0203B0C0, 0x0203B0C0
 .equ UnkRam_0203B0E0, 0x0203B0E0
 .equ UnkRam_0203B120, 0x0203B120

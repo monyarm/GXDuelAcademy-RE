@@ -103,6 +103,8 @@ struct ExamScreen
 };
 ASSERT_SIZE(ExamScreen, 0x548);
 
+extern struct ExamScreen ExamScreen;
+
 /* where the pictures of the cards to choose from lie, in 32-byte tiles */
 struct ExamChoiceTiles
 {
