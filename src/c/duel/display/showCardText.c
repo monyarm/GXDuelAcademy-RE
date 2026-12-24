@@ -12,7 +12,7 @@ void DrawCardArtWithDescription(u8 location);
 /* while R is held; 1 when it is over */
 s32 ShowCardText(u8 location) {
     if (DuelState.screen_running || PromptState.unk_0_0) {
-        DuelFieldState.unk_6 = 0;
+        DuelFieldState.frames = 0;
         DuelFieldState.unk_0_17 = 0;
         DuelFieldState.step = 0;
         REG_DISPCNT &= ~(DISPCNT_WIN0 | DISPCNT_WIN1);
@@ -40,18 +40,18 @@ s32 ShowCardText(u8 location) {
             DuelFieldState.step++;
             return 0;
         case 2:
-            REG_BLDALPHA = (u8)(DuelFieldState.unk_6 * 4) | (u8)(16 - DuelFieldState.unk_6 * 4) << 8;
-            if (++DuelFieldState.unk_6 > 4) {
+            REG_BLDALPHA = (u8)(DuelFieldState.frames * 4) | (u8)(16 - DuelFieldState.frames * 4) << 8;
+            if (++DuelFieldState.frames > 4) {
                 REG_BLDCNT = 206;
-                DuelFieldState.unk_6 = 0;
+                DuelFieldState.frames = 0;
                 DuelFieldState.step++;
             }
             DrawCardText(1);
             return 0;
         case 3:
-            REG_BLDY = DuelFieldState.unk_6 * 2;
-            if (++DuelFieldState.unk_6 > 4) {
-                DuelFieldState.unk_6 = 0;
+            REG_BLDY = DuelFieldState.frames * 2;
+            if (++DuelFieldState.frames > 4) {
+                DuelFieldState.frames = 0;
                 DuelFieldState.step++;
             }
             DrawCardText(0);
@@ -63,18 +63,18 @@ s32 ShowCardText(u8 location) {
             }
             return 0;
         case 5:
-            REG_BLDY = 8 - DuelFieldState.unk_6 * 2;
-            if (++DuelFieldState.unk_6 > 4) {
+            REG_BLDY = 8 - DuelFieldState.frames * 2;
+            if (++DuelFieldState.frames > 4) {
                 REG_BLDCNT = 0x3F40;
-                DuelFieldState.unk_6 = 0;
+                DuelFieldState.frames = 0;
                 DuelFieldState.step++;
             }
             DrawCardText(0);
             return 0;
         case 6:
-            REG_BLDALPHA = (u8)(16 - DuelFieldState.unk_6 * 4) | (u8)(DuelFieldState.unk_6 * 4) << 8;
-            if (++DuelFieldState.unk_6 > 4) {
-                DuelFieldState.unk_6 = 0;
+            REG_BLDALPHA = (u8)(16 - DuelFieldState.frames * 4) | (u8)(DuelFieldState.frames * 4) << 8;
+            if (++DuelFieldState.frames > 4) {
+                DuelFieldState.frames = 0;
                 DuelFieldState.step++;
             }
             DrawCardText(1);

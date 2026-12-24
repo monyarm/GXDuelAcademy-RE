@@ -15,10 +15,11 @@ struct SpecialWin
 {
     enum SpecialWinKind kind:4;
     u16 step:8;
-    u32 substep:8;
+    u16 substep:8 __attribute__((packed));
     u16 frames:8 __attribute__((packed));
     u16 picture_frames:8 __attribute__((packed)); /* of Exodia's hand, whose pictures `frames` counts */
-    u32 unk_4_4:28;
+    u16 flame_frames:8;                           /* of Final Countdown's flame being lit */
+    u32 unk_4_12:20;
     struct ObjAnime effects[2];
     struct ObjAnime letters[5]; /* of the Destiny Board */
 };

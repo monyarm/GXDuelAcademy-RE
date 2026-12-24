@@ -38,13 +38,13 @@ s32 ShowCardPutDownLayout0(void) {
             OBJECT->reverse = 1;
             OBJECT->speed = 4 - SAVE_ANIMATION_SPEED;
             ObjAnimeSetAnim(OBJECT, 0, 0);
-            DuelFieldState.unk_6 = 0;
+            DuelFieldState.frames = 0;
             DuelState.screen_substep++;
             PlaySfx(13);
             break;
         }
         case 1: {
-            u8 frames = DuelFieldState.unk_6++ / (4 - SAVE_ANIMATION_SPEED);
+            u8 frames = DuelFieldState.frames++ / (4 - SAVE_ANIMATION_SPEED);
             s32 bounce = frames * 3 + 0xFFF4;
             s32 top = y;
 

@@ -26,7 +26,7 @@ void SetUpDuelTextBox(u16 mode) {
             map = next;
         }
     }
-    DuelFieldState.unk_1E = 0;
+    DuelFieldState.text_width = 0;
     REG_WIN0H = 0x5050;
     REG_WIN0V = (height + 12) | (u8)(height - 1) << 8;
     *(u16 *)&DuelFieldState.unk_20 = height << 8 | 80;

@@ -25,25 +25,25 @@ s32 ShowDeckShuffleLayout0(s32 player) {
             ObjAnimeInit(OBJECT, sprites_field_cards_b_layouts_table[22 - player], 0x2800001, 1);
             OBJECT->tiles_2d = 1;
             ObjAnimeSetAnim(OBJECT, 0, 0);
-            DuelFieldState.unk_6 = 0;
+            DuelFieldState.frames = 0;
             DuelState.screen_step++;
             return 0;
         case 1: {
-            u16 frame = DuelFieldState.unk_6;
+            u16 frame = DuelFieldState.frames;
             u8 pattern = frame / (4 - SAVE_ANIMATION_SPEED);
 
             if (frame == 0) PlaySfx(SOUND_CARD_SLIDE);
             ObjAnimeGetPattern(OBJECT, pattern);
             ObjAnimeDraw(OBJECT, (184 - player * 136) | (80 - player * 48) << 16, 0, 0);
-            if (++DuelFieldState.unk_6 >= 16 / (SAVE_ANIMATION_SPEED + 1)) {
-                DuelFieldState.unk_6 = 0;
+            if (++DuelFieldState.frames >= 16 / (SAVE_ANIMATION_SPEED + 1)) {
+                DuelFieldState.frames = 0;
                 if (++DuelState.screen_substep > 4) DuelState.screen_step++;
             }
             return 0;
         }
         case 2:
             DrawPile(player, ZONE_DECK, 1, 0);
-            DuelFieldState.unk_6 = 0;
+            DuelFieldState.frames = 0;
             break;
     }
     return 1;

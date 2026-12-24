@@ -27,7 +27,7 @@ s32 RunDuelStartScreen(void) {
             REG_WININ = 0x1F;
             REG_WINOUT = 0x3F;
             REG_DISPCNT |= DISPCNT_WIN0;
-            DuelFieldState.unk_A = 68;
+            DuelFieldState.scratch = 68;
             DuelFieldState.unk_C = 120;
             DuelFieldState.unk_E = 0;
             DuelState.screen_step++;
@@ -44,16 +44,16 @@ s32 RunDuelStartScreen(void) {
                     REG_BLDY = (DuelFieldState.screen_object.frame + 1) * 2;
                     break;
                 case 4:
-                    REG_WIN0V = (u8)(DuelFieldState.unk_A + 3) | (u8)(DuelFieldState.unk_A - 3) << 8;
+                    REG_WIN0V = (u8)(DuelFieldState.scratch + 3) | (u8)(DuelFieldState.scratch - 3) << 8;
                     break;
                 case 5:
-                    REG_WIN0V = (u8)(DuelFieldState.unk_A + 6) | (u8)(DuelFieldState.unk_A - 6) << 8;
+                    REG_WIN0V = (u8)(DuelFieldState.scratch + 6) | (u8)(DuelFieldState.scratch - 6) << 8;
                     break;
                 case 6:
-                    REG_WIN0V = (u8)(DuelFieldState.unk_A + 8) | (u8)(DuelFieldState.unk_A - 8) << 8;
+                    REG_WIN0V = (u8)(DuelFieldState.scratch + 8) | (u8)(DuelFieldState.scratch - 8) << 8;
                     break;
                 case 7:
-                    REG_WIN0V = (u8)(DuelFieldState.unk_A + 16) | (u8)(DuelFieldState.unk_A - 16) << 8;
+                    REG_WIN0V = (u8)(DuelFieldState.scratch + 16) | (u8)(DuelFieldState.scratch - 16) << 8;
                     break;
                 case 8:
                     if (DuelFieldState.unk_E == 0) {

@@ -18,14 +18,14 @@ s32 RevealDuelField(void) {
             REG_WININ = WINCNT_ALL | WINCNT_BLD;
             REG_WINOUT = WINCNT_BLD | WINCNT_OBJ | WINCNT_BG3 | WINCNT_BG0;
             REG_DISPCNT = DISPCNT_WIN0 | DISPCNT_OBJ | DISPCNT_BG3 | DISPCNT_BG2 | DISPCNT_BG1;
-            DuelFieldState.unk_6 = 0;
+            DuelFieldState.frames = 0;
             DuelFieldState.step++;
             break;
         case 1:
-            DuelFieldState.unk_6 += 1 << SAVE_ANIMATION_SPEED;
-            REG_WIN0V = (u8)(DuelFieldState.unk_6 + 80) | (u8)(80 - DuelFieldState.unk_6) << 8;
-            if (DuelFieldState.unk_6 > 79) {
-                DuelFieldState.unk_6 = 0;
+            DuelFieldState.frames += 1 << SAVE_ANIMATION_SPEED;
+            REG_WIN0V = (u8)(DuelFieldState.frames + 80) | (u8)(80 - DuelFieldState.frames) << 8;
+            if (DuelFieldState.frames > 79) {
+                DuelFieldState.frames = 0;
                 REG_IME = 0;
                 REG_IE &= ~IE_HBLANK;
                 IrqHandlerTable[1] = (u32)SlideSetupTextApart;
@@ -38,15 +38,15 @@ s32 RevealDuelField(void) {
             }
             break;
         case 2:
-            DuelFieldState.unk_6 += 1 << SAVE_ANIMATION_SPEED;
+            DuelFieldState.frames += 1 << SAVE_ANIMATION_SPEED;
             DrawSlidingBox();
-            if (DuelFieldState.unk_6 > 39) {
+            if (DuelFieldState.frames > 39) {
                 REG_IME = 0;
                 REG_IE &= ~IE_HBLANK;
                 REG_IME = 1;
                 REG_BG0VOFS = 0;
                 REG_DISPCNT &= ~DISPCNT_WIN0;
-                DuelFieldState.unk_6 = 0;
+                DuelFieldState.frames = 0;
                 DuelFieldState.step++;
             }
             break;

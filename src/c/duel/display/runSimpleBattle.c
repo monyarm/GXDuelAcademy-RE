@@ -14,32 +14,32 @@ s32 RunSimpleBattle(u16 value, u16 value2, u16 shown) {
     switch (DuelFieldState.unk_0_17) {
         case 0:
             DrawSimpleBattle(DuelFieldState.unk_0_17, shown);
-            DuelFieldState.unk_A += SAVE_ANIMATION_SPEED + 1;
-            if (DuelFieldState.unk_A > 24) {
+            DuelFieldState.scratch += SAVE_ANIMATION_SPEED + 1;
+            if (DuelFieldState.scratch > 24) {
                 VALUES.values[0] = value;
                 VALUES.values[1] = value2;
                 VALUES.unk_14 = shown;
-                DuelFieldState.unk_A = 0;
+                DuelFieldState.scratch = 0;
                 NEXT_STEP();
             }
             return 0;
         case 2:
-            if (DuelFieldState.unk_A == 0) {
+            if (DuelFieldState.scratch == 0) {
                 if (!(shown & 0x100) || !(shown & 1)) PlaySfx(9);
                 else PlaySfx(8);
             }
             DrawSimpleBattle(DuelFieldState.unk_0_17, shown);
-            DuelFieldState.unk_A += SAVE_ANIMATION_SPEED + 1;
-            if (DuelFieldState.unk_A > 24) {
-                DuelFieldState.unk_A = 0;
+            DuelFieldState.scratch += SAVE_ANIMATION_SPEED + 1;
+            if (DuelFieldState.scratch > 24) {
+                DuelFieldState.scratch = 0;
                 NEXT_STEP();
             }
             return 0;
         case 3:
             DrawSimpleBattle(DuelFieldState.unk_0_17, shown);
-            DuelFieldState.unk_A += SAVE_ANIMATION_SPEED + 1;
-            if (DuelFieldState.unk_A > 24) {
-                DuelFieldState.unk_A = 0;
+            DuelFieldState.scratch += SAVE_ANIMATION_SPEED + 1;
+            if (DuelFieldState.scratch > 24) {
+                DuelFieldState.scratch = 0;
                 NEXT_STEP();
             }
             return 0;

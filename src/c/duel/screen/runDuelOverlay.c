@@ -133,9 +133,9 @@ void RunDuelOverlay(void) {
         case OVERLAY_CHAIN:
             switch (DuelState.chain_step) {
                 case 0:
-                    REG_BLDY = DuelFieldState.unk_6++;
-                    if (DuelFieldState.unk_6 > 8) {
-                        DuelFieldState.unk_6 = 0;
+                    REG_BLDY = DuelFieldState.frames++;
+                    if (DuelFieldState.frames > 8) {
+                        DuelFieldState.frames = 0;
                         DuelState.chain_step++;
                     }
                     break;
@@ -149,9 +149,9 @@ void RunDuelOverlay(void) {
                     if (FadeOutChainLines()) DuelState.chain_step++;
                     break;
                 case 4:
-                    REG_BLDY = 8 - DuelFieldState.unk_6++;
-                    if (DuelFieldState.unk_6 > 8) {
-                        DuelFieldState.unk_6 = 0;
+                    REG_BLDY = 8 - DuelFieldState.frames++;
+                    if (DuelFieldState.frames > 8) {
+                        DuelFieldState.frames = 0;
                         UpdateDuelDisplay();
                         DuelState.overlay = OVERLAY_NONE;
                     }

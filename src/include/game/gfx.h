@@ -18,6 +18,7 @@ enum ObjShape
     OBJ_32x64 = 0x80C0,
     OBJ_FLIP_X = 0x10,
     OBJ_FLIP_Y = 0x20,
+    OBJ_BLENDED = 0x400,
 };
 
 void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
@@ -36,8 +37,10 @@ void PlaySfx(u32 sound);
 #define SCREEN_X(position)                ((u16)(position))
 #define SCREEN_Y(position)                ((position) >> 16)
 #define OBJ_TILE(tile, priority, palette) ((palette) << 12 | (priority) << 10 | (tile))
-#define OBJ_TILE_ADDRESS(tile)            ((u8 *)&OBJ_VRAM + (tile) * 32)
-#define OBJ_TILE_PALETTE(tile, palette)   ((tile) << 16 | (palette)) /* ObjAnimeInit */
+/* AddScaledOamEntry; 256 = 1 */
+#define OBJ_SCALE(x, y)                 ((u16)(y) << 16 | (x))
+#define OBJ_TILE_ADDRESS(tile)          ((u8 *)&OBJ_VRAM + (tile) * 32)
+#define OBJ_TILE_PALETTE(tile, palette) ((tile) << 16 | (palette)) /* ObjAnimeInit */
 
 /* the last character of the cartridge's game code is the region: 'J', 'E' or 'P' */
 extern const u8 rom_game_code[];

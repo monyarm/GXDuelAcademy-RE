@@ -9,13 +9,13 @@ void AskMultiple(const char *text, const char *a, const char *b, const char *c);
 
 /* 1 once an entry is chosen (a link duel has no Status) */
 s32 RunDuelMenu(void) {
-    switch (DuelFieldState.unk_A) {
+    switch (DuelFieldState.scratch) {
         case 0:
             AskMultiple(NULL, str_status, str_option, str_return_to_duel);
-            DuelFieldState.unk_A++;
+            DuelFieldState.scratch++;
             break;
         case 1:
-            if (!PromptState.unk_0_0) DuelFieldState.unk_A = 2;
+            if (!PromptState.unk_0_0) DuelFieldState.scratch = 2;
             break;
         case 2: {
             u16 answer = PromptState.answer;

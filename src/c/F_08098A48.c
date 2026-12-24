@@ -10,8 +10,8 @@ void F_08098A48(void) {
     DuelFieldState.unk_1C_13 = 0;
     DuelFieldState.unk_1C_14 = 0;
     DuelFieldState.unk_1C_15 = 0;
-    DuelFieldState.unk_1E = 0;
+    DuelFieldState.text_width = 0;
     DuelFieldState.unk_22_0 = 15;
-    DuelFieldState.unk_A = 0;
+    DuelFieldState.scratch = 0;
     DuelFieldState.unk_C = 0;
 }

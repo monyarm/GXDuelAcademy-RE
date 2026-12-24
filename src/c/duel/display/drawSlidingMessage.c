@@ -13,7 +13,7 @@ void DrawSlidingMessage(u16 x) {
         s32 gone = past / 32;
 
         piece = gone;
-        count = DuelFieldState.unk_A - piece;
+        count = DuelFieldState.scratch - piece;
         if (piece / 8 != 0) {
             tile += piece / 8 * 64;
             piece &= 7;

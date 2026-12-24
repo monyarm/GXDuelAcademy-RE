@@ -37,9 +37,9 @@ s32 RunSurrenderScreen(void) {
 
             object->palette = color + 10;
             ObjAnimeDraw(object, language ? SCREEN_POSITION(56, 56) : SCREEN_POSITION(56, 40), 0, 0);
-            REG_BLDALPHA = (u8)(DuelFieldState.unk_6 >> 1) | (u8)(16 - (DuelFieldState.unk_6 >> 1)) << 8;
-            if (++DuelFieldState.unk_6 > 32) {
-                DuelFieldState.unk_6 = 0;
+            REG_BLDALPHA = (u8)(DuelFieldState.frames >> 1) | (u8)(16 - (DuelFieldState.frames >> 1)) << 8;
+            if (++DuelFieldState.frames > 32) {
+                DuelFieldState.frames = 0;
                 DuelState.screen_step++;
                 PlaySfx(SOUND_FAILURE);
             }
@@ -51,9 +51,9 @@ s32 RunSurrenderScreen(void) {
             object->obj_mode = 0;
             object->palette = color + 10;
             ObjAnimeDraw(object, language ? SCREEN_POSITION(56, 56) : SCREEN_POSITION(56, 40), 0, 0);
-            if (++DuelFieldState.unk_6 > 31) {
+            if (++DuelFieldState.frames > 31) {
                 ClearScreenFade();
-                DuelFieldState.unk_6 = 0;
+                DuelFieldState.frames = 0;
                 DuelState.screen_step++;
             }
             return 0;

@@ -4,7 +4,7 @@
 #include "game/text.h"
 
 void OpenFullScreenText(const void *text) {
-    DuelFieldState.unk_A = 0;
+    DuelFieldState.scratch = 0;
     DuelFieldState.unk_C = 0;
     ((u16 *)&DuelFieldState)[15] = 0;
     InitTextCanvasWrap(32, 2, 1, 2);

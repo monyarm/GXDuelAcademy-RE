@@ -14,7 +14,7 @@ void OpenBattleCardDisplay(u8 mine, u8 theirs) {
     if (!(ActionQueue.current.id & 0x8000) || !BattleState.unk_0_0) LoadDuelParticipantCardDisplay(0, mine);
     if ((ActionQueue.current.id & 0x8000) || !BattleState.unk_0_0) LoadDuelParticipantCardDisplay(1, theirs);
     DuelFieldState.unk_0_17 = 0;
-    DuelFieldState.unk_A = 0;
+    DuelFieldState.scratch = 0;
     REG_WIN0H = 240;
     REG_WIN0V = 0x2060;
     REG_WININ = 0x3F;

@@ -11,15 +11,15 @@ void SurrenderDuel(void);
 
 /* start over, surrender or continue; 1 once an entry is chosen */
 s32 RunPuzzleDuelMenu(void) {
-    switch (DuelFieldState.unk_A) {
+    switch (DuelFieldState.scratch) {
         case 0:
             if (DUEL_FIELD->select.puzzle_retries <= 9u)
                 AskMultiple(NULL, str_start_over, str_surrender_2, str_continue);
             else AskBinaryQuestion(NULL, str_surrender_2, str_continue);
-            DuelFieldState.unk_A++;
+            DuelFieldState.scratch++;
             break;
         case 1:
-            if (!PromptState.unk_0_0) DuelFieldState.unk_A = 2;
+            if (!PromptState.unk_0_0) DuelFieldState.scratch = 2;
             break;
         case 2: {
             u16 answer = PromptState.answer;

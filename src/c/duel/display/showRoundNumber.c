@@ -25,15 +25,15 @@ u32 ShowRoundNumber(u32 round) {
                 object->speed = 2;
                 object->piece_palettes = 1;
                 ObjAnimeSetAnim(object, index, 0);
-                DuelFieldState.unk_A = 0;
+                DuelFieldState.scratch = 0;
                 REG_BLDCNT = 0xCE;
                 REG_BLDY = 0;
                 DuelState.screen_step++;
                 return 0;
             }
             case 1:
-                REG_BLDY = ++DuelFieldState.unk_A;
-                if (DuelFieldState.unk_A >= 8) DuelState.screen_step++;
+                REG_BLDY = ++DuelFieldState.scratch;
+                if (DuelFieldState.scratch >= 8) DuelState.screen_step++;
                 return 0;
             case 2: {
                 struct ObjAnime *object = &DuelFieldState.screen_object;
@@ -43,8 +43,8 @@ u32 ShowRoundNumber(u32 round) {
                 return 0;
             }
             case 3:
-                REG_BLDY = --DuelFieldState.unk_A;
-                if (DuelFieldState.unk_A == 0) DuelState.screen_step++;
+                REG_BLDY = --DuelFieldState.scratch;
+                if (DuelFieldState.scratch == 0) DuelState.screen_step++;
                 return 0;
         }
     return 1;

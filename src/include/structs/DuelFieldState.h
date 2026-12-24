@@ -22,9 +22,9 @@ struct DuelFieldState
     u8 layout:2; /* of the duel field, 0..2 (duel_field_maps) */
     u32 unk_0_27:5;
     u16 flags;
-    u16 unk_6;
-    u16 mat; /* the field mat shown, or to change to (FIELD_MAT_CASES) */
-    u16 unk_A;
+    u16 frames;  /* of the transition being shown */
+    u16 mat;     /* the field mat shown, or to change to (FIELD_MAT_CASES) */
+    u16 scratch; /* what a screen needs besides its step: a step of its own, a count, a row */
     u16 unk_C;
     u16 unk_E;
     u16 unk_10[2];
@@ -42,7 +42,7 @@ struct DuelFieldState
     u16 unk_1C_13:1;
     u16 unk_1C_14:1;
     u16 unk_1C_15:1;
-    u16 unk_1E;
+    u16 text_width; /* shown so far of a text over the full screen */
     u8 unk_20;
     u8 unk_21;
     u8 unk_22_0:4;
