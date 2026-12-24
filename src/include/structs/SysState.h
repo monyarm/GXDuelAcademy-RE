@@ -90,7 +90,7 @@ struct SysState
     u16 vblank_timer_on:1;
     u16 unk_200;
     u8 unk_202_0:1;
-    u8 unk_202_1:1;
+    u8 resume_day_music:1; /* a link error stopped it */
     u8 on_ds:1;
     u8 unk_202_3:5;
     u8 unk_203[1];

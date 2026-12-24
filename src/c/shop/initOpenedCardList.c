@@ -7,7 +7,7 @@
 #include "structs/SysState.h"
 
 void SortOpenedCards(void);
-void F_080D2914(void);
+void SetCollectedPercents(void);
 s32 CountPacksToOpen(void);
 u32 GetNextPackInBasket(u16 pack);
 void ListOpenedCards(void);
@@ -21,7 +21,7 @@ s32 InitOpenedCardList(void) {
     CardListScreen.vblank_callback = SysState.vblank_callback;
     SysState.vblank_callback = NULL;
     SortOpenedCards();
-    F_080D2914();
+    SetCollectedPercents();
     if (CountPacksToOpen() <= 1) PackOpening.unk_17A4_0 = 1;
     PackOpening.pack = GetNextPackInBasket(PACK_COUNT - 1);
     ListOpenedCards();

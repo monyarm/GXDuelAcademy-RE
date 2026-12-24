@@ -17,8 +17,9 @@ struct PackOpening
     struct OpenedCard cards[1485];
     u16 card_count;
     u16 unk_1736;
-    u8 unk_1738[0x68];
-    u8 pack; /* whose cards are listed, PACK_COUNT for all */
+    u8 unk_1738[8];
+    u16 percent_collected[48]; /* of the cards of each opened pack */
+    u8 pack;                   /* whose cards are listed, PACK_COUNT for all */
     u8 unk_17A1[3];
     u8 unk_17A4_0:1;
     u8 unk_17A4_1:1;

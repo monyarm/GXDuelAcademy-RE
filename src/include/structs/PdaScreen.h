@@ -1,6 +1,8 @@
 #ifndef PDA_SCREEN_H
 #define PDA_SCREEN_H
 
+#include "structs/SaveData.h"
+
 struct PdaScreen
 {
     u8 on_ds:1; /* no Link page then */
@@ -24,7 +26,7 @@ struct PdaScreen
     u16 substep;
     void (*page)(void); /* the open page, NULL in the menu */
     u8 unk_18[8];
-    u8 unk_20_0:2;
+    enum Dorm dorm:2; /* the player's; the colours are its */
     u8 unk_20_2:6;
     u8 unk_21[0xF];
     u8 unk_30_0:3;

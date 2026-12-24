@@ -28,7 +28,7 @@ void LoadPdaScreen(void) {
     REG_BG1CNT = 0x209;
     REG_BG0CNT = 0x304;
     LoadPdaBackgrounds();
-    LoadDataInWordChuncks((u8 *)&PLTT + 0x1C0, ui_pda_dp_digits_pal_slifer + PdaScreen.unk_20_0 * 32, 32);
+    LoadDataInWordChuncks((u8 *)&PLTT + 0x1C0, ui_pda_dp_digits_pal_slifer + PdaScreen.dorm * 32, 32);
     LoadPdaIcons();
     ShowPdaScreen();
     F_080C4BDC();

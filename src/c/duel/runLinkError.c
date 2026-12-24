@@ -58,7 +58,7 @@ s32 RunLinkError(void) {
             if (FadeOutLinkError()) {
                 F_08029430();
                 StopMusic();
-                SysState.unk_202_1 = 1;
+                SysState.resume_day_music = 1;
                 NEXT_STEP();
             }
             return 0;
