@@ -1,6 +1,6 @@
-.file "_F_080DA51C.S"
+.file "loadEndingPicture.S"
 .thumb
-F_080DA51C:
+LoadEndingPicture:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9

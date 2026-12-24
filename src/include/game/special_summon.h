@@ -19,12 +19,12 @@ void TributeCard(u32 player, u32 location, u32 source);
     s32 name(void) {                                                                                \
         char text[256];                                                                             \
                                                                                                     \
-        switch (DUEL_FIELD->select.unk_5A_1) {                                                      \
+        switch (DUEL_FIELD->select.summon_cost_step) {                                              \
             case 0:                                                                                 \
                 ReplaceStringInTemplate2(text, str_select_5_s_7_to_offer,                           \
                                          GetCardNameFromOrdId((u16)CardIdToNumber(offered)));       \
                 AskQuestion(text);                                                                  \
-                DUEL_FIELD->select.unk_5A_1++;                                                      \
+                DUEL_FIELD->select.summon_cost_step++;                                              \
                 return 0;                                                                           \
             case 1:                                                                                 \
                 if (PickFieldLocation(mask)) {                                                      \

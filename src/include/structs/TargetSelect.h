@@ -90,10 +90,11 @@ struct TargetSelect
     u8 picked_location; /* card-location byte PickFieldLocation put here, LOCATION_NONE for none */
     u8 unk_59_0:1;
     u32 unk_59_1:8 __attribute__((packed));
-    u8 unk_5A_1:4;
-    u8 unk_5A_5:3;
-    u8 unk_5B;
-    u16 unk_5C;
+    /* what the player gives for a Special Summon from the hand */
+    u8 summon_cost_step:4;
+    u16 summon_cost_paid:4 __attribute__((packed)); /* how many cards so far */
+    u8 unk_5B_1:7;
+    u16 summon_cost_cards; /* the first two locations */
     u8 unk_5E[6];
 };
 ASSERT_SIZE(TargetSelect, 0x64);

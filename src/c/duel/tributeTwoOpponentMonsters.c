@@ -15,33 +15,33 @@ void PlaySfx(u32 sound);
 
 /* two of the opponent's monsters are chosen and offered (Lava Golem); returns 1 at the end */
 s32 TributeTwoOpponentMonsters(s32 player) {
-    switch (DUEL_FIELD->select.unk_5A_1) {
+    switch (DUEL_FIELD->select.summon_cost_step) {
         case 0:
             if (player) DUEL_FIELD->select.unk_59_0 = 0;
             AskQuestion(str_select_opponents_monster_to_offer);
-            DUEL_FIELD->select.unk_5A_1++;
+            DUEL_FIELD->select.summon_cost_step++;
             return 0;
         case 1:
             if (PickFieldLocation(PICK_OPPONENT(PICK_MONSTER))) {
                 u32 location = DUEL_FIELD->select.picked_location;
 
-                DUEL_FIELD->select.unk_5C = location | 0xFF00;
+                DUEL_FIELD->select.summon_cost_cards = location | 0xFF00;
                 QueueActionParam(PLAYER_ACTION(player, ACTION_REFRESH_SELECTED_CARD), location);
-                DUEL_FIELD->select.unk_5A_1++;
+                DUEL_FIELD->select.summon_cost_step++;
             }
             return 0;
         case 2:
             AskQuestion(str_select_another_opponents_monster_to_off);
-            DUEL_FIELD->select.unk_5A_1++;
+            DUEL_FIELD->select.summon_cost_step++;
             return 0;
         case 3:
             if (PickFieldLocation(PICK_OPPONENT(PICK_MONSTER))) {
                 u32 location = DUEL_FIELD->select.picked_location;
 
-                if (location != (u8)DUEL_FIELD->select.unk_5C) {
+                if (location != (u8)DUEL_FIELD->select.summon_cost_cards) {
                     QueueActionParam(PLAYER_ACTION(player, ACTION_REFRESH_SELECTED_CARD), location);
                     CleanupCardActions();
-                    SendCardToGraveyard((u8)DUEL_FIELD->select.unk_5C,
+                    SendCardToGraveyard((u8)DUEL_FIELD->select.summon_cost_cards,
                                         CARD_MOVE_BY(player & 1) | CARD_MOVE_TRIBUTED |
                                             CARD_DESTINATION_GRAVEYARD,
                                         DuelState.unk_1C_9);

@@ -285,7 +285,7 @@ F_08012460:
     add	r1, sp, #20
     add	r2, sp, #24
     ldr	r0, [sp, #44]
-    bl	F_08011C10
+    bl	GetOriginalStats
     ldr	r0, [sp, #20]
     str	r0, [r7, #4]
     ldr	r0, [sp, #24]
@@ -497,7 +497,7 @@ F_08012460:
     add	r0, r3, #0
     add	r1, sp, #28
     add	r2, sp, #32
-    bl	F_08011C10
+    bl	GetOriginalStats
     ldr	r0, [sp, #28]
     str	r0, [r7, #4]
     ldr	r0, [sp, #32]
@@ -539,7 +539,7 @@ F_08012460:
 .L_skip_35:
     add	r1, sp, #36
     add	r2, sp, #40
-    bl	F_08011C10
+    bl	GetOriginalStats
     ldr	r0, [sp, #36]
     str	r0, [r7, #4]
     ldr	r0, [sp, #40]

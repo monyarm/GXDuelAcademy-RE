@@ -30,6 +30,8 @@ void AddScaledOamEntry(u32 position, u16 shape, u32 tile, u32 scale);
 void ClearScreenFade(void);
 void PlaySfx(u32 sound);
 
+/* REG_WINnH, REG_WINnV */
+#define WINDOW_RANGE(from, to)            ((from) << 8 | (to))
 #define SCREEN_POSITION(x, y)             ((y) << 16 | (x))
 #define SCREEN_X(position)                ((u16)(position))
 #define SCREEN_Y(position)                ((position) >> 16)

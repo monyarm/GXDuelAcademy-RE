@@ -35,7 +35,7 @@ F_08096A5C:
     add	r2, sp, #4
     add	r0, r7, #0
     mov	r1, sp
-    bl	F_08011C10
+    bl	GetOriginalStats
     sub	r4, #100
     lsl	r4, r4, #24
     lsr	r4, r4, #24

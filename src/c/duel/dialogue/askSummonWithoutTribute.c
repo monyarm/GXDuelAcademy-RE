@@ -16,14 +16,14 @@ void AskYesOrNoQuestion(const char *text);
 
 #define OFFER_TWO_MONSTERS()                                          \
     AskYesOrNoQuestion(str_you_must_offer_2_monsters_to_summon_this); \
-    DUEL_FIELD->select.unk_5C = 0;                                    \
-    DUEL_FIELD->select.unk_5A_1 = 0;                                  \
+    DUEL_FIELD->select.summon_cost_cards = 0;                         \
+    DUEL_FIELD->select.summon_cost_step = 0;                          \
     DUEL_FIELD->select.unk_59_1 = 2;                                  \
     return 0
 
 /* for a monster that needs no Tribute as the only card in the hand: how to summon it; 1 without a Tribute */
 s32 AskSummonWithoutTribute(s32 player) {
-    u32 step = DUEL_FIELD->select.unk_5A_1;
+    u32 step = DUEL_FIELD->select.summon_cost_step;
 
     if (step == 0) {
         s32 ways = 0;
@@ -35,7 +35,7 @@ s32 AskSummonWithoutTribute(s32 player) {
         switch (ways) {
             default:
                 AskYesOrNoQuestion(str_you_can_summon_this_card_without_a_tribu);
-                DUEL_FIELD->select.unk_5A_1++;
+                DUEL_FIELD->select.summon_cost_step++;
                 return 0;
             case TWO_TRIBUTES:
                 OFFER_TWO_MONSTERS();
