@@ -6,7 +6,7 @@
 /* Opens the card list on the cards registered with AddLocationToCardList; the player picks
    `count` of them into DuelState.chosen. */
 static inline void OpenEffectCardList(u32 count, u32 kind) {
-    InitEffectDialogue(0, count, DuelState.chosen, kind);
+    InitCardListScreen(0, count, DuelState.chosen, kind);
     DuelState.unk_1C_30 = 0;
     DuelState.unk_0_0 = 2;
 }

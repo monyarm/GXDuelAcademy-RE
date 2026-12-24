@@ -1,6 +1,6 @@
-.file "_F_080BD89C.S"
+.file "drawPackCards.S"
 .thumb
-F_080BD89C:
+DrawPackCards:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -45,7 +45,7 @@ F_080BD89C:
     cmp	r4, #PACK_DOROTHYS_GIFT
     bne	.L_skip_2
     ldr	r0, [sp, #0]
-    bl	F_080BD72C
+    bl	DrawGiftPackCards
     b	.L_skip_3
     .ltorg
 .L_loop:
@@ -133,7 +133,7 @@ F_080BD89C:
     lsr	r2, r2, #16
     add	r0, r4, #0
     ldr	r1, [sp, #0]
-    bl	F_080BD700
+    bl	IsCardDrawn
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_7

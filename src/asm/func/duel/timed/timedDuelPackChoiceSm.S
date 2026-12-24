@@ -97,7 +97,7 @@ TimedDuelPackChoiceSm:
 .L_skip_9:
     bl	F_080C8A2C
     bl	CountTimedDuelsWon
-    bl	F_080C9B68
+    bl	LoadTimedDuelSelect
     ldr	r4, =TimedDuelScreen
     ldrb	r1, [r4, #10]
     lsl	r0, r1, #28

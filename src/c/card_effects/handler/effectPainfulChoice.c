@@ -16,7 +16,7 @@ s32 EffectPainfulChoice(struct CardEffectArgs *args, u32 target) {
                 return EFFECT_HANDLER_STEP_127;
             case EFFECT_HANDLER_STEP_127:
                 ClearZoneEffects(2, 0);
-                InitEffectDialogue(0, 5, DuelState.chosen, 1);
+                InitCardListScreen(0, 5, DuelState.chosen, 1);
                 DuelState.unk_1C_30 = 0;
                 DuelState.unk_0_0 = 2;
                 return EFFECT_HANDLER_STEP_126;

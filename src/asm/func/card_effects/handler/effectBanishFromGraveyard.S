@@ -228,7 +228,7 @@ EffectBanishFromGraveyard:
     add	r1, r6, #0
     add	r2, r4, #0
     movs	r3, #3
-    bl	InitEffectDialogue
+    bl	InitCardListScreen
     add	r2, r4, #0
     sub	r2, #36
     movs	r0, #63

@@ -5,7 +5,7 @@
 void FastClearMemory(void *dst, u32 size);
 void F_080C8A2C(void);
 void CountTimedDuelsWon(void);
-void F_080C9B68(void);
+void LoadTimedDuelSelect(void);
 void DrawTimedDuelTierMaps(void);
 void F_080C89AC(u16);
 
@@ -14,7 +14,7 @@ s32 F_080C8AB4(void) {
     FastClearMemory(TIMED_DUEL_SELECT, sizeof(struct TimedDuelSelect));
     F_080C8A2C();
     CountTimedDuelsWon();
-    F_080C9B68();
+    LoadTimedDuelSelect();
     DrawTimedDuelTierMaps();
     F_080C89AC(0x110);
     TIMED_DUEL_SELECT->chosen_tier = 5;

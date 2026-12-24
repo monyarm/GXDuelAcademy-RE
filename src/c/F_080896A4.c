@@ -3,7 +3,7 @@
 #include "game/card_list.h"
 #include "structs/Tutorial.h"
 
-u32 InitEffectDialogue(u32 type, u32 a1, void *a2, u32 a3);
+u32 InitCardListScreen(u32 type, u32 a1, void *a2, u32 a3);
 void F_080B5AA0(void);
 s32 F_080BACC0(void);
 void F_080BB228(void);
@@ -16,7 +16,7 @@ void F_080861A8(void);
 /* opens a card list; the deck editor's (0) forgets the tutorial */
 u32 F_080896A4(u16 type, u16 a1, void *a2, u16 a3) {
     if (type == 0) FastClearMemory(&Tutorial, sizeof Tutorial);
-    return InitEffectDialogue(type, a1, a2, a3);
+    return InitCardListScreen(type, a1, a2, a3);
 }
 
 /* one frame of the deck editor's card list, or of the tutorial running over it */

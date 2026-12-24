@@ -15,7 +15,7 @@ FusionSummonDialogue:
     movs	r1, #1
     add	r2, r4, #0
     movs	r3, #1
-    bl	InitEffectDialogue
+    bl	InitCardListScreen
     add	r2, r4, #0
     sub	r2, #36
     movs	r0, #63

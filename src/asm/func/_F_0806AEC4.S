@@ -155,7 +155,7 @@ F_0806AEC4:
     movs	r0, #0
     add	r2, r4, #0
     movs	r3, #7
-    bl	InitEffectDialogue
+    bl	InitCardListScreen
     add	r2, r4, #0
     sub	r2, #36
     movs	r0, #63

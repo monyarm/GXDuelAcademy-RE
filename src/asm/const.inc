@@ -19,7 +19,7 @@
 .equ PromptState, 0x020278D0     @ question prompt: answer texts in 4 x 0x200 slots (+1), then count/cursor/result at +0x801..
 .equ ScreenWork, 0x0202B0C0      @ small work area shared by many screens (title, boot, intro, name entry, PDA, trade, password, puzzle, lessons, debug menu, map, duel)
 .equ SCREEN_WORK_SIZE, 0x54
-.equ CardListParams, 0x0200A270  @ what the card list screen shows (initEffectDialogue stores its arguments here)
+.equ CardListParams, 0x0200A270  @ what the card list screen shows (initCardListScreen stores its arguments here)
 .equ CARD_LIST_PARAMS_SIZE, 0x30
 .equ DuelSettings, 0x02028200    @ duel setup screen: match type, time limit, coin toss, turn order
 .equ TimedDuelScreen, 0x0202B000 @ timed duel menus

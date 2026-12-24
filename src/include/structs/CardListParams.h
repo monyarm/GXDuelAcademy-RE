@@ -3,7 +3,7 @@
 
 #include "structs/CardListData.h"
 
-/* what the card list screen is opened for (InitEffectDialogue) */
+/* what the card list screen is opened for (InitCardListScreen) */
 struct CardListParams
 {
     u8 unk_0_0:1;

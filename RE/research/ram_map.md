@@ -25,7 +25,7 @@ with that name.
 
 | Name | Address | Evidence |
 |---|---|---|
-| DuelState | 0x02019F00 | cleared (0x650) by `_F_080061E8`; users: effectDispatchCondition/Execute, cardSpecificEffectDispatcher, processCardActions, stateMachineDuelScreen, clearZoneEffects, initEffectDialogue, the field animations (counter at +0xE); +0x24 word read by 69 functions |
+| DuelState | 0x02019F00 | cleared (0x650) by `_F_080061E8`; users: effectDispatchCondition/Execute, cardSpecificEffectDispatcher, processCardActions, stateMachineDuelScreen, clearZoneEffects, initCardListScreen, the field animations (counter at +0xE); +0x24 word read by 69 functions |
 | DuelFieldState | 0x02028160 | cleared (0x98) by `_F_0809A4B4`; the field loaders take the mat design from +8 (index into duel_field_designs / palettes) and the layout from bits of +3 |
 | CardListScreen | 0x0200A2A0 | cleared (0x1908); BG map buffers at +0 / +0x880 (`F_080B96E8` writes the deck_edit maps), screen state at +0x18xx (dorm byte +0x1903); users: cardSelectionScreenMainLoop, cardMenuStateMachine, cardSelectionOrDisplayHandler, loadCardDisplayToVram ... |
 | CardListData | 0x0200BBB0 | cleared (0xE19C) by the same screens; the list buffer |
@@ -50,7 +50,7 @@ with that name.
 
 | Name | Address | Evidence |
 |---|---|---|
-| CardListParams, size 0x30 | 0x0200A270 | initEffectDialogue clears it with CardListScreen and stores its arguments: 10-bit value at bits 11-20 of +0, pointer at +4, list kind (low 11 bits of +8, compared with 7), a field at bits 12-16 of +8; renderDuelFieldBackground picks the filter bar from +8 |
+| CardListParams, size 0x30 | 0x0200A270 | initCardListScreen clears it with CardListScreen and stores its arguments: 10-bit value at bits 11-20 of +0, pointer at +4, list kind (low 11 bits of +8, compared with 7), a field at bits 12-16 of +8; renderDuelFieldBackground picks the filter bar from +8 |
 | DuelSettings | 0x02028200 | main user `_F_0800C090` is the duel setup screen ('Select heads or tails', 'Select to go first or second', 'Are these settings OK?', 'Start Duel', 'Single', '%d minutes'); the duel-table functions 0x0809A9EC..0x0809BDDC read +0..+2 |
 | TimedDuelScreen | 0x0202B000 | users: timedDuelSelectionSm, timedDuelRulesPopupSm, timedDuelPackChoiceSm and helpers |
 | TargetSelect | 0x02027860 | users: duel functions asking for a target ('Select monster to destroy', 'Select opponent's monster to destroy', 'There is no card that can be the target' ...), incl. cardSpecificEffectDispatcher |

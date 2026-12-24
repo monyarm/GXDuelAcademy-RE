@@ -136,7 +136,7 @@ EffectRitualSummon:
     movs	r1, #1
     add	r2, r4, #0
     movs	r3, #1
-    bl	InitEffectDialogue
+    bl	InitCardListScreen
     add	r2, r4, #0
     sub	r2, #36
     movs	r0, #63
@@ -304,7 +304,7 @@ EffectRitualSummon:
     movs	r0, #0
     add	r2, r4, #0
     movs	r3, #5
-    bl	InitEffectDialogue
+    bl	InitCardListScreen
     ldr	r0, =EffectContext_unk_80A
     add	r5, r5, r0
     strb	r7, [r5, #0]

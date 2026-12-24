@@ -392,7 +392,7 @@ F_0800624C:
     movs	r1, #0
     movs	r2, #0
     movs	r3, #0
-    bl	InitEffectDialogue
+    bl	InitCardListScreen
     movs	r0, #63
     ldrb	r1, [r4, #31]
     and	r0, r1

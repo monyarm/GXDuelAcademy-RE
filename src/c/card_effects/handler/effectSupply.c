@@ -21,7 +21,7 @@ s32 EffectSupply(struct CardEffectArgs *args) {
                 break;
             case EFFECT_HANDLER_STEP_127:
                 CountEffectCandidates(args->player, card_number_to_id[LOCATION_CARD(args->location).card], 0);
-                InitEffectDialogue(0, 2, DuelState.chosen, 1);
+                InitCardListScreen(0, 2, DuelState.chosen, 1);
                 DuelState.unk_1C_30 = 0;
                 DuelState.unk_0_0 = 2;
                 return EFFECT_HANDLER_STEP_126;
