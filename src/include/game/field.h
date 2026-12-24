@@ -49,14 +49,14 @@ u16 GetCardFrame(s32 location);
         return x | y << 16;                                                      \
     }
 
-extern const u16 *const duel_field_maps[]; /* by layout, 30x20 cells */
+extern const u16 *const duel_field_maps[]; /* by layout, 30 cells wide */
 
-/* draws the duel field's map, whose tiles start at 1; an empty cell keeps what is there (a macro over the
-   function's own variables: as an inline function only one of its two users matches) */
-#define DRAW_FIELD_MAP(dst, src, row, column)                                \
+/* draws the duel field's map (20 rows, 24 in layout 2), whose tiles start at 1; an empty cell keeps what is
+   there (a macro over the function's own variables: as an inline function only one user matches) */
+#define DRAW_FIELD_MAP(dst, src, row, column, rows)                          \
     dst = (u16 *)((u8 *)&VRAM + 0x1000);                                     \
     src = duel_field_maps[DuelFieldState.layout];                            \
-    for (row = 0; row < 20; row++) {                                         \
+    for (row = 0; row < (rows); row++) {                                     \
         for (column = 0; column < 30; column++) {                            \
             if (((const struct MapCell *)src)->tile) dst[column] = *src + 1; \
             src++;                                                           \

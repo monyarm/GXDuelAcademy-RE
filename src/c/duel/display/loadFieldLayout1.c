@@ -20,7 +20,7 @@ void LoadFieldLayout1(void) {
     LoadDataInWordChuncks((u8 *)&VRAM + 0x5A00, ui_duel_field_zones_a, 0xA20);
     LoadDataInWordChuncks((u8 *)&VRAM + 0x4040, duel_field_designs[DuelFieldState.mat][DuelFieldState.layout],
                           0xDE0);
-    DRAW_FIELD_MAP(dst, src, row, column);
+    DRAW_FIELD_MAP(dst, src, row, column, 20);
     LoadTiles2D((u8 *)&OBJ_VRAM + 0x700, sprites_field_card_back_a, 2, 4);
     LoadTiles2D((u8 *)&OBJ_VRAM + 0x740, sprites_field_card_slot, 2, 4);
     F_080E3DA8((u8 *)&OBJ_VRAM + 0x1C0, sprites_field_hands_a + 0x1000, 4, 4, 16);

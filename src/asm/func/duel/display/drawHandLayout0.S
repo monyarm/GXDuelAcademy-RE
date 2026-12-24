@@ -363,12 +363,3 @@ DrawHandLayout0:
     bx	r0
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-    ldr	r2, =REG_BG1VOFS
-    ldr	r0, =FieldView
-    ldrh	r1, [r0, #2]
-    strh	r1, [r2, #0]
-    ldr	r0, =REG_BG2VOFS
-    strh	r1, [r0, #0]
-    bx	lr
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
-    .ltorg

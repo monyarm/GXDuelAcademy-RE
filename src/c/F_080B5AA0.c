@@ -3,10 +3,10 @@
 
 void F_080B56F4(void);
 void RunDeckNaming(void);
-void F_080B58B4(void);
+void ShowListCardSettings(void);
 void F_080AC5E8(void);
 void DrawCardListSprites(void);
-void F_080ACA14(void);
+void AskEraseDeck(void);
 void F_080B6250(void);
 void F_080B002C(void);
 
@@ -19,14 +19,14 @@ void F_080B5AA0(void) {
             RunDeckNaming();
             break;
         case 10:
-            F_080B58B4();
+            ShowListCardSettings();
             break;
         case 14:
             F_080AC5E8();
             DrawCardListSprites();
             break;
         case 13:
-            F_080ACA14();
+            AskEraseDeck();
             DrawCardListSprites();
             break;
         case 16:
