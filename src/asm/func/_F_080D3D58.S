@@ -86,7 +86,7 @@ F_080D3D58:
     lsl	r1, r1, #27
     lsr	r1, r1, #27
     movs	r0, #1
-    bl	F_080AE458
+    bl	LoadListButton
     movs	r0, #0
     bl	PlaySfx
 .L_skip_4:
@@ -111,7 +111,7 @@ F_080D3D58:
     lsl	r1, r1, #27
     lsr	r1, r1, #27
     movs	r0, #1
-    bl	F_080AE458
+    bl	LoadListButton
     movs	r0, #0
     bl	PlaySfx
 .L_skip_5:
@@ -258,7 +258,7 @@ F_080D3D58:
     add	r0, r2, r1
     strb	r3, [r0, #0]
     movs	r0, #4
-    bl	F_080B8B58
+    bl	SetCardMotion
 .L_skip_14:
     movs	r0, #1
     bl	PlaySfx

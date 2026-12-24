@@ -295,7 +295,7 @@ F_080D2E50:
 .L_skip_12:
     bl	F_080D50C4
     mov	r0, r8
-    bl	F_080B8B58
+    bl	SetCardMotion
     ldr	r0, =PackOpening
     ldr	r1, =0x000017A4
     add	r0, r0, r1

@@ -8,7 +8,7 @@ extern u8 UnkRam_0203B0C0[];
 s32 FadeOutDuelCardList(void);
 u16 GetCardListCard(u16 list, u32 entry);
 void OpenCardDetailScreen(u16 card, u16 a, void *b, void *text_canvas);
-void F_080B8B58(u32);
+void SetCardMotion(u32);
 u16 RunCardDetailScreen(void);
 void SetListRowHBlank(u16 on, u16 kind);
 void LoadBanlistScreen(void);
@@ -21,7 +21,7 @@ void ShowTrunkCardDetail(void) {
 
     switch (TrunkScreen.box_step) {
         case 0:
-            if (CardListScreen.unk_18DE > 1) return;
+            if (CardListScreen.card_motion > 1) return;
             CardListScreen.unk_1818_0 = 0;
             if (!FadeOutDuelCardList()) return;
             REG_IME = 0;
@@ -29,7 +29,7 @@ void ShowTrunkCardDetail(void) {
             REG_IME = 1;
             OpenCardDetailScreen(GetCardListCard(0, data->unk_0[0].unk_70C0_0), 0, UnkRam_0203B0C0,
                                  &ScreenWork);
-            F_080B8B58(0);
+            SetCardMotion(0);
             TrunkScreen.detail_shown = 1;
             TrunkScreen.box_step = 2;
             break;
@@ -37,13 +37,13 @@ void ShowTrunkCardDetail(void) {
             if (RunCardDetailScreen()) {
                 if (CardListScreen.unk_18D8_0) SetListRowHBlank(1, CardListScreen.unk_18DA);
                 LoadBanlistScreen();
-                F_080B8B58(0);
+                SetCardMotion(0);
                 TrunkScreen.box_step = 3;
             }
             break;
         case 3:
             if (FadeInDuelCardList()) {
-                F_080B8B58(5);
+                SetCardMotion(5);
                 TrunkScreen.box_step = 0;
                 TrunkScreen.detail_shown = 0;
                 TrunkScreen.step = 0;

@@ -26,7 +26,7 @@ void F_080C1508(u16 all);
 void F_080AF904(struct CardListEntry *entry);
 void DrawCopiesOfRow(u16 row);
 void CardDisplayRenderer(struct CardListEntry *entry);
-void F_080B8B58(u32);
+void SetCardMotion(u32);
 void CopyCardListMaps(void);
 
 void LoadBanlistScreen(void) {
@@ -60,7 +60,7 @@ void LoadBanlistScreen(void) {
         F_080AF904(entry);
         DrawCopiesOfRow(CardListData.unk_0[0].unk_70C0_0);
         CardDisplayRenderer(entry);
-        F_080B8B58(5);
+        SetCardMotion(5);
     }
     if (SysState.vblank_callback == NULL) SysState.vblank_callback = CopyCardListMaps;
     REG_DISPCNT = 0x1D00;

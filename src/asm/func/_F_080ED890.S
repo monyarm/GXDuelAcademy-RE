@@ -1130,7 +1130,7 @@ F_080ED890:
 .L_F_080EE22E:
     strb	r0, [r1, #0]
 .L_F_080EE230:
-    bl	F_080EC48C
+    bl	RunMapAreaName
     bl	F_080EC850
     bl	F_080ED030
     ldr	r0, [sp, #0]

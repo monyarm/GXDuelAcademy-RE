@@ -2,10 +2,10 @@
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 u16 F_080B8454(void);
-void F_080B8B58(u32);
+void SetCardMotion(u32);
 void F_080AF904(u32);
 void F_080B986C(void);
-void F_080AE458(u32, u32 sort);
+void LoadListButton(u32, u32 sort);
 
 void F_080B88E8(void) {
     s32 sort = CardListData.unk_0[CardListData.unk_E188_15].unk_70C0_12;
@@ -19,10 +19,10 @@ void F_080B88E8(void) {
                     sort += 6;
             }
         }
-        F_080B8B58(4);
+        SetCardMotion(4);
         F_080AF904(0);
         CardListScreen.unk_1818_1 = 1;
         F_080B986C();
-        F_080AE458(0, sort);
+        LoadListButton(0, sort);
     }
 }

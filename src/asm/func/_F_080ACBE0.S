@@ -132,7 +132,7 @@ F_080ACBE0:
     strb	r0, [r6, #0]
 .L_skip_8:
     movs	r0, #4
-    bl	F_080B96E8
+    bl	CopyDeckEditMap
     movs	r0, #1
     bl	F_080AC14C
     ldr	r0, =CardListScreen

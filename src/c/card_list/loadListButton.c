@@ -1,0 +1,53 @@
+#include "global.h"
+#include "structs/CardListData.h"
+#include "game/gfx.h"
+#include "structs/CardListScreen.h"
+
+extern const u8 ui_deck_buttons_filters[][0x300];
+extern const u8 ui_deck_buttons_sort_order[][0x300];
+extern const u8 ui_deck_buttons_menu[][0x300];
+extern const u8 ui_deck_buttons_deck_parts[][0x300];
+extern const u8 ui_deck_buttons_sort_keys[][0x300];
+
+/* loads the tiles of a button of the card list, into the other of its two places */
+void LoadListButton(u16 kind, u16 button) {
+    const u8 *tiles;
+
+    switch (kind) {
+        case 0:
+            tiles = ui_deck_buttons_filters[0];
+            break;
+        case 1:
+            if (CardListData.unk_E188_11 == 5) {
+                if (button <= 1) {
+                    tiles = ui_deck_buttons_sort_order[0];
+                    break;
+                }
+            } else if (button == 0) {
+                if (CardListData.unk_E188_11 == 3) {
+                    if (CardListData.unk_E188_15 == 0) button = 16;
+                } else if (CardListData.unk_E188_15 == 1) {
+                    if (CardListScreen.related_shown) button = 19;
+                    else button = 17;
+                } else if (CardListScreen.related_shown) {
+                    button = 18;
+                } else if (CardListScreen.unk_1820_14 && CardListScreen.unk_1820_15) {
+                    button = 16;
+                }
+            }
+            tiles = ui_deck_buttons_menu[0];
+            break;
+        case 2:
+            tiles = ui_deck_buttons_deck_parts[0];
+            break;
+        case 3:
+            tiles = ui_deck_buttons_sort_keys[0];
+            if (button == 11) button = 10;
+            break;
+        default:
+            return;
+    }
+    tiles += button * 768;
+    CardListScreen.unk_1822_1++;
+    LoadTiles2D((u8 *)&OBJ_VRAM + ((u16)(CardListScreen.unk_1822_1 * 2) * 32 + 20) * 32, tiles, 12, 2);
+}

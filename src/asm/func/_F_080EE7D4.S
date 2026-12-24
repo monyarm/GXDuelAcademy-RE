@@ -175,7 +175,7 @@ F_080EE7D4:
     bl	F_080EBB70
     bl	DrawNewMapColumns
     bl	MoveMapPins
-    bl	F_080EC48C
+    bl	RunMapAreaName
     add	r0, r6, #0
     pop	{r4, r5, r6}
     pop	{r1}

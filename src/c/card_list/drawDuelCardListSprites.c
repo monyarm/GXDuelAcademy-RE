@@ -5,7 +5,7 @@
 #include "structs/CardListScreen.h"
 #include "structs/Duelist.h"
 
-void F_080B8AA4(void);
+void DrawChosenColumnName(void);
 void F_080B0FB4(void);
 void DrawOpenSortBox(void);
 void DrawListScrollPointer(u32 entry, u32 count);
@@ -18,7 +18,7 @@ void DrawCardListBase(void);
 void DrawDuelCardListSprites(void) {
     switch (CardListScreen.unk_1818_1) {
         case 1:
-            F_080B8AA4();
+            DrawChosenColumnName();
             break;
         case 2:
             F_080B0FB4();

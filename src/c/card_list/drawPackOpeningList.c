@@ -6,7 +6,7 @@
 
 void PulsePaletteColor(u16 palette, u16 color, u16 time);
 void F_080D4788(void);
-void F_080B8AA4(void);
+void DrawChosenColumnName(void);
 void DrawListScrollPointer(u16 entry, u16 count);
 void F_080B6710(void);
 void F_080B86A8(u32);
@@ -25,7 +25,7 @@ void DrawPackOpeningList(void) {
     F_080D4788();
     switch (PackOpening.unk_17A4_9) {
         case 1:
-            F_080B8AA4();
+            DrawChosenColumnName();
             break;
         case 0:
         case 9:

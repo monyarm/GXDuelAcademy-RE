@@ -158,7 +158,7 @@ F_080B7C4C:
     add	r0, r4, #0
     bl	CardDisplayRenderer
     movs	r0, #2
-    bl	F_080B8B58
+    bl	SetCardMotion
     bl	F_080B986C
     add	sp, #4
     pop	{r3, r4, r5}

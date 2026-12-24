@@ -3,6 +3,7 @@
 #include "structs/DeckPool.h"
 #include "structs/Duelist.h"
 #include "structs/DuelProgress.h"
+#include "structs/ScriptedDuel.h"
 
 void DrawLifePoints(u32 player);
 u32 SetDuelTimers(u32 seconds);
@@ -10,12 +11,6 @@ u16 CardIdToNumber(u16 id);
 void AddDuelCard(u32 player, u16 card);
 void FillDecks(u32 player);
 void FastClearMemory(void *dst, u32 size);
-extern struct
-{
-    u32 script;
-    u16 deck;
-    u8 unk_6[6];
-} UnkRam_0200A220;
 
 /* with a story deck: Life Points, time limit and the cards of both sides */
 void SetUpCharacterDuel(s32 number) {
@@ -37,7 +32,7 @@ void SetUpCharacterDuel(s32 number) {
     }
     FillDecks(0);
     FillDecks(1);
-    FastClearMemory(&UnkRam_0200A220, sizeof(UnkRam_0200A220));
-    UnkRam_0200A220.deck = number;
-    UnkRam_0200A220.script = deck_char_table[number].script;
+    FastClearMemory(&ScriptedDuel, sizeof(ScriptedDuel));
+    ScriptedDuel.deck = number;
+    ScriptedDuel.script = deck_char_table[number].script;
 }

@@ -13,7 +13,7 @@ F_080C40C8:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r3, =UnkRam_02019D50
+    ldr	r3, =PdaSettings
     ldrb	r2, [r3, #0]
     movs	r0, #7
     and	r0, r2
@@ -41,7 +41,7 @@ F_080C40C8:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r1, =UnkRam_02019D50
+    ldr	r1, =PdaSettings
     ldrb	r2, [r1, #0]
     lsl	r0, r2, #29
     lsr	r3, r0, #29
@@ -83,7 +83,7 @@ F_080C40C8:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r3, =UnkRam_02019D50
+    ldr	r3, =PdaSettings
     ldrb	r2, [r3, #0]
     movs	r0, #7
     and	r0, r2
@@ -121,7 +121,7 @@ F_080C40C8:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_7
-    ldr	r3, =UnkRam_02019D50
+    ldr	r3, =PdaSettings
     ldrb	r2, [r3, #0]
     movs	r0, #7
     and	r0, r2
@@ -150,7 +150,7 @@ F_080C40C8:
 .L_skip_7:
     cmp	r6, #0
     beq	.L_skip_9
-    ldr	r3, =UnkRam_02019D50
+    ldr	r3, =PdaSettings
     ldrb	r2, [r3, #0]
     lsl	r0, r2, #29
     lsr	r0, r0, #29
@@ -225,7 +225,7 @@ F_080C40C8:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_16
-    bl	F_080C38E4
+    bl	CopyPdaSettingsToOptions
     movs	r0, #1
     b	.L_skip_17
     .ltorg

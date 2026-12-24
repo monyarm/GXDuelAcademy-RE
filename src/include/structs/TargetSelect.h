@@ -56,11 +56,9 @@ struct TargetSelect
     u8 unk_30_11:1;
     u16 request:6 __attribute__((packed));
     u32 unk_30_18:14;
-    u16 request_arg;
-    u16 unk_36;
-    u8 unk_38[0xC];
+    u16 request_args[8]; /* or a list behind its length (RequestTargetSelectList) */
     u8 unk_44;
-    u8 unk_45[1];
+    u8 unk_45;
     u16 unk_46;
     u16 unk_48;
     u8 unk_4A[0xC];

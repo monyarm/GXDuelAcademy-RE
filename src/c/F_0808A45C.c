@@ -8,7 +8,7 @@ s32 F_0808A45C(void) {
     InitResultTextCanvas(0);
     grade = F_080899DC(2);
     CopyResultCanvasToBg();
-    F_08089850();
+    InitResultLinesCanvas();
     DrawText(2, 9, TEXT_OUTLINE | TEXT_BLUE, str_practical_exam_grade);
     DrawText(2, 9, TEXT_WHITE, str_practical_exam_grade);
     DrawSjisNumber(192, 21, TEXT_OUTLINE | TEXT_WHITE, grade);

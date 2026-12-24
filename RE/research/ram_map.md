@@ -18,7 +18,7 @@ with that name.
 |---|---|---|
 | SaveData (formerly BaseMemoryAddr: it sits at the EWRAM base, but the code only uses it as the save data's base), SAVE_DATA_SIZE 0x6188 | 0x02000000 | `_F_080E6F38` copies 0x02000000..0x02006188 to SRAM 0x0E000000 |
 | TextState | 0x02006190 | the glyph renderers `_F_080DEAA4`, `_F_080DFDC8` pick the font descriptor (10/12 px) from bit 1 of +8; formatTextProcessor, drawCardDescriptionPopup, createExamCardName, showPdaScreen set the flags at +8 / +0x10; +4 is a word set by 73 functions before printing |
-| SysState | 0x03000040 | KeyHandling: REG_KEYINPUT held keys -> +0x146, newly pressed -> +0x148 (read by 103 functions), released -> +0x14A; frame-callback words at +0x1BC..+0x1E8 (e.g. `_F_080B96E8` stores CopyCardListMaps+1 at +0x1E4); shared flag bytes at +0x1F0..+0x22A |
+| SysState | 0x03000040 | KeyHandling: REG_KEYINPUT held keys -> +0x146, newly pressed -> +0x148 (read by 103 functions), released -> +0x14A; frame-callback words at +0x1BC..+0x1E8 (e.g. `CopyDeckEditMap` stores CopyCardListMaps+1 at +0x1E4); shared flag bytes at +0x1F0..+0x22A |
 | RoomState | 0x03001820 | used almost only by the room screen: eventWrittenExam, roomUiInit/Update, roomScriptExecutor, roomMenu*, showBedtimeThought, eventDormNotify |
 
 ## Batch 2 (2026-10-15)
@@ -27,7 +27,7 @@ with that name.
 |---|---|---|
 | DuelState | 0x02019F00 | cleared (0x650) by `_F_080061E8`; users: effectDispatchCondition/Execute, cardSpecificEffectDispatcher, processCardActions, stateMachineDuelScreen, clearZoneEffects, initCardListScreen, the field animations (counter at +0xE); +0x24 word read by 69 functions |
 | DuelFieldState | 0x02028160 | cleared (0x98) by `_F_0809A4B4`; the field loaders take the mat design from +8 (index into duel_field_designs / palettes) and the layout from bits of +3 |
-| CardListScreen | 0x0200A2A0 | cleared (0x1908); BG map buffers at +0 / +0x880 (`F_080B96E8` writes the deck_edit maps), screen state at +0x18xx (dorm byte +0x1903); users: cardSelectionScreenMainLoop, cardMenuStateMachine, cardSelectionOrDisplayHandler, loadCardDisplayToVram ... |
+| CardListScreen | 0x0200A2A0 | cleared (0x1908); BG map buffers at +0 / +0x880 (`CopyDeckEditMap` writes the deck_edit maps), screen state at +0x18xx (dorm byte +0x1903); users: cardSelectionScreenMainLoop, cardMenuStateMachine, cardSelectionOrDisplayHandler, loadCardDisplayToVram ... |
 | CardListData | 0x0200BBB0 | cleared (0xE19C) by the same screens; the list buffer |
 | ShopState | 0x0203B540 | named users all shop: shopGreetings, shopService, shopDialogueShow, cardShopDialogueOptions (the other users not checked) |
 

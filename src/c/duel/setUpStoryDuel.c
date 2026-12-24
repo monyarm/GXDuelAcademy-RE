@@ -7,7 +7,7 @@ void ClearDuel(void);
 void InitDuelState(void);
 void SetUpCharacterDuel(u16 duel);
 void F_0807A564(u16 duel);
-void F_0807A378(void);
+void TurnOffAnimationOptions(void);
 void ForgetCurrentMusic(void);
 void PlayDuelMusic(void);
 
@@ -18,7 +18,7 @@ u16 SetUpStoryDuel(void) {
         InitDuelState();
         SetUpCharacterDuel(SysState.duel);
         F_0807A564(SysState.duel);
-        F_0807A378();
+        TurnOffAnimationOptions();
         DUEL_FIELD->select.unk_1E_0 = 1;
         ForgetCurrentMusic();
         PlayDuelMusic();

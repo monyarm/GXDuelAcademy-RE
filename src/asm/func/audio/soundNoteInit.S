@@ -52,7 +52,7 @@ SoundNoteInit:
     movs	r2, #10
     .hword 0xF001, 0xF8B8   @ bl	0x80f26ac
     ldr	r0, =SoundDriver
-    ldr	r1, =SoundDriver_unk_38A
+    ldr	r1, =SoundDriver_mixer_rate
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     cmp	r0, #0

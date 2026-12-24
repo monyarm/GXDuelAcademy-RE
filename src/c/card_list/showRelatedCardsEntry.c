@@ -5,7 +5,7 @@
 
 u16 GetCardListCard(u32 list, u32 entry);
 s32 GetRelatedCards(u16 card);
-void F_080AE458(u32, u32);
+void LoadListButton(u32, u32);
 
 /* or hides it */
 void ShowRelatedCardsEntry(u16 shown) {
@@ -16,5 +16,5 @@ void ShowRelatedCardsEntry(u16 shown) {
                                              CardListData.unk_0[CardListData.unk_E188_15].unk_70C0_0)))
         CardListScreen.related_shown = shown;
     if (CardListScreen.related_shown == shown && CardListScreen.menu_entry == 0)
-        F_080AE458(1, CardListScreen.menu_entry);
+        LoadListButton(1, CardListScreen.menu_entry);
 }

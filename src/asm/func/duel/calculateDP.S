@@ -62,7 +62,7 @@ CalculateDP:
     add	r3, r7, #0
     bl	DrawSjisNumber
     bl	CopyResultCanvasToBg
-    bl	F_08089850
+    bl	InitResultLinesCanvas
 .ifdef REGION_JP
     ldr	r2, =0x00002001
     ldr	r1, =0xFFFFFE44
@@ -835,7 +835,7 @@ CalculateDP:
     add	r6, #14
 .L_MainContinue:
     bl	CopyResultCanvasToBg
-    bl	F_08089850
+    bl	InitResultLinesCanvas
     ldr	r2, .L_pool_44
     ldr	r4, .L_pool_45
     movs	r0, #2

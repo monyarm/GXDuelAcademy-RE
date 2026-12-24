@@ -558,7 +558,7 @@ RunEndPhase:
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r2, #5
-    bl	F_08031174
+    bl	CanActivateOnEvent
     cmp	r0, #0
     bne	.L_skip_90
     b	.L_skip_14

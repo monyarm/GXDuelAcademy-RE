@@ -129,7 +129,7 @@ F_080B6C68:
     .ltorg
 .L_skip_7:
     movs	r0, #5
-    bl	F_080B8B58
+    bl	SetCardMotion
     ldr	r0, =0x00001818
     add	r4, r5, r0
     movs	r0, #63

@@ -251,7 +251,7 @@ F_08087960:
     lsl	r1, r0, #27
     lsr	r1, r1, #27
     movs	r0, #1
-    bl	F_080AE458
+    bl	LoadListButton
     pop	{r4, r5}
     pop	{r0}
     bx	r0

@@ -126,7 +126,7 @@ F_080D55B8:
     lsl	r1, r1, #12
     lsr	r1, r1, #24
     movs	r0, #0
-    bl	F_080AE458
+    bl	LoadListButton
     b	.L_skip_4
     .ltorg
 .L_skip_3:

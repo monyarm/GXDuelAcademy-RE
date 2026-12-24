@@ -2,7 +2,7 @@
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 
-void F_080B8AA4(void);
+void DrawChosenColumnName(void);
 void F_080B0FB4(void);
 void DrawSortKeyBox(void);
 void DrawOpenSortBox(void);
@@ -15,7 +15,7 @@ void DrawCardListBase(void);
 void DrawCardListSprites(void) {
     switch (CardListScreen.unk_1818_1) {
         case 1:
-            F_080B8AA4();
+            DrawChosenColumnName();
             break;
         case 2:
             F_080B0FB4();

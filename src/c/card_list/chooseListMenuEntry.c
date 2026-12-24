@@ -1,6 +1,6 @@
 #include "global.h"
 #include "structs/CardListScreen.h"
-void F_080AE458(u32, u32 entry);
+void LoadListButton(u32, u32 entry);
 void PlaySfx(u32 sound);
 
 /* chooses an entry of the menu, the low byte, if the menu shows it */
@@ -14,7 +14,7 @@ s32 ChooseListMenuEntry(u16 choice) {
             if (up) CardListScreen.unk_1820_15 = 1;
             else CardListScreen.unk_1820_15 = 0;
         }
-        F_080AE458(1, CardListScreen.menu_entry);
+        LoadListButton(1, CardListScreen.menu_entry);
         PlaySfx(0);
         return 1;
     }

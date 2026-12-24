@@ -242,7 +242,7 @@ F_080C0D10:
     strh	r0, [r2, #0]
     bl	LoadBanlistScreen
     movs	r0, #0
-    bl	F_080B8B58
+    bl	SetCardMotion
     ldrh	r3, [r7, #4]
     and	r5, r3
     movs	r0, #64
@@ -256,7 +256,7 @@ F_080C0D10:
     cmp	r0, #0
     beq	.L_skip_8
     movs	r0, #5
-    bl	F_080B8B58
+    bl	SetCardMotion
     ldr	r0, =0xFFFFF00F
     ldrh	r1, [r7, #4]
     and	r0, r1

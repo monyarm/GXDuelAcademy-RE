@@ -450,7 +450,7 @@ F_0800624C:
     b	.L_skip_26
     .ltorg
 .L_case_19:
-    bl	F_0800847C
+    bl	FadeInChainLines
     cmp	r0, #0
     bne	.L_skip_27
     bl	.L_F_08006DD2
@@ -471,7 +471,7 @@ F_0800624C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_20:
-    bl	F_08008490
+    bl	WaitForChainLines
     cmp	r0, #0
     bne	.L_skip_29
     b	.L_F_08006DD2
@@ -491,7 +491,7 @@ F_0800624C:
     b	.L_skip_28
     .ltorg
 .L_case_21:
-    bl	F_080084BC
+    bl	FadeOutChainLines
     cmp	r0, #0
     bne	.L_skip_30
     b	.L_F_08006DD2

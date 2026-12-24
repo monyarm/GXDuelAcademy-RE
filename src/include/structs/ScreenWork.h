@@ -130,13 +130,18 @@ struct PasswordScreen
 /* the dialog that sets when a card asks to be activated (str_activation_setting) */
 struct ActivationSettingScreen
 {
-    u8 unk_0[8];
+    u8 unk_0[6];
+    u16 scroll_y;
     u16 card:12;
     u16 unk_8_12:4;
     u8 unk_A[2];
     u32 unk_C;
     u32 unk_10;
-    u8 unk_14[8];
+    u8 unk_14[3];
+    u8 text_runs:1; /* ScrollRunningText */
+    u8 blink:2;     /* the colour of the blinking part, 0 for none */
+    u8 unk_17_3:5;
+    u8 unk_18[4];
 };
 #define ACTIVATION_SETTING_SCREEN ((struct ActivationSettingScreen *)&ScreenWork)
 

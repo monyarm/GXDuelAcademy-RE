@@ -126,7 +126,7 @@ F_080ED61C:
     bl	F_080EBB70
     bl	DrawNewMapColumns
     bl	MoveMapPins
-    bl	F_080EC48C
+    bl	RunMapAreaName
     ldr	r6, =MapScreen
     ldrh	r5, [r6, #38]
     cmp	r5, #0

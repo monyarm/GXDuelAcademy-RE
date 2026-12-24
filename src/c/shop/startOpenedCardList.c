@@ -4,7 +4,7 @@
 #include "structs/PackOpening.h"
 
 void F_080AF904(u32);
-void F_080B8B58(u32);
+void SetCardMotion(u32);
 void DarkenOtherRows(void);
 
 void StartOpenedCardList(void) {
@@ -15,6 +15,6 @@ void StartOpenedCardList(void) {
     CardListScreen.scroll[list->unk_E188_15].cursor = 2;
     list->unk_0[0].unk_70C0_0 = 0xFFF;
     F_080AF904(0);
-    F_080B8B58(4);
+    SetCardMotion(4);
     DarkenOtherRows();
 }

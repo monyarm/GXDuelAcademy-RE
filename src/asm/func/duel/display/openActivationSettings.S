@@ -543,7 +543,7 @@ OpenActivationSettings:
     movs	r2, #242
     lsl	r2, r2, #1
     add	r0, r0, r2
-    ldr	r1, =F_0808BC38+1
+    ldr	r1, =UpdateActivationSettings+1
     str	r1, [r0, #0]
     bl	FadeScreenToBlack
     ldr	r0, =REG_WIN0H

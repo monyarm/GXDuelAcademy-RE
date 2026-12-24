@@ -22,7 +22,7 @@ F_080D3850:
     .hword 0xE096   @ b.n	0x80d39ac
 .L_skip_3:
     ldr	r1, =CardListScreen
-    ldr	r2, =CardListScreen_unk_18DE
+    ldr	r2, =CardListScreen_card_motion
     add	r0, r1, r2
     ldrh	r0, [r0, #0]
     cmp	r0, #1
@@ -64,7 +64,7 @@ F_080D3850:
     movs	r1, #0
     bl	OpenCardDetailScreen
     movs	r0, #0
-    bl	F_080B8B58
+    bl	SetCardMotion
     ldr	r2, =0x000017A5
     add	r1, r5, r2
     movs	r0, #1
@@ -96,7 +96,7 @@ F_080D3850:
 .L_skip_8:
     bl	F_080D55B8
     movs	r0, #0
-    bl	F_080B8B58
+    bl	SetCardMotion
     movs	r0, #3
     strb	r0, [r6, #0]
     .hword 0xE032   @ b.n	0x80d39ac
@@ -115,7 +115,7 @@ F_080D3850:
     orr	r0, r2
     strb	r0, [r1, #0]
     movs	r0, #5
-    bl	F_080B8B58
+    bl	SetCardMotion
     movs	r0, #0
     strb	r0, [r6, #0]
     ldr	r0, =0x000017A5

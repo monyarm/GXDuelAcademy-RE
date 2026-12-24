@@ -22,7 +22,7 @@ F_080B4ED4:
     lsr	r0, r0, #16
     bl	F_080ADF30
     movs	r0, #4
-    bl	F_080B8B58
+    bl	SetCardMotion
     ldr	r3, =CardListScreen
     ldr	r0, =CardListScreen_unk_18D8_0
     add	r1, r3, r0

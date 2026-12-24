@@ -115,7 +115,7 @@ DuelCardIterationOrSelection:
     add	r0, r4, #0
     bl	CardDisplayRenderer
     movs	r0, #3
-    bl	F_080B8B58
+    bl	SetCardMotion
     mov	r0, sl
     mov	r1, r8
     add	r2, r5, #0

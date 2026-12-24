@@ -947,7 +947,7 @@ F_08064FA8:
     mov	r0, sl
     add	r1, r7, #0
     movs	r2, #2
-    bl	F_08031174
+    bl	CanActivateOnEvent
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     b	.L_return_2

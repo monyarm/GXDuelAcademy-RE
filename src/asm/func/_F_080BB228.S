@@ -110,7 +110,7 @@ F_080BB228:
     b	.L_case_7
 .L_case_5:
     ldr	r2, =CardListScreen
-    ldr	r1, =CardListScreen_unk_18DE
+    ldr	r1, =CardListScreen_card_motion
     add	r0, r2, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #1

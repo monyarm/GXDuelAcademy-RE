@@ -72,7 +72,7 @@ F_0809A588:
     and	r0, r2
     cmp	r0, #4
     bne	.L_skip_5
-    bl	F_0807F4D4
+    bl	StartFieldViewScroll
     ldr	r1, =FieldView
     movs	r0, #1
     ldrb	r2, [r1, #10]

@@ -102,7 +102,7 @@ F_080D40A8:
     lsl	r1, r1, #26
     lsr	r1, r1, #28
     movs	r0, #3
-    bl	F_080AE458
+    bl	LoadListButton
     movs	r0, #0
     bl	PlaySfx
 .L_skip_3:
@@ -127,7 +127,7 @@ F_080D40A8:
     lsl	r1, r1, #26
     lsr	r1, r1, #28
     movs	r0, #3
-    bl	F_080AE458
+    bl	LoadListButton
     movs	r0, #0
     bl	PlaySfx
 .L_skip_4:

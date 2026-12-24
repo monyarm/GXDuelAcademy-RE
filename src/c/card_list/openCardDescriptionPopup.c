@@ -5,7 +5,7 @@
 #include "structs/CardListScreen.h"
 #include "structs/SysState.h"
 
-void F_080B8B58(u32);
+void SetCardMotion(u32);
 void F_080B6898(void);
 void DrawCardDescriptionPopup(struct CardListEntry *entry);
 
@@ -13,7 +13,7 @@ void DrawCardDescriptionPopup(struct CardListEntry *entry);
 s32 OpenCardDescriptionPopup(void) {
     switch (CardListScreen.unk_1901) {
         case 0:
-            F_080B8B58(4);
+            SetCardMotion(4);
             CardListScreen.unk_1818_1 = 7;
             CardListQueue.box_moving = 1;
             CardListScreen.unk_1901++;

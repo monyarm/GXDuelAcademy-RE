@@ -47,7 +47,7 @@ struct SoundDriver
     u8 unk_387;
     u8 unk_388;
     u8 unk_389[1];
-    u8 unk_38A;
+    u8 mixer_rate; /* of the mixing rates sound_rate_tune lists */
     u8 unk_38B;
     u8 unk_38C[0x10];
     u8 unk_39C;

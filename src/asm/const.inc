@@ -92,9 +92,9 @@
 .equ UnkRam_0200384E, 0x0200384E
 .equ UnkRam_02004AE8, 0x02004AE8
 .equ UnkRam_02004CC8, 0x02004CC8
-.equ UnkRam_0200A220, 0x0200A220
+.equ ScriptedDuel, 0x0200A220   @ a duel that plays by itself (a tutorial)
 .equ CardDetailScreen, 0x0200A240
-.equ UnkRam_02019D50, 0x02019D50
+.equ PdaSettings, 0x02019D50   @ the settings page of the PDA
 .equ UnkRam_02019D54, 0x02019D54
 .equ CardTrade, 0x02019D70
 .equ UnkRam_02019D80, 0x02019D80

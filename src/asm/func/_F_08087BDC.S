@@ -178,7 +178,7 @@ F_08087BDC:
     and	r0, r2
     strb	r0, [r1, #0]
     movs	r0, #2
-    bl	F_080B8B58
+    bl	SetCardMotion
     bl	ShowCardAtCursor
     b	.L_case_8
     .ltorg

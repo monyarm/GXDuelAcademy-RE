@@ -10,7 +10,7 @@ extern const u16 bg_title_scenery_palettes[][17][96];
 extern const u16 bg_title_scenery_map_0[], ui_title_backdrop_pal_0[];
 void CopyScreenMap(void *cells, const void *map, u32 size, u32 bank, u32 first_tile);
 void DrawJapaneseTitleLogo(void);
-void F_080E8B30(void);
+void DrawEnglishTitleLogo(void);
 
 /* the scenery at its time of day, the logo and the menu's sprites */
 void LoadTitleScreen(void) {
@@ -22,7 +22,7 @@ void LoadTitleScreen(void) {
                           bg_title_scenery_palettes[TITLE_SCREEN->palette][TITLE_SCREEN->palette_step], 192);
     CopyScreenMap((u8 *)&VRAM + 0xF000, bg_title_scenery_map_0, 32 | 64 << 8, 0, 0);
     if (IS_JAPANESE_ROM()) DrawJapaneseTitleLogo();
-    else F_080E8B30();
+    else DrawEnglishTitleLogo();
     LoadTiles2D((u8 *)&OBJ_VRAM, ui_title_backdrop, 16, 16);
     LoadTiles2D((u8 *)&OBJ_VRAM + 0x200, ui_title_backdrop_part2, 16, 16);
     LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, ui_title_menu_buttons, 16, 8);

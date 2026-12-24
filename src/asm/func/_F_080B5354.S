@@ -402,7 +402,7 @@ F_080B5354:
     and	r0, r2
     strb	r0, [r1, #0]
     movs	r0, #2
-    bl	F_080B8B58
+    bl	SetCardMotion
     bl	ShowCardAtCursor
 .L_skip_10:
     ldr	r0, =CardListData
@@ -417,13 +417,13 @@ F_080B5354:
     cmp	r0, r1
     bne	.L_skip_31
     movs	r0, #2
-    bl	F_080B96E8
+    bl	CopyDeckEditMap
     b	.L_skip_32
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_31:
     movs	r0, #1
-    bl	F_080B96E8
+    bl	CopyDeckEditMap
 .L_skip_32:
     movs	r0, #0
     bl	PlaySfx

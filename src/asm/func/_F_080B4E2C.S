@@ -55,7 +55,7 @@ F_080B4E2C:
     bl	F_080AF904
     bl	F_080B986C
     movs	r0, #4
-    bl	F_080B8B58
+    bl	SetCardMotion
     pop	{r4, r5, r6}
     pop	{r0}
     bx	r0

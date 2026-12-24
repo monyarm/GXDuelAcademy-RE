@@ -16,7 +16,7 @@ u32 ShowCardToPlayer(void) {
     switch (DUEL_FIELD->select.unk_44) {
         case 0:
             ReplaceStringInTemplate2(text, str_you_will_see_the_details_of_the_card_5_s,
-                                     GetCardName(DUEL_FIELD->select.request_arg));
+                                     GetCardName(DUEL_FIELD->select.request_args[0]));
             AskQuestion(text);
             DUEL_FIELD->select.unk_44++;
             return 0;

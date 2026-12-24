@@ -57,7 +57,7 @@ F_080B9E4C:
 .L_skip_5:
     movs	r7, #1
     movs	r0, #0
-    bl	F_080B96E8
+    bl	CopyDeckEditMap
     ldr	r3, =CardListData_unk_E188_0
     add	r0, r4, r3
     ldr	r0, [r0, #0]
@@ -91,7 +91,7 @@ F_080B9E4C:
     movs	r3, #1
     mov	r8, r3
     movs	r0, #3
-    bl	F_080B96E8
+    bl	CopyDeckEditMap
     ldr	r1, =0x0000E188
     add	r0, r4, r1
     ldr	r0, [r0, #0]
@@ -139,13 +139,13 @@ F_080B9E4C:
     cmp	r0, r1
     bne	.L_skip_10
     movs	r0, #2
-    bl	F_080B96E8
+    bl	CopyDeckEditMap
     b	.L_skip_11
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
     movs	r0, #1
-    bl	F_080B96E8
+    bl	CopyDeckEditMap
 .L_skip_11:
     ldr	r1, =CardListScreen
     ldr	r2, =CardListData

@@ -1216,7 +1216,7 @@ ActionMoveCard:
     mov	r0, r9
     add	r1, r5, #0
     movs	r2, #14
-    bl	F_08031174
+    bl	CanActivateOnEvent
     cmp	r0, #0
     bne	.L_skip_105
     b	.L_skip_56
@@ -1260,7 +1260,7 @@ ActionMoveCard:
     mov	r0, r9
     add	r1, r5, #0
     movs	r2, #14
-    bl	F_08031174
+    bl	CanActivateOnEvent
     cmp	r0, #0
     bne	.L_skip_108
     b	.L_skip_56
@@ -1383,7 +1383,7 @@ ActionMoveCard:
     mov	r0, r9
     add	r1, r5, #0
     movs	r2, #14
-    bl	F_08031174
+    bl	CanActivateOnEvent
     cmp	r0, #0
     bne	.L_skip_119
     b	.L_skip_56

@@ -335,7 +335,7 @@ F_080B50B4:
 .L_skip_12:
     bl	ShowCardAtCursor
     movs	r0, #5
-    bl	F_080B8B58
+    bl	SetCardMotion
     pop	{r3, r4, r5}
     mov	r8, r3
     mov	r9, r4

@@ -6,7 +6,7 @@ void AskSelectAttribute(u32 attributes);
 
 s32 AskAttributeStep(void) {
     if (DUEL_FIELD->select.unk_44 == 0) {
-        AskSelectAttribute(DUEL_FIELD->select.unk_36);
+        AskSelectAttribute(DUEL_FIELD->select.request_args[1]);
         DUEL_FIELD->select.unk_44++;
         return 0;
     }

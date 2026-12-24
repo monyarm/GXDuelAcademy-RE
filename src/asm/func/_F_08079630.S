@@ -78,7 +78,7 @@ F_08079630:
     movs	r0, #0
     add	r1, r6, #0
     movs	r2, #2
-    bl	F_08031174
+    bl	CanActivateOnEvent
     b	.L_skip_12
 .L_skip_10:
     ldr	r2, =EffectContext

@@ -49,7 +49,7 @@ F_080EF164:
     str	r0, [r6, #0]
 .L_skip:
     ldr	r0, =SoundDriver
-    ldr	r2, =SoundDriver_unk_38A
+    ldr	r2, =SoundDriver_mixer_rate
     add	r0, r0, r2
     mov	r3, ip
     strb	r3, [r0, #0]

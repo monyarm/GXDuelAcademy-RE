@@ -81,7 +81,7 @@ F_080BA09C:
     add	r1, r1, r2
     movs	r2, #96
     bl	LoadDataInWordChuncks
-    bl	F_080B97B4
+    bl	LoadDeckEditBackground
     bl	F_080B8244
     ldr	r3, =CardListScreen_scroll
     add	r4, r4, r3
@@ -147,7 +147,7 @@ F_080BA09C:
     lsl	r1, r1, #12
     lsr	r1, r1, #24
     movs	r0, #0
-    bl	F_080AE458
+    bl	LoadListButton
     b	.L_skip_7
     .ltorg
 .L_skip_6:

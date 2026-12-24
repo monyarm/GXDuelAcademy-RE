@@ -7,7 +7,7 @@ void F_080EB7C4(void);
 void ScrollMapToCursor(void);
 void LoadIslandMap(u32 period);
 void F_080EC1B4(void);
-void F_080EC3F4(void);
+void CreateMapAreaNameSprites(void);
 void CreateLocationPictureSprites(void);
 void CreateCharacterIcons(void);
 void F_080EBB70(void);
@@ -22,7 +22,7 @@ s32 OpenIslandMap(void) {
     MapScreen.drawn_y = MapScreen.y >> 4;
     LoadIslandMap(SaveData.period);
     F_080EC1B4();
-    F_080EC3F4();
+    CreateMapAreaNameSprites();
     CreateLocationPictureSprites();
     CreateCharacterIcons();
     F_080EBB70();

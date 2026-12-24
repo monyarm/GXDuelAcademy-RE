@@ -88,7 +88,7 @@
                  {"at": "0x145022C", "colors": 16, "bank": 2}, {"at": "0x145024C", "colors": 16, "bank": 3},
                  {"at": "0x145026C", "colors": 16, "bank": 4}]},
   // Deck editor background (_F_080BA09C tiles + palette set chosen by the
-  // low 2 bits of 0x0200A2A0+0x1903; F_080B96E8 copies map k of the table
+  // low 2 bits of 0x0200A2A0+0x1903; CopyDeckEditMap copies map k of the table
   // with +0x1000 per entry)
   "deck_edit": {"run": "deck_edit", "dir": "ui/bg", "tiles": "0x1453D00", "tiles_size": "0x2000", "first_tile": 0,
     "palette_sets": {"at": "0x1455D00", "colors": 48, "count": 3, "bank": 1},

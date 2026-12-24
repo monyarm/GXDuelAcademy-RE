@@ -44,7 +44,7 @@ F_080C3FFC:
     bne	.L_skip_4
     movs	r1, #30
 .L_skip_4:
-    ldr	r0, =UnkRam_02019D50
+    ldr	r0, =PdaSettings
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #29
     lsr	r5, r0, #29

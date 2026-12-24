@@ -1,0 +1,29 @@
+#include "global.h"
+#include "structs/DuelEngine.h"
+#include "structs/DuelField.h"
+#include "structs/SysState.h"
+
+void QueueDuelCommand(u16 command, const void *data, u32 size);
+
+/* the other GBA is told what its player is asked */
+void FlushTargetSelectRequest(void) {
+    u16 data[9];
+
+    DUEL_FIELD->select.unk_30_9 = 1;
+    DUEL_FIELD->select.unk_44 = 0;
+    DUEL_FIELD->select.unk_45 = 0;
+    DUEL_FIELD->select.unk_30_8 = 0;
+    DUEL_FIELD->select.unk_30_11 = 0;
+    if (DUEL_FIELD->select.request_player && SysState.duel_linked) {
+        u32 request = DUEL_FIELD->select.request;
+
+        if (request != 3) {
+            data[0] = request;
+            LoadDataInWordChuncks(&data[1], DUEL_FIELD->select.request_args,
+                                  sizeof(DUEL_FIELD->select.request_args));
+            QueueDuelCommand(0xF0A1, data, sizeof(data));
+            DuelEngine.unk_351_0 = 0;
+            DUEL_FIELD->select.unk_30_8 = 1;
+        }
+    }
+}

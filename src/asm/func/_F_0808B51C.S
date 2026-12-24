@@ -258,7 +258,7 @@ F_0808B51C:
     add	r3, #14
     str	r3, [sp, #8]
     bl	CopyResultCanvasToBg
-    bl	F_08089850
+    bl	InitResultLinesCanvas
     ldr	r2, =0x00002001
     ldr	r4, =str_timed_duel_score
     movs	r0, #2

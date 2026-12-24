@@ -9,7 +9,7 @@ DuelUiWithCardDisplay:
     movs	r5, #0
     movs	r6, #0
     ldr	r2, =CardListScreen
-    ldr	r0, =CardListScreen_unk_18DE
+    ldr	r0, =CardListScreen_card_motion
     add	r1, r2, r0
     movs	r0, #240
     ldrh	r1, [r1, #0]
@@ -119,7 +119,7 @@ DuelUiWithCardDisplay:
     bhi	.L_skip_7
     b	.L_return
 .L_skip_7:
-    ldr	r3, =CardListScreen_unk_18DE
+    ldr	r3, =CardListScreen_card_motion
     add	r1, r5, r3
     ldr	r0, =0x0000FF0F
     ldrh	r4, [r1, #0]
@@ -166,7 +166,7 @@ DuelUiWithCardDisplay:
     movs	r1, #0
     bl	F_080AF904
     movs	r0, #4
-    bl	F_080B8B58
+    bl	SetCardMotion
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -221,7 +221,7 @@ DuelUiWithCardDisplay:
     add	r0, r4, #0
     bl	F_080AF904
     movs	r0, #3
-    bl	F_080B8B58
+    bl	SetCardMotion
 .L_skip_10:
     ldr	r1, [r7, #0]
     lsl	r1, r1, #13

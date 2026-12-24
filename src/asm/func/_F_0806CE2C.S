@@ -1834,7 +1834,7 @@ F_0806CE2C:
     mov	r0, sl
     mov	r1, r8
     ldr	r2, [sp, #28]
-    bl	F_08031174
+    bl	CanActivateOnEvent
     cmp	r0, #0
     beq	.L_skip_196
     mov	r5, sl

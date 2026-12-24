@@ -8,7 +8,7 @@ s32 FadeOutCardList(void);
 s32 FadeInCardList(void);
 u16 GetCardListCard(u16 list, u32 entry);
 void OpenActivationSettings(u16 card, u32 settings, u32);
-void F_080B8B58(u32);
+void SetCardMotion(u32);
 s32 FadeInActivationSettings(void);
 s32 F_0808CC3C(void);
 s32 CloseActivationSettings(s32 a);
@@ -24,7 +24,7 @@ void ShowListCardSettings(void) {
 
     switch (CardListScreen.unk_1901) {
         case 0:
-            if (CardListScreen.unk_18DE > 1) {
+            if (CardListScreen.card_motion > 1) {
                 DrawCardListSprites();
                 return;
             }
@@ -35,7 +35,7 @@ void ShowListCardSettings(void) {
             REG_IME = 1;
             card = GetCardListCard(CardListData.unk_E188_15, half->unk_70C0_0);
             OpenActivationSettings(card, SaveData.cards[card - 1].unk_8, 0);
-            F_080B8B58(0);
+            SetCardMotion(0);
             CardListScreen.unk_1901 = 1;
             break;
         case 1:
@@ -48,7 +48,7 @@ void ShowListCardSettings(void) {
             if (CloseActivationSettings(0)) {
                 if (CardListScreen.unk_18D8_0) SetListRowHBlank(1, CardListScreen.unk_18DA);
                 F_080BA09C();
-                F_080B8B58(0);
+                SetCardMotion(0);
                 CardListScreen.unk_1901 = 4;
             }
             break;
@@ -56,7 +56,7 @@ void ShowListCardSettings(void) {
             if (FadeInCardList()) {
                 CardListScreen.unk_1901 = 0;
                 CardListScreen.unk_1818_1 = 0;
-                F_080B8B58(5);
+                SetCardMotion(5);
                 F_080B986C();
                 CardListQueue.menu_open = 0;
                 CardListQueue.end = 0;

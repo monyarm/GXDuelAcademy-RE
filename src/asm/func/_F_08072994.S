@@ -30,7 +30,7 @@ F_08072994:
     add	r0, r5, #0
     add	r1, r6, #0
     movs	r2, #80
-    bl	F_080F26AC
+    bl	memcpy
     sub	r6, #80
     sub	r5, #80
     cmp	r4, r7

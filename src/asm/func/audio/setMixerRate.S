@@ -8,7 +8,7 @@ SetMixerRate:
     movs	r3, #0
 .L_skip:
     ldr	r0, =SoundDriver
-    ldr	r1, =SoundDriver_unk_38A
+    ldr	r1, =SoundDriver_mixer_rate
     add	r0, r0, r1
     movs	r1, #0
     strb	r3, [r0, #0]

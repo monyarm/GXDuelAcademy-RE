@@ -14,5 +14,5 @@ void SetEchoDelay(s32 index, s32 delay, s32 now) {
         unit->next_delay = delay;
         unit->base_delay = delay;
     }
-    unit->delay = sound_rate_scale[SoundDriver.unk_38A] * delay >> 12 << 1;
+    unit->delay = sound_rate_scale[SoundDriver.mixer_rate] * delay >> 12 << 1;
 }

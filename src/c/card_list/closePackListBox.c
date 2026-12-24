@@ -8,7 +8,7 @@ void F_080B6854(s32 level);
 void F_080B6828(s32 level);
 void F_080D47C8(void);
 void CardDisplayRenderer(struct CardListEntry *entry);
-void F_080B8B58(u32);
+void SetCardMotion(u32);
 void DarkenOtherRows(void);
 
 /* 1 when the list is back */
@@ -42,7 +42,7 @@ u16 ClosePackListBox(void) {
             CardListScreen.unk_1901++;
             break;
         case 3:
-            F_080B8B58(5);
+            SetCardMotion(5);
             PackOpening.unk_17A4_9 = 0;
             DarkenOtherRows();
             CardListScreen.unk_1818_0 = 1;

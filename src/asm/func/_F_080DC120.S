@@ -72,7 +72,7 @@ F_080DC120:
     cmp	r0, r1
     bne	.L_skip_6
     ldr	r0, =table_17F3B16
-    bl	F_080DBBC0
+    bl	SendLinkRecord
     ldr	r0, [r6, #0]
     add	r0, r0, r4
     strh	r7, [r0, #0]
@@ -120,7 +120,7 @@ F_080DC120:
     movs	r1, #224
     lsl	r1, r1, #2
     add	r0, r3, r1
-    bl	F_080DBBC0
+    bl	SendLinkRecord
     ldr	r0, [r6, #0]
     ldr	r2, =0x000004A2
     add	r0, r0, r2
@@ -135,7 +135,7 @@ F_080DC120:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
-    bl	F_080DBC70
+    bl	SendQueuedLinkRecord
     ldr	r2, =SysState
     movs	r0, #224
     lsl	r0, r0, #1
@@ -237,11 +237,11 @@ F_080DC120:
     .ltorg
 .L_skip_13:
     ldr	r0, =table_17F3B24
-    bl	F_080DBBC0
+    bl	SendLinkRecord
     b	.L_skip_20
     .ltorg
 .L_skip_5:
-    bl	F_080DBC70
+    bl	SendQueuedLinkRecord
 .L_skip_20:
     ldr	r0, =SysState
     movs	r1, #224

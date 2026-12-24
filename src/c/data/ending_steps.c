@@ -43,7 +43,7 @@ const StepFunc ending_steps[] = {
     LoadEndingCard, FadeInEnding, F_080DB9BC, FadeOutEnding, CloseEnding, NULL,
 };
 
-/* packets of the link code (F_080DBBC0): F_080DBC70 sends the first, F_080DC120 the others */
+/* packets of the link code (SendLinkRecord): SendQueuedLinkRecord sends the first, F_080DC120 the others */
 const u16 table_17F3B08[] = {61442, 0, 0, 0, 0, 0, 0};
 
 const u16 table_17F3B16[] = {53250, 0, 0, 0, 0, 0, 0};

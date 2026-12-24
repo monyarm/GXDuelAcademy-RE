@@ -11,7 +11,7 @@ F_080C3CF4:
     movs	r0, #129
     lsl	r0, r0, #7
     mov	sl, r0
-    ldr	r1, =UnkRam_02019D50
+    ldr	r1, =PdaSettings
     mov	r9, r1
     movs	r2, #120
     mov	r8, r2
@@ -53,7 +53,7 @@ F_080C3CF4:
     add	r6, #1
     cmp	r6, #3
     ble	.L_loop
-    ldr	r1, =UnkRam_02019D50
+    ldr	r1, =PdaSettings
     ldrb	r2, [r1, #0]
     lsl	r0, r2, #29
     lsr	r0, r0, #29
@@ -85,7 +85,7 @@ F_080C3CF4:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r4, =UnkRam_02019D50
+    ldr	r4, =PdaSettings
     movs	r0, #24
     ldrb	r2, [r4, #0]
     and	r0, r2
@@ -111,7 +111,7 @@ F_080C3CF4:
     bl	AddOamEntry
 .L_skip_3:
     movs	r6, #0
-    ldr	r1, =UnkRam_02019D50
+    ldr	r1, =PdaSettings
     ldrb	r2, [r1, #0]
     lsl	r0, r2, #27
     lsr	r0, r0, #30

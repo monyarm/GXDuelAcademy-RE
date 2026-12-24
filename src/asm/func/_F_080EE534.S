@@ -275,7 +275,7 @@ F_080EE534:
     strh	r0, [r2, #0]
     movs	r7, #1
 .L_skip_2:
-    bl	F_080EC48C
+    bl	RunMapAreaName
     cmp	r7, #0
     bne	.L_skip_13
     bl	F_080EC850

@@ -60,7 +60,7 @@ F_080B5014:
     and	r0, r5
     strb	r0, [r1, #0]
     movs	r0, #5
-    bl	F_080B8B58
+    bl	SetCardMotion
     bl	ShowCardAtCursor
 .L_return:
     pop	{r4, r5}

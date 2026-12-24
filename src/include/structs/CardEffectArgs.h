@@ -32,7 +32,8 @@
 enum CardEffectEvent
 {
     EACH_EFFECT_EVENT(EFFECT_EVENT_CONSTANT)
-} __attribute__((packed));
+};
+typedef enum CardEffectEvent CardEffectEvent16 __attribute__((mode(HI)));
 
 /* A link of the effect chain (EffectContext.chain), and what the card-effect dispatchers (EffectDispatchCondition/Execute) and the per-card
    handlers receive in r0.  Layout from the handlers' accesses
@@ -43,7 +44,7 @@ struct CardEffectArgs
     u16 location:8;  /* the effect card's player << 7 | index into Duelist.cards */
     u16 sub_event:4; /* trigger variant within the event (6 for Harpies' Hunting Ground and Fusion Gate;
                        SelectTargetEquip switches on 1..6; Granadora's 3/4) */
-    enum CardEffectEvent event:6 __attribute__((packed));
+    CardEffectEvent16 event:6 __attribute__((packed));
     u8 negated:1; /* queued action 80 (NegateChainLink) sets it on the chain link that EffectNegateActivation
                      negates; its handler then does nothing */
     u8 unk_2_4:1; /* set beside `negated` when action 80 has a parameter */

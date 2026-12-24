@@ -313,7 +313,7 @@ F_080EE254:
     movs	r4, #1
     mov	r8, r4
 .L_skip_4:
-    bl	F_080EC48C
+    bl	RunMapAreaName
     mov	r0, r8
     cmp	r0, #0
     bne	.L_skip_21

@@ -7,7 +7,7 @@
 s32 F_080D1958(void);
 u16 GetCardListCard(u16 list, u32 entry);
 void OpenActivationSettings(u16 card, u32 settings);
-void F_080B8B58(u32);
+void SetCardMotion(u32);
 s32 FadeInActivationSettings(void);
 s32 F_0808CC3C(void);
 s32 CloseActivationSettings(s32 a);
@@ -23,7 +23,7 @@ void RunOpenedCardSettings(void) {
 
     switch (PackOpening.unk_17AC) {
         case 0:
-            if (CardListScreen.unk_18DE > 1) return;
+            if (CardListScreen.card_motion > 1) return;
             CardListScreen.unk_1818_0 = 0;
             if (!F_080D1958()) return;
             REG_IME = 0;
@@ -31,7 +31,7 @@ void RunOpenedCardSettings(void) {
             REG_IME = 1;
             card = GetCardListCard(0, data->unk_0[0].unk_70C0_0);
             OpenActivationSettings(card, SaveData.cards[card - 1].unk_8);
-            F_080B8B58(0);
+            SetCardMotion(0);
             PackOpening.unk_17A4_8 = 1;
             PackOpening.unk_17AC = 1;
             break;
@@ -45,7 +45,7 @@ void RunOpenedCardSettings(void) {
             if (CloseActivationSettings(0)) {
                 if (CardListScreen.unk_18D8_0) SetListRowHBlank(1, CardListScreen.unk_18DA);
                 F_080D55B8();
-                F_080B8B58(0);
+                SetCardMotion(0);
                 PackOpening.unk_17AC = 4;
             }
             break;
@@ -53,7 +53,7 @@ void RunOpenedCardSettings(void) {
             if (FadeInOpenedPack()) {
                 DarkenOtherRows();
                 CardListScreen.unk_1818_0 = 1;
-                F_080B8B58(5);
+                SetCardMotion(5);
                 PackOpening.unk_17AC = 0;
                 PackOpening.unk_17A4_8 = 0;
                 PackOpening.unk_17A4_9 = 0;

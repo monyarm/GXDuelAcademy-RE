@@ -164,7 +164,7 @@ F_080B1BE8:
     movs	r0, #0
     bl	F_080AF904
     movs	r0, #4
-    bl	F_080B8B58
+    bl	SetCardMotion
     b	.L_skip_7
 .L_skip_4:
     ldr	r0, =0x00001818
@@ -203,9 +203,9 @@ F_080B1BE8:
     add	r0, r4, #0
     bl	CardDisplayRenderer
     movs	r0, #2
-    bl	F_080B8B58
+    bl	SetCardMotion
 .L_skip_7:
-    bl	F_080B97B4
+    bl	LoadDeckEditBackground
     bl	F_080B986C
 .L_return:
     pop	{r4, r5, r6, r7}

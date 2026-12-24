@@ -6,12 +6,12 @@ typedef u32 Value; /* JP leaves the second argument and the result untruncated *
 typedef u16 Value;
 #endif
 
-Value F_080DBBC0(u16 *);
+Value SendLinkRecord(u16 *);
 
 Value F_080DBC48(u16 a0, Value a1) {
     u16 buf[8];
     buf[0] = 0x8006;
     buf[1] = a0;
     buf[2] = a1;
-    return F_080DBBC0(buf);
+    return SendLinkRecord(buf);
 }

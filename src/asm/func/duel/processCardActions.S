@@ -2808,7 +2808,7 @@ ProcessCardActions:
     mov	r0, sl
     add	r1, r4, #0
     movs	r2, #12
-    bl	F_08031174
+    bl	CanActivateOnEvent
     cmp	r0, #0
     beq	.L_skip_162
     mov	r2, sl
@@ -2920,7 +2920,7 @@ ProcessCardActions:
     add	r1, r4, #0
     movs	r2, #12
     str	r3, [sp, #156]
-    bl	F_08031174
+    bl	CanActivateOnEvent
     ldr	r3, [sp, #156]
     cmp	r0, #0
     beq	.L_skip_163

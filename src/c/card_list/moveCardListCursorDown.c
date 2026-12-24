@@ -4,7 +4,7 @@
 #include "structs/CardListScreen.h"
 
 void F_080B3314(void);
-void F_080B8B58(u32);
+void SetCardMotion(u32);
 void ShowCardAtCursor(void);
 
 /* moves the card list's cursor down, scrolling at the fifth row; 0 at the end of the list */
@@ -23,7 +23,7 @@ s32 MoveCardListCursorDown(void) {
         CardListScreen.scroll[CardListData.unk_E188_15].top++;
         F_080B3314();
     }
-    F_080B8B58(3);
+    SetCardMotion(3);
     ShowCardAtCursor();
     PlaySfx(0);
     return 1;

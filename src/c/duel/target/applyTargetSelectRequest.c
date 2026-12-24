@@ -10,6 +10,6 @@ void ApplyTargetSelectRequest(u32 player, u32 request, const u16 *args, s32 coun
     if (count > 8) count = 8;
     DUEL_FIELD->select.request_player = player;
     DUEL_FIELD->select.request = request;
-    LoadDataInWordChuncks(&DUEL_FIELD->select.request_arg, args, count * 2);
+    LoadDataInWordChuncks(DUEL_FIELD->select.request_args, args, count * 2);
     FlushTargetSelectRequest();
 }

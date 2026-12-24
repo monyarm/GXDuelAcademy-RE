@@ -209,7 +209,7 @@ F_080BFB2C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r1, =CardListScreen_unk_18DE
+    ldr	r1, =CardListScreen_card_motion
     add	r0, r6, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #1
@@ -258,7 +258,7 @@ F_080BFB2C:
     lsr	r0, r0, #24
     bl	CopyPdaMap
     movs	r0, #2
-    bl	F_080B8B58
+    bl	SetCardMotion
     add	r0, r6, #0
     ldrb	r7, [r7, #0]
     and	r0, r7
@@ -308,7 +308,7 @@ F_080BFB2C:
     lsr	r0, r0, #24
     bl	CopyPdaMap
     movs	r0, #3
-    bl	F_080B8B58
+    bl	SetCardMotion
     ldr	r1, =CardListScreen
     ldr	r0, =CardListScreen_scroll
     add	r1, r1, r0
@@ -417,7 +417,7 @@ F_080BFB2C:
     bl	F_080B3230
 .L_skip_16:
     movs	r0, #2
-    bl	F_080B8B58
+    bl	SetCardMotion
     movs	r7, #1
     mov	sl, r7
 .L_skip_14:
@@ -523,7 +523,7 @@ F_080BFB2C:
     bl	F_080B3314
 .L_skip_19:
     movs	r0, #3
-    bl	F_080B8B58
+    bl	SetCardMotion
     movs	r4, #1
     mov	sl, r4
 .L_skip_17:
@@ -619,7 +619,7 @@ F_080BFB2C:
     and	r0, r3
     strh	r0, [r2, #4]
     movs	r0, #4
-    bl	F_080B8B58
+    bl	SetCardMotion
 .L_loop_2:
     movs	r0, #1
     bl	PlaySfx

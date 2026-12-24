@@ -168,7 +168,7 @@ F_080B6250:
     add	r0, r5, #0
     bl	CardDisplayRenderer
     movs	r0, #2
-    bl	F_080B8B58
+    bl	SetCardMotion
     ldr	r0, [sp, #8]
     mov	r1, r8
     add	r2, r7, #0
@@ -273,7 +273,7 @@ F_080B6250:
     cmp	r1, r0
     bge	.L_skip_6
     movs	r0, #2
-    bl	F_080B8B58
+    bl	SetCardMotion
     b	.L_skip_7
 .L_pool_21:
 .L_pool_1:
@@ -290,7 +290,7 @@ F_080B6250:
     .word 0x0000E188
 .L_skip_6:
     movs	r0, #3
-    bl	F_080B8B58
+    bl	SetCardMotion
 .L_skip_7:
     ldr	r2, .L_pool_27
     ldr	r0, .L_pool_28

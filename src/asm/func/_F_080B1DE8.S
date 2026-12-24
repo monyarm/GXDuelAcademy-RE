@@ -161,7 +161,7 @@ F_080B1DE8:
     movs	r1, #1
     bl	F_080B148C
     ldr	r0, =CardListScreen
-    ldr	r1, =CardListScreen_unk_18DE
+    ldr	r1, =CardListScreen_card_motion
     add	r0, r0, r1
     movs	r1, #0
     strh	r1, [r0, #0]
@@ -213,7 +213,7 @@ F_080B1DE8:
     .ltorg
 .L_case_9:
     movs	r0, #4
-    bl	F_080B8B58
+    bl	SetCardMotion
     ldr	r3, =CardListQueue
     ldrh	r1, [r3, #0]
     lsl	r0, r1, #21
@@ -304,7 +304,7 @@ F_080B1DE8:
     orr	r0, r1
     strb	r0, [r2, #0]
     movs	r0, #4
-    bl	F_080B8B58
+    bl	SetCardMotion
 .L_skip_6:
     ldr	r2, =CardListQueue
     movs	r0, #2

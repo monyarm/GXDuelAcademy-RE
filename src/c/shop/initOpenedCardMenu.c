@@ -5,7 +5,7 @@
 u16 GetCardListCard(u32 list, u32 entry);
 s32 ShouldConfirmActivation(u16 card);
 void LoadCardListMenuPictures(void);
-void F_080AE458(u32, u32);
+void LoadListButton(u32, u32);
 
 void InitOpenedCardMenu(void) {
     s32 i;
@@ -24,5 +24,5 @@ void InitOpenedCardMenu(void) {
         }
     }
     LoadCardListMenuPictures();
-    F_080AE458(1, CardListScreen.menu_entry);
+    LoadListButton(1, CardListScreen.menu_entry);
 }

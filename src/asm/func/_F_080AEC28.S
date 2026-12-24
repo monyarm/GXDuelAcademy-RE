@@ -209,7 +209,7 @@ F_080AEC28:
     b	.L_return
 .L_skip_8:
     movs	r0, #2
-    bl	F_080B8B58
+    bl	SetCardMotion
     bl	ShowCardAtCursor
     movs	r0, #0
     bl	PlaySfx

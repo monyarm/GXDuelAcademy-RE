@@ -22,7 +22,7 @@ F_08087E6C:
     b	.L_skip_2
 .L_skip:
     ldr	r0, =CardListScreen
-    ldr	r2, =CardListScreen_unk_18DE
+    ldr	r2, =CardListScreen_card_motion
     add	r1, r0, r2
     mov	r8, r0
     ldrh	r1, [r1, #0]
@@ -458,7 +458,7 @@ F_08087E6C:
     orr	r0, r1
     strb	r0, [r2, #0]
     movs	r0, #4
-    bl	F_080B8B58
+    bl	SetCardMotion
     ldr	r2, =CardListQueue
     movs	r0, #2
     ldrb	r1, [r2, #0]

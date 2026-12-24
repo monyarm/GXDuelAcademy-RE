@@ -86,7 +86,7 @@ CardSelectionOrDisplayHandler:
     orr	r0, r1
     strb	r0, [r2, #0]
     movs	r0, #3
-    bl	F_080B96E8
+    bl	CopyDeckEditMap
     ldr	r0, =CardListScreen_scroll
     add	r4, r4, r0
     movs	r0, #32
@@ -184,7 +184,7 @@ CardSelectionOrDisplayHandler:
     add	r0, r4, #0
     bl	CardDisplayRenderer
     movs	r0, #5
-    bl	F_080B8B58
+    bl	SetCardMotion
     b	.L_skip_10
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

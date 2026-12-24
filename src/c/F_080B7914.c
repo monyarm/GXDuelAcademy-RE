@@ -4,7 +4,7 @@
 
 u16 F_080B72F4(void);
 void LoadSortIcons(void);
-void F_080AE458(u32, u32);
+void LoadListButton(u32, u32);
 
 void F_080B7914(void) {
     struct CardListData *data = &CardListData;
@@ -13,5 +13,5 @@ void F_080B7914(void) {
     data->unk_E18C = F_080B72F4();
     CardListScreen.unk_1820_10 = list->unk_70A8[list->unk_70C0_12];
     LoadSortIcons();
-    F_080AE458(3, CardListScreen.unk_1820_10);
+    LoadListButton(3, CardListScreen.unk_1820_10);
 }

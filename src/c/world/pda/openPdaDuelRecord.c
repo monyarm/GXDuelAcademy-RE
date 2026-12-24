@@ -10,7 +10,7 @@ extern const u16 ui_pda_record_digits_pal[];
 s32 GetCardCollectionCount(u32 character);
 s32 CountRightExamQuestions(void);
 s32 GetDuelStatByType(u32 character, u32 kind);
-void F_080C68AC(void);
+void DrawPdaDuelRecordLabels(void);
 void DrawPdaDuelRecord(void);
 
 s32 OpenPdaDuelRecord(void) {
@@ -22,7 +22,7 @@ s32 OpenPdaDuelRecord(void) {
     FastClearMemory(&OAM, sizeof(OAM));
     LoadTiles2D((u8 *)&OBJ_VRAM + 25024, ui_pda_record_digits, 11, 2);
     LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 256, ui_pda_record_digits_pal, 32);
-    F_080C68AC();
+    DrawPdaDuelRecordLabels();
     DrawPdaDuelRecord();
     return 1;
 }

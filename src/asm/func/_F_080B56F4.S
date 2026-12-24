@@ -31,7 +31,7 @@ F_080B56F4:
 .L_skip_4:
     b	.L_return
 .L_skip_3:
-    ldr	r1, =CardListScreen_unk_18DE
+    ldr	r1, =CardListScreen_card_motion
     add	r0, r5, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #1
@@ -100,7 +100,7 @@ F_080B56F4:
     bl	ShowTokenAt
 .L_skip_8:
     movs	r0, #0
-    bl	F_080B8B58
+    bl	SetCardMotion
     movs	r0, #2
     strb	r0, [r7, #0]
     b	.L_return
@@ -137,7 +137,7 @@ F_080B56F4:
     bl	F_080BA09C
 .L_skip_11:
     movs	r0, #0
-    bl	F_080B8B58
+    bl	SetCardMotion
     ldr	r0, =CardListScreen
     ldr	r1, =CardListScreen_unk_1901
     add	r0, r0, r1
@@ -159,7 +159,7 @@ F_080B56F4:
     and	r0, r2
     strb	r0, [r1, #0]
     movs	r0, #5
-    bl	F_080B8B58
+    bl	SetCardMotion
     bl	F_080B986C
     ldr	r2, =CardListQueue
     movs	r0, #3

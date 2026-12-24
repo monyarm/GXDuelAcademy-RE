@@ -3,7 +3,7 @@
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 
-void F_080B8B58(u32);
+void SetCardMotion(u32);
 void ShowCardAtCursor(void);
 void PlaySfx(u32);
 
@@ -22,7 +22,7 @@ s32 MoveCardListCursorLeft(void) {
         moved = 0;
     } else {
         CardListScreen.scroll[CardListData.unk_E188_15].cursor = cursor - 1;
-        F_080B8B58(2);
+        SetCardMotion(2);
         ShowCardAtCursor();
         PlaySfx(SOUND_CURSOR);
         moved = 1;
