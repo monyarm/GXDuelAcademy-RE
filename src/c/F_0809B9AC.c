@@ -2,8 +2,8 @@
 #include "structs/DuelSettings.h"
 #include "structs/DuelState.h"
 
-void F_0809ACA8(void);
-void F_0809AB78(void);
+void DrawTurnOrderChoice(void);
+void DrawCoinCall(void);
 void F_0809B488(void);
 void F_0809B590(void);
 void F_0809B6B4(void);
@@ -16,11 +16,11 @@ void F_0809B910(void);
 void F_0809B9AC(void) {
     switch (DuelState.unk_437_4) {
         case 2:
-            if (DuelSettings.step != 3) F_0809ACA8();
+            if (DuelSettings.step != 3) DrawTurnOrderChoice();
             break;
         case 3:
         case 4:
-            F_0809AB78();
+            DrawCoinCall();
             break;
         case 8:
             if (DuelSettings.step != 3) F_0809B488();

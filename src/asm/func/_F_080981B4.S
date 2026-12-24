@@ -302,7 +302,7 @@ F_080981B4:
     bl	PlaceToCursor
     lsl	r5, r0, #16
     lsr	r0, r5, #16
-    bl	F_08091E90
+    bl	GetCursorPosition
     lsl	r1, r0, #16
     lsr	r6, r1, #16
     lsr	r0, r0, #16

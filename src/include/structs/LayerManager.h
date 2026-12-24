@@ -38,7 +38,7 @@ struct NpcSlide
     s16 to_y;
     s16 frames_left;
     s16 frames;
-    u32 unk_10_0:1;
+    u32 speaking:1; /* moves the mouth */
     u32 moving:1;
     u32 unk_10_2:1;
     u32 unk_10_3:29;

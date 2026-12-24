@@ -96,7 +96,7 @@ F_08092210:
     lsl	r0, r2, #8
     ldrb	r1, [r1, #0]
     orr	r0, r1
-    bl	F_08080BE8
+    bl	GetPlacePositionLayout2
     add	r3, r0, #0
     ldrb	r0, [r4, #0]
     cmp	r0, #0

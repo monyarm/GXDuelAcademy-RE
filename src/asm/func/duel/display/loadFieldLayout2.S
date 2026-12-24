@@ -145,7 +145,7 @@ LoadFieldLayout2:
     movs	r1, #242
     lsl	r1, r1, #1
     add	r0, r0, r1
-    ldr	r1, =F_0807EEC4 + 0x2E9
+    ldr	r1, =DrawHandLayout0 + 0x2E9
     str	r1, [r0, #0]
     add	sp, #4
     pop	{r4, r5, r6, r7}

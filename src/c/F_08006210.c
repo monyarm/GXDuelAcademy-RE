@@ -7,8 +7,8 @@ void F_08006210(void) {
         F_0809A588();
         F_08097884();
         if ((65 & ((u16 *)&DuelFieldState)[2]) == 0) {
-            F_0809937C();
-            F_08091F14();
+            DrawDuelFieldMarks();
+            DrawHands();
         }
         F_0809970C();
     }

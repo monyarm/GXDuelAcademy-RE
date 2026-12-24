@@ -171,7 +171,7 @@ F_08080D10:
     bl	PlaceToCursor
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    bl	F_08080BE8
+    bl	GetPlacePositionLayout2
     add	r1, r0, #0
     lsl	r0, r1, #16
     lsr	r6, r0, #16
@@ -273,7 +273,7 @@ F_08080D10:
     lsl	r0, r0, #8
     ldrb	r1, [r1, #0]
     orr	r0, r1
-    bl	F_08080BE8
+    bl	GetPlacePositionLayout2
     add	r1, r0, #0
     lsl	r0, r1, #16
     lsr	r6, r0, #16
@@ -473,7 +473,7 @@ F_08080D10:
     bl	PlaceToCursor
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    bl	F_08080BE8
+    bl	GetPlacePositionLayout2
     add	r1, r0, #0
     movs	r3, #192
     ldr	r0, [sp, #28]
@@ -571,7 +571,7 @@ F_08080D10:
     lsl	r0, r0, #8
     ldrb	r1, [r1, #0]
     orr	r0, r1
-    bl	F_08080BE8
+    bl	GetPlacePositionLayout2
     add	r1, r0, #0
     movs	r3, #192
     lsl	r0, r1, #16
@@ -829,7 +829,7 @@ F_08080D10:
     bl	PlaceToCursor
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    bl	F_08080BE8
+    bl	GetPlacePositionLayout2
     add	r1, r0, #0
     lsl	r0, r1, #16
     lsr	r6, r0, #16
@@ -905,7 +905,7 @@ F_08080D10:
     lsl	r0, r0, #8
     ldrb	r1, [r1, #0]
     orr	r0, r1
-    bl	F_08080BE8
+    bl	GetPlacePositionLayout2
     add	r1, r0, #0
     movs	r3, #192
     lsl	r0, r1, #16

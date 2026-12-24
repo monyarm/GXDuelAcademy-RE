@@ -103,7 +103,7 @@
   "burst_ring": {"run": "burst_ring", "dir": "fx", "layout": "0x11480A8", "tiles": "0x11462A8", "size": "0x1E00", "width": 16, "palettes_from": "number_glyphs/normal"},
   "shatter": {"run": "burst_ring", "dir": "fx", "layout": "0x114C0A4", "tiles": ["0x11482A4", "0x114A2A4"], "size": ["0x2000", "0x1E00"], "width": 16, "palettes_from": "number_glyphs/normal"},
   "fire": {"run": "destiny_board_letters", "dir": "fx", "layout": "0x11E1004", "tiles": "0x11E07E4", "size": "0x800", "width": 16, "palettes": "0x11E0FE4"},
-  // _F_08082824: both sheets side by side in OBJ VRAM, palette block 0x11F249C (2 banks)
+  // LoadFinalCountdownWin: both sheets side by side in OBJ VRAM, palette block 0x11F249C (2 banks)
   "spiral": {"run": "spiral", "dir": "fx", "layout": "0x11EEB58", "tiles": "0x11EDF58", "size": "0xC00", "width": 16, "palettes": "0x11F249C", "names": ["0", "1"]},
   "wipe_mask": {"run": "spiral", "dir": "fx", "layout": "0x11F2374", "tiles": "0x11F0974", "size": "0x1A00", "width": 16, "palettes_from": "spiral/1"},
   "menu_tabs": {"run": "menu_tabs", "dir": "ui/name_entry", "layout": "0x14535DC", "tiles": "0x145155C", "size": "0x2000", "width": 16, "palettes": "0x145355C", "names": ["0", "1", "2", "3"]},
@@ -124,7 +124,7 @@
   "a": {"run": "big_digits", "dir": "sprites/field_cards", "layouts_table": "0x12765B0", "tiles_table": "0x1276C28", "width": 16, "palettes_from": "number_glyphs/normal"},
   "b": {"run": "big_digits", "dir": "sprites/field_cards", "layouts_table": "0x12845A0", "tiles_table": "0x1287374", "width": 16, "palettes_from": "number_glyphs/normal"},
   "c": {"run": "big_digits", "dir": "sprites/field_cards", "layouts_table": "0x12A02A0", "tiles_table": "0x12A09B0", "width": 16, "palettes_from": "number_glyphs/normal"},
-  // Destiny Board (_F_08084758): letters F I N A L and ghost effects, each
+  // Destiny Board (LoadDestinyBoardWin): letters F I N A L and ghost effects, each
   // two sheets loaded side by side into OBJ VRAM; both draw with OBJ
   // palette 10 (0x11D7CB4).
   "destiny_board_letters": {"run": "destiny_board_letters", "dir": "sprites", "layout": "0x11DFCD4", "tiles": ["0x11D7CD4", "0x11D9CD4"], "size": "0x2000", "width": 16, "palettes": "0x11D7CB4"},
@@ -255,7 +255,7 @@
   "sort_keys": {"run": "menu", "dir": "ui/deck/buttons", "tiles": "0x1464C38", "size": "0x2D00", "width": 12, "palettes_from": "ui_elements"},
   // Duel-field pointer sprites (hands, "no" signs, arrows): a 16-tile-wide
   // OBJ sheet the field code copies 4x4 / 8x4 tile frames from
-  // (F_080E3DA8, row stride 16 tiles; LoadFieldLayout0, _F_0807E7C4, ...)
+  // (F_080E3DA8, row stride 16 tiles; LoadFieldLayout0, DrawFieldMarksLayout0, ...)
   "hands": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x127D5A0", "size": "0x6800", "width": 16, "palettes_from": "number_glyphs/normal"},
   // Debug font as OBJ tiles (_F_080E76E8), with the system palette that many
   // screens also load as BG palette 0

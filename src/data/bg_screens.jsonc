@@ -29,13 +29,13 @@
   "title_logo_trial": {"run": "title_logo_trial", "dir": "ui/title", "tiles": "0x173C2C0", "tiles_size": "0x2660", "first_tile": 1,
     "maps": [{"at": "0x173BE10", "width": 30, "rows": 20}],
     "view_palettes": [{"at": "0x173417C", "colors": 64, "bank": 6}]},
-  // Final Countdown backdrop (_F_08082824; the maps are taller than the copies)
+  // Final Countdown backdrop (LoadFinalCountdownWin; the maps are taller than the copies)
   "final_countdown": {"run": "final_countdown", "dir": "fx/final_countdown", "tiles": "0x11E10D8", "tiles_size": "0x7D80", "first_tile": 1,
     "maps": [{"at": "0x11E8E58", "width": 32, "rows": 64}, {"at": "0x11E9E58", "width": 32, "rows": 128},
              {"at": "0x11EBE58", "width": 32, "rows": 128}],
     "palettes": [{"at": "0x11EDE58", "colors": 48, "bank": 0}],
-    // bank 3: its palette, then 4 animation steps (_F_08082A04 loads step i
-    // from pal_0 + (i + 4) * 32; _F_08082824 loads banks 0-3 from pal_0)
+    // bank 3: its palette, then 4 animation steps (RunFinalCountdownWin loads step i
+    // from pal_0 + (i + 4) * 32; LoadFinalCountdownWin loads banks 0-3 from pal_0)
     "palette_sets": {"at": "0x11EDEB8", "colors": 16, "count": 5, "bank": 3}},
   // Menu backgrounds; bank 0 is the shared UI palette at 0x144D1CC
   "menu_a": {"run": "menu_a", "dir": "ui/bg", "tiles": "0x1141354", "tiles_size": "0xDA0", "first_tile": 2,

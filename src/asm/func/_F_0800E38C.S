@@ -243,7 +243,7 @@ F_0800E38C:
     strb	r0, [r1, #0]
     mov	r0, r9
     add	r1, r4, #0
-    bl	F_080117A0
+    bl	AddCardToHand
     b	.L_skip_8
     .ltorg
 .L_case_4:

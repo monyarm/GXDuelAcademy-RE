@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/DuelState.h"
 
-s32 F_08091ED4(void);
+s32 RunCardPutDown(void);
 void F_08009F5C(u32 player, u32 zone, u32 defense, u32 card);
 
 void F_0800A86C(void) {
@@ -12,7 +12,7 @@ void F_0800A86C(void) {
 
     switch (DuelState.screen_step) {
         case 0:
-            if (F_08091ED4()) DuelState.screen_step++;
+            if (RunCardPutDown()) DuelState.screen_step++;
             return;
         case 1:
             switch (zone) {

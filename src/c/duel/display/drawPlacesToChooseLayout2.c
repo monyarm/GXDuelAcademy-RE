@@ -5,7 +5,7 @@
 #include "structs/FieldView.h"
 
 u16 PlaceToCursor(u32 place);
-u32 F_08080BE8(u16 cursor);
+u32 GetPlacePositionLayout2(u16 cursor);
 
 /* draws the arrows over the places to choose from */
 void DrawPlacesToChooseLayout2(void) {
@@ -13,7 +13,7 @@ void DrawPlacesToChooseLayout2(void) {
 
     for (i = 0; i < DuelFieldState.unk_62; i++) {
         u16 place = DuelFieldState.places[i];
-        u32 position = F_08080BE8(PlaceToCursor(place));
+        u32 position = GetPlacePositionLayout2(PlaceToCursor(place));
         u16 x = position;
         s32 y = position >> 16;
         u16 bounce = SysState.frame_count >> 2 & 3;

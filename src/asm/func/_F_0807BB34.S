@@ -24,7 +24,7 @@ F_0807BB34:
     .word .L_case_4
 .L_case:
     ldrb	r0, [r2, #8]
-    bl	F_0807B270
+    bl	ShowCardLeave
     b	.L_skip_2
 .L_case_3:
     ldr	r0, =ActionQueue

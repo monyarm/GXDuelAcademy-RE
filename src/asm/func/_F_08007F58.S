@@ -218,7 +218,7 @@ F_08007F58:
     lsl	r0, r0, #16
     lsr	r0, r0, #23
     add	r1, r7, #0
-    bl	F_080117A0
+    bl	AddCardToHand
 .L_case_2:
     mov	r0, r8
     add	r0, r9

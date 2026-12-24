@@ -9,7 +9,7 @@ u32 GetCardAtPlace(u16 place); /* a u8 in game/field.h */
 
 extern const u8 sprites_field_hands_c[];
 u16 PlaceToCursor(u32 place);
-u32 F_08080BE8(u16 cursor);
+u32 GetPlacePositionLayout2(u16 cursor);
 u16 TestCardFlagAt(u32 location, u32 flag);
 void F_080E3DA8(void *dst, const void *tiles, u16 width, u16 height, u16 stride);
 
@@ -29,8 +29,8 @@ void DrawAttackerMarksLayout2(void) {
         s32 bounce;
 
         if (card == LOCATION_NONE || !TestCardFlagAt(card, CARD_FLAG_CAN_ATTACK)) continue;
-        position =
-            F_08080BE8(PlaceToCursor((u8)PLAYER_ZONE(DUEL_FIELD->select.turn_player & 1, 0) | (u8)i << 8));
+        position = GetPlacePositionLayout2(
+            PlaceToCursor((u8)PLAYER_ZONE(DUEL_FIELD->select.turn_player & 1, 0) | (u8)i << 8));
         x = position;
         y = position >> 16;
         if (DUEL_FIELD->select.turn_player == 0) {

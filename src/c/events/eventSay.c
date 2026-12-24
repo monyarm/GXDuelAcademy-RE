@@ -1,0 +1,46 @@
+#include "global.h"
+#include "structs/LayerManager.h"
+#include "structs/RoomState.h"
+#include "structs/SysState.h"
+
+u16 GetFlag(u32 flag);
+void SetFlag(u32 flag);
+void F_080E6CF8(u32 card, u32 arg, u32 bit_15, u32 bit_14);
+void DialogFormatSetup(u32 text, u32 position, u32 size);
+s32 F_080BD608(void);
+void F_08001438(u16 layer, u32 anim, u32 keep);
+void DialogSetPortraitId(u32 id);
+s32 DialogUpdateAndCheckBusy(void);
+
+/* a line of dialogue: who says it moves their mouth */
+s32 EventSay(const u16 *args) {
+    u32 text = args[0];
+    u32 speaker = args[1];
+    u32 i;
+
+    if (!RoomState.command_started) {
+        if (speaker == 11 && !GetFlag(84)) {
+            SetFlag(84);
+            F_080E6CF8(5, 30, 1, 1);
+        }
+        DialogFormatSetup(text, 0xB01, 0x81D);
+        for (i = 0; i <= 1; i++) {
+            if (RoomNpcs.manager.layers[i].unk_0 == speaker || speaker == 36) RoomNpcs.slides[i].speaking = 1;
+            else RoomNpcs.slides[i].speaking = 0;
+            if (speaker == 0) RoomNpcs.slides[i].speaking = 0;
+        }
+        RoomState.command_started = 1;
+    }
+    for (i = 0; i <= 1; i++) {
+        if (RoomNpcs.slides[i].speaking) {
+            if (F_080BD608()) F_08001438(i, 6, 1);
+            else F_08001438(i, 7, 0);
+        } else {
+            F_08001438(i, 4, 1);
+        }
+    }
+    if (SysState.keys_held & KEY_R) DialogSetPortraitId(32);
+    else DialogSetPortraitId(16);
+    if (DialogUpdateAndCheckBusy()) return 1;
+    return 0;
+}

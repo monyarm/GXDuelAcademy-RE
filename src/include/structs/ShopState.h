@@ -20,7 +20,8 @@ struct ShopState
     u16 unk_74_15:1;
     u8 slide:2; /* 0 out, 1 moving in, 2 in, 3 moving out (F_080D8898) */
     u16 slide_position:8 __attribute__((packed));
-    u8 unk_77_2:3;
+    u8 unk_77_2:2;
+    u8 unk_77_4:1;
     u8 unk_77_5:1;
     u8 unk_77_6:2;
     u8 unk_78;

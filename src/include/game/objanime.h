@@ -11,4 +11,8 @@ u16 ObjAnimeDraw(struct ObjAnime *obj, u32 position, u8 flip, u8 priority);
 u16 ObjAnimeUpdate(struct ObjAnime *obj); /* 0 when the animation has ended */
 void ObjAnimeGetPattern(struct ObjAnime *obj, u16 pattern);
 
+static inline void ObjAnimeSetPalette(struct ObjAnime *object, u32 palette) {
+    object->palette = palette;
+}
+
 #endif

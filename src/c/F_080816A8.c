@@ -9,7 +9,7 @@ extern const u8 sprites_field_hands_c[];
 u16 F_08008CF4(void);
 s32 GetCardAtPlace(u16 place);
 u16 TestCardFlagAt(u32 location, u32 flag);
-u32 F_08080BE8(u32 cursor);
+u32 GetPlacePositionLayout2(u32 cursor);
 void F_080E3DA8(void *dst, const void *tiles, u16 width, u16 height, u16 stride);
 
 /* draws the hand over the card under the cursor if it can be picked, in the duel's other field layout */
@@ -35,7 +35,7 @@ void F_080816A8(void) {
         u16 x, y;
 
         F_080E3DA8((u8 *)&OBJ_VRAM + 0x43C0, sprites_field_hands_c + 0x800, 2, 4, 16);
-        position = F_08080BE8(DuelFieldState.unk_28 | DuelFieldState.unk_29 << 8);
+        position = GetPlacePositionLayout2(DuelFieldState.unk_28 | DuelFieldState.unk_29 << 8);
         x = position;
         y = position >> 16;
         AddOamEntry((x - 16) | (y - 8) << 16, 0x8080, 0x61E);

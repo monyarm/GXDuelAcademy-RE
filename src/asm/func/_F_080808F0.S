@@ -74,7 +74,7 @@ F_080808F0:
     lsl	r1, r7, #8
     orr	r0, r1
     bl	PlaceToCursor
-    bl	F_08080BE8
+    bl	GetPlacePositionLayout2
     lsl	r1, r0, #16
     lsr	r1, r1, #16
     lsr	r0, r0, #16
