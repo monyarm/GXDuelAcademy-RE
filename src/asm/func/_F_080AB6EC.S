@@ -140,7 +140,7 @@ F_080AB6EC:
 .L_loop_3:
     add	r0, r6, #0
     add	r1, r4, #0
-    bl	F_080DD684
+    bl	GetNthSameNameCard
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16

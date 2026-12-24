@@ -46,8 +46,7 @@ s32 EffectApprenticeMagician(struct CardEffectArgs *args, u32 target) {
                     AskQuestion(str_select_card_to_put_spell_counter_on);
                     return 126;
                 case 126:
-                    if (PickFieldLocation(
-                            PICK_BOTH(PICK_FACE_UP_MONSTER | PICK_FACE_UP_SPELL | PICK_FACE_UP_TRAP))) {
+                    if (PickFieldLocation(PICK_BOTH(PICK_FACE_UP_MONSTER | PICK_FACE_UP_SPELL_TRAP))) {
                         location = DUEL_FIELD->select.picked_location;
                         if (CallCanTarget(args, location)) {
                             QueueActionParams(PLAYER_ACTION(args->player, ACTION_REFRESH_SELECTED_CARD),

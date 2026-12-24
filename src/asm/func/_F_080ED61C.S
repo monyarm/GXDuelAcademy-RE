@@ -230,7 +230,7 @@ F_080ED61C:
     movs	r0, #0
     bl	ShowMapCursor
     movs	r0, #0
-    bl	F_080EC398
+    bl	ShowMapPins
     movs	r0, #1
     bl	PlaySfx
     ldr	r1, =MapScreen

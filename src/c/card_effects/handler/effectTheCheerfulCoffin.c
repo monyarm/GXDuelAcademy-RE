@@ -37,7 +37,7 @@ s32 EffectTheCheerfulCoffin(struct CardEffectArgs *args, u32 target) {
             AskQuestion(str_select_monster_card_in_your_hand_to_disc);
             return 125;
         case 125:
-            if (PickFieldLocation(1)) {
+            if (PickFieldLocation(PICK_HAND)) {
                 u8 location = DUEL_FIELD->select.picked_location;
 
                 u32 card = LOCATION_U8_CARD(location).card;

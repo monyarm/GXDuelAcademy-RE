@@ -37,7 +37,7 @@ EventNpcImmediate:
     lsr	r1, r6, #16
     lsr	r2, r5, #16
     lsr	r3, r4, #16
-    bl	F_08001518
+    bl	LoadLayer
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_loop

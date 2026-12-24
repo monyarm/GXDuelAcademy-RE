@@ -11,7 +11,7 @@ F_08076098:
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     mov	r1, sp
-    bl	F_0806FD74
+    bl	GetBanishCost
     str	r0, [sp, #4]
     movs	r0, #121
     neg	r0, r0

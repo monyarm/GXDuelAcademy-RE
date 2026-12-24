@@ -14,7 +14,7 @@ s32 EffectCut4435(struct CardEffectArgs *args) {
                 return EFFECT_HANDLER_STEP_127;
             case EFFECT_HANDLER_STEP_127:
                 QueueLinkCardOrZone(args->player, LOCATION_CARD(args->location).card, args->location,
-                                    (u8)DUEL_FIELD->select.unk_46 << 8 | 4);
+                                    (u8)DUEL_FIELD->select.answer << 8 | 4);
                 return EFFECT_HANDLER_STEP_10;
         }
     }

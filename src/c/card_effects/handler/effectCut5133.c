@@ -13,7 +13,7 @@ s32 EffectCut5133(struct CardEffectArgs *args, struct CardEffectArgs *negated) {
                 SetTargetSelectRequest(OPPONENT(args->player), 26, 0, 0);
                 return EFFECT_HANDLER_STEP_127;
             case EFFECT_HANDLER_STEP_127:
-                if (DUEL_FIELD->select.unk_46) break;
+                if (DUEL_FIELD->select.answer) break;
                 EffectContext.handler_step--;
             case EFFECT_HANDLER_STEP_126:
                 if (negated == 0) break;

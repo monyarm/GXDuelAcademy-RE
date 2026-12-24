@@ -3,8 +3,8 @@
 #include "structs/RoomDialog.h"
 #include "structs/RoomState.h"
 
-u16 F_080019CC(u16 layer);
-void F_08001990(u16 layer);
+u16 IsLayerVisible(u16 layer);
+void HideLayer(u16 layer);
 void BgResetOffsets(void);
 u16 GetPlayingSong(void);
 void FadeOutMusic(void);
@@ -14,9 +14,9 @@ void RoomCleanupForMenu(u16 music) {
     u32 i;
 
     for (i = 0; i < 2; i++) {
-        if (F_080019CC(i) == 1) {
+        if (IsLayerVisible(i) == 1) {
             RoomNpcs.slides[i].unk_10_2 = 1;
-            F_08001990(i);
+            HideLayer(i);
         } else {
             RoomNpcs.slides[i].unk_10_2 = 0;
         }

@@ -178,7 +178,7 @@ ProcessTargetSelectRequest:
     bl	F_0806A8D4
     b	.L_skip_4
 .L_case_9:
-    bl	F_0806A8D8
+    bl	AskCardType
     b	.L_skip_4
 .L_case_10:
     bl	AskTypeStep

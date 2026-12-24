@@ -73,7 +73,7 @@ F_0806BC54:
     ldrb	r1, [r0, #0]
 .L_skip_8:
     ldr	r0, =Duelist
-    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_46
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_answer
     add	r0, r0, r2
     strh	r1, [r0, #0]
     movs	r0, #2

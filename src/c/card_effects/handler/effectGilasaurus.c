@@ -17,13 +17,13 @@ s32 EffectGilasaurus(struct CardEffectArgs *args) {
                 }
                 break;
             case EFFECT_HANDLER_STEP_127:
-                if (DUEL_FIELD->select.unk_46) {
+                if (DUEL_FIELD->select.answer) {
                     SetTargetSelectRequest(OPPONENT(args->player), 17, LOCATION_CARD(args->location).card, 0);
                     return EFFECT_HANDLER_STEP_126;
                 }
                 break;
             case EFFECT_HANDLER_STEP_126:
-                RecordMonsterSet(OPPONENT(args->player), DUEL_FIELD->select.unk_46, 1, 4);
+                RecordMonsterSet(OPPONENT(args->player), DUEL_FIELD->select.answer, 1, 4);
                 return EFFECT_HANDLER_STEP_125;
         }
     }

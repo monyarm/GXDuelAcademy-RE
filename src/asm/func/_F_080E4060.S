@@ -23,7 +23,7 @@ F_080E4060:
     cmp	r0, r1
     bcc	.L_skip
     add	r0, r7, #0
-    bl	F_080E401C
+    bl	StartTileMovie
     b	.L_skip_2
 .L_skip:
     movs	r2, #128

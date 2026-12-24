@@ -76,11 +76,11 @@ F_080C23E4:
     ldr	r0, =UnkRam_0203B550
     movs	r1, #1
     movs	r2, #0
-    bl	F_08001D90
+    bl	InitLayers
     movs	r0, #0
     movs	r1, #0
     movs	r2, #16
-    bl	F_08001DCC
+    bl	InitLayer
 .L_loop:
     add	r0, sp, #8
     ldrh	r1, [r0, #0]
@@ -91,7 +91,7 @@ F_080C23E4:
     str	r4, [sp, #0]
     movs	r0, #0
     movs	r3, #0
-    bl	F_08001518
+    bl	LoadLayer
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_loop

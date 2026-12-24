@@ -19,7 +19,7 @@ F_0806AD8C:
     ldr	r0, [r0, #36]
     lsl	r0, r0, #13
     lsr	r2, r0, #24
-    ldr	r1, =TargetSelect - Duelist + TargetSelect_unk_46
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_answer
     add	r0, r6, r1
     strh	r2, [r0, #0]
     ldr	r0, =0x00005641
@@ -52,7 +52,7 @@ F_0806AD8C:
     ldr	r0, [r0, #36]
     lsl	r0, r0, #13
     lsr	r0, r0, #24
-    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_46
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_answer
     add	r1, r6, r2
     strh	r0, [r1, #0]
     b	.L_skip_4

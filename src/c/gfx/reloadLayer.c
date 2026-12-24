@@ -2,12 +2,13 @@
 #include "structs/LayerManager.h"
 #include "structs/SysState.h"
 
-void F_08001990(u16 index) {
+s32 LoadLayer(u32 layer, u16, u16, u16, u32);
+
+s32 ReloadLayer(u16 index, u32 a1) {
     struct LayerManager *manager = SysState.layers;
 
     if (manager && index < manager->count) {
         struct Layer *layer = &manager->layers[index];
-
-        if (layer->in_use) layer->unk_AA_1 = 0;
+        return LoadLayer(index, layer->character, layer->expression, layer->set, a1);
     }
 }

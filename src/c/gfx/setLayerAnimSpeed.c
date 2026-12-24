@@ -5,8 +5,8 @@
 
 u16 GetRandomBlinkTime(void);
 
-void F_080013B0(u8 value) {
-    if (SysState.layers != NULL) SysState.layers->unk_A = value;
+void SetLayerAnimSpeed(u8 value) {
+    if (SysState.layers != NULL) SysState.layers->anim_speed = value;
 }
 
 /* with `keep`, not when it already runs */

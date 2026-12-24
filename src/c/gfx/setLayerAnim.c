@@ -12,7 +12,8 @@ void SetLayerAnim(u16 i, u16 anim, u16 keep) {
     layer = &manager->layers[i];
     if (!layer->in_use) return;
     if (keep && anim == layer->anim) return;
-    if (anim != 6 || manager->unk_6 & 2) ObjAnimeSetAnim(&layer->mouth, anim, 0);
-    else ObjAnimeSetAnim(&layer->mouth, 6, 1);
+    if (anim != ANIM_MOUTH_TALKING || manager->flags & LAYERS_TALK_ONCE)
+        ObjAnimeSetAnim(&layer->mouth, anim, 0);
+    else ObjAnimeSetAnim(&layer->mouth, ANIM_MOUTH_TALKING, 1);
     layer->anim = anim;
 }

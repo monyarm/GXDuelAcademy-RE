@@ -8,7 +8,7 @@ s32 LoadExaminer(void) {
     u16 done = 0;
 
     if (screen->examiner != 0)
-        while (done == 0) done = F_08001518(0, screen->examiner, 1, 0, screen->layer_buffer);
+        while (done == 0) done = LoadLayer(0, screen->examiner, 1, 0, screen->layer_buffer);
     F_08002024(0, 0x4C00D0);
     SetLayerPriority(0, 2);
     return done;

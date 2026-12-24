@@ -2,8 +2,8 @@
 #include "structs/RoomState.h"
 #include "structs/SaveData.h"
 
-u32 F_080019CC(u32);
-void F_08001990(u16);
+u32 IsLayerVisible(u32);
+void HideLayer(u16);
 void SetRoomBlendPriorities(void);
 
 /* over `frames` frames; 1 once it is over */
@@ -19,9 +19,9 @@ s32 RunRoomBlend(s32 frames) {
         REG_DISPCNT &= 0xE0FF;
         REG_DISPCNT |= DISPCNT_BG3;
         for (i = 0; i < 2; i++) {
-            if ((u16)F_080019CC((u16)i) == 1) {
+            if ((u16)IsLayerVisible((u16)i) == 1) {
                 RoomState.counters[i] = 1;
-                F_08001990(i);
+                HideLayer(i);
             }
         }
         SetRoomBlendPriorities();

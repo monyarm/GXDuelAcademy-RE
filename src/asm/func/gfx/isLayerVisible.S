@@ -1,6 +1,6 @@
-.file "_F_080019CC.S"
+.file "isLayerVisible.S"
 .thumb
-F_080019CC:
+IsLayerVisible:
     lsl	r0, r0, #16
     lsr	r2, r0, #16
     add	r3, r2, #0

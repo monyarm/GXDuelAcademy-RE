@@ -12,7 +12,7 @@ s32 EffectSandGambler(struct CardEffectArgs *args) {
                 SetTargetSelectRequest(args->player, 22, 0, 0);
                 return EFFECT_HANDLER_STEP_127;
             case EFFECT_HANDLER_STEP_127:
-                switch (DUEL_FIELD->select.unk_46) {
+                switch (DUEL_FIELD->select.answer) {
                     case 7:
                         CleanupCardActions();
                         for (i = 0; i <= 4; i++) {

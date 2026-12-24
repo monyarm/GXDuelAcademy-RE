@@ -11,7 +11,7 @@ s32 EffectAbareUshioni(struct CardEffectArgs *args) {
             SetTargetSelectRequest(args->player, 21, 0, 0);
             return EFFECT_HANDLER_STEP_127;
         }
-        if (DUEL_FIELD->select.unk_46) InflictDamage(OPPONENT(args->player), 1000);
+        if (DUEL_FIELD->select.answer) InflictDamage(OPPONENT(args->player), 1000);
         else InflictDamage(args->player, 1000);
     }
     return 0;

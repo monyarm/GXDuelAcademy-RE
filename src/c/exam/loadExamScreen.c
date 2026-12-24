@@ -5,7 +5,7 @@
 void LoadExamBackground(void);
 void ClearExamTiles(void);
 s32 LoadExaminer(void);
-void F_08001958(u32);
+void ShowLayer(u32);
 void CreateExamPoints(void);
 void DrawExamPoints(s32 points);
 void LoadExamTimeBar(void);
@@ -17,7 +17,7 @@ s32 LoadExamScreen(void) {
     LoadExamBackground();
     ClearExamTiles();
     LoadExaminer();
-    F_08001958(0);
+    ShowLayer(0);
     CreateExamPoints();
     DrawExamPoints(0);
     screen->time_limit = 0;

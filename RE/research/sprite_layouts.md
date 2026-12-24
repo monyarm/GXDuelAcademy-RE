@@ -48,7 +48,7 @@ Also extracted: duel phase names (`0x111F1BC` EN / `0x111E29C` JP), SURRENDER
 
 A scan of the whole ROM for layout headers finds 279 layouts. Not extracted yet:
 - 196 character dialog sprite layouts `0x79A2A8..0x7A8620` (36 characters, 8bpp, body +
-  per-expression eye/mouth frames; the widest few may be cut-ins, not confirmed) (3-level table `0x799A08`, `_F_08001518`;
+  per-expression eye/mouth frames; the widest few may be cut-ins, not confirmed) (3-level table `0x799A08`, `LoadLayer`;
   tiles through table `0x60BA48`, palettes table `0x798018`).
 - Duel field card sprites: layout tables `0x12765B0`, `0x12845A0`, `0x12A02A0` with tile
   tables `0x1276C28`, `0x1287374`, `0x12A09B0` (palette probably the card frame's).

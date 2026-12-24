@@ -34,6 +34,6 @@ s32 SelectTargetScrollOfBewitchment(struct CardEffectArgs *args) {
             EffectContext.select_target_step++;
             return 0;
     }
-    AddEffectTarget(args, DUEL_FIELD->select.unk_46);
+    AddEffectTarget(args, DUEL_FIELD->select.answer);
     return 1;
 }

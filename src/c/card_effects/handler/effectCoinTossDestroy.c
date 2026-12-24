@@ -12,7 +12,7 @@ s32 EffectCoinTossDestroy(struct CardEffectArgs *args, u32 target) {
                 SetTargetSelectRequest(args->player, 22, 0, 0);
                 return EFFECT_HANDLER_STEP_127;
             case EFFECT_HANDLER_STEP_127:
-                if (DUEL_FIELD->select.unk_46 > 1) return EffectDestroyTarget(args, target);
+                if (DUEL_FIELD->select.answer > 1) return EffectDestroyTarget(args, target);
                 return EFFECT_HANDLER_STEP_126;
         }
     }

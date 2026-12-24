@@ -19,16 +19,17 @@ void SetLayerExpression(u16 index, u16 expression, u8 *buffer) {
     if (!layer->in_use) return;
     layer->expression = expression;
     LoadLayerFace(index, layer->character, expression, layer->set, buffer);
-    ObjAnimeInit(&layer->body, layout, layer->unk_A4 << 16, 1);
+    ObjAnimeInit(&layer->body, layout, layer->first_tile << 16, 1);
     layer->body.color_256 = 1;
     layer->body.tiles_2d = 1;
     ObjAnimeSetAnim(&layer->body, 0, 0);
-    ObjAnimeInit(&layer->mouth, layout, layer->unk_A4 << 16, 1);
+    ObjAnimeInit(&layer->mouth, layout, layer->first_tile << 16, 1);
     layer->mouth.color_256 = 1;
     layer->mouth.tiles_2d = 1;
-    if (layer->anim != 6 || layers->unk_6 & 2) ObjAnimeSetAnim(&layer->mouth, layer->anim, 0);
+    if (layer->anim != ANIM_MOUTH_TALKING || layers->flags & LAYERS_TALK_ONCE)
+        ObjAnimeSetAnim(&layer->mouth, layer->anim, 0);
     else ObjAnimeSetAnim(&layer->mouth, layer->anim, 1);
-    ObjAnimeInit(&layer->eyes, layout, layer->unk_A4 << 16, 1);
+    ObjAnimeInit(&layer->eyes, layout, layer->first_tile << 16, 1);
     layer->eyes.color_256 = 1;
     layer->eyes.tiles_2d = 1;
     ObjAnimeSetAnim(&layer->eyes, layer->blink_anim, 0);

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/duel.h"
 #include "audio_ids.h"
 #include "strings/system_string.h"
 #include "structs/CardEffectArgs.h"
@@ -27,7 +28,7 @@ s32 SelectTargetSwitchEquip(struct CardEffectArgs *args) {
             EffectContext.select_target_step++;
             return 0;
         case 1:
-            if (PickFieldLocation(0x000C000C)) {
+            if (PickFieldLocation(PICK_BOTH(PICK_FACE_UP_SPELL_TRAP))) {
                 location = DUEL_FIELD->select.picked_location;
                 if (CanSwitchEquip(args, location)) {
                     PlaySfx(SOUND_CONFIRM);
@@ -44,7 +45,7 @@ s32 SelectTargetSwitchEquip(struct CardEffectArgs *args) {
             EffectContext.select_target_step++;
             return 0;
         case 3:
-            PickFieldLocation(0x00E000E0);
+            PickFieldLocation(PICK_BOTH(PICK_FACE_UP_MONSTER));
             return 0;
         default:
             return 1;

@@ -21,6 +21,6 @@ s32 SelectTargetAttribute(struct CardEffectArgs *args) {
             EffectContext.select_target_step++;
             return 0;
         default:
-            return AddEffectTarget(args, DUEL_FIELD->select.unk_46);
+            return AddEffectTarget(args, DUEL_FIELD->select.answer);
     }
 }

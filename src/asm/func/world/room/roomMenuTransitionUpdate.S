@@ -104,13 +104,13 @@ RoomMenuTransitionUpdate:
     add	r4, r2, #0
     ldr	r1, =MessageText
     add	r0, r4, #0
-    bl	F_08001A60
+    bl	ReloadLayer
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
     bne	.L_skip_13
     add	r0, r4, #0
-    bl	F_08001958
+    bl	ShowLayer
     ldrb	r2, [r6, #0]
     lsl	r1, r2, #26
     lsr	r1, r1, #29

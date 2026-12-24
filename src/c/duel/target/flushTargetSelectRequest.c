@@ -9,10 +9,10 @@ void QueueDuelCommand(u16 command, const void *data, u32 size);
 void FlushTargetSelectRequest(void) {
     u16 data[9];
 
-    DUEL_FIELD->select.unk_30_9 = 1;
+    DUEL_FIELD->select.asking = 1;
     DUEL_FIELD->select.action_step = 0;
     DUEL_FIELD->select.unk_45 = 0;
-    DUEL_FIELD->select.unk_30_8 = 0;
+    DUEL_FIELD->select.linked = 0;
     DUEL_FIELD->select.unk_30_11 = 0;
     if (DUEL_FIELD->select.request_player && SysState.duel_linked) {
         u32 request = DUEL_FIELD->select.request;
@@ -23,7 +23,7 @@ void FlushTargetSelectRequest(void) {
                                   sizeof(DUEL_FIELD->select.request_args));
             QueueDuelCommand(0xF0A1, data, sizeof(data));
             DuelEngine.unk_351_0 = 0;
-            DUEL_FIELD->select.unk_30_8 = 1;
+            DUEL_FIELD->select.linked = 1;
         }
     }
 }

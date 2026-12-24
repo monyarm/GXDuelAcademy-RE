@@ -68,7 +68,7 @@ ObjAnimeLoadAno:
     strh	r1, [r6, #10]
     strh	r0, [r6, #12]
     add	r0, r6, #0
-    bl	F_080E401C
+    bl	StartTileMovie
     ldr	r0, =str_objanime_loadano_use_d_d_n
     ldrh	r1, [r6, #8]
     mov	r2, r8

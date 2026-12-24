@@ -27,8 +27,8 @@ s32 EffectGatlingDragon(struct CardEffectArgs *args) {
             SetTargetSelectRequest(args->player, 22, 0, 0);
             return 127;
         case 127:
-            if (DUEL_FIELD->select.unk_46 == 0) return 0;
-            EffectContext.handler_counter = DUEL_FIELD->select.unk_46;
+            if (DUEL_FIELD->select.answer == 0) return 0;
+            EffectContext.handler_counter = DUEL_FIELD->select.answer;
             EffectContext.handler_step--;
         case 126:
             if (EffectContext.handler_counter == 0) return 0;

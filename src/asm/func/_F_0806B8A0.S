@@ -102,7 +102,7 @@ F_0806B8A0:
 .L_skip_12:
     add	r1, r4, #0
     bl	QueueActionParam
-    ldr	r3, =TargetSelect - Duelist + TargetSelect_unk_46
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_answer
     add	r0, r5, r3
     strh	r4, [r0, #0]
     ldr	r0, =0x00005654
@@ -244,7 +244,7 @@ F_0806B8A0:
     add	r1, r4, r2
     strh	r0, [r1, #0]
     bl	CleanupCardActions
-    ldr	r3, =TargetSelect - Duelist + TargetSelect_unk_46
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_answer
     add	r4, r4, r3
     movs	r5, #1
 .L_loop_2:

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/duel.h"
 #include "audio_ids.h"
 #include "strings/system_string.h"
 #include "structs/CardEffectArgs.h"
@@ -12,7 +13,7 @@ s32 CostWoodlandSprite(struct CardEffectArgs *args) {
             EffectContext.cost_step++;
             break;
         case 1:
-            if (PickFieldLocation(0x000E000E)) {
+            if (PickFieldLocation(PICK_BOTH(PICK_SPELL_TRAP))) {
                 u32 location = DUEL_FIELD->select.picked_location;
                 if (CanTargetWoodlandSprite(args, location)) {
                     MoveCardToGraveyard(args->player, location, args->location);

@@ -18,7 +18,7 @@ s32 EffectFiendComedian(struct CardEffectArgs *args) {
             case EFFECT_HANDLER_STEP_127:
                 count = Duelist[OPPONENT(args->player)].graveyard_count;
                 CleanupCardActions();
-                if (DUEL_FIELD->select.unk_46) {
+                if (DUEL_FIELD->select.answer) {
                     for (i = 0; i < count; i++)
                         SendCardToGraveyard(Duelist[OPPONENT(args->player)].graveyard[i],
                                             CARD_DESTINATION_REMOVED, args->location);

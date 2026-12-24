@@ -76,7 +76,7 @@ ShowPuzzleTitle:
     add	r1, r1, r0
     ldr	r1, [r1, #0]
     mov	r0, sp
-    bl	F_080E1F60
+    bl	ReplaceCardIdInTemplate
     b	.L_skip
     .ltorg
 .L_case_3:
@@ -88,10 +88,10 @@ ShowPuzzleTitle:
     add	r0, r0, r1
     ldr	r1, [r0, #0]
     add	r0, r4, #0
-    bl	F_080E1F60
+    bl	ReplaceCardIdInTemplate
     mov	r0, sp
     add	r1, r4, #0
-    bl	F_080E1F60
+    bl	ReplaceCardIdInTemplate
     b	.L_skip
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -101,16 +101,16 @@ ShowPuzzleTitle:
     add	r0, r0, r1
     ldr	r1, [r0, #0]
     mov	r0, sp
-    bl	F_080E1F60
+    bl	ReplaceCardIdInTemplate
     movs	r4, #128
     lsl	r4, r4, #3
     add	r4, sp
     add	r0, r4, #0
     mov	r1, sp
-    bl	F_080E1F60
+    bl	ReplaceCardIdInTemplate
     mov	r0, sp
     add	r1, r4, #0
-    bl	F_080E1F60
+    bl	ReplaceCardIdInTemplate
     movs	r4, #1
 .L_case_2:
     cmp	r4, #0

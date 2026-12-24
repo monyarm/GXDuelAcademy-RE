@@ -1,6 +1,6 @@
-.file "_F_08001518.S"
+.file "loadLayer.S"
 .thumb
-F_08001518:
+LoadLayer:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9

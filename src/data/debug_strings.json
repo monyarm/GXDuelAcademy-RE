@@ -559,12 +559,14 @@
    "balign": 4
   },
   {
-   "label": "str_item_9",
+   "label": "str_opening_quote",
    "text": "\"",
-   "text_jp": [
-    "「",
-    "」"
-   ]
+   "text_jp": "「"
+  },
+  {
+   "label": "str_closing_quote",
+   "text": [],
+   "text_jp": "」"
   },
   {
    "balign": 4

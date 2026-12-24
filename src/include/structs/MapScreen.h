@@ -109,4 +109,14 @@ ASSERT_SIZE(MapScreen, 0x195C);
 
 extern struct MapScreen MapScreen;
 
+/* the pins of the areas, in the memory the day screen has its state in */
+struct MapPin
+{
+    struct Sprite *sprite;
+    u16 frame;
+    u16 picture;
+    u32 unk_8;
+};
+extern struct MapPin MapPins[8] asm("NextScreen");
+
 #endif

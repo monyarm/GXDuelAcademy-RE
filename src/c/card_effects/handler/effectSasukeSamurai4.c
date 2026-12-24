@@ -11,7 +11,7 @@ s32 EffectSasukeSamurai4(struct CardEffectArgs *args) {
             SetTargetSelectRequest(args->player, 21, 0, 0);
             return EFFECT_HANDLER_STEP_127;
         }
-        if (DUEL_FIELD->select.unk_46) DestroyCard(args->player, args->event_value_2, args->location);
+        if (DUEL_FIELD->select.answer) DestroyCard(args->player, args->event_value_2, args->location);
     }
     return 0;
 }

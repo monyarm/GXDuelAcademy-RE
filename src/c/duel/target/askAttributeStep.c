@@ -10,6 +10,6 @@ s32 AskAttributeStep(void) {
         DUEL_FIELD->select.action_step++;
         return 0;
     }
-    DUEL_FIELD->select.unk_46 = PromptState.answer;
+    DUEL_FIELD->select.answer = PromptState.answer;
     return 1;
 }

@@ -16,7 +16,7 @@ s32 EffectGamble(struct CardEffectArgs *args) {
                 return EFFECT_HANDLER_STEP_127;
             }
         } else {
-            if (DUEL_FIELD->select.unk_46 != 0) {
+            if (DUEL_FIELD->select.answer != 0) {
 
                 if (Duelist[args->player].hand_count <= 4u)
                     DrawCards(args->player, 5 - Duelist[args->player].hand_count);

@@ -4,7 +4,7 @@
 
 void CallsFastClearMemory(void *dst, u32 size);
 
-void F_08001D90(struct LayerManager *manager, u32 count, u16 a) {
+void InitLayers(struct LayerManager *manager, u32 count, u16 a) {
     u32 min;
 
     SysState.layers = manager;
@@ -13,6 +13,6 @@ void F_08001D90(struct LayerManager *manager, u32 count, u16 a) {
     if (count < min) count = min;
     if (count > 2) count = 2;
     manager->count = count;
-    manager->unk_6 = a;
-    manager->unk_A = 16;
+    manager->flags = a;
+    manager->anim_speed = 16;
 }

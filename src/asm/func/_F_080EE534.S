@@ -258,7 +258,7 @@ F_080EE534:
     movs	r0, #1
     bl	ShowMapCursor
     movs	r0, #1
-    bl	F_080EC398
+    bl	ShowMapPins
     bl	FreeMapMenuSprites
     ldr	r1, =MapScreen
     movs	r0, #0

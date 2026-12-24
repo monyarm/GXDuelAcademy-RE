@@ -55,7 +55,7 @@ F_080C22F0:
     movs	r3, #1
     bl	LoadTiles2D
     movs	r0, #0
-    bl	F_08001958
+    bl	ShowLayer
     movs	r2, #128
     lsl	r2, r2, #19
     ldrh	r0, [r2, #0]

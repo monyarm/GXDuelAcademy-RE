@@ -29,7 +29,7 @@ s32 EffectPainfulChoice(struct CardEffectArgs *args, u32 target) {
             case EFFECT_HANDLER_STEP_124:
                 CleanupCardActions();
                 for (i = 0; i <= 4; i++) {
-                    if (EffectContext.handler_cards[i] == TargetSelect.unk_46)
+                    if (EffectContext.handler_cards[i] == TargetSelect.answer)
                         SendCardToGraveyard(EffectContext.handler_cards[i], CARD_DESTINATION_HAND,
                                             args->location);
                     else

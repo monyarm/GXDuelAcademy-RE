@@ -1474,7 +1474,7 @@ DispatchDuelCommands:
     b	.L_F_08028D5A
     .ltorg
 .L_F_080289C0:
-    ldr	r0, =TargetSelect + TargetSelect_unk_46
+    ldr	r0, =TargetSelect + TargetSelect_answer
     ldr	r4, =UnkRam_02020632
     add	r1, r4, #0
     movs	r2, #16

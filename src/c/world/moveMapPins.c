@@ -6,19 +6,6 @@
 s32 Mod(s32, s32);
 extern const u8 *const island_map_marker_tiles[];
 
-struct MapPin
-{
-    struct
-    {
-        s16 x;
-        s16 y;
-    } *sprite;
-    u16 frame;
-    u16 picture;
-    u32 unk_8;
-};
-extern struct MapPin MapPins[8] asm("NextScreen");
-
 /* moves the pins of the map's areas with it and turns them, a picture every 6 frames */
 void MoveMapPins(void) {
     struct MapPin *pin = MapPins;

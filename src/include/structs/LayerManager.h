@@ -17,11 +17,11 @@ struct Layer
     struct ObjAnime eyes;
     struct ObjAnime mouth;
     u8 unk_4C[0x58];
-    u16 unk_A4;
-    u16 unk_A6;
+    u16 first_tile; /* of its OBJ tiles and colors */
+    u16 first_color;
     u16 priority; /* of its OBJs */
     u8 in_use:1;
-    u8 unk_AA_1:1;
+    u8 visible:1;
     u8 blinking:1;
     u8 unk_AA_3:5;
     u8 unk_AB[1];
@@ -55,14 +55,30 @@ struct LayerUpload
     void *palette_dst;
 };
 
-/* what SysState.layers points at (F_08001D90 sets it up) */
+/* LayerManager.flags */
+enum LayersFlag
+{
+    LAYERS_NOT_DRAWN = 1,
+    LAYERS_TALK_ONCE = 2, /* ANIM_MOUTH_TALKING does not start again when it ends */
+};
+
+/* the animations of a layer's eyes and mouth */
+enum LayerAnim
+{
+    ANIM_EYES_OPEN = 1,
+    ANIM_EYES_BLINK = 2,
+    ANIM_MOUTH_TALKING = 6,
+    ANIM_MOUTH_CLOSED = 7,
+};
+
+/* what SysState.layers points at (InitLayers sets it up) */
 struct LayerManager
 {
     u8 unk_0[4];
-    u16 count; /* 1 or 2 */
-    u16 unk_6;
-    u16 unk_8;
-    u16 unk_A;
+    u16 count;     /* 1 or 2 */
+    u16 flags;     /* enum LayersFlag */
+    u16 load_step; /* of LoadLayer: body, face, animations */
+    u16 anim_speed; /* sixteenths of an animation step a frame; the upper byte holds those left over (UpdateLayers) */
     struct Layer layers[2];
     struct LayerUpload uploads[4];
     u8 unk_1B4[4];

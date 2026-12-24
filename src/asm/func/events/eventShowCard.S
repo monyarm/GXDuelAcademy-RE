@@ -998,13 +998,13 @@ EventShowCard:
     bne	.L_skip_26
     ldrh	r0, [r4, #18]
     ldr	r1, =MessageText
-    bl	F_08001A60
+    bl	ReloadLayer
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
     bne	.L_skip_27
     ldrh	r0, [r4, #18]
-    bl	F_08001958
+    bl	ShowLayer
 .L_skip_26:
     ldrh	r0, [r4, #18]
     add	r0, #1

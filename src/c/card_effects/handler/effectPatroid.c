@@ -24,7 +24,7 @@ s32 EffectPatroid(struct CardEffectArgs *args) {
                 AskQuestion(str_there_is_no_card_that_can_be_the_target);
                 return 1;
             case EFFECT_HANDLER_STEP_127:
-                if (PickFieldLocation(0xD20000)) {
+                if (PickFieldLocation(PICK_OPPONENT(PICK_FACE_DOWN_MONSTER | PICK_FACE_DOWN_SPELL_TRAP))) {
                     u32 location = DUEL_FIELD->select.picked_location;
                     if (CanTargetPatroid(args, (u8)location)) {
                         QueueActionParams(PLAYER_ACTION(args->player, ACTION_UNK_58), (u8)location, 0);

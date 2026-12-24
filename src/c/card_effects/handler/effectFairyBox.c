@@ -15,7 +15,7 @@ s32 EffectFairyBox(struct CardEffectArgs *args) {
                 SetTargetSelectRequest(args->player, 21, 0, 0);
                 return EFFECT_HANDLER_STEP_127;
             case EFFECT_HANDLER_STEP_127:
-                if (DUEL_FIELD->select.unk_46)
+                if (DUEL_FIELD->select.answer)
                     QueueActionParam(PLAYER_ACTION(args->player, ACTION_UNK_101), args->event_value);
                 return EFFECT_HANDLER_STEP_10;
         }

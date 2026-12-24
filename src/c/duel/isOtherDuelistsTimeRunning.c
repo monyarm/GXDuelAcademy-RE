@@ -11,7 +11,7 @@ s32 IsOtherDuelistsTimeRunning(void) {
         if (MonsterRecord.player != DUEL_FIELD->select.turn_player) return 1;
         return 0;
     }
-    if (DUEL_FIELD->select.unk_30_9) {
+    if (DUEL_FIELD->select.asking) {
         if (DUEL_FIELD->select.request_player != DUEL_FIELD->select.turn_player) return 1;
         return 0;
     }

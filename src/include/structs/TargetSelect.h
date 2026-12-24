@@ -49,8 +49,8 @@ struct TargetSelect
     u8 unk_2C;
     u8 unk_2D[3];
     u32 unk_30_0:8;
-    u8 unk_30_8:1;
-    u8 unk_30_9:1;
+    u8 linked:1; /* the player with the other GBA is asked: answer comes over the link */
+    u8 asking:1; /* until the answer has come */
     /* asked of the player (SetTargetSelectRequest, FlushTargetSelectRequest) */
     u8 request_player:1;
     u8 unk_30_11:1;
@@ -59,7 +59,7 @@ struct TargetSelect
     u16 request_args[8]; /* or a list behind its length (RequestTargetSelectList) */
     u8 action_step;      /* where the action being carried out is */
     u8 unk_45;
-    u16 unk_46;
+    u16 answer; /* a location, yes or no, ... by request */
     u16 unk_48;
     u8 unk_4A[0xC];
     u16 empty_cursor;   /* where PickFieldLocation found no card */
