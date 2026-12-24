@@ -37,18 +37,18 @@ StartSfx:
     movs	r3, #0
     movs	r2, #0
     strh	r4, [r0, #0]
-    ldr	r1, =SoundDriver_unk_387
+    ldr	r1, =SoundDriver_sfx_volume
     add	r1, ip
     movs	r0, #16
     strb	r0, [r1, #0]
-    ldr	r0, =SoundDriver_unk_36E
+    ldr	r0, =SoundDriver_sfx_pitch
     add	r0, ip
     strh	r2, [r0, #0]
     movs	r0, #220
     lsl	r0, r0, #2
     add	r0, ip
     strh	r2, [r0, #0]
-    ldr	r0, =SoundDriver_unk_372
+    ldr	r0, =SoundDriver_sfx_pitch_step
     add	r0, ip
     strh	r2, [r0, #0]
     movs	r0, #226

@@ -1,6 +1,6 @@
 #include "global.h"
 #include "structs/SysState.h"
-void F_080F0884(void);
+void UpdateSound(void);
 
 void VBlankIntr(void) {
     SysState.vblank_flags |= 1;
@@ -8,7 +8,7 @@ void VBlankIntr(void) {
     if (SysState.vblank_timer_on) SysState.vblank_timer++;
     if (!(SysState.vblank_flags & 2)) {
         SysState.vblank_flags |= 2;
-        F_080F0884();
+        UpdateSound();
         if (SysState.vblank_callback != NULL) SysState.vblank_callback();
         if (SysState.vblank_callback_2 != NULL) SysState.vblank_callback_2();
         SysState.vblank_flags &= ~2;

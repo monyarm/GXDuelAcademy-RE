@@ -309,7 +309,7 @@ EventGraduation:
     b	.L_F_080A294A
 .L_case_2d8:
     movs	r0, #1
-    bl	F_080F1368
+    bl	GetSfxState
     cmp	r0, #0
     beq	.L_2784_skip_6
     b	.L_F_080A2A4A

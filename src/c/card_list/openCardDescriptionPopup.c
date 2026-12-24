@@ -6,10 +6,10 @@
 #include "structs/SysState.h"
 
 void SetCardMotion(u32);
-void F_080B6898(void);
+void RunPopupOpening(void);
 void DrawCardDescriptionPopup(struct CardListEntry *entry);
 
-/* opens the box with the chosen card's text: clears it, draws it and lets F_080B6898 move it in; returns 1 at the end */
+/* 1 at the end */
 s32 OpenCardDescriptionPopup(void) {
     switch (CardListScreen.box_step) {
         case 0:
@@ -29,14 +29,14 @@ s32 OpenCardDescriptionPopup(void) {
             FastClearMemory(CardListScreen.bg_maps[2], 0x380);
             FastClearMemory((u8 *)&VRAM + 0x1000, 0x380);
             CardListScreen.rows_blended = 0;
-            SysState.vblank_callback = F_080B6898;
+            SysState.vblank_callback = RunPopupOpening;
             DrawCardDescriptionPopup(&CardListData.lists[CardListData.active_list]
                                           .entries[CardListData.lists[CardListData.active_list].chosen]);
             break;
         case 1:
         case 2:
         case 3:
-            if (SysState.vblank_callback == NULL) SysState.vblank_callback = F_080B6898;
+            if (SysState.vblank_callback == NULL) SysState.vblank_callback = RunPopupOpening;
             break;
         case 4:
             CardListQueue.box_moving = 0;

@@ -9,7 +9,7 @@ void DrawChosenColumnName(void);
 void F_080B0FB4(void);
 void DrawOpenSortBox(void);
 void DrawListScrollPointer(u32 entry, u32 count);
-void F_080B6710(void);
+void DrawPopupSprites(void);
 void DrawListScrollArrows(u32 top, u32 cursor, u16 count);
 void F_080861E8(u16 seconds);
 void DrawCardListBase(void);
@@ -32,7 +32,7 @@ void DrawDuelCardListSprites(void) {
                                       .group_counts[CardListData.lists[CardListData.active_list].group]);
             break;
         case LIST_MODE_DESCRIPTION:
-            if (CardListScreen.popup_shown) F_080B6710();
+            if (CardListScreen.popup_shown) DrawPopupSprites();
             break;
     }
     /* asked twice: once, old_agbcc shifts the field out instead of masking it */

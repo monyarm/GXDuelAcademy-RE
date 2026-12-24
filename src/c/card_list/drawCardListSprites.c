@@ -8,7 +8,7 @@ void DrawSortKeyBox(void);
 void DrawOpenSortBox(void);
 void DrawListScrollPointer(u32 entry, u32 count);
 void F_080AC0F4(u16 row);
-void F_080B6710(void);
+void DrawPopupSprites(void);
 void DrawCardListBase(void);
 
 /* those of the open box or the scroll bar, then the cursor */
@@ -37,7 +37,7 @@ void DrawCardListSprites(void) {
             F_080AC0F4(CardListScreen.deck);
             break;
         case LIST_MODE_DESCRIPTION:
-            if (CardListScreen.popup_shown) F_080B6710();
+            if (CardListScreen.popup_shown) DrawPopupSprites();
             break;
     }
     DrawCardListBase();

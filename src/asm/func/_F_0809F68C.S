@@ -74,7 +74,7 @@ F_0809F68C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
-    bl	F_080F0F6C
+    bl	IsSongFadeDone
     cmp	r0, #0
     bne	.L_skip_14
     b	.L_skip_12

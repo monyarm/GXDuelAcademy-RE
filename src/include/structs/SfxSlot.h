@@ -1,34 +1,42 @@
 #ifndef SFX_SLOT_H
 #define SFX_SLOT_H
 
-/* One of the 8 sound-effect slots in SoundDriver (+0x224, 0x28 bytes each; UpdateSfxSlot runs
-   one, StartSfx looks for a free one): a playing effect takes over a PSG/PCM track. */
+/* a sound effect that plays; UpdateSfxSlot runs it, and it takes over one of the song's tracks: slots 0-3 the GB
+   sound channels 0-3, slots 4-7 the PCM tracks 15-12 */
 struct SfxSlot
 {
-    u32 unk_0;
+    const u8 *data;
     u8 unk_4[4];
-    u16 unk_8;
+    u16 pitch;
     u8 unk_A[2];
     u16 unk_C;
     s16 sound;
     u8 unk_10[4];
-    u16 unk_14;
-    u16 unk_16;
+    u16 target_pitch;
+    u16 pitch_step;
     u8 unk_18[2];
-    u16 unk_1A;
-    u8 unk_1C;
-    u8 unk_1D;
+    u16 first_pitch;
+    u8 priority;
+    u8 slots; /* a bit for each slot the sound uses */
     u8 unk_1E;
-    u8 unk_1F_0:7;
-    u8 active:1;
-    u8 unk_20;
+    u8 flags;  /* SFX_* below */
+    u8 volume; /* 0 to 16 */
     u8 unk_21;
-    u8 unk_22;
-    u8 unk_23;
-    u8 unk_24;
+    u8 changed;     /* 1: the volume, 0x80: the pan */
+    u8 no_restart;  /* the same sound does not start over it */
+    u8 attenuation; /* 0 to 16 */
     u8 unk_25;
-    u8 unk_26;
-    u8 unk_27;
+    u8 volume_right; /* 0 to 63 */
+    u8 volume_left;
 };
+ASSERT_SIZE(SfxSlot, 0x28);
+
+#define SFX_STOPPING 8
+#define SFX_PLAYING  0x80
+
+#define SFX_SLOT_COUNT 8
+#define PCM_SFX_SLOT   4 /* the first with a mixer voice */
+
+extern struct SfxSlot SfxSlots[SFX_SLOT_COUNT]; /* SoundDriver.sfx_slots */
 
 #endif

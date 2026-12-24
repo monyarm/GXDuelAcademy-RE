@@ -8,7 +8,7 @@ void PulsePaletteColor(u16 palette, u16 color, u16 time);
 void F_080D4788(void);
 void DrawChosenColumnName(void);
 void DrawListScrollPointer(u16 entry, u16 count);
-void F_080B6710(void);
+void DrawPopupSprites(void);
 void F_080B86A8(u32);
 void DrawColumnCounts(void);
 void F_080B8548(void);
@@ -38,7 +38,7 @@ void DrawPackOpeningList(void) {
                                   CardListData.lists[0].group_counts[CardListData.lists[0].group]);
             break;
         case 7:
-            if (CardListScreen.popup_shown) F_080B6710();
+            if (CardListScreen.popup_shown) DrawPopupSprites();
             break;
     }
     F_080B86A8(PackOpening.unk_17A4_9 == 1);

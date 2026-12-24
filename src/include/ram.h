@@ -75,7 +75,6 @@
 #include "structs/PdaRecordScreen.h"
 #include "structs/RelatedCards.h"
 #include "structs/SfxSlot.h"
-#include "structs/SongTrack.h"
 #include "structs/SpecialWin.h"
 #include "structs/SpriteLayout.h"
 #include "structs/TextBox.h"

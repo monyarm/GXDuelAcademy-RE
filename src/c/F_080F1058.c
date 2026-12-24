@@ -3,7 +3,7 @@
 #include "structs/SoundDriver.h"
 
 void StartSfx(void);
-void F_080F091C(void);
+void StartRequestedSfx(void);
 
 void F_080F1058(s32 a, s32 volume) {
     struct SoundDriver *driver = &SoundDriver;
@@ -13,7 +13,7 @@ void F_080F1058(s32 a, s32 volume) {
     driver->unk_37A = a;
 }
 
-void F_080F107C(void) {
+void StartSfxNow(void) {
     StartSfx();
-    F_080F091C();
+    StartRequestedSfx();
 }

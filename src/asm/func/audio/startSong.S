@@ -2,7 +2,7 @@
 .thumb
 StartSong:
     push	{r4, r5, r6, lr}
-    bl	F_080F091C
+    bl	StartRequestedSfx
     ldr	r5, =SoundDriver
     ldr	r0, =SoundDriver_requested_song
     add	r2, r5, r0

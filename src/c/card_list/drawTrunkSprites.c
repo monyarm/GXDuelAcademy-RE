@@ -6,7 +6,7 @@
 
 void PulsePaletteColor(u32, u32, u32);
 void DrawListScrollPointer(u32 entry, u32 count);
-void F_080B6710(void);
+void DrawPopupSprites(void);
 void F_080B8BA8(void);
 void F_080ADC6C(void);
 void F_080C1734(void);
@@ -28,7 +28,7 @@ void DrawTrunkSprites(void) {
                                   CardListData.lists[0].group_counts[CardListData.lists[0].group]);
             break;
         case 7:
-            if (CardListScreen.popup_shown) F_080B6710();
+            if (CardListScreen.popup_shown) DrawPopupSprites();
             break;
     }
     F_080B8BA8();

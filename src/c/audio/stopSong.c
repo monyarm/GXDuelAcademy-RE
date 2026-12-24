@@ -2,18 +2,6 @@
 #include "global.h"
 #include "structs/SoundDriver.h"
 
-typedef struct
-{
-    u8 pad0[0x364];
-    u16 f364;
-    u8 pad1[0x374 - 0x366];
-    u16 f374;
-    u8 pad2[0x39C - 0x376];
-    u8 f39C;
-} SoundDriver_t;
-
-extern SoundDriver_t SoundDriver_ asm("SoundDriver");
-
 void StopSong(void) {
-    SoundDriver_.f364 |= 1;
+    SoundDriver.flags |= SOUND_STOP_SONG;
 }
