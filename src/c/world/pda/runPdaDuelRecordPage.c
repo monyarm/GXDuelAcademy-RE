@@ -2,8 +2,8 @@
 #include "game/pda.h"
 
 s32 OpenPdaDuelRecord(void);
-s32 F_080C6B94(void);
-s32 F_080C6BC0(void);
+s32 RunPdaDuelRecord(void);
+s32 ClosePdaDuelRecord(void);
 
 void RunPdaDuelRecordPage(void) {
     switch (PdaScreen.page_step) {
@@ -14,10 +14,10 @@ void RunPdaDuelRecordPage(void) {
             if (OpenPdaDuelRecord()) PdaScreen.page_step = 3;
             break;
         case 3:
-            if (F_080C6B94()) PdaScreen.page_step = 5;
+            if (RunPdaDuelRecord()) PdaScreen.page_step = 5;
             break;
         case 5:
-            if (F_080C6BC0()) {
+            if (ClosePdaDuelRecord()) {
                 CLOSE_PDA_PAGE();
             }
             break;

@@ -4,14 +4,14 @@
 s32 PlayCharacterDuel(void) {
     s32 over = 0;
 
-    switch (DuelState.unk_0_0) {
-        case 6:
+    switch (DuelState.overlay) {
+        case OVERLAY_SETUP:
             break;
         default:
             over = (u16)RunDuelFrame();
             break;
     }
-    F_0800624C();
+    RunDuelOverlay();
     if (over && (u16)WonFreeDuel()) FadeOutAfterDuel();
     return over;
 }

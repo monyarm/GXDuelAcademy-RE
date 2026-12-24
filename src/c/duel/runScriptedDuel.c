@@ -14,7 +14,7 @@ void QueueActionParam(u32 action, u32 param);
 /* 1 a second after the script's end */
 s32 RunScriptedDuel(void) {
     if (DuelState.screen_running) return 0;
-    if (DuelState.unk_0_0) return 0;
+    if (DuelState.overlay) return 0;
     if (F_08022868()) return 0;
     if (!RefreshCardStatsWhenDue()) return 0;
     if (RunMessageOverDuel()) return 0;

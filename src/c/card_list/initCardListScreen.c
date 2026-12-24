@@ -29,7 +29,7 @@ void InitCardListScreen(u16 screen, u16 required, struct CardListEntry *chosen, 
         for (i = 0; i < 10; i++) CardListData.lists[0].group_orders[i] = 10;
     }
     FastClearMemory(&CardListQueue, 8);
-    DuelState.unk_1C_29 = 0;
+    DuelState.looking_at_field = 0;
     CardListData.screen = LIST_SCREEN_DUEL;
     CardListData.lists[0].source = CARD_LIST_DUEL;
     CardListData.lists[1].source = CARD_LIST_OTHER;

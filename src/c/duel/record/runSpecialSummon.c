@@ -14,8 +14,8 @@ s32 RunSpecialSummon(void) {
     switch (MonsterRecord.step) {
         case 0:
             ActionMoveCard(MonsterRecord.location,
-                           CARD_PLACE(MonsterRecord.player, MonsterRecord.zone, MonsterRecord.face_up,
-                                      MonsterRecord.defense_position));
+                           CARD_PLACE(MonsterRecord.player, ZONE_MONSTER, MonsterRecord.zone,
+                                      MonsterRecord.face_up, MonsterRecord.defense_position));
             QueueActionParams(PLAYER_ACTION(MonsterRecord.player, ACTION_SET_CARD_FLAG),
                               MonsterRecord.location, CARD_FLAG_POSITION_FIXED);
             MonsterRecord.step++;

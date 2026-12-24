@@ -6,7 +6,7 @@ F_080C29F4:
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r0, =PdaRecordScreen
+    ldr	r0, =PdaDuelistsScreen
     movs	r1, #7
     ldrb	r2, [r0, #3]
     and	r1, r2

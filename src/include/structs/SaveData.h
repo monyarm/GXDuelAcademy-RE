@@ -74,7 +74,7 @@ struct SaveCard
     u16 count:8;
     u16 unk_4_11:5;
     u8 unk_6[2];
-    u32 unk_8; /* set with the first copy */
+    u32 effect_flags; /* its activation settings; set with the first copy */
 };
 
 /* A counter (enum Counter) of the add_counter and set_counter events. */

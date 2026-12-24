@@ -306,7 +306,7 @@ ScreenRouterDispatch:
     .word 0xFFFFFC03
 .L_case_4:
     bl	InitDuelState
-    bl	F_0800BF38
+    bl	StartDuelSetup
     ldr	r2, .L_pool_24
     ldr	r1, .L_pool_25
     add	r2, r2, r1

@@ -2,7 +2,7 @@
 #include "game/gfx.h"
 #include "game/text.h"
 #include "strings/system_string.h"
-#include "structs/PdaRecordScreen.h"
+#include "structs/PdaDuelistsScreen.h"
 #include "structs/SaveData.h"
 #include "structs/TextState.h"
 
@@ -18,14 +18,14 @@ void FillDuelRecordTextMap(void);
 void DrawDuelAppointment(u16 days, u16 period) {
     char text[0x200];
 #if REGION_JP
-    u16 character = table_17F322C[PdaRecordScreen.duelist];
+    u16 character = table_17F322C[PdaDuelistsScreen.duelist];
 #endif
     const char *name;
     const char **icons;
     u16 icon;
 
 #if !REGION_JP
-    name = LoadDuelistShortName(table_17F322C[PdaRecordScreen.duelist]);
+    name = LoadDuelistShortName(table_17F322C[PdaDuelistsScreen.duelist]);
 #endif
     TextState.large = 1;
     TextState.pixels_4bpp = 1;

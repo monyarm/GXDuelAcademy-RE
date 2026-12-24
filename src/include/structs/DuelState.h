@@ -67,9 +67,24 @@ enum CardCommand
     COMMAND_ACTIVATION_SETTING = 13,
 };
 
+/* what covers the field (RunDuelOverlay); each has its own step below */
+enum DuelOverlay
+{
+    OVERLAY_NONE = 0,
+    OVERLAY_CARD_DETAILS = 1,
+    OVERLAY_CARD_LIST = 2,
+    OVERLAY_CHAIN = 3,
+    OVERLAY_ACTIVATION_SETTINGS = 4,
+    OVERLAY_OPTIONS = 5,
+    OVERLAY_SETUP = 6, /* who goes first, and of a link duel its kind */
+    OVERLAY_RESULTS = 7,
+    OVERLAY_LINK_ERROR = 8,
+    OVERLAY_LATER = 9, /* "After a few turns..." of the puzzle demos */
+} __attribute__((packed));
+
 struct DuelState
 {
-    u8 unk_0_0:4;
+    enum DuelOverlay overlay:4;
     u32 unk_0_4:8;
     u8 screen_running:1; /* until the screen state has ended */
     u32 screen_state:7;
@@ -83,42 +98,44 @@ struct DuelState
     struct CardPosition screen_from;
     struct CardPosition screen_to;
     u8 unk_18_0:1;
-    u32 command_menu_step:4;
+    u8 command_menu_step:4;
     u16 command:4; /* enum CardCommand; the card it is for: */
-    u32 commands:16;
-    u32 command_player:1;
+    u16 commands:16 __attribute__((packed));
+    u8 command_player:1;
     u16 command_zone:7 __attribute__((packed));
     u32 command_index:8;
     u16 command_location:8 __attribute__((packed));
-    u32 unk_1C_17:12;
-    u8 unk_1C_29:1;
-    u32 unk_1C_30:4 __attribute__((packed)); /* 0 when a card list opens */
+    u32 details_step:4;
+    u32 details_location:8;
+    u8 looking_at_field:1; /* while a card list waits */
+    u32 list_step:4 __attribute__((packed));
     u16 unk_20_2:4;
-    u16 unk_20_6:8;
+    u16 later_step:8;
     u16 unk_20_14:2;
     u8 unk_22[2];
     struct CardListEntry chosen[256];
     struct CardChain *chain; /* the one being shown */
-    u8 unk_428_0:4;
+    u8 chain_step:4;
     u8 unk_428_4:1;
     u8 unk_428_5:1;
     u16 chain_line_height:7;
     u32 unk_428_13:8;
     u32 unk_428_21:8;
-    u16 location:8 __attribute__((packed)); /* of the card shown, LOCATION_NONE for none */
-    u32 unk_42C_5:12;
+    u16 settings_location:8
+        __attribute__((packed)); /* the card whose activation settings are shown, or LOCATION_NONE */
+    u32 settings_card:12;
     u32 unk_42C_17:15;
-    u32 unk_430;
-    u32 unk_434_0:4;
+    u32 settings_flags;
+    u32 settings_step:4;
     u32 unk_434_4:1;
     u32 unk_434_5:7;
     u32 unk_434_12:8;
-    u32 unk_434_20:4;
-    u8 unk_437_0:4;
-    u8 unk_437_4:4;
+    u32 options_step:4;
+    u8 setup_step:4;
+    u8 setup_prompt:4;
     u8 unk_438_0:2;
-    u8 unk_438_2:4;
-    u16 unk_438_6:4;
+    u8 results_step:4;
+    u16 link_error_step:4;
     u16 unk_438_10:6;
     u8 unk_43A[0x202];
     u16 unk_63C;

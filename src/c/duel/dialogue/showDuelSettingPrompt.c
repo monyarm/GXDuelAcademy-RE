@@ -12,7 +12,7 @@ u32 FadeInDuelSetup(void);
 u16 ShowDuelSettingPrompt(void) {
     DrawDuelSetup();
     if (DuelSettings.step == 0) {
-        switch (DuelState.unk_437_4) {
+        switch (DuelState.setup_prompt) {
             case 1:
             case 12:
                 F_0809BBD4(str_transmitting, NULL, NULL);

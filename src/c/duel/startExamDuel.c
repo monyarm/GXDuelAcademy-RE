@@ -23,8 +23,8 @@ u16 StartExamDuel(void) {
     FillDecks(1);
     ShuffleZone(1, 8);
     SetDuelTimers(0);
-    DuelState.unk_437_0 = 0;
-    DuelState.unk_437_4 = 2;
-    DuelState.unk_0_0 = 6;
+    DuelState.setup_step = 0;
+    DuelState.setup_prompt = 2;
+    DuelState.overlay = OVERLAY_SETUP;
     return 1;
 }

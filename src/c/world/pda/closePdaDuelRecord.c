@@ -1,9 +1,8 @@
 #include "global.h"
-#include "game/screen.h"
+#include "structs/PdaScreen.h"
 
 s32 ClosePdaDuelRecord(void) {
-    STOP_SCREEN();
-    REG_BLDCNT = 0;
-    REG_BLDALPHA = 0;
+    F_080C4BDC();
+    PdaScreen.substep = 0;
     return 1;
 }

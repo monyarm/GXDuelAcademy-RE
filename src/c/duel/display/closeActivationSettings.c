@@ -19,15 +19,15 @@ s32 CloseActivationSettings(u16 in_duel) {
         ClearScreenFade();
         BgResetOffsets();
         if (in_duel != 0) {
-            SetCardEffectFlags(DuelState.location, ACTIVATION_SETTING_SCREEN->unk_10);
+            SetCardEffectFlags(DuelState.settings_location, ACTIVATION_SETTING_SCREEN->unk_10);
             if (SysState.duel_linked)
-                QueueDuelCommandThreeArgs(0xF03F, DuelState.location,
+                QueueDuelCommandThreeArgs(0xF03F, DuelState.settings_location,
                                           *(u16 *)&ACTIVATION_SETTING_SCREEN->unk_10,
                                           ((u16 *)&ACTIVATION_SETTING_SCREEN->unk_10)[1]);
         } else {
             u32 index = ACTIVATION_SETTING_SCREEN->card - 1;
 
-            SaveData.cards[index].unk_8 = ACTIVATION_SETTING_SCREEN->unk_10;
+            SaveData.cards[index].effect_flags = ACTIVATION_SETTING_SCREEN->unk_10;
         }
         REG_DISPCNT = 0;
         SysState.vblank_callback = NULL;

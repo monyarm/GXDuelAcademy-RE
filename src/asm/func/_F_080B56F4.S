@@ -130,7 +130,7 @@ F_080B56F4:
     and	r0, r1
     cmp	r0, #40
     bne	.L_skip_10
-    bl	F_080865B8
+    bl	LoadDuelCardList
     b	.L_skip_11
     .ltorg
 .L_skip_10:

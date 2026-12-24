@@ -16,7 +16,7 @@ s32 EffectSenriEye(struct CardEffectArgs *args) {
                 return EFFECT_HANDLER_STEP_127;
             }
         } else {
-            F_0800BB3C(Duelist[OPPONENT(args->player)].deck[0]);
+            ShowCardDetailsAt(Duelist[OPPONENT(args->player)].deck[0]);
             return EFFECT_HANDLER_STEP_10;
         }
     }

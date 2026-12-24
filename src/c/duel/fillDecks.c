@@ -29,7 +29,7 @@ void FillDecks(s32 player) {
         if (player == 0) {
             u32 index = card - 1;
 
-            SetCardEffectFlags(location, SaveData.cards[index].unk_8);
+            SetCardEffectFlags(location, SaveData.cards[index].effect_flags);
         } else SetCardEffectFlags(location, GetCardEffectFlags(card));
         stats = card_stats[card];
         if (CARD_STATS_RACE(stats) <= 20 && CARD_STATS_CATEGORY(stats) == 2)

@@ -14,8 +14,8 @@ s32 EffectAncientTelescope(struct CardEffectArgs *args) {
                 for (i = 0; i < Duelist[OPPONENT(args->player)].deck_count && i <= 4; i++)
                     AddLocationToCardList(Duelist[OPPONENT(args->player)].deck[i]);
                 InitCardListScreen(0, i, DuelState.chosen, 0);
-                DuelState.unk_1C_30 = 0;
-                DuelState.unk_0_0 = 2;
+                DuelState.list_step = 0;
+                DuelState.overlay = OVERLAY_CARD_LIST;
                 return EFFECT_HANDLER_STEP_10;
         }
     }

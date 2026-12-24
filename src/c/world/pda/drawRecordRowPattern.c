@@ -1,10 +1,10 @@
 #include "global.h"
 #include "game/gfx.h"
-#include "structs/PdaRecordScreen.h"
+#include "structs/PdaDuelistsScreen.h"
 
 /* the moving pattern behind the PDA's record rows: six 32x16 pieces per row */
 void DrawRecordRowPattern(u16 row) {
-    u16 tile = PdaRecordScreen.unk_8 * 12 % 192;
+    u16 tile = PdaDuelistsScreen.unk_8 * 12 % 192;
     s32 y = 24;
     s32 i;
 

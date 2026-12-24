@@ -26,7 +26,7 @@ static inline void SendTribute(u8 location, u32 race) {
     u16 tribute = location;
     s32 cut_5306, fiend;
 
-    SendCardToGraveyard(location, 129, 255);
+    SendCardToGraveyard(location, CARD_MOVE_TRIBUTED | CARD_DESTINATION_GRAVEYARD, LOCATION_NONE);
     TriggerZolgaEffect(location);
     cut_5306 = 0;
     if (card_number_to_id[LOCATION_CARD(tribute).card] == CARD_ORD_5306) cut_5306 = 1;
@@ -57,7 +57,7 @@ s32 RunNormalSummon(void) {
             if (third != LOCATION_NONE) SendTribute(third, race);
             ProcessCardActions();
             ActionMoveCard(MonsterRecord.location,
-                           CARD_PLACE(player, MonsterRecord.zone, MonsterRecord.face_up,
+                           CARD_PLACE(player, ZONE_MONSTER, MonsterRecord.zone, MonsterRecord.face_up,
                                       MonsterRecord.defense_position));
             QueueActionParams(PLAYER_ACTION(player, ACTION_SET_CARD_FLAG), MonsterRecord.location,
                               CARD_FLAG_POSITION_FIXED);

@@ -14,7 +14,7 @@ void F_0809B1E4(void);
 void F_0809B910(void);
 
 void DrawDuelSetup(void) {
-    switch (DuelState.unk_437_4) {
+    switch (DuelState.setup_prompt) {
         case 2:
             if (DuelSettings.step != 3) DrawTurnOrderChoice();
             break;

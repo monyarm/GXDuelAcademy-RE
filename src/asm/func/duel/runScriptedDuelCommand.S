@@ -102,7 +102,7 @@ RunScriptedDuelCommand:
     b	.L_skip_15
 .L_skip_10:
     add	r0, r5, #0
-    bl	F_0800BB3C
+    bl	ShowCardDetailsAt
     b	.L_skip_15
 .L_skip_11:
     movs	r7, #255

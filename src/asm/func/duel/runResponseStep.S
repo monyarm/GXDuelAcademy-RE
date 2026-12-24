@@ -435,7 +435,7 @@ RunResponseStep:
     ldr	r1, =EffectContext + EffectContext_respond_to
     movs	r0, #5
 .L_skip_56:
-    bl	F_0800912C
+    bl	RunFieldCommands
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1

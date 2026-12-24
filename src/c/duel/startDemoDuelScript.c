@@ -19,8 +19,8 @@ s32 StartDemoDuelScript(void) {
             switch (SysState.duel) {
                 case POWER_BOND_DUEL:
                 case CYBER_END_DUEL:
-                    DuelState.unk_1C_30 = 0;
-                    DuelState.unk_0_0 = 9;
+                    DuelState.list_step = 0;
+                    DuelState.overlay = OVERLAY_LATER;
                     DUEL_FIELD->select.phase_state++;
                     return 0;
                 case SCRIPTED_DUEL:

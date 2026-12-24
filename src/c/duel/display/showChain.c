@@ -12,8 +12,8 @@ s32 ShowChain(struct CardChain *chain, u16 a1) {
     DuelState.unk_428_5 = 1;
     DuelState.chain_line_height = 0;
     DuelState.unk_428_13 = 0;
-    DuelState.unk_428_0 = 0;
-    DuelState.unk_0_0 = 3;
+    DuelState.chain_step = 0;
+    DuelState.overlay = OVERLAY_CHAIN;
     REG_BLDCNT = 0xCE;
     REG_BLDY = 0;
     return ClearCursorInfo();

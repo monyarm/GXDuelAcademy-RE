@@ -66,7 +66,7 @@ struct Duelist
     u32 skip_standby:1;
     u32 skip_battle:1;
     u8 unk_2AA6_6:1;
-    u8 unk_2AA6_7:1;
+    u8 has_used_spell_trap:1; /* this turn */
     u8 unk_2AA7[1];
     u16 unk_2AA8_0:7;
     u16 listed_location_count:7;

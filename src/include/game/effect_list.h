@@ -7,8 +7,8 @@
    `count` of them into DuelState.chosen. */
 static inline void OpenEffectCardList(u32 count, u32 kind) {
     InitCardListScreen(0, count, DuelState.chosen, kind);
-    DuelState.unk_1C_30 = 0;
-    DuelState.unk_0_0 = 2;
+    DuelState.list_step = 0;
+    DuelState.overlay = OVERLAY_CARD_LIST;
 }
 
 #endif

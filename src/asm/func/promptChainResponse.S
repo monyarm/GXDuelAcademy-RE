@@ -159,7 +159,7 @@ PromptChainResponse:
     add	r1, r2, r0
     movs	r0, #5
 .L_skip_11:
-    bl	F_0800912C
+    bl	RunFieldCommands
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     cmp	r4, #1

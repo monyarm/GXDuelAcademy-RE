@@ -40,7 +40,7 @@ s32 EffectPatroid(struct CardEffectArgs *args) {
                 AskQuestion(text);
                 return EFFECT_HANDLER_STEP_125;
             case EFFECT_HANDLER_STEP_125:
-                F_0800BB3C(args->targets[0]);
+                ShowCardDetailsAt(args->targets[0]);
                 return EFFECT_HANDLER_STEP_124;
             case EFFECT_HANDLER_STEP_124:
                 QueueActionParams(PLAYER_ACTION(args->player, ACTION_UNK_58), args->targets[0], 0);

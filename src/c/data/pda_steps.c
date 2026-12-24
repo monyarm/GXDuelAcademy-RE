@@ -7,11 +7,11 @@ u16 RunPdaFrame(void);
 u16 FadeOutPda(void);
 u16 RunPdaDuelRecordPage(void);
 u16 RunPdaTrunkPage(void);
-u16 RunPdaPage2(void);
+u16 RunPdaCalendarPage(void);
 u16 RunPdaDeckList(void);
-u16 F_080C57E4(void);
-u16 RunPdaMailPage(void);
-u16 RunPdaRecordPage(void);
+u16 RunPdaSavePage(void);
+u16 RunPdaDuelistsPage(void);
+u16 RunPdaSettingsPage(void);
 u16 RunPdaLinkPage(void);
 u16 F_080C7FD4(void);
 u16 RunTradeCardPage(void);
@@ -48,8 +48,8 @@ const StepFunc pda_steps[] = {
 
 /* RunPdaPage */
 const StepFunc pda_pages[] = {
-    RunPdaDuelRecordPage, RunPdaTrunkPage,  RunPdaPage2,    RunPdaDeckList, F_080C57E4,
-    RunPdaMailPage,       RunPdaRecordPage, RunPdaLinkPage, NULL,
+    RunPdaDuelRecordPage, RunPdaTrunkPage,    RunPdaCalendarPage, RunPdaDeckList, RunPdaSavePage,
+    RunPdaDuelistsPage,   RunPdaSettingsPage, RunPdaLinkPage,     NULL,
 };
 
 /* frames SlidePda waits, by text speed */

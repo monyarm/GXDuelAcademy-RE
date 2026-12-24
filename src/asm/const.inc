@@ -150,7 +150,7 @@
 .equ UnkRam_0203B5B3, 0x0203B5B3
 .equ UnkRam_0203B5B8, 0x0203B5B8
 .equ PackOpening, 0x0203B630
-.equ PdaRecordScreen, 0x0203B710
+.equ PdaDuelistsScreen, 0x0203B710
 .equ UnkRam_0203CD64, 0x0203CD64
 .equ UnkRam_0203CD66, 0x0203CD66
 .equ UnkRam_0203CDD2, 0x0203CDD2

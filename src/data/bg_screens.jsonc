@@ -114,7 +114,7 @@
     "tiles_from": [{"at": "0x10BDCE0", "size": "0x120", "vram_tile": 1}],
     "maps": [{"at": "0x1105A98", "width": 30, "rows": 4}],
     "view_palettes": [{"at": "0x10BDE00", "colors": 16, "bank": 8}]},
-  // Duel screen HUD maps (_F_0809A1E0), BG char base 3: number_glyphs at VRAM
+  // Duel screen HUD maps (LoadDuelField), BG char base 3: number_glyphs at VRAM
   // tile 2, the room's frame tiles at 64 (shown with the default room);
   // the first map is copied with +1 per entry, the second as it is
   "duel_hud": {"run": {"map_0": "duel_hud", "map_1": "duel_hud_2"}, "dir": "ui/duel",

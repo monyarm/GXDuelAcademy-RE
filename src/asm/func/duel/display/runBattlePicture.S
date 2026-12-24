@@ -660,7 +660,7 @@ RunBattlePicture:
     b	.L_skip_11
     .ltorg
 .L_case_8:
-    bl	F_08009E7C
+    bl	ReloadDuelField
     b	.L_skip_34
 .L_case_9:
     bl	FadeInDuelDisplay

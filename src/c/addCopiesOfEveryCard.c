@@ -11,7 +11,7 @@ void AddCopiesOfEveryCard(s32 copies) {
     for (card = 1; card <= card_total_number; card++) {
         u8 owned = SaveData.cards[card - 1].count;
 
-        if (owned == 0) SaveData.cards[card - 1].unk_8 = GetCardEffectFlags(card);
+        if (owned == 0) SaveData.cards[card - 1].effect_flags = GetCardEffectFlags(card);
         if (SaveData.cards[card - 1].count + copies <= 254)
             SaveData.cards[card - 1].count = (u8)(SaveData.cards[card - 1].count + copies);
         else SaveData.cards[card - 1].count = 255;

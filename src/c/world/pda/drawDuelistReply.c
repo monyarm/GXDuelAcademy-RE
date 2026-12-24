@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/TextState.h"
 #include "game/text.h"
-#include "structs/PdaRecordScreen.h"
+#include "structs/PdaDuelistsScreen.h"
 
 extern const char empty_text_17D73F4[];
 
@@ -22,6 +22,6 @@ void DrawDuelistReply(u16 kind, u16 duelist, u16 a2) {
     DrawText(1, 1, 7, text);
     CopyCanvasRows((u8 *)&OBJ_VRAM + 0x4000, 0, 15);
     TextState.pixels_4bpp = 0;
-    PdaRecordScreen.text_height = (TextState.bottom + 7) / 8;
-    PdaRecordScreen.unk_8 = 0;
+    PdaDuelistsScreen.text_height = (TextState.bottom + 7) / 8;
+    PdaDuelistsScreen.unk_8 = 0;
 }

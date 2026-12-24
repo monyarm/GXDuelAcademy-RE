@@ -12,16 +12,19 @@ void ChangeBattlePosition(u32, u32, u32, u32);
 void SetSelectedMonster(void) {
     u32 player = LOCATION_PLAYER(LOCATION_CARD(DuelState.command_location).zone);
 
-    if (DUEL_FIELD->select.command_step == 0) {
-        if (TestCardFlagAt(DuelState.command_location, CARD_FLAG_ONCE_PER_TURN_EFFECT_2)) {
-            if (LOCATION_CARD(DuelState.command_location).defense_position)
-                FlipFieldCard(player, DuelState.command_location, 0);
-            else ChangeBattlePosition(player, DuelState.command_location, 1, 0);
-            QueueActionParams(PLAYER_ACTION(player, ACTION_CLEAR_CARD_FLAG), DuelState.command_location,
-                              CARD_FLAG_ONCE_PER_TURN_EFFECT_2);
-        }
-        DUEL_FIELD->select.command_step++;
-    } else {
-        DUEL_FIELD->select.command_running = 0;
+    switch (DUEL_FIELD->select.command_step) {
+        case 0:
+            if (TestCardFlagAt(DuelState.command_location, CARD_FLAG_ONCE_PER_TURN_EFFECT_2)) {
+                if (LOCATION_CARD(DuelState.command_location).defense_position)
+                    FlipFieldCard(player, DuelState.command_location, 0);
+                else ChangeBattlePosition(player, DuelState.command_location, 1, 0);
+                QueueActionParams(PLAYER_ACTION(player, ACTION_CLEAR_CARD_FLAG), DuelState.command_location,
+                                  CARD_FLAG_ONCE_PER_TURN_EFFECT_2);
+            }
+            DUEL_FIELD->select.command_step++;
+            break;
+        default:
+            DUEL_FIELD->select.command_running = 0;
+            break;
     }
 }

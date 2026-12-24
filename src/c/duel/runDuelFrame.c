@@ -38,7 +38,7 @@ s32 RunDuelFrame(void) {
             if (!(DuelEngine.action_frames & 1)) QueueDuelCommandNoArgs(0xF042);
         }
         if (DuelState.screen_running) return 0;
-        if (DuelState.unk_0_0) {
+        if (DuelState.overlay) {
             SysState.vblank_timer_on = 1;
             RunDuelTimer();
             return 0;

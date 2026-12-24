@@ -3,7 +3,7 @@
 #include "structs/DuelField.h"
 #include "structs/DuelState.h"
 
-void F_0800624C(void);
+void RunDuelOverlay(void);
 u16 RunDuelFrame(void);
 
 /* TargetSelect.unk_20_1 as part of a byte: read as a field it gives other code */
@@ -23,14 +23,14 @@ static inline u32 IsFlagSet(void) {
 u16 PlayLinkDuel(void) {
     u32 done;
 
-    switch (DuelState.unk_0_0) {
-        case 6:
+    switch (DuelState.overlay) {
+        case OVERLAY_SETUP:
             done = IsFlagSet();
             break;
         default:
             done = RunDuelFrame();
             break;
     }
-    F_0800624C();
+    RunDuelOverlay();
     return done;
 }

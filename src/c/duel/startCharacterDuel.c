@@ -69,8 +69,8 @@ s32 StartCharacterDuel(void) {
     ShuffleZone(1, 8);
     switch (SysState.duel) { PRESET_DECK_CASES }
     SetDuelTimers(0);
-    DuelState.unk_437_0 = 0;
-    DuelState.unk_437_4 = 2;
-    DuelState.unk_0_0 = 6;
+    DuelState.setup_step = 0;
+    DuelState.setup_prompt = 2;
+    DuelState.overlay = OVERLAY_SETUP;
     return 1;
 }

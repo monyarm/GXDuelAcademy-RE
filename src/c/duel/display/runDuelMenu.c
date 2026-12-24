@@ -23,12 +23,12 @@ s32 RunDuelMenu(void) {
             if (SysState.duel_kind == DUEL_KIND_POOL) answer++;
             switch (answer) {
                 case 0:
-                    DuelState.unk_438_2 = 0;
-                    DuelState.unk_0_0 = 7;
+                    DuelState.results_step = 0;
+                    DuelState.overlay = OVERLAY_RESULTS;
                     return 1;
                 case 1:
-                    DuelState.unk_434_20 = 0;
-                    DuelState.unk_0_0 = 5;
+                    DuelState.options_step = 0;
+                    DuelState.overlay = OVERLAY_OPTIONS;
                     return 1;
                 case 2:
                     return 1;

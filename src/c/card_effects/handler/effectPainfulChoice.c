@@ -17,8 +17,8 @@ s32 EffectPainfulChoice(struct CardEffectArgs *args, u32 target) {
             case EFFECT_HANDLER_STEP_127:
                 StartEffectCardList(EFFECT_LIST_DECK, 0);
                 InitCardListScreen(0, 5, DuelState.chosen, 1);
-                DuelState.unk_1C_30 = 0;
-                DuelState.unk_0_0 = 2;
+                DuelState.list_step = 0;
+                DuelState.overlay = OVERLAY_CARD_LIST;
                 return EFFECT_HANDLER_STEP_126;
             case EFFECT_HANDLER_STEP_126:
                 for (i = 0; i <= 4; i++) EffectContext.handler_cards[i] = DuelState.chosen[i].location;

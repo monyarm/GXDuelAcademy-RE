@@ -147,7 +147,7 @@ SelectTargetOjamaKing:
     .word PromptState
     .ltorg
 .L_skip_7:
-    bl	F_08008FF8
+    bl	PickFieldPlace
     cmp	r0, #0
     beq	.L_loop
     ldr	r3, =Duelist

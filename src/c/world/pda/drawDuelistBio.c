@@ -2,7 +2,7 @@
 #include "structs/TextState.h"
 #include "game/text.h"
 #include "strings/system_string.h"
-#include "structs/PdaRecordScreen.h"
+#include "structs/PdaDuelistsScreen.h"
 
 extern const u32 table_17F322C[]; /* the character of each entry */
 extern const char *const char_bio_table[];
@@ -19,7 +19,7 @@ void DrawDuelistBio(u16 duelist) {
     TextState.large = 1;
     TextState.pixels_4bpp = 1;
     InitTextCanvasWrap(11, 13, 1, 2);
-    if ((s32)PdaRecordScreen.known >> duelist & 1) {
+    if ((s32)PdaDuelistsScreen.known >> duelist & 1) {
         TextState.large = 0;
         DrawText(4, 20, 8, char_bio_table[duelist]);
         name = REGION_JP ? LoadDuelistFullName(character) : LoadDuelistShortName(character);

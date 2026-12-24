@@ -86,10 +86,10 @@ struct TargetSelect
     u8 action_step;      /* where the action being carried out is */
     u8 unk_45;
     u16 answers[8];     /* a location, yes or no, ... by request */
-    u16 empty_cursor;   /* where PickFieldLocation found no card */
+    u16 picked_place;   /* where the cursor was; PickFieldLocation only sets it where it found no card */
     u8 picked_location; /* card-location byte PickFieldLocation put here, LOCATION_NONE for none */
     u8 command_running:1;
-    u32 command_step:8 __attribute__((packed));
+    u16 command_step:8 __attribute__((packed));
     /* what the player gives for a Special Summon from the hand */
     u8 summon_cost_step:4;
     u16 summon_cost_paid:4 __attribute__((packed)); /* how many cards so far */

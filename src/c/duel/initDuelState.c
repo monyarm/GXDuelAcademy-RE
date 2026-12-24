@@ -5,6 +5,6 @@ void InitDuelFieldDisplay(void);
 
 void InitDuelState(void) {
     FastClearMemory(&DuelState, sizeof(DuelState));
-    DuelState.unk_0_0 = 0;
+    DuelState.overlay = OVERLAY_NONE;
     InitDuelFieldDisplay();
 }

@@ -1,5 +1,5 @@
 #include "global.h"
-#include "structs/PdaRecordScreen.h"
+#include "structs/PdaDuelistsScreen.h"
 #include "structs/PdaScreen.h"
 #include "structs/SysState.h"
 
@@ -18,7 +18,7 @@ u32 ScrollDuelistBio(void) {
     PdaScreen.substep++;
     if (SysState.keys_held & KEY_A) PdaScreen.substep++;
     row = PdaScreen.substep / 48u;
-    if (row >= PdaRecordScreen.text_height >> 1 || SysState.keys_pressed & KEY_R) {
+    if (row >= PdaDuelistsScreen.text_height >> 1 || SysState.keys_pressed & KEY_R) {
         PdaScreen.substep = 0;
         REG_DISPCNT &= ~DISPCNT_WIN0 & 0xFFFF;
         SetLayerAnim(0, 4, 1);
@@ -27,11 +27,11 @@ u32 ScrollDuelistBio(void) {
         UpdateLayers();
         return 1;
     }
-    if (row - (PdaRecordScreen.unk_8 >> 1) > 6) {
+    if (row - (PdaDuelistsScreen.unk_8 >> 1) > 6) {
         ScrollMailTextDown();
         ScrollMailTextDown();
     }
-    DrawBioProgress(PdaScreen.substep / 6u, (PdaRecordScreen.text_height >> 1) * 8);
+    DrawBioProgress(PdaScreen.substep / 6u, (PdaDuelistsScreen.text_height >> 1) * 8);
     if (row > 6) row = 6;
     SetPdaRowWindow(PdaScreen.substep / 6u & 7, row);
     DrawRecordRowPattern(row);

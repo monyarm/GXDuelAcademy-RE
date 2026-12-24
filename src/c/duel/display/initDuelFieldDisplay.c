@@ -5,7 +5,7 @@
 #include "structs/DuelFieldState.h"
 #include "structs/DuelProgress.h"
 
-void F_0809A1E0(void);
+void LoadDuelField(void);
 void DrawLifePoints(u32 player, u32 number);
 
 s32 InitDuelFieldDisplay(void) {
@@ -14,7 +14,7 @@ s32 InitDuelFieldDisplay(void) {
     DuelFieldState.layout = SAVE_OPTIONS.unk_1_6;
     DuelFieldState.unk_28 = 2;
     DuelFieldState.unk_29 = 1;
-    F_0809A1E0();
+    LoadDuelField();
     DrawLifePoints(0, DuelProgress.shown_life_points[0]);
     DrawLifePoints(1, DuelProgress.shown_life_points[1]);
     return 1;

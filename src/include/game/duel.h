@@ -281,8 +281,8 @@ void QueueActionParam(u16 action, u16 param);
     DUEL_FIELD->select.phase_frames = 0
 
 /* where and how a card is put on the field: what ActionMoveCard and action 33 (a Token) take */
-#define CARD_PLACE(player, zone, face_up, defense) \
-    ((player) % 2 << 15 | ((zone) & 63) << 4 | ((face_up) & 1) << 3 | ((defense) & 1) << 2)
+#define CARD_PLACE(player, zone, index, face_up, defense) \
+    (((player) & 1) << 15 | (zone) << 10 | ((index) & 63) << 4 | ((face_up) & 1) << 3 | ((defense) & 1) << 2)
 
 /* how a monster was summoned: each sets a card flag (ActionSetSummonFlags) */
 enum SummonFlags

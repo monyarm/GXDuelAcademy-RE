@@ -3,7 +3,7 @@
 #include "structs/DuelFieldState.h"
 #include "structs/SysState.h"
 #include "game/duel.h"
-void F_0809366C(u32 mask);
+void MoveFieldCursorWithin(u32 mask);
 u32 GetCursorPlace(void);
 u32 CardAtPlace(u32 place) asm("GetCardAtPlace");
 
@@ -13,7 +13,7 @@ s32 PickFieldLocation(u32 mask) {
 
     if (DuelFieldState.unk_0_1 == 0) {
         DuelFieldState.flags |= FIELD_CURSOR_SHOWN;
-        F_0809366C(mask);
+        MoveFieldCursorWithin(mask);
         if (keys & KEY_A) {
             u16 place = GetCursorPlace();
             u8 location = CardAtPlace(place);
@@ -24,7 +24,7 @@ s32 PickFieldLocation(u32 mask) {
                 return 1;
             }
             DUEL_FIELD->select.picked_location = LOCATION_NONE;
-            DUEL_FIELD->select.empty_cursor = place;
+            DUEL_FIELD->select.picked_place = place;
         }
     }
     return 0;

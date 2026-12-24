@@ -148,7 +148,7 @@ F_08004A24:
 .L_pool_14:
     .word 0x0000022A
 .L_case_3:
-    bl	F_0800BF38
+    bl	StartDuelSetup
     ldr	r2, .L_pool_15
     ldr	r4, .L_pool_16
     add	r2, r2, r4

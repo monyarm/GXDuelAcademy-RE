@@ -20,7 +20,7 @@ void DrawFieldMarksLayout2(void) {
     if ((DuelFieldState.flags & (FIELD_CURSOR_SHOWN | FIELD_MARKS_HIDDEN)) == FIELD_CURSOR_SHOWN &&
         !DuelState.screen_running)
         shown = 1;
-    if (shown || DuelState.unk_1C_29) {
+    if (shown || DuelState.looking_at_field) {
         u32 x = GetPlacePositionLayout2(DuelFieldState.unk_28 | DuelFieldState.unk_29 << 8) & 0xFFFF;
         u32 y = GetPlacePositionLayout2(DuelFieldState.unk_28 | DuelFieldState.unk_29 << 8) >> 16;
 
@@ -37,13 +37,13 @@ void DrawFieldMarksLayout2(void) {
     } else {
         DuelFieldState.flags &= ~FIELD_CURSOR_SHOWN;
     }
-    if (!DuelState.screen_running || DuelState.unk_1C_29) F_080981B4();
+    if (!DuelState.screen_running || DuelState.looking_at_field) F_080981B4();
     if ((DUEL_FIELD->select.phase == PHASE_BATTLE && !(DuelFieldState.flags & FIELD_MARKS_HIDDEN) &&
          !DuelState.screen_running) ||
-        DuelState.unk_1C_29)
+        DuelState.looking_at_field)
         DrawAttackerMarksLayout2();
     else DuelFieldState.flags &= ~FIELD_ATTACKER_MARK_LOADED;
-    if (!DuelState.screen_running || DuelState.unk_1C_29) {
+    if (!DuelState.screen_running || DuelState.looking_at_field) {
         DrawPlacesToChooseLayout2();
         DrawNegatedMarkLayout2();
         F_08080D10();

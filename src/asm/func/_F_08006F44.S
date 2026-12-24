@@ -351,7 +351,7 @@ F_08006F44:
 .L_skip_11:
     movs	r0, #3
     movs	r1, #0
-    bl	F_0800912C
+    bl	RunFieldCommands
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1

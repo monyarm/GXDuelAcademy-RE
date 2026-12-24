@@ -53,7 +53,7 @@
     "names": ["normal", "effect", "fusion", "ritual", "spell", "trap", "token"]
   },
   "number_glyphs": {"run": {"tiles": "number_glyphs", "palettes": "number_glyphs_2"}, "dir": "ui/duel", 
-    // digits, LP and bar glyphs (loaded by _F_0809A1E0).  _F_0809A1E0 puts
+    // digits, LP and bar glyphs (loaded by LoadDuelField).  LoadDuelField puts
     // these 7 palettes in OBJ banks 0-6 for the whole duel screen; they are
     // the card-type colors (0 gray, 1 yellow, 2 orange, 3 purple, 4 blue,
     // 5 green, 6 pink) used e.g. by the field card sprites (bank = type + 1)
@@ -119,7 +119,7 @@
   // table pair ("layouts_table", "tiles_table") followed by its layouts and
   // one shared tile block; edited as <dir>/<asset>.png + <asset>/<n>.sprites
   // + .anim.  Drawn in OBJ bank card type + 1 (GetCardFrame), i.e. the
-  // number_glyphs palettes the duel screen loads (_F_0809A1E0); shown with
+  // number_glyphs palettes the duel screen loads (LoadDuelField); shown with
   // the Normal-monster one.  Group meanings not known yet.
   "a": {"run": "big_digits", "dir": "sprites/field_cards", "layouts_table": "0x12765B0", "tiles_table": "0x1276C28", "width": 16, "palettes_from": "number_glyphs/normal"},
   "b": {"run": "big_digits", "dir": "sprites/field_cards", "layouts_table": "0x12845A0", "tiles_table": "0x1287374", "width": 16, "palettes_from": "number_glyphs/normal"},
@@ -129,7 +129,7 @@
   // palette 10 (0x11D7CB4).
   "destiny_board_letters": {"run": "destiny_board_letters", "dir": "sprites", "layout": "0x11DFCD4", "tiles": ["0x11D7CD4", "0x11D9CD4"], "size": "0x2000", "width": 16, "palettes": "0x11D7CB4"},
   "destiny_board_effects": {"run": "destiny_board_letters", "dir": "sprites", "layout": "0x11E0224", "tiles": ["0x11DBCD4", "0x11DDCD4"], "size": "0x2000", "width": 16, "palettes_from": "destiny_board_letters"},
-  // Room UI frame themes (_F_0809A1E0; theme = room via _F_0809A108:,
+  // Room UI frame themes (LoadDuelField; theme = room via _F_0809A108:,
   // offices = Classroom/Principal/Crowler, outdoors = school and dorm fronts;,
   // default when a flag is set): 128-tile sheet + palette each, drawn by the,
   // maps at 0x1106368 / 0x1112A18; their pointer tables are in main.S.,

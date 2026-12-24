@@ -72,7 +72,7 @@
 #include "structs/PackOpening.h"
 #include "structs/PdaMail.h"
 #include "structs/FieldView.h"
-#include "structs/PdaRecordScreen.h"
+#include "structs/PdaDuelistsScreen.h"
 #include "structs/RelatedCards.h"
 #include "structs/SfxSlot.h"
 #include "structs/SpecialWin.h"

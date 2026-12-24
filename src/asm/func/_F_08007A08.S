@@ -45,7 +45,7 @@ F_08007A08:
     .word .L_case_21
     .word .L_case_22
 .L_case:
-    bl	F_08009E7C
+    bl	ReloadDuelField
     cmp	r0, #0
     bne	.L_skip_3
     b	.L_skip_4

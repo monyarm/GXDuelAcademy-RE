@@ -9,7 +9,7 @@ u16 GetCardListCard(u16 list, u32 entry);
 void OpenActivationSettings(u16 card, u32 settings);
 void SetCardMotion(u32);
 s32 FadeInActivationSettings(void);
-s32 F_0808CC3C(void);
+s32 RunActivationSettings(void);
 s32 CloseActivationSettings(s32 a);
 void SetListRowHBlank(u16 on, u16 kind);
 void F_080D55B8(void);
@@ -30,7 +30,7 @@ void RunOpenedCardSettings(void) {
             REG_IE &= ~2;
             REG_IME = 1;
             card = GetCardListCard(0, data->lists[0].chosen);
-            OpenActivationSettings(card, SaveData.cards[card - 1].unk_8);
+            OpenActivationSettings(card, SaveData.cards[card - 1].effect_flags);
             SetCardMotion(0);
             PackOpening.unk_17A4_8 = 1;
             PackOpening.unk_17AC = 1;
@@ -39,7 +39,7 @@ void RunOpenedCardSettings(void) {
             if (FadeInActivationSettings()) PackOpening.unk_17AC = 2;
             break;
         case 2:
-            if (F_0808CC3C()) PackOpening.unk_17AC = 3;
+            if (RunActivationSettings()) PackOpening.unk_17AC = 3;
             break;
         case 3:
             if (CloseActivationSettings(0)) {
