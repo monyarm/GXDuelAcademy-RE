@@ -37,7 +37,7 @@ s32 EffectSpiritOfThePharaoh(struct CardEffectArgs *args, u32 target) {
             FusionSummonDialogue(args->player, 18, card_number_to_id[LOCATION_CARD(args->location).card], 0);
             return 124;
         case 124:
-            RecordMonsterSet(args->player, DuelState.chosen[0].location, 1, 0);
+            RecordSpecialSummonAskPosition(args->player, DuelState.chosen[0].location, 1, 0);
             return 123;
         case 123:
             QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));

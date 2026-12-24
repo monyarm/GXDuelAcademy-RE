@@ -105,7 +105,7 @@ EffectValkyrionTheMagnaWarrior:
 .L_skip_5:
     add	r1, r5, #0
     movs	r2, #1
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     mov	r2, r8
     ldrb	r0, [r2, #0]
     add	r0, #1

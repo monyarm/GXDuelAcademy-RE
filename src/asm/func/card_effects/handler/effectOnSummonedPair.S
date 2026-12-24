@@ -207,7 +207,7 @@ EffectOnSummonedPair:
     ldrb	r1, [r1, #0]
     movs	r2, #1
     movs	r3, #0
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
 .L_skip_2:
     movs	r0, #0
 .L_skip_15:

@@ -235,7 +235,7 @@ F_08007A08:
     movs	r1, #10
     movs	r2, #0
     movs	r3, #1
-    bl	RecordMonsterSummon
+    bl	RecordSpecialSummon
     ldr	r2, =Duelist
     ldr	r3, =0x00005634
     add	r2, r2, r3

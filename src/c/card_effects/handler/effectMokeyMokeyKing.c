@@ -31,7 +31,7 @@ s32 EffectMokeyMokeyKing(struct CardEffectArgs *args, u32 target) {
             if (CountEmptyFieldSlots(args->player) == 0) return 0;
             SWITCH_LOCATIONS_IN_PILE(i, location, args->player, graveyard) {
                 case CARD_MOKEY_MOKEY:
-                    RecordMonsterSet(args->player, location, 1, 4);
+                    RecordSpecialSummonAskPosition(args->player, location, 1, 4);
                     return 126;
             }
             break;

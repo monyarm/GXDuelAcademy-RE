@@ -39,7 +39,7 @@ s32 EffectSummonerOfIllusions(struct CardEffectArgs *args) {
             FusionSummonDialogue(args->player, 18, card_number_to_id[LOCATION_CARD(args->location).card], 0);
             return 124;
         case 124:
-            RecordMonsterSet(args->player, DuelState.chosen[0].location, 1, 0);
+            RecordSpecialSummonAskPosition(args->player, DuelState.chosen[0].location, 1, 0);
             return 123;
         case 123:
             QueueLinkCardOrZone(args->player, args->location, DuelState.chosen[0].location, 4);

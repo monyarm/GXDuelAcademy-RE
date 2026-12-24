@@ -3,8 +3,13 @@
 
 enum MonsterRecordKind
 {
+    MONSTER_RECORD_NORMAL_SUMMON = 1,
     MONSTER_RECORD_FLIP_SUMMON = 2,
-    MONSTER_RECORD_SPECIAL_SUMMON = 3, /* in the first free zone (RecordMonsterSummon) */
+    MONSTER_RECORD_SPECIAL_SUMMON = 3,
+    MONSTER_RECORD_SPECIAL_SUMMON_ASK_POSITION = 4,
+    MONSTER_RECORD_SET = 5,
+    MONSTER_RECORD_TOKEN = 7,
+    MONSTER_RECORD_TOKEN_ASK_POSITION = 8,
 };
 
 /* what a monster of the duel is about to do; RunMonsterRecord shows and does it */
@@ -15,25 +20,26 @@ struct MonsterRecord
     u32 player:1;
     u32 zone:7;
     u16 zone_player:1;
-    u16 unk_4_1:8;
-    u16 face_up:1;
-    u16 defense_position:1;
-    u32 unk_4_11:21;
-    u8 unk_8_0:4;
+    u16 zone_index:8; /* of the card; for a Token the player whose field it goes to */
+    u32 face_up:1;
+    u32 defense_position:1;
+    u32 tributes:25 __attribute__((packed)); /* up to three locations, LOCATION_NONE where there is none */
     u8 unk_8_4:4;
     u8 unk_9[0x53];
     u16 flags;
     u8 active:1;
-    u8 unk_5E_1:1;
-    u8 kind:4; /* enum MonsterRecordKind */
+    u8 from_link:1; /* the other GBA carries it out */
+    enum MonsterRecordKind kind:4;
     u16 step:7;
-    u16 unk_5E_13:7 __attribute__((packed));
+    u16 finish_step:7 __attribute__((packed)); /* of FinishSummon */
     u16 unk_60_4:8;
     u32 unk_60_12:8;
     u32 unk_60_20:12;
     u8 unk_64[4];
 };
 ASSERT_SIZE(MonsterRecord, 0x68);
+
+#define NO_TRIBUTES 0xFFFFFF
 
 extern struct MonsterRecord MonsterRecord;
 

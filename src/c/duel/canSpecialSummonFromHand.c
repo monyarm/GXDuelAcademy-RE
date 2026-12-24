@@ -71,7 +71,7 @@ s32 CanSpecialSummonFromHand(s32 player, s32 location) {
             if (CountEmptyFieldSlots(player) > 0) return 1;
             return 0;
         case CARD_LAVA_GOLEM:
-            if (Duelist[player].unk_2AA5_2) return 0;
+            if (Duelist[player].normal_summon_used) return 0;
             if (CountOtherTributableMonsters(OPPONENT(player), LOCATION_NONE, 2, location) > 1) return 1;
             return 0;
         case CARD_ARCHLORD_ZERATO:

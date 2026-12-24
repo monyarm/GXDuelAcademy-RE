@@ -199,7 +199,7 @@ RunAiSummon:
     ldr	r2, =0x00FFFFFF
     movs	r0, #1
     movs	r3, #1
-    bl	RecordMonsterReposition
+    bl	RecordNormalSummon
     ldr	r0, =SysState
     movs	r3, #130
     lsl	r3, r3, #2
@@ -233,7 +233,7 @@ RunAiSummon:
     orr	r2, r0
     movs	r0, #1
     movs	r3, #1
-    bl	RecordMonsterReposition
+    bl	RecordNormalSummon
     ldr	r0, =SysState
     movs	r7, #130
     lsl	r7, r7, #2
@@ -256,7 +256,7 @@ RunAiSummon:
     orr	r2, r0
     movs	r0, #1
     movs	r3, #1
-    bl	RecordMonsterReposition
+    bl	RecordNormalSummon
     ldr	r0, =SysState
     movs	r1, #130
     lsl	r1, r1, #2
@@ -448,7 +448,7 @@ RunAiSummon:
     movs	r0, #1
     movs	r2, #1
     movs	r3, #1
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     movs	r0, #0
     bl	PayForChainEnergy
     ldr	r0, =SysState

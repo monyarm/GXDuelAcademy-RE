@@ -57,7 +57,7 @@ s32 EffectAHeroEmerges(struct CardEffectArgs *args, u32 target) {
             }
             if (can_summon) {
                 QueueShowSummonFromHand(args->player, EffectContext.handler_location);
-                RecordMonsterSet(args->player, EffectContext.handler_location, 1, 0);
+                RecordSpecialSummonAskPosition(args->player, EffectContext.handler_location, 1, 0);
                 return 125;
             }
             QueueShowCardToGraveyard(args->player, EffectContext.handler_location);

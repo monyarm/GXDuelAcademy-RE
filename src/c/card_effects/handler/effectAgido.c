@@ -41,7 +41,7 @@ s32 EffectAgido(struct CardEffectArgs *args, u32 target) {
                                  args->targets[0]);
             return 124;
         case 124:
-            RecordMonsterSet(args->player, DuelState.chosen[0].location, 1, 0);
+            RecordSpecialSummonAskPosition(args->player, DuelState.chosen[0].location, 1, 0);
             return 123;
     }
     return 0;

@@ -1,6 +1,6 @@
-.file "_F_0806CE2C.S"
+.file "finishSummon.S"
 .thumb
-F_0806CE2C:
+FinishSummon:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -258,7 +258,7 @@ F_0806CE2C:
     mov	r0, r8
     ldr	r1, [sp, #16]
     ldr	r2, [sp, #12]
-    bl	F_0806CB58
+    bl	SetSummonedCardFlags
     ldrb	r3, [r5, #0]
     lsr	r0, r3, #5
     add	r1, r6, #0

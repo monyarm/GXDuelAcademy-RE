@@ -9,7 +9,7 @@ s32 EffectGravekeepersSpy(struct CardEffectArgs *args, u32 target) {
         ConditionGraveyardHasMonster(args, target) && args->target_count == 1) {
         u8 location = args->targets[0];
         if ((LOCATION_CARD(location).zone & 0x7F) == ZONE_DECK) {
-            RecordMonsterSet(args->player, location, 1, 0);
+            RecordSpecialSummonAskPosition(args->player, location, 1, 0);
             return EFFECT_HANDLER_STEP_120;
         }
     }

@@ -154,7 +154,7 @@ RunScriptedDuelCommand:
     add	r1, r5, #0
     add	r2, r6, #0
     mov	r3, ip
-    bl	RecordMonsterReposition
+    bl	RecordNormalSummon
     b	.L_skip_15
 .L_skip_8:
     add	r0, r5, #0

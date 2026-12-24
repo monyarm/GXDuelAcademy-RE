@@ -51,7 +51,7 @@ EffectMultiply:
     add	r1, r0, #0
     movs	r2, #2
     movs	r3, #1
-    bl	F_0806CA2C
+    bl	SummonTokenInPosition
     cmp	r0, #0
     bne	.L_skip_5
     b	.L_skip

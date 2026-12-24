@@ -1,6 +1,6 @@
-.file "_F_0806EF38.S"
+.file "runNormalSummon.S"
 .thumb
-F_0806EF38:
+RunNormalSummon:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -412,7 +412,7 @@ F_0806EF38:
     add	r3, r4, #0
     add	r3, #92
     ldrh	r3, [r3, #0]
-    bl	F_0806CE2C
+    bl	FinishSummon
     cmp	r0, #0
     bne	.L_skip_19
     movs	r0, #0

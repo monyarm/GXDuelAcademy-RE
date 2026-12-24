@@ -238,7 +238,7 @@ EffectRecruitOnDestroy:
     lsr	r1, r1, #24
     movs	r2, #1
     movs	r3, #0
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     b	.L_skip_14
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -253,7 +253,7 @@ EffectRecruitOnDestroy:
     movs	r2, #0
     str	r2, [sp, #0]
     movs	r3, #1
-    bl	RecordMonsterSummon
+    bl	RecordSpecialSummon
 .L_skip_14:
     movs	r0, #124
     b	.L_skip_7

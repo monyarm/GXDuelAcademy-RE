@@ -8,11 +8,12 @@
    whose exact rule is not pinned yet keep CARD_FLAG_UNK_<id> plus their evidence. */
 enum CardFlag
 {
-    CARD_FLAG_SPECIAL_SUMMON_BIT_0 =
-        1, /* ActionSetSpecialSummonFlags: action-71 special-summon param bit 0 */
-    CARD_FLAG_SPECIAL_SUMMON_BIT_1 = 2, /* action-71 param bit 1 */
-    CARD_FLAG_SPECIAL_SUMMON_BIT_2 = 3, /* action-71 param bit 2 */
-    CARD_FLAG_UNK_4 = 4,                /* tested by CountEffectCandidates; cleared by F_0800E38C */
+    /* ActionSetSummonFlags sets this one and flags 2, 3, 15 and 16. It is kept until the card returns to the hand:
+       a monster that must be summoned its own way can only be revived with it */
+    CARD_FLAG_PROPERLY_SUMMONED = 1,
+    CARD_FLAG_NORMAL_SUMMONED = 2,
+    CARD_FLAG_SPECIAL_SUMMONED = 3,
+    CARD_FLAG_UNK_4 = 4, /* tested by CountEffectCandidates; cleared by F_0800E38C */
     CARD_FLAG_UNK_5 = 5, /* turn marker: cleared in ActionBeginTurn/ActionFinishTurn/F_0800F26C */
     CARD_FLAG_UNK_6 = 6, /* turn marker: cleared in ActionBeginTurn/ActionFinishTurn/F_0800F26C */
     CARD_FLAG_SUMMONED_THIS_TURN = 8, /* set by action 33/71 placement, cleared at turn start */
@@ -25,8 +26,8 @@ enum CardFlag
         12,                /* set by MarkMonsterCannotAttack/F_0801CE1C, cleared by allow-attack cleanup */
     CARD_FLAG_UNK_13 = 13, /* attack-rule predicate CanMonsterAttack; cleared by MarkMonsterCanAttack */
     CARD_FLAG_ONCE_PER_TURN_EFFECT = 14, /* still to be used this turn (ResetOncePerTurnFlags) */
-    CARD_FLAG_SPECIAL_SUMMON_BIT_3 = 15, /* action-71 special-summon param bit 3 */
-    CARD_FLAG_SPECIAL_SUMMON_BIT_4 = 16, /* action-71 special-summon param bit 4 */
+    CARD_FLAG_REVIVED_BY_MONSTER_REBORN = 15,
+    CARD_FLAG_SUMMONED_FROM_GRAVEYARD = 16,
     /* the same for flipping itself face-down, a Union Monster's equipping, and a second effect
        (Black Luster Soldier - Envoy of the Beginning, Element Dragon) */
     CARD_FLAG_ONCE_PER_TURN_EFFECT_2 = 19,

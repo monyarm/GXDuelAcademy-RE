@@ -46,7 +46,7 @@ EffectOjamaTrio:
     sub	r1, r1, r2
     movs	r2, #11
     movs	r3, #1
-    bl	F_0806CA2C
+    bl	SummonTokenInPosition
     cmp	r0, #0
     bne	.L_skip_5
     b	.L_skip

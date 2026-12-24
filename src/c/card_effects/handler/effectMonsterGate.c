@@ -63,7 +63,7 @@ s32 EffectMonsterGate(struct CardEffectArgs *args) {
                 return 0;
             }
             ProcessCardActions();
-            RecordMonsterSet(args->player, args->targets[0], 1, 0);
+            RecordSpecialSummonAskPosition(args->player, args->targets[0], 1, 0);
             return 10;
     }
     return 0;

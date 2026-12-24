@@ -27,7 +27,7 @@ s32 EffectARivalAppears(struct CardEffectArgs *args, u32 target) {
                                      args->targets[0]);
                 return EFFECT_HANDLER_STEP_126;
             case EFFECT_HANDLER_STEP_126:
-                RecordMonsterSet(args->player, DuelState.chosen[0].location, 1, 0);
+                RecordSpecialSummonAskPosition(args->player, DuelState.chosen[0].location, 1, 0);
                 return EFFECT_HANDLER_STEP_10;
         }
     }

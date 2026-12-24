@@ -134,7 +134,7 @@ F_08078E44:
     movs	r5, #32
     b	.L_skip_7
 .L_skip_9:
-    ldr	r0, =Duelist_unk_2AA5_2
+    ldr	r0, =Duelist_normal_summon_used
     add	r1, r4, r0
     add	r0, r2, #0
     ldrb	r1, [r1, #0]
@@ -143,7 +143,7 @@ F_08078E44:
     bne	.L_skip_16
     movs	r0, #0
     add	r1, r6, #0
-    bl	F_0806E7A8
+    bl	GetNormalSummonWays
     lsl	r0, r0, #16
     lsr	r1, r0, #16
     movs	r0, #6
@@ -213,7 +213,7 @@ F_08078E44:
     orr	r0, r1
     cmp	r0, #1
     bne	.L_skip_21
-    ldr	r0, =Duelist_unk_2AA5_2
+    ldr	r0, =Duelist_normal_summon_used
     add	r1, r4, r0
     movs	r0, #4
     ldrb	r1, [r1, #0]
@@ -299,7 +299,7 @@ F_08078E44:
     cmp	r0, #0
     ble	.L_skip_28
     ldr	r1, =Duelist
-    ldr	r2, =Duelist_unk_2AA5_2
+    ldr	r2, =Duelist_normal_summon_used
     add	r1, r1, r2
     movs	r0, #4
     ldrb	r1, [r1, #0]

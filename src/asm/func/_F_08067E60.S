@@ -1381,7 +1381,7 @@ F_08067E60:
     add	r0, r7, #0
     add	r1, r7, #0
     movs	r2, #9
-    bl	SummonToken
+    bl	SummonTokenAskPosition
 .L_skip_78:
     ldr	r6, =BattleState
     lsl	r0, r7, #1
@@ -1461,7 +1461,7 @@ F_08067E60:
     add	r0, r7, #0
     add	r1, r7, #0
     movs	r2, #9
-    bl	SummonToken
+    bl	SummonTokenAskPosition
 .L_skip_79:
     bl	ProcessCardActions
     ldr	r1, =BattleState

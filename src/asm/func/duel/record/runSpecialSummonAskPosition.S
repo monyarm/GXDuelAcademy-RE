@@ -1,6 +1,6 @@
-.file "_F_08071180.S"
+.file "runSpecialSummonAskPosition.S"
 .thumb
-F_08071180:
+RunSpecialSummonAskPosition:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
@@ -386,7 +386,7 @@ F_08071180:
     add	r3, r4, #0
     add	r3, #92
     ldrh	r3, [r3, #0]
-    bl	F_0806CE2C
+    bl	FinishSummon
     cmp	r0, #0
     bne	.L_skip_20
     movs	r0, #0

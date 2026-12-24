@@ -12,7 +12,8 @@ s32 EffectScapegoat(struct CardEffectArgs *args, u32 target) {
                 EffectContext.handler_counter = 4;
                 EffectContext.handler_step--;
             case EFFECT_HANDLER_STEP_127:
-                if (EffectContext.handler_counter && F_0806CA2C(args->player, args->player, 3, 1)) goto next;
+                if (EffectContext.handler_counter && SummonTokenInPosition(args->player, args->player, 3, 1))
+                    goto next;
                 return EFFECT_HANDLER_STEP_10;
             case EFFECT_HANDLER_STEP_126:
                 if (EffectContext.handler_counter) return EFFECT_HANDLER_STEP_127;

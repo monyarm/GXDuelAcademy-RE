@@ -24,7 +24,7 @@ s32 ConditionCut5099(struct CardEffectArgs *args) {
             }
         }
     }
-    if (Duelist[args->player].unk_2AA5_2) return 0;
+    if (Duelist[args->player].normal_summon_used) return 0;
     for (i = 0; i < (s32)Duelist[args->player].hand_count; i++) {
         u32 location = Duelist[args->player].hand[i];
         u32 race = LOCATION_U8_CARD(location).race;

@@ -285,7 +285,7 @@ F_08006F44:
     and	r3, r1
     movs	r0, #127
     and	r3, r0
-    ldr	r2, =Duelist_unk_2AA5_2
+    ldr	r2, =Duelist_normal_summon_used
     add	r5, r4, r2
     sub	r0, #132
     ldrb	r7, [r5, #0]

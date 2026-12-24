@@ -301,7 +301,7 @@ EffectSummonCopies:
     str	r7, [sp, #0]
     movs	r2, #0
     movs	r3, #1
-    bl	RecordMonsterSummon
+    bl	RecordSpecialSummon
     b	.L_skip_13
 .L_skip_25:
     movs	r0, #0
@@ -313,7 +313,7 @@ EffectSummonCopies:
     str	r7, [sp, #0]
     movs	r2, #1
     movs	r3, #0
-    bl	RecordMonsterSummon
+    bl	RecordSpecialSummon
     b	.L_skip_13
 .L_skip_28:
     movs	r0, #0
@@ -325,7 +325,7 @@ EffectSummonCopies:
     str	r7, [sp, #0]
     movs	r2, #1
     movs	r3, #0
-    bl	RecordMonsterSummon
+    bl	RecordSpecialSummon
     movs	r0, #10
     b	.L_skip_24
 .L_skip_29:
@@ -338,7 +338,7 @@ EffectSummonCopies:
     add	r0, r4, #0
     movs	r2, #1
     movs	r3, #0
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     movs	r0, #10
     b	.L_skip_24
 .L_skip_13:

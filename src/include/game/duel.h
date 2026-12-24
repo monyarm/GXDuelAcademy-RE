@@ -214,7 +214,7 @@ enum Action
     ACTION_ADD_SPELL_COUNTER = 68, /* up to the card's own limit */
     ACTION_REMOVE_SPELL_COUNTERS = 69,
     ACTION_CLEAR_SPELL_COUNTERS = 70,
-    ACTION_SET_SPECIAL_SUMMON_FLAGS = 71, /* parameters: the card, a bit per CARD_FLAG_SPECIAL_SUMMON_BIT_* */
+    ACTION_SET_SUMMON_FLAGS = 71, /* parameters: the card, enum SummonFlags */
     /* links between cards (DuelCard.link_target, linked_by); parameters: card, linked card, kind */
     ACTION_LINK_EQUIP = 72, /* kind 1 */
     ACTION_LINK_CARD = 74,
@@ -279,6 +279,34 @@ void QueueActionParam(u16 action, u16 param);
     DuelProgress.phase_step = DUEL_STEP_FINISH_DUEL; \
     DUEL_FIELD->select.phase_state = 0;              \
     DUEL_FIELD->select.phase_frames = 0
+
+/* how a monster was summoned: each sets a card flag (ActionSetSummonFlags) */
+enum SummonFlags
+{
+    SUMMON_PROPER = MASK_BIT(0),
+    SUMMON_NORMAL = MASK_BIT(1),
+    SUMMON_SPECIAL = MASK_BIT(2),
+    SUMMON_BY_MONSTER_REBORN = MASK_BIT(3),
+    SUMMON_FROM_GRAVEYARD = MASK_BIT(4),
+    /* only for RecordSpecialSummon: a monster that cannot be summoned face-down is not turned face-up */
+    SUMMON_KEEP_FACE_DOWN = MASK_BIT(5),
+};
+
+/* Duelist.summon_limits: what the player may not do */
+enum SummonLimits
+{
+    SUMMON_LIMIT_NORMAL = MASK_BIT(0),
+    SUMMON_LIMIT_FLIP = MASK_BIT(1),
+    SUMMON_LIMIT_SPECIAL = MASK_BIT(2),
+};
+
+/* how a monster in the hand may be Normal Summoned (GetNormalSummonWays) */
+enum NormalSummonWays
+{
+    NORMAL_SUMMON_ALLOWED = 1, /* by the card itself */
+    NORMAL_SUMMON_NOW = 2,
+    NORMAL_SUMMON_WITH_TRIBUTE = 4,
+};
 
 /* what StartEffectCardList fills the card list with before */
 enum EffectListSource

@@ -325,7 +325,7 @@ F_0806FA30:
     movs	r0, #0
     movs	r2, #1
     movs	r3, #1
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
 .L_skip_18:
     ldrb	r2, [r5, #0]
     lsl	r1, r2, #27

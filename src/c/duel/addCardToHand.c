@@ -18,7 +18,7 @@ void AddCardToHand(s32 player, u8 location) {
     Duelist[player].hand[Duelist[player].hand_count] = location;
     Duelist[player].hand_count = (u16)(Duelist[player].hand_count + 1);
     ResetCardStats(location);
-    ClearCardFlag(owner, slot, CARD_FLAG_SPECIAL_SUMMON_BIT_0);
+    ClearCardFlag(owner, slot, CARD_FLAG_PROPERLY_SUMMONED);
     if (card_number_to_id[Duelist[owner].cards[slot].card] == CARD_HOMUNCULUS_THE_ALCHEMIC_BEING)
         Duelist[owner].cards[slot].effect_value =
             CARD_STATS_ATTRIBUTE(card_stats[Duelist[owner].cards[slot].card]);

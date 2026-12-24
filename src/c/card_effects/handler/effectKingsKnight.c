@@ -34,7 +34,7 @@ s32 EffectKingsKnight(struct CardEffectArgs *args, u32 target) {
         case 126:
             SWITCH_LOCATIONS_IN_PILE(i, location, args->player, deck) {
                 case CARD_JACKS_KNIGHT:
-                    RecordMonsterSet(args->player, location, 1, 0);
+                    RecordSpecialSummonAskPosition(args->player, location, 1, 0);
                     return 10;
             }
             return 0;

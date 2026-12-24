@@ -31,7 +31,7 @@ s32 EffectSpellCounterTribute(struct CardEffectArgs *args) {
             QueueActionParam(ACTION_SHOW_CARD, DuelState.chosen[0].location);
             return 125;
         case 125:
-            RecordMonsterSet(args->player, DuelState.chosen[0].location, 1, 0);
+            RecordSpecialSummonAskPosition(args->player, DuelState.chosen[0].location, 1, 0);
             if (LOCATION_SLOT(LOCATION_CARD(DuelState.chosen[0].location).zone) == ZONE_DECK)
                 QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));
             return 100;

@@ -1175,7 +1175,7 @@ DispatchDuelCommands:
     add	r1, r6, #2
     movs	r2, #104
     bl	LoadDataInWordChuncks
-    bl	F_0806C28C
+    bl	SwapMonsterRecordPlayers
     movs	r4, #211
     lsl	r4, r4, #2
     add	r1, r6, r4

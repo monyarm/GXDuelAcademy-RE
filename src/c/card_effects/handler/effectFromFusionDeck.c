@@ -43,7 +43,7 @@ s32 EffectFromFusionDeck(struct CardEffectArgs *args) {
         case 126:
             switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
                 case CARD_CYBER_STEIN:
-                    RecordMonsterSummon(args->player, DuelState.chosen[0].location, 0, 1, 0);
+                    RecordSpecialSummon(args->player, DuelState.chosen[0].location, 0, 1, 0);
                     return 100;
                 case CARD_GALE_DOGRA:
                     CleanupCardActions();

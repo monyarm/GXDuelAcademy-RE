@@ -73,7 +73,7 @@ EffectTheCreatorIncarnate:
     add	r1, r2, #0
     movs	r2, #1
     movs	r3, #4
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     movs	r0, #10
     b	.L_return
     .ltorg

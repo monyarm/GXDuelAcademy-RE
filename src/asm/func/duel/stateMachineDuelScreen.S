@@ -117,7 +117,7 @@ StateMachineDuelScreen:
     movs	r0, #1
     movs	r1, #131
     movs	r3, #1
-    bl	RecordMonsterReposition
+    bl	RecordNormalSummon
     ldr	r2, =Duelist
     ldr	r0, =0x00005634
     add	r2, r2, r0
@@ -202,7 +202,7 @@ StateMachineDuelScreen:
     and	r3, r1
     movs	r0, #127
     and	r3, r0
-    ldr	r2, =Duelist_unk_2AA5_2
+    ldr	r2, =Duelist_normal_summon_used
     add	r5, r4, r2
     sub	r0, #132
     ldrb	r1, [r5, #0]

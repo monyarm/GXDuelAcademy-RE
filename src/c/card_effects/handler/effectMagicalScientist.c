@@ -29,7 +29,7 @@ s32 EffectMagicalScientist(struct CardEffectArgs *args, u32 target) {
             FusionSummonDialogue(args->player, 18, card_number_to_id[LOCATION_CARD(args->location).card], 0);
             return 126;
         case 126:
-            RecordMonsterSummon(args->player, DuelState.chosen[0].location, 0, 1, 0);
+            RecordSpecialSummon(args->player, DuelState.chosen[0].location, 0, 1, 0);
             QueueLinkCardOrZone(args->player, args->location, DuelState.chosen[0].location, 4);
             return 125;
     }

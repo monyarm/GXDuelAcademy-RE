@@ -26,7 +26,7 @@ s32 EffectTranscendentWings(struct CardEffectArgs *args) {
             FusionSummonDialogue(args->player, 18, card_number_to_id[LOCATION_CARD(args->location).card], 0);
             return 126;
         case 126:
-            RecordMonsterSet(args->player, DuelState.chosen[0].location, 1, 0);
+            RecordSpecialSummonAskPosition(args->player, DuelState.chosen[0].location, 1, 0);
             return 125;
         case 125:
             QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));

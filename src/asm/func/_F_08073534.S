@@ -6,7 +6,7 @@ F_08073534:
     mov	r6, r8
     push	{r6, r7}
     ldr	r4, =Duelist
-    ldr	r0, =DUELIST_SIZE + Duelist_unk_2AA5_2
+    ldr	r0, =DUELIST_SIZE + Duelist_normal_summon_used
     add	r1, r4, r0
     movs	r0, #4
     ldrb	r1, [r1, #0]
@@ -234,7 +234,7 @@ F_08073534:
 .L_skip_13:
     movs	r3, #0
 .L_skip_12:
-    bl	RecordMonsterReposition
+    bl	RecordNormalSummon
     movs	r0, #1
     b	.L_return
     .hword 0x0000

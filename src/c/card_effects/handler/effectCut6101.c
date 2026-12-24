@@ -11,7 +11,7 @@ s32 EffectCut6101(struct CardEffectArgs *args, u32 target) {
                     switch (LOCATION_CARD(args->targets[0]).zone & 0x7F) {
                         case ZONE_DECK:
                         case ZONE_HAND:
-                            RecordMonsterSet(args->player, args->targets[0], 1, 0);
+                            RecordSpecialSummonAskPosition(args->player, args->targets[0], 1, 0);
                             return EFFECT_HANDLER_STEP_127;
                     }
                 }

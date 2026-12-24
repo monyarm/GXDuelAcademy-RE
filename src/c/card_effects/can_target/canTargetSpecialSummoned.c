@@ -8,7 +8,7 @@ s32 CanTargetSpecialSummoned(struct CardEffectArgs *args, u16 target) {
     if (target == LOCATION_NONE) return 0;
     if (LOCATION_SLOT(LOCATION_CARD(target).zone) != ZONE_MONSTER) return 0;
     if (IS_TOKEN_SLOT(LOCATION_SLOT(target))) return 1;
-    if (!(u16)TestCardFlag(LOCATION_PLAYER(target), LOCATION_SLOT(target), CARD_FLAG_SPECIAL_SUMMON_BIT_2))
+    if (!(u16)TestCardFlag(LOCATION_PLAYER(target), LOCATION_SLOT(target), CARD_FLAG_SPECIAL_SUMMONED))
         return 0;
     return 1;
 }

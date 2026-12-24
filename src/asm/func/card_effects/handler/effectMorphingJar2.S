@@ -415,7 +415,7 @@ EffectMorphingJar2:
     add	r1, r5, #0
     movs	r2, #1
     movs	r3, #0
-    bl	RecordMonsterSummon
+    bl	RecordSpecialSummon
     movs	r0, #124
     b	.L_skip_8
 .L_skip_2:

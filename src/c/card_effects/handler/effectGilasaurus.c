@@ -24,7 +24,7 @@ s32 EffectGilasaurus(struct CardEffectArgs *args) {
                 }
                 break;
             case EFFECT_HANDLER_STEP_126:
-                RecordMonsterSet(OPPONENT(args->player), DUEL_FIELD->select.answers[0], 1, 4);
+                RecordSpecialSummonAskPosition(OPPONENT(args->player), DUEL_FIELD->select.answers[0], 1, 4);
                 return EFFECT_HANDLER_STEP_125;
         }
     }

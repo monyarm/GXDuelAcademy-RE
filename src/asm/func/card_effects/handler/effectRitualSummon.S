@@ -371,7 +371,7 @@ EffectRitualSummon:
     ldrb	r1, [r1, #0]
     movs	r2, #1
     movs	r3, #5
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     movs	r0, #98
     b	.L_skip_5
     .ltorg

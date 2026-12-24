@@ -190,7 +190,7 @@ F_08074C20:
     beq	.L_skip_17
     mov	r0, r8
     add	r1, r4, #0
-    bl	F_0806E7A8
+    bl	GetNormalSummonWays
     movs	r1, #6
     and	r1, r0
     cmp	r1, #0

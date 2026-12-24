@@ -38,7 +38,7 @@ s32 EffectPaladinOfWhiteDragon(struct CardEffectArgs *args, u32 target) {
             FusionSummonDialogue(args->player, 18, CARD_PALADIN_OF_WHITE_DRAGON, 0);
             return 125;
         case 125:
-            RecordMonsterSet(args->player, DuelState.chosen[0].location, 1, 0);
+            RecordSpecialSummonAskPosition(args->player, DuelState.chosen[0].location, 1, 0);
             if (LOCATION_SLOT(LOCATION_CARD(DuelState.chosen[0].location).zone) == ZONE_DECK) return 120;
             return 124;
         case 124:

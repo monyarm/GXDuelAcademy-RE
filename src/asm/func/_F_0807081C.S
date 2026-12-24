@@ -455,7 +455,7 @@ F_0807081C:
     movs	r0, #0
     movs	r2, #1
     movs	r3, #1
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     lsl	r2, r4, #11
     ldr	r0, [r5, #4]
     ldr	r1, .L_pool_43

@@ -14,12 +14,12 @@ s32 EffectTrapMonster(struct CardEffectArgs *args, u32 target) {
             if (LOCATION_SLOT(LOCATION_CARD(args->location).zone) != ZONE_SPELL_TRAP) return 0;
             switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
                 case CARD_EMBODIMENT_OF_APOPHIS:
-                    RecordMonsterSet(args->player, args->location, 1, 4);
+                    RecordSpecialSummonAskPosition(args->player, args->location, 1, 4);
                     return EFFECT_HANDLER_STEP_10;
                 case CARD_METAL_REFLECT_SLIME:
                 case CARD_ORD_5935:
                 case CARD_RED_GADGET_STRONGHOLD:
-                    RecordMonsterSummon(args->player, args->location, 1, 1, 4);
+                    RecordSpecialSummon(args->player, args->location, 1, 1, 4);
                     return EFFECT_HANDLER_STEP_10;
             }
         case 5:

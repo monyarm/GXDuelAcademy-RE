@@ -21,7 +21,7 @@ s32 EffectElegantEgotist(struct CardEffectArgs *args) {
                     return 0;
             }
             if (card_number_to_id[LOCATION_CARD(target).card] == CARD_HARPIE_LADY_SISTERS) flags |= 1;
-            RecordMonsterSet(args->player, target, 1, flags);
+            RecordSpecialSummonAskPosition(args->player, target, 1, flags);
         }
         return EFFECT_HANDLER_STEP_127;
     }

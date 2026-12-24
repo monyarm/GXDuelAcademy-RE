@@ -18,7 +18,7 @@ s32 EffectCathedralOfNobles(struct CardEffectArgs *args) {
                                          card_number_to_id[LOCATION_CARD(args->location).card], 0);
                     return EFFECT_HANDLER_STEP_126;
                 case EFFECT_HANDLER_STEP_126:
-                    RecordMonsterSet(args->player, DuelState.chosen[0].location, 1, 0);
+                    RecordSpecialSummonAskPosition(args->player, DuelState.chosen[0].location, 1, 0);
                     return EFFECT_HANDLER_STEP_125;
                 case EFFECT_HANDLER_STEP_125:
                     QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));

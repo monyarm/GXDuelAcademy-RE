@@ -379,7 +379,7 @@ EffectFusionFromGraveyard:
     ldrb	r1, [r7, #0]
     movs	r2, #1
     movs	r3, #1
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     ldr	r4, =card_number_to_id
     ldr	r3, =Duelist
     ldrb	r2, [r7, #0]

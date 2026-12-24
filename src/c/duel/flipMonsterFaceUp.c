@@ -3,9 +3,10 @@
 #include "game/action.h"
 #include "game/card.h"
 #include "game/duel.h"
+#include "structs/CardEffectArgs.h"
 #include "structs/MonsterRecord.h"
 
-s32 F_0806CE2C(u32 player, u32 location, u32 a2, u32 a3);
+s32 FinishSummon(u32 player, u32 location, u32 a2, u32 a3);
 s32 CanActivateOutsideChain(u32 player, u32 location);
 void TriggerCardEffectEventAtLocation(u32, u32);
 s32 CountCardInZones(u16 card, s32 exclude, u32 players, u32 zones, s32 states, s32 flags);
@@ -20,17 +21,17 @@ s32 FlipMonsterFaceUp(void) {
             MonsterRecord.step++;
             break;
         case 1:
-            if (F_0806CE2C(MonsterRecord.player, MonsterRecord.location, MonsterRecord.kind,
-                           MonsterRecord.flags)) {
-                MonsterRecord.unk_5E_13 = 0;
+            if (FinishSummon(MonsterRecord.player, MonsterRecord.location, MonsterRecord.kind,
+                             MonsterRecord.flags)) {
+                MonsterRecord.finish_step = 0;
                 if (IsFlipEffectMonster(MonsterRecord.card) &&
                     CanActivateOutsideChain(MonsterRecord.player, MonsterRecord.location) &&
                     CountCardInZones(CARD_ROYAL_COMMAND, LOCATION_NONE, PLAYER_MASK_BOTH,
                                      ZONE_MASK_SPELL_TRAP, 270, 1) == 0) {
-                    u32 side = (MonsterRecord.player & 1) << 31;
-                    u32 event = 0xE600000 | MonsterRecord.location;
-
-                    TriggerCardEffectEventAtLocation(side | event, MonsterRecord.location);
+                    TriggerCardEffectEventAtLocation(EFFECT_TRIGGER(MonsterRecord.player & 1,
+                                                                    CARD_EFFECT_EVENT_FLIP_SUMMONED, 3,
+                                                                    MonsterRecord.location),
+                                                     MonsterRecord.location);
                 }
                 MonsterRecord.step++;
             }

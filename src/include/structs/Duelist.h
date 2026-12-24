@@ -56,7 +56,7 @@ struct Duelist
        the turn's start (ActionBeginTurn): 7 for Scapegoat and Stray Lambs, 5 for Non Aggression Area */
     u16 summon_limits:3;
     u16 next_summon_limits:3 __attribute__((packed));
-    u8 unk_2AA5_2:1;
+    u8 normal_summon_used:1;
     u8 has_normal_summoned:1;
     u8 has_special_summoned:1;
     u8 end_battle_phase:1; /* the phase machine then asks to */

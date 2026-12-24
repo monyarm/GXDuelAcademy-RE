@@ -709,7 +709,7 @@ F_08078688:
     movs	r0, #0
     movs	r2, #1
     movs	r3, #1
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     ldr	r0, =0x00005669
     add	r1, r6, r0
     movs	r0, #2

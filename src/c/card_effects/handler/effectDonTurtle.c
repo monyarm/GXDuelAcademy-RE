@@ -44,7 +44,7 @@ s32 EffectDonTurtle(struct CardEffectArgs *args, u32 target) {
             return 10;
         case 126:
             if (PromptState.answer == 0) return 0;
-            RecordMonsterSet(args->player, EffectContext.handler_location, 1, 0);
+            RecordSpecialSummonAskPosition(args->player, EffectContext.handler_location, 1, 0);
             EffectContext.handler_counter++;
             return 127;
     }

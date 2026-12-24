@@ -3,7 +3,7 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/EffectContext.h"
 
-s32 SummonToken(u32 player, u32 owner, u32 token);
+s32 SummonTokenAskPosition(u32 player, u32 owner, u32 token);
 s32 EffectCobraJar(struct CardEffectArgs *args, u32 target) {
     if (!args->negated) {
         switch (EffectContext.handler_step) {
@@ -14,7 +14,7 @@ s32 EffectCobraJar(struct CardEffectArgs *args, u32 target) {
                 EffectContext.handler_step--;
             case EFFECT_HANDLER_STEP_127:
                 if (EffectContext.handler_counter == 0) break;
-                if (SummonToken(args->player, args->player, 7)) goto next;
+                if (SummonTokenAskPosition(args->player, args->player, 7)) goto next;
                 break;
             case EFFECT_HANDLER_STEP_126:
                 if (EffectContext.handler_counter) return EFFECT_HANDLER_STEP_127;

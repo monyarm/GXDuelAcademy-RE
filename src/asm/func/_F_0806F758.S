@@ -248,7 +248,7 @@ F_0806F758:
     movs	r0, #0
     movs	r2, #1
     movs	r3, #1
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     ldr	r3, =MonsterRecord
     ldr	r5, =Duelist
     ldr	r6, =0x0000566C
@@ -258,7 +258,7 @@ F_0806F758:
     orr	r2, r0
     lsl	r4, r2, #11
     ldr	r0, [r3, #4]
-    ldr	r1, =~MonsterRecord_unk_4_11_MASK
+    ldr	r1, =0x7FF @ all but MonsterRecord.tributes
     and	r0, r1
     orr	r0, r4
     str	r0, [r3, #4]

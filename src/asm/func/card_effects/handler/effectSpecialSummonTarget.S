@@ -252,7 +252,7 @@ EffectSpecialSummonTarget:
     add	r1, r5, #0
     movs	r2, #1
     movs	r3, #0
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     ldr	r6, =Duelist
     movs	r3, #127
     add	r0, r5, #0
@@ -285,7 +285,7 @@ EffectSpecialSummonTarget:
     add	r1, r5, #0
     movs	r2, #1
     movs	r3, #0
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     add	r1, r5, #0
     mov	r2, r8
     and	r1, r2
@@ -360,7 +360,7 @@ EffectSpecialSummonTarget:
     movs	r2, #1
     movs	r3, #0
 .L_skip_32:
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
 .L_skip_18:
     movs	r0, #10
     b	.L_skip_35

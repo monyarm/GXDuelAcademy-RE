@@ -268,7 +268,7 @@ F_08073C64:
 .L_skip_11:
     movs	r0, #1
     add	r1, r6, #0
-    bl	F_0806E7A8
+    bl	GetNormalSummonWays
     movs	r1, #6
     and	r1, r0
     cmp	r1, #0
@@ -303,7 +303,7 @@ F_08073C64:
     movs	r0, #1
     add	r1, r6, #0
     movs	r3, #1
-    bl	RecordMonsterReposition
+    bl	RecordNormalSummon
     ldr	r1, =AiState
     strb	r6, [r1, #4]
     movs	r0, #5
@@ -345,7 +345,7 @@ F_08073C64:
     movs	r0, #1
     add	r1, r6, #0
     movs	r3, #1
-    bl	RecordMonsterReposition
+    bl	RecordNormalSummon
     ldr	r1, =AiState
     strb	r6, [r1, #4]
     movs	r0, #5
@@ -527,7 +527,7 @@ F_08073C64:
     movs	r0, #1
     add	r1, r6, #0
     movs	r3, #1
-    bl	RecordMonsterReposition
+    bl	RecordNormalSummon
     ldr	r1, =AiState
     strb	r6, [r1, #4]
     movs	r0, #5

@@ -256,7 +256,7 @@ EffectCyberJar:
     ldrb	r1, [r1, #0]
     movs	r2, #0
     movs	r3, #0
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
 .L_skip_10:
     movs	r0, #126
     b	.L_return

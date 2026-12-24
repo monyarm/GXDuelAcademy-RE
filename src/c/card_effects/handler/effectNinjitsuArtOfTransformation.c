@@ -24,7 +24,7 @@ s32 EffectNinjitsuArtOfTransformation(struct CardEffectArgs *args, u32 target) {
                                      args->targets[0]);
                 return EFFECT_HANDLER_STEP_126;
             case EFFECT_HANDLER_STEP_126:
-                RecordMonsterSet(args->player, DuelState.chosen[0].location, 1, 0);
+                RecordSpecialSummonAskPosition(args->player, DuelState.chosen[0].location, 1, 0);
                 return EFFECT_HANDLER_STEP_125;
             case EFFECT_HANDLER_STEP_125:
                 QueueActionParams3(PLAYER_ACTION(args->player, ACTION_LINK_CARD), args->location,

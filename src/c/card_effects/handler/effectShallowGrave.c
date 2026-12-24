@@ -9,7 +9,7 @@
 
 s32 CountEmptyFieldSlots(u32 player);
 void SetTargetSelectRequest(u32 player, u32 request, u32 card, u32 source);
-void RecordMonsterSummon(u32 player, u32 location, u32 a2, u32 a3, u32 a4);
+void RecordSpecialSummon(u32 player, u32 location, u32 a2, u32 a3, u32 a4);
 
 /* each player, the turn player first, puts a monster from their own Graveyard on the field: face-down for The Shallow
    Grave, face-up for the cut card */
@@ -42,10 +42,11 @@ s32 EffectShallowGrave(struct CardEffectArgs *args) {
         case 125:
             switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
                 case CARD_ORD_4923:
-                    RecordMonsterSet(EffectContext.handler_counter, DUEL_FIELD->select.answers[0], 0, 16);
+                    RecordSpecialSummonAskPosition(EffectContext.handler_counter,
+                                                   DUEL_FIELD->select.answers[0], 0, 16);
                     break;
                 case CARD_THE_SHALLOW_GRAVE:
-                    RecordMonsterSummon(EffectContext.handler_counter, DUEL_FIELD->select.answers[0], 1, 0,
+                    RecordSpecialSummon(EffectContext.handler_counter, DUEL_FIELD->select.answers[0], 1, 0,
                                         48);
                     break;
             }

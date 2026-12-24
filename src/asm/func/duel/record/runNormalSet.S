@@ -1,6 +1,6 @@
-.file "_F_0806F530.S"
+.file "runNormalSet.S"
 .thumb
-F_0806F530:
+RunNormalSet:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r9
     mov	r6, r8
@@ -147,7 +147,7 @@ F_0806F530:
     add	r0, #92
     ldrh	r3, [r0, #0]
     mov	r0, r9
-    bl	F_0806CE2C
+    bl	FinishSummon
     cmp	r0, #0
     bne	.L_skip_15
     movs	r0, #0

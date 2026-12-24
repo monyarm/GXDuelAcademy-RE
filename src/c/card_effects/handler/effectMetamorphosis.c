@@ -14,7 +14,7 @@ s32 EffectMetamorphosis(struct CardEffectArgs *args, u32 target) {
                     return EFFECT_HANDLER_STEP_127;
                 break;
             case EFFECT_HANDLER_STEP_127:
-                RecordMonsterSet(args->player, location, 1, 0);
+                RecordSpecialSummonAskPosition(args->player, location, 1, 0);
                 return EFFECT_HANDLER_STEP_120;
         }
     }

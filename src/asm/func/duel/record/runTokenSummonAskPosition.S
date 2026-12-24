@@ -1,6 +1,6 @@
-.file "_F_08071518.S"
+.file "runTokenSummonAskPosition.S"
 .thumb
-F_08071518:
+RunTokenSummonAskPosition:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9

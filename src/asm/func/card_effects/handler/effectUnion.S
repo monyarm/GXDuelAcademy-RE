@@ -296,7 +296,7 @@ EffectUnion:
     str	r2, [sp, #0]
     movs	r2, #0
     movs	r3, #1
-    bl	RecordMonsterSummon
+    bl	RecordSpecialSummon
     movs	r0, #126
     b	.L_skip_13
 .L_skip_22:

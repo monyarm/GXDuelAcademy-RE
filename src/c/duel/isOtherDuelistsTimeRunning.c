@@ -7,7 +7,7 @@
 /* the time of the one whose turn it is not */
 s32 IsOtherDuelistsTimeRunning(void) {
     if (MonsterRecord.active) {
-        if (MonsterRecord.unk_5E_1 && MonsterRecord.player) return 1;
+        if (MonsterRecord.from_link && MonsterRecord.player) return 1;
         if (MonsterRecord.player != DUEL_FIELD->select.turn_player) return 1;
         return 0;
     }

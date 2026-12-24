@@ -78,7 +78,7 @@ s32 EffectBubbleShuffle(struct CardEffectArgs *args, u32 target) {
             FusionSummonDialogue(args->player, 18, card_number_to_id[LOCATION_CARD(args->location).card], 0);
             return 120;
         case 120:
-            RecordMonsterSet(args->player, DuelState.chosen[0].location, 1, 0);
+            RecordSpecialSummonAskPosition(args->player, DuelState.chosen[0].location, 1, 0);
             return 10;
     }
     return 0;

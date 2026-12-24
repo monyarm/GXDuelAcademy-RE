@@ -487,7 +487,7 @@ EffectFusionSummon:
     str	r2, [sp, #0]
     movs	r2, #0
     movs	r3, #1
-    bl	RecordMonsterSummon
+    bl	RecordSpecialSummon
     b	.L_skip_21
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -500,7 +500,7 @@ EffectFusionSummon:
     ldrb	r1, [r1, #0]
     movs	r2, #1
     movs	r3, #1
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
 .L_skip_21:
     movs	r0, #1
     ldrb	r7, [r7, #0]

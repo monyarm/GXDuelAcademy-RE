@@ -516,7 +516,7 @@ RunAction:
     movs	r4, #1
     b	.L_skip_2
 .L_case_71:
-    bl	ActionSetSpecialSummonFlags
+    bl	ActionSetSummonFlags
     b	.L_skip_2
 .L_case_72:
     bl	ActionLinkEquip

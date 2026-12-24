@@ -481,7 +481,7 @@ EffectTimeWizard:
     lsr	r1, r1, #24
     movs	r2, #1
     movs	r3, #1
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
 .L_skip_7:
     movs	r0, #10
     b	.L_skip_3

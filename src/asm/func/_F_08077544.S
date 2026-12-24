@@ -272,7 +272,7 @@ F_08077544:
     movs	r0, #0
     movs	r2, #1
     movs	r3, #1
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     movs	r0, #0
     bl	PayForChainEnergy
     ldr	r2, =0x00005669
@@ -298,7 +298,7 @@ F_08077544:
     movs	r0, #0
     movs	r2, #1
     movs	r3, #1
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     movs	r0, #0
     bl	PayForChainEnergy
     ldr	r1, =Duelist
@@ -338,7 +338,7 @@ F_08077544:
     ldr	r2, =0x00FFFFFF
     movs	r0, #0
     movs	r3, #1
-    bl	RecordMonsterReposition
+    bl	RecordNormalSummon
     b	.L_skip_30
     .ltorg
 .L_skip_38:
@@ -354,7 +354,7 @@ F_08077544:
     movs	r0, #0
     movs	r2, #1
     movs	r3, #1
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     b	.L_skip_30
 .L_skip_40:
     movs	r0, #0
@@ -369,7 +369,7 @@ F_08077544:
     movs	r0, #0
     movs	r2, #1
     movs	r3, #1
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     b	.L_skip_30
 .L_skip_42:
     bl	OfferWarriorOfZera
@@ -383,7 +383,7 @@ F_08077544:
     movs	r0, #0
     movs	r2, #1
     movs	r3, #1
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     b	.L_skip_30
 .L_skip_44:
     mov	r0, r9
@@ -401,7 +401,7 @@ F_08077544:
     movs	r0, #0
     movs	r2, #1
     movs	r3, #1
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     movs	r0, #0
     bl	PayForChainEnergy
     ldr	r2, =0x00005669
@@ -428,7 +428,7 @@ F_08077544:
     movs	r0, #0
     movs	r2, #1
     movs	r3, #1
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     movs	r0, #0
     bl	PayForChainEnergy
     ldr	r2, =0x00005669
@@ -448,7 +448,7 @@ F_08077544:
     movs	r0, #0
     movs	r2, #1
     movs	r3, #1
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     b	.L_skip_30
 .L_skip_51:
     movs	r0, #0
@@ -463,7 +463,7 @@ F_08077544:
     movs	r0, #0
     movs	r2, #1
     movs	r3, #1
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     b	.L_skip_30
 .L_skip_53:
     bl	OfferMonkFighter
@@ -477,7 +477,7 @@ F_08077544:
     movs	r0, #0
     movs	r2, #1
     movs	r3, #1
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     b	.L_skip_30
 .L_skip_55:
     bl	OfferLeviaDragonDaedalus
@@ -491,7 +491,7 @@ F_08077544:
     movs	r0, #0
     movs	r2, #1
     movs	r3, #1
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     b	.L_skip_30
 .L_skip_57:
     lsr	r1, r4, #24
@@ -556,7 +556,7 @@ F_08077544:
     movs	r0, #0
     movs	r2, #1
     movs	r3, #0
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     b	.L_skip_30
 .L_skip_58:
     lsr	r1, r4, #24
@@ -624,7 +624,7 @@ F_08077544:
     movs	r0, #0
     movs	r2, #1
     movs	r3, #1
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     movs	r0, #0
     bl	PayForChainEnergy
     ldr	r2, =0x00005669
@@ -689,7 +689,7 @@ F_08077544:
     movs	r0, #0
     movs	r2, #1
     movs	r3, #1
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     movs	r0, #0
     bl	PayForChainEnergy
     ldr	r3, =card_number_to_id
@@ -731,7 +731,7 @@ F_08077544:
     ldr	r2, =0x00FFFFFF
     movs	r0, #0
     ldr	r3, [sp, #256]
-    bl	RecordMonsterReposition
+    bl	RecordNormalSummon
 .L_skip_62:
     ldr	r1, =Duelist
     ldr	r2, =0x00005669
@@ -948,7 +948,7 @@ F_08077544:
     movs	r0, #0
     movs	r2, #1
     movs	r3, #1
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     movs	r0, #0
     bl	PayForChainEnergy
     b	.L_skip_75
@@ -966,7 +966,7 @@ F_08077544:
     orr	r2, r0
     movs	r0, #0
     ldr	r3, [sp, #256]
-    bl	RecordMonsterReposition
+    bl	RecordNormalSummon
 .L_skip_75:
     ldr	r1, =Duelist
     ldr	r0, =0x00005669
@@ -1109,7 +1109,7 @@ F_08077544:
     movs	r0, #0
     movs	r2, #1
     movs	r3, #1
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     movs	r0, #0
     bl	PayForChainEnergy
     b	.L_skip_87
@@ -1128,7 +1128,7 @@ F_08077544:
     orr	r2, r0
     movs	r0, #0
     ldr	r3, [sp, #256]
-    bl	RecordMonsterReposition
+    bl	RecordNormalSummon
 .L_skip_87:
     ldr	r1, =Duelist
     ldr	r0, =0x00005669

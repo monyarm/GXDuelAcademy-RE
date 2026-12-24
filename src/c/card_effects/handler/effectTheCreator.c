@@ -19,7 +19,7 @@ s32 EffectTheCreator(struct CardEffectArgs *args, u32 target) {
                 if (ConditionCanActivate(args, target) && HasEmptyFieldSlots(args->player) &&
                     args->target_count == 1 &&
                     LOCATION_SLOT(LOCATION_CARD(args->targets[0]).zone) == ZONE_GRAVEYARD) {
-                    RecordMonsterSet(args->player, args->targets[0], 1, 16);
+                    RecordSpecialSummonAskPosition(args->player, args->targets[0], 1, 16);
                     return EFFECT_HANDLER_STEP_10;
                 }
                 break;

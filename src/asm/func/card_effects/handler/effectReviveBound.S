@@ -187,7 +187,7 @@ EffectReviveBound:
     movs	r2, #1
 .L_skip_19:
     movs	r3, #1
-    bl	RecordMonsterSummon
+    bl	RecordSpecialSummon
     movs	r0, #127
     b	.L_skip_20
 .L_skip_12:
@@ -197,7 +197,7 @@ EffectReviveBound:
     add	r1, r5, #0
     movs	r2, #1
     movs	r3, #16
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     movs	r0, #127
     b	.L_skip_20
 .L_skip_8:

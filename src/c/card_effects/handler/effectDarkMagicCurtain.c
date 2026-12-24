@@ -31,7 +31,7 @@ s32 EffectDarkMagicCurtain(struct CardEffectArgs *args) {
             FusionSummonDialogue(args->player, 18, card_number_to_id[LOCATION_CARD(args->location).card], 0);
             return 126;
         case 126:
-            RecordMonsterSet(args->player, DuelState.chosen[0].location, 1, 4);
+            RecordSpecialSummonAskPosition(args->player, DuelState.chosen[0].location, 1, 4);
             QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));
             return 120;
         default:

@@ -447,7 +447,7 @@ EffectTheFirstSarcophagus:
     lsr	r1, r1, #24
     movs	r2, #1
     movs	r3, #5
-    bl	RecordMonsterSet
+    bl	RecordSpecialSummonAskPosition
     ldr	r5, =Duelist
     ldr	r2, [r4, #36]
     lsl	r2, r2, #13

@@ -71,7 +71,7 @@ EffectMultiplicationOfAnts:
     lsr	r0, r1, #31
     add	r1, r0, #0
     movs	r2, #4
-    bl	SummonToken
+    bl	SummonTokenAskPosition
     cmp	r0, #0
     bne	.L_skip_5
     b	.L_skip
