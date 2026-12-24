@@ -1,6 +1,8 @@
 #ifndef SPECIAL_WIN_H
 #define SPECIAL_WIN_H
 
+#include "structs/ObjAnime.h"
+
 enum SpecialWinKind
 {
     WIN_EXODIA,
@@ -16,10 +18,20 @@ struct SpecialWin
     u32 substep:8;
     u16 frames:8 __attribute__((packed));
     u16 unk_2_12:4;
-    u8 unk_4[0x90];
+    u32 unk_4;
+    struct ObjAnime effects[2];
+    struct ObjAnime letters[5]; /* of the Destiny Board */
 };
 ASSERT_SIZE(SpecialWin, 0x94);
 
 extern struct SpecialWin SpecialWinScreen;
+
+/* functions, not macros: in a loop old_agbcc computes the address differently */
+static inline struct ObjAnime *GetWinEffect(u32 i) {
+    return &SpecialWinScreen.effects[i];
+}
+static inline struct ObjAnime *GetWinLetter(u32 i) {
+    return &SpecialWinScreen.letters[i];
+}
 
 #endif

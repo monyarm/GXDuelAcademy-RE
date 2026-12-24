@@ -7,8 +7,8 @@
 struct RoomState
 {
     ScreenFunc next_screen; /* started instead of the next day if set (StartNameEntry) */
-    u16 unk_4;
-    u16 unk_6;
+    u16 scroll_x;           /* of the background and the characters */
+    u16 scroll_y;
     u16 unk_8;
     u16 unk_A;
     const u16 *script; /* the next command of the running event */

@@ -31,7 +31,7 @@ s32 ShakeRoom(s32 shake) {
                 offset = -now;
                 break;
         }
-        RoomState.unk_6 = offset;
+        RoomState.scroll_y = offset;
         if (RoomDialog.shake_frames == 0) {
             RoomState.unk_154_6 = 0;
             return 1;

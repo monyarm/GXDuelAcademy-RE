@@ -235,6 +235,23 @@ A field that holds enum values is declared with the enum (`enum Phase phase:3;`)
 - **Locals taken out of one packed halfword:** the type of each local counts (`u32 at`, `u8 player`, `u8 zone`, `s32 slot`, `u16 side`). Try the combinations before anything else when a mask lands in another register.
 - **`sub r1, r4, #1` for two cases** (`cmp #0; blt; cmp #2; bgt`): `case 1: case 2:` with `choice - 1`, and the bodies in source order.
 
+## 6f. Inline Accessors, and Other Shapes Found Late (old_agbcc)
+
+- **The original reads some arrays through `static inline` functions.** `static inline struct X *GetX(u32 i) { return &Block.array[i]; }`, used for every access in the body, is what gives these loop shapes, which no macro or pointer variable reproduces:
+  - the byte offset (`i * sizeof`) counts up in its own register, and the symbol's address is loaded *inside* the loop and added (`ldr r0, =sym; add r4, r5, r0`);
+  - code after the loop derives other addresses from the register the loop left (`sub r4, #40`);
+  - the address is computed again for every access instead of being kept.
+  Examples: `GetWinLetter`/`GetWinEffect` (`structs/SpecialWin.h`), `loadDestinyBoardWin.c`. Try this first when a loop differs in giv/strength reduction.
+- **`s32 done` declared before the screen pointer** (`s32 done = 0; struct S *s = ...; ... done = 1; return done;`) gives a zero that is spilled at `[sp]` and reused by the function's other zeros (`prepareExamChoices.c`).
+- **A masked 4-bit field** (`and #15; cmp`) is `if (x == A) ... else if (x == B)`; `lsl #28; lsr #28; cmp` is a `switch`.
+- **`ldrh; lsr #8`** is a shift of a `u16` (`HIGH_BYTE`), not a `u16 x:8` bitfield, which gives `ldrb`.
+- **A second pointer variable** for a second address (`u16 *top = A + n; ... bottom = B + n;`) differs from reusing the first one.
+- **`u16 width = size, height = size >> 16; u32 x = (40 - width) / 2u;`**: narrow inputs with a wide result give `lsr #1` without the 16-bit extension.
+- **A pointer to the loop's bound** (`u16 *count = &s->count;` declared before the other pointer) fixes the order in which addresses are set up.
+- **Loop variable raised in the middle of the body** (`for (i = 0; i < n;) { ...; i++; ... }`) when the target increments it before the last inner loop.
+- **Constants loaded up front and never used otherwise** come from statements cse folded away.
+- **`>> 1` and `/ 2`** differ for signed values.
+
 ## 7. Function Pointer Calls
 
 agbcc emits `bl _call_via_rN` stubs for pointer dereferences. The original object has these pre-named; name them before asmlift to avoid relocation mismatches.

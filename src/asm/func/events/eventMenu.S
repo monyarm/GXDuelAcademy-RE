@@ -130,10 +130,10 @@ EventMenu:
     beq	.L_skip_9
     b	.L_skip_10
 .L_case_3:
-    bl	F_080A14C4
+    bl	StartRoomShift
     b	.L_skip_10
 .L_case_4:
-    bl	F_080A14D0
+    bl	ShiftRoomForOptions
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -207,10 +207,10 @@ EventMenu:
     bl	ResetWindows
     b	.L_skip_10
 .L_case_8:
-    bl	F_080A14C4
+    bl	StartRoomShift
     b	.L_skip_10
 .L_case_9:
-    bl	F_080A1528
+    bl	ShiftRoomBack
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1

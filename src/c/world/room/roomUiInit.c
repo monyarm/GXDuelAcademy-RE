@@ -34,8 +34,8 @@ s32 RoomUiInit(void) {
     F_0809BF84();
     RoomState.next_screen = NULL;
     RoomState.unk_150 = 0;
-    RoomState.unk_4 = 0;
-    RoomState.unk_6 = 0;
+    RoomState.scroll_x = 0;
+    RoomState.scroll_y = 0;
     RoomState.step = 0;
     RoomState.script = GetEventScript(SysState.event);
     RoomState.unk_154_0 = 0;
