@@ -8,8 +8,8 @@ u32 GetTorreyEvent(void) {
 
     if (!SaveData.characters[CHARACTER_TORREY].met) event = 317;
     if (event == 0) {
-        if (SaveData.rank <= 2u) event = 420;
-        else if (SaveData.rank <= 10u) event = 260;
+        if (SaveData.player.rank <= 2u) event = 420;
+        else if (SaveData.player.rank <= 10u) event = 260;
     }
     return event;
 }

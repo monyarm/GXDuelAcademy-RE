@@ -20,7 +20,7 @@ s32 F_080EEC40(void) {
     else {
         StartScreen(RunRoom);
         SysState.unk_220 = 0xFFFF;
-        if (SaveData.dorm == DORM_SLIFER) {
+        if (SaveData.player.dorm == DORM_SLIFER) {
             if (SaveData.room == 20) {
                 SaveData.counters[COUNTER_DAYS_IN_MY_ROOM].running = 1;
                 AddToCounter(COUNTER_DAYS_IN_MY_ROOM, 1);

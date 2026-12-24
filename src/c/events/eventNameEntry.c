@@ -43,7 +43,7 @@ s32 EventNameEntry(const u16 *args) {
         case 1:
             if (F_080A88AC() != 1) break;
             F_080A8810();
-            F_080A8820((u8 *)SaveData.player_name);
+            F_080A8820((u8 *)SaveData.player.name);
             RoomState.step++;
             break;
         case 2:
@@ -60,7 +60,7 @@ s32 EventNameEntry(const u16 *args) {
             break;
         case 5:
             if (F_080A94DC() != 1) break;
-            if (F_080A94A0((u8 *)SaveData.player_name) == 1) RoomState.name_entered = 1;
+            if (F_080A94A0((u8 *)SaveData.player.name) == 1) RoomState.name_entered = 1;
             else RoomState.name_entered = 0;
             F_0809BF5C();
             F_0809BF84();

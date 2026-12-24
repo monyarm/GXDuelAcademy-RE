@@ -17,7 +17,7 @@ void ReplaceMonsterOrSpellInTemplate(const char *template, const char *card, con
             switch (src[1]) {
                 case 'P':
                     dst = StrCopy(dst, str_fmt_color_6);
-                    dst = StrCopy(dst, SaveData.player_name);
+                    dst = StrCopy(dst, SaveData.player.name);
                     dst = StrCopy(dst, str_fmt_color_7);
                     src += 2;
                     continue;

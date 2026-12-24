@@ -15,7 +15,7 @@ s32 F_080B0488(void) {
     CardListData.deck = SAVE_DECK;
     F_080AB400(0, CardListData.deck);
     F_080AB528(1, CardListData.deck);
-    CardListScreen.unk_1903_0 = SaveData.dorm;
+    CardListScreen.unk_1903_0 = SaveData.player.dorm;
     CardListData.unk_E188_15 = 0;
     CardListScreen.unk_180C_1 = 1;
     F_080ABE58();

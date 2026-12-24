@@ -16,7 +16,7 @@ s32 F_080B0234(u16 a) {
     LoadTrunkIntoList(0);
     F_080AB268(1, CardListData.deck);
     CardListData.unk_E188_1 = a;
-    CardListScreen.unk_1903_0 = SaveData.dorm;
+    CardListScreen.unk_1903_0 = SaveData.player.dorm;
     CardListData.unk_E188_15 = 0;
     CardListScreen.unk_180C_1 = 1;
     F_080ABE58();

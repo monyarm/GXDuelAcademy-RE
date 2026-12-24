@@ -15,7 +15,7 @@ struct Duelist
     u16 monsters_destroyed;
     u16 monsters_destroyed_in_battle;
     /* what the duelist did, for the practical exam (IsPracticalExamPassed) and the packs the shop sells for it
-       (SaveData.duel_feats) */
+       (SaveData.player.duel_feats) */
     u16 monster_effects_used:7;
     u16 spells_used:7;
     u16 traps_used:7 __attribute__((packed));

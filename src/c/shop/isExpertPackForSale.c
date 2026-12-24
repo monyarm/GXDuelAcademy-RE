@@ -12,7 +12,7 @@ s32 IsExpertPackForSale(u16 pack) {
         case PACK_EXPERT_II:
         case PACK_EXPERT_III:
         case PACK_EXPERT_IV:
-            if (SaveData.rank <= 7u) return 1;
+            if (SaveData.player.rank <= 7u) return 1;
             break;
         case PACK_POWER_DESTRUCTIONS:
             if (GetFlag(FLAG_MOVED_TO_OBELISK)) return 1;

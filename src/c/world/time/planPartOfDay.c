@@ -23,9 +23,9 @@ void PlanPartOfDay(u16 kind) {
     SysState.unk_220 = 0xFFFF;
     if (kind == 1) {
         while (PlanFixedEvents() == 1);
-        if (SaveData.week_day % 7 <= 1 && !GetFlag(FLAG_LEFT_MY_ROOM) && SaveData.dorm == DORM_SLIFER &&
-            SaveData.week_day > 180 && !GetFlag(FLAG_CHUMLEY_CHEERED_ME_UP) &&
-            !GetFlag(FLAG_HEARD_STAYING_INDOORS)) {
+        if (SaveData.week_day % 7 <= 1 && !GetFlag(FLAG_LEFT_MY_ROOM) &&
+            SaveData.player.dorm == DORM_SLIFER && SaveData.week_day > 180 &&
+            !GetFlag(FLAG_CHUMLEY_CHEERED_ME_UP) && !GetFlag(FLAG_HEARD_STAYING_INDOORS)) {
             struct SaveDay visit;
 
             visit.day = TODAY;

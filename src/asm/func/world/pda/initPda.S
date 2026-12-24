@@ -7,7 +7,7 @@ InitPda:
     movs	r1, #36
     bl	FastClearMemory
     ldr	r6, =SaveData
-    ldr	r1, =SaveData_dorm
+    ldr	r1, =SaveData_player + SavePlayer_dorm
     add	r0, r6, r1
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #30

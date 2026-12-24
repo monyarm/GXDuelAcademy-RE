@@ -23,8 +23,8 @@ u32 GetBrierEvent(s32 room) {
             else if (Mod(Random() & 65535, 3) == 0) event = 589;
         }
         if (event == 0) {
-            if (SaveData.rank <= 2u) event = 400;
-            else if (SaveData.rank <= 10u) event = 240;
+            if (SaveData.player.rank <= 2u) event = 400;
+            else if (SaveData.player.rank <= 10u) event = 240;
         }
     }
     return event;

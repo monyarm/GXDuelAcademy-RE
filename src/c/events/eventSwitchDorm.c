@@ -8,7 +8,7 @@
 s32 EventSwitchDorm(const u16 *scripts) {
     u32 script = 0;
 
-    switch (SaveData.dorm) {
+    switch (SaveData.player.dorm) {
         case 0:
             script = scripts[0];
             break;

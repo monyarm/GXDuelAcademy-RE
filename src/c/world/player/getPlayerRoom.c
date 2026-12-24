@@ -3,7 +3,7 @@
 #include "structs/SaveData.h"
 
 s32 GetPlayerRoom(void) {
-    switch (SaveData.dorm) {
+    switch (SaveData.player.dorm) {
         case DORM_SLIFER:
             return ROOM_SLIFER_RED_DORM_YOUR_ROOM;
         case DORM_RA:

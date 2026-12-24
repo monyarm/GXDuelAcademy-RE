@@ -31,8 +31,8 @@ s32 PlanWeekEvents(void) {
     struct SaveDay event;
     struct Date date, date_2, date_3;
     u32 planned = 0;
-    u32 rank = SaveData.rank;
-    u32 dorm = SaveData.dorm;
+    u32 rank = SaveData.player.rank;
+    u32 dorm = SaveData.player.dorm;
     u32 chazz_planned = 0;
     u32 chazz_leaves = 0;
     u16 count;
@@ -70,16 +70,16 @@ s32 PlanWeekEvents(void) {
     }
     if (SaveData.counters[COUNTER_DAYS_IN_SLIFER].count > 89u &&
         !SaveData.characters[CHARACTER_BLAIR_1].present && !SaveData.characters[CHARACTER_BLAIR].present &&
-        SaveData.dorm == DORM_SLIFER) {
+        SaveData.player.dorm == DORM_SLIFER) {
         SaveData.characters[CHARACTER_BLAIR_1].present = 1;
         SetCounter(8, 30, 1, 1);
     }
     if (SaveData.counters[COUNTER_DAYS_IN_SLIFER].count > 119u &&
-        !SaveData.characters[CHARACTER_GERARD].present && SaveData.dorm == DORM_SLIFER) {
+        !SaveData.characters[CHARACTER_GERARD].present && SaveData.player.dorm == DORM_SLIFER) {
         SaveData.characters[CHARACTER_GERARD].present = 1;
         SetCounter(7, 30, 1, 1);
     }
-    if (SaveData.rank <= 2u && GetFlag(FLAG_BEAT_OBELISK_QUEENS) == 1) {
+    if (SaveData.player.rank <= 2u && GetFlag(FLAG_BEAT_OBELISK_QUEENS) == 1) {
         if (!SaveData.characters[CHARACTER_JASMINE].present) {
             SaveData.characters[CHARACTER_JASMINE].present = 1;
             SaveData.characters[CHARACTER_JASMINE].met = 1;
@@ -107,7 +107,7 @@ s32 PlanWeekEvents(void) {
             planned = 1;
         }
     }
-    if (dorm == DORM_SLIFER && SaveData.rank <= 7u && GetFlag(FLAG_CHAZZ_IS_ANGRY) == 1 &&
+    if (dorm == DORM_SLIFER && SaveData.player.rank <= 7u && GetFlag(FLAG_CHAZZ_IS_ANGRY) == 1 &&
         (!SaveData.counters[COUNTER_CHAZZ_ANGER_COOLDOWN].running ||
          SaveData.counters[COUNTER_CHAZZ_ANGER_COOLDOWN].count == 0) &&
         !GetFlag(FLAG_CHAZZ_LEFT) && count != 0) {
@@ -165,7 +165,7 @@ s32 PlanWeekEvents(void) {
         SaveData.characters[CHARACTER_GERARD].met && GetFlag(FLAG_BEAT_OBELISK_QUEENS) == 1 &&
         !GetFlag(FLAG_GERARD_INTERVIEW_DONE) && count != 0) {
         event.character = CHARACTER_GERARD;
-        switch (SaveData.dorm) {
+        switch (SaveData.player.dorm) {
             case DORM_SLIFER:
                 event.room = ROOM_SLIFER_RED_DORM_YOUR_ROOM;
                 break;
@@ -446,7 +446,7 @@ s32 PlanWeekEvents(void) {
         event.unk_3_4 = 7;
         event.kind = SCHEDULE_EVENT;
         event.unk_6_0 = 1;
-        switch (SaveData.dorm) {
+        switch (SaveData.player.dorm) {
             case DORM_SLIFER:
                 event.character = CHARACTER_JADEN;
                 event.script = 487;
@@ -481,7 +481,7 @@ s32 PlanWeekEvents(void) {
         event.unk_3_4 = 7;
         event.kind = SCHEDULE_EVENT;
         event.unk_6_0 = 1;
-        switch (SaveData.dorm) {
+        switch (SaveData.player.dorm) {
             case DORM_SLIFER:
                 event.character = CHARACTER_CHUMLEY;
                 event.script = 491;
@@ -612,10 +612,10 @@ s32 PlanWeekEvents(void) {
                     if (IS_KNOWN(CHARACTER_GERARD)) script = 920;
                     break;
                 case CHARACTER_CRONY_A:
-                    if (SaveData.dorm == DORM_OBELISK) script = 926;
+                    if (SaveData.player.dorm == DORM_OBELISK) script = 926;
                     break;
                 case CHARACTER_CRONY_B:
-                    if (SaveData.dorm == DORM_OBELISK) script = 932;
+                    if (SaveData.player.dorm == DORM_OBELISK) script = 932;
                     break;
                 case CHARACTER_SHEPPARD:
                     script = 938;

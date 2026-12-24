@@ -5,6 +5,6 @@
 u32 GetJadenAppointmentEvent(void) {
     u32 event;
 
-    EVENT_BY_RANK(SaveData.rank, 15, 21, 27);
+    EVENT_BY_RANK(SaveData.player.rank, 15, 21, 27);
     return event;
 }

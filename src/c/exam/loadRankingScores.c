@@ -20,9 +20,9 @@ void LoadRankingScores(u16 written, u16 skill, u16 practical) {
     CopyTextToBg((u8 *)&VRAM + 0x6020, 0);
     tile = 0x311;
     InitTextCanvas(24, 2);
-    if (SaveData.dorm != DORM_OBELISK) {
+    if (SaveData.player.dorm != DORM_OBELISK) {
         text = str_slifer_red;
-        if (SaveData.dorm == DORM_RA) text = str_ra_yellow;
+        if (SaveData.player.dorm == DORM_RA) text = str_ra_yellow;
     } else text = str_obelisk_blue;
     DrawText(2, 2, 8 << 4 | TEXT_WHITE, text);
     CopyTextToBg((u8 *)&VRAM + tile * 32, 0);

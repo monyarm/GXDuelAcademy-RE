@@ -583,7 +583,7 @@ F_080CC45C:
     bl	SetRoomEvent
 .L_skip_24:
     ldr	r0, =SaveData
-    ldr	r5, =SaveData_dorm
+    ldr	r5, =SaveData_player + SavePlayer_dorm
     add	r0, r0, r5
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30

@@ -263,7 +263,7 @@ F_080E67A4:
     cmp	r4, #39
     bls	.L_loop_2
     ldr	r4, =SaveData
-    ldr	r7, =SaveData_dorm
+    ldr	r7, =SaveData_player + SavePlayer_dorm
     add	r1, r4, r7
     movs	r0, #3
     ldrb	r1, [r1, #0]

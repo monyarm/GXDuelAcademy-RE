@@ -5,6 +5,6 @@
 u32 GetJasmineEvent(void) {
     u32 event = 0;
 
-    if (SaveData.rank <= 2u) event = 230;
+    if (SaveData.player.rank <= 2u) event = 230;
     return event;
 }

@@ -5,7 +5,7 @@ void SetRomLanguage(void);
 void SetDP(u32 points);
 void F_080E15CC(void);
 void JustReturns3(void);
-void F_080CCF34(void);
+void InitSchoolYear(void);
 void UpdateHeadChecksum(void);
 void WriteSaveData(void);
 
@@ -19,13 +19,13 @@ void StartNewSave(void) {
     SAVE_SHOW_CUT_INS = 1;
     SAVE_JAPANESE_NAMES = 1;
     SetDP(0);
-    SaveData.rank = 12;
+    SaveData.player.rank = 12;
     F_080E15CC();
     SaveData.week_day = 0;
     SaveData.room = 26;
     SaveData.period = 0;
     JustReturns3();
-    F_080CCF34();
+    InitSchoolYear();
     UpdateHeadChecksum();
     WriteSaveData();
 }

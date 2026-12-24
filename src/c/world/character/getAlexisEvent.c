@@ -9,7 +9,7 @@ u16 GetFlag(u32 flag);
 /* the event of talking to Alexis */
 u32 GetAlexisEvent(u32 room) {
     u32 event = 0;
-    u32 rank = SaveData.rank;
+    u32 rank = SaveData.player.rank;
 
     if (!SaveData.characters[CHARACTER_ALEXIS].met) event = 1;
     if (event == 0) {

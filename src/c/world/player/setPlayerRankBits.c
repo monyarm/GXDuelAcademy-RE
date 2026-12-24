@@ -20,6 +20,6 @@ void SetPlayerRankBits(u32 rank, u16 set_dorm) {
         SaveData.characters[CHARACTER_JASMINE].met = 0;
         SaveData.characters[CHARACTER_MINDY].met = 0;
     }
-    SaveData.rank = rank;
+    SaveData.player.rank = rank;
     UpdateHeadChecksum();
 }

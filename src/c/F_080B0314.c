@@ -14,7 +14,7 @@ s32 F_080B0314(u16 a) {
     CardListData.unk_E188_2 = a;
     LoadUnusedTrunkIntoList(0);
     CardListData.unk_0[1].unk_70BC_0 = 5;
-    CardListScreen.unk_1903_0 = SaveData.dorm;
+    CardListScreen.unk_1903_0 = SaveData.player.dorm;
     F_080BA09C();
     if (a != 0) F_080B9D58(7);
     return 1;

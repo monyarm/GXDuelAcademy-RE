@@ -18,7 +18,7 @@ u32 GetJadenEvent(u32 room) {
         if (duels > GetDuelStatByType(CHARACTER_JADEN, DUEL_STAT_DUELS) >> 1) event = 597;
     }
     if (event == 0) {
-        EVENT_BY_RANK(SaveData.rank, 10, 16, 22);
+        EVENT_BY_RANK(SaveData.player.rank, 10, 16, 22);
     }
     return event;
 }

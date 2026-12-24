@@ -5,7 +5,7 @@
 /* the event of talking to Chazz */
 u32 GetChazzEvent(void) {
     u32 event = 0;
-    u32 rank = SaveData.rank;
+    u32 rank = SaveData.player.rank;
 
     if (!SaveData.characters[CHARACTER_CHAZZ].met) event = 305;
     if (event == 0) {

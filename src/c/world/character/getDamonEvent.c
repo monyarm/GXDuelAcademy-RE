@@ -8,8 +8,8 @@ u32 GetDamonEvent(void) {
 
     if (!SaveData.characters[CHARACTER_DAMON].met) event = 316;
     if (event == 0) {
-        if (SaveData.rank <= 2u) event = 415;
-        else if (SaveData.rank <= 10u) event = 255;
+        if (SaveData.player.rank <= 2u) event = 415;
+        else if (SaveData.player.rank <= 10u) event = 255;
     }
     return event;
 }

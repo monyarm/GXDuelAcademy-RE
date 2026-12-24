@@ -13,7 +13,7 @@ s32 F_080B03B8(u16 a, u16 b, u16 c, u16 d, u16 e) {
     CardListData.unk_E188_2 = a;
     F_080ABD30(0, b, c, d, e);
     CardListData.unk_0[1].unk_70BC_0 = 5;
-    CardListScreen.unk_1903_0 = SaveData.dorm;
+    CardListScreen.unk_1903_0 = SaveData.player.dorm;
     F_080BA09C();
     return 1;
 }

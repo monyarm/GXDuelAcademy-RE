@@ -28,7 +28,7 @@ struct SaveCharacter
     u8 met:1;
     u16 room:6 __attribute__((packed)); /* where they are, 0 for nowhere */
     u8 unk_1_1:7;
-    u8 unk_2[2];
+    u16 unk_2:16; /* 0xFFFF in a new game */
     u16 wins;
     u16 losses;
     u16 ties;
@@ -96,7 +96,8 @@ struct SaveTimedDuel
 {
     u8 open:1; /* its tier is within reach (F_080C8A2C) */
     u8 won:1;  /* a tier opens when 70% of the one before are (GetHighestOpenTimedDuelTier) */
-    u8 unk_0_2:6;
+    u8 unk_0_2:1;
+    u8 unk_0_3:5;
     u8 unk_1[3];
 };
 
@@ -118,7 +119,7 @@ struct SaveDay
 /* The save data, at the EWRAM base: F_080E1B9C reads it from SRAM at boot, the game plays in
    it, WriteSaveData writes it back whole. head_checksum covers +0..+0x3856 (with the
    signature, IsSaveHeadValid), checksum the whole block before it (IsSaveChecksumValid). */
-/* what the player has done in duels against characters (RunCharacterDuel): SaveData.duel_feats */
+/* what the player has done in duels against characters (RunCharacterDuel): SaveData.player.duel_feats */
 enum DuelFeat
 {
     DUEL_FEAT_MONSTER_EFFECTS = MASK_BIT(0), /* five, over all duels */
@@ -132,6 +133,19 @@ enum DuelFeat
     DUEL_FEAT_QUICK_PLAY_SPELL = MASK_BIT(8),
     DUEL_FEAT_NORMAL_TRAPS = MASK_BIT(9), /* five */
     DUEL_FEAT_COUNTER_TRAP = MASK_BIT(10),
+};
+
+struct SavePlayer
+{
+    char name[32];
+    enum Dorm dorm:2;
+    u8 rank:4;
+    /* counted up to 5 over the duels against characters, then the feat is set */
+    u16 monster_effects_used:3 __attribute__((packed));
+    u16 normal_spells_used:3;
+    u16 normal_traps_used:3;
+    u16 duel_feats:11 __attribute__((packed)); /* DUEL_FEAT_*: what the shop sells the packs of kind 1 for */
+    u8 unk_4CEB_2:6;
 };
 
 struct SaveData
@@ -151,22 +165,15 @@ struct SaveData
     u16 fusion_decks[8][99];
     struct SaveDeck decks[8]; /* the rows of the deck list */
     struct SavePack packs[48];
-    char player_name[32];
-    enum Dorm dorm:2;
-    u8 rank:4;
-    /* counted up to 5 over the duels against characters, then the feat is set */
-    u16 monster_effects_used:3 __attribute__((packed));
-    u16 normal_spells_used:3;
-    u16 normal_traps_used:3;
-    u16 duel_feats:11 __attribute__((packed)); /* DUEL_FEAT_*: what the shop sells the packs of kind 1 for */
-    u8 unk_4CEB_2:6;
+    struct SavePlayer player;
     struct SaveCharacter characters[36];
     struct SaveRoom rooms[26]; /* by enum Room; the first is not used */
     struct SaveDay days[384];  /* by day of the year, 1 to 383 (F_080E6328) */
     u16 unk_5B04;
     u16 unk_5B06;
     u16 flags[12]; /* the event flags, one bit each (flags.jsonc) */
-    u8 unk_5B20[0x324];
+    struct SaveTimedDuel
+        unk_5B20[201]; /* won ones are counted (GetTimedDuelClearCount), the first is not used */
     struct SaveTimedDuel timed_duels[100]; /* by deck pool entry (RunTimedDuelSelect) */
     struct SaveTimedDuel puzzles[68];
     struct SaveCounter counters[40]; /* enum Counter */

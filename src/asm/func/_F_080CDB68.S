@@ -11,7 +11,7 @@ F_080CDB68:
     movs	r0, #0
     str	r0, [sp, #20]
     ldr	r4, =SaveData
-    ldr	r1, =SaveData_dorm
+    ldr	r1, =SaveData_player + SavePlayer_dorm
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #26
@@ -800,7 +800,7 @@ F_080CDB68:
     str	r0, [sp, #20]
     movs	r0, #4
     strb	r0, [r7, #3]
-    ldr	r1, =SaveData_dorm
+    ldr	r1, =SaveData_player + SavePlayer_dorm
     add	r0, r5, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30

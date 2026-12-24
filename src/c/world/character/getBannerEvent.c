@@ -6,8 +6,8 @@
 /* the event of talking to Banner */
 u32 GetBannerEvent(u32 room) {
     u32 event = 0;
-    u32 rank = SaveData.rank;
-    u32 dorm = SaveData.dorm;
+    u32 rank = SaveData.player.rank;
+    u32 dorm = SaveData.player.dorm;
 
     if (dorm == DORM_SLIFER && SaveData.counters[COUNTER_WINS_AGAINST_JADEN].count > 2u &&
         SaveData.counters[COUNTER_WINS_AGAINST_SYRUS].count > 2u &&
