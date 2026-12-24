@@ -35,7 +35,7 @@ void ActionBeginTurn(void) {
         for (i = 0; i < 5; i++) {
             location = DUEL_FIELD->select.field[player][i];
             if (location != LOCATION_NONE) {
-                ClearCardFlagAt(location, CARD_FLAG_SUMMONED_THIS_TURN);
+                ClearCardFlagAt(location, CARD_FLAG_POSITION_FIXED);
                 ClearCardFlagAt(location, CARD_FLAG_CANNOT_ATTACK);
                 ClearCardFlagAt(location, CARD_FLAG_CAN_ATTACK);
                 ResetOncePerTurnFlags(location);

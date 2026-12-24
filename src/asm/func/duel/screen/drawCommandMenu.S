@@ -1,6 +1,6 @@
-.file "_F_08092210.S"
+.file "drawCommandMenu.S"
 .thumb
-F_08092210:
+DrawCommandMenu:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -12,7 +12,7 @@ F_08092210:
     str	r0, [sp, #0]
     movs	r1, #0
     str	r1, [sp, #4]
-    ldr	r0, =MovingCard
+    ldr	r0, =CommandMenu
     ldrh	r1, [r0, #4]
     lsr	r0, r1, #4
     lsl	r0, r0, #24
@@ -168,7 +168,7 @@ F_08092210:
     lsr	r0, r0, #16
     mov	r9, r0
 .L_skip_12:
-    ldr	r1, =MovingCard
+    ldr	r1, =CommandMenu
     ldrh	r2, [r1, #6]
     lsl	r0, r2, #4
     mov	r6, r8
@@ -226,7 +226,7 @@ F_08092210:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_18
-    ldr	r1, =table_17ED9F8
+    ldr	r1, =card_command_palettes
     add	r0, r7, r1
 .L_loop:
     ldrb	r4, [r0, #0]
@@ -234,13 +234,13 @@ F_08092210:
     .ltorg
 .L_skip_18:
     movs	r4, #0
-    ldr	r1, =table_17ED9F8
+    ldr	r1, =card_command_palettes
 .L_skip_19:
     mov	r2, r9
     sub	r2, #18
     cmp	r3, #0
     beq	.L_skip_20
-    ldr	r3, =MovingCard
+    ldr	r3, =CommandMenu
     ldrb	r3, [r3, #1]
     ldr	r5, [sp, #12]
     add	r0, r3, #0
@@ -276,7 +276,7 @@ F_08092210:
     mov	sl, r2
     mov	r6, r8
     add	r6, sl
-    ldr	r3, =MovingCard
+    ldr	r3, =CommandMenu
     ldrb	r3, [r3, #1]
     ldr	r5, [sp, #12]
     add	r0, r3, #0
@@ -296,7 +296,7 @@ F_08092210:
     movs	r1, #128
     lsl	r1, r1, #8
     bl	AddOamEntry
-    ldr	r3, =MovingCard
+    ldr	r3, =CommandMenu
     ldrb	r3, [r3, #1]
     add	r0, r3, #0
     mul	r0, r5
@@ -334,10 +334,10 @@ F_08092210:
     add	r0, #2
     add	r0, r8
     str	r0, [sp, #24]
-    ldr	r2, =MovingCard
+    ldr	r2, =CommandMenu
     mov	sl, r2
     str	r6, [sp, #28]
-    ldr	r0, =table_17ED9F8
+    ldr	r0, =card_command_palettes
     add	r6, r7, r0
 .L_loop_3:
     lsl	r4, r5, #4
@@ -398,7 +398,7 @@ F_08092210:
     lsl	r0, r4, #16
     lsr	r0, r0, #16
     str	r0, [sp, #4]
-    ldr	r5, =MovingCard
+    ldr	r5, =CommandMenu
 .L_skip_15:
     ldr	r6, [sp, #32]
     lsl	r0, r6, #16

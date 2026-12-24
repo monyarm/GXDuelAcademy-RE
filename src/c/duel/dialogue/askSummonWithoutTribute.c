@@ -18,7 +18,7 @@ void AskYesOrNoQuestion(const char *text);
     AskYesOrNoQuestion(str_you_must_offer_2_monsters_to_summon_this); \
     DUEL_FIELD->select.summon_cost_cards = 0;                         \
     DUEL_FIELD->select.summon_cost_step = 0;                          \
-    DUEL_FIELD->select.unk_59_1 = 2;                                  \
+    DUEL_FIELD->select.command_step = 2;                              \
     return 0
 
 /* for a monster that needs no Tribute as the only card in the hand: how to summon it; 1 without a Tribute */
@@ -28,8 +28,8 @@ s32 AskSummonWithoutTribute(s32 player) {
     if (step == 0) {
         s32 ways = 0;
 
-        if ((LOCATION_CARD(DuelState.unk_1C_9).zone & 127) == ZONE_HAND && Duelist[player].hand_count == 1 &&
-            CountEmptyFieldSlots(player) > 0)
+        if ((LOCATION_CARD(DuelState.command_location).zone & 127) == ZONE_HAND &&
+            Duelist[player].hand_count == 1 && CountEmptyFieldSlots(player) > 0)
             ways = WITHOUT_TRIBUTE;
         if (CountOtherTributableMonsters(player, 255, 1, 255) > 1) ways |= TWO_TRIBUTES;
         switch (ways) {

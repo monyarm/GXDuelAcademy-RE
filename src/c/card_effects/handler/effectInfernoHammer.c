@@ -45,7 +45,7 @@ s32 EffectInfernoHammer(struct CardEffectArgs *args) {
                 if (location != LOCATION_NONE && !IS_TOKEN_SLOT_U32(LOCATION_SLOT(location)) &&
                     CanTargetOpponentFaceUp(args, location)) {
                     QueueActionParam(PLAYER_ACTION(args->player, ACTION_REFRESH_SELECTED_CARD), location);
-                    if (LOCATION_U8_CARD(location).defense_position) F_0801A2BC(args->player, location, 0);
+                    if (LOCATION_U8_CARD(location).defense_position) FlipFieldCard(args->player, location, 0);
                     else ChangeBattlePosition(args->player, location, 1, 0);
                     return 0;
                 }

@@ -12,7 +12,7 @@ s32 EffectDesertapir(struct CardEffectArgs *args) {
             args->target_count == 1) {
             if (CallCanTarget(args, args->targets[0]) != 0) {
                 if (LOCATION_CARD(args->targets[0]).defense_position) {
-                    F_0801A2BC(args->player, args->targets[0], 0);
+                    FlipFieldCard(args->player, args->targets[0], 0);
                 } else {
                     ChangeBattlePosition(args->player, args->targets[0], 1, 0);
                 }

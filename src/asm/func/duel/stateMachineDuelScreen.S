@@ -259,7 +259,7 @@ StateMachineDuelScreen:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_8
-    bl	F_08078688
+    bl	RunCardCommand
     b	.L_skip_5
     ldrsb	r1, [r5, r1]
     .hword 0x0000

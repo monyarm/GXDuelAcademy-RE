@@ -104,7 +104,7 @@ StateMachineDuelPhases:
     and	r0, r3
     cmp	r0, #0
     beq	.L_skip_5
-    bl	F_08078688
+    bl	RunCardCommand
     b	.L_loop
     .ltorg
 .L_skip_5:

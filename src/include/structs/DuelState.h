@@ -49,6 +49,24 @@ enum DuelScreenState
     DUEL_SCREEN_FINAL_COUNTDOWN = 38, /* parameter: the turn, 20 wins the duel */
 };
 
+/* what the player can do with a card; DuelState.commands has a bit for each */
+enum CardCommand
+{
+    COMMAND_DETAILS = 1,
+    COMMAND_DEFENSE_POSITION = 2,
+    COMMAND_ATTACK_POSITION = 3,
+    COMMAND_FLIP_SUMMON = 4,
+    COMMAND_SET = 5,
+    COMMAND_SUMMON = 6,
+    COMMAND_ACTIVATE = 7,
+    COMMAND_ATTACK = 8,
+    COMMAND_DRAW = 9,
+    COMMAND_SURRENDER = 10,
+    COMMAND_FUSION = 11,
+    COMMAND_SPECIAL_SUMMON = 12,
+    COMMAND_ACTIVATION_SETTING = 13,
+};
+
 struct DuelState
 {
     u8 unk_0_0:4;
@@ -65,13 +83,13 @@ struct DuelState
     struct CardPosition screen_from;
     struct CardPosition screen_to;
     u8 unk_18_0:1;
-    u32 zone_choice_step:4;
-    u16 chosen_zone:4;
-    u32 zone_choices:16;
-    u32 unk_18_25:1;
-    u16 unk_18_26:7 __attribute__((packed));
-    u32 unk_1C_1:8;
-    u16 unk_1C_9:8 __attribute__((packed));
+    u32 command_menu_step:4;
+    u16 command:4; /* enum CardCommand; the card it is for: */
+    u32 commands:16;
+    u32 command_player:1;
+    u16 command_zone:7 __attribute__((packed));
+    u32 command_index:8;
+    u16 command_location:8 __attribute__((packed));
     u32 unk_1C_17:12;
     u8 unk_1C_29:1;
     u32 unk_1C_30:4 __attribute__((packed)); /* 0 when a card list opens */

@@ -9,10 +9,10 @@ s32 EffectCut4691(struct CardEffectArgs *args) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:
                 if (!CanTargetCut4691(args, args->targets[0])) break;
-                F_0801A2BC(args->player, args->targets[0], 1);
+                FlipFieldCard(args->player, args->targets[0], 1);
             case EFFECT_HANDLER_STEP_127:
                 if ((u32)LOCATION_CARD(args->targets[0]).def > 2000) {
-                    F_0801A2BC(args->player, args->targets[0], 0);
+                    FlipFieldCard(args->player, args->targets[0], 0);
                 } else {
                     QueueShowCardToGraveyard(args->player, args->targets[0]);
                     DestroyCard(args->player, args->targets[0], args->location);

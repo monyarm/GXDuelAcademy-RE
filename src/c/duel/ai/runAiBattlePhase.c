@@ -61,19 +61,19 @@ u16 RunAiBattlePhase(void) {
                                 if (flips) {
                                     RecordFlipSummon(1, location);
                                     QueueActionParams(ACTION_SET_CARD_FLAG, (u16)location,
-                                                      CARD_FLAG_SUMMONED_THIS_TURN);
+                                                      CARD_FLAG_POSITION_FIXED);
                                     return 0;
                                 }
                             } else {
                                 ChangeBattlePosition(1, location, 0, 0);
                                 QueueActionParams(ACTION_SET_CARD_FLAG, (u16)location,
-                                                  CARD_FLAG_SUMMONED_THIS_TURN);
+                                                  CARD_FLAG_POSITION_FIXED);
                                 return 0;
                             }
                         }
                     } else if ((s32)(AiWork.best_attacker[0] >> 16) > atk) {
                         ChangeBattlePosition(1, location, 0, 0);
-                        QueueActionParams(ACTION_SET_CARD_FLAG, (u16)location, CARD_FLAG_SUMMONED_THIS_TURN);
+                        QueueActionParams(ACTION_SET_CARD_FLAG, (u16)location, CARD_FLAG_POSITION_FIXED);
                         return 0;
                     }
                 }

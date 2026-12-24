@@ -7,7 +7,7 @@
 
 s32 EffectCut4902(struct CardEffectArgs *args) {
     if (!args->negated && args->target_count == 1) {
-        if (LOCATION_CARD(args->targets[0]).face_up) F_0801A2BC(args->player, args->targets[0], 0);
+        if (LOCATION_CARD(args->targets[0]).face_up) FlipFieldCard(args->player, args->targets[0], 0);
     }
     return 0;
 }

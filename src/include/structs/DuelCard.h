@@ -13,11 +13,11 @@ enum CardFlag
     CARD_FLAG_PROPERLY_SUMMONED = 1,
     CARD_FLAG_NORMAL_SUMMONED = 2,
     CARD_FLAG_SPECIAL_SUMMONED = 3,
-    CARD_FLAG_UNK_4 = 4, /* tested by CountEffectCandidates; cleared by F_0800E38C */
-    CARD_FLAG_UNK_5 = 5, /* turn marker: cleared in ActionBeginTurn/ActionFinishTurn/F_0800F26C */
-    CARD_FLAG_UNK_6 = 6, /* turn marker: cleared in ActionBeginTurn/ActionFinishTurn/F_0800F26C */
-    CARD_FLAG_SUMMONED_THIS_TURN = 8, /* set by action 33/71 placement, cleared at turn start */
-    CARD_FLAG_UNK_9 = 9,              /* cleared with flag 8 and by F_0800F26C; tested by CanChangePosition */
+    CARD_FLAG_UNK_4 = 4,          /* tested by CountEffectCandidates; cleared by F_0800E38C */
+    CARD_FLAG_UNK_5 = 5,          /* turn marker: cleared in ActionBeginTurn/ActionFinishTurn/F_0800F26C */
+    CARD_FLAG_UNK_6 = 6,          /* turn marker: cleared in ActionBeginTurn/ActionFinishTurn/F_0800F26C */
+    CARD_FLAG_POSITION_FIXED = 8, /* this turn: it was summoned or has changed its position */
+    CARD_FLAG_UNK_9 = 9,          /* cleared with flag 8 and by F_0800F26C; tested by CanChangePosition */
     CARD_FLAG_CAN_ATTACK =
         10, /* set by allow-attack cleanup (MarkMonsterCanAttack), cleared by MarkMonsterCannotAttack/ClearAllMonsterCanAttackFlags */
     CARD_FLAG_UNK_11 =

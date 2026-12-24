@@ -21,6 +21,6 @@ void ActionSetSummonFlags(void) {
     u16 zone = LOCATION_SLOT(ActionQueue.current.params[0]);
     SetSummonFlags(player, zone);
     ClearCardFlag(player, zone, CARD_FLAG_CANNOT_ATTACK);
-    SetCardFlag(player, zone, CARD_FLAG_SUMMONED_THIS_TURN);
+    SetCardFlag(player, zone, CARD_FLAG_POSITION_FIXED);
     ActionQueue.running = 0;
 }

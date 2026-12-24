@@ -1,6 +1,6 @@
-.file "_F_08078688.S"
+.file "runCardCommand.S"
 .thumb
-F_08078688:
+RunCardCommand:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -96,7 +96,7 @@ F_08078688:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    bl	TurnAttackerToDefense
+    bl	SetSelectedMonster
     b	.L_return
 .L_case_4:
     movs	r0, #1
@@ -123,7 +123,7 @@ F_08078688:
     bl	F_08077544
     b	.L_return
 .L_skip_9:
-    bl	F_0807081C
+    bl	RunDragonCannonFusion
     b	.L_return
 .L_case:
     ldrb	r2, [r5, #27]
@@ -140,7 +140,7 @@ F_08078688:
     ldrh	r5, [r5, #24]
     lsl	r0, r5, #23
     lsr	r0, r0, #28
-    bl	F_08078450
+    bl	ChangeSelectedPosition
     b	.L_return
 .L_case_2:
     ldrb	r0, [r5, #27]

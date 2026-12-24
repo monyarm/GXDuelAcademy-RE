@@ -13,7 +13,7 @@ s32 EffectDesertSunlight(struct CardEffectArgs *args) {
                     if (!LOCATION_U8_CARD(location).defense_position)
                         ChangeBattlePosition(args->player, location, 0, 0);
                 } else if (LOCATION_U8_CARD(location).defense_position) {
-                    F_0801A2BC(args->player, location, 1);
+                    FlipFieldCard(args->player, location, 1);
                 } else {
                     ChangeBattlePosition(args->player, location, 1, 1);
                 }

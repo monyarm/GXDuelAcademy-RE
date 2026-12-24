@@ -1,6 +1,6 @@
-.file "_F_08079630.S"
+.file "getMonsterCommands.S"
 .thumb
-F_08079630:
+GetMonsterCommands:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r9
     mov	r6, r8

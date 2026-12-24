@@ -13,7 +13,7 @@ s32 EffectNoAttacksForTurns(struct CardEffectArgs *args) {
             for (i = 0; i <= 4; i++) {
                 u32 location = DUEL_FIELD->select.field[OPPONENT(args->player)][i];
                 if (location != LOCATION_NONE && !LOCATION_CARD(location).face_up)
-                    F_0801A2BC(args->player, location, 1);
+                    FlipFieldCard(args->player, location, 1);
             }
         }
     }

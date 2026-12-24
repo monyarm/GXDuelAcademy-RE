@@ -34,7 +34,7 @@ void TributeCard(u32 player, u32 location, u32 source);
                         card_number_to_id[LOCATION_CARD(location).card] == offered &&               \
                         CanTributeCard(location, 1, LOCATION_NONE)) {                               \
                         TributeCard(LOCATION_PLAYER(LOCATION_CARD(location).zone), location,        \
-                                    DuelState.unk_1C_9);                                            \
+                                    DuelState.command_location);                                    \
                         return 1;                                                                   \
                     }                                                                               \
                 }                                                                                   \

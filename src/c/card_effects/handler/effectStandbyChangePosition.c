@@ -34,7 +34,7 @@ s32 EffectStandbyChangePosition(struct CardEffectArgs *args) {
                     ChangeBattlePosition(OPPONENT(args->player), location, 0, 0);
                     if (card_number_to_id[LOCATION_CARD(args->location).card] == CARD_AQUA_SPIRIT)
                         QueueActionParams(PLAYER_ACTION(args->player, ACTION_SET_CARD_FLAG), (u8)location,
-                                          CARD_FLAG_SUMMONED_THIS_TURN);
+                                          CARD_FLAG_POSITION_FIXED);
                     return EFFECT_HANDLER_STEP_125;
                 }
                 return EFFECT_HANDLER_STEP_126;

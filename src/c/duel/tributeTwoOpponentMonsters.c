@@ -17,7 +17,7 @@ void PlaySfx(u32 sound);
 s32 TributeTwoOpponentMonsters(s32 player) {
     switch (DUEL_FIELD->select.summon_cost_step) {
         case 0:
-            if (player) DUEL_FIELD->select.unk_59_0 = 0;
+            if (player) DUEL_FIELD->select.command_running = 0;
             AskQuestion(str_select_opponents_monster_to_offer);
             DUEL_FIELD->select.summon_cost_step++;
             return 0;
@@ -44,10 +44,10 @@ s32 TributeTwoOpponentMonsters(s32 player) {
                     SendCardToGraveyard((u8)DUEL_FIELD->select.summon_cost_cards,
                                         CARD_MOVE_BY(player & 1) | CARD_MOVE_TRIBUTED |
                                             CARD_DESTINATION_GRAVEYARD,
-                                        DuelState.unk_1C_9);
+                                        DuelState.command_location);
                     SendCardToGraveyard(
                         location, CARD_MOVE_BY(player & 1) | CARD_MOVE_TRIBUTED | CARD_DESTINATION_GRAVEYARD,
-                        DuelState.unk_1C_9);
+                        DuelState.command_location);
                     ProcessCardActions();
                     return 1;
                 }

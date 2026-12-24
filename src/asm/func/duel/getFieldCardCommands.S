@@ -1,6 +1,6 @@
-.file "_F_08021A90.S"
+.file "getFieldCardCommands.S"
 .thumb
-F_08021A90:
+GetFieldCardCommands:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -137,7 +137,7 @@ F_08021A90:
     add	r0, r6, #0
     mov	r1, sl
     mov	r2, r9
-    bl	F_08078E44
+    bl	GetHandCardCommands
     orr	r7, r0
     lsl	r0, r7, #16
     lsr	r7, r0, #16
@@ -172,7 +172,7 @@ F_08021A90:
     add	r0, r6, #0
     mov	r1, sl
     mov	r2, r9
-    bl	F_08079630
+    bl	GetMonsterCommands
     movs	r1, #2
     orr	r0, r1
     lsl	r0, r0, #16
@@ -224,7 +224,7 @@ F_08021A90:
     add	r0, r6, #0
     mov	r1, sl
     mov	r2, r9
-    bl	F_08079B1C
+    bl	GetSpellTrapCommands
     movs	r1, #2
     orr	r0, r1
     lsl	r0, r0, #16
@@ -313,7 +313,7 @@ F_08021A90:
     add	r0, r6, #0
     mov	r1, sl
     mov	r2, r9
-    bl	F_08079B1C
+    bl	GetSpellTrapCommands
     movs	r1, #2
     orr	r0, r1
     lsl	r0, r0, #16

@@ -6,7 +6,7 @@ void TriggerCardEffectEvent(s32 player, s32 event, s32 location);
 void QueueShowDeckTopCard(s32 player, s32 location);
 void F_08019BDC(s32 player, s32 location, s32 face_down, u16 d);
 
-void F_0801A2BC(s32 player, s32 location, u16 d) {
+void FlipFieldCard(s32 player, s32 location, u16 d) {
     s32 face_down;
 
     QueueActionParams(PLAYER_ACTION(player, 58), (u16)location, 0);

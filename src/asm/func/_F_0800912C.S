@@ -17,7 +17,7 @@ F_0800912C:
     bne	.L_skip
     b	.L_skip_2
 .L_skip:
-    bl	RunZoneChoice
+    bl	RunCommandMenu
     cmp	r0, #2
     beq	.L_skip_3
     b	.L_case_2
@@ -157,7 +157,7 @@ F_0800912C:
     add	r0, r7, #0
     add	r1, r5, #0
     add	r2, r4, #0
-    bl	F_08021D78
+    bl	GetPileCommands
     lsl	r0, r0, #16
     lsr	r0, r0, #7
     ldr	r1, [r6, #24]
@@ -237,22 +237,22 @@ F_0800912C:
     add	r6, r0, #0
     add	r1, r7, #0
     mov	r2, sl
-    bl	F_08021A90
+    bl	GetFieldCardCommands
     ldr	r7, =DuelState
     lsl	r0, r0, #16
     lsr	r0, r0, #7
     ldr	r1, [r7, #24]
-    ldr	r2, =~DuelState_zone_choices_MASK
+    ldr	r2, =~DuelState_commands_MASK
     and	r1, r2
     orr	r1, r0
     str	r1, [r7, #24]
-    ldr	r0, =DuelState_zone_choices_MASK
+    ldr	r0, =DuelState_commands_MASK
     and	r1, r0
     cmp	r1, #0
     beq	.L_skip_16
     lsl	r2, r6, #9
     ldr	r0, [r7, #28]
-    ldr	r1, =~DuelState_unk_1C_9_MASK
+    ldr	r1, =~DuelState_command_location_MASK
     and	r0, r1
     orr	r0, r2
     str	r0, [r7, #28]

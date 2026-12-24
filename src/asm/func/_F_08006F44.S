@@ -344,7 +344,7 @@ F_08006F44:
     and	r0, r3
     cmp	r0, #0
     beq	.L_skip_11
-    bl	F_08078688
+    bl	RunCardCommand
     b	.L_loop
     ldrsb	r1, [r5, r1]
     .hword 0x0000

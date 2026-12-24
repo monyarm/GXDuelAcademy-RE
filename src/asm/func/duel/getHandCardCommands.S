@@ -1,6 +1,6 @@
-.file "_F_08078E44.S"
+.file "getHandCardCommands.S"
 .thumb
-F_08078E44:
+GetHandCardCommands:
     push	{r4, r5, r6, r7, lr}
     sub	sp, #32
     add	r6, r0, #0

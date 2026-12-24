@@ -18,9 +18,9 @@ void UseFusionGate(void) {
         if (TestCardFlagAt(location, CARD_FLAG_NEGATED)) continue;
         if (card_number_to_id[LOCATION_CARD(location).card] == CARD_FUSION_GATE) {
             TriggerCardEffectEventAtLocation(EFFECT_TRIGGER(0, 0, 6, location), 0);
-            DUEL_FIELD->select.unk_59_0 = 0;
+            DUEL_FIELD->select.command_running = 0;
             return;
         }
     }
-    DUEL_FIELD->select.unk_59_0 = 0;
+    DUEL_FIELD->select.command_running = 0;
 }

@@ -7,7 +7,7 @@
 #include "game/card.h"
 #include "game/duel.h"
 
-void F_0801A2BC(u32 player, u32 location, u32 a2);
+void FlipFieldCard(u32 player, u32 location, u32 a2);
 void GainLifePoints(u32 player, u32 amount);
 
 /* turns all face-down monsters face-up, then counts the Effect Monsters on the field: Ceasefire deals 500 damage
@@ -24,7 +24,7 @@ s32 EffectFlipAllAndDamage(struct CardEffectArgs *args) {
                     u32 location = DUEL_FIELD->select.field[player][i];
 
                     if (location == LOCATION_NONE || IS_TOKEN_SLOT_U32(LOCATION_SLOT(location))) continue;
-                    if (!LOCATION_U8_CARD(location).face_up) F_0801A2BC(args->player, location, 0);
+                    if (!LOCATION_U8_CARD(location).face_up) FlipFieldCard(args->player, location, 0);
                 }
             return 127;
         case 127:

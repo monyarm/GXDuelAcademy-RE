@@ -64,7 +64,7 @@
 .equ AiWork, 0x0201A550   @ the AI's lists: candidates, chosen materials
 .equ AiSavedDuelists, 0x0201A664   @ copy of both Duelists while the AI tries something out (RestoreDuelistsForAi puts it back)
 .equ DuelEngine, 0x02020630   @ the duel command queue's state and results
-.equ MovingCard, 0x020281F8   @ a card sliding between two places of the field (F_08092210)
+.equ CommandMenu, 0x020281F8
 .equ DuelEndScreen, 0x02028210   @ steps of the end of a duel (duel_end_steps)
 .equ ChainBanner, 0x0202822C   @ the "Chain activating" / "resolving" display (F_08081E50)
 .equ CurrentDeckScreen, 0x0202824C   @ the deck_screen_records entry in use (DrawDebugMenuSprites)
@@ -110,8 +110,6 @@
 .equ AiSummonList, 0x0201A610   @ the summons the AI can make, 16 halfwords (AddAiSummon), then their number
 .equ AiPlannedSummon, 0x0201A634   @ struct AiSummon
 .equ AiBattleState, 0x0201FC90
-.equ UnkRam_0202048C, 0x0202048C
-.equ UnkRam_020204A4, 0x020204A4
 .equ UnkRam_02020632, 0x02020632
 .equ UnkRam_02020834, 0x02020834
 .equ UnkRam_02020984, 0x02020984

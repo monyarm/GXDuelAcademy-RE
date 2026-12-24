@@ -514,7 +514,7 @@ RunMainAndBattlePhases:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_14
-    bl	F_08078688
+    bl	RunCardCommand
     b	.L_skip_11
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_50:

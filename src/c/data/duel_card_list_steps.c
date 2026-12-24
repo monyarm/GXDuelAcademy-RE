@@ -14,5 +14,5 @@ const StepFunc duel_card_list_steps[] = {
     NULL, FadeInCardList, F_08087780, FadeOutCardList, CloseCardList, NULL,
 };
 
-/* by a phase of _F_08092210; meaning not traced */
-const u8 table_17ED9F8[] = {0, 5, 4, 2, 6, 4, 6, 5, 6, 5, 4, 5, 4, 6, 0, 0};
+/* of the icon of each enum CardCommand */
+const u8 card_command_palettes[] = {0, 5, 4, 2, 6, 4, 6, 5, 6, 5, 4, 5, 4, 6, 0, 0};

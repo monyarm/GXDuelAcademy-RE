@@ -33,7 +33,7 @@ s32 RunSpecialSummonWithTributes(void) {
                            CARD_PLACE(player, MonsterRecord.zone, MonsterRecord.face_up,
                                       MonsterRecord.defense_position));
             QueueActionParams(PLAYER_ACTION(player, ACTION_SET_CARD_FLAG), MonsterRecord.location,
-                              CARD_FLAG_SUMMONED_THIS_TURN);
+                              CARD_FLAG_POSITION_FIXED);
             MonsterRecord.step++;
             return 0;
         case 1:
