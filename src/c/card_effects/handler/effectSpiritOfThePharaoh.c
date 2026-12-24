@@ -18,7 +18,7 @@ s32 EffectSpiritOfThePharaoh(struct CardEffectArgs *args, u32 target) {
     if (args->negated) return 0;
     switch (EffectContext.handler_step) {
         case 128:
-            EffectContext.unk_7C7[0] = 0;
+            EffectContext.handler_counter = 0;
             EffectContext.handler_step--;
         case 127:
             if (!ConditionCanActivate(args, target)) return 0;
@@ -41,7 +41,7 @@ s32 EffectSpiritOfThePharaoh(struct CardEffectArgs *args, u32 target) {
             return 123;
         case 123:
             QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));
-            if (++EffectContext.unk_7C7[0] <= 3) return 127;
+            if (++EffectContext.handler_counter <= 3) return 127;
             return 0;
     }
     return 0;

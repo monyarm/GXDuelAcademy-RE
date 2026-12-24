@@ -20,20 +20,20 @@ s32 EffectCut5101(struct CardEffectArgs *args, u32 target) {
             case EFFECT_HANDLER_STEP_122:
                 do {
                     i = Random() % 3;
-                } while (i == EffectContext.unk_7C7[1]);
-                EffectContext.unk_7C7[1] = i;
-                if (EffectContext.unk_7C7[0]) {
-                    EffectContext.unk_7C7[0]--;
+                } while (i == EffectContext.handler_location);
+                EffectContext.handler_location = i;
+                if (EffectContext.handler_counter) {
+                    EffectContext.handler_counter--;
                     QueueActionParams(PLAYER_ACTION(args->player, ACTION_REFRESH_CARD_STATS), 15,
-                                      args->targets[EffectContext.unk_7C7[1]]);
+                                      args->targets[EffectContext.handler_location]);
                     return EFFECT_HANDLER_STEP_122;
                 }
                 QueueActionParams(PLAYER_ACTION(args->player, ACTION_REFRESH_SELECTED_CARD), args->player,
-                                  args->targets[EffectContext.unk_7C7[1]] << 8 | 15);
+                                  args->targets[EffectContext.handler_location] << 8 | 15);
                 return EFFECT_HANDLER_STEP_121;
             case EFFECT_HANDLER_STEP_121:
                 for (i = 0; i <= 2; i++) {
-                    if (i != EffectContext.unk_7C7[1]) F_080195A8(args->player, args->targets[i], 0, 0);
+                    if (i != EffectContext.handler_location) F_080195A8(args->player, args->targets[i], 0, 0);
                 }
                 return EFFECT_HANDLER_STEP_120;
             case EFFECT_HANDLER_STEP_120:

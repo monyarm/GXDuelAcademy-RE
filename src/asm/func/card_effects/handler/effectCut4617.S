@@ -20,7 +20,7 @@ EffectCut4617:
     beq	.L_skip_2
     cmp	r1, #128
     bne	.L_skip
-    ldr	r1, =EffectContext_unk_7C7
+    ldr	r1, =EffectContext_handler_counter
     add	r0, r0, r1
     movs	r1, #3
     strb	r1, [r0, #0]

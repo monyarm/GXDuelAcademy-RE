@@ -30,18 +30,18 @@ struct DuelEngine
         :12; /* without a command: a sign of life goes out every 5, the link is given up after 900 */
     u32 unk_344_20:12;
     u32 options_set; /* a bit per option_results entry */
-    u8 unk_34C_0:2;
-    u8 unk_34C_2:1;
-    u8 unk_34C_3:5;
+    u32 unk_34C_0:2;
+    u32 unk_34C_2:1;
+    u32 unk_34C_3:5;
     /* the piles still to send, cleared by SendPlayerDeck, .. */
-    u8 unk_34D_0:4;
-    u8 send_monsters:1;
-    u8 send_hand:1;
-    u8 send_deck:1;
-    u8 send_graveyard:1;
-    u8 send_fusion_deck:1;
-    u8 send_removed:1;
-    u8 unk_34E_2:6;
+    u32 unk_34D_0:4;
+    u32 send_monsters:1;
+    u32 send_hand:1;
+    u32 send_deck:1;
+    u32 send_graveyard:1;
+    u32 send_fusion_deck:1;
+    u32 send_removed:1;
+    u32 unk_34E_2:6;
     u32 unk_34F_0:1;
     u32 unk_34F_1:1;
     u32 unk_34F_2:1;

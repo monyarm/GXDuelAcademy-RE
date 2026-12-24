@@ -10,17 +10,17 @@ s32 EffectCobraJar(struct CardEffectArgs *args, u32 target) {
             case EFFECT_HANDLER_STEP_START:
                 if (!ConditionCanActivate(args, target)) return 0;
                 if (CountEmptyFieldSlots(OPPONENT(args->player)) <= 0) return 0;
-                EffectContext.unk_7C7[0] = 1;
+                EffectContext.handler_counter = 1;
                 EffectContext.handler_step--;
             case EFFECT_HANDLER_STEP_127:
-                if (EffectContext.unk_7C7[0] == 0) break;
+                if (EffectContext.handler_counter == 0) break;
                 if (F_0806CB30(args->player, args->player, 7)) goto next;
                 break;
             case EFFECT_HANDLER_STEP_126:
-                if (EffectContext.unk_7C7[0]) return EFFECT_HANDLER_STEP_127;
+                if (EffectContext.handler_counter) return EFFECT_HANDLER_STEP_127;
                 break;
             next:
-                EffectContext.unk_7C7[0]--;
+                EffectContext.handler_counter--;
                 return EFFECT_HANDLER_STEP_126;
         }
     }

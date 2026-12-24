@@ -38,7 +38,7 @@ EffectValkyrionTheMagnaWarrior:
     bl	GraveyardHasMagnetWarriors
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r0, =EffectContext_unk_7C7
+    ldr	r0, =EffectContext_handler_counter
     add	r0, r8
     strb	r5, [r0, #0]
     ldrb	r0, [r4, #0]
@@ -61,7 +61,7 @@ EffectValkyrionTheMagnaWarrior:
     mov	r9, r1
     ldr	r0, =card_number_to_id
     mov	sl, r0
-    ldr	r1, =EffectContext + EffectContext_unk_7C7
+    ldr	r1, =EffectContext + EffectContext_handler_counter
     mov	r8, r1
 .L_loop:
     lsl	r0, r2, #31

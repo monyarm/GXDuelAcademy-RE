@@ -46,7 +46,7 @@ EffectAHeroEmerges:
     bne	.L_skip_10
     b	.L_skip_2
 .L_skip_10:
-    ldr	r1, =EffectContext_unk_7C7
+    ldr	r1, =EffectContext_handler_counter
     add	r0, r6, r1
     strb	r4, [r0, #0]
     movs	r2, #249
@@ -99,7 +99,7 @@ EffectAHeroEmerges:
     lsl	r1, r1, #1
     orr	r1, r3
     bl	__modsi3
-    ldr	r1, =EffectContext_unk_7C7
+    ldr	r1, =EffectContext_handler_counter
     add	r1, r9
     strb	r0, [r1, #0]
     movs	r0, #1

@@ -9,17 +9,17 @@ s32 EffectStrayLambs(struct CardEffectArgs *args, u32 target) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:
                 if (!ConditionStrayLambs(args, target)) return 0;
-                EffectContext.unk_7C7[0] = 2;
+                EffectContext.handler_counter = 2;
                 EffectContext.handler_step--;
             case EFFECT_HANDLER_STEP_127:
-                if (EffectContext.unk_7C7[0] == 0) return 0;
+                if (EffectContext.handler_counter == 0) return 0;
                 if (F_0806CA2C(args->player, args->player, 12, 1)) goto next;
                 return 0;
             case EFFECT_HANDLER_STEP_126:
-                if (EffectContext.unk_7C7[0]) return EFFECT_HANDLER_STEP_127;
+                if (EffectContext.handler_counter) return EFFECT_HANDLER_STEP_127;
                 break;
             next:
-                EffectContext.unk_7C7[0]--;
+                EffectContext.handler_counter--;
                 return EFFECT_HANDLER_STEP_126;
         }
     }

@@ -14,15 +14,15 @@ s32 EffectTrickysMagic4(struct CardEffectArgs *args, u32 target) {
     if (!ConditionCanActivate(args, target)) return 0;
     switch (EffectContext.handler_step) {
         case EFFECT_HANDLER_STEP_START:
-            EffectContext.unk_7C7[0] = CountMonsters(OPPONENT(args->player));
-            if (CountEmptyFieldSlots(args->player) < EffectContext.unk_7C7[0]) return 0;
+            EffectContext.handler_counter = CountMonsters(OPPONENT(args->player));
+            if (CountEmptyFieldSlots(args->player) < EffectContext.handler_counter) return 0;
             EffectContext.handler_step--;
         case 127:
-            if (EffectContext.unk_7C7[0] == 0) return 0;
+            if (EffectContext.handler_counter == 0) return 0;
             if (!F_0806CA2C(args->player, args->player, 13, 1)) return 0;
-            EffectContext.unk_7C7[0]--;
+            EffectContext.handler_counter--;
             return 126;
         case 126:
-            if (EffectContext.unk_7C7[0]) return 127;
+            if (EffectContext.handler_counter) return 127;
     }
 }

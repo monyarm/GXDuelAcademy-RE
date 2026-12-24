@@ -32,7 +32,7 @@ EffectMultiply:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     bl	CountEmptyFieldSlots
-    ldr	r2, =EffectContext_unk_7C7
+    ldr	r2, =EffectContext_handler_counter
     add	r1, r6, r2
     strb	r0, [r1, #0]
     ldrb	r0, [r5, #0]
@@ -40,7 +40,7 @@ EffectMultiply:
     strb	r0, [r5, #0]
 .L_skip_2:
     ldr	r0, =EffectContext
-    ldr	r1, =EffectContext_unk_7C7
+    ldr	r1, =EffectContext_handler_counter
     add	r5, r0, r1
     ldrb	r0, [r5, #0]
     cmp	r0, #0
@@ -57,7 +57,7 @@ EffectMultiply:
     b	.L_skip
     .ltorg
 .L_skip_4:
-    ldr	r2, =EffectContext_unk_7C7
+    ldr	r2, =EffectContext_handler_counter
     add	r0, r6, r2
     ldrb	r0, [r0, #0]
     cmp	r0, #0

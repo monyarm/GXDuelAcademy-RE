@@ -192,7 +192,8 @@ enum Action
     ACTION_ATTACK_MONSTER = 96, /* parameters: the attacker, the attacked monster */
     ACTION_ATTACK_DIRECTLY = 97,
     ACTION_END_BATTLE = 100,
-    ACTION_UNK_101 = 101, /* sets bit 3 of 0x02020C21 */
+    ACTION_UNK_101 = 101,       /* sets bit 3 of 0x02020C21 */
+    ACTION_NEGATE_ATTACK = 102, /* parameter: the attacker; the battle goes to its last step */
 };
 
 /* the action queue takes halfwords */

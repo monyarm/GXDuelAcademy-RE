@@ -16,7 +16,7 @@ s32 EffectThunderDragon(struct CardEffectArgs *args) {
     if (args->negated) return 0;
     switch (EffectContext.handler_step) {
         case 128:
-            EffectContext.unk_7C7[0] = 2;
+            EffectContext.handler_counter = 2;
             EffectContext.handler_step--;
         case 127:
             for (i = 0; i < Duelist[args->player].deck_count; i++) {
@@ -24,7 +24,7 @@ s32 EffectThunderDragon(struct CardEffectArgs *args) {
 
                 if (card_number_to_id[LOCATION_U8_CARD(location).card] == CARD_THUNDER_DRAGON) {
                     args->targets[0] = location;
-                    if (EffectContext.unk_7C7[0] == 2) {
+                    if (EffectContext.handler_counter == 2) {
                         PromptState.answer = 1;
                     } else {
                         ReplaceStringInTemplate2(text, str_will_you_add_5_s_7_to_your_hand_from_the,
@@ -39,7 +39,7 @@ s32 EffectThunderDragon(struct CardEffectArgs *args) {
         case 126:
             if (PromptState.answer != 0) {
                 MoveCardToHand(args->player, args->targets[0], args->location);
-                if (--EffectContext.unk_7C7[0] != 0) return 127;
+                if (--EffectContext.handler_counter != 0) return 127;
             }
             QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));
             return 100;

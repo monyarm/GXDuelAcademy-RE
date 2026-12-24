@@ -617,7 +617,7 @@ RunAction:
     bl	F_0801B9A0
     b	.L_skip_2
 .L_case_102:
-    bl	F_0801B944
+    bl	ActionNegateAttack
     b	.L_skip_2
 .L_case_104:
     bl	F_0801F304

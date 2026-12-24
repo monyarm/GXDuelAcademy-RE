@@ -81,7 +81,7 @@ EffectCyberJar:
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
     lsr	r0, r0, #31
-    ldr	r4, =EffectContext_unk_7C7
+    ldr	r4, =EffectContext_handler_counter
     add	r1, r2, r4
     movs	r4, #0
     strb	r0, [r1, #0]
@@ -212,7 +212,7 @@ EffectCyberJar:
     lsr	r2, r2, #24
     add	r1, r5, #0
     bl	MoveCardToHand
-    ldr	r1, =EffectContext + EffectContext_unk_7C7 + 0x1
+    ldr	r1, =EffectContext + EffectContext_handler_location
     ldrb	r0, [r1, #0]
     add	r0, #1
     strb	r0, [r1, #0]

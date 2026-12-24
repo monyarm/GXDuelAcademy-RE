@@ -21,12 +21,12 @@ s32 EffectTheCheerfulCoffin(struct CardEffectArgs *args, u32 target) {
     if (args->negated) return 0;
     switch (EffectContext.handler_step) {
         case 128:
-            EffectContext.unk_7C7[0] = 3;
+            EffectContext.handler_counter = 3;
             EffectContext.handler_step--;
         case 127:
-            if (EffectContext.unk_7C7[0] == 0) break;
+            if (EffectContext.handler_counter == 0) break;
             if (!ConditionTheCheerfulCoffin(args, target)) break;
-            if (EffectContext.unk_7C7[0] == 3) {
+            if (EffectContext.handler_counter == 3) {
                 PromptState.answer = 1;
                 return 126;
             }
@@ -45,7 +45,7 @@ s32 EffectTheCheerfulCoffin(struct CardEffectArgs *args, u32 target) {
                 if (CARD_STATS_RACE(card_stats[card]) <= 20) {
                     PlaySfx(SOUND_CONFIRM);
                     F_08019598(args->player, location, 0);
-                    EffectContext.unk_7C7[0]--;
+                    EffectContext.handler_counter--;
                     return 127;
                 }
                 PlaySfx(SOUND_ERROR);

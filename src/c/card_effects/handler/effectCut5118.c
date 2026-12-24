@@ -26,13 +26,13 @@ s32 EffectCut5118(struct CardEffectArgs *args, u32 target) {
                 return EFFECT_HANDLER_STEP_126;
             case EFFECT_HANDLER_STEP_126:
                 if (!PromptState.answer) break;
-                EffectContext.unk_7C7[0] =
+                EffectContext.handler_counter =
                     CountEffectCandidates(args->player, CARD_ORD_5118, EffectContext.handler_value);
             case EFFECT_HANDLER_STEP_124:
                 return EFFECT_HANDLER_STEP_125;
             case EFFECT_HANDLER_STEP_125:
-                if (EffectContext.unk_7C7[0]) {
-                    EffectContext.unk_7C7[0]--;
+                if (EffectContext.handler_counter) {
+                    EffectContext.handler_counter--;
                     return EFFECT_HANDLER_STEP_124;
                 }
                 break;

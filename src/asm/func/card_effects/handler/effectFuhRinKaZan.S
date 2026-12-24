@@ -69,7 +69,7 @@ EffectFuhRinKaZan:
     ldr	r3, =EffectContext
     movs	r1, #15
     and	r0, r1
-    ldr	r4, =EffectContext_unk_7C7
+    ldr	r4, =EffectContext_handler_counter
     add	r1, r3, r4
     movs	r2, #0
     strb	r0, [r1, #0]

@@ -1,0 +1,58 @@
+#include "global.h"
+#include "card_ids.h"
+#include "strings/system_string.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/DuelState.h"
+#include "structs/Duelist.h"
+#include "structs/EffectContext.h"
+#include "game/card.h"
+#include "game/duel.h"
+
+void SendCardToGraveyard(u32 location, u32 reason, u32 source);
+void CleanupCardActions(void);
+void ProcessCardActions(void);
+
+/* takes a monster from the Fusion Deck: Cyber-Stein Special Summons it, Gale Dogra sends it to the Graveyard */
+s32 EffectFromFusionDeck(struct CardEffectArgs *args) {
+    const char *question;
+
+    if (args->negated) return 0;
+    switch (EffectContext.handler_step) {
+        case 128:
+            if (Duelist[args->player].fusion_deck_count == 0) return 0;
+            if (args->player == 1) {
+                if (F_08072ECC(LOCATION_CARD(args->location).card, 0)) return 126;
+                return 0;
+            }
+            switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
+                case CARD_CYBER_STEIN:
+                    if (NoEmptyFieldSlots(args->player)) return 0;
+                    question = str_select_monster_in_the_list_to_special_su_2;
+                    break;
+                case CARD_GALE_DOGRA:
+                    question = str_select_monster_in_the_list_to_discard_to;
+                    break;
+                default:
+                    return 0;
+            }
+            AskQuestion(question);
+            return 127;
+        case 127:
+            FusionSummonDialogue(args->player, 18, card_number_to_id[LOCATION_CARD(args->location).card], 0);
+            return 126;
+        case 126:
+            switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
+                case CARD_CYBER_STEIN:
+                    RecordMonsterSummon(args->player, DuelState.chosen[0].location, 0, 1, 0);
+                    return 100;
+                case CARD_GALE_DOGRA:
+                    CleanupCardActions();
+                    SendCardToGraveyard(DuelState.chosen[0].location, CARD_MOVE_BY(args->player & 1) | 1,
+                                        args->location);
+                    ProcessCardActions();
+                    return 100;
+            }
+            break;
+    }
+    return 0;
+}

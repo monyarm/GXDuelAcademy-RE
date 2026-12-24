@@ -180,7 +180,7 @@ EffectMorphingJar2:
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #30
     lsr	r1, r1, #31
-    ldr	r3, =EffectContext_unk_7C7
+    ldr	r3, =EffectContext_handler_counter
     add	r0, r0, r3
     strb	r1, [r0, #0]
     movs	r0, #126
@@ -207,7 +207,7 @@ EffectMorphingJar2:
     movs	r1, #249
     lsl	r1, r1, #3
     add	r6, r0, r1
-    ldr	r2, =EffectContext_unk_7C7
+    ldr	r2, =EffectContext_handler_counter
     add	r1, r0, r2
     ldrb	r2, [r1, #0]
     mov	r7, r9

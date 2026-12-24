@@ -143,7 +143,7 @@ EffectGatlingDragon:
     add	r1, r5, #0
     bl	DestroyCard
     ldr	r0, =EffectContext
-    ldr	r4, =EffectContext_unk_7C7
+    ldr	r4, =EffectContext_handler_counter
     add	r0, r0, r4
     ldrb	r1, [r0, #0]
     sub	r1, #1
@@ -158,7 +158,7 @@ EffectGatlingDragon:
     movs	r2, #0
     ldr	r0, =TargetSelect
     mov	r9, r0
-    ldr	r1, =EffectContext + EffectContext_unk_7C7
+    ldr	r1, =EffectContext + EffectContext_handler_counter
     mov	r8, r1
 .L_loop_2:
     movs	r6, #0

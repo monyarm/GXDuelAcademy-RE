@@ -51,7 +51,10 @@ struct EffectContext
     u32 unk_7C0_26:6;
     u8 unk_7C4[2];
     EffectHandlerStep16 handler_step:8;
-    u8 unk_7C7[5];
+    u8 handler_counter;     /* what is left to do, or done, over the handler's steps */
+    u16 handler_location:8; /* the card the handler asked about */
+    u16 unk_7C8_8:8;
+    u8 unk_7CA[2];
     u8 unk_7CC_0:1;
     u8 unk_7CC_1:7;
     u8 unk_7CD[3];

@@ -9,16 +9,16 @@ s32 EffectScapegoat(struct CardEffectArgs *args, u32 target) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:
                 if (!ConditionScapegoat(args, target)) return 0;
-                EffectContext.unk_7C7[0] = 4;
+                EffectContext.handler_counter = 4;
                 EffectContext.handler_step--;
             case EFFECT_HANDLER_STEP_127:
-                if (EffectContext.unk_7C7[0] && F_0806CA2C(args->player, args->player, 3, 1)) goto next;
+                if (EffectContext.handler_counter && F_0806CA2C(args->player, args->player, 3, 1)) goto next;
                 return EFFECT_HANDLER_STEP_10;
             case EFFECT_HANDLER_STEP_126:
-                if (EffectContext.unk_7C7[0]) return EFFECT_HANDLER_STEP_127;
+                if (EffectContext.handler_counter) return EFFECT_HANDLER_STEP_127;
                 break;
             next:
-                EffectContext.unk_7C7[0]--;
+                EffectContext.handler_counter--;
                 return EFFECT_HANDLER_STEP_126;
         }
     }

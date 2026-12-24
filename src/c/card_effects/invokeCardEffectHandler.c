@@ -16,7 +16,7 @@ s32 InvokeCardEffectHandler(void) {
             EffectContext.handler = card_effect_table[EffectContext.effect_index].handler;
             if (EffectContext.handler == NULL) return 1;
             EffectContext.handler_step = EFFECT_HANDLER_STEP_START;
-            EffectContext.unk_7C7[0] = 0;
+            EffectContext.handler_counter = 0;
             DuelEngine.handler_step++;
         case 1:
             if (DuelEngine.has_effect_target)

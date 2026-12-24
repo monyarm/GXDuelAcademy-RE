@@ -13,7 +13,7 @@ s32 EffectMiracleDig(struct CardEffectArgs *args, u32 target) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:
                 if (!ConditionMiracleDig(args, target)) break;
-                EffectContext.unk_7C7[0] = 3;
+                EffectContext.handler_counter = 3;
                 EffectContext.handler_step--;
             case EFFECT_HANDLER_STEP_127:
                 if (CountEffectCandidates(args->player, CARD_MIRACLE_DIG, 0)) {
@@ -27,7 +27,7 @@ s32 EffectMiracleDig(struct CardEffectArgs *args, u32 target) {
                 return EFFECT_HANDLER_STEP_125;
             case EFFECT_HANDLER_STEP_125:
                 MoveCardToGraveyard(args->player, DuelState.chosen[0].location, args->location);
-                if (--EffectContext.unk_7C7[0]) return EFFECT_HANDLER_STEP_127;
+                if (--EffectContext.handler_counter) return EFFECT_HANDLER_STEP_127;
                 return EFFECT_HANDLER_STEP_10;
         }
     }
