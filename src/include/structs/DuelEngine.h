@@ -50,12 +50,17 @@ struct DuelEngine
     u32 unk_34F_5:1;
     u32 unk_34F_6:1;
     u32 unk_34F_7:1;
-    u8 unk_350_0:1;
-    u8 unk_350_1:1;
-    u8 unk_350_2:1;
-    u8 unk_350_3:1;
-    u8 unk_350_4:4;
-    u8 unk_351[0x249];
+    u32 unk_350_0:1;
+    u32 unk_350_1:1;
+    u32 unk_350_2:1;
+    u32 unk_350_3:1;
+    u32 unk_350_4:4;
+    u32 unk_351_0:1;
+    u32 unk_351_1:1;
+    u32 unk_351_2:1;
+    u32 unk_351_3:1;
+    u32 unk_351_4:4;
+    u8 unk_352[0x248];
     u16 question_step; /* PromptEffectQuestion */
     u16 question_card;
     u8 unk_59E[4];
