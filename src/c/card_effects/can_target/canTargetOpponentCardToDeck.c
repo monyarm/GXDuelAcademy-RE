@@ -1,4 +1,5 @@
 #include "global.h"
+#include "card_predicates/stays_on_field_cases.inc"
 #include "card_ids.h"
 #include "game/card.h"
 #include "game/duel.h"
@@ -21,14 +22,8 @@ s32 CanTargetOpponentCardToDeck(struct CardEffectArgs *args, u16 target) {
                         break;
                     default:
                         switch (card_number_to_id[LOCATION_CARD(target).card]) {
-                            case CARD_ORD_5098:
-                            case CARD_SWORDS_OF_REVEALING_LIGHT:
-                            case CARD_ORD_4078:
-                            case CARD_METALMORPH:
-                            case CARD_ORD_5275:
-                            case CARD_NIGHTMARES_STEELCAGE:
-                            case CARD_RED_GADGET_STRONGHOLD:
-                                stays = 1;
+                            STAYS_ON_FIELD_CASES
+                            stays = 1;
                         }
                 }
         }

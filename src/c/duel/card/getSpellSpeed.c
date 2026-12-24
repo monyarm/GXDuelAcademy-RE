@@ -1,4 +1,5 @@
 #include "global.h"
+#include "card_predicates/quick_effect_cases.inc"
 #include "card_ids.h"
 #include "game/card.h"
 
@@ -21,13 +22,8 @@ s32 GetSpellSpeed(u16 card) {
             return 1;
     }
     switch (id) {
-        case CARD_DARK_PALADIN:
-        case CARD_INJECTION_FAIRY_LILY:
-        case CARD_MARYOKUTAI:
-        case CARD_A_TEAM_TRAP_DISPOSAL_UNIT:
-        case CARD_THEINEN_THE_GREAT_SPHINX:
-        case CARD_WINGED_KURIBOH_LV10:
-            return 2;
+        QUICK_EFFECT_CASES
+        return 2;
     }
     if (category == 1) {
         if (IsFlipEffectMonster(card)) return 2;

@@ -46,7 +46,10 @@ NUM_CARDS = 1200
 # Traits that cannot be read back by running a predicate, so a re-export keeps the committed ones.
 # no_own_summon_rule: CanSpecialSummonFromHand names the card only to refuse it, as it does any card it
 # does not name; only the original's code shows the difference.
-KEPT_TRAITS = ('no_own_summon_rule',)
+# The others stand in switches of the functions that use them, not of predicates.
+KEPT_TRAITS = (
+    'no_own_summon_rule', 'quick_effect', 'trap_monster', 'stays_on_field',
+    'defense_after_attack', 'attacks_twice', 'targets_graveyard', 'destroys_spell_trap')
 
 
 def _signed(value: int, bits: int) -> int:

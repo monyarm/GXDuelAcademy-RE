@@ -77,6 +77,30 @@
     "Slifer Red": "オシリス・レッド",
     "Zane's Room": "丸藤　亮の部屋"
   },
+  // The frame drawn around a room (src/png/ui/room_frames/<name>.png), in the order of the ROM's
+  // tables behind "default", which every other room has.
+  "room_frames": {
+    "duel_arena": ["Duel Academy (Duel Arena)"],
+    "test_room": ["Duel Academy (Test Room)"],
+    "offices": ["Duel Academy (Classroom)", "Duel Academy (Principal's Office)", "Duel Academy (Dr. Crowler's Room)"],
+    "gym_shop": ["Duel Academy (Gym)", "Duel Academy (Shop)"],
+    "obelisk_dorm": [
+      "Obelisk Blue - Boys' Dorm (Lobby)", "Obelisk Blue - Boys' Dorm (Your Room)",
+      "Obelisk Blue - Girls' Dorm (Lobby)", "Obelisk Blue - Girls' Dorm (Your Room)"
+    ],
+    "ra_dorm": ["Ra Yellow Dorm (Cafeteria)", "Ra Yellow Dorm (Your Room)"],
+    "slifer_dorm": [
+      "Slifer Red Dorm (Cafeteria)", "Slifer Red Dorm (Your Room)", "Slifer Red Dorm (Headmaster's Room)",
+      "Slifer Red Dorm (Jaden's Room)"
+    ],
+    "ocean": ["Ocean (Next to Ocean)"],
+    "volcano": ["Volcano (Near Crater)"],
+    "harbor": ["Harbor (Harbor)"],
+    "outdoors": [
+      "Duel Academy (Front of School)", "Obelisk Blue - Boys' Dorm (Front of Dorm)",
+      "Obelisk Blue - Girls' Dorm (Front of Dorm)", "Ra Yellow Dorm (Front of Dorm)", "Slifer Red Dorm (Front of Dorm)"
+    ]
+  },
   "extras": {
     "zane_room": "Zane's Room"
   }

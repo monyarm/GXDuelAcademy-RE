@@ -49,6 +49,11 @@ def _archetype_cases(fwd, ords) -> str:
     return ''.join(f'        case {_cname(fwd, o)}:\n' if o in fwd else f'        case {o}: /* cut card */\n' for o in ords)
 
 
+# traits that are 1 for the cards of a <TRAIT>_CASES list
+FLAG_TRAITS = ('no_own_summon_rule', 'quick_effect', 'trap_monster', 'stays_on_field',
+               'defense_after_attack', 'attacks_twice', 'targets_graveyard', 'destroys_spell_trap')
+
+
 def frags(every, fwd) -> dict:
     out = {}
     lists = archetypes.Archetypes().case_lists()
@@ -111,8 +116,8 @@ def frags(every, fwd) -> dict:
     # the monsters CanSpecialSummonFromHand sends to CanAiSummonByBanishing, which looks up their ai record
     out['summoned_by_banishing_cases.inc'] = _case_list(every, fwd, lambda c: 'ai' in c)
 
-    out['no_own_summon_rule_cases.inc'] = _case_list(
-        every, fwd, lambda c: c.get('traits', {}).get('no_own_summon_rule'))
+    for key in FLAG_TRAITS:
+        out[f'{key}_cases.inc'] = _case_list(every, fwd, lambda c, k=key: c.get('traits', {}).get(k))
 
     for limit in (1, 3):
         out[f'can_place_spell_counter_limit_{limit}_cases.inc'] = _case_list(

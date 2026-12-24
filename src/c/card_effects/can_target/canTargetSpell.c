@@ -1,4 +1,5 @@
 #include "global.h"
+#include "card_predicates/trap_monster_cases.inc"
 #include "card_ids.h"
 #include "game/card.h"
 #include "game/duel.h"
@@ -16,11 +17,8 @@ s32 CanTargetSpell(struct CardEffectArgs *args, u16 target) {
                 return 1;
             }
             switch (card_number_to_id[LOCATION_CARD(target).card]) {
-                case CARD_METAL_REFLECT_SLIME:
-                case CARD_EMBODIMENT_OF_APOPHIS:
-                case CARD_ORD_5935:
-                case CARD_RED_GADGET_STRONGHOLD:
-                    goto accept;
+                TRAP_MONSTER_CASES
+                goto accept;
             }
     }
     return 0;

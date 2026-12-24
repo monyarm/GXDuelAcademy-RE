@@ -2994,6 +2994,9 @@
   ],
   "effect": "EffectNoAttacksForTurns",
   "password_cost": 5000,
+  "traits": {
+   "stays_on_field": 1
+  },
   "name_jp": "光の護封剣",
   "description_jp": "相手フィールド上に存在する全てのモンスターを表側表示にする。このカードは発動後（相手ターンで数えて）３ターンの間フィールド上に残り続ける。このカードがフィールド上に存在する限り、相手フィールド上モンスターは攻撃宣言を行う事ができない。"
  },
@@ -5771,6 +5774,9 @@
    "can_target": "CanTargetEquip",
    "select_target": "SelectTargetEquip"
   },
+  "traits": {
+   "stays_on_field": 1
+  },
   "name_jp": "メタル化・魔法反射装甲",
   "description_jp": "モンスター１体の攻撃力・守備力を３００ポイントアップ！さらに装備モンスターが攻撃した時、ダメージ計算時の攻撃力に相手モンスターの攻撃力の半分をプラスする。"
  },
@@ -7826,6 +7832,9 @@
    "can_target": "CanTargetTrapCard",
    "select_target": "SelectTargetTrapCard"
   },
+  "traits": {
+   "destroys_spell_trap": 1
+  },
   "name_jp": "罠はずし",
   "description_jp": "表側表示でフィールド上に存在する罠カードを１枚選択して破壊する。"
  },
@@ -7878,6 +7887,9 @@
    "select_target": "SelectTargetGraveyardCard"
   },
   "password_cost": 20000,
+  "traits": {
+   "targets_graveyard": 1
+  },
   "name_jp": "死者蘇生",
   "description_jp": "自分または相手の墓地からモンスターを１体選択する。選択したモンスターを自分のフィールド上に特殊召喚する。"
  },
@@ -7895,6 +7907,9 @@
    "handler": "EffectDestroySpellTrapTarget",
    "can_target": "CanTargetSpell",
    "select_target": "SelectTargetSpell"
+  },
+  "traits": {
+   "destroys_spell_trap": 1
   },
   "name_jp": "魔法除去",
   "description_jp": "フィールド上の魔法カードを１枚破壊する。選択したカードがセットされている場合、そのカードをめくって確認し、魔法カードなら破壊する。罠カードの場合は元に戻す。"
@@ -7935,6 +7950,9 @@
   "effect": {
    "handler": "EffectBanishFromGraveyard",
    "condition": "ConditionGravediggerGhoul"
+  },
+  "traits": {
+   "targets_graveyard": 1
   },
   "name_jp": "墓掘りグール",
   "description_jp": "相手の墓地から１枚または２枚のモンスターカードを選択する。選択したカードをゲームから除外する。"
@@ -8825,6 +8843,9 @@
    "select_target": "SelectTargetSpellTrap"
   },
   "password_cost": 10000,
+  "traits": {
+   "destroys_spell_trap": 1
+  },
   "name_jp": "サイクロン",
   "description_jp": "フィールド上の魔法または罠カード１枚を破壊する。"
  },
@@ -9416,6 +9437,9 @@
    "condition": "ConditionBackupSoldier",
    "select_target": "SelectTargetBackupSoldier"
   },
+  "traits": {
+   "targets_graveyard": 1
+  },
   "name_jp": "補充要員",
   "description_jp": "自分の墓地にモンスターカードが５枚以上存在する時に発動する事ができる。自分の墓地から効果モンスター以外の攻撃力１５００以下のモンスターカードを３枚まで手札に加える。"
  },
@@ -9581,6 +9605,9 @@
    "handler": "EffectShallowGrave",
    "condition": "ConditionTheShallowGrave"
   },
+  "traits": {
+   "targets_graveyard": 1
+  },
   "name_jp": "浅すぎた墓穴",
   "description_jp": "自分と相手はそれぞれの墓地からモンスターを１体選択し、守備表示でフィールド上にセットする。"
  },
@@ -9606,6 +9633,9 @@
    "select_target": "SelectTargetGraveyardCard"
   },
   "password_cost": 5000,
+  "traits": {
+   "targets_graveyard": 1
+  },
   "name_jp": "早すぎた埋葬",
   "description_jp": "８００ライフポイントを払う。自分の墓地からモンスターカードを１体選択して攻撃表示でフィールド上に特殊召喚し、このカードを装備する。このカードが破壊された時、装備モンスターを破壊する。"
  },
@@ -9947,6 +9977,9 @@
    "can_target": "CanTargetOpponentSpellTrap",
    "select_target": "SelectTargetDustTornado"
   },
+  "traits": {
+   "destroys_spell_trap": 1
+  },
   "name_jp": "砂塵の大竜巻",
   "description_jp": "相手フィールド上の魔法または罠カード１枚を破壊する。破壊した後、自分の手札から魔法か罠カード１枚をセットする事ができる。"
  },
@@ -9971,6 +10004,9 @@
    "select_target": "SelectTargetGraveyardCard"
   },
   "password_cost": 5000,
+  "traits": {
+   "targets_graveyard": 1
+  },
   "name_jp": "リビングデッドの呼び声",
   "description_jp": "自分の墓地からモンスター１体を選択し、攻撃表示で特殊召喚する。このカードがフィールド上に存在しなくなった時、そのモンスターを破壊する。そのモンスターが破壊された時このカードを破壊する。"
  },
@@ -10373,6 +10409,9 @@
   "subtypes": [
    "effect"
   ],
+  "traits": {
+   "quick_effect": 1
+  },
   "name_jp": "お注射天使リリー",
   "description_jp": "このカードが自分・相手のターンに戦闘を行う場合、そのダメージステップ時に発動する事ができる。２０００ライフポイントを払う事で、このカードの攻撃力はダメージ計算時のみ３０００ポイントアップする。"
  },
@@ -10985,6 +11024,9 @@
    "type": "Normal"
   },
   "effect": "EffectNoAttacksForTurns",
+  "traits": {
+   "stays_on_field": 1
+  },
   "name_jp": "悪夢の鉄檻",
   "description_jp": "全てのモンスターは（相手ターンで数えて）２ターンの間攻撃できない。２ターン後このカードを破壊する。"
  },
@@ -11175,6 +11217,9 @@
   "subtypes": [
    "effect"
   ],
+  "traits": {
+   "attacks_twice": 1
+  },
   "name_jp": "隼の騎士",
   "description_jp": "このカードは１度のバトルフェイズ中に２回攻撃する事ができる。"
  },
@@ -11291,6 +11336,9 @@
   "subtypes": [
    "effect"
   ],
+  "traits": {
+   "defense_after_attack": 1
+  },
   "name_jp": "ゴブリン突撃部隊",
   "description_jp": "このカードは攻撃した場合、バトルフェイズ終了時に守備表示になる。次の自分ターン終了時までこのカードは表示形式を変更できない。"
  },
@@ -12158,6 +12206,9 @@
    "handler": "EffectTrapMonster",
    "condition": "ConditionEmbodimentOfApophis"
   },
+  "traits": {
+   "trap_monster": 1
+  },
   "name_jp": "アポピスの化神",
   "description_jp": "このカードはメインフェイズにしか発動できない。発動後モンスターカード（爬虫類族・地・星４・攻１６００／守１８００）となり、モンスターカードゾーンに特殊召喚する。（罠カードとしても扱う）"
  },
@@ -12353,6 +12404,9 @@
   "subtypes": [
    "effect"
   ],
+  "traits": {
+   "targets_graveyard": 1
+  },
   "name_jp": "霊滅術師　カイクウ",
   "description_jp": "このカードが相手に戦闘ダメージを与える度に、相手墓地から２枚までモンスターを除外する事ができる。またこのカードがフィールド上に存在する限り、相手は墓地のカードをゲームから除外する事はできない。"
  },
@@ -12623,6 +12677,9 @@
   "subtypes": [
    "effect"
   ],
+  "traits": {
+   "quick_effect": 1
+  },
   "name_jp": "魔力吸収球体",
   "description_jp": "この効果は相手ターンにしか使用できない。相手が魔法カードを発動した時、表側表示のこのカードを生け贄に捧げる事で魔法カードの発動を無効にし、それを破壊する。"
  },
@@ -13588,6 +13645,9 @@
   "subtypes": [
    "effect"
   ],
+  "traits": {
+   "targets_graveyard": 1
+  },
   "name_jp": "アギド",
   "description_jp": "このカードが戦闘によって破壊され墓地に送られた時、サイコロを１回振る。自分の墓地から、サイコロの出た目と同じレベルの天使族モンスター１体を特殊召喚する事ができる。（６の目が出た場合は、レベル６以上のモンスターを含む）"
  },
@@ -14514,7 +14574,8 @@
    ]
   },
   "traits": {
-   "toon_class": 3
+   "toon_class": 3,
+   "defense_after_attack": 1
   },
   "subtypes": [
    "effect",
@@ -15554,6 +15615,9 @@
   "subtypes": [
    "effect"
   ],
+  "traits": {
+   "defense_after_attack": 1
+  },
   "name_jp": "ジャイアント・オーク",
   "description_jp": "このカードは攻撃した場合、バトルフェイズ終了時に守備表示になる。次の自分ターン終了時までこのカードの表示形式は変更できない。"
  },
@@ -15750,6 +15814,9 @@
    "condition": "ConditionPayLpRevive",
    "cost": "CostPayLp",
    "select_target": "SelectTargetGraveyardCard"
+  },
+  "traits": {
+   "targets_graveyard": 1
   },
   "name_jp": "自律行動ユニット",
   "description_jp": "１５００ライフポイントを払う。相手の墓地からモンスターを１体選択して攻撃表示で自分フィールド上に特殊召喚し、このカードを装備する。このカードがフィールド上に存在しなくなった時、装備モンスターを破壊する。"
@@ -15979,7 +16046,8 @@
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
    "cannot_be_normal_summoned": 1,
-   "no_own_summon_rule": 1
+   "no_own_summon_rule": 1,
+   "quick_effect": 1
   },
   "name_jp": "超魔導剣士−ブラック・パラディン",
   "description_jp": "<dark_magician>＋<buster_blader>　このモンスターは融合召喚でしか特殊召喚できない。このカードがフィールド上に表側表示で存在する限り、手札を１枚捨てる事で魔法の発動を無効にし、それを破壊する事ができる。全てのフィールド上と全ての墓地のドラゴン族モンスター１体につき、このカードの攻撃力は５００ポイントアップする。"
@@ -16739,6 +16807,9 @@
   "effect": {
    "handler": "EffectTrapMonster",
    "condition": "ConditionOnSummon"
+  },
+  "traits": {
+   "trap_monster": 1
   },
   "name_jp": "メタル・リフレクト・スライム",
   "description_jp": "このカードは発動後モンスターカード（水族・水・星１０・攻０／守３０００）となり、自分のモンスターカードゾーンに守備表示で特殊召喚する。このカードは攻撃をする事ができない。（このカードは罠カードとしても扱う）"
@@ -17854,6 +17925,9 @@
    "effect",
    "flip"
   ],
+  "traits": {
+   "targets_graveyard": 1
+  },
   "name_jp": "混沌の呪術師",
   "description_jp": "リバース：自分または相手の墓地からモンスターカードを１枚選択する。選択したカードをゲームから除外する。"
  },
@@ -18896,6 +18970,9 @@
   "subtypes": [
    "effect"
   ],
+  "traits": {
+   "attacks_twice": 1
+  },
   "name_jp": "不意打ち又佐",
   "description_jp": "このカードは１度のバトルフェイズ中に２回攻撃する事ができる。このカードは表側表示でフィールド上に存在する限り、コントロールを変更する事はできない。"
  },
@@ -19593,6 +19670,9 @@
   "subtypes": [
    "effect"
   ],
+  "traits": {
+   "attacks_twice": 1
+  },
   "name_jp": "マーメイド・ナイト",
   "description_jp": "<umi>がフィールド上に存在する限り、このカードは一度のバトルフェイズ中に２回攻撃をする事ができる。"
  },
@@ -20658,6 +20738,9 @@
    "condition": "ConditionGraveyardHasMonster",
    "select_target": "SelectTargetGraveyardCard"
   },
+  "traits": {
+   "targets_graveyard": 1
+  },
   "name_jp": "蘇りし魂",
   "description_jp": "自分の墓地から通常モンスター１体を守備表示で特殊召喚する。このカードがフィールド上に存在しなくなった時、そのモンスターを破壊する。そのモンスターが破壊された時このカードを破壊する。"
  },
@@ -20814,7 +20897,8 @@
   ],
   "traits": {
    "cannot_be_special_summoned": 1,
-   "no_own_summon_rule": 1
+   "no_own_summon_rule": 1,
+   "quick_effect": 1
   },
   "name_jp": "スフィンクス・アンドロジュネス",
   "description_jp": "このカードは通常召喚できない。自分フィールド上の<andro_sphinx>と<sphinx_teleia>が同時に破壊された時、５００ライフポイントを払う事でのみ手札またはデッキから特殊召喚する事ができる。このカードが特殊召喚に成功した時、５００ライフポイントを払う事で、エンドフェイズ終了時までこのカードの攻撃力は３０００ポイントアップする。"
@@ -21498,6 +21582,10 @@
    "handler": "EffectTrapMonster",
    "condition": "ConditionOnSummon"
   },
+  "traits": {
+   "trap_monster": 1,
+   "stays_on_field": 1
+  },
   "name_jp": "機動砦　ストロング・ホールド",
   "description_jp": "このカードは発動後モンスターカード（機械族・地・星４・攻０／守２０００）となり、自分のモンスターカードゾーンに守備表示で特殊召喚する。自分フィールド上に<green_gadget><red_gadget><yellow_gadget>が全て表側表示で存在する限り、このカードの攻撃力は３０００になる。（このカードは罠カードとしても扱う）"
  },
@@ -22066,6 +22154,9 @@
   "subtypes": [
    "effect"
   ],
+  "traits": {
+   "quick_effect": 1
+  },
   "name_jp": "トラップ処理班　Ａチーム",
   "description_jp": "この効果は相手ターンでも使用する事ができる。相手が罠カードを発動した時、表側表示のこのカードを生け贄に捧げる事で罠カードの発動を無効にし、それを破壊する。"
  },
@@ -22126,7 +22217,8 @@
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_normal_summoned": 1,
+   "targets_graveyard": 1
   },
   "name_jp": "闇魔界の竜騎士　ダークソード",
   "description_jp": "<dark_blade>＋<pitch_dark_dragon>このカードが相手に戦闘ダメージを与える度に、相手の墓地から３枚までモンスターカードを選択し、ゲームから除外する事ができる。"
@@ -22858,6 +22950,9 @@
    "cost": "CostPayLp",
    "select_target": "SelectTargetGraveyardCard"
   },
+  "traits": {
+   "targets_graveyard": 1
+  },
   "name_jp": "契約の履行",
   "description_jp": "８００ライフポイントを払う。自分の墓地から儀式モンスター１体を選択して自分フィールド上に特殊召喚し、このカードを装備する。このカードが破壊された時、装備モンスターをゲームから除外する。"
  },
@@ -22876,6 +22971,9 @@
    "condition": "ConditionPayLpRevive",
    "cost": "CostPayLp",
    "select_target": "SelectTargetGraveyardCard"
+  },
+  "traits": {
+   "targets_graveyard": 1
   },
   "name_jp": "再融合",
   "description_jp": "８００ライフポイントを払う。自分の墓地から融合モンスター１体を選択して自分フィールド上に特殊召喚し、このカードを装備する。このカードが破壊された時、装備モンスターをゲームから除外する。"
@@ -23437,7 +23535,8 @@
   ],
   "traits": {
    "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_normal_summoned": 1,
+   "attacks_twice": 1
   },
   "name_jp": "マスターモンク",
   "description_jp": "このカードは通常召喚できない。自分フィールド上に存在する<monk_fighter>１体を生け贄に捧げた場合のみ特殊召喚する事ができる。このカードは１ターンに２回攻撃をする事ができる。"
@@ -24347,7 +24446,8 @@
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_normal_summoned": 1,
+   "attacks_twice": 1
   },
   "name_jp": "サイバー・ツイン・ドラゴン",
   "description_jp": "<cyber_dragon>＋<cyber_dragon>このモンスターの融合召喚は、上記のカードでしか行えない。このカードは一度のバトルフェイズ中に２回攻撃する事ができる。"
@@ -24448,7 +24548,8 @@
   ],
   "traits": {
    "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_normal_summoned": 1,
+   "quick_effect": 1
   },
   "name_jp": "ハネクリボー　ＬＶ１０",
   "description_jp": "このカードは通常召喚できない。このカードは<transcendent_wings>の効果でのみ特殊召喚する事ができる。自分フィールド上に表側表示で存在するこのカードを生け贄に捧げる事で、相手フィールド上の攻撃表示モンスターを全て破壊し、破壊したモンスターの元々の攻撃力の合計分のダメージを相手ライフに与える。この効果は相手バトルフェイズ中のみ発動する事ができる。"
@@ -24640,6 +24741,9 @@
   "subtypes": [
    "effect"
   ],
+  "traits": {
+   "defense_after_attack": 1
+  },
   "name_jp": "ゴブリンエリート部隊",
   "description_jp": "このカードは攻撃した場合、バトルフェイズ終了時に守備表示になる。次の自分のターン終了時までこのカードは表示形式を変更できない。"
  },
@@ -24725,6 +24829,9 @@
   "subtypes": [
    "effect"
   ],
+  "traits": {
+   "defense_after_attack": 1
+  },
   "name_jp": "不屈闘士レイレイ",
   "description_jp": "このカードは攻撃した場合、バトルフェイズ終了時に守備表示になる。次の自分のターン終了時までこのカードは表示形式を変更できない。"
  },

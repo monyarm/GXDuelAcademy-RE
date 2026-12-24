@@ -1,4 +1,5 @@
 #include "global.h"
+#include "card_predicates/trap_monster_cases.inc"
 #include "audio_ids.h"
 #include "card_ids.h"
 #include "game/card.h"
@@ -54,12 +55,9 @@ s32 CostTributeMonster(struct CardEffectArgs *args) {
                             AddEffectTargetU16(args, 0);
                         } else {
                             switch (card_number_to_id[LOCATION_CARD(location).card]) {
-                                case CARD_EMBODIMENT_OF_APOPHIS:
-                                case CARD_METAL_REFLECT_SLIME:
-                                case CARD_ORD_5935:
-                                case CARD_RED_GADGET_STRONGHOLD:
-                                    AddEffectTargetU16(args, 0);
-                                    break;
+                                TRAP_MONSTER_CASES
+                                AddEffectTargetU16(args, 0);
+                                break;
                                 default:
                                     AddEffectTargetU16(args, GetOriginalAtk(location));
                                     break;

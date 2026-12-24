@@ -1,4 +1,5 @@
 #include "global.h"
+#include "card_predicates/destroys_spell_trap_cases.inc"
 #include "card_ids.h"
 #include "game/card.h"
 #include "game/duel.h"
@@ -23,13 +24,8 @@ s32 ConditionCut5435(struct CardEffectArgs *args, u32 a1) {
 s32 ConditionSpellTrapDestroyed(struct CardEffectArgs *args, struct CardEffectArgs *chained) {
     if (!chained) return 0;
     switch (card_number_to_id[LOCATION_CARD(chained->location).card]) {
-        case CARD_REMOVE_TRAP:
-        case CARD_DE_SPELL:
-        case CARD_MYSTICAL_SPACE_TYPHOON:
-        case CARD_ORD_4940:
-        case CARD_ORD_4941:
-        case CARD_DUST_TORNADO:
-            return 1;
+        DESTROYS_SPELL_TRAP_CASES
+        return 1;
     }
     return 0;
 }

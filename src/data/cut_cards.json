@@ -33,6 +33,9 @@
    "can_target": "CanTargetEquip",
    "condition": "ConditionCut4078",
    "select_target": "SelectTargetEquip"
+  },
+  "traits": {
+   "stays_on_field": 1
   }
  },
  {
@@ -392,16 +395,25 @@
   "effect": "EffectShallowGrave",
   "subtypes": [
    "flip"
-  ]
+  ],
+  "traits": {
+   "targets_graveyard": 1
+  }
  },
  {
   "ordinal": 4925
  },
  {
-  "ordinal": 4940
+  "ordinal": 4940,
+  "traits": {
+   "destroys_spell_trap": 1
+  }
  },
  {
-  "ordinal": 4941
+  "ordinal": 4941,
+  "traits": {
+   "destroys_spell_trap": 1
+  }
  },
  {
   "ordinal": 4947
@@ -581,7 +593,10 @@
  },
  {
   "ordinal": 5098,
-  "effect": "EffectCut5098"
+  "effect": "EffectCut5098",
+  "traits": {
+   "stays_on_field": 1
+  }
  },
  {
   "ordinal": 5099,
@@ -771,7 +786,10 @@
   "effect": "EffectLockCardType"
  },
  {
-  "ordinal": 5275
+  "ordinal": 5275,
+  "traits": {
+   "stays_on_field": 1
+  }
  },
  {
   "ordinal": 5277,
@@ -1505,6 +1523,9 @@
   "effect": {
    "handler": "EffectTrapMonster",
    "condition": "ConditionOnSummon"
+  },
+  "traits": {
+   "trap_monster": 1
   }
  },
  {

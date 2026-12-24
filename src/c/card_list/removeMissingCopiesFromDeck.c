@@ -3,8 +3,8 @@
 #include "structs/SaveData.h"
 #include "structs/TrunkScreen.h"
 
-s32 F_080E5EDC(u32 deck, u32 card);
-u16 F_080E5D4C(u32 deck, u32 card);
+s32 RemoveCardFromSideDeck(u32 deck, u32 card);
+u16 RemoveCardFromMainDeck(u32 deck, u32 card);
 void DrawCopiesOfRow(u16 row);
 
 /* those the trunk no longer has: from the side deck first, then the main deck */
@@ -18,9 +18,9 @@ void RemoveMissingCopiesFromDeck(void) {
         if ((s32)entry->location > (s32)entry->unk_0_19) {
             over = entry->location - entry->unk_0_19;
             for (; over > 0; over--)
-                if (!F_080E5EDC(SAVE_DECK, entry->card)) break;
+                if (!RemoveCardFromSideDeck(SAVE_DECK, entry->card)) break;
             for (; over > 0; over--)
-                if (!F_080E5D4C(SAVE_DECK, entry->card)) break;
+                if (!RemoveCardFromMainDeck(SAVE_DECK, entry->card)) break;
             entry->location = entry->unk_0_19;
         }
     }
