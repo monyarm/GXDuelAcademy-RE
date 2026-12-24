@@ -3,7 +3,7 @@
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 
-void F_080B3314(void);
+void DrawNameAtListBottom(void);
 void SetCardMotion(u32);
 void ShowCardAtCursor(void);
 
@@ -21,7 +21,7 @@ s32 MoveCardListCursorDown(void) {
             return 0;
         }
         CardListScreen.scroll[CardListData.active_list].top++;
-        F_080B3314();
+        DrawNameAtListBottom();
     }
     SetCardMotion(3);
     ShowCardAtCursor();

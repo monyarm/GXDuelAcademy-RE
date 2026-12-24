@@ -28,7 +28,7 @@ void ShowListCardSettings(void) {
                 DrawCardListSprites();
                 return;
             }
-            CardListScreen.unk_1818_0 = 0;
+            CardListScreen.rows_blended = 0;
             if (!FadeOutCardList()) return;
             REG_IME = 0;
             REG_IE &= ~IE_HBLANK;

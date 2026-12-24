@@ -24,7 +24,7 @@ void RunOpenedCardSettings(void) {
     switch (PackOpening.unk_17AC) {
         case 0:
             if (CardListScreen.card_motion > 1) return;
-            CardListScreen.unk_1818_0 = 0;
+            CardListScreen.rows_blended = 0;
             if (!F_080D1958()) return;
             REG_IME = 0;
             REG_IE &= ~2;
@@ -52,7 +52,7 @@ void RunOpenedCardSettings(void) {
         case 4:
             if (FadeInOpenedPack()) {
                 DarkenOtherRows();
-                CardListScreen.unk_1818_0 = 1;
+                CardListScreen.rows_blended = 1;
                 SetCardMotion(5);
                 PackOpening.unk_17AC = 0;
                 PackOpening.unk_17A4_8 = 0;

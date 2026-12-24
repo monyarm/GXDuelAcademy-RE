@@ -538,7 +538,7 @@ MoveCardToOtherList:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_44
-    bl	F_080AE6A0
+    bl	DrawFirstListPictures
 .L_skip_44:
     ldr	r4, =CardListScreen_scroll + 0x4
     add	r1, r7, r4
@@ -547,7 +547,7 @@ MoveCardToOtherList:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_45
-    bl	F_080AE8F4
+    bl	DrawSecondListPictures
 .L_skip_45:
     ldr	r0, [sp, #16]
     cmp	r0, #0
@@ -567,7 +567,7 @@ MoveCardToOtherList:
 .L_skip_47:
     bl	F_080B986C
     bl	F_080ABE58
-    ldr	r3, =CardListScreen_unk_1818_0
+    ldr	r3, =CardListScreen_rows_blended
     add	r2, r7, r3
     ldr	r4, [sp, #8]
     lsl	r1, r4, #1

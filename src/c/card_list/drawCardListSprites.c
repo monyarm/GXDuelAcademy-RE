@@ -37,7 +37,7 @@ void DrawCardListSprites(void) {
             F_080AC0F4(CardListScreen.deck);
             break;
         case LIST_MODE_DESCRIPTION:
-            if (CardListScreen.unk_18E4_1) F_080B6710();
+            if (CardListScreen.popup_shown) F_080B6710();
             break;
     }
     DrawCardListBase();

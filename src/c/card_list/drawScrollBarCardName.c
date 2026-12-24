@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/TextState.h"
 #include "game/text.h"
-void F_080ADF30(u16 card) {
+void DrawScrollBarCardName(u16 card) {
     const char *name = CardName(card);
 
     TextState.pixels_4bpp = 1;

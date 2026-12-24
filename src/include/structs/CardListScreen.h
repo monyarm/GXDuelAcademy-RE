@@ -6,8 +6,8 @@
 /* the part of a list that is on the screen */
 struct CardListScroll
 {
-    u8 unk_0_0:1;
-    u8 unk_0_1:4;
+    u8 drawing_names:1; /* a card a frame */
+    u32 names_drawn:4;
     u8 as_pictures:1; /* else a card in a row, with its name */
     u16 top:12 __attribute__((packed));
     u16 cursor:8; /* below it */
@@ -65,8 +65,8 @@ struct CardListScreen
     u16 r_held_frames:7 __attribute__((packed));
     u32 unk_180C_25:7;
     void (*draw_entry)(s32 x, s32 y, struct CardListEntry *entry);
-    void (*unk_1814)(u32);
-    u8 unk_1818_0:1;
+    void (*draw_empty_text)(u32);
+    u8 rows_blended:1;
     u8 mode:5;
     u8 unk_1818_6:2;
     u8 unk_1819[3];
@@ -99,12 +99,12 @@ struct CardListScreen
     u16 unk_18E2_0:15;
     u16 unk_18E2_15:1;
     u8 unk_18E4_0:1;
-    u8 unk_18E4_1:1;
+    u8 popup_shown:1;
     u8 unk_18E4_2:6;
     u8 unk_18E5[1];
     u16 text_lines;
     u16 text_line;
-    u8 unk_18EA_0:4;
+    u8 popup_darkness:4;
     u8 unk_18EA_4:4;
     u8 unk_18EB[1];
     u16 scroll_bar_entry;

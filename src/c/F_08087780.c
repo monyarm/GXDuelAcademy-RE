@@ -20,10 +20,10 @@ u16 F_08087780(void) {
     HandleDuelListKeys();
     result = RunDuelListCommands();
     if (result) {
-        CardListScreen.unk_1818_0 = 0;
+        CardListScreen.rows_blended = 0;
         REG_DISPCNT &= ~0x100;
     }
-    F_080B3884();
+    RunListNameDrawing();
     F_080B002C();
     DrawDuelCardListSprites();
     if (CardListParams.unk_0_0) {

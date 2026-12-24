@@ -18,8 +18,8 @@ s32 OpenCardDescriptionPopup(void) {
             CardListQueue.box_moving = 1;
             CardListScreen.box_step++;
             CardListScreen.box_frame = 0;
-            CardListScreen.unk_18EA_0 = 0;
-            CardListScreen.unk_18E4_1 = 0;
+            CardListScreen.popup_darkness = 0;
+            CardListScreen.popup_shown = 0;
             CardListScreen.unk_18E4_0 = 0;
             REG_WIN0H = 240;
             REG_WIN0V = 112;
@@ -28,7 +28,7 @@ s32 OpenCardDescriptionPopup(void) {
             REG_DISPCNT |= DISPCNT_WIN0;
             FastClearMemory(CardListScreen.bg_maps[2], 0x380);
             FastClearMemory((u8 *)&VRAM + 0x1000, 0x380);
-            CardListScreen.unk_1818_0 = 0;
+            CardListScreen.rows_blended = 0;
             SysState.vblank_callback = F_080B6898;
             DrawCardDescriptionPopup(&CardListData.lists[CardListData.active_list]
                                           .entries[CardListData.lists[CardListData.active_list].chosen]);

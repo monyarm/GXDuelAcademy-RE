@@ -120,11 +120,11 @@ F_080B7C4C:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_2
-    bl	F_080AE8F4
+    bl	DrawSecondListPictures
     b	.L_skip_3
     .ltorg
 .L_skip_2:
-    bl	F_080B31B4
+    bl	ShowSecondListNames
     b	.L_skip_3
 .L_skip:
     ldr	r2, =0x00001804
@@ -134,12 +134,12 @@ F_080B7C4C:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_4
-    bl	F_080AE6A0
+    bl	DrawFirstListPictures
     b	.L_skip_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    bl	F_080B3150
+    bl	ShowFirstListNames
 .L_skip_3:
     add	r0, r4, #0
     bl	F_080AF904

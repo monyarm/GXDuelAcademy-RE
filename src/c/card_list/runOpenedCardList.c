@@ -3,7 +3,7 @@
 #include "structs/PackOpening.h"
 
 s32 RunOpenedCardListStep(void);
-void F_080B3884(void);
+void RunListNameDrawing(void);
 void F_080B002C(void);
 void F_080D2BE8(void);
 void DrawPackOpeningList(void);
@@ -13,11 +13,11 @@ s32 RunOpenedCardList(void) {
     u16 done = RunOpenedCardListStep();
 
     if (done) {
-        CardListScreen.unk_1818_0 = 0;
+        CardListScreen.rows_blended = 0;
         REG_DISPCNT &= ~DISPCNT_BG0;
     }
     if (PackOpening.unk_17A4_8) return done;
-    F_080B3884();
+    RunListNameDrawing();
     F_080B002C();
     F_080D2BE8();
     DrawPackOpeningList();

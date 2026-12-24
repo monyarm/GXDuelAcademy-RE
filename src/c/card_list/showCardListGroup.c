@@ -6,10 +6,10 @@
 u16 HasFusionGroups(void);
 void F_080B84CC(void);
 void LoadListButton(u32, u32 sort);
-void F_080AE8F4(void);
-void F_080B31B4(void);
-void F_080AE6A0(void);
-void F_080B3150(void);
+void DrawSecondListPictures(void);
+void ShowSecondListNames(void);
+void DrawFirstListPictures(void);
+void ShowFirstListNames(void);
 void ShowCardAtCursor(void);
 void SetCardMotion(u32);
 void PlaySfx(u32 sound);
@@ -33,11 +33,11 @@ s32 ShowCardListGroup(u16 group) {
     F_080B84CC();
     LoadListButton(0, name);
     if (CardListData.active_list == 1) {
-        if (CardListScreen.scroll[1].as_pictures) F_080AE8F4();
-        else F_080B31B4();
+        if (CardListScreen.scroll[1].as_pictures) DrawSecondListPictures();
+        else ShowSecondListNames();
     } else {
-        if (CardListScreen.scroll[0].as_pictures) F_080AE6A0();
-        else F_080B3150();
+        if (CardListScreen.scroll[0].as_pictures) DrawFirstListPictures();
+        else ShowFirstListNames();
     }
     if (CardListScreen.mode == LIST_MODE_CARDS) {
         ShowCardAtCursor();

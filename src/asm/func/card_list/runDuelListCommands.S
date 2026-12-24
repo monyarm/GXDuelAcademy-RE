@@ -448,7 +448,7 @@ RunDuelListCommands:
     bl	CloseListMenu
     b	.L_skip_10
 .L_case_8:
-    ldr	r2, =CardListScreen_unk_1818_0
+    ldr	r2, =CardListScreen_rows_blended
     add	r2, r8
     movs	r0, #63
     neg	r0, r0

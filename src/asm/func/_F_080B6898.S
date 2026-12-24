@@ -148,7 +148,7 @@ F_080B6898:
     cmp	r0, #4
     bhi	.L_skip_11
     ldrb	r0, [r1, #0]
-    bl	F_080B6828
+    bl	SetPopupBlend
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -171,12 +171,12 @@ F_080B6898:
     cmp	r0, #3
     bhi	.L_skip_12
     ldrb	r0, [r4, #0]
-    bl	F_080B6854
+    bl	SetPopupDarkness
     b	.L_return
     .ltorg
 .L_skip_12:
     movs	r0, #3
-    bl	F_080B6854
+    bl	SetPopupDarkness
     strb	r6, [r4, #0]
     ldrb	r0, [r5, #0]
     add	r0, #1

@@ -264,12 +264,12 @@ F_080BFB2C:
     and	r0, r7
     cmp	r0, #0
     beq	.L_skip_9
-    bl	F_080AE6A0
+    bl	DrawFirstListPictures
     .hword 0xE00E   @ b.n	0x80bfd8c
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
-    bl	F_080B3150
+    bl	ShowFirstListNames
     movs	r0, #0
     bl	F_080C1508
     bl	ClampTrunkScroll
@@ -317,11 +317,11 @@ F_080BFB2C:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_12
-    bl	F_080AE6A0
+    bl	DrawFirstListPictures
     b	.L_skip_13
     .ltorg
 .L_skip_12:
-    bl	F_080B3150
+    bl	ShowFirstListNames
 .L_skip_13:
     movs	r0, #0
     bl	F_080C1508
@@ -414,7 +414,7 @@ F_080BFB2C:
     and	r1, r2
     orr	r1, r0
     str	r1, [r3, #0]
-    bl	F_080B3230
+    bl	DrawNameAtListTop
 .L_skip_16:
     movs	r0, #2
     bl	SetCardMotion
@@ -520,7 +520,7 @@ F_080BFB2C:
     and	r1, r2
     orr	r1, r0
     str	r1, [r3, #0]
-    bl	F_080B3314
+    bl	DrawNameAtListBottom
 .L_skip_19:
     movs	r0, #3
     bl	SetCardMotion

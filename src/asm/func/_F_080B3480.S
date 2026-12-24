@@ -42,7 +42,7 @@ F_080B3480:
     cmp	r0, #0
     bne	.L_skip
     ldr	r0, =CardListScreen
-    ldr	r3, =CardListScreen_unk_1814
+    ldr	r3, =CardListScreen_draw_empty_text
     add	r0, r0, r3
     ldr	r1, [r0, #0]
     mov	r0, sl
@@ -198,7 +198,7 @@ F_080B3480:
     add	r1, r5, #0
     bl	F_080B2FEC
     ldr	r4, =VRAM + 0xD3C0
-    bl	F_080B2D54
+    bl	PlaceSecondListNames
     b	.L_skip_10
     .ltorg
 .L_skip_5:
@@ -314,7 +314,7 @@ F_080B3480:
     add	r0, r4, #0
     add	r1, r5, #0
     bl	F_080B2FEC
-    bl	F_080B2BC0
+    bl	PlaceFirstListNames
     ldr	r4, =VRAM + 0xA840
 .L_skip_10:
     movs	r2, #174

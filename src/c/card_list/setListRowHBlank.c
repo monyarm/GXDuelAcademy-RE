@@ -18,7 +18,7 @@ void SetListRowHBlank(u16 on, u16 kind) {
         REG_IME = on;
         REG_IE &= ~2;
         REG_IME = 1;
-        if (CardListScreen.unk_1818_0) REG_BLDCNT = 0x3F41;
+        if (CardListScreen.rows_blended) REG_BLDCNT = 0x3F41;
         REG_BG0CNT &= ~3;
         REG_BG0CNT |= 1;
     }

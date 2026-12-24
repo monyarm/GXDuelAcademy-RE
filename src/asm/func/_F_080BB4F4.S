@@ -45,7 +45,7 @@ F_080BB4F4:
     lsl	r0, r0, #16
     lsr	r5, r0, #16
 .L_skip_3:
-    bl	F_080B3884
+    bl	RunListNameDrawing
     bl	F_080B002C
     bl	DuelUiWithCardDisplay
     bl	DrawCardListSprites

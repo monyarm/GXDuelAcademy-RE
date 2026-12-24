@@ -28,7 +28,7 @@ void DrawTrunkSprites(void) {
                                   CardListData.lists[0].group_counts[CardListData.lists[0].group]);
             break;
         case 7:
-            if (CardListScreen.unk_18E4_1) F_080B6710();
+            if (CardListScreen.popup_shown) F_080B6710();
             break;
     }
     F_080B8BA8();

@@ -1,0 +1,20 @@
+#include "global.h"
+#include "structs/CardListData.h"
+#include "structs/CardListScreen.h"
+
+void ShowEmptyCardList(void);
+void SetCardMotion(u32 motion);
+void ShowCardAtCursor(void);
+
+void StartChoosingCard(void) {
+    if (CardListScreen.unk_1822_6) {
+        CardListScreen.mode = LIST_MODE_DECKS;
+    } else if (CardListData.lists[CardListData.active_list]
+                   .group_counts[CardListData.lists[CardListData.active_list].group] == 0) {
+        ShowEmptyCardList();
+    } else {
+        CardListScreen.mode = LIST_MODE_CARDS;
+        SetCardMotion(5);
+        ShowCardAtCursor();
+    }
+}

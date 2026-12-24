@@ -108,7 +108,7 @@ F_080D3850:
     beq	.L_skip_9
     bl	DarkenOtherRows
     ldr	r1, =CardListScreen
-    ldr	r2, =CardListScreen_unk_1818_0
+    ldr	r2, =CardListScreen_rows_blended
     add	r1, r1, r2
     movs	r0, #1
     ldrb	r2, [r1, #0]

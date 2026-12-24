@@ -148,11 +148,11 @@ RunDuelListMenuEntry:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_5
-    bl	F_080AE8F4
+    bl	DrawSecondListPictures
     b	.L_skip_6
     .ltorg
 .L_skip_5:
-    bl	F_080B31B4
+    bl	ShowSecondListNames
     b	.L_skip_6
 .L_skip_4:
     ldr	r2, =CardListScreen_scroll
@@ -162,15 +162,15 @@ RunDuelListMenuEntry:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_7
-    bl	F_080AE6A0
+    bl	DrawFirstListPictures
     b	.L_skip_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    bl	F_080B3150
+    bl	ShowFirstListNames
 .L_skip_6:
     ldr	r1, =CardListScreen
-    ldr	r0, =CardListScreen_unk_1818_0
+    ldr	r0, =CardListScreen_rows_blended
     add	r1, r1, r0
     movs	r0, #63
     neg	r0, r0

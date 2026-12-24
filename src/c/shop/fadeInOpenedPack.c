@@ -11,7 +11,7 @@ s32 FadeInOpenedPack(void) {
         if (PackOpening.step == 4) {
             CardListScreen.mode = LIST_MODE_GROUPS;
             F_080B986C();
-            CardListScreen.unk_1818_0 = 1;
+            CardListScreen.rows_blended = 1;
             REG_DISPCNT |= DISPCNT_BG0;
         }
         return 1;

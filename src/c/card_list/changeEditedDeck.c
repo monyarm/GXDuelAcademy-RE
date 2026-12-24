@@ -10,8 +10,8 @@ void F_080AC288(void);
 void F_080BB140(u32 list, u32 deck);
 void F_080AB268(u32 list, u32 deck);
 void F_080ABE58(void);
-void F_080AE8F4(void);
-void F_080B31B4(void);
+void DrawSecondListPictures(void);
+void ShowSecondListNames(void);
 
 /* 1 once it is shown (or for a number that is no deck's) */
 s32 ChangeEditedDeck(u16 deck) {
@@ -31,8 +31,8 @@ s32 ChangeEditedDeck(u16 deck) {
             if (CardListData.unk_E188_0) F_080BB140(1, deck);
             else F_080AB268(1, deck);
             F_080ABE58();
-            if (CardListScreen.scroll[1].as_pictures) F_080AE8F4();
-            else F_080B31B4();
+            if (CardListScreen.scroll[1].as_pictures) DrawSecondListPictures();
+            else ShowSecondListNames();
             CardListQueue.box_moving = 0;
             CardListScreen.box_frame = 0;
             return 1;

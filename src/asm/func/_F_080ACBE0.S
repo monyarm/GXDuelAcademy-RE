@@ -169,11 +169,11 @@ F_080ACBE0:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_10
-    bl	F_080AE8F4
+    bl	DrawSecondListPictures
     b	.L_skip_11
     .ltorg
 .L_skip_10:
-    bl	F_080B31B4
+    bl	ShowSecondListNames
 .L_skip_11:
     ldr	r0, =CardListScreen
     ldr	r3, =CardListScreen_box_frame

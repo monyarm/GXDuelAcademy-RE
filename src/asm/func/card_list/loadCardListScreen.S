@@ -7,7 +7,7 @@ LoadCardListScreen:
     push	{r5, r6}
     bl	FadeScreenToBlack
     ldr	r4, =CardListScreen
-    ldr	r0, =CardListScreen_unk_1818_0
+    ldr	r0, =CardListScreen_rows_blended
     add	r1, r4, r0
     movs	r0, #2
     neg	r0, r0
@@ -90,12 +90,12 @@ LoadCardListScreen:
     and	r0, r4
     cmp	r0, #0
     beq	.L_skip
-    bl	F_080AE6A0
+    bl	DrawFirstListPictures
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    bl	F_080B3150
+    bl	ShowFirstListNames
 .L_skip_2:
     ldr	r0, =CardListData
     ldr	r1, =0x0000E189
@@ -116,16 +116,16 @@ LoadCardListScreen:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_5
-    bl	F_080AE8F4
+    bl	DrawSecondListPictures
     b	.L_skip_4
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    bl	F_080B31B4
+    bl	ShowSecondListNames
 .L_skip_4:
     bl	F_080B84CC
     ldr	r1, =CardListScreen
-    ldr	r3, =CardListScreen_unk_1818_0
+    ldr	r3, =CardListScreen_rows_blended
     add	r1, r1, r3
     movs	r0, #62
     ldrb	r1, [r1, #0]

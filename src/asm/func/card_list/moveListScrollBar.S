@@ -51,7 +51,7 @@ MoveListScrollBar:
     bl	GetCardListCard
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    bl	F_080ADF30
+    bl	DrawScrollBarCardName
     movs	r0, #0
     bl	PlaySfx
 .L_return:

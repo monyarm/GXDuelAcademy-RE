@@ -34,7 +34,7 @@ void InitCardListScreen(u16 screen, u16 required, struct CardListEntry *chosen, 
     CardListData.lists[0].source = CARD_LIST_DUEL;
     CardListData.lists[1].source = CARD_LIST_OTHER;
     CardListScreen.draw_entry = (void *)DrawListEntryName;
-    CardListScreen.unk_1814 = DrawNoCardsMessage;
+    CardListScreen.draw_empty_text = DrawNoCardsMessage;
     if (CardListParams.unk_8_0 == 7) {
         SetCardMotion(5);
         CardListScreen.no_groups = 1;

@@ -374,7 +374,7 @@ F_080D3130:
     and	r1, r2
     orr	r1, r0
     str	r1, [r3, #0]
-    bl	F_080B3230
+    bl	DrawNameAtListTop
 .L_skip_14:
     movs	r0, #2
     bl	SetCardMotion
@@ -479,7 +479,7 @@ F_080D3130:
     and	r1, r2
     orr	r1, r0
     str	r1, [r3, #0]
-    bl	F_080B3314
+    bl	DrawNameAtListBottom
 .L_skip_17:
     movs	r0, #3
     bl	SetCardMotion

@@ -295,11 +295,11 @@ F_080AEE08:
     cmp	r0, r1
     bne	.L_skip_18
 .L_skip_17:
-    bl	F_080AE8F4
+    bl	DrawSecondListPictures
     b	.L_skip_29
     .ltorg
 .L_skip_18:
-    bl	F_080AE6A0
+    bl	DrawFirstListPictures
     b	.L_skip_29
 .L_skip_21:
     ldr	r0, =CardListData_unk_E188_0

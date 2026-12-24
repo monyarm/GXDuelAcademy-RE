@@ -32,7 +32,7 @@ void DrawDuelCardListSprites(void) {
                                       .group_counts[CardListData.lists[CardListData.active_list].group]);
             break;
         case LIST_MODE_DESCRIPTION:
-            if (CardListScreen.unk_18E4_1) F_080B6710();
+            if (CardListScreen.popup_shown) F_080B6710();
             break;
     }
     /* asked twice: once, old_agbcc shifts the field out instead of masking it */

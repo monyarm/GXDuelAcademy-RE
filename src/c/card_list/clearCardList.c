@@ -16,5 +16,5 @@ void ClearCardList(void) {
     SysState.vblank_callback = NULL;
     CardListScreen.mode = LIST_MODE_GROUPS;
     CardListScreen.draw_entry = DrawListCardName;
-    CardListScreen.unk_1814 = DrawNoCardsMessage;
+    CardListScreen.draw_empty_text = DrawNoCardsMessage;
 }

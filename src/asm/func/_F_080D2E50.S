@@ -192,11 +192,11 @@ F_080D2E50:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_9
-    bl	F_080AE6A0
+    bl	DrawFirstListPictures
     b	.L_skip_10
     .ltorg
 .L_skip_9:
-    bl	F_080B3150
+    bl	ShowFirstListNames
 .L_skip_10:
     ldr	r0, =PackOpening
     movs	r1, #189

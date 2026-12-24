@@ -6,7 +6,7 @@ void F_080B5AA0(void);
 void F_080B05BC(void);
 void HandleDeckListKeys(void);
 u16 RunDeckListCommands(void);
-void F_080B3884(void);
+void RunListNameDrawing(void);
 void F_080B002C(void);
 void DuelUiWithCardDisplay(void);
 void DrawCardListSprites(void);
@@ -24,12 +24,12 @@ s32 CardSelectionScreenMainLoop(void) {
     if (CardListScreen.text_box_shown) F_080B05BC();
     HandleDeckListKeys();
     done = RunDeckListCommands();
-    F_080B3884();
+    RunListNameDrawing();
     F_080B002C();
     DuelUiWithCardDisplay();
     DrawCardListSprites();
     if (done) {
-        CardListScreen.unk_1818_0 = 0;
+        CardListScreen.rows_blended = 0;
         REG_DISPCNT &= ~DISPCNT_BG0;
         switch (CardListData.screen) {
             case LIST_SCREEN_DECK_EDITOR:

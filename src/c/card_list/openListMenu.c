@@ -9,7 +9,7 @@ s32 OpenListMenu(void) {
     switch (CardListScreen.box_step) {
         case 0:
             CardListQueue.box_moving = 1;
-            if (!CardListScreen.scroll[0].unk_0_0 && !CardListScreen.scroll[1].unk_0_0) {
+            if (!CardListScreen.scroll[0].drawing_names && !CardListScreen.scroll[1].drawing_names) {
                 InitListMenu();
                 CardListScreen.box_frame = 0;
                 CardListScreen.box_step++;

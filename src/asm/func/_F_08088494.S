@@ -210,7 +210,7 @@ F_08088494:
     and	r0, r3
     orr	r0, r1
     strh	r0, [r2, #0]
-    bl	F_080AE6A0
+    bl	DrawFirstListPictures
     b	.L_skip_14
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -248,7 +248,7 @@ F_08088494:
     ldr	r2, =CardListData
     add	r1, r1, r2
     mov	r0, r8
-    bl	F_080B304C
+    bl	DrawFirstListName
     lsl	r0, r7, #7
     ldr	r3, =VRAM + 0x900
     add	r7, r0, r3
@@ -292,7 +292,7 @@ F_08088494:
     mov	r1, sp
     add	r2, r5, #0
     bl	LoadDataInWordChuncks
-    bl	F_080B2BC0
+    bl	PlaceFirstListNames
 .L_skip_14:
     bl	F_080B986C
     movs	r0, #1

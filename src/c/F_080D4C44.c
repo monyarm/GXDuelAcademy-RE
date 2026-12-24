@@ -12,9 +12,9 @@ void F_080D4C44(u16 a0) {
     DrawText((168 - width) / 2 + 65, 3, 15, str_there_are_no_cards);
     if (a0 == 1) {
         CopyTextToBg((u8 *)&VRAM + 0xE240, 0);
-        F_080B2D54();
+        PlaceSecondListNames();
     } else {
         CopyTextToBg((u8 *)&VRAM + 0xB6C0, 0);
-        F_080B2BC0();
+        PlaceFirstListNames();
     }
 }

@@ -189,7 +189,7 @@ F_080AC5E8:
     add	r1, r8
     movs	r0, #0
     strb	r0, [r1, #0]
-    ldr	r2, =CardListScreen_unk_1818_0
+    ldr	r2, =CardListScreen_rows_blended
     add	r2, r8
     sub	r0, #63
     b	.L_skip_16
@@ -332,7 +332,7 @@ F_080AC5E8:
     add	r1, r2, r0
     movs	r0, #0
     strb	r0, [r1, #0]
-    ldr	r1, =CardListScreen_unk_1818_0
+    ldr	r1, =CardListScreen_rows_blended
     add	r2, r2, r1
     sub	r0, #63
     ldrb	r1, [r2, #0]

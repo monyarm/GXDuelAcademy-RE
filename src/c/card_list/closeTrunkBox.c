@@ -4,8 +4,8 @@
 #include "structs/CardListScreen.h"
 #include "structs/TrunkScreen.h"
 
-void F_080B6854(s32 level);
-void F_080B6828(s32 level);
+void SetPopupDarkness(s32 level);
+void SetPopupBlend(s32 level);
 void LoadDeckInfoSprites(void);
 void CardDisplayRenderer(struct CardListEntry *entry);
 void SetCardMotion(u32);
@@ -16,19 +16,19 @@ u16 CloseTrunkBox(void) {
     switch (CardListScreen.box_step) {
         case 0:
             if (++CardListScreen.box_frame <= 2) {
-                F_080B6854(2 - CardListScreen.box_frame);
+                SetPopupDarkness(2 - CardListScreen.box_frame);
                 break;
             }
-            F_080B6854(0);
+            SetPopupDarkness(0);
             CardListScreen.box_frame = 0;
             CardListScreen.box_step++;
             break;
         case 1:
             if (++CardListScreen.box_frame <= 4) {
-                F_080B6828(4 - CardListScreen.box_frame);
+                SetPopupBlend(4 - CardListScreen.box_frame);
                 break;
             }
-            CardListScreen.unk_18E4_1 = 0;
+            CardListScreen.popup_shown = 0;
             CardListScreen.box_frame = 0;
             CardListScreen.box_step++;
             break;
@@ -45,7 +45,7 @@ u16 CloseTrunkBox(void) {
             SetCardMotion(5);
             TrunkScreen.step = 0;
             F_080C195C();
-            CardListScreen.unk_1818_0 = 1;
+            CardListScreen.rows_blended = 1;
             REG_DISPCNT &= ~DISPCNT_WIN0;
             CardListScreen.box_frame = 0;
             CardListScreen.box_step = 0;

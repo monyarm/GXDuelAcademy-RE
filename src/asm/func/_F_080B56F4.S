@@ -40,7 +40,7 @@ F_080B56F4:
     b	.L_return
     .ltorg
 .L_skip_6:
-    ldr	r2, =CardListScreen_unk_1818_0
+    ldr	r2, =CardListScreen_rows_blended
     add	r0, r5, r2
     movs	r1, #2
     neg	r1, r1

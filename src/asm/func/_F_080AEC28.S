@@ -196,11 +196,11 @@ F_080AEC28:
     lsl	r1, r1, #8
     cmp	r0, r1
     bne	.L_skip_18
-    bl	F_080AE8F4
+    bl	DrawSecondListPictures
     b	.L_skip_8
     .ltorg
 .L_skip_18:
-    bl	F_080AE6A0
+    bl	DrawFirstListPictures
     b	.L_skip_8
 .L_skip_9:
     movs	r0, #3

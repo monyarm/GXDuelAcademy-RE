@@ -134,7 +134,7 @@ SwitchCardList:
     ldrh	r0, [r1, #0]
     cmp	r0, #0
     bne	.L_skip_9
-    bl	F_080B4E2C
+    bl	ShowEmptyCardList
     b	.L_skip_10
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

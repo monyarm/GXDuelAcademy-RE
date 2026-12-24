@@ -1,6 +1,6 @@
-.file "_F_080B3314.S"
+.file "drawNameAtListTop.S"
 .thumb
-F_080B3314:
+DrawNameAtListTop:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r9
     mov	r6, r8
@@ -34,8 +34,7 @@ F_080B3314:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #14
-    lsr	r0, r0, #20
-    add	r4, r0, #4
+    lsr	r4, r0, #20
     lsl	r1, r3, #1
     movs	r7, #150
     lsl	r7, r7, #5
@@ -73,13 +72,14 @@ F_080B3314:
     bne	.L_skip_2
     add	r0, r4, #0
     add	r1, r2, #0
-    bl	F_080B30C0
+    bl	DrawSecondListName
     b	.L_skip_3
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     add	r0, r4, #0
     add	r1, r2, #0
-    bl	F_080B304C
+    bl	DrawFirstListName
 .L_skip_3:
     ldr	r0, =CardListData
     ldr	r1, =2 * CARD_LIST_HALF_SIZE
@@ -90,11 +90,11 @@ F_080B3314:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_4
-    bl	F_080B2BC0
+    bl	PlaceFirstListNames
     b	.L_return
     .ltorg
 .L_skip_4:
-    bl	F_080B2D54
+    bl	PlaceSecondListNames
 .L_return:
     pop	{r3, r4}
     mov	r8, r3

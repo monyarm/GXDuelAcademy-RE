@@ -1,6 +1,6 @@
-.file "_F_080B3884.S"
+.file "runListNameDrawing.S"
 .thumb
-F_080B3884:
+RunListNameDrawing:
     push	{r4, r5, r6, r7, lr}
     ldr	r2, =CardListScreen
     ldr	r0, =CardListScreen_card_motion
@@ -53,7 +53,7 @@ F_080B3884:
     lsl	r0, r2, #2
     add	r1, r0, r6
     add	r0, r4, #0
-    bl	F_080B304C
+    bl	DrawFirstListName
     ldr	r0, [r5, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #28
@@ -67,7 +67,7 @@ F_080B3884:
     and	r1, r2
     orr	r1, r0
     strb	r1, [r5, #0]
-    bl	F_080B2BC0
+    bl	PlaceFirstListNames
     ldr	r0, [r5, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #28
@@ -137,7 +137,7 @@ F_080B3884:
     lsl	r0, r2, #2
     add	r1, r0, r6
     add	r0, r4, #0
-    bl	F_080B30C0
+    bl	DrawSecondListName
     ldr	r0, [r5, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #28
@@ -151,7 +151,7 @@ F_080B3884:
     and	r1, r2
     orr	r1, r0
     strb	r1, [r5, #0]
-    bl	F_080B2D54
+    bl	PlaceSecondListNames
     ldr	r0, [r5, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #28

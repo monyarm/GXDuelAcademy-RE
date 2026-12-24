@@ -8,7 +8,7 @@ void F_080B5AA0(void);
 s32 F_080BACC0(void);
 void F_080BB228(void);
 u16 RunDuelListCommands(void);
-void F_080B3884(void);
+void RunListNameDrawing(void);
 void F_080B002C(void);
 void DrawCardListSprites(void);
 void F_080861A8(void);
@@ -33,7 +33,7 @@ s32 RunDeckEditorFrame(void) {
         F_080BB228();
         result = RunDuelListCommands();
     }
-    F_080B3884();
+    RunListNameDrawing();
     F_080B002C();
     DrawCardListSprites();
     F_080861A8();

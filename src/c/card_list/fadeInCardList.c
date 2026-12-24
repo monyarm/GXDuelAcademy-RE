@@ -10,7 +10,7 @@ s32 FadeInCardList(void) {
     DrawCardListSprites();
     if (FadeIn(SAVE_ANIMATION_SPEED + 1) != 0) {
         F_080B986C();
-        CardListScreen.unk_1818_0 = 1;
+        CardListScreen.rows_blended = 1;
         REG_DISPCNT |= DISPCNT_BG0;
         return 1;
     }

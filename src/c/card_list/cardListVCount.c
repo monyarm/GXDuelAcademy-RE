@@ -6,12 +6,12 @@ void CardListVCount(void) {
     u16 line = REG_VCOUNT;
 
     if ((u16)(line - 115) <= 10) {
-        if (CardListScreen.unk_1818_0) REG_BLDCNT = 0;
+        if (CardListScreen.rows_blended) REG_BLDCNT = 0;
         REG_BG0CNT &= ~BGCNT_PRIO_MASK & 0xFFFF;
         REG_BG0CNT |= 2;
         REG_BG0HOFS = CardListScreen.unk_18D8_7;
     } else if ((u16)(line - 147) <= 10) {
-        if (CardListScreen.unk_1818_0) REG_BLDCNT = 0x3F41;
+        if (CardListScreen.rows_blended) REG_BLDCNT = 0x3F41;
         REG_BG0CNT &= ~BGCNT_PRIO_MASK & 0xFFFF;
         REG_BG0CNT |= 1;
         REG_BG0HOFS = 0;

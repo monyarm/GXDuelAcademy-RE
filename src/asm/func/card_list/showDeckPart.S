@@ -155,11 +155,11 @@ ShowDeckPart:
     and	r0, r6
     cmp	r0, #0
     beq	.L_skip_5
-    bl	F_080AE8F4
+    bl	DrawSecondListPictures
     b	.L_skip_6
     .ltorg
 .L_skip_5:
-    bl	F_080B31B4
+    bl	ShowSecondListNames
 .L_skip_6:
     movs	r0, #0
     bl	F_080AF904
@@ -184,12 +184,12 @@ ShowDeckPart:
     and	r0, r6
     cmp	r0, #0
     beq	.L_skip_8
-    bl	F_080AE8F4
+    bl	DrawSecondListPictures
     b	.L_skip_9
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
-    bl	F_080B31B4
+    bl	ShowSecondListNames
 .L_skip_9:
     add	r0, r4, #0
     bl	F_080AF904

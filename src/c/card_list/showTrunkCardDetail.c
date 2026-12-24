@@ -22,7 +22,7 @@ void ShowTrunkCardDetail(void) {
     switch (TrunkScreen.box_step) {
         case 0:
             if (CardListScreen.card_motion > 1) return;
-            CardListScreen.unk_1818_0 = 0;
+            CardListScreen.rows_blended = 0;
             if (!FadeOutDuelCardList()) return;
             REG_IME = 0;
             REG_IE &= ~2;

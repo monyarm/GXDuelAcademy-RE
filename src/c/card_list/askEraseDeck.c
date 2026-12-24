@@ -20,8 +20,8 @@ void ClearSavedDeck(s32 deck);
 void ClearSavedDeckName(u32 deck);
 void F_080AB268(u32 list, u32 deck);
 void F_080ABE58(void);
-void F_080AE8F4(void);
-void F_080B31B4(void);
+void DrawSecondListPictures(void);
+void ShowSecondListNames(void);
 
 void AskEraseDeck(void) {
     switch (CardListScreen.box_step) {
@@ -44,8 +44,8 @@ void AskEraseDeck(void) {
                     ClearSavedDeckName(CardListScreen.deck);
                     F_080AB268(1, CardListScreen.deck);
                     F_080ABE58();
-                    if (CardListScreen.scroll[1].as_pictures) F_080AE8F4();
-                    else F_080B31B4();
+                    if (CardListScreen.scroll[1].as_pictures) DrawSecondListPictures();
+                    else ShowSecondListNames();
                 }
                 CardListScreen.box_step = 0;
                 CardListScreen.mode = LIST_MODE_DECKS;

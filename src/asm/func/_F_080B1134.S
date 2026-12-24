@@ -360,11 +360,11 @@ F_080B1134:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_19
-    bl	F_080AE8F4
+    bl	DrawSecondListPictures
     b	.L_skip_20
     .ltorg
 .L_skip_19:
-    bl	F_080B31B4
+    bl	ShowSecondListNames
     b	.L_skip_20
 .L_skip_18:
     ldr	r1, =CardListScreen
@@ -375,11 +375,11 @@ F_080B1134:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_21
-    bl	F_080AE6A0
+    bl	DrawFirstListPictures
     b	.L_skip_20
     .ltorg
 .L_skip_21:
-    bl	F_080B3150
+    bl	ShowFirstListNames
 .L_skip_20:
     bl	F_080B986C
     pop	{r3, r4, r5}

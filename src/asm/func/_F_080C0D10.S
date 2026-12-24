@@ -26,7 +26,7 @@ F_080C0D10:
     b	.L_return
 .L_skip_3:
     ldr	r4, =CardListScreen
-    ldr	r2, =CardListScreen_unk_1818_0
+    ldr	r2, =CardListScreen_rows_blended
     add	r0, r4, r2
     movs	r1, #2
     neg	r1, r1

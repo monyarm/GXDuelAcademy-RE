@@ -70,12 +70,12 @@ F_080D55B8:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    bl	F_080AE6A0
+    bl	DrawFirstListPictures
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    bl	F_080B3150
+    bl	ShowFirstListNames
 .L_skip_2:
     ldr	r4, =PackOpening
     movs	r1, #189

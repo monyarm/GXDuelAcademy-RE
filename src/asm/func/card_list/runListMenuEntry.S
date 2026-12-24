@@ -74,7 +74,7 @@ RunListMenuEntry:
     .ltorg
 .L_skip_2:
     ldr	r6, =CardListScreen
-    ldr	r4, =CardListScreen_unk_1818_0
+    ldr	r4, =CardListScreen_rows_blended
     add	r1, r6, r4
     movs	r0, #62
     ldrb	r1, [r1, #0]
@@ -252,7 +252,7 @@ RunListMenuEntry:
     .ltorg
 .L_case_10:
     ldr	r2, =CardListScreen
-    ldr	r0, =CardListScreen_unk_1818_0
+    ldr	r0, =CardListScreen_rows_blended
     add	r2, r2, r0
     movs	r0, #63
     neg	r0, r0
@@ -266,7 +266,7 @@ RunListMenuEntry:
     .ltorg
 .L_case_11:
     ldr	r2, =CardListScreen
-    ldr	r0, =CardListScreen_unk_1818_0
+    ldr	r0, =CardListScreen_rows_blended
     add	r2, r2, r0
     movs	r0, #63
     neg	r0, r0
@@ -280,7 +280,7 @@ RunListMenuEntry:
     .ltorg
 .L_case_12:
     ldr	r2, =CardListScreen
-    ldr	r0, =CardListScreen_unk_1818_0
+    ldr	r0, =CardListScreen_rows_blended
     add	r2, r2, r0
     movs	r0, #63
     neg	r0, r0
@@ -294,7 +294,7 @@ RunListMenuEntry:
     .ltorg
 .L_case_13:
     ldr	r2, =CardListScreen
-    ldr	r0, =CardListScreen_unk_1818_0
+    ldr	r0, =CardListScreen_rows_blended
     add	r2, r2, r0
     movs	r0, #63
     neg	r0, r0
