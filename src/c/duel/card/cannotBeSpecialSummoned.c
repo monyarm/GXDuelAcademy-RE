@@ -9,7 +9,7 @@ s32 CannotBeSpecialSummoned(u16 card) {
     if (!CARD_STATS_IS_MONSTER(card_stats[card])) return 0;
     category = CARD_STATS_CATEGORY(card_stats[card]);
     switch (category) {
-        case CATEGORY_Normal:
+        case CATEGORY_NORMAL:
             return 0;
             IS_EXTRA_DECK_CATEGORY_CASES
             IS_NON_STANDARD_CATEGORY_CASES

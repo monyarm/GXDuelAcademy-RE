@@ -5,7 +5,7 @@
 
 s32 IsEffectMonster(u16 card) {
     if (!CARD_STATS_IS_MONSTER(card_stats[card])) return 0;
-    if (CARD_STATS_CATEGORY(card_stats[card]) == CATEGORY_Effect) return 1;
+    if (CARD_STATS_CATEGORY(card_stats[card]) == CATEGORY_EFFECT) return 1;
     switch (card_number_to_id[card]) {
         IS_EFFECT_MONSTER_CASES
         return 1;

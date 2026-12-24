@@ -2,10 +2,10 @@
 #include "game/character_event.h"
 #include "structs/SaveData.h"
 
-#define DECLARE(character, name) u32 Get##name##Event(u32 room);
-#define CASE(character, name)           \
-    case character:                     \
-        event = Get##name##Event(room); \
+#define DECLARE(Name) u32 Get##Name##Event(u32 room);
+#define CASE(Name)                      \
+    case ENUM_NAME(CHARACTER_, Name, ): \
+        event = Get##Name##Event(room); \
         break;
 
 EACH_CHARACTER(DECLARE)

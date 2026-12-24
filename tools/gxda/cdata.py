@@ -302,6 +302,12 @@ class CData:
         return '\n'.join(lines) + '\n'
 
 
+def upper_names(names) -> list[str]:
+    """`#define UPPER_QuickPlay QUICK_PLAY` for each name QUICK_PLAY of an enum's constants: what the
+    macros of src/include/upper.h spell it with, as the preprocessor cannot change case."""
+    return [f'#define UPPER_{"".join(w.capitalize() for w in n.split("_"))} {n}' for n in names]
+
+
 def _format_bytes(data: bytes) -> list:
     out = []
     for i in range(0, len(data), 16):

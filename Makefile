@@ -850,7 +850,7 @@ $(STAMP_DIR)/format_card_traits.stamp: tools/format_card_traits.py tools/gxda/ca
 # Card category property macros and generated category monster predicates
 # (tools/format_card_categories.py) from src/data/card_category_properties.jsonc.
 $(STAMP_DIR)/format_card_categories.stamp: tools/format_card_categories.py tools/gxda/types.py tools/gxda/jsonc.py $(DATA_DIR)/card_category_properties.jsonc $(TYPES_CSVS)
-	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)/include/card_categories
+	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)/include
 	python3 tools/format_card_categories.py
 	@touch $@
 

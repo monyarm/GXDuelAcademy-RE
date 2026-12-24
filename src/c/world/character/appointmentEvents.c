@@ -2,12 +2,12 @@
 #include "game/character_event.h"
 
 /* The event of an appointment with each character (SetRoomAppointmentEvent). */
-#define DEFINE_APPOINTMENT(Name, NAME)                                   \
-    u32 Get##Name##AppointmentEvent(void) {                              \
-        u32 event;                                                       \
-                                                                         \
-        EVENT_BY_RANK(SaveData.player.rank, EVENT_##NAME##_APPOINTMENT); \
-        return event;                                                    \
+#define DEFINE_APPOINTMENT(Name)                                \
+    u32 Get##Name##AppointmentEvent(void) {                     \
+        u32 event;                                              \
+                                                                \
+        EVENT_BY_RANK(SaveData.player.rank, Name, APPOINTMENT); \
+        return event;                                           \
     }
 /* who does not take mail makes none */
 #define DEFINE_NO_APPOINTMENT(Name)         \
@@ -15,13 +15,13 @@
         return 0;                           \
     }
 
-DEFINE_APPOINTMENT(Jaden, JADEN)
-DEFINE_APPOINTMENT(Syrus, SYRUS)
-DEFINE_APPOINTMENT(Chumley, CHUMLEY)
-DEFINE_APPOINTMENT(Bastion, BASTION)
-DEFINE_APPOINTMENT(Alexis, ALEXIS)
-DEFINE_APPOINTMENT(Chazz, CHAZZ)
-DEFINE_APPOINTMENT(Zane, ZANE)
+DEFINE_APPOINTMENT(Jaden)
+DEFINE_APPOINTMENT(Syrus)
+DEFINE_APPOINTMENT(Chumley)
+DEFINE_APPOINTMENT(Bastion)
+DEFINE_APPOINTMENT(Alexis)
+DEFINE_APPOINTMENT(Chazz)
+DEFINE_APPOINTMENT(Zane)
 DEFINE_NO_APPOINTMENT(Crowler)
 DEFINE_NO_APPOINTMENT(Banner)
 DEFINE_NO_APPOINTMENT(Fontaine)

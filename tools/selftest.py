@@ -455,6 +455,13 @@ class TestPaletteHighBits(unittest.TestCase):
             self.assertTrue(all(im.palette_word(1) & 0x8000 for im in images))
 
 
+class TestUpperNames(unittest.TestCase):
+    def test_upper_names(self):
+        self.assertEqual(cdata.upper_names(['BASTION', 'QUICK_PLAY', 'BLAIR_1']),
+                         ['#define UPPER_Bastion BASTION', '#define UPPER_QuickPlay QUICK_PLAY',
+                          '#define UPPER_Blair1 BLAIR_1'])
+
+
 class TestCoverage(unittest.TestCase):
     @staticmethod
     def _load():

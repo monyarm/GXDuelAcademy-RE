@@ -11,10 +11,12 @@ struct OpenedCard
     u32 count:10; /* copies of it opened (SortOpenedCards) */
 };
 
+#define MAX_OPENED_CARDS 1485
+
 /* the screen that opens a booster pack */
 struct PackOpening
 {
-    struct OpenedCard cards[1485];
+    struct OpenedCard cards[MAX_OPENED_CARDS];
     u16 card_count;
     u16 unk_1736;
     u8 unk_1738[8];
