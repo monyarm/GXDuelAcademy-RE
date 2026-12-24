@@ -47,7 +47,7 @@ DrawDecimalOnMap:
     add	r3, #48
     add	r0, r6, #0
     mov	r2, r8
-    bl	F_080DEBA4
+    bl	DrawAsciiGlyphOnMap
     mov	r0, sl
     sub	r5, r5, r0
     add	r0, r4, #0
@@ -67,7 +67,7 @@ DrawDecimalOnMap:
     add	r0, r6, #0
     mov	r2, r8
     movs	r3, #45
-    bl	F_080DEBA4
+    bl	DrawAsciiGlyphOnMap
 .L_skip_2:
     add	sp, #4
     pop	{r3, r4, r5}

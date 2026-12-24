@@ -26,8 +26,8 @@ void F_080EC2D4(void) {
 
     for (i = 0; i < 8; pin++, i++) {
         s32 tile = Mod(i, 4) * 2 + Div(i, 4) * 64;
-        pin->sprite->x = table_17D7A7C[i].pin_x - MapScreen.unk_0_4;
-        pin->sprite->y = table_17D7A7C[i].pin_y - MapScreen.unk_4_4;
+        pin->sprite->x = table_17D7A7C[i].pin_x - (MapScreen.x >> 4);
+        pin->sprite->y = table_17D7A7C[i].pin_y - (MapScreen.y >> 4);
         pin->frame++;
         while (pin->frame >= 36) pin->frame -= 36;
         if (Div(pin->frame, 6) != pin->picture) {

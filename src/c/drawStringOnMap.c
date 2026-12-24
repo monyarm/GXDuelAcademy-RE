@@ -8,12 +8,12 @@ void DrawStringOnMap(u16 a0, u16 position, void *a2, const u8 *text) {
     s32 y = position >> 8;
     while (*text) {
         if (*(const s8 *)text >= 0) {
-            F_080DEBA4(a0, POS(x, y), a2, *text);
+            DrawAsciiGlyphOnMap(a0, POS(x, y), a2, *text);
             x += font_desc_width[1][TextState.large];
             text++;
         } else {
             u32 code = text[0] << 8 | text[1];
-            F_080DEAA4(a0, POS(x, y), a2, FindGlyph(code));
+            DrawSjisGlyphOnMap(a0, POS(x, y), a2, FindGlyph(code));
             x += font_desc_width[0][TextState.large];
             text += 2;
         }

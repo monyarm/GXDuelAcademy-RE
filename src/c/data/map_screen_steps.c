@@ -2,7 +2,7 @@
 #include "game/steps.h"
 
 u16 F_080ED460(void);
-u16 F_080ED570(void);
+u16 OpenIslandMap(void);
 u16 F_080ED5F4(void);
 u16 F_080ED61C(void);
 u16 F_080ED890(void);
@@ -16,6 +16,6 @@ u16 F_080EEC40(void);
 
 /* RunMapScreen */
 const StepFunc map_screen_steps[] = {
-    F_080ED460, F_080ED570,     F_080ED5F4,      F_080ED61C,        F_080ED890, F_080EE254,
+    F_080ED460, OpenIslandMap,  F_080ED5F4,      F_080ED61C,        F_080ED890, F_080EE254,
     F_080EE534, LeaveMapForPda, LeaveMapForShop, LeaveMapForEnding, F_080EE7D4, F_080EEC40,
 };

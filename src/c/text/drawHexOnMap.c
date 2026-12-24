@@ -3,7 +3,7 @@
 
 #define POS(x, y) ((u8)(x) | (y) << 8)
 extern const u32 font_desc_width[2][2];
-void F_080DEBA4(u16 a0, u16 position, void *map, u32 letter);
+void DrawAsciiGlyphOnMap(u16 a0, u16 position, void *map, u32 letter);
 
 /* draws a number in hexadecimal, its last digit at `position` */
 void DrawHexOnMap(u16 a0, u16 position, void *map, u16 value) {
@@ -14,8 +14,8 @@ void DrawHexOnMap(u16 a0, u16 position, void *map, u16 value) {
     do {
         s32 digit = value & 15;
 
-        if (digit <= 9) F_080DEBA4(a0, POS(x, y), map, digit + '0');
-        else F_080DEBA4(a0, POS(x, y), map, digit - 10 + 'A');
+        if (digit <= 9) DrawAsciiGlyphOnMap(a0, POS(x, y), map, digit + '0');
+        else DrawAsciiGlyphOnMap(a0, POS(x, y), map, digit - 10 + 'A');
         x -= width;
         value >>= 4;
     } while (value);

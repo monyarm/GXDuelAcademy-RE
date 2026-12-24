@@ -47,7 +47,7 @@ F_08071A68:
     beq	.L_skip_3
     mov	r0, r8
     add	r1, r4, #0
-    bl	F_080718B4
+    bl	IsBetterAttack
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_3

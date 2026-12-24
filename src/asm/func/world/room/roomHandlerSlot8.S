@@ -136,7 +136,7 @@ RoomHandlerSlot8:
     cmp	r5, r0
     bcc	.L_loop_2
 .L_skip_7:
-    bl	F_080A41AC
+    bl	LoadExamChoices
     ldrh	r0, [r4, #34]
     bl	F_080A4300
     ldr	r0, =0x00000544

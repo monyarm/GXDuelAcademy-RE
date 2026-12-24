@@ -4,8 +4,10 @@
 /* one player's side of a battle */
 struct BattleSide
 {
-    s32 damage; /* to the player */
-    u8 unk_4[8];
+    s32 damage;     /* to the player */
+    u8 destroyed:1; /* the monster */
+    u8 unk_4_1:7;
+    u8 unk_5[7];
     s32 values[2]; /* only of the second: what the battle compares, by player */
     u16 unk_14;
     u8 unk_16[2];
@@ -35,5 +37,6 @@ struct BattleState
 }; /* size 0x64 (cleared by _F_08022B6C) */
 
 extern struct BattleState BattleState;
+extern struct BattleState AiBattleState; /* an attack the AI tries out (WeighAttack) */
 
 #endif

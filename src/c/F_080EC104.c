@@ -7,12 +7,12 @@ s32 Mod(s32, s32);
 
 /* draws the columns of the island map that come into view, where it has scrolled to */
 void F_080EC104(void) {
-    while (MapScreen.unk_0_4 - MapScreen.drawn_x > 8) {
+    while ((MapScreen.x >> 4) - MapScreen.drawn_x > 8) {
         s32 column = (MapScreen.drawn_x + 248) >> 3;
         F_080EBFF8(SaveData.period, column, Mod(MapScreen.drawn_x + 248, 256) >> 3, 64, 32);
         MapScreen.drawn_x += 8;
     }
-    while (MapScreen.drawn_x * 16 > *(s32 *)&MapScreen) {
+    while (MapScreen.drawn_x * 16 > MapScreen.x) {
         s32 column = (MapScreen.drawn_x - 8) >> 3;
         F_080EBFF8(SaveData.period, column, Mod(MapScreen.drawn_x + 248, 256) >> 3, 64, 32);
         MapScreen.drawn_x -= 8;

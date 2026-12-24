@@ -101,7 +101,7 @@ F_080CC45C:
     str	r0, [r1, #0]
     movs	r7, #1
     add	r0, r4, #0
-    bl	F_080CE474
+    bl	CheckDayEvent
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     mov	sl, r0

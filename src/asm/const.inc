@@ -109,7 +109,7 @@
 .equ UnkRam_0201A558, 0x0201A558
 .equ AiSummonList, 0x0201A610   @ the summons the AI can make, 16 halfwords (AddAiSummon), then their number
 .equ AiPlannedSummon, 0x0201A634   @ struct AiSummon
-.equ UnkRam_0201FC90, 0x0201FC90
+.equ AiBattleState, 0x0201FC90
 .equ UnkRam_0202048C, 0x0202048C
 .equ UnkRam_020204A4, 0x020204A4
 .equ UnkRam_02020632, 0x02020632

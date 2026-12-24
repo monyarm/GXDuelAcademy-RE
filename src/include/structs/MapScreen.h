@@ -5,12 +5,10 @@
 
 struct MapScreen
 {
-    u32 unk_0_0:4;
-    s32 unk_0_4:28;
-    u32 unk_4_0:4;
-    s32 unk_4_4:28;
-    s16 drawn_x; /* the map is drawn for this place, unk_0 / 16 is where it is shown */
-    u16 unk_A;
+    s32 x; /* of the part of the map that is shown, in 1/16 pixels */
+    s32 y;
+    s16 drawn_x; /* the map is drawn for this place, in pixels */
+    s16 drawn_y;
     u32 unk_C;
     u16 unk_10_0:1;
     u16 unk_10_1:15;
