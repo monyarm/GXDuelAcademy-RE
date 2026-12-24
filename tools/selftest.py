@@ -1089,5 +1089,15 @@ class TestRelatedCards(unittest.TestCase):
         self.assertEqual(b''.join(r for _, recs in tables for r in recs), rom.read(card_tables.RELATED, size))
 
 
+class PackConditionTest(unittest.TestCase):
+    def test_sale_test(self):
+        import format_enums
+        flag = 'GetFlag(FLAG_{})'.format
+        self.assertEqual(format_enums.sale_test({'flag': ['a', 'b']}), f'{flag("A")} && {flag("B")}')
+        self.assertEqual(format_enums.sale_test({'any_flag': ['a', 'b']}), f'{flag("A")} || {flag("B")}')
+        self.assertEqual(format_enums.sale_test({'puzzle': [1, 2], 'flag': 'a'}),
+                         f'(SaveData.puzzles[1].won && SaveData.puzzles[2].won) || {flag("A")}')
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

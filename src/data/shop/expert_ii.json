@@ -1,13 +1,17 @@
 {
   "id": 23,
   "name": "Expert II",
-  "price_dp": 200,
+  "kind": "expert",
+  "price": 200,
   "cards_per_pack": 5,
-  "restock": 40,
-  "restock_weeks": 4,
-  "restock_offset": 1,
-  "daily_sales": 40,
-  "sections": [
+  "restock_amount": 40,
+  "restock_interval_weeks": 4,
+  "restock_week_offset": 1,
+  "sold_per_day": 40,
+  "condition": {
+    "rank_up_to": 7
+  },
+  "cards": [
     [
       "29762407",
       "13522325",

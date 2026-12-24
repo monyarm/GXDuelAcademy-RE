@@ -16,8 +16,8 @@ ROM layout (see RE/research/shop_pack_data.md and format_shop.py):
   0x17F0DCC..0x17F2844 card lists + rarity directories
   0x17F2844..0x17F2B44 header table, one 16-byte record per pack:
                        {blob_off u16; marker 0x097F; cards_per_pack;
-                        price_dp; restock; restock_weeks;
-                        daily_sales; 0}
+                        price; restock_amount; restock_interval_weeks;
+                        sold_per_day; 0}
 
 With --verify <ref>, compares against a reference JSON (a list of packs or
 {"packs": [...]}), filling the "No message" defaults.
@@ -73,20 +73,23 @@ def extract() -> list:
         packs.append({'name': name, 'dorothy': dorothy, 'sadie': sadie})
     assert pos == len(data), (hex(pos), hex(len(data)))
 
-    # Header table + card lists.  The restocking offset is code (RestockPacks), not in the tables:
-    # kept from shop/.
-    offsets = {p['id']: p['restock_offset'] for p in shop.packs() if 'restock_offset' in p}
+    # Header table + card lists.  The kind, the restocking offset and the sale conditions are code,
+    # not in the tables: kept from shop/.
+    kept = {p['id']: p for p in shop.packs()}
     for i in range(NUM_PACKS):
         rec = header[i * 16:(i + 1) * 16]
         fields = [int.from_bytes(rec[j:j + 2], 'little') for j in range(0, 16, 2)]
         blob_off, marker, cpp, price, restock, weeks, sales, zero = fields
         assert marker == 0x097F and zero == 0, (i, fields)
         p = packs[i]
-        p.update({'price_dp': price, 'cards_per_pack': cpp,
-                  'restock': restock, 'restock_weeks': weeks})
-        if i in offsets:
-            p['restock_offset'] = offsets[i]
-        p['daily_sales'] = sales
+        p['kind'] = kept[i]['kind']
+        p.update({'price': price, 'cards_per_pack': cpp,
+                  'restock_amount': restock, 'restock_interval_weeks': weeks})
+        if 'restock_week_offset' in kept[i]:
+            p['restock_week_offset'] = kept[i]['restock_week_offset']
+        p['sold_per_day'] = sales
+        if 'condition' in kept[i]:
+            p['condition'] = kept[i]['condition']
 
         sections = []
         dir_off = BLOB_BASE + blob_off
@@ -111,7 +114,7 @@ def extract() -> list:
             assert cards is not None, \
                 'card.json must exist to map pack ordinals to passcodes'
             by_ord = {c['ordinal']: c['passcode'] for c in cards}
-            p['sections'] = [
+            p['cards'] = [
                 None if tier is None else [by_ord[o] for o in tier]
                 for tier in sections]
 

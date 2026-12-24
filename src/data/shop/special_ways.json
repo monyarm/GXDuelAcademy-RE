@@ -1,12 +1,16 @@
 {
   "id": 41,
   "name": "Special Ways",
-  "price_dp": 400,
+  "kind": "theme",
+  "price": 400,
   "cards_per_pack": 3,
-  "restock": 10,
-  "restock_weeks": 3,
-  "daily_sales": 10,
-  "sections": [
+  "restock_amount": 10,
+  "restock_interval_weeks": 3,
+  "sold_per_day": 10,
+  "condition": {
+    "dueled": "sartyr"
+  },
+  "cards": [
     [
       "99785935",
       "5640330",

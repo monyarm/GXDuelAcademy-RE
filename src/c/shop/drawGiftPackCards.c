@@ -11,7 +11,7 @@ u16 IsCardDrawn(u16 card, u16 *cards, u16 count);
 
 /* draws the cards of Dorothy's Gift: up to a third of them ones the player does not have, the others any */
 void DrawGiftPackCards(u16 *cards) {
-    s32 size = pack_headers[PACK_DOROTHYS_GIFT].cards;
+    s32 size = pack_headers[PACK_DOROTHYS_GIFT].cards_per_pack;
     s32 drawn = 0;
     s32 missing = (u16)(card_total_number - GetCardCollectionCount(0));
     s32 i = 0;

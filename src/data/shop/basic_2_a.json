@@ -1,12 +1,14 @@
 {
   "id": 2,
   "name": "Basic 2-A",
-  "price_dp": 120,
+  "kind": "basic",
+  "price": 120,
   "cards_per_pack": 5,
-  "restock": 30,
-  "restock_weeks": 1,
-  "daily_sales": 10,
-  "sections": [
+  "restock_amount": 30,
+  "restock_interval_weeks": 1,
+  "sold_per_day": 10,
+  "condition": "always",
+  "cards": [
     [
       "38552107",
       "99597615",

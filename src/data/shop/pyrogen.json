@@ -1,12 +1,16 @@
 {
   "id": 43,
   "name": "Pyrogen",
-  "price_dp": 200,
+  "kind": "theme",
+  "price": 200,
   "cards_per_pack": 5,
-  "restock": 20,
-  "restock_weeks": 1,
-  "daily_sales": 19,
-  "sections": [
+  "restock_amount": 20,
+  "restock_interval_weeks": 1,
+  "sold_per_day": 19,
+  "condition": {
+    "flag": "dueled_at_volcano"
+  },
+  "cards": [
     [
       "45231177",
       "14977074",

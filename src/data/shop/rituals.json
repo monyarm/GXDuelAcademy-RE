@@ -1,12 +1,17 @@
 {
   "id": 16,
   "name": "Rituals",
-  "price_dp": 100,
+  "kind": "collection",
+  "price": 100,
   "cards_per_pack": 5,
-  "restock": 20,
-  "restock_weeks": 1,
-  "daily_sales": 8,
-  "sections": [
+  "restock_amount": 20,
+  "restock_interval_weeks": 1,
+  "sold_per_day": 8,
+  "condition": {
+    "puzzle": 2,
+    "duel_feat": "ritual_spell"
+  },
+  "cards": [
     [
       "33951077",
       "31890399",

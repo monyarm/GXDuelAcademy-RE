@@ -7,35 +7,6 @@ u32 GetOwnedShareOfPack(u32 pack); /* in tenths of a percent */
 
 /* at rank 8, for changing the dorm, for owning 90% of a simpler pack */
 s32 IsExpertPackForSale(u16 pack) {
-    switch (pack) {
-        case PACK_EXPERT_I:
-        case PACK_EXPERT_II:
-        case PACK_EXPERT_III:
-        case PACK_EXPERT_IV:
-            if (SaveData.player.rank <= 7u) return 1;
-            break;
-        case PACK_POWER_DESTRUCTIONS:
-            if (GetFlag(FLAG_MOVED_TO_OBELISK)) return 1;
-            if (GetFlag(FLAG_MOVED_TO_RA)) return 1;
-            break;
-        case PACK_EFFECT_MONSTERS_SPECIAL:
-            if (GetFlag(FLAG_MOVED_TO_OBELISK) && GetFlag(FLAG_MOVED_TO_RA)) return 1;
-            break;
-        case PACK_MASTER_FUSIONS:
-            if ((u16)GetOwnedShareOfPack(PACK_FUSIONS) >= 900) return 1;
-            break;
-        case PACK_SPELL_SPECIAL_1:
-            if ((u16)GetOwnedShareOfPack(PACK_SPELL_COLLECTION_1) >= 900) return 1;
-            break;
-        case PACK_SPELL_SPECIAL_2:
-            if ((u16)GetOwnedShareOfPack(PACK_SPELL_COLLECTION_2) >= 900) return 1;
-            break;
-        case PACK_TRAP_SPECIAL_1:
-            if ((u16)GetOwnedShareOfPack(PACK_TRAP_COLLECTION_1) >= 900) return 1;
-            break;
-        case PACK_TRAP_SPECIAL_2:
-            if ((u16)GetOwnedShareOfPack(PACK_TRAP_COLLECTION_2) >= 900) return 1;
-            break;
-    }
+    switch (pack) { EXPERT_PACK_SALE_CASES }
     return 0;
 }

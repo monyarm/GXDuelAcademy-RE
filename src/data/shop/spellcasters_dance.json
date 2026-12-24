@@ -1,12 +1,16 @@
 {
   "id": 46,
   "name": "Spellcaster's Dance",
-  "price_dp": 200,
+  "kind": "theme",
+  "price": 200,
   "cards_per_pack": 5,
-  "restock": 20,
-  "restock_weeks": 2,
-  "daily_sales": 20,
-  "sections": [
+  "restock_amount": 20,
+  "restock_interval_weeks": 2,
+  "sold_per_day": 20,
+  "condition": {
+    "flag": "beat_yugis_deck"
+  },
+  "cards": [
     [
       "15025844",
       "22026707",

@@ -12,11 +12,11 @@ struct PackTier
 struct PackHeader
 {
     const struct PackTier *tiers; /* five, the commonest first */
-    u16 cards;                    /* in one pack */
+    u16 cards_per_pack;
     u16 price;
-    u16 restock;       /* packs that come in on a Monday (RestockPacks) */
-    u16 restock_weeks; /* every so many weeks */
-    u16 daily_sales;   /* packs others buy each day */
+    u16 restock_amount; /* packs that come in on a Monday (RestockPacks) */
+    u16 restock_interval_weeks;
+    u16 sold_per_day; /* to other students */
     u16 unk_E;
 };
 

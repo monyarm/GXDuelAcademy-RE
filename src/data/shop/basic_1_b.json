@@ -1,12 +1,14 @@
 {
   "id": 1,
   "name": "Basic 1-B",
-  "price_dp": 100,
+  "kind": "basic",
+  "price": 100,
   "cards_per_pack": 5,
-  "restock": 40,
-  "restock_weeks": 1,
-  "daily_sales": 10,
-  "sections": [
+  "restock_amount": 40,
+  "restock_interval_weeks": 1,
+  "sold_per_day": 10,
+  "condition": "always",
+  "cards": [
     [
       "87796900",
       "76812113",

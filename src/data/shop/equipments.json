@@ -1,12 +1,17 @@
 {
   "id": 14,
   "name": "Equipments",
-  "price_dp": 100,
+  "kind": "collection",
+  "price": 100,
   "cards_per_pack": 3,
-  "restock": 20,
-  "restock_weeks": 1,
-  "daily_sales": 8,
-  "sections": [
+  "restock_amount": 20,
+  "restock_interval_weeks": 1,
+  "sold_per_day": 8,
+  "condition": {
+    "puzzle": 40,
+    "duel_feat": "equip_spell"
+  },
+  "cards": [
     [
       "61854111",
       "37120512",

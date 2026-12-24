@@ -9,7 +9,8 @@ path; ROM-derived names, so not committed):
   flags.h       enum Flag (FLAG_*: GetFlag's numbers, flags.jsonc)
   counters.h    enum Counter (COUNTER_*: places in SaveData.counters)
   schedule.h    enum ScheduleKind (SCHEDULE_*, what a planned event is)
-  packs.h       enum Pack (PACK_*, pack "id" order), RESTOCK_OFFSET_CASES
+  packs.h       enum Pack (PACK_*, pack "id" order) and the rules of the packs from shop/*.json:
+                RESTOCK_WEEK_OFFSET_CASES, RETURN_PACK_KIND, <KIND>_PACK_SALE_CASES
   duels.h       enum Duel (DUEL_*, duels.json index), the names of the special duels and the case
                 lists of the switches over the duel (gxda.duels)
   audio_ids.h   enum Music (MUSIC_*: PlayMusic's song numbers, src/audio/music/<name>.mid)
@@ -64,15 +65,15 @@ def header(name: str, enums: list, registry: dict) -> str:
     return '\n'.join(out) + '\n'
 
 
-def restock_offset_cases(packs: list, registry: dict) -> str:
-    """RESTOCK_OFFSET_CASES(offset): the cases of a switch over the pack that set the week of the
-    restocking cycle it comes in, for the packs with a `restock_offset`.  Packs whose offsets
+def restock_week_offset_cases(packs: list, registry: dict) -> str:
+    """RESTOCK_WEEK_OFFSET_CASES(offset): the cases of a switch over the pack that set the week of the
+    restocking cycle it comes in, for the packs with a `restock_week_offset`.  Packs whose offsets
     rise with their numbers share a body (`pack - PACK_EXPERT_I`), as in the original."""
     fwd = registry['pack'][0]
     groups = {}
     for i, pack in enumerate(packs):
-        offset = pack.get('restock_offset', 0)
-        assert 0 <= offset < pack['restock_weeks'], f'{pack["name"]}: restock_offset outside restock_weeks'
+        offset = pack.get('restock_week_offset', 0)
+        assert 0 <= offset < pack['restock_interval_weeks'], f'{pack["name"]}: restock_week_offset outside restock_interval_weeks'
         if offset:
             groups.setdefault(i - offset, []).append(f'PACK_{fwd[i].upper()}')
     lines = []
@@ -80,7 +81,69 @@ def restock_offset_cases(packs: list, registry: dict) -> str:
         lines += [f'case {n}:' for n in names]
         start = f'PACK_{fwd[base].upper()}' if base in fwd else f'({base})'
         lines += [f'    offset = pack - {start};', '    break;']
-    return ' \\\n    '.join(['#define RESTOCK_OFFSET_CASES(offset, pack)', *lines]) + '\n'
+    return ' \\\n    '.join(['#define RESTOCK_WEEK_OFFSET_CASES(offset, pack)', *lines]) + '\n'
+
+
+# the tests of a pack's `condition` -> the C tests, all of which must hold
+SALE_TESTS = {
+    'flag': lambda name: f'GetFlag(FLAG_{name.upper()})',
+    'any_flag': lambda name: f'GetFlag(FLAG_{name.upper()})',
+    'puzzle': lambda number: f'SaveData.puzzles[{number}].won',
+    'duel_feat': lambda name: f'DUEL_FEAT_{name.upper()} & SaveData.player.duel_feats',
+    'rank_up_to': lambda rank: f'SaveData.player.rank <= {rank}u',
+    'duels_won': lambda wins: f'GetDuelStatByType(CHARACTER_{wins[0].upper()}, DUEL_STAT_WINS) > {wins[1] - 1}',
+    'dueled': lambda character: f'HAS_DUELED(CHARACTER_{character.upper()})',
+    'owned_percent_of': lambda share: f'(u16)GetOwnedShareOfPack(PACK_{share[0].upper()}) >= {share[1] * 10}',
+    'fourth_week_of': lambda month: f'FOURTH_WEEK({month.upper()})',
+}
+
+
+def sale_test(condition: dict) -> str:
+    """The C test of a pack's `condition` ({test: value}): one of its tests is enough, a test with
+    several values (a list, or an object of number by name) needs all of them, but `any_flag` one."""
+    tests = []
+    for name, value in condition.items():
+        values = list(value.items()) if isinstance(value, dict) else value if isinstance(value, list) else [value]
+        parts = [SALE_TESTS[name](v) for v in values]
+        if name == 'any_flag':
+            tests += parts
+        else:
+            tests.append(f'({" && ".join(parts)})' if len(parts) > 1 and len(condition) > 1 else ' && '.join(parts))
+    return ' || '.join(tests)
+
+
+def pack_kinds(packs: list, registry: dict) -> str:
+    """RETURN_PACK_KIND(pack): the kind of each pack, by the ranges of packs of one kind."""
+    fwd = registry['pack'][0]
+    lines = []
+    for i, pack in enumerate(packs):
+        if i + 1 < len(packs) and packs[i + 1]['kind'] == pack['kind']:
+            continue
+        alone = i == 0 or packs[i - 1]['kind'] != pack['kind']
+        test = f'pack == PACK_{fwd[i].upper()}' if alone else \
+            f'pack < PACK_{fwd[i + 1].upper() if i + 1 < len(packs) else "COUNT"}'
+        lines.append(f'if ({test}) return PACK_KIND_{pack["kind"].upper()};')
+    return ' \\\n    '.join(['#define RETURN_PACK_KIND(pack)', *lines, 'return PACK_KIND_NONE']) + '\n'
+
+
+def sale_cases(packs: list, registry: dict) -> str:
+    """<KIND>_PACK_SALE_CASES: the cases of a switch over the pack that return 1 when it is for sale,
+    for the packs with a `condition` ("always", or the tests of sale_test)."""
+    fwd = registry['pack'][0]
+    kinds = {}
+    for i, pack in enumerate(packs):
+        rule = pack.get('condition')
+        if rule is None:
+            continue
+        body = ['return 1;'] if rule == 'always' else [f'if ({sale_test(rule)}) return 1;', 'break;']
+        kinds.setdefault(pack['kind'], {}).setdefault(tuple(body), []).append(f'PACK_{fwd[i].upper()}')
+    out = []
+    for kind, bodies in kinds.items():
+        lines = [f'#define {kind.upper()}_PACK_SALE_CASES']
+        for body, names in bodies.items():
+            lines += [f'case {n}:' for n in names] + [f'    {b}' for b in body]
+        out.append(' \\\n    '.join(lines) + '\n')
+    return '\n'.join(out)
 
 
 def pack_equates(registry: dict) -> str:
@@ -115,7 +178,8 @@ def main() -> int:
     files = {os.path.join(paths.GENERATED_INCLUDE_DIR, name): header(name, enums, registry)
              for name, enums in HEADERS.items()}
     packs_h = os.path.join(paths.GENERATED_INCLUDE_DIR, 'packs.h')
-    files[packs_h] = files[packs_h].replace('#endif\n', restock_offset_cases(shop.packs(), registry) + '\n#endif\n')
+    files[packs_h] = files[packs_h].replace('#endif\n', '\n'.join(
+        f(shop.packs(), registry) for f in (restock_week_offset_cases, pack_kinds, sale_cases)) + '\n#endif\n')
     files[paths.generated('packs.inc')] = pack_equates(registry)
     files[os.path.join(paths.GENERATED_INCLUDE_DIR, 'duels.h')] = duel_header(duels.load())
     files[paths.generated('duels.inc')] = duel_equates(duels.load())

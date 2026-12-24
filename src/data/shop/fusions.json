@@ -1,12 +1,17 @@
 {
   "id": 15,
   "name": "Fusions",
-  "price_dp": 100,
+  "kind": "collection",
+  "price": 100,
   "cards_per_pack": 5,
-  "restock": 20,
-  "restock_weeks": 1,
-  "daily_sales": 8,
-  "sections": [
+  "restock_amount": 20,
+  "restock_interval_weeks": 1,
+  "sold_per_day": 8,
+  "condition": {
+    "puzzle": 3,
+    "duel_feat": "fusion_spell"
+  },
+  "cards": [
     [
       "45231177",
       "31339260",

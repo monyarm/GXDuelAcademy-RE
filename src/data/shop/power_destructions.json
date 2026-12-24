@@ -1,12 +1,19 @@
 {
   "id": 26,
   "name": "Power Destructions.",
-  "price_dp": 250,
+  "kind": "expert",
+  "price": 250,
   "cards_per_pack": 5,
-  "restock": 40,
-  "restock_weeks": 2,
-  "daily_sales": 30,
-  "sections": [
+  "restock_amount": 40,
+  "restock_interval_weeks": 2,
+  "sold_per_day": 30,
+  "condition": {
+    "any_flag": [
+      "moved_to_obelisk",
+      "moved_to_ra"
+    ]
+  },
+  "cards": [
     [
       "97590747",
       "7359741",

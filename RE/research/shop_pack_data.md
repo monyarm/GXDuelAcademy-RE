@@ -64,10 +64,10 @@ File offset `0x17F2844` (immediately after the card data), 48 records,
                             // section directory
         u16 marker;         // always 0x097F
         u16 cards_per_pack; // cards drawn per purchase
-        u16 price_dp;       // cost in DP
-        u16 restock;        // packs that come in when it is restocked
-        u16 restock_weeks;  // every so many weeks
-        u16 daily_sales;    // packs other students buy a day
+        u16 price;          // cost in DP
+        u16 restock_amount; // packs that come in when it is restocked
+        u16 restock_interval_weeks; // it is restocked every so many weeks
+        u16 sold_per_day;   // packs other students buy a day
         u16 zero;           // padding, always 0
     }
 
@@ -75,20 +75,41 @@ Verification against Yugipedia: **all 47 listed packs match exactly**
 (price and cards-per-pack). Header 47 = Dorothy's Gift (1000 DP, 7 cards/pack).
 
 `RestockPacks` (`src/c/shop/restockPacks.c`) runs once a day. Of each pack that is for sale it
-takes `daily_sales` off the stock (Theme packs only on Mondays, Expert packs and Dorothy's Gift
-only on Saturdays). On Mondays a pack gets `restock` more, up to 99, when
-`(day / 7 + 1) % restock_weeks` is its offset: 0, but 1, 2 and 3 for Expert II, III and IV, so
+takes `sold_per_day` off the stock (Theme packs only on Mondays, Expert packs and Dorothy's Gift
+only on Saturdays). On Mondays a pack gets `restock_amount` more, up to 99, when
+`(day / 7 + 1) % restock_interval_weeks` is its offset: 0, but 1, 2 and 3 for Expert II, III and IV, so
 that one of the four Expert packs comes in each week. The offset is not in the header but in the
-code; the JSON has it as `restock_offset`, and `format_enums.py` turns it into the cases of the
-switch (`RESTOCK_OFFSET_CASES` in `packs.h`).
+code; the JSON has it as `restock_week_offset`, and `format_enums.py` turns it into the cases of the
+switch (`RESTOCK_WEEK_OFFSET_CASES` in `packs.h`).
 
 Room for more packs: the code's pack counts are generated from the data, but the
 per-pack RAM is not. The save bytes (`SaveData + 0x4C08`, 4 bytes apart) end at
 the name-entry data at `0x4CC8`, so pack 48 would overwrite it; the shop cart
 (`ShopState + 6`) and the card list counts (`PackOpening + 0x1740`) have 49
 u16 entries, packs and "all packs"; the packs on sale are a 64-bit mask at
-`ShopState + 0x68`. The unlock group (`GetPackKind`) goes by index range and
-never unlocks a pack above 47.
+`ShopState + 0x68`.
+
+What a pack is and when it is for sale is code too, generated from two more keys of its JSON
+file. `kind` (`basic`, `collection`, `expert`, `theme`, `gift`; `RETURN_PACK_KIND`) picks the
+rule of the whole kind: every Basic pack in June, every Collection pack up to rank 7, Dorothy's
+Gift for owning 90% of all cards. `condition` holds the pack's own rule (`<KIND>_PACK_SALE_CASES`):
+`"always"`, or an object of tests. One of the tests is enough; a test with a list of values needs
+all of them, except `any_flag`:
+
+| test | holds when |
+|---|---|
+| `flag` | the event flag (`flags.jsonc`) is set |
+| `any_flag` | one of these flags is set |
+| `puzzle` | the puzzle is solved |
+| `duel_feat` | the player has done this in duels (`DUEL_FEAT_*`) |
+| `rank_up_to` | the player's rank is this or better |
+| `duels_won` | {character: wins against them} |
+| `dueled` | the player has dueled this character |
+| `owned_percent_of` | {pack: percent of its cards the player owns} |
+| `fourth_week_of` | the week of the month's fourth Friday has begun |
+
+`dueled` works for a pack of kind `theme`, `owned_percent_of` for `expert`, `fourth_week_of` for
+`basic`: the functions of the other kinds lack the declarations these need.
 
 ───────────────────────────────────────────────────────────
 3. PACK CARD DATA BLOB (membership + rarities)
@@ -138,7 +159,7 @@ byte-for-byte from `src/data/shop/*.json` alone; `make verify` passes.
 ───────────────────────────────────────────────────────────
 4. DOROTHY'S GIFT (special pack)
 ───────────────────────────────────────────────────────────
-Header 47 exists (1000 DP, 7 cards/pack, daily_sales 10, restock 10) and
+Header 47 exists (1000 DP, 7 cards/pack, sold_per_day 10, restock_amount 10) and
 points at a five-slot all-zero directory at `0x281C` — no card list is
 stored anywhere. Consistent with the game's description: it contains *every*
 card, prioritizing ones the player doesn't own yet. It also contains cards

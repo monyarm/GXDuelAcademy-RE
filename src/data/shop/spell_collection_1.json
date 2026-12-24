@@ -1,12 +1,17 @@
 {
   "id": 18,
   "name": "Spell Collection 1",
-  "price_dp": 100,
+  "kind": "collection",
+  "price": 100,
   "cards_per_pack": 5,
-  "restock": 40,
-  "restock_weeks": 1,
-  "daily_sales": 18,
-  "sections": [
+  "restock_amount": 40,
+  "restock_interval_weeks": 1,
+  "sold_per_day": 18,
+  "condition": {
+    "puzzle": 4,
+    "duel_feat": "normal_spells"
+  },
+  "cards": [
     [
       "63102017",
       "58074572",

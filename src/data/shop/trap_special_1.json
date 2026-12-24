@@ -1,12 +1,18 @@
 {
   "id": 31,
   "name": "Trap Special 1",
-  "price_dp": 150,
+  "kind": "expert",
+  "price": 150,
   "cards_per_pack": 3,
-  "restock": 40,
-  "restock_weeks": 1,
-  "daily_sales": 30,
-  "sections": [
+  "restock_amount": 40,
+  "restock_interval_weeks": 1,
+  "sold_per_day": 30,
+  "condition": {
+    "owned_percent_of": {
+      "trap_collection_1": 90
+    }
+  },
+  "cards": [
     [
       "37313786",
       "57882509",

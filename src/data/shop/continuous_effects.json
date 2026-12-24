@@ -1,12 +1,23 @@
 {
   "id": 17,
   "name": "Continuous Effects",
-  "price_dp": 100,
+  "kind": "collection",
+  "price": 100,
   "cards_per_pack": 5,
-  "restock": 20,
-  "restock_weeks": 1,
-  "daily_sales": 8,
-  "sections": [
+  "restock_amount": 20,
+  "restock_interval_weeks": 1,
+  "sold_per_day": 8,
+  "condition": {
+    "puzzle": [
+      41,
+      48
+    ],
+    "duel_feat": [
+      "continuous_spell",
+      "continuous_trap"
+    ]
+  },
+  "cards": [
     [
       "29267084",
       "23615409",

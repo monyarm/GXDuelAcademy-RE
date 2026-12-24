@@ -1,12 +1,18 @@
 {
   "id": 30,
   "name": "Spell Special 2",
-  "price_dp": 150,
+  "kind": "expert",
+  "price": 150,
   "cards_per_pack": 3,
-  "restock": 40,
-  "restock_weeks": 1,
-  "daily_sales": 30,
-  "sections": [
+  "restock_amount": 40,
+  "restock_interval_weeks": 1,
+  "sold_per_day": 30,
+  "condition": {
+    "owned_percent_of": {
+      "spell_collection_2": 90
+    }
+  },
+  "cards": [
     [
       "82542267",
       "5758500",

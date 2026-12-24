@@ -1,12 +1,21 @@
 {
   "id": 40,
   "name": "Be Quick",
-  "price_dp": 700,
+  "kind": "theme",
+  "price": 700,
   "cards_per_pack": 3,
-  "restock": 10,
-  "restock_weeks": 4,
-  "daily_sales": 10,
-  "sections": [
+  "restock_amount": 10,
+  "restock_interval_weeks": 4,
+  "sold_per_day": 10,
+  "condition": {
+    "puzzle": [
+      64,
+      65,
+      66,
+      67
+    ]
+  },
+  "cards": [
     [
       "12206212",
       "95727991",

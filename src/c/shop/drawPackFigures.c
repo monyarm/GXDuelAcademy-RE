@@ -8,7 +8,7 @@ void DrawObjNumber(u32 number, u32 x, u32 y, u32 digits, u32, u32);
 
 /* its cards, its price, how many are left and how many are taken */
 void DrawPackFigures(u16 pack) {
-    u32 cards = pack_headers[pack].cards;
+    u32 cards = pack_headers[pack].cards_per_pack;
     u32 price = pack_headers[pack].price;
     u32 stock = SaveData.packs[pack].stock;
     u16 taken = ShopState.basket[pack];

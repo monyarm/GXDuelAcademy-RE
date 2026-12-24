@@ -1,12 +1,18 @@
 {
   "id": 34,
   "name": "Live Vehicles",
-  "price_dp": 400,
+  "kind": "theme",
+  "price": 400,
   "cards_per_pack": 3,
-  "restock": 20,
-  "restock_weeks": 2,
-  "daily_sales": 20,
-  "sections": [
+  "restock_amount": 20,
+  "restock_interval_weeks": 2,
+  "sold_per_day": 20,
+  "condition": {
+    "duels_won": {
+      "syrus": 10
+    }
+  },
+  "cards": [
     [
       "24094653",
       "23171610",

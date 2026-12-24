@@ -1,12 +1,16 @@
 {
   "id": 9,
   "name": "Basic 2-C",
-  "price_dp": 150,
+  "kind": "basic",
+  "price": 150,
   "cards_per_pack": 5,
-  "restock": 20,
-  "restock_weeks": 1,
-  "daily_sales": 10,
-  "sections": [
+  "restock_amount": 20,
+  "restock_interval_weeks": 1,
+  "sold_per_day": 10,
+  "condition": {
+    "fourth_week_of": "april"
+  },
+  "cards": [
     [
       "56369281",
       "83764996",

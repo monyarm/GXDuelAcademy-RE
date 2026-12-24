@@ -1,12 +1,16 @@
 {
   "id": 39,
   "name": "Beasts in fight",
-  "price_dp": 200,
+  "kind": "theme",
+  "price": 200,
   "cards_per_pack": 5,
-  "restock": 20,
-  "restock_weeks": 1,
-  "daily_sales": 19,
-  "sections": [
+  "restock_amount": 20,
+  "restock_interval_weeks": 1,
+  "sold_per_day": 19,
+  "condition": {
+    "flag": "chumley_cheered_me_up"
+  },
+  "cards": [
     [
       "5053103",
       "90357090",

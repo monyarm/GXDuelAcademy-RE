@@ -215,7 +215,7 @@ EventDuel:
     beq	.L_skip_17
     mov	r0, r8
     add	r1, r4, #0
-    bl	F_080E6074
+    bl	CountDuelResult
     cmp	r4, #1
     bne	.L_skip_19
     mov	r3, r8

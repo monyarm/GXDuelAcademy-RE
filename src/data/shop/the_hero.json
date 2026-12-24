@@ -1,12 +1,16 @@
 {
   "id": 33,
   "name": "The HERO",
-  "price_dp": 400,
+  "kind": "theme",
+  "price": 400,
   "cards_per_pack": 3,
-  "restock": 20,
-  "restock_weeks": 2,
-  "daily_sales": 20,
-  "sections": [
+  "restock_amount": 20,
+  "restock_interval_weeks": 2,
+  "sold_per_day": 20,
+  "condition": {
+    "flag": "saw_jadens_new_hero"
+  },
+  "cards": [
     [
       "24094653",
       "26902560",

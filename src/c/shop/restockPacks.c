@@ -26,21 +26,21 @@ void RestockPacks(void) {
                 if (WEEKDAY(SaveData.today) != SATURDAY) continue;
                 break;
         }
-        value = pack_headers[pack].daily_sales;
+        value = pack_headers[pack].sold_per_day;
         if (value <= stock) SaveData.packs[pack].stock = stock - value;
         else SaveData.packs[pack].stock = 0;
     }
     if (WEEKDAY(SaveData.today) == MONDAY) {
         for (pack = 0; pack < PACK_COUNT; pack++) {
-            stock = (u16)((SaveData.today / 7 + 1) % pack_headers[pack].restock_weeks);
+            stock = (u16)((SaveData.today / 7 + 1) % pack_headers[pack].restock_interval_weeks);
             switch (pack) {
-                RESTOCK_OFFSET_CASES(value, pack)
+                RESTOCK_WEEK_OFFSET_CASES(value, pack)
                 default:
                     value = 0;
                     break;
             }
             if (IsPackForSale(pack) && stock == value) {
-                stock = (u16)(SaveData.packs[pack].stock + pack_headers[pack].restock);
+                stock = (u16)(SaveData.packs[pack].stock + pack_headers[pack].restock_amount);
                 if (stock > 99) stock = 99;
                 SaveData.packs[pack].stock = stock;
             }

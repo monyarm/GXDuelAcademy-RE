@@ -1,12 +1,19 @@
 {
   "id": 27,
   "name": "Effect Monsters Special",
-  "price_dp": 150,
+  "kind": "expert",
+  "price": 150,
   "cards_per_pack": 5,
-  "restock": 20,
-  "restock_weeks": 2,
-  "daily_sales": 15,
-  "sections": [
+  "restock_amount": 20,
+  "restock_interval_weeks": 2,
+  "sold_per_day": 15,
+  "condition": {
+    "flag": [
+      "moved_to_obelisk",
+      "moved_to_ra"
+    ]
+  },
+  "cards": [
     [
       "38369349",
       "65458948",

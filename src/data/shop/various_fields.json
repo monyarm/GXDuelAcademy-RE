@@ -1,12 +1,17 @@
 {
   "id": 13,
   "name": "Various Fields",
-  "price_dp": 150,
+  "kind": "collection",
+  "price": 150,
   "cards_per_pack": 3,
-  "restock": 20,
-  "restock_weeks": 1,
-  "daily_sales": 8,
-  "sections": [
+  "restock_amount": 20,
+  "restock_interval_weeks": 1,
+  "sold_per_day": 8,
+  "condition": {
+    "puzzle": 44,
+    "duel_feat": "field_spell"
+  },
+  "cards": [
     [
       "87430998",
       "23424603",

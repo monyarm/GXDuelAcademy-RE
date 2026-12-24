@@ -1,13 +1,17 @@
 {
   "id": 24,
   "name": "Expert III",
-  "price_dp": 200,
+  "kind": "expert",
+  "price": 200,
   "cards_per_pack": 5,
-  "restock": 40,
-  "restock_weeks": 4,
-  "restock_offset": 2,
-  "daily_sales": 40,
-  "sections": [
+  "restock_amount": 40,
+  "restock_interval_weeks": 4,
+  "restock_week_offset": 2,
+  "sold_per_day": 40,
+  "condition": {
+    "rank_up_to": 7
+  },
+  "cards": [
     [
       "64306248",
       "26185991",

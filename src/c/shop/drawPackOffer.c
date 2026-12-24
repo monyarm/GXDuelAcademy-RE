@@ -6,7 +6,7 @@
 void DrawObjNumber(u32 number, u32 x, u32 y, u32 digits, u32, u32);
 
 void DrawPackOffer(u16 pack) {
-    u32 first = pack_headers[pack].cards;
+    u32 first = pack_headers[pack].cards_per_pack;
     u32 second = pack_headers[pack].price;
 
     AddOamEntry(SCREEN_POSITION(72, 84), OBJ_16x8, OBJ_TILE(0x1C, 0, 1));

@@ -1,12 +1,18 @@
 {
   "id": 28,
   "name": "Master Fusions",
-  "price_dp": 200,
+  "kind": "expert",
+  "price": 200,
   "cards_per_pack": 3,
-  "restock": 20,
-  "restock_weeks": 1,
-  "daily_sales": 15,
-  "sections": [
+  "restock_amount": 20,
+  "restock_interval_weeks": 1,
+  "sold_per_day": 15,
+  "condition": {
+    "owned_percent_of": {
+      "fusions": 90
+    }
+  },
+  "cards": [
     [
       "23995346",
       "90660762",

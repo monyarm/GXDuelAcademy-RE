@@ -14,7 +14,7 @@ u16 IsCardDrawn(u16 card, u16 *cards, u16 count);
 void DrawPackCards(u16 pack, u16 *cards) {
     const struct PackHeader *header = &pack_headers[pack];
     s32 luck = Random() % 18000;
-    s32 size = header->cards;
+    s32 size = header->cards_per_pack;
     s32 drawn = 0;
     const u16 *pool;
     u16 count;

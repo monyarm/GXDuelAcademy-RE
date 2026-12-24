@@ -1,11 +1,12 @@
 {
   "id": 47,
   "name": "Dorothy's Gift",
-  "price_dp": 1000,
+  "kind": "gift",
+  "price": 1000,
   "cards_per_pack": 7,
-  "restock": 10,
-  "restock_weeks": 1,
-  "daily_sales": 10,
+  "restock_amount": 10,
+  "restock_interval_weeks": 1,
+  "sold_per_day": 10,
   "descriptions": {
     "dorothy": "Why don't you come over here.  Hee hee hee."
   },
