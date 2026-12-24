@@ -21,7 +21,7 @@ F_08004F1C:
     b	.L_skip_2
     .ltorg
 .L_skip:
-    bl	F_08026250
+    bl	RunDuelFrame
     lsl	r0, r0, #16
     lsr	r4, r0, #16
 .L_skip_2:

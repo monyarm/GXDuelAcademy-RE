@@ -7,5 +7,5 @@ u32 QueueDuelCommandNoArgs(u16 command) {
     u16 packet[2];
 
     packet[0] = command;
-    return SysState.unk_208_3 ? EnqueueDuelPacket(packet, 2) : 0;
+    return SysState.duel_linked ? EnqueueDuelPacket(packet, 2) : 0;
 }

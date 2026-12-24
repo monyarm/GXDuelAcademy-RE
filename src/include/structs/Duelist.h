@@ -47,7 +47,10 @@ struct Duelist
     u8 graveyard[0x80];   /* zone 13 */
     u8 fusion_deck[0x80]; /* zone 11 */
     u8 removed[0x80];     /* removed from play, zone 14 */
-    u8 unk_2AA4_0:3;
+    /* HandleWinCondition */
+    u8 cannot_draw:1;
+    u8 has_exodia:1;
+    u8 has_destiny_board:1;
     u8 cannot_change_position:1;
     /* summons the player may not make this turn and in their next turn, which replaces the first at
        the turn's start (_F_0801D4F4): 7 for Scapegoat and Stray Lambs, 5 for Non Aggression Area */
@@ -82,8 +85,8 @@ struct Duelist
     u8 unk_2AEE_7:1;
     u8 unk_2AEF_0:3;
     u8 unk_2AEF_3:1;
-    u8 unk_2AEF_4:4;
-    u16 unk_2AF0_0:2;
+    u32 countdown_turns:5 __attribute__((packed)); /* of Final Countdown; the duel is won at 20 */
+    u16 unk_2AF0_1:1;
     u16 blue_eyes_attacked:1; /* rules out Burst Stream of Destruction */
     u16 burst_stream_used:1;
     u16 red_eyes_attacked:1; /* rules out Inferno Fire Blast */

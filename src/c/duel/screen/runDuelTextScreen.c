@@ -27,10 +27,10 @@ void RunDuelTextScreen(void) {
         case DUEL_SCREEN_DRAW:
             result = RunDrawScreen();
             break;
-        case DUEL_SCREEN_RESULT_PLAYER_1:
+        case DUEL_SCREEN_TIMED_WON:
             result = RunDuelResultScreen(1);
             break;
-        case DUEL_SCREEN_RESULT_PLAYER_0:
+        case DUEL_SCREEN_TIMED_LOST:
             result = RunDuelResultScreen(0);
             break;
         case DUEL_SCREEN_TIME_UP:

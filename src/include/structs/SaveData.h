@@ -116,7 +116,7 @@ struct SaveTimedDuel
 {
     u8 open:1; /* its tier is within reach (OpenTimedDuelsInReach) */
     u8 won:1;  /* a tier opens when 70% of the one before are (GetHighestOpenTimedDuelTier) */
-    u8 unk_0_2:1;
+    u8 played:1;
     u8 unk_0_3:5;
     u8 unk_1[3];
 };

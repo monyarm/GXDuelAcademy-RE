@@ -216,7 +216,7 @@ F_08022868:
     cmp	r1, #41
     blt	.L_skip_13
 .L_skip_12:
-    bl	F_0801F4C0
+    bl	PlayDuelMusic
 .L_skip_13:
     ldr	r0, =ActionQueue
     ldr	r2, =0x0000090C

@@ -26,7 +26,7 @@ void ActionShuffleDeck(void) {
             }
             break;
         case 1:
-            if (SysState.unk_208_3 && !DUEL_FIELD->select.turn_player) {
+            if (SysState.duel_linked && !DUEL_FIELD->select.turn_player) {
                 SendPlayerDeck(player);
                 ActionQueue.step = 10;
             } else ActionQueue.running = 0;

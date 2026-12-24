@@ -304,7 +304,7 @@ F_08006F44:
     movs	r1, #4
     orr	r0, r1
     strb	r0, [r5, #0]
-    ldr	r0, =Duelist_unk_2AA4_0
+    ldr	r0, =Duelist_cannot_draw
     add	r5, r4, r0
     ldrb	r2, [r5, #0]
     lsl	r0, r2, #25

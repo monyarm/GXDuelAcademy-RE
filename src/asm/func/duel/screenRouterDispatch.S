@@ -305,7 +305,7 @@ ScreenRouterDispatch:
 .L_pool_23:
     .word 0xFFFFFC03
 .L_case_4:
-    bl	F_080061E8
+    bl	InitDuelState
     bl	F_0800BF38
     ldr	r2, .L_pool_24
     ldr	r1, .L_pool_25

@@ -29,7 +29,7 @@ s32 IsOtherDuelistsTimeRunning(void) {
         case 104:
         case 105:
         case 106:
-            if (!SysState.unk_208_3) return DUEL_FIELD->select.turn_player;
+            if (!SysState.duel_linked) return DUEL_FIELD->select.turn_player;
             break;
     }
     switch (EffectContext.unk_7BC_26) {

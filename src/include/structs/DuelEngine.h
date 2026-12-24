@@ -25,7 +25,7 @@ struct DuelEngine
     struct DuelPacket packet;
     u16 option_results[DUEL_OPTION_COUNT];
     u8 unk_32C[0x18];
-    u32 unk_344_0:8;
+    u16 action_frames:8; /* waited for the other side's action to end */
     u32 idle_frames
         :12; /* without a command: a sign of life goes out every 5, the link is given up after 900 */
     u32 unk_344_20:12;

@@ -7,7 +7,7 @@
 s32 F_08009814(void);
 s32 F_08009824(void);
 s32 F_08009C94(void);
-s32 CheckDuelPhaseValid(void);
+s32 IsDuelTimed(void);
 
 /* 0 when none is shown */
 s32 RunMessageOverDuel(void) {
@@ -17,8 +17,8 @@ s32 RunMessageOverDuel(void) {
                 if (F_08009814()) PromptState.unk_818++;
                 return 1;
             case 1:
-                if (CheckDuelPhaseValid() && UnkRam_02019EE0.phase_step > 1u &&
-                    UnkRam_02019EE0.phase_step <= 8u && (Duelist[0].timer == 0 || Duelist[1].timer == 0)) {
+                if (IsDuelTimed() && UnkRam_02019EE0.phase_step > 1u && UnkRam_02019EE0.phase_step <= 8u &&
+                    (Duelist[0].timer == 0 || Duelist[1].timer == 0)) {
                     PromptState.unk_818++;
                     return 1;
                 }

@@ -280,7 +280,7 @@ ProcessTargetSelectRequest:
     ldrb	r3, [r4, #0]
     and	r0, r3
     strb	r0, [r4, #0]
-    bl	F_0801F4C0
+    bl	PlayDuelMusic
 .L_skip_5:
     movs	r0, #1
 .L_return:

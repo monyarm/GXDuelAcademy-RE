@@ -13,7 +13,7 @@ u32 StartDuel(u16 type, u16 duel) {
         if (duel_runners[i].type == type) {
             SysState.duel = duel;
             SysState.duel_kind = duel_runners[i].type;
-            SysState.unk_208_3 = duel_runners[i].linked;
+            SysState.duel_linked = duel_runners[i].linked;
             SysState.run_duel = duel_runners[i].run;
             SysState.duel_step = 0;
             SysState.duel_substep = 0;

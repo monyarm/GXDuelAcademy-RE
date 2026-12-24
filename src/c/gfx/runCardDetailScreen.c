@@ -3,7 +3,7 @@
 #include "structs/Duelist.h"
 
 void DrawCardDetailScreen(void);
-s32 CheckDuelPhaseValid(void);
+s32 IsDuelTimed(void);
 void DrawDuelTimer(u32 seconds);
 void DrawLevelOrSubtype(u32 card);
 void F_080034FC(s32 y);
@@ -23,14 +23,14 @@ u16 RunCardDetailScreen(void) {
             CardDetailScreen.step++;
             return 0;
         case 1:
-            if (CardDetailScreen.timer_shown && CheckDuelPhaseValid()) DrawDuelTimer(Duelist[0].timer);
+            if (CardDetailScreen.timer_shown && IsDuelTimed()) DrawDuelTimer(Duelist[0].timer);
             DrawLevelOrSubtype(CardDetailScreen.card);
             F_080034FC(CardDetailScreen.text_scroll);
             ScrollCardDetailBackground();
             if (FadeInCardDetail()) CardDetailScreen.step++;
             return 0;
         case 2:
-            if (CardDetailScreen.timer_shown && CheckDuelPhaseValid()) {
+            if (CardDetailScreen.timer_shown && IsDuelTimed()) {
                 DrawDuelTimer(Duelist[0].timer);
                 if (Duelist[0].timer == 0) time_up = 1;
             }
@@ -40,7 +40,7 @@ u16 RunCardDetailScreen(void) {
             if (F_080039E8() || time_up) CardDetailScreen.step++;
             return 0;
         case 3:
-            if (CardDetailScreen.timer_shown && CheckDuelPhaseValid()) DrawDuelTimer(Duelist[0].timer);
+            if (CardDetailScreen.timer_shown && IsDuelTimed()) DrawDuelTimer(Duelist[0].timer);
             DrawLevelOrSubtype(CardDetailScreen.card);
             F_080034FC(CardDetailScreen.text_scroll);
             ScrollCardDetailBackground();

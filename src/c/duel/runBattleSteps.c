@@ -4,6 +4,7 @@
 #include "structs/EffectContext.h"
 #include "structs/DuelField.h"
 #include "structs/Unk19EE0.h"
+#include "game/duel.h"
 #include "game/steps.h"
 
 extern const StepFunc battle_steps[];
@@ -18,14 +19,7 @@ s32 RunBattleSteps(void *work) {
             BattleState.unk_C[0] = 0;
             BattleState.unk_C[1] = 0;
             if (HandleWinCondition()) {
-                EffectContext.pending_count = 0;
-                EffectContext.chain.unk_241 = 0;
-                EffectContext.chain.length = 0;
-                EffectContext.unk_7CC_1 = 0;
-                EffectContext.unk_7BC_10 = 0;
-                UnkRam_02019EE0.phase_step = 9;
-                DUEL_FIELD->select.unk_24_15 = 0;
-                DUEL_FIELD->select.unk_24_23 = 0;
+                END_DUEL();
                 return 1;
             }
             if (battle_steps[BattleState.step] == NULL) return 1;

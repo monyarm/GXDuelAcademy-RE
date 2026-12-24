@@ -37,7 +37,7 @@ The actual named character decks.
 - This is only the base deck: `BuildFittedDeck` adds cards that counter the
   player's deck, staples, and random monsters near the player's ATK/DEF.
 - Preset decks (`0x17D7CEC..0x17D8054`: ojama, yugi, damon_draw,
-  torrey_occult) replace it in four duels (`F_08005640`); `"deck"` in
+  torrey_occult) replace it in four duels (`StartCharacterDuel`); `"deck"` in
   `duels.json` names them, and another duel can be given one the same way.
 - Still-unexplained pair data at `0x17DFF24..0x17DFFA4` (between the Thumb
   function-pointer array and the story lists).

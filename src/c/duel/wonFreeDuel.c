@@ -3,12 +3,12 @@
 #include "structs/DuelField.h"
 #include "structs/SysState.h"
 
-s32 F_08005604(void) {
+s32 WonFreeDuel(void) {
     switch (SysState.duel) {
         case 0 ... 27:
         case DUEL_FONTAINE_DROPOUT:
-            switch (DUEL_FIELD->select.unk_1F_5) {
-                case 1:
+            switch (DUEL_FIELD->select.duel_result) {
+                case DUEL_WON:
                     return 1;
             }
     }

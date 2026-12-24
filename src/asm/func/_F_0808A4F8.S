@@ -38,7 +38,7 @@ F_0808A4F8:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip
-    ldr	r0, =Duelist_unk_2AF0_0
+    ldr	r0, =Duelist_unk_2AF0_1
     add	r1, r2, r0
     movs	r0, #254
     lsl	r0, r0, #5
@@ -178,7 +178,7 @@ F_0808A4F8:
     bl	DrawText
     add	r7, #14
 .L_skip_7:
-    ldr	r0, =Duelist_unk_2AF0_0
+    ldr	r0, =Duelist_unk_2AF0_1
     add	r4, r6, r0
     movs	r0, #4
     ldrb	r1, [r4, #0]
@@ -408,7 +408,7 @@ F_0808A4F8:
     bl	DrawSjisNumber
     add	r7, #16
 .L_skip_17:
-    ldr	r1, =Duelist_unk_2AF0_0
+    ldr	r1, =Duelist_unk_2AF0_1
     add	r1, r8
     movs	r0, #2
     ldrb	r1, [r1, #0]
@@ -488,7 +488,7 @@ F_0808A4F8:
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #4
-    ldr	r0, =Duelist_unk_2AF0_0
+    ldr	r0, =Duelist_unk_2AF0_1
     add	r1, r1, r0
     movs	r0, #1
     ldrb	r1, [r1, #0]
@@ -559,7 +559,7 @@ F_0808A4F8:
     add	r6, r5, r0
     ldrb	r1, [r6, #0]
     lsr	r0, r1, #4
-    ldr	r1, =Duelist_unk_2AF0_0
+    ldr	r1, =Duelist_unk_2AF0_1
     add	r5, r5, r1
     movs	r4, #1
     add	r3, r4, #0
@@ -584,7 +584,7 @@ F_0808A4F8:
     add	r7, #16
 .L_skip_19:
     ldr	r1, =Duelist
-    ldr	r2, =DUELIST_SIZE + Duelist_unk_2AF0_0
+    ldr	r2, =DUELIST_SIZE + Duelist_unk_2AF0_1
     add	r1, r1, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]
@@ -661,7 +661,7 @@ F_0808A4F8:
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #4
-    ldr	r0, =DUELIST_SIZE + Duelist_unk_2AF0_0
+    ldr	r0, =DUELIST_SIZE + Duelist_unk_2AF0_1
     add	r1, r1, r0
     movs	r0, #1
     ldrb	r1, [r1, #0]
@@ -732,7 +732,7 @@ F_0808A4F8:
     add	r6, r5, r0
     ldrb	r1, [r6, #0]
     lsr	r0, r1, #4
-    ldr	r1, =DUELIST_SIZE + Duelist_unk_2AF0_0
+    ldr	r1, =DUELIST_SIZE + Duelist_unk_2AF0_1
     add	r5, r5, r1
     movs	r4, #1
     add	r3, r4, #0

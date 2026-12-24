@@ -42,6 +42,35 @@ struct OamBuffer
 
 typedef s32 (*ScreenFunc)(void);
 
+/* the types of duel_runners */
+enum DuelKind
+{
+    DUEL_KIND_LINK = 1,
+    DUEL_KIND_CHARACTER = 2,
+    DUEL_KIND_POOL = 3, /* a timed duel */
+    DUEL_KIND_DEMO = 4,
+    DUEL_KIND_EXAM = 5,
+};
+
+enum DuelResult
+{
+    DUEL_WON = 1,
+    DUEL_LOST = 2,
+    DUEL_DRAWN = 3,
+    DUEL_TIMED_WON = 4,
+    DUEL_TIMED_LOST = 5, /* or drawn */
+};
+
+enum WinReason
+{
+    WIN_REASON_LIFE_POINTS = 1,
+    WIN_REASON_NO_CARD_TO_DRAW = 2,
+    WIN_REASON_EXODIA = 3,
+    WIN_REASON_DESTINY_BOARD = 4,
+    WIN_REASON_FINAL_COUNTDOWN = 5,
+    WIN_REASON_TIME_UP = 6,
+};
+
 struct SysState
 {
     u32 unk_0;
@@ -97,11 +126,12 @@ struct SysState
     u8 unk_203[1];
     u16 (*run_duel)(void); /* the duel StartDuel set up: a step until it returns 1 */
     u16 duel_kind:3;
-    u16 unk_208_3:1;
-    u16 unk_208_4:6;
-    u16 unk_208_10:6;
+    u16 duel_linked:1;
+    u16 duel_opponent:6; /* enum Character, or the deck pool's deck */
+    u16 win_reason:3;    /* enum WinReason */
+    u16 duel_result:3;   /* enum DuelResult */
     u16 duel;
-    u16 unk_20C;
+    u16 staked_card;            /* against Titan, 0: none */
     u16 written_exam_correct:4; /* 10 points each */
     u16 timed_duel_score:7;
     u16 practical_exam_grade:9 __attribute__((packed));

@@ -7,7 +7,7 @@ u32 QueueDuelCommandOneArg(u16 command, u16 a) {
     u16 packet[2];
     u32 result;
 
-    if (SysState.unk_208_3) {
+    if (SysState.duel_linked) {
         packet[0] = command;
         packet[1] = a;
         result = EnqueueDuelPacket(packet, 4);

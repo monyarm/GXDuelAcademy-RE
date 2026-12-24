@@ -198,7 +198,7 @@ F_08079630:
     lsl	r0, r5, #16
     lsr	r5, r0, #16
 .L_skip_21:
-    ldr	r0, =Duelist_unk_2AA4_0
+    ldr	r0, =Duelist_cannot_draw
     add	r0, r8
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #25

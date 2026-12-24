@@ -2,7 +2,7 @@
 #include "structs/SysState.h"
 s32 RunDuelEnd(void);
 s32 F_08009EB0(void);
-u32 F_08006014(void) {
+u32 EndPoolDuel(void) {
     struct O
     {
         u8 pad[0x226];

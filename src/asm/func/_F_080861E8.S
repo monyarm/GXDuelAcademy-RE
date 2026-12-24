@@ -14,7 +14,7 @@ F_080861E8:
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     movs	r6, #3
-    bl	CheckDuelPhaseValid
+    bl	IsDuelTimed
     cmp	r0, #0
     bne	.L_skip
     ldr	r5, =turn_timer_x

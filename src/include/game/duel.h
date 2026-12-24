@@ -252,4 +252,15 @@ void QueueActionParam(u16 action, u16 param);
         if (PickFieldLocation(PICK_HAND)) PlaySfx(SOUND_ERROR); \
         return wait_step
 
+/* no effect goes on, and the next phase step is the end of the duel */
+#define END_DUEL()                    \
+    EffectContext.pending_count = 0;  \
+    EffectContext.chain.unk_241 = 0;  \
+    EffectContext.chain.length = 0;   \
+    EffectContext.unk_7CC_1 = 0;      \
+    EffectContext.unk_7BC_10 = 0;     \
+    UnkRam_02019EE0.phase_step = 9;   \
+    DUEL_FIELD->select.unk_24_15 = 0; \
+    DUEL_FIELD->select.unk_24_23 = 0
+
 #endif

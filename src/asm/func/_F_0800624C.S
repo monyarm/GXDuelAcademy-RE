@@ -3,7 +3,7 @@
 F_0800624C:
     push	{r4, r5, r6, lr}
     movs	r4, #0
-    bl	CheckDuelPhaseValid
+    bl	IsDuelTimed
     cmp	r0, #0
     beq	.L_skip
     ldr	r0, =Duelist

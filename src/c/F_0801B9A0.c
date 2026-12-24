@@ -6,6 +6,6 @@
 
 /* action 101 */
 void F_0801B9A0(void) {
-    if (!SysState.unk_208_3 || !DUEL_FIELD->select.turn_player) BattleState.unk_1_3 = 1;
+    if (!SysState.duel_linked || !DUEL_FIELD->select.turn_player) BattleState.unk_1_3 = 1;
     ActionQueue.running = 0;
 }

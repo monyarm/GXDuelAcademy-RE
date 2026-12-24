@@ -10,7 +10,7 @@ s32 F_08021F80(void);
 /* the end of a turn: the other duelist's turn starts once every effect has run */
 s32 EndTurn(void) {
     DUEL_FIELD->select.turn_player = 1;
-    if (SysState.unk_208_3) {
+    if (SysState.duel_linked) {
         if (DuelEngine.unk_34F_2) {
             DUEL_FIELD->select.unk_24_15 = 10;
             DUEL_FIELD->select.unk_24_23 = 0;
@@ -27,6 +27,6 @@ s32 EndTurn(void) {
     UnkRam_02019EE0.phase_step -= 6;
     DUEL_FIELD->select.unk_24_15 = 0;
     DUEL_FIELD->select.unk_24_23 = 0;
-    if (SysState.unk_208_3) DUEL_FIELD->select.unk_1C++;
+    if (SysState.duel_linked) DUEL_FIELD->select.unk_1C++;
     return 0;
 }

@@ -1,13 +1,13 @@
 #include "global.h"
 #include "structs/DuelFieldState.h"
 #include "structs/SysState.h"
-s32 CheckDuelPhaseValid(void);
+s32 IsDuelTimed(void);
 
 /* the time warning of a player: starts at 300, 180, 60 and 10 and is on for the next 10; 1 while it is */
 s32 IsTimeWarningOn(s32 player, u32 time) {
     u16 bit;
 
-    if ((SysState.duel_kind != 3 || player == 0) && CheckDuelPhaseValid()) {
+    if ((SysState.duel_kind != DUEL_KIND_POOL || player == 0) && IsDuelTimed()) {
         bit = player ? 0x1000 : 0x800;
         switch (time) {
             case 10:

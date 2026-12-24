@@ -7,10 +7,10 @@
 void PlayMusic(u32 song);
 s32 GetNearlyBeatenDuelist(void);
 
-void F_0801F4C0(void) {
+void PlayDuelMusic(void) {
     if (!DUEL_FIELD->select.unk_1E_0) return;
     switch (SysState.duel_kind) {
-        case 1:
+        case DUEL_KIND_LINK:
             switch (GetNearlyBeatenDuelist()) {
                 case 0:
                     PlayMusic(MUSIC_LINK_DUEL);
@@ -23,7 +23,7 @@ void F_0801F4C0(void) {
                     break;
             }
             break;
-        case 2:
+        case DUEL_KIND_CHARACTER:
             switch (SysState.duel) {
                 DUEL_MUSIC_CASES
                 default:
@@ -41,14 +41,14 @@ void F_0801F4C0(void) {
                     break;
             }
             break;
-        case 3:
+        case DUEL_KIND_POOL:
             PlayMusic(MUSIC_TIMED_DUEL);
             break;
-        case 4:
+        case DUEL_KIND_DEMO:
             if (SysState.duel <= 48) PlayMusic(MUSIC_DUEL_PUZZLE);
             else PlayMusic(MUSIC_GIFT_VISIT);
             break;
-        case 5:
+        case DUEL_KIND_EXAM:
             PlayMusic(MUSIC_PRACTICAL_EXAM_DUEL);
             break;
     }

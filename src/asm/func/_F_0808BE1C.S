@@ -57,7 +57,7 @@ F_0808BE1C:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    bl	CheckDuelPhaseValid
+    bl	IsDuelTimed
     cmp	r0, #0
     beq	.L_skip
     ldr	r0, =Duelist

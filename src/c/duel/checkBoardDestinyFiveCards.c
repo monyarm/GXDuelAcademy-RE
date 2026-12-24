@@ -6,7 +6,7 @@
 #include "card_predicates/destiny_board_cases.inc"
 #include "game/card.h"
 
-s32 CheckBoardDestinyFiveCards(s32 player) {
+u16 CheckBoardDestinyFiveCards(s32 player) {
     s32 found = 0;
     s32 i;
     u8 location;

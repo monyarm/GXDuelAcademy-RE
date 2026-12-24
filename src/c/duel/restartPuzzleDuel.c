@@ -6,7 +6,7 @@
 
 void ClearDuel(void);
 void F_0807A0AC(u16 duel);
-void F_080061E8(void);
+void InitDuelState(void);
 
 /* a puzzle duel starts over: the timers go on, and it is counted */
 void RestartPuzzleDuel(void) {
@@ -32,5 +32,5 @@ void RestartPuzzleDuel(void) {
         if (retries > 10) retries = 10;
         TargetSelect.puzzle_retries = retries;
     }
-    F_080061E8();
+    InitDuelState();
 }

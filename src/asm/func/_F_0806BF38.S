@@ -88,7 +88,7 @@ F_0806BF38:
     movs	r1, #255
     movs	r2, #0
     bl	QueueActionParams
-    bl	F_0801F4C0
+    bl	PlayDuelMusic
     movs	r0, #2
     ldrb	r4, [r4, #0]
     and	r0, r4

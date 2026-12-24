@@ -1,0 +1,81 @@
+#include "global.h"
+#include "structs/Duelist.h"
+#include "structs/EndingScreen.h"
+#include "strings/system_string.h"
+#include "game/duel.h"
+#include "game/steps.h"
+#include "structs/ActionQueue.h"
+#include "structs/DuelEngine.h"
+#include "structs/DuelField.h"
+#include "structs/DuelState.h"
+#include "structs/EffectContext.h"
+#include "structs/SysState.h"
+#include "structs/Unk19EE0.h"
+
+extern const StepFunc duel_phase_steps[];
+
+s32 QueueDuelCommandNoArgs(u16 command);
+void RunDuelTimer(void);
+s32 F_08022868(void);
+s32 RunReceivedAction(void);
+u16 RefreshCardStatsWhenDue(void);
+u16 RunMessageOverDuel(void);
+u16 IsDuelTimed(void);
+u16 HandleWinCondition(void);
+s32 ProcessTargetSelectRequest(void);
+s32 F_0806BF38(void);
+s32 F_0802503C(void);
+s32 IsPracticalExamPassed(void);
+void ExamDialogueShow(const char *text);
+
+/* 1 when the duel is over */
+s32 RunDuelFrame(void) {
+    if (duel_phase_steps[UnkRam_02019EE0.phase_step] != NULL) {
+        SysState.vblank_timer_on = 0;
+        if (SysState.duel_linked && DuelEngine.unk_350_1 && DuelEngine.action_step == 1 &&
+            ActionQueue.running < 0) {
+            DuelEngine.action_frames++;
+            if (!(DuelEngine.action_frames & 1)) QueueDuelCommandNoArgs(0xF042);
+        }
+        if (DuelState.screen_running) return 0;
+        if (DuelState.unk_0_0) {
+            SysState.vblank_timer_on = 1;
+            RunDuelTimer();
+            return 0;
+        }
+        if (F_08022868()) return 0;
+        if (SysState.duel_linked && DuelEngine.unk_350_1 && RunReceivedAction()) return 0;
+        if (!RefreshCardStatsWhenDue()) return 0;
+        SysState.vblank_timer_on = 1;
+        RunDuelTimer();
+        if (RunMessageOverDuel()) return 0;
+        if (IsDuelTimed() && UnkRam_02019EE0.phase_step >= 2u && UnkRam_02019EE0.phase_step <= 8u &&
+            (Duelist[0].timer == 0 || Duelist[1].timer == 0) && HandleWinCondition()) {
+            END_DUEL();
+            return 0;
+        }
+        if (ProcessTargetSelectRequest()) return 0;
+        if (F_0806BF38()) return 0;
+        if (F_0802503C()) return 0;
+        if (UnkRam_02019EE0.phase_step >= 2 && UnkRam_02019EE0.phase_step <= 8 && HandleWinCondition()) {
+            END_DUEL();
+            return 0;
+        }
+        switch (UnkRam_02019EE0.phase_step) {
+            case 3 ... 6:
+                if (SysState.duel_linked && DUEL_FIELD->select.unk_1E_5) return 0;
+        }
+        if (SysState.duel_kind == DUEL_KIND_EXAM && IsPracticalExamPassed() && Duelist[1].life_points != 0) {
+            Duelist[1].life_points = 0;
+            ExamDialogueShow(str_okay_nits_so_enough_for_the_examination);
+            return 0;
+        }
+        if (duel_phase_steps[UnkRam_02019EE0.phase_step]()) {
+            UnkRam_02019EE0.phase_step++;
+            DUEL_FIELD->select.unk_24_15 = 0;
+            DUEL_FIELD->select.unk_24_23 = 0;
+        }
+        return 0;
+    }
+    return 1;
+}

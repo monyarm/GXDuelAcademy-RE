@@ -1,17 +1,18 @@
 #include "global.h"
 #include "game/steps.h"
+#include "structs/SysState.h"
 
-u16 F_08005640(void);
-u16 F_08005830(void);
-u16 F_0800586C(void);
-u16 F_08005CEC(void);
-u16 F_08005D5C(void);
+u16 StartCharacterDuel(void);
+u16 PlayCharacterDuel(void);
+u16 EndCharacterDuel(void);
+u16 StartExamDuel(void);
+u16 PlayExamDuel(void);
 u16 RunDuelEndStep(void);
 u16 SetUpScriptedDuel(void);
-u16 F_08005FDC(void);
-u16 F_08006014(void);
+u16 PlayPoolDuel(void);
+u16 EndPoolDuel(void);
 u16 SetUpStoryDuel(void);
-u16 F_08006138(void);
+u16 PlayDemoDuel(void);
 u16 F_08006150(void);
 u16 F_08006160(void);
 u16 RunLinkDuel(void);
@@ -22,16 +23,16 @@ u16 RunExamDuel(void);
 
 /* RunCharacterDuel */
 const StepFunc character_duel_steps[] = {
-    F_08005640,
-    F_08005830,
-    F_0800586C,
+    StartCharacterDuel,
+    PlayCharacterDuel,
+    EndCharacterDuel,
     NULL,
 };
 
 /* RunExamDuel */
 const StepFunc exam_duel_steps[] = {
-    F_08005CEC,
-    F_08005D5C,
+    StartExamDuel,
+    PlayExamDuel,
     RunDuelEndStep,
     NULL,
 };
@@ -39,17 +40,18 @@ const StepFunc exam_duel_steps[] = {
 /* RunPoolDuel */
 const StepFunc pool_duel_steps[] = {
     SetUpScriptedDuel,
-    F_08005FDC,
-    F_08006014,
+    PlayPoolDuel,
+    EndPoolDuel,
     NULL,
 };
 
 /* RunDemoDuel */
 const StepFunc demo_duel_steps[] = {
-    SetUpStoryDuel, F_08006138, F_08006150, F_08006160, NULL,
+    SetUpStoryDuel, PlayDemoDuel, F_08006150, F_08006160, NULL,
 };
 
 const struct DuelRunner duel_runners[5] = {
-    {1, 1, RunLinkDuel}, {2, 0, RunCharacterDuel}, {3, 0, RunPoolDuel},
-    {4, 0, RunDemoDuel}, {5, 0, RunExamDuel},
+    {DUEL_KIND_LINK, 1, RunLinkDuel}, {DUEL_KIND_CHARACTER, 0, RunCharacterDuel},
+    {DUEL_KIND_POOL, 0, RunPoolDuel}, {DUEL_KIND_DEMO, 0, RunDemoDuel},
+    {DUEL_KIND_EXAM, 0, RunExamDuel},
 };

@@ -17,7 +17,7 @@ u16 EnqueueDuelPacket(void *packet, u32 size);
     void name(s32 player) {                                                     \
         s32 i;                                                                  \
                                                                                 \
-        if (!SysState.unk_208_3) return;                                        \
+        if (!SysState.duel_linked) return;                                      \
         DuelEngine.packet.command = send_command;                               \
         DuelEngine.packet.arg = Duelist[player].count | (u8)player << 8;        \
         for (i = 0; i < Duelist[player].count; i++) {                           \
@@ -33,7 +33,7 @@ u16 EnqueueDuelPacket(void *packet, u32 size);
     void name(s32 deck) {                                                            \
         s32 i;                                                                       \
                                                                                      \
-        if (!SysState.unk_208_3) return;                                             \
+        if (!SysState.duel_linked) return;                                           \
         if (deck > 19) deck = SAVE_DECK;                                             \
         DuelEngine.packet.command = send_command;                                    \
         DuelEngine.packet.arg = SaveData.decks[deck].count | (u8)deck << 8;          \

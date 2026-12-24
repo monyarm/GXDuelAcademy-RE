@@ -2,7 +2,7 @@
 #include "structs/SysState.h"
 u16 F_08009E90(void);
 void ClearDuel(void);
-void F_080061E8(void);
+void InitDuelState(void);
 void F_0807A0AC(u16 duel);
 
 /* a step of a DuelRunner */
@@ -11,7 +11,7 @@ u16 SetUpScriptedDuel(void) {
         case 0:
             ClearDuel();
             F_0807A0AC(SysState.duel);
-            F_080061E8();
+            InitDuelState();
             SysState.vblank_timer_on = 0;
             SysState.vblank_timer = 0;
             SysState.duel_substep++;

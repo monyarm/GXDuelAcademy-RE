@@ -4,7 +4,7 @@
 
 void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
 s32 RunAction(void);
-void F_0801F4C0(void);
+void PlayDuelMusic(void);
 void QueueDuelCommandOneArg(u16 command, u16 arg);
 
 /* from the other side of a link duel; 0 when it is done */
@@ -28,7 +28,7 @@ s32 RunReceivedAction(void) {
                 case 41:
                 case 42:
                 case 43:
-                    F_0801F4C0();
+                    PlayDuelMusic();
                     break;
             }
             QueueDuelCommandOneArg(0xF043, DuelEngine.action.id);

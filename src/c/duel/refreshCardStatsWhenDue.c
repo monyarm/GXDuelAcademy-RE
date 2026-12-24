@@ -13,7 +13,7 @@ void QueueDuelCommandNoArgs(u16 command);
 /* in a link duel both sides do it, one after the other. Returns 0 while it is at it */
 s32 RefreshCardStatsWhenDue(void) {
     if (DuelEngine.unk_350_1) return 1;
-    if (!SysState.unk_208_3 || !DUEL_FIELD->select.turn_player) {
+    if (!SysState.duel_linked || !DUEL_FIELD->select.turn_player) {
         switch ((s32)UnkRam_02019EE0.phase_step) {
             case 3:
             case 4:
@@ -21,7 +21,7 @@ s32 RefreshCardStatsWhenDue(void) {
             case 6:
                 if (EffectContext.unk_7CA[0] == 0 && EffectContext.unk_7BC_10 == 0 && F_0802F9C4()) return 0;
                 if (DUEL_FIELD->select.unk_18_0) {
-                    if (SysState.unk_208_3) {
+                    if (SysState.duel_linked) {
                         if (!DuelEngine.unk_34F_5) {
                             RefreshAllCardStats();
                             DuelFieldState.flags &= 0xFFFD;

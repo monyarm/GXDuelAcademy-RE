@@ -55,7 +55,7 @@ const StepFunc ai_phase_steps[] = {
     RunAiMainPhase2, RunAiEndPhase, F_08064388, F_08065BF8,      NULL,
 };
 
-/* F_08026250; behind its end lies a list no code uses */
+/* RunDuelFrame; behind its end lies a list no code uses */
 const StepFunc duel_phase_steps[] = {
     F_08025CA8,        F_08022C90,  F_08064B20, F_08063DC0, F_080652C0, StateMachineBattlePhase,
     F_08064388,        F_08065BF8,  EndTurn,    F_08025D58, NULL,       F_080048A8,

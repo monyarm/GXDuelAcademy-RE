@@ -5,6 +5,7 @@
 #include "structs/BattleState.h"
 #include "structs/DuelEngine.h"
 #include "structs/DuelField.h"
+#include "structs/SysState.h"
 #include "structs/EffectContext.h"
 #include "structs/MonsterRecord.h"
 #include "structs/PromptState.h"
@@ -24,7 +25,7 @@ s32 ClearDuel(void) {
     FastClearMemory(&EffectContext, sizeof(EffectContext));
     FastClearMemory(&BattleState, sizeof(BattleState));
     FastClearMemory(&DuelEngine, sizeof(DuelEngine));
-    DUEL_FIELD->select.unk_1F_5 = 3;
+    DUEL_FIELD->select.duel_result = DUEL_DRAWN;
     for (player = 0; player < 2; player++) {
         FastClearMemory(&Duelist[player], sizeof(Duelist[player]));
         for (i = 0; i < 11; i++) DUEL_FIELD->select.field[player][i] |= LOCATION_NONE;

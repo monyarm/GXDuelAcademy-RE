@@ -1,9 +1,10 @@
 #include "global.h"
 #include "structs/DuelState.h"
+
 void InitDuelFieldDisplay(void);
-void F_080061E8(void) {
-    u32 mask = 0x0F;
+
+void InitDuelState(void) {
     FastClearMemory(&DuelState, sizeof(DuelState));
-    ((u8 *)&DuelState)[0] &= ~mask;
+    DuelState.unk_0_0 = 0;
     InitDuelFieldDisplay();
 }

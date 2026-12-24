@@ -16,15 +16,18 @@ struct TargetSelect
     u8 field[2][11]; /* per player: 5 monster, 5 spell/trap, 1 field zone; card-location bytes */
     u8 unk_16[2];
     u8 unk_18_0:1;
-    u8 unk_18_1:7;
+    u8 unk_18_1:5;
+    u8 duel_over:1;
+    u8 unk_18_7:1;
     u8 unk_19[3];
     u16 unk_1C;
     u8 unk_1E_0:1;
     u8 turn_player:1;
     enum Phase phase:3;
-    u8 unk_1E_5:3;
+    u8 unk_1E_5:1;
+    u8 unk_1E_6:2;
     u8 unk_1F_0:5;
-    u8 unk_1F_5:3;
+    u8 duel_result:3; /* enum DuelResult */
     u8 unk_20_0:1;
     u8 unk_20_1:1;
     u32 unk_20_2:9;

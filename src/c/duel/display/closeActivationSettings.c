@@ -20,7 +20,7 @@ s32 CloseActivationSettings(u16 in_duel) {
         BgResetOffsets();
         if (in_duel != 0) {
             SetCardEffectFlags(DuelState.location, ACTIVATION_SETTING_SCREEN->unk_10);
-            if (SysState.unk_208_3)
+            if (SysState.duel_linked)
                 QueueDuelCommandThreeArgs(0xF03F, DuelState.location,
                                           *(u16 *)&ACTIVATION_SETTING_SCREEN->unk_10,
                                           ((u16 *)&ACTIVATION_SETTING_SCREEN->unk_10)[1]);

@@ -10,7 +10,7 @@ void F_080C6EF8(void);
 s32 FadeOut(u32 speed);
 s32 OpenUnusedTrunkList(s32 a);
 s32 RunTrunkListSteps(void);
-u16 F_080ABAB0(void);
+u16 GetPickedListCard(void);
 
 /* 1 to leave it */
 s32 RunTradeCardPage(void) {
@@ -52,7 +52,7 @@ s32 RunTradeCardPage(void) {
             return 0;
         case 3:
             if (RunTrunkListSteps()) {
-                if (F_080ABAB0()) CardTrade.card = F_080ABAB0();
+                if (GetPickedListCard()) CardTrade.card = GetPickedListCard();
                 CardTrade.step = 0;
                 CardTrade.substep = 0;
             }

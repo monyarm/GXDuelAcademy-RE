@@ -64,8 +64,8 @@ s32 RunDuelScreenState(void) {
             case DUEL_SCREEN_WIN:
             case DUEL_SCREEN_LOSE:
             case DUEL_SCREEN_DRAW:
-            case DUEL_SCREEN_RESULT_PLAYER_1:
-            case DUEL_SCREEN_RESULT_PLAYER_0:
+            case DUEL_SCREEN_TIMED_WON:
+            case DUEL_SCREEN_TIMED_LOST:
             case DUEL_SCREEN_TIME_UP:
             case DUEL_SCREEN_ATTACK:
             case DUEL_SCREEN_DIRECT_ATTACK:

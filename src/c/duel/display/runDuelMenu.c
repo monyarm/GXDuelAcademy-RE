@@ -20,7 +20,7 @@ s32 RunDuelMenu(void) {
         case 2: {
             u16 answer = PromptState.answer;
 
-            if (SysState.duel_kind == 3) answer++;
+            if (SysState.duel_kind == DUEL_KIND_POOL) answer++;
             switch (answer) {
                 case 0:
                     DuelState.unk_438_2 = 0;

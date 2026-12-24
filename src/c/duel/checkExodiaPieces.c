@@ -5,7 +5,7 @@
 #include "game/duel.h"
 #include "structs/Duelist.h"
 
-s32 CheckExodiaPieces(s32 player) {
+u16 CheckExodiaPieces(s32 player) {
     s32 pieces = 0;
     s32 i;
 

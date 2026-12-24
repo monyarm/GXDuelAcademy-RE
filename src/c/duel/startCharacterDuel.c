@@ -13,9 +13,9 @@ extern u8 UnkRam_02020C88[];
 
 s32 OpenUnusedTrunkList(s32);
 s32 RunTrunkListSteps(void);
-s32 F_080ABAB0(void);
+s32 GetPickedListCard(void);
 void ClearDuel(void);
-void F_080061E8(void);
+void InitDuelState(void);
 void FastClearMemory(void *, s32);
 void LoadSavedDeck(void);
 void FillDecks(s32);
@@ -36,11 +36,11 @@ void SetDuelTimers(s32);
         ShuffleZone(i, 8);                  \
     }
 
-s32 F_08005640(void) {
+s32 StartCharacterDuel(void) {
     s32 i;
     switch (SysState.duel_substep) {
         case 0:
-            SysState.unk_20C = 0;
+            SysState.staked_card = 0;
             if (SysState.duel == DUEL_TITAN_SHADOW_DUEL) {
                 SysState.duel_substep = 100;
                 return 0;
@@ -51,13 +51,13 @@ s32 F_08005640(void) {
             return 0;
         case 101:
             if (RunTrunkListSteps()) {
-                SysState.unk_20C = F_080ABAB0();
+                SysState.staked_card = GetPickedListCard();
                 SysState.duel_substep = 1;
             }
             return 0;
     }
     ClearDuel();
-    F_080061E8();
+    InitDuelState();
     FastClearMemory(UnkRam_02020C88, 8);
     switch (SysState.duel) {
         case POWER_BOND_DUEL:
@@ -70,18 +70,13 @@ s32 F_08005640(void) {
     }
     LoadSavedDeck();
     FillDecks(0);
-    BuildFittedDeck(SysState.unk_208_4);
+    BuildFittedDeck(SysState.duel_opponent);
     FillDecks(1);
     ShuffleZone(1, 8);
     switch (SysState.duel) { PRESET_DECK_CASES }
     SetDuelTimers(0);
-    {
-        struct DuelState *p = &DuelState;
-        u8 *q = (u8 *)p + 0x437;
-        s32 m = -16;
-        s32 v = 32;
-        *q = v;
-        *(u8 *)p = (*(u8 *)p & m) | 6;
-    }
+    DuelState.unk_437_0 = 0;
+    DuelState.unk_437_4 = 2;
+    DuelState.unk_0_0 = 6;
     return 1;
 }

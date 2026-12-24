@@ -8,7 +8,7 @@
 u32 GetRoomFrameTiles(void) {
     u32 frame = 0;
 
-    if (SysState.unk_208_3) return 0;
+    if (SysState.duel_linked) return 0;
     switch (SaveData.room) { ROOM_FRAME_CASES(frame) }
     return frame;
 }

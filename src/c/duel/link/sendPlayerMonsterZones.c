@@ -7,7 +7,7 @@
 void SendPlayerMonsterZones(s32 player) {
     s32 i;
 
-    if (!SysState.unk_208_3) return;
+    if (!SysState.duel_linked) return;
     DuelEngine.packet.command = 0xF021;
     DuelEngine.packet.arg = Duelist[player].slots_used | (u8)player << 8;
     for (i = 0; i < Duelist[player].slots_used; i++)

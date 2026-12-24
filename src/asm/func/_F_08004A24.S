@@ -88,7 +88,7 @@ F_08004A24:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_2
-    bl	F_080061E8
+    bl	InitDuelState
 .L_skip_2:
     bl	F_080293DC
     bl	LoadSavedDeck

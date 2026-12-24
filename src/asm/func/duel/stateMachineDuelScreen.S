@@ -219,7 +219,7 @@ StateMachineDuelScreen:
     ldrb	r1, [r0, #0]
     and	r2, r1
     strb	r2, [r0, #0]
-    ldr	r2, =Duelist_unk_2AA4_0
+    ldr	r2, =Duelist_cannot_draw
     add	r5, r4, r2
     ldrb	r2, [r5, #0]
     lsl	r0, r2, #25

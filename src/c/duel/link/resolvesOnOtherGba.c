@@ -9,7 +9,7 @@
 /* In a link duel the opponent's chain links are resolved on their GBA, which has the choices to make (command
    0xF071 sends them there), but for cards that only negate or counter something. */
 s32 ResolvesOnOtherGba(struct CardEffectArgs *link) {
-    if (!SysState.unk_208_3) return 0;
+    if (!SysState.duel_linked) return 0;
     if (!link->player) return 0;
     switch (card_number_to_id[LOCATION_CARD(link->location).card]) {
         case CARD_JINZO:
