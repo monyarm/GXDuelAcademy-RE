@@ -3,7 +3,7 @@
 #include "structs/BattleState.h"
 #include "structs/EffectContext.h"
 #include "structs/DuelField.h"
-#include "structs/Unk19EE0.h"
+#include "structs/DuelProgress.h"
 #include "game/duel.h"
 #include "game/steps.h"
 

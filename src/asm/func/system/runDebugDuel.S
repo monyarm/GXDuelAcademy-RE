@@ -93,7 +93,7 @@ RunDebugDuel:
     add	r1, r6, #6
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
-    bl	FindDeckPoolEntry
+    bl	FindTimedDuel
     add	r1, r0, #0
     add	r0, r4, #0
 .L_skip_10:

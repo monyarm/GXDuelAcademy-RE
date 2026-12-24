@@ -10,7 +10,7 @@
 #include "structs/DuelState.h"
 #include "structs/EffectContext.h"
 #include "structs/SysState.h"
-#include "structs/Unk19EE0.h"
+#include "structs/DuelProgress.h"
 
 extern const StepFunc duel_phase_steps[];
 
@@ -30,7 +30,7 @@ void ExamDialogueShow(const char *text);
 
 /* 1 when the duel is over */
 s32 RunDuelFrame(void) {
-    if (duel_phase_steps[UnkRam_02019EE0.phase_step] != NULL) {
+    if (duel_phase_steps[DuelProgress.phase_step] != NULL) {
         SysState.vblank_timer_on = 0;
         if (SysState.duel_linked && DuelEngine.unk_350_1 && DuelEngine.action_step == 1 &&
             ActionQueue.running < 0) {
@@ -49,7 +49,8 @@ s32 RunDuelFrame(void) {
         SysState.vblank_timer_on = 1;
         RunDuelTimer();
         if (RunMessageOverDuel()) return 0;
-        if (IsDuelTimed() && UnkRam_02019EE0.phase_step >= 2u && UnkRam_02019EE0.phase_step <= 8u &&
+        if (IsDuelTimed() && DuelProgress.phase_step >= (u32)DUEL_STEP_BEGIN_TURN &&
+            DuelProgress.phase_step <= (u32)DUEL_STEP_OPPONENT_TURN &&
             (Duelist[0].timer == 0 || Duelist[1].timer == 0) && HandleWinCondition()) {
             END_DUEL();
             return 0;
@@ -57,11 +58,11 @@ s32 RunDuelFrame(void) {
         if (ProcessTargetSelectRequest()) return 0;
         if (RunMonsterRecord()) return 0;
         if (RunPendingEffects()) return 0;
-        if (UnkRam_02019EE0.phase_step >= 2 && UnkRam_02019EE0.phase_step <= 8 && HandleWinCondition()) {
+        if (DuelProgress.phase_step >= 2 && DuelProgress.phase_step <= 8 && HandleWinCondition()) {
             END_DUEL();
             return 0;
         }
-        switch (UnkRam_02019EE0.phase_step) {
+        switch (DuelProgress.phase_step) {
             case 3 ... 6:
                 if (SysState.duel_linked && DUEL_FIELD->select.unk_1E_5) return 0;
         }
@@ -70,8 +71,8 @@ s32 RunDuelFrame(void) {
             ExamDialogueShow(str_okay_nits_so_enough_for_the_examination);
             return 0;
         }
-        if (duel_phase_steps[UnkRam_02019EE0.phase_step]()) {
-            UnkRam_02019EE0.phase_step++;
+        if (duel_phase_steps[DuelProgress.phase_step]()) {
+            DuelProgress.phase_step++;
             DUEL_FIELD->select.phase_state = 0;
             DUEL_FIELD->select.phase_frames = 0;
         }

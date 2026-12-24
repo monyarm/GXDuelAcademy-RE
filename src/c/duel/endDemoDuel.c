@@ -12,7 +12,7 @@ extern struct
 
 s32 F_08009EA0(void);
 
-/* puts the cut-in option back (F_080048A8 saved it) */
+/* puts the cut-in option back (StartDemoDuelScript saved it) */
 u32 EndDemoDuel(void) {
     switch (DUEL_FIELD->select.phase_state) {
         case 0:

@@ -2,7 +2,7 @@
 #include "structs/DeckPool.h"
 #include "structs/Duelist.h"
 #include "structs/PromptState.h"
-#include "structs/Unk19EE0.h"
+#include "structs/DuelProgress.h"
 
 s32 F_08009814(void);
 s32 F_08009824(void);
@@ -17,7 +17,7 @@ s32 RunMessageOverDuel(void) {
                 if (F_08009814()) PromptState.unk_818++;
                 return 1;
             case 1:
-                if (IsDuelTimed() && UnkRam_02019EE0.phase_step > 1u && UnkRam_02019EE0.phase_step <= 8u &&
+                if (IsDuelTimed() && DuelProgress.phase_step > 1u && DuelProgress.phase_step <= 8u &&
                     (Duelist[0].timer == 0 || Duelist[1].timer == 0)) {
                     PromptState.unk_818++;
                     return 1;
@@ -35,8 +35,8 @@ s32 RunMessageOverDuel(void) {
     return 0;
 }
 
-/* the bytes unk_C and unk_10 of a deck pool entry */
-u32 GetDeckPoolBytes(u32 entry) {
+/* both numbers of a timed duel, draft_number in the high byte */
+u32 GetTimedDuelNumbers(u32 entry) {
     const u8 *pool = (const u8 *)deck_pool_table;
     u32 offset = entry * sizeof(struct DeckPoolEntry);
     const u8 *low = &pool[16];

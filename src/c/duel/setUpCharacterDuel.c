@@ -2,12 +2,12 @@
 #include "structs/LinkMatch.h"
 #include "structs/DeckPool.h"
 #include "structs/Duelist.h"
-#include "structs/Unk19EE0.h"
+#include "structs/DuelProgress.h"
 
 void DrawLifePoints(u32 player);
 u32 SetDuelTimers(u32 seconds);
 u16 CardIdToNumber(u16 id);
-void F_0800F9DC(u32 player, u16 card);
+void AddDuelCard(u32 player, u16 card);
 void FillDecks(u32 player);
 void FastClearMemory(void *dst, u32 size);
 extern struct
@@ -24,7 +24,7 @@ void SetUpCharacterDuel(s32 number) {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        UnkRam_02019EE0.shown_life_points[i] = deck->life_points[i];
+        DuelProgress.shown_life_points[i] = deck->life_points[i];
         Duelist[i].life_points = deck->life_points[i];
         DrawLifePoints(i);
     }
@@ -33,7 +33,7 @@ void SetUpCharacterDuel(s32 number) {
     for (i = 0; i < deck->card_count; i++) {
         u32 player = cards[i].player;
 
-        F_0800F9DC(player, CardIdToNumber(cards[i].ordinal));
+        AddDuelCard(player, CardIdToNumber(cards[i].id));
     }
     FillDecks(0);
     FillDecks(1);

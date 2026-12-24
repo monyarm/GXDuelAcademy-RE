@@ -4,7 +4,7 @@
 #include "structs/DuelFieldState.h"
 #include "structs/EffectContext.h"
 #include "structs/SysState.h"
-#include "structs/Unk19EE0.h"
+#include "structs/DuelProgress.h"
 
 s32 F_0802F9C4(void);
 void RefreshAllCardStats(void);
@@ -14,7 +14,7 @@ void QueueDuelCommandNoArgs(u16 command);
 s32 RefreshCardStatsWhenDue(void) {
     if (DuelEngine.unk_350_1) return 1;
     if (!SysState.duel_linked || !DUEL_FIELD->select.turn_player) {
-        switch ((s32)UnkRam_02019EE0.phase_step) {
+        switch ((s32)DuelProgress.phase_step) {
             case 3:
             case 4:
             case 5:

@@ -13,7 +13,7 @@ F_0808B51C:
     ldr	r1, =SysState_duel
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
-    bl	F_0807A098
+    bl	GetTimedDuelSeconds
     add	r7, r0, #0
     ldr	r2, =Duelist
     ldr	r4, [r2, #4]

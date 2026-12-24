@@ -1058,7 +1058,7 @@ F_08023D6C:
     ldr	r1, =~EffectContext_respond_step_MASK
     and	r0, r1
     str	r0, [r2, #0]
-    ldr	r2, =UnkRam_02019EE0
+    ldr	r2, =DuelProgress
     ldr	r0, =0xFFFFFE01
     ldrh	r3, [r2, #0]
     and	r0, r3
@@ -1157,7 +1157,7 @@ F_08023D6C:
     ldr	r1, =~EffectContext_respond_step_MASK
     and	r0, r1
     str	r0, [r2, #0]
-    ldr	r2, =UnkRam_02019EE0
+    ldr	r2, =DuelProgress
     ldr	r0, =0xFFFFFE01
     ldrh	r1, [r2, #0]
     and	r0, r1

@@ -9,8 +9,8 @@ struct CardListScroll
     u8 unk_0_0:1;
     u8 unk_0_1:4;
     u8 unk_0_5:1;
-    u32 top:12;
-    u32 cursor:8; /* below it */
+    u16 top:12 __attribute__((packed));
+    u16 cursor:8; /* below it */
     u32 unk_0_26:6;
 };
 

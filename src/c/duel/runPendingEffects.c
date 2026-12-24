@@ -4,7 +4,7 @@
 #include "structs/DuelField.h"
 #include "structs/EffectContext.h"
 #include "structs/MonsterRecord.h"
-#include "structs/Unk19EE0.h"
+#include "structs/DuelProgress.h"
 
 void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
 s32 F_080595CC(void);

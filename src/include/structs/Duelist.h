@@ -35,9 +35,9 @@ struct Duelist
     u8 slots_used:7;
     /* crosses into the next word, as removed_count does; packed for the modern gcc that writes the offsets */
     u32 hand_count:7 __attribute__((packed));
-    u32 deck_count:7;
-    u32 graveyard_count:7;
-    u32 fusion_deck_count:7;
+    u16 deck_count:7;
+    u16 graveyard_count:7 __attribute__((packed));
+    u16 fusion_deck_count:7;
     u32 removed_count:7 __attribute__((packed));
     u8 unk_20_2:6;
     u8 unk_21[3];
@@ -53,7 +53,7 @@ struct Duelist
     u8 has_destiny_board:1;
     u8 cannot_change_position:1;
     /* summons the player may not make this turn and in their next turn, which replaces the first at
-       the turn's start (_F_0801D4F4): 7 for Scapegoat and Stray Lambs, 5 for Non Aggression Area */
+       the turn's start (ActionBeginTurn): 7 for Scapegoat and Stray Lambs, 5 for Non Aggression Area */
     u16 summon_limits:3;
     u16 next_summon_limits:3 __attribute__((packed));
     u8 unk_2AA5_2:1;
@@ -61,7 +61,7 @@ struct Duelist
     u8 has_special_summoned:1;
     u8 end_battle_phase:1; /* the phase machine then asks to */
     u8 unk_2AA5_6:2;
-    u8 unk_2AA6_0:1;  /* set by action 44 */
+    u8 skip_turn:1;   /* the next one */
     u32 draw_skips:3; /* Draw Phases to skip, counted down by action 45 */
     u32 skip_standby:1;
     u32 skip_battle:1;
@@ -76,22 +76,28 @@ struct Duelist
     u8 unk_2AEA_5:3;
     u8 unk_2AEB_0:1;
     u8 unk_2AEB_1:1;
-    u8 unk_2AEB_2:6;
+    u8 unk_2AEB_2:4;
+    u8 unk_2AEB_6:1;
+    u8 unk_2AEB_7:1;
     u8 unk_2AEC[2];
     u8 unk_2AEE_0:1; /* these two are cleared by action 45 */
     u8 unk_2AEE_1:1; /* set by action 48 */
     u8 unk_2AEE_2:4;
     u8 unk_2AEE_6:1;
-    u8 unk_2AEE_7:1;
-    u8 unk_2AEF_0:3;
+    u16 unk_2AEE_7:4 __attribute__((packed));
     u8 unk_2AEF_3:1;
-    u32 countdown_turns:5 __attribute__((packed)); /* of Final Countdown; the duel is won at 20 */
-    u16 unk_2AF0_1:1;
+    u16 countdown_turns:5 __attribute__((packed)); /* of Final Countdown; the duel is won at 20 */
+    u16 countdown_active:1;   /* Final Countdown was played: countdown_turns goes up as each turn ends */
     u16 blue_eyes_attacked:1; /* rules out Burst Stream of Destruction */
     u16 burst_stream_used:1;
     u16 red_eyes_attacked:1; /* rules out Inferno Fire Blast */
     u16 inferno_fire_blast_used:1;
-    u16 unk_2AF0_6:7;
+    /* cleared as each turn ends (unk_2AF1_3 only for the duelist whose turn it was) */
+    u16 unk_2AF0_6:1;
+    u16 unk_2AF0_7:1;
+    u8 unk_2AF1_0:3;
+    u8 unk_2AF1_3:1;
+    u8 unk_2AF1_4:1;
     /* the monsters Fusion Summoned with Power Bond, for its damage at the End Phase (EffectPowerBond);
        the count crosses the halfword: packed for the modern gcc that writes the offsets */
     u32 power_bond_count:4 __attribute__((packed));

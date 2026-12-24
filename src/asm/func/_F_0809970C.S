@@ -37,7 +37,7 @@ F_0809970C:
     movs	r2, #3
     movs	r3, #3
     bl	F_080993B4
-    ldr	r0, =UnkRam_02019EE0
+    ldr	r0, =DuelProgress
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #23
     lsr	r0, r0, #24

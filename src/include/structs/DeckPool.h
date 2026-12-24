@@ -1,17 +1,26 @@
 #ifndef DECK_POOL_H
 #define DECK_POOL_H
 
-/* A deck card (8 bytes; tools/format_decks.py) */
+/* a card of a deck; the fields after player say where a timed duel (a puzzle) starts with it */
 struct DeckCard
 {
-    u16 ordinal;
-    u8 player:1; /* whose card it is, in a deck_char_table deck */
-    u8 unk_2_1:7;
-    u8 unk_3;
-    u16 copies;
-    u16 unk_6;
+    u16 id;
+    u16 player:1;
+    u16 zone:8; /* like DuelCard.zone */
+    u16 zone_index:7;
+    u8 face_up:1;
+    u8 defense_position:1;
+    u8 unk_4_2:6;
+    u8 unk_5[3];
 };
 ASSERT_SIZE(DeckCard, 0x8);
+
+/* an action queued at the start of a timed duel (enum Action) */
+struct DeckAction
+{
+    u16 action;
+    u16 params[3];
+};
 
 /* A deck (tools/format_decks.py) */
 struct Deck
@@ -20,8 +29,8 @@ struct Deck
     u32 time_limit;     /* in seconds */
     const struct DeckCard *cards;
     s32 card_count;
-    const struct DeckCard *cards_2;
-    u32 card_count_2;
+    const struct DeckAction *start_actions;
+    s32 start_action_count;
 };
 ASSERT_SIZE(Deck, 0x18);
 
@@ -29,10 +38,10 @@ ASSERT_SIZE(Deck, 0x18);
 struct DeckPoolEntry
 {
     const struct Deck *deck;
-    u32 size;
+    u32 time_limit; /* in seconds */
     u32 tier;
-    u32 unk_C; /* RunMessageOverDuel reads it as a byte */
-    u32 unk_10;
+    u32 draft_number; /* another numbering with gaps, 2 to 120; only the debug screen shows it */
+    u32 number;       /* 1 to 100 */
 };
 ASSERT_SIZE(DeckPoolEntry, 0x14);
 

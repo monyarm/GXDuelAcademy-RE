@@ -70,12 +70,12 @@ F_0807A564:
     cmp	r3, #12
     bne	.L_skip_4
     add	r0, r7, #0
-    bl	F_0800FFA8
+    bl	RemoveLocationFromDeck
     b	.L_skip_4
     .ltorg
 .L_skip_3:
     add	r0, r7, #0
-    bl	F_0800FF40
+    bl	RemoveLocationFromFusionDeck
 .L_skip_4:
     ldr	r0, [sp, #8]
     add	r0, r8
@@ -193,7 +193,7 @@ F_0807A564:
     b	.L_case_2
 .L_case_6:
     add	r0, r7, #0
-    bl	F_0801045C
+    bl	AddCardToRemoved
     b	.L_case_2
 .L_case_7:
     ldr	r0, =Duelist

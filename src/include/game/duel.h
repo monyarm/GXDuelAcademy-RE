@@ -151,9 +151,12 @@ enum Action
     ACTION_SHOW_CARD = 2, /* parameter: its location */
     ACTION_REFRESH_CARD_STATS =
         3, /* ActionRefreshCardStats: the same with screen effect 1 (action 1 plays effect 2) */
-    ACTION_SHOW_MESSAGE = 4, /* parameters: the address of the text, low halfword first */
-    ACTION_TOSS_COIN = 9,    /* parameters: the side it falls on, the side that was called */
-    ACTION_ROLL_DIE = 11,    /* parameter: the number it shows */
+    ACTION_SHOW_MESSAGE = 4,      /* parameters: the address of the text, low halfword first */
+    ACTION_TOSS_COIN = 9,         /* parameters: the side it falls on, the side that was called */
+    ACTION_TOSS_THREE_COINS = 10, /* parameter: how many show heads */
+    ACTION_ROLL_DIE = 11,         /* parameter: the number it shows */
+    ACTION_BEGIN_TURN = 12,
+    ACTION_FINISH_TURN = 13,
     ACTION_END_DUEL = 15,
     ACTION_SHOW_MATCH_RESULT = 16,
     ACTION_SHOW_EXODIA = 17,
@@ -166,9 +169,12 @@ enum Action
     ACTION_ENTER_BATTLE_PHASE = 24,
     ACTION_ENTER_MAIN_PHASE_2 = 25,
     ACTION_ENTER_END_PHASE = 26,
+    ACTION_SET_LIFE_POINTS =
+        27, /* parameters: player 0's, then the high halfword of player 0's, player 1's */
     ACTION_START_DUEL = 30,
     ACTION_SHOW_DUEL_NUMBER = 31,   /* parameter: the duels of the match played before */
     ACTION_BLOCK_MONSTER_ZONE = 35, /* parameters: the zone (player in bit 7), 1 to block or 0 to free it */
+    ACTION_CHANGE_FIELD = 34,       /* parameter: the Field Spell's location */
     ACTION_SHUFFLE_DECK = 36,
     ACTION_DRAW = 37,
     ACTION_SHOW_CHAIN = 38,
@@ -177,6 +183,7 @@ enum Action
     ACTION_GAIN_LP = 41,
     ACTION_DAMAGE = 42,
     ACTION_PAY_LP = 43, /* at most the Life Points the player has */
+    ACTION_SKIP_TURN = 44,
     ACTION_SKIP_DRAW = 45,
     ACTION_SKIP_STANDBY = 46,
     ACTION_SKIP_BATTLE = 47,
@@ -256,14 +263,14 @@ void QueueActionParam(u16 action, u16 param);
         return wait_step
 
 /* no effect goes on, and the next phase step is the end of the duel */
-#define END_DUEL()                      \
-    EffectContext.pending_count = 0;    \
-    EffectContext.chain.unk_241 = 0;    \
-    EffectContext.chain.length = 0;     \
-    EffectContext.resolve_step = 0;     \
-    EffectContext.respond_step = 0;     \
-    UnkRam_02019EE0.phase_step = 9;     \
-    DUEL_FIELD->select.phase_state = 0; \
+#define END_DUEL()                                   \
+    EffectContext.pending_count = 0;                 \
+    EffectContext.chain.unk_241 = 0;                 \
+    EffectContext.chain.length = 0;                  \
+    EffectContext.resolve_step = 0;                  \
+    EffectContext.respond_step = 0;                  \
+    DuelProgress.phase_step = DUEL_STEP_FINISH_DUEL; \
+    DUEL_FIELD->select.phase_state = 0;              \
     DUEL_FIELD->select.phase_frames = 0
 
 #endif

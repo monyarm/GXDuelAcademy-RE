@@ -387,13 +387,13 @@ F_080E7A70:
     movs	r1, #66
     bl	F_080E795C
     add	r0, r5, #0
-    bl	FindDeckPoolEntry
+    bl	FindTimedDuel
     add	r2, r0, #0
     movs	r0, #168
     movs	r1, #66
     bl	F_080E795C
     add	r0, r5, #0
-    bl	F_08079FDC
+    bl	GetTimedDuelDraftNumber
     add	r2, r0, #0
     movs	r0, #200
     movs	r1, #66

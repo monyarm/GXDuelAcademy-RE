@@ -1,15 +1,9 @@
 #include "global.h"
 #include "duels.h"
 #include "structs/LinkMatch.h"
+#include "structs/DuelProgress.h"
 #include "structs/DuelState.h"
 #include "structs/SysState.h"
-
-struct Unk02019EE0
-{
-    u8 unk_0_0:1;
-    u8 unk_0_1:7;
-};
-extern struct Unk02019EE0 UnkRam_02019EE0;
 
 s32 OpenUnusedTrunkList(s32);
 s32 RunTrunkListSteps(void);
@@ -62,10 +56,10 @@ s32 StartCharacterDuel(void) {
     switch (SysState.duel) {
         case POWER_BOND_DUEL:
         case CYBER_END_DUEL:
-            UnkRam_02019EE0.unk_0_0 = 1;
+            DuelProgress.demo = 1;
             break;
         case SCRIPTED_DUEL:
-            UnkRam_02019EE0.unk_0_0 = 1;
+            DuelProgress.demo = 1;
             return 1;
     }
     LoadSavedDeck();

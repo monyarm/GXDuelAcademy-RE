@@ -9,7 +9,7 @@
 #include "structs/EffectContext.h"
 #include "structs/MonsterRecord.h"
 #include "structs/PromptState.h"
-#include "structs/Unk19EE0.h"
+#include "structs/DuelProgress.h"
 
 void FastClearMemory(void *dst, u32 size);
 
@@ -17,7 +17,7 @@ void FastClearMemory(void *dst, u32 size);
 s32 ClearDuel(void) {
     s32 player, i;
 
-    FastClearMemory(&UnkRam_02019EE0, sizeof(UnkRam_02019EE0));
+    FastClearMemory(&DuelProgress, sizeof(DuelProgress));
     FastClearMemory(DUEL_FIELD, sizeof(*DUEL_FIELD));
     FastClearMemory(&PromptState, sizeof(PromptState));
     FastClearMemory(&ActionQueue, sizeof(ActionQueue));
@@ -34,7 +34,7 @@ s32 ClearDuel(void) {
             Duelist[player].cards[i].card = 0;
         }
     }
-    UnkRam_02019EE0.shown_life_points[0] = 8000;
-    UnkRam_02019EE0.shown_life_points[1] = 8000;
+    DuelProgress.shown_life_points[0] = 8000;
+    DuelProgress.shown_life_points[1] = 8000;
     return 1;
 }

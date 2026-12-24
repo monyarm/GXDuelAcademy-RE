@@ -13,10 +13,10 @@ enum CardFlag
     CARD_FLAG_SPECIAL_SUMMON_BIT_1 = 2, /* action-71 param bit 1 */
     CARD_FLAG_SPECIAL_SUMMON_BIT_2 = 3, /* action-71 param bit 2 */
     CARD_FLAG_UNK_4 = 4,                /* tested by CountEffectCandidates; cleared by F_0800E38C */
-    CARD_FLAG_UNK_5 = 5,                /* turn marker: cleared in F_0801D4F4/F_0801D7DC/F_0800F26C */
-    CARD_FLAG_UNK_6 = 6,                /* turn marker: cleared in F_0801D4F4/F_0801D7DC/F_0800F26C */
-    CARD_FLAG_SUMMONED_THIS_TURN = 8,   /* set by action 33/71 placement, cleared at turn start */
-    CARD_FLAG_UNK_9 = 9, /* cleared with flag 8 and by F_0800F26C; tested by CanChangePosition */
+    CARD_FLAG_UNK_5 = 5, /* turn marker: cleared in ActionBeginTurn/ActionFinishTurn/F_0800F26C */
+    CARD_FLAG_UNK_6 = 6, /* turn marker: cleared in ActionBeginTurn/ActionFinishTurn/F_0800F26C */
+    CARD_FLAG_SUMMONED_THIS_TURN = 8, /* set by action 33/71 placement, cleared at turn start */
+    CARD_FLAG_UNK_9 = 9,              /* cleared with flag 8 and by F_0800F26C; tested by CanChangePosition */
     CARD_FLAG_CAN_ATTACK =
         10, /* set by allow-attack cleanup (MarkMonsterCanAttack), cleared by MarkMonsterCannotAttack/ClearAllMonsterCanAttackFlags */
     CARD_FLAG_UNK_11 =
@@ -30,10 +30,10 @@ enum CardFlag
     /* the same for flipping itself face-down, a Union Monster's equipping, and a second effect
        (Black Luster Soldier - Envoy of the Beginning, Element Dragon) */
     CARD_FLAG_ONCE_PER_TURN_EFFECT_2 = 19,
-    CARD_FLAG_UNK_21 = 21, /* tested by F_08065BF8; cleared by leave-field cleanup */
+    CARD_FLAG_UNK_21 = 21, /* tested by FinishTurn; cleared by leave-field cleanup */
     CARD_FLAG_UNK_22 = 22, /* cleared for all monsters in battle action 94 (InitializeBattleAttackFlags) */
-    CARD_FLAG_UNK_24 = 24, /* F_0801D7DC turns flag 24 into flag 25 at end phase */
-    CARD_FLAG_UNK_25 = 25, /* set from flag 24 at end phase; cleared by F_0801D7DC */
+    CARD_FLAG_UNK_24 = 24, /* ActionFinishTurn turns flag 24 into flag 25 at end phase */
+    CARD_FLAG_UNK_25 = 25, /* set from flag 24 at end phase; cleared by ActionFinishTurn */
     CARD_FLAG_UNK_27 = 27, /* tested in stat refresh F_08012460 */
     CARD_FLAG_UNK_28 = 28, /* tested in stat refresh F_08012460 */
     CARD_FLAG_UNK_29 = 29, /* tested by F_0807414C */
@@ -62,7 +62,7 @@ struct DuelCard
        13 graveyard, 14 removed, 15 hand). A u16 field across a halfword: old_agbcc computes in the
        declared type's mode, and the original masks this in 16 bits; packed for the modern gcc that writes the offsets */
     u16 zone:8 __attribute__((packed));
-    u32 zone_index:8;
+    u16 zone_index:8;
     u32 face_up:1;
     u32 defense_position:1;
     /* turns left until the card is destroyed (0: no limit); action 81 sets it, EffectDestroyAtEndPhase starts

@@ -101,12 +101,16 @@ def layout() -> dict:
 
 
 def offsets() -> dict:
-    """{struct: {offset: '<Struct>_<member>'}} (the first member at each offset)."""
+    """{struct: {offset: '<Struct>_<member>'}} (the first member at each offset; a bitfield that starts
+    a later byte of its unit names that byte)."""
     out = {}
     for s, d in layout().items():
         names = {}
         for off, name in d['fields']:
             names.setdefault(off, f'{s}_{name}')
+        for off, _, lsb, _, name in d['bits']:
+            if lsb % 8 == 0:
+                names.setdefault(off + lsb // 8, f'{s}_{name}')
         out[s] = names
     return out
 

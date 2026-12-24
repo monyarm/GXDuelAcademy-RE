@@ -193,7 +193,7 @@ F_08006F44:
     orr	r0, r1
     str	r0, [r3, #0]
 .L_case_9:
-    bl	F_08071E94
+    bl	RunAiBattlePhase
     cmp	r0, #0
     bne	.L_skip_10
     b	.L_loop
@@ -277,7 +277,7 @@ F_08006F44:
     ldr	r0, =0x00008017
     bl	QueueAction
     ldr	r4, =Duelist
-    ldr	r0, =Duelist_unk_2AA6_0
+    ldr	r0, =Duelist_skip_turn
     add	r6, r4, r0
     movs	r3, #65
     neg	r3, r3
@@ -296,7 +296,7 @@ F_08006F44:
     movs	r2, #17
     neg	r2, r2
     and	r0, r2
-    ldr	r7, =Duelist_unk_2AEF_0
+    ldr	r7, =Duelist_unk_2AEF_3
     add	r2, r4, r7
     ldrb	r7, [r2, #0]
     and	r1, r7

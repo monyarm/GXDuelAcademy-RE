@@ -14,10 +14,10 @@ void SetUpCyberEndDemo(void) {
     field->duelist[1].life_points = 3000;
     switch (DuelState.unk_438_0) {
         case 1:
-            field->select.unk_1C += 13;
+            field->select.turn += 13;
             break;
         case 2:
-            field->select.unk_1C += 14;
+            field->select.turn += 14;
             break;
     }
     F_08007F58(demo_cyber_end_setup, 17);

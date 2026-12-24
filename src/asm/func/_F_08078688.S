@@ -415,7 +415,7 @@ F_08078688:
     bhi	.L_skip_25
     b	.L_skip_2
 .L_skip_25:
-    ldr	r3, =Duelist_unk_2AA6_0
+    ldr	r3, =Duelist_skip_turn
     add	r1, r1, r3
     movs	r0, #128
     ldrb	r2, [r1, #0]

@@ -11,11 +11,11 @@ void F_080C195C(void);
 void ClampTrunkScroll(void) {
     if (ENTRY_COUNT <= 4) {
         SCROLL.top = 0;
-        if ((u8)SCROLL.cursor >= (u32)ENTRY_COUNT) {
+        if (SCROLL.cursor >= (u32)ENTRY_COUNT) {
             SCROLL.cursor = ENTRY_COUNT - 1;
             F_080C195C();
         }
     } else if (SCROLL.top > ENTRY_COUNT - 5) {
-        SCROLL.top = (u16)(ENTRY_COUNT - 5);
+        SCROLL.top = ENTRY_COUNT - 5;
     }
 }

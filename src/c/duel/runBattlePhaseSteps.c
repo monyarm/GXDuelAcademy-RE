@@ -19,6 +19,6 @@ s32 RunBattlePhaseSteps(u32 player) {
         }
         return 0;
     }
-    QueueAction(DUEL_FIELD->select.turn_player ? PLAYER_ACTION(1, 25) : 25);
+    QueueAction(PLAYER_ACTION(DUEL_FIELD->select.turn_player, ACTION_ENTER_MAIN_PHASE_2));
     return 1;
 }

@@ -4,7 +4,7 @@
 #include "game/action.h"
 #include "game/duel.h"
 #include "structs/DuelField.h"
-#include "structs/Unk19EE0.h"
+#include "structs/DuelProgress.h"
 
 s32 CountCardInZones(u16 card, s32 exclude, u16 players, s32 zones, s32 states, s32 a5);
 s32 FindCardInZones(s32, s32, u32, s32, s32, s32, u8 *);
@@ -31,7 +31,7 @@ void GainLifePoints(s32 player, u32 amount) {
         QueueHighlightCard(player, from);
         for (i = 0; i < count; i++) InflictDamage(OPPONENT(player), FIRE_PRINCESS_DAMAGE);
         if (Duelist[OPPONENT(player)].life_points <= (u32)count * FIRE_PRINCESS_DAMAGE) {
-            UnkRam_02019EE0.phase_step = 9;
+            DuelProgress.phase_step = DUEL_STEP_FINISH_DUEL;
             DUEL_FIELD->select.phase_state = 0;
             DUEL_FIELD->select.phase_frames = 0;
         }

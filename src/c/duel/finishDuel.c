@@ -6,7 +6,7 @@
 #include "structs/LinkMatch.h"
 #include "structs/SaveData.h"
 #include "structs/SysState.h"
-#include "structs/Unk19EE0.h"
+#include "structs/DuelProgress.h"
 
 s32 F_08009E90(void);
 u16 F_08009EA0(void);
@@ -26,9 +26,9 @@ s32 FinishDuel(void) {
 
     switch (DUEL_FIELD->select.phase_state) {
         case 0:
-            if (UnkRam_02019EE0.unk_0_0 ||
+            if (DuelProgress.demo ||
                 (GetDuelKind() == DUEL_KIND_CHARACTER && SysState.duel == SCRIPTED_DUEL)) {
-                UnkRam_02019EE0.phase_step = 13;
+                DuelProgress.phase_step = DUEL_STEP_END_DEMO;
                 return 0;
             }
             if (!F_08009E90()) return 0;

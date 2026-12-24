@@ -2,7 +2,7 @@
 #include "card_ids.h"
 #include "structs/DuelField.h"
 #include "structs/Duelist.h"
-#include "structs/Unk19EE0.h"
+#include "structs/DuelProgress.h"
 #include "game/duel.h"
 
 s32 FindCardInZones(s32 card, s32 exclude, u16 players, s32 zones, s32 states, s32 first_only, u8 *location);
@@ -33,7 +33,7 @@ void InflictDamage(s32 player, u32 amount) {
         QueueActionParams(PLAYER_ACTION(OPPONENT(player), ACTION_HIGHLIGHT_CARD), location, 1);
         QueueActionParams(PLAYER_ACTION(player, ACTION_DAMAGE), (u16)(count * DARK_ROOM_DAMAGE), 0);
         if (Duelist[player].life_points <= amount + count * DARK_ROOM_DAMAGE) {
-            UnkRam_02019EE0.phase_step = 9;
+            DuelProgress.phase_step = DUEL_STEP_FINISH_DUEL;
             DUEL_FIELD->select.phase_state = 0;
             DUEL_FIELD->select.phase_frames = 0;
             return;

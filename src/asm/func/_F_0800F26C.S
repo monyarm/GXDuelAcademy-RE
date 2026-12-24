@@ -472,13 +472,13 @@ F_0800F26C:
     strh	r0, [r5, #56]
 .L_skip_25:
     add	r0, r7, #0
-    bl	F_0800FFA8
+    bl	RemoveLocationFromDeck
     b	.L_case_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
     add	r0, r7, #0
-    bl	F_0800FF40
+    bl	RemoveLocationFromFusionDeck
 .L_case_2:
     pop	{r3, r4, r5}
     mov	r8, r3

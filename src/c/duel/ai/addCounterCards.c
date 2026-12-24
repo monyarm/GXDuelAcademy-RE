@@ -4,22 +4,22 @@
 #include "structs/DeckStats.h"
 #include "structs/Duelist.h"
 
-void F_0800F9DC(u32 player, u16 card);
+void AddDuelCard(u32 player, u16 card);
 
 /* adds cards that work against the player's deck, and the strongest Spells and Traps, to the opponent's */
 void AddCounterCards(struct DeckStats *stats) {
     s32 i, count;
 
-    if (stats->spells > 5) F_0800F9DC(1, CardIdToNumber(CARD_MAGIC_JAMMER));
-    if (stats->spells > 7) F_0800F9DC(1, CardIdToNumber(CARD_MAGIC_JAMMER));
-    if (stats->traps > 3) F_0800F9DC(1, CardIdToNumber(CARD_SEVEN_TOOLS_OF_THE_BANDIT));
-    if (stats->traps > 5) F_0800F9DC(1, CardIdToNumber(CARD_SEVEN_TOOLS_OF_THE_BANDIT));
-    if (stats->traps > 7) F_0800F9DC(1, CardIdToNumber(CARD_JINZO));
+    if (stats->spells > 5) AddDuelCard(1, CardIdToNumber(CARD_MAGIC_JAMMER));
+    if (stats->spells > 7) AddDuelCard(1, CardIdToNumber(CARD_MAGIC_JAMMER));
+    if (stats->traps > 3) AddDuelCard(1, CardIdToNumber(CARD_SEVEN_TOOLS_OF_THE_BANDIT));
+    if (stats->traps > 5) AddDuelCard(1, CardIdToNumber(CARD_SEVEN_TOOLS_OF_THE_BANDIT));
+    if (stats->traps > 7) AddDuelCard(1, CardIdToNumber(CARD_JINZO));
     if (stats->strong_monsters > 5) {
-        F_0800F9DC(1, CardIdToNumber(CARD_MAN_EATER_BUG));
-        F_0800F9DC(1, CardIdToNumber(CARD_HANE_HANE));
-        F_0800F9DC(1, CardIdToNumber(CARD_PENGUIN_SOLDIER));
-        F_0800F9DC(1, CardIdToNumber(CARD_TRAP_HOLE));
+        AddDuelCard(1, CardIdToNumber(CARD_MAN_EATER_BUG));
+        AddDuelCard(1, CardIdToNumber(CARD_HANE_HANE));
+        AddDuelCard(1, CardIdToNumber(CARD_PENGUIN_SOLDIER));
+        AddDuelCard(1, CardIdToNumber(CARD_TRAP_HOLE));
     }
     count = 0;
     for (i = 0; i < Duelist[1].slots_used; i++) {
@@ -46,21 +46,21 @@ void AddCounterCards(struct DeckStats *stats) {
     }
     if (count > 0) {
         if (count > 3) count = 3;
-        for (; count != 0; count--) F_0800F9DC(1, CardIdToNumber(CARD_MYSTICAL_SPACE_TYPHOON));
+        for (; count != 0; count--) AddDuelCard(1, CardIdToNumber(CARD_MYSTICAL_SPACE_TYPHOON));
     }
-    F_0800F9DC(1, CardIdToNumber(CARD_DARK_HOLE));
-    F_0800F9DC(1, CardIdToNumber(CARD_RAIGEKI));
-    F_0800F9DC(1, CardIdToNumber(CARD_HARPIES_FEATHER_DUSTER));
-    F_0800F9DC(1, CardIdToNumber(CARD_GRACEFUL_CHARITY));
-    F_0800F9DC(1, CardIdToNumber(CARD_CARD_DESTRUCTION));
-    F_0800F9DC(1, CardIdToNumber(CARD_MONSTER_REBORN));
-    F_0800F9DC(1, CardIdToNumber(CARD_POT_OF_GREED));
-    F_0800F9DC(1, CardIdToNumber(CARD_CHANGE_OF_HEART));
-    F_0800F9DC(1, CardIdToNumber(CARD_MIRROR_FORCE));
-    F_0800F9DC(1, CardIdToNumber(CARD_HEAVY_STORM));
-    F_0800F9DC(1, CardIdToNumber(CARD_SNATCH_STEAL));
-    F_0800F9DC(1, CardIdToNumber(CARD_PREMATURE_BURIAL));
-    F_0800F9DC(1, CardIdToNumber(CARD_CALL_OF_THE_HAUNTED));
-    F_0800F9DC(1, CardIdToNumber(CARD_TORRENTIAL_TRIBUTE));
-    F_0800F9DC(1, CardIdToNumber(CARD_MAGIC_CYLINDER));
+    AddDuelCard(1, CardIdToNumber(CARD_DARK_HOLE));
+    AddDuelCard(1, CardIdToNumber(CARD_RAIGEKI));
+    AddDuelCard(1, CardIdToNumber(CARD_HARPIES_FEATHER_DUSTER));
+    AddDuelCard(1, CardIdToNumber(CARD_GRACEFUL_CHARITY));
+    AddDuelCard(1, CardIdToNumber(CARD_CARD_DESTRUCTION));
+    AddDuelCard(1, CardIdToNumber(CARD_MONSTER_REBORN));
+    AddDuelCard(1, CardIdToNumber(CARD_POT_OF_GREED));
+    AddDuelCard(1, CardIdToNumber(CARD_CHANGE_OF_HEART));
+    AddDuelCard(1, CardIdToNumber(CARD_MIRROR_FORCE));
+    AddDuelCard(1, CardIdToNumber(CARD_HEAVY_STORM));
+    AddDuelCard(1, CardIdToNumber(CARD_SNATCH_STEAL));
+    AddDuelCard(1, CardIdToNumber(CARD_PREMATURE_BURIAL));
+    AddDuelCard(1, CardIdToNumber(CARD_CALL_OF_THE_HAUNTED));
+    AddDuelCard(1, CardIdToNumber(CARD_TORRENTIAL_TRIBUTE));
+    AddDuelCard(1, CardIdToNumber(CARD_MAGIC_CYLINDER));
 }

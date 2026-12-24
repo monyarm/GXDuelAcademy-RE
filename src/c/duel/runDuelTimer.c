@@ -2,7 +2,7 @@
 #include "structs/Duelist.h"
 #include "structs/DuelField.h"
 #include "structs/SysState.h"
-#include "structs/Unk19EE0.h"
+#include "structs/DuelProgress.h"
 
 u16 IsOtherDuelistsTimeRunning(void);
 u16 IsDuelTimed(void);
@@ -18,7 +18,7 @@ void RunDuelTimer(void) {
 
         if (IsOtherDuelistsTimeRunning()) player = 1 - player;
         SysState.vblank_timer = 0;
-        switch (UnkRam_02019EE0.phase_step) {
+        switch (DuelProgress.phase_step) {
             case 8:
                 if (!SysState.duel_linked) end = 1;
             default:

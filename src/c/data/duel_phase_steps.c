@@ -6,21 +6,21 @@ u16 FadeInDuelResultsStep(void);
 u16 RunDuelResultsStep(void);
 u16 FadeOutDuelResultsStep(void);
 u16 LeaveDuelResultsStep(void);
-u16 F_08064B20(void);
-u16 F_08063DC0(void);
-u16 F_080652C0(void);
+u16 BeginTurn(void);
+u16 RunDrawPhase(void);
+u16 RunStandbyPhase(void);
 u16 RunAiMainPhase1(void);
-u16 F_08071E94(void);
+u16 RunAiBattlePhase(void);
 u16 RunAiMainPhase2(void);
 u16 RunAiEndPhase(void);
-u16 F_08064388(void);
-u16 F_08065BF8(void);
+u16 RunEndPhase(void);
+u16 FinishTurn(void);
 u16 StartDuelPhases(void);
-u16 F_08022C90(void);
-u16 StateMachineBattlePhase(void);
-u16 EndTurn(void);
+u16 RunDuelOpening(void);
+u16 RunMainAndBattlePhases(void);
+u16 RunOpponentTurn(void);
 u16 FinishDuel(void);
-u16 F_080048A8(void);
+u16 StartDemoDuelScript(void);
 u16 RunDemoDuelScript(void);
 u16 EndDemoDuel(void);
 
@@ -49,15 +49,27 @@ const u16 activation_setting_events[] = {
     CARD_EFFECT_EVENT_DAMAGE,
 };
 
-/* F_08021F80 */
+/* RunAiTurn */
 const StepFunc ai_phase_steps[] = {
-    F_08064B20,      F_08063DC0,    F_080652C0, RunAiMainPhase1, F_08071E94,
-    RunAiMainPhase2, RunAiEndPhase, F_08064388, F_08065BF8,      NULL,
+    BeginTurn,       RunDrawPhase,  RunStandbyPhase, RunAiMainPhase1, RunAiBattlePhase,
+    RunAiMainPhase2, RunAiEndPhase, RunEndPhase,     FinishTurn,      NULL,
 };
 
 /* RunDuelFrame; behind its end lies a list no code uses */
 const StepFunc duel_phase_steps[] = {
-    StartDuelPhases,   F_08022C90,  F_08064B20, F_08063DC0, F_080652C0, StateMachineBattlePhase,
-    F_08064388,        F_08065BF8,  EndTurn,    FinishDuel, NULL,       F_080048A8,
-    RunDemoDuelScript, EndDemoDuel, NULL,
+    StartDuelPhases,
+    RunDuelOpening,
+    BeginTurn,
+    RunDrawPhase,
+    RunStandbyPhase,
+    RunMainAndBattlePhases,
+    RunEndPhase,
+    FinishTurn,
+    RunOpponentTurn,
+    FinishDuel,
+    NULL,
+    StartDemoDuelScript,
+    RunDemoDuelScript,
+    EndDemoDuel,
+    NULL,
 };

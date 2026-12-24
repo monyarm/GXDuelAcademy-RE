@@ -9,6 +9,7 @@ enum Phase
     PHASE_BATTLE = 3,
     PHASE_MAIN_2 = 4,
     PHASE_END = 5,
+    PHASE_BETWEEN_TURNS = 6,
 } __attribute__((packed));
 
 struct TargetSelect
@@ -20,7 +21,7 @@ struct TargetSelect
     u8 duel_over:1;
     u8 unk_18_7:1;
     u8 unk_19[3];
-    u16 unk_1C;
+    u16 turn; /* from 1 on */
     u8 unk_1E_0:1;
     u8 turn_player:1;
     enum Phase phase:3;
@@ -37,7 +38,7 @@ struct TargetSelect
     u16 phase_substep:8 __attribute__((packed));
     u16 unk_20_31:1;
     u32 unk_24_0:15;
-    u32 phase_state:8; /* where the running duel_phase_steps entry is */
+    u16 phase_state:8 __attribute__((packed)); /* where the running duel_phase_steps entry is */
     u16 phase_frames:8 __attribute__((packed));
     u16 unk_24_31:8 __attribute__((packed));
     u16 unk_28_7:8;

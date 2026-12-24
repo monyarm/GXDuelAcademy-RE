@@ -64,7 +64,7 @@ StateMachineDuelScreen:
     orr	r0, r1
     str	r0, [r3, #0]
 .L_case_3:
-    bl	F_08071E94
+    bl	RunAiBattlePhase
     cmp	r0, #0
     bne	.L_skip_4
     b	.L_skip_5
@@ -194,7 +194,7 @@ StateMachineDuelScreen:
     ldr	r0, =0x00008017
     bl	QueueAction
     ldr	r4, =Duelist
-    ldr	r0, =Duelist_unk_2AA6_0
+    ldr	r0, =Duelist_skip_turn
     add	r6, r4, r0
     movs	r3, #65
     neg	r3, r3
@@ -214,7 +214,7 @@ StateMachineDuelScreen:
     neg	r1, r1
     and	r0, r1
     strb	r0, [r5, #0]
-    ldr	r1, =Duelist_unk_2AEF_0
+    ldr	r1, =Duelist_unk_2AEF_3
     add	r0, r4, r1
     ldrb	r1, [r0, #0]
     and	r2, r1

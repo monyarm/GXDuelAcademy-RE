@@ -16,7 +16,7 @@ void TurnAttackerToDefense(void) {
         if (TestCardFlagAt(DuelState.unk_1C_9, CARD_FLAG_ONCE_PER_TURN_EFFECT_2)) {
             if (LOCATION_CARD(DuelState.unk_1C_9).defense_position) F_0801A2BC(player, DuelState.unk_1C_9, 0);
             else ChangeBattlePosition(player, DuelState.unk_1C_9, 1, 0);
-            QueueActionParams(PLAYER_ACTION(player, 60), DuelState.unk_1C_9,
+            QueueActionParams(PLAYER_ACTION(player, ACTION_CLEAR_CARD_FLAG), DuelState.unk_1C_9,
                               CARD_FLAG_ONCE_PER_TURN_EFFECT_2);
         }
         DUEL_FIELD->select.unk_59_1++;

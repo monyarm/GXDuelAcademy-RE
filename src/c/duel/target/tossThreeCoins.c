@@ -14,7 +14,7 @@ s32 TossThreeCoins(u32 player) {
             if (!(Random() & 1)) tails++;
             else heads |= MASK_BIT(i);
         }
-        QueueActionParam(PLAYER_ACTION(player, 10), heads);
+        QueueActionParam(PLAYER_ACTION(player, ACTION_TOSS_THREE_COINS), heads);
         DUEL_FIELD->select.unk_46 = tails;
         DUEL_FIELD->select.unk_48 = heads;
         DUEL_FIELD->select.unk_44++;

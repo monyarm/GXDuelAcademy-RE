@@ -23,7 +23,7 @@ F_08007F58:
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     add	r0, r4, #0
-    bl	F_0800F9DC
+    bl	AddDuelCard
     add	r5, #8
     sub	r6, #1
     cmp	r6, #0
@@ -117,7 +117,7 @@ F_08007F58:
     bl	SetCardFlagAt
 .L_case:
     add	r0, r7, #0
-    bl	F_0800FFA8
+    bl	RemoveLocationFromDeck
     ldr	r2, =Duelist
     mov	sl, r2
     movs	r4, #127
@@ -195,19 +195,19 @@ F_08007F58:
     .ltorg
 .L_case_5:
     add	r0, r7, #0
-    bl	F_0800FFA8
+    bl	RemoveLocationFromDeck
     add	r0, r7, #0
     bl	AddCardToGraveyard
     b	.L_case_2
 .L_case_6:
     add	r0, r7, #0
-    bl	F_0800FFA8
+    bl	RemoveLocationFromDeck
     add	r0, r7, #0
-    bl	F_0801045C
+    bl	AddCardToRemoved
     b	.L_case_2
 .L_case_7:
     add	r0, r7, #0
-    bl	F_0800FFA8
+    bl	RemoveLocationFromDeck
     mov	r0, r8
     add	r0, r9
     ldrh	r0, [r0, #2]

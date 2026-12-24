@@ -375,7 +375,7 @@ F_08087E6C:
 .L_skip_34:
     cmp	r5, r4
     bls	.L_skip_27
-    bl	F_080B3AE0
+    bl	MoveCardListCursorDown
     cmp	r0, #0
     beq	.L_skip_27
     add	r0, r4, #1

@@ -5,7 +5,7 @@
 #include "structs/SysState.h"
 
 void ClearDuel(void);
-void F_0807A0AC(u16 duel);
+void SetUpTimedDuel(u16 duel);
 void InitDuelState(void);
 
 /* a puzzle duel starts over: the timers go on, and it is counted */
@@ -24,7 +24,7 @@ void RestartPuzzleDuel(void) {
     DUEL_FIELD->select.unk_28_23 = 0;
     ClearDuel();
     DUEL_FIELD->select.unk_1E_0 = 1;
-    F_0807A0AC(SysState.duel);
+    SetUpTimedDuel(SysState.duel);
     Duelist[0].timer = seconds_0;
     Duelist[1].timer = seconds_1;
     if (!SysState.unk_224_23) {

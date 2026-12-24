@@ -162,7 +162,7 @@ F_08007A08:
     ldr	r0, =0x00008017
     bl	QueueAction
     ldr	r2, =Duelist
-    ldr	r3, =Duelist_unk_2AA6_0
+    ldr	r3, =Duelist_skip_turn
     add	r1, r2, r3
     movs	r0, #128
     ldrb	r4, [r1, #0]

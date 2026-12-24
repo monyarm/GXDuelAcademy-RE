@@ -350,7 +350,7 @@ F_0800E38C:
     and	r0, r2
     strb	r0, [r1, #0]
     add	r0, r4, #0
-    bl	F_0801045C
+    bl	AddCardToRemoved
 .L_case_2:
     add	r0, r4, #0
     bl	RefreshCardStats

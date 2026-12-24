@@ -471,7 +471,7 @@ EffectFusionSummon:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
-    ldr	r1, =UnkRam_02019EE0
+    ldr	r1, =DuelProgress
     movs	r2, #1
     add	r0, r2, #0
     ldrb	r1, [r1, #0]

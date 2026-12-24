@@ -10,7 +10,7 @@
 #include "structs/EffectContext.h"
 #include "structs/SysState.h"
 
-extern u8 UnkRam_02019EE0;
+extern u8 DuelProgress;
 
 s32 SelectTargetTakeControl(struct CardEffectArgs *args) {
     u32 zones;
@@ -63,7 +63,7 @@ s32 SelectTargetTakeControl(struct CardEffectArgs *args) {
             }
             if (PickFieldLocation(zones)) {
                 u32 location = DUEL_FIELD->select.picked_location;
-                if ((UnkRam_02019EE0 & 1) && SysState.duel == CYBER_END_DUEL && location != 131) {
+                if ((DuelProgress & 1) && SysState.duel == CYBER_END_DUEL && location != 131) {
                     PlaySfx(SOUND_ERROR);
                     return 0;
                 }

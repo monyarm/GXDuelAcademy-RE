@@ -36,7 +36,7 @@ ShowEffectActivationDialogue:
     beq	.L_skip_3
     b	.L_skip_2
 .L_skip_3:
-    ldr	r1, =UnkRam_02019EE0
+    ldr	r1, =DuelProgress
     add	r0, r4, #0
     ldrb	r1, [r1, #0]
     and	r0, r1

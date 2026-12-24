@@ -2,7 +2,7 @@
 #include "structs/DuelField.h"
 #include "structs/DuelState.h"
 #include "structs/SysState.h"
-#include "structs/Unk19EE0.h"
+#include "structs/DuelProgress.h"
 
 void FadeOutMusic(void);
 
@@ -19,7 +19,7 @@ s32 StartDuelPhases(void) {
     }
     DUEL_FIELD->select.duel_over = 0;
     if (SysState.duel_linked && DUEL_FIELD->select.turn_player) {
-        UnkRam_02019EE0.phase_step = 8;
+        DuelProgress.phase_step = DUEL_STEP_OPPONENT_TURN;
         return 0;
     }
     return 1;

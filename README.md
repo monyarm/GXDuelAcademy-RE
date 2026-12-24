@@ -10,17 +10,17 @@ the hook once with `make hooks`).
 
 <!-- coverage:start -->
 ```text
-Literals       : 15433/20532 (75.166%) named in function pools/tables
-  addresses    : 12315/12321 (99.951%) named
-  placeholders : 707 of the named are UnkRam_/unk_ names awaiting review
-Functions in C : 2944/3825 (76.967%)
-Bytes in C     : 440252/990528 (44.446%) of the Thumb code
+Literals       : 15280/20283 (75.334%) named in function pools/tables
+  addresses    : 12186/12192 (99.951%) named
+  placeholders : 676 of the named are UnkRam_/unk_ names awaiting review
+Functions in C : 2960/3825 (77.386%)
+Bytes in C     : 446436/990528 (45.071%) of the Thumb code
 C literals     : 12 raw address constants in 11 src/c files (want a gba.h name or a symbol)
-Function names : 2815/3854 (73.041%) named, rest F_<ADDR>
-RAM names      : 85/151 (56.291%) named, rest UnkRam_<ADDR>
-Struct fields  : 984/2063 (47.698%) named, rest unk_<off>
-C arguments    : 2537/3112 (81.523%) named, rest a<N>/arg<N>
-C locals       : 3592/3856 (93.154%) named, rest v<N>/p<N>/temp_/var_
+Function names : 2841/3854 (73.716%) named, rest F_<ADDR>
+RAM names      : 86/151 (56.954%) named, rest UnkRam_<ADDR>
+Struct fields  : 992/2068 (47.969%) named, rest unk_<off>
+C arguments    : 2548/3119 (81.693%) named, rest a<N>/arg<N>
+C locals       : 3614/3873 (93.313%) named, rest v<N>/p<N>/temp_/var_
 ```
 <!-- coverage:end -->
 

@@ -19,7 +19,7 @@ struct ActionQueue
     struct QueuedAction queue[256];
     u8 lengths[256]; /* halfwords used by each queued action: the id and its parameters */
     u8 count;
-    u8 step:7; /* frames or states the running action went through, 0 at its start */
+    u32 step:7; /* frames or states the running action went through, 0 at its start */
     /* three more counters of the running action, cleared at its start */
     u32 unk_90D_7:7 __attribute__((packed));
     u16 unk_90E_6:7 __attribute__((packed));

@@ -159,7 +159,7 @@ EventDeckPoolScreen:
     movs	r1, #4
     ldrsh	r0, [r6, r1]
     add	r5, r0, #1
-    bl	GetDeckPoolSize
+    bl	GetTimedDuelTimeLimit
     add	r4, r0, #0
     movs	r2, #4
     ldrsh	r0, [r6, r2]

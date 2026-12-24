@@ -349,7 +349,7 @@ CardMenuStateMachine:
     bhi	.L_skip_39
     b	.L_skip_7
 .L_skip_39:
-    bl	F_080B3AE0
+    bl	MoveCardListCursorDown
     b	.L_skip_36
 .L_case_3:
     add	r0, r4, #0

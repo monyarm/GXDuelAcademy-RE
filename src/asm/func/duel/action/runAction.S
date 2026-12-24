@@ -304,11 +304,11 @@ RunAction:
     bl	F_0801EA68
     b	.L_skip_2
 .L_case_12:
-    bl	F_0801D4F4
+    bl	ActionBeginTurn
     movs	r4, #1
     b	.L_skip_2
 .L_case_13:
-    bl	F_0801D7DC
+    bl	ActionFinishTurn
     movs	r4, #1
     b	.L_skip_2
 .L_case_14:
@@ -391,7 +391,7 @@ RunAction:
     movs	r4, #1
     b	.L_skip_2
 .L_case_44:
-    bl	F_0801DD70
+    bl	ActionSkipTurn
     b	.L_skip_2
 .L_case_48:
     bl	F_0801DDB4

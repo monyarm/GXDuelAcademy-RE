@@ -3,7 +3,7 @@
 #include "game/bg.h"
 #include "game/save.h"
 #include "structs/DuelFieldState.h"
-#include "structs/Unk19EE0.h"
+#include "structs/DuelProgress.h"
 
 void F_0809A1E0(void);
 void DrawLifePoints(u32 player, u32 number);
@@ -15,7 +15,7 @@ s32 InitDuelFieldDisplay(void) {
     DuelFieldState.unk_28 = 2;
     DuelFieldState.unk_29 = 1;
     F_0809A1E0();
-    DrawLifePoints(0, UnkRam_02019EE0.shown_life_points[0]);
-    DrawLifePoints(1, UnkRam_02019EE0.shown_life_points[1]);
+    DrawLifePoints(0, DuelProgress.shown_life_points[0]);
+    DrawLifePoints(1, DuelProgress.shown_life_points[1]);
     return 1;
 }

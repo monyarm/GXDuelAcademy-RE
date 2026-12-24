@@ -14,7 +14,8 @@ s32 CountCardInZones(u16 card, s32 exclude, u32 players, u32 zones, s32 states, 
 s32 FlipMonsterFaceUp(void) {
     switch (MonsterRecord.step) {
         case 0:
-            QueueActionParams(PLAYER_ACTION(MonsterRecord.player, 57), MonsterRecord.location, 1);
+            QueueActionParams(PLAYER_ACTION(MonsterRecord.player, ACTION_CHANGE_POSITION),
+                              MonsterRecord.location, 1);
             QueueActionParams(85, MonsterRecord.location, 1);
             MonsterRecord.step++;
             break;

@@ -27,7 +27,8 @@ s32 AskForMagicArmShieldTarget(void) {
         u32 location = DUEL_FIELD->select.picked_location;
         if (CountLinkedCardsNamed(location, CARD_ORD_4888, 1, 2)) {
             PlaySfx(1);
-            QueueActionParams(PLAYER_ACTION(DUEL_FIELD->select.request_player, 1), location, 1);
+            QueueActionParams(PLAYER_ACTION(DUEL_FIELD->select.request_player, ACTION_REFRESH_SELECTED_CARD),
+                              location, 1);
             DUEL_FIELD->select.unk_46 = location;
             if (DUEL_FIELD->select.unk_30_8 && !DUEL_FIELD->select.request_player)
                 DUEL_FIELD->select.unk_46 = location != LOCATION_NONE

@@ -864,7 +864,7 @@ F_080626DC:
     b	.L_skip_19
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_71:
-    .word UnkRam_02019EE0
+    .word DuelProgress
 .L_pool_72:
     .word SysState
 .L_pool_73:

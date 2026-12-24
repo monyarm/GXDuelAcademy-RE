@@ -16,8 +16,7 @@ s32 MoveCardListCursorUp(void) {
             PlaySfx(3);
             return 0;
         }
-        CardListScreen.scroll[CardListData.unk_E188_15].top =
-            (u16)(CardListScreen.scroll[CardListData.unk_E188_15].top - 1);
+        CardListScreen.scroll[CardListData.unk_E188_15].top--;
         F_080B3230();
     }
     F_080B8B58(2);

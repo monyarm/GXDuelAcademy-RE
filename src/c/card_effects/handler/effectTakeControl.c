@@ -20,7 +20,8 @@ s32 EffectTakeControl(struct CardEffectArgs *args) {
         u16 card = LOCATION_CARD(location).card; /* not read, but it sets the order of the loads */
 
         if (!RevealCut4764(args->targets[0]) && F_0801A8A4(args->targets[0], 0)) {
-            QueueActionParams(PLAYER_ACTION(args->player, 59), args->targets[0], 21);
+            QueueActionParams(PLAYER_ACTION(args->player, ACTION_SET_CARD_FLAG), args->targets[0],
+                              CARD_FLAG_UNK_21);
             QueueLinkCardOrZone(args->player, args->location, args->targets[0], 4);
             if (card_number_to_id[LOCATION_CARD(args->location).card] == CARD_RESHEF_THE_DARK_BEING)
                 QueueUseOncePerTurnEffect(args->location);

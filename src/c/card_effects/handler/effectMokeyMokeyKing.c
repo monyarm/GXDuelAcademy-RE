@@ -14,7 +14,7 @@ u16 ConditionMokeyMokeyKing(struct CardEffectArgs *args, u32 target);
 s32 EffectMokeyMokeyKing(struct CardEffectArgs *args, u32 target) {
     char text[256];
     s32 i;
-    u8 location;
+    u32 location;
 
     if (args->negated) return 0;
     switch (EffectContext.handler_step) {

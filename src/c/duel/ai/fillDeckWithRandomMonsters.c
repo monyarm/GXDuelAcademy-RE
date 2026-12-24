@@ -3,7 +3,7 @@
 #include "structs/Duelist.h"
 
 s32 PickRandomMonster(s32 level, s32 atk, s32 def);
-void F_0800F9DC(u32 player, u16 card);
+void AddDuelCard(u32 player, u16 card);
 
 /* fills a player's deck up to 40 cards with random monsters: of six, one of level 7 or 8, two of level 5 or 6
    and three of level 4 or less, each kind with about the ATK and DEF given in stats */
@@ -22,13 +22,13 @@ void FillDeckWithRandomMonsters(s32 player, const struct DeckStats *stats) {
             if (Duelist[player].slots_used >= 40u) continue;
             switch (i) {
                 case 2:
-                    F_0800F9DC(player, PickRandomMonster(4, stats->average_atk, stats->average_def));
+                    AddDuelCard(player, PickRandomMonster(4, stats->average_atk, stats->average_def));
                     break;
                 case 1:
-                    F_0800F9DC(player, PickRandomMonster(6, stats->low_max_atk, stats->low_max_def));
+                    AddDuelCard(player, PickRandomMonster(6, stats->low_max_atk, stats->low_max_def));
                     break;
                 case 0:
-                    F_0800F9DC(player, PickRandomMonster(8, stats->max_atk, stats->max_def));
+                    AddDuelCard(player, PickRandomMonster(8, stats->max_atk, stats->max_def));
                     break;
             }
         }

@@ -3,14 +3,14 @@
 u16 F_08009E90(void);
 void ClearDuel(void);
 void InitDuelState(void);
-void F_0807A0AC(u16 duel);
+void SetUpTimedDuel(u16 duel);
 
 /* a step of a DuelRunner */
 u16 SetUpScriptedDuel(void) {
     switch (SysState.duel_substep) {
         case 0:
             ClearDuel();
-            F_0807A0AC(SysState.duel);
+            SetUpTimedDuel(SysState.duel);
             InitDuelState();
             SysState.vblank_timer_on = 0;
             SysState.vblank_timer = 0;

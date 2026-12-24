@@ -214,7 +214,7 @@ F_080B9E4C:
     lsl	r1, r1, #22
     lsr	r1, r1, #24
     add	r0, r0, r1
-    bl	F_080AF278
+    bl	ScrollToListEntry
 .L_skip_6:
     bl	F_080B986C
     cmp	r7, #0
