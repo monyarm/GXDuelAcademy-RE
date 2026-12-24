@@ -223,28 +223,28 @@ EventDuel:
     bne	.L_skip_20
     movs	r0, #9
     movs	r1, #1
-    bl	F_080E6CAC
+    bl	AddToCounter
 .L_skip_20:
     mov	r0, r8
     cmp	r0, #2
     bne	.L_skip_21
     movs	r0, #10
     movs	r1, #1
-    bl	F_080E6CAC
+    bl	AddToCounter
 .L_skip_21:
     mov	r1, r8
     cmp	r1, #3
     bne	.L_skip_22
     movs	r0, #11
     movs	r1, #1
-    bl	F_080E6CAC
+    bl	AddToCounter
 .L_skip_22:
     mov	r2, r8
     cmp	r2, #9
     bne	.L_skip_19
     movs	r0, #12
     movs	r1, #1
-    bl	F_080E6CAC
+    bl	AddToCounter
 .L_skip_19:
     mov	r3, r8
     cmp	r3, #6
@@ -253,7 +253,7 @@ EventDuel:
     bne	.L_skip_17
     movs	r0, #15
     movs	r1, #1
-    bl	F_080E6CAC
+    bl	AddToCounter
     b	.L_skip_17
     .ltorg
 .L_skip_18:

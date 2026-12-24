@@ -8,7 +8,7 @@
 u16 AddSaveDay(struct SaveDay *day);
 s32 FindSaveDay(u32 day, u32 period);
 void DaysToDate(u32 days, struct Date *date);
-s32 F_080CE838(void);
+s32 PlanFixedEvents(void);
 void F_080CF798(void);
 void RestockPacks(void);
 u16 GetFlag(u16 flag);
@@ -23,7 +23,7 @@ void F_080CD2A4(u16 kind) {
     SysState.unk_222_5 = 0;
     SysState.unk_220 = 0xFFFF;
     if (kind == 1) {
-        while (F_080CE838() == 1);
+        while (PlanFixedEvents() == 1);
         if (SaveData.week_day % 7 <= 1 && !GetFlag(FLAG_LEFT_MY_ROOM) && SaveData.dorm == DORM_SLIFER &&
             SaveData.week_day > 180 && !GetFlag(FLAG_CHUMLEY_CHEERED_ME_UP) &&
             !GetFlag(FLAG_HEARD_STAYING_INDOORS)) {

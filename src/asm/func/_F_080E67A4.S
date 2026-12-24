@@ -247,7 +247,7 @@ F_080E67A4:
     bl	SortSaveDays
     movs	r4, #0
     ldr	r0, =SaveData
-    ldr	r2, =SaveData_card_counts
+    ldr	r2, =SaveData_counters
     add	r5, r0, r2
 .L_loop_2:
     ldrb	r3, [r5, #0]
@@ -256,7 +256,7 @@ F_080E67A4:
     bge	.L_skip_13
     add	r0, r4, #0
     add	r1, r6, #0
-    bl	F_080E6C4C
+    bl	TakeFromCounter
 .L_skip_13:
     add	r5, #4
     add	r4, #1
@@ -272,7 +272,7 @@ F_080E67A4:
     bne	.L_skip_14
     movs	r0, #37
     add	r1, r6, #0
-    bl	F_080E6CAC
+    bl	AddToCounter
 .L_skip_14:
     movs	r0, #84
     bl	ClearFlag

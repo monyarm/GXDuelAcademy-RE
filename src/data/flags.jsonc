@@ -32,7 +32,7 @@
   "damon_missing",   // 666
   "card_thief_caught",   // 648
   "heard_ghost_voices",   // 589
-  "chazz_return_pending",   // 635, until it is planned (_F_080CE838)
+  "chazz_return_pending",   // 635, until it is planned (PlanFixedEvents)
   "crowler_hired_shadow_duelist",   // 673
   null,
   // 30
@@ -81,7 +81,7 @@
   "dueled_at_harbor",   // EventDuel
   // 70
   "dueled_at_volcano",   // EventDuel
-  "fixed_date_1_planned",   // the eight fixed dates (_F_080CE838)
+  "fixed_date_1_planned",   // the eight fixed dates (PlanFixedEvents)
   "fixed_date_2_planned",
   "fixed_date_3_planned",
   "fixed_date_4_planned",

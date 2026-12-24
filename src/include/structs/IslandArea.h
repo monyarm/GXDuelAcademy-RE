@@ -8,7 +8,8 @@ struct IslandArea
     u16 pin_y;
     u32 entrance;    /* location code (locations.jsonc) */
     const u16 *menu; /* location codes in menu order */
-    u32 menu_count;
+    u16 menu_count;
+    u16 unk_E;
 }; /* size 0x10 */
 
 extern const struct IslandArea table_17D7A7C[];

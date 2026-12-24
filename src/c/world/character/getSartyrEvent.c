@@ -1,4 +1,5 @@
 #include "global.h"
+#include "counters.h"
 #include "characters.h"
 #include "structs/SaveData.h"
 
@@ -9,7 +10,9 @@ u32 GetSartyrEvent(void) {
 
     if (!SaveData.characters[CHARACTER_SARTYR].met) event = 310;
     if (event == 0) {
-        if (SaveData.card_counts[5].unk_0_0 == 1 && SaveData.card_counts[5].count == 0) event = 584;
+        if (SaveData.counters[COUNTER_SARTYR_MISSED].running == 1 &&
+            SaveData.counters[COUNTER_SARTYR_MISSED].count == 0)
+            event = 584;
         if (event == 0) {
             if (SaveData.rank <= 2u) event = 210;
             else if (SaveData.rank <= 10u) event = 216;

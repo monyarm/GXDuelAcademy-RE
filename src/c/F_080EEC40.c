@@ -1,4 +1,5 @@
 #include "global.h"
+#include "counters.h"
 #include "flags.h"
 #include "structs/MapScreen.h"
 #include "structs/SaveData.h"
@@ -6,7 +7,7 @@
 
 s32 RunRoom(void);
 void F_080A80C0(void);
-void F_080E6CAC(u32, u32);
+void AddToCounter(u32, u32);
 void SetFlag(u32);
 void StartScreen(ScreenFunc);
 
@@ -21,11 +22,11 @@ s32 F_080EEC40(void) {
         SysState.unk_220 = 0xFFFF;
         if (SaveData.dorm == DORM_SLIFER) {
             if (SaveData.room == 20) {
-                SaveData.card_counts[22].unk_0_0 = 1;
-                F_080E6CAC(22, 1);
+                SaveData.counters[COUNTER_DAYS_IN_MY_ROOM].running = 1;
+                AddToCounter(COUNTER_DAYS_IN_MY_ROOM, 1);
             } else {
-                SaveData.card_counts[22].count = 0;
-                SaveData.card_counts[22].unk_0_0 = 0;
+                SaveData.counters[COUNTER_DAYS_IN_MY_ROOM].count = 0;
+                SaveData.counters[COUNTER_DAYS_IN_MY_ROOM].running = 0;
                 SetFlag(FLAG_LEFT_MY_ROOM);
             }
         }

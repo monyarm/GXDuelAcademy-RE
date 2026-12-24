@@ -171,7 +171,7 @@ RoomMenuInputHandler:
     strb	r0, [r4, #0]
     movs	r0, #22
     movs	r1, #1
-    bl	F_080E6CAC
+    bl	AddToCounter
 .L_skip_10:
     ldrb	r1, [r6, #0]
     lsl	r0, r1, #26

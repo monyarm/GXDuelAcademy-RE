@@ -47,13 +47,13 @@ struct SaveCard
     u32 unk_8; /* set with the first copy */
 };
 
-/* A counter of the table the give_card / card_mark? events and F_080E6C4C / F_080E6CAC use
+/* A counter of the table the give_card / card_mark? events and TakeFromCounter / AddToCounter use
    (ids clamped to 40). */
-struct SaveCardCount
+struct SaveCounter
 {
-    u16 unk_0_0:1; /* cleared when the last one is taken away, unless unk_0_2 is set (F_080E6C4C) */
-    u16 unk_0_1:1;
-    u16 unk_0_2:1;
+    u16 running:1; /* until it is 0, unless keep is set */
+    u16 daily:1;   /* counts down by the day */
+    u16 keep:1;
     u16 count:13;
     u16 unk_2;
 };
@@ -160,7 +160,7 @@ struct SaveData
     u8 unk_5B20[0x324];
     struct SaveTimedDuel timed_duels[100]; /* by deck pool entry (RunTimedDuelSelect) */
     struct SaveTimedDuel puzzles[68];
-    struct SaveCardCount card_counts[40];
+    struct SaveCounter counters[40]; /* enum Counter */
     u16 checksum;
     u8 unk_6186[2];
 };

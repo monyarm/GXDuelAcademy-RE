@@ -51,9 +51,14 @@
       "23": "dimitri_after_meeting",    // 30 days
       "25": "next_small_talk",          // days to the next chance remark (800-950)
       "31": "days_since_ra",            // SetPlayerDormFlags, on the move to Ra Yellow
+      "32": "exam_year",                // of the next exam to plan (PlanFixedEvents), from 0
+      "33": "exam_month",
       "34": "chazz_rumor",
+      "35": "allowance_year",           // of the next money from the family to plan (event 8)
+      "36": "allowance_month",
       "37": "days_in_slifer",
-      "38": "prowler_rumor"             // 90 days from the rumor about the girls' dorm (462)
+      "38": "prowler_rumor",            // 90 days from the rumor about the girls' dorm (462)
+      "39": "october_day_year"          // of the next SCHEDULE_OCTOBER_DAY to plan
     }},
   "step": {
     "0":  {"name": "end", "note": "end of script (handler also rolls a daily random flag)"},
@@ -85,7 +90,7 @@
     "31": {"name": "written_exam", "params": ["int", "script", "script"], "note": "EventWrittenExam; follows \"(First, it's the written exam.)\""},
     "32": {"name": "enter_name", "note": "after \"write your name on this document\""},
     "33": {"name": "unmet", "params": ["character"], "note": "clears bits 0 and 2 of the character record"},
-    "35": {"name": "set_counter", "params": ["num", "num"], "note": "F_080E6CF8 on the counters at 0x20060E4 + 4 * id; bit 15 makes it count down by the day, bit 14 keeps it on at 0"},
+    "35": {"name": "set_counter", "params": ["num", "num"], "note": "SetCounter on the counters at 0x20060E4 + 4 * id; bit 15 makes it count down by the day, bit 14 keeps it on at 0"},
     "37": {"name": "rank_dorm_check", "note": "EventRankDormCheck"},
     "38": {"name": "show_test_results", "note": "the exam results screen (LoadStudentRanking)"},
     "39": {"name": "skill_exam", "note": "the puzzle duel of the morning exam (GetTimedDuelTier, deck pools)"},
@@ -128,12 +133,12 @@
       "EventGiveDp", "EventLoseDp", "EventGoto3", "EventMenu", "EventSwitch", "EventSetFlag",
       "EventClearFlag", "EventIfFlag", "EventIfNotFlag", "EventMet", "EventSetLocationFlag",
       "EventUnlockMail", "EventAppointment", "EventWrittenExam", "EventStartNameEntry", "EventUnmet",
-      "EventClearLocationFlag", "EventCardMark", "EventTimedDuelMatch", "EventRankDormCheck", "EventShowTestResults",
+      "EventClearLocationFlag", "EventSetCounter", "EventTimedDuelMatch", "EventRankDormCheck", "EventShowTestResults",
       "EventDeckPoolScreen", "EventSwitchDorm", "EventRoll7", "EventCardListScreen", "EventMusic",
       "EventStopMusic", "EventPuzzleScreen", "EventRankNotify", "EventNpcFadeOut", "EventNpcFadeIn",
       "EventRandom", "EventIfNotMet", "EventDormNotify", "EventGivePack", "EventIfRankAbove",
       "EventSound", "EventIntro", "EventGraduation", "EventNameEntry", "EventIfCards",
-      "EventPickGiftCard", "EventCard", "EventIfCardsElse"
+      "EventPickGiftCard", "EventAddCounter", "EventIfCardsElse"
     ]
   },
   // X positions of the stage slots (table 0x17D6F8C) for enums.position.

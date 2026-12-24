@@ -208,7 +208,7 @@ F_080CCF34:
     neg	r4, r4
     ldr	r0, =SaveData
     movs	r3, #7
-    ldr	r7, =SaveData_card_counts
+    ldr	r7, =SaveData_counters
     add	r1, r0, r7
 .L_loop_7:
     mov	r0, r8
@@ -301,7 +301,7 @@ F_080CCF34:
     orr	r3, r2
     orr	r3, r5
     strb	r3, [r1, #0]
-    bl	F_080CE838
+    bl	PlanFixedEvents
     ldr	r1, =0xFFFF0000
     ldr	r0, [sp, #0]
     and	r0, r1

@@ -116,7 +116,7 @@ SetPlayerDormFlags:
     movs	r1, #30
     movs	r2, #1
     movs	r3, #1
-    bl	F_080E6CF8
+    bl	SetCounter
     ldr	r3, =0x00004D70
     add	r2, r4, r3
     ldrb	r1, [r2, #0]

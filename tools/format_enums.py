@@ -7,6 +7,7 @@ path; ROM-derived names, so not committed):
   rooms.h       enum Room (ROOM_<LOCATION>, locations.jsonc order), enum Period (PERIOD_*)
   characters.h  enum Character (CHARACTER_*, characters.json index), enum Expression (portraits)
   flags.h       enum Flag (FLAG_*: GetFlag's numbers, flags.jsonc)
+  counters.h    enum Counter (COUNTER_*: places in SaveData.counters)
   schedule.h    enum ScheduleKind (SCHEDULE_*, what a planned event is)
   packs.h       enum Pack (PACK_*, pack "id" order)
   duels.h       enum Duel (DUEL_*, duels.json index), the names of the special duels and the case
@@ -34,6 +35,7 @@ HEADERS = {
     'characters.h': [('Character', 'character', 'CHARACTER_'), ('Expression', 'expression', 'EXPRESSION_')],
     'schedule.h': [('ScheduleKind', 'schedule', 'SCHEDULE_')],
     'flags.h': [('Flag', 'flag', 'FLAG_')],
+    'counters.h': [('Counter', 'counter', 'COUNTER_')],
     'packs.h': [('Pack', 'pack', 'PACK_')],
     'audio_ids.h': [('Music', 'song', 'MUSIC_'), ('Sound', 'sfx', 'SOUND_')],
 }

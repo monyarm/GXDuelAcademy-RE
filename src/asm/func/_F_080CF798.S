@@ -197,7 +197,7 @@ F_080CF798:
     movs	r1, #30
     movs	r2, #1
     movs	r3, #1
-    bl	F_080E6CF8
+    bl	SetCounter
 .L_skip_6:
     ldr	r1, =SaveData
     ldr	r4, =0x00006178
@@ -227,7 +227,7 @@ F_080CF798:
     movs	r1, #30
     movs	r2, #1
     movs	r3, #1
-    bl	F_080E6CF8
+    bl	SetCounter
 .L_skip_7:
     ldr	r4, =SaveData
     ldr	r1, =SaveData_dorm

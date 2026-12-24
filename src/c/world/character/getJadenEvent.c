@@ -11,7 +11,7 @@ u32 GetDuelStatByType(u32 character, u32 stat);
 u32 GetJadenEvent(u32 room) {
     u32 event = 0;
 
-    if (SaveData.card_counts[8].unk_0_0 && SaveData.card_counts[8].count == 0 && room == ROOM_HARBOR_HARBOR &&
+    if (SaveData.counters[8].running && SaveData.counters[8].count == 0 && room == ROOM_HARBOR_HARBOR &&
         !GetFlag(FLAG_SAW_HEROES_SCOLDED)) {
         u32 duels = GetDuelStatByType(CHARACTER_JADEN, 1);
 

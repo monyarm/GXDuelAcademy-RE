@@ -1,4 +1,5 @@
 #include "global.h"
+#include "counters.h"
 #include "game/character_event.h"
 #include "rooms.h"
 
@@ -8,8 +9,10 @@ u32 GetBannerEvent(u32 room) {
     u32 rank = SaveData.rank;
     u32 dorm = SaveData.dorm;
 
-    if (dorm == DORM_SLIFER && SaveData.card_counts[9].count > 2u && SaveData.card_counts[10].count > 2u &&
-        SaveData.card_counts[11].count > 2u && SaveData.card_counts[12].count > 4u &&
+    if (dorm == DORM_SLIFER && SaveData.counters[COUNTER_WINS_AGAINST_JADEN].count > 2u &&
+        SaveData.counters[COUNTER_WINS_AGAINST_SYRUS].count > 2u &&
+        SaveData.counters[COUNTER_WINS_AGAINST_CHUMLEY].count > 2u &&
+        SaveData.counters[COUNTER_WINS_AGAINST_BANNER].count > 4u &&
         room == ROOM_SLIFER_RED_DORM_HEADMASTERS_ROOM)
         event = 610;
     if (event == 0) {
