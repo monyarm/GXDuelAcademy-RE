@@ -24,7 +24,7 @@ void AnimateChoiceFrame(u16 has_cards) {
             screen->move_frames = 0;
             screen->move_timer = 0;
             screen->choice_moving = 0;
-            screen->show_card_text = 1;
+            screen->show_card_name = 1;
         }
     }
     MoveSprites(screen->arrows, 4, screen->frame_x | screen->frame_y << 16);

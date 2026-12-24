@@ -14,9 +14,9 @@ void ScrollExamPicture(void);
 void ScrollExamPictureAround(void);
 void AnimateChoiceFrame(u16 has_cards);
 void MoveExamPageArrows(void);
-void F_080A44FC(void);
-void ExamDuelDisplayCardTextbox(void);
-s32 F_080A5AFC(void);
+void SwitchExamChoice(void);
+void CreateExamCardName(void);
+s32 ScrollExamCardName(void);
 void PlaySfx(u32 sound);
 
 s32 ShowAnswerResult(void) {
@@ -81,12 +81,12 @@ s32 ShowAnswerResult(void) {
         AnimateChoiceFrame(0);
     } else if (screen->choice_kind == EXAM_CHOICE_TEXTS) {
         MoveExamPageArrows();
-        if (screen->choice_moving) F_080A44FC();
+        if (screen->choice_moving) SwitchExamChoice();
     }
-    if (screen->show_card_text) {
-        ExamDuelDisplayCardTextbox();
-        screen->show_card_text = 0;
+    if (screen->show_card_name) {
+        CreateExamCardName();
+        screen->show_card_name = 0;
     }
-    if (F_080A5AFC() == 1) screen->show_card_text = 1;
+    if (ScrollExamCardName() == 1) screen->show_card_name = 1;
     return done;
 }

@@ -2,10 +2,10 @@
 
 extern const u16 *const exam_ui_tiles_table[];
 extern const u16 *const exam_ui_palettes_table[];
-void F_080A4B80(u16 *dst, const u16 *src, u32 count, u32 level);
+void MakeGrayLevels(u16 *dst, const u16 *src, u32 count, u32 level);
 
 /* draws a dimmed row of 5 tiles by 4 with `shade` added to its colors; the picture is chosen by `on` */
-void DrawDimmedPictureRow(u16 on, u16 *dst, u16 shade, u16 wide) {
+void LoadDimmedExamMark(u16 on, u16 *dst, u16 shade, u16 wide) {
     u16 palette[64];
     const u16 *tiles;
     const u16 *colors;
@@ -17,7 +17,7 @@ void DrawDimmedPictureRow(u16 on, u16 *dst, u16 shade, u16 wide) {
     out = dst;
     if (on == 1) colors = exam_ui_palettes_table[7];
     else colors = exam_ui_palettes_table[8];
-    F_080A4B80(palette, colors, 64, 12);
+    MakeGrayLevels(palette, colors, 64, 12);
     for (y = 0; y < 5; y++) {
         for (x = 0; x < 160; x++) {
             *out = (u8)palette[(u8)*tiles] | (u8)palette[*tiles >> 8] << 8;

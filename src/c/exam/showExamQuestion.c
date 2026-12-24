@@ -3,9 +3,9 @@
 #include "structs/SysState.h"
 
 void DrawExamAnswers(void);
-void F_080A5184(void);
-void F_080A68C4(void);
-void F_080A4F50(void);
+void MapQuestionCards(void);
+void WriteCardSumQuestion(void);
+void DrawQuestionLine(void);
 void WriteExamQuestion(void);
 void DrawExamQuestion(void);
 void FillTileSquare(void);
@@ -20,12 +20,12 @@ s32 ShowExamQuestion(void) {
         switch (screen->sub_step) {
             case 0:
                 DrawExamAnswers();
-                F_080A5184();
+                MapQuestionCards();
                 screen->sub_step++;
                 break;
             case 1:
-                F_080A68C4();
-                F_080A4F50();
+                WriteCardSumQuestion();
+                DrawQuestionLine();
                 screen->frames = 0;
                 screen->cards_scroll = 1;
                 screen->sub_step++;

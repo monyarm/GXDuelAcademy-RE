@@ -55,8 +55,8 @@ struct ExamScreen
     u16 right_choice;
     u16 choice; /* 0 .. choice_count - 1 */
     u16 questions[20];
-    u16 question_height;
-    u16 unk_4E;
+    u16 question_size; /* in tiles: the height, or the width of one that scrolls by in a line */
+    u16 text_column;   /* of the question, the next one to draw */
     u16 next_column;
     s16 scroll_x;
     u16 scroll_y;
@@ -80,8 +80,14 @@ struct ExamScreen
     u16 move_timer;
     u16 move_frames;
     struct Sprite *arrows[4];
-    u8 unk_4E4[0x1C];
-    void *card_text_sprites[7];
+    const u8 *card_name;     /* the chosen card's, from the first letter not drawn yet */
+    s16 card_name_places[7]; /* of the sprites, in the whole name */
+    s16 card_name_x;         /* of the next letter in the next sprite */
+    s16 card_name_scroll;
+    u16 card_name_width;
+    s16 card_name_wait; /* frames until it starts to scroll */
+    u8 unk_4FE[2];
+    struct Sprite *card_name_sprites[7];
     struct Sprite *picture_sprites[4];
     u16 picture_sprite_count;
     u8 unk_52E[2];
@@ -92,9 +98,9 @@ struct ExamScreen
     u8 owns_vblank:1;
     u8 cards_scroll:1;
     u8 choice_moving:1;
-    u8 show_card_text:1;
-    u8 unk_544_4:1;
-    u8 unk_544_5:1;
+    u8 show_card_name:1;
+    u8 card_name_shown:1;
+    u8 card_name_scrolls:1; /* too long for the screen */
     u8 step_started:1;
     u8 time_bar_shown:1;
     u8 expression:4;

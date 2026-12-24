@@ -2,7 +2,7 @@
 #include "structs/SysState.h"
 #include "structs/ExamScreen.h"
 
-void F_080A5014(void);
+void DrawQuestionColumn(void);
 
 /* by a pixel, drawing the row that comes into view */
 void ScrollExamPicture(void) {
@@ -13,5 +13,5 @@ void ScrollExamPicture(void) {
     screen->scroll_x = (screen->picture_scroll >> 4) & 0xFF;
     screen->scroll_y = 0;
     row = ((screen->scroll_x + 240) & 0xFF) >> 3;
-    while (row == screen->next_column) F_080A5014();
+    while (row == screen->next_column) DrawQuestionColumn();
 }

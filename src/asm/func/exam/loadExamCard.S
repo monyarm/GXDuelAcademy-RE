@@ -1,6 +1,6 @@
-.file "_F_080A60A0.S"
+.file "loadExamCard.S"
 .thumb
-F_080A60A0:
+LoadExamCard:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -53,7 +53,7 @@ F_080A60A0:
 .L_skip_4:
     mov	r2, r9
     ldr	r3, [sp, #4]
-    bl	F_080A6460
+    bl	LoadExamMark
     b	.L_skip_5
 .L_skip_3:
     mov	r8, r1

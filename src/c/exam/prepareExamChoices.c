@@ -9,13 +9,13 @@ extern const u8 exam_data[];
 #define ANSWER_TEXT(question, order) \
     ((const u8 *)(question) + ((order) == 0 ? (question)[10] : (question)[10 + (order)]))
 
-void ExamDuelDisplayCardIcons(void);
+void LoadExamChoiceCards(void);
 const char *GetCardNameOrYesNoString(u32 id);
-void ExamDuelDisplayCardTextbox(void);
+void CreateExamCardName(void);
 void ReplaceCardnameInTemplate(const void *question, const u8 *text, void *dst, u32);
 void LoadExamChoices(void);
 void Draw26x4Picture(u32);
-void F_080A45E4(void);
+void CreateNumberChoices(void);
 
 s32 PrepareExamChoices(void) {
     s32 done = 0;
@@ -26,12 +26,12 @@ s32 PrepareExamChoices(void) {
     if (!screen->step_started) screen->step_started = 1;
     if (screen->choice_kind == EXAM_CHOICE_CARDS) {
         screen->choice = screen->choice_count > 2 ? 1 : 0;
-        ExamDuelDisplayCardIcons();
+        LoadExamChoiceCards();
         for (i = 0; i < screen->choice_count; i++)
             screen->choice_texts[i] = GetCardNameOrYesNoString(screen->choice_cards[i]);
-        screen->show_card_text = 0;
-        screen->unk_544_4 = 0;
-        ExamDuelDisplayCardTextbox();
+        screen->show_card_name = 0;
+        screen->card_name_shown = 0;
+        CreateExamCardName();
         screen->timer = 0;
         screen->sub_step++;
     } else if (screen->choice_kind == EXAM_CHOICE_TEXTS) {
@@ -43,10 +43,10 @@ s32 PrepareExamChoices(void) {
         }
         LoadExamChoices();
         Draw26x4Picture(screen->choice);
-        screen->show_card_text = 0;
-        screen->unk_544_4 = 0;
+        screen->show_card_name = 0;
+        screen->card_name_shown = 0;
         screen->choice_moving = 0;
-        screen->show_card_text = 0;
+        screen->show_card_name = 0;
     } else if (screen->choice_kind == EXAM_CHOICE_NUMBERS) {
         screen->choice = screen->choice_count > 2 ? 1 : 0;
         for (i = 0; i < screen->choice_count; i++) {
@@ -54,9 +54,9 @@ s32 PrepareExamChoices(void) {
                                       screen->choice_text_buffers[i], 0);
             screen->choice_texts[i] = screen->choice_text_buffers[i];
         }
-        F_080A45E4();
-        screen->show_card_text = 0;
-        screen->unk_544_4 = 0;
+        CreateNumberChoices();
+        screen->show_card_name = 0;
+        screen->card_name_shown = 0;
         screen->timer = 0;
         screen->sub_step++;
     }

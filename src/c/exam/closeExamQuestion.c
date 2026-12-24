@@ -3,12 +3,12 @@
 #include "structs/ExamScreen.h"
 
 void FreeExamArrows(void);
-void FreeExamCardText(void);
+void FreeExamCardName(void);
 s32 SpreadChoicePictures(void);
 void FreeChoiceSprites(void);
 void FreeExamChoiceTexts(void);
 void InitExamMaps(void);
-void F_080A50D0(void);
+void ClearQuestionLine(void);
 void ScrollExamPicture(void);
 void ScrollExamPictureAround(void);
 
@@ -22,7 +22,7 @@ s32 CloseExamQuestion(void) {
         case 0:
             if (screen->choice_kind == EXAM_CHOICE_CARDS || screen->choice_kind == EXAM_CHOICE_NUMBERS) {
                 FreeExamArrows();
-                FreeExamCardText();
+                FreeExamCardName();
             }
             screen->timer = 0;
             screen->sub_step++;
@@ -40,7 +40,7 @@ s32 CloseExamQuestion(void) {
             break;
         case 2:
             InitExamMaps();
-            F_080A50D0();
+            ClearQuestionLine();
             screen->cards_scroll = 0;
             screen->sub_step++;
             break;

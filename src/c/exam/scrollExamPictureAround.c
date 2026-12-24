@@ -5,7 +5,7 @@
 /* scrolls the picture: right, down, back left, and from the start again */
 void ScrollExamPictureAround(void) {
     struct ExamScreen *state = SysState.exam_screen;
-    u16 size = state->question_height;
+    u16 size = state->question_size;
     s32 overhang = size - 64;
     s32 x, time;
 

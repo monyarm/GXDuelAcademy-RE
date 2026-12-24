@@ -4,16 +4,16 @@
 #include "structs/SysState.h"
 
 void DimExamChoice(u32 choice);
-void FreeExamCardText(void);
+void FreeExamCardName(void);
 void MoveChoiceFrame(u32 choice);
 void AnimateChoiceFrame(u16 has_cards);
 void StartChoiceTextChange(void);
-void F_080A44FC(void);
+void SwitchExamChoice(void);
 void MoveExamPageArrows(void);
-void ExamDuelDisplayCardTextbox(void);
+void CreateExamCardName(void);
 void ScrollExamPicture(void);
 void ScrollExamPictureAround(void);
-s32 F_080A5AFC(void);
+s32 ScrollExamCardName(void);
 void PlaySfx(u32 sound);
 
 /* 1 once A is pressed or the time is over */
@@ -31,14 +31,14 @@ s32 AnswerExamQuestion(void) {
     } else if (screen->choice_kind == EXAM_CHOICE_CARDS) {
         if (SysState.keys_pressed & KEY_LEFT && screen->choice) {
             DimExamChoice(screen->choice);
-            FreeExamCardText();
+            FreeExamCardName();
             screen->choice--;
             MoveChoiceFrame(screen->choice);
             PlaySfx(0);
         }
         if (SysState.keys_pressed & KEY_RIGHT && screen->choice < screen->choice_count - 1) {
             DimExamChoice(screen->choice);
-            FreeExamCardText();
+            FreeExamCardName();
             screen->choice++;
             MoveChoiceFrame(screen->choice);
             PlaySfx(0);
@@ -57,7 +57,7 @@ s32 AnswerExamQuestion(void) {
                 PlaySfx(27);
             }
         } else {
-            F_080A44FC();
+            SwitchExamChoice();
         }
         MoveExamPageArrows();
     } else if (screen->choice_kind == EXAM_CHOICE_NUMBERS) {
@@ -72,14 +72,14 @@ s32 AnswerExamQuestion(void) {
             PlaySfx(0);
         }
         AnimateChoiceFrame(0);
-        screen->show_card_text = 0;
+        screen->show_card_name = 0;
     }
-    if (screen->show_card_text) {
-        ExamDuelDisplayCardTextbox();
-        screen->show_card_text = 0;
+    if (screen->show_card_name) {
+        CreateExamCardName();
+        screen->show_card_name = 0;
     }
     if (screen->cards_scroll) ScrollExamPicture();
     else ScrollExamPictureAround();
-    if (F_080A5AFC() == 1) screen->show_card_text = 1;
+    if (ScrollExamCardName() == 1) screen->show_card_name = 1;
     return done;
 }

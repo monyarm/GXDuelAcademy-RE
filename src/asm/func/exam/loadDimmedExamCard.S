@@ -1,6 +1,6 @@
-.file "_F_080A6260.S"
+.file "loadDimmedExamCard.S"
 .thumb
-F_080A6260:
+LoadDimmedExamCard:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -54,7 +54,7 @@ F_080A6260:
     mov	r0, sp
     movs	r2, #64
     movs	r3, #12
-    bl	F_080A4B80
+    bl	MakeGrayLevels
     movs	r1, #0
     b	.L_skip_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -68,7 +68,7 @@ F_080A6260:
     add	r1, r6, #0
     ldr	r2, [sp, #128]
     ldr	r3, [sp, #132]
-    bl	DrawDimmedPictureRow
+    bl	LoadDimmedExamMark
     b	.L_skip_5
 .L_skip_3:
     mov	ip, r6
