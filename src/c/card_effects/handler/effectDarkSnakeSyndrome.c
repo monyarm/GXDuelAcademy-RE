@@ -1,0 +1,48 @@
+#include "global.h"
+#include "structs/DuelField.h"
+#include "card_ids.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/Duelist.h"
+#include "game/duel.h"
+
+s32 FindCardInZones(u32 card, u32 except, u32 players, u32 zones, u32 states, u32 count, u8 *location);
+void TriggerCardEffectEvent(u32 player, u32 event, u32 value);
+
+/* deals damage to both players in each Standby Phase of the player: 200, doubled each time; Des Wombat protects its
+   player, Dark Room of Nightmare adds 300 */
+s32 EffectDarkSnakeSyndrome(struct CardEffectArgs *args) {
+    u16 damaged[2];
+    u8 found;
+    s32 i;
+    s32 damage;
+
+    if (args->negated) return 0;
+    if (args->sub_event == 6 && args->event == 2) {
+        damage = 1 << LOCATION_CARD(args->location).turn_counter;
+        damage *= 100;
+        for (i = 0; i <= 1; i++) {
+            damaged[i] = 1;
+            if (FindCardInZones(CARD_DES_WOMBAT, LOCATION_NONE, (u16)PLAYER_MASK(i), ZONE_MASK_MONSTER,
+                                STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE, 1, &found)) {
+                if (found != LOCATION_NONE) QueueActionParams(PLAYER_ACTION(i, ACTION_UNK_87), found, 1);
+                damaged[i] = 0;
+            } else {
+                QueueActionParams(PLAYER_ACTION(i, ACTION_DAMAGE), (u16)damage, (u16)((u32)damage >> 16));
+                DUEL_FIELD->duelist[i].unk_8 += damage;
+            }
+        }
+        if (damaged[OPPONENT(args->player)]) {
+            i = FindCardInZones(CARD_DARK_ROOM_OF_NIGHTMARE, LOCATION_NONE, (u16)PLAYER_MASK(args->player),
+                                ZONE_MASK_SPELL_TRAP, STATE_FACE_UP | STATE_ATTACK | STATE_UNK_8, 0, &found);
+            if (i > 0 && found != LOCATION_NONE) {
+                QueueActionParams(PLAYER_ACTION(args->player == 0, ACTION_UNK_87), found, 1);
+                QueueActionParams(PLAYER_ACTION(args->player == 0, ACTION_DAMAGE), (u16)(i * 300), 0);
+            }
+        }
+        for (i = 0; i <= 1; i++)
+            if (damaged[i]) TriggerCardEffectEvent(args->player, 21, i << 16 | (u16)damage);
+    } else {
+        QueueActionParam(PLAYER_ACTION(args->player, ACTION_RESET_TURN_COUNTER), args->location);
+    }
+    return 0;
+}
