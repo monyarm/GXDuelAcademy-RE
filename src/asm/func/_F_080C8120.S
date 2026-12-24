@@ -426,7 +426,7 @@ F_080C8120:
     b	.L_skip_22
     .ltorg
 .L_skip_16:
-    bl	F_08029430
+    bl	LeaveLinkDuel
 .L_skip_31:
     movs	r0, #1
 .L_return_2:

@@ -1,6 +1,6 @@
-.file "_F_0800C090.S"
+.file "chooseDuelSettings.S"
 .thumb
-F_0800C090:
+ChooseDuelSettings:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}

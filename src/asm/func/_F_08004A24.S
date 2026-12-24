@@ -108,7 +108,7 @@ F_08004A24:
     movs	r1, #16
     orr	r0, r1
     strb	r0, [r2, #0]
-    bl	F_0800C090
+    bl	ChooseDuelSettings
 .L_pool_4:
 .ifdef REGION_JP
     ldr	r2, .L_pool_6
@@ -264,7 +264,7 @@ F_08004A24:
 .L_skip_9:
     orr	r1, r2
     strh	r1, [r0, #0]
-    bl	F_0800C090
+    bl	ChooseDuelSettings
     b	.L_case_6
 .L_pool_29:
     .word SysState
@@ -279,7 +279,7 @@ F_08004A24:
     .hword 0xFC03, 0xFFFF   @ stc2	15, cr15, [r3], {255}	@ 0xff
 .endif
 .L_case_7:
-    bl	F_0800C090
+    bl	ChooseDuelSettings
     ldr	r0, .L_pool_30
     movs	r1, #211
     lsl	r1, r1, #2
@@ -300,7 +300,7 @@ F_08004A24:
 .L_pool_31:
     .word 0x0000F001
 .L_case_8:
-    bl	F_0800C090
+    bl	ChooseDuelSettings
     ldr	r0, .L_pool_32
     ldr	r4, .L_pool_33
     add	r0, r0, r4
@@ -328,7 +328,7 @@ F_08004A24:
 .L_pool_36:
     .word 0x0000022A
 .L_case_9:
-    bl	F_0800C090
+    bl	ChooseDuelSettings
     ldr	r0, .L_pool_37
     ldr	r1, .L_pool_38
     add	r0, r0, r1
@@ -366,7 +366,7 @@ F_08004A24:
 .L_pool_41:
     .word 0xFFFFFC03
 .L_case_10:
-    bl	F_0800C090
+    bl	ChooseDuelSettings
     cmp	r0, #0
     bne	.L_skip_14
     b	.L_case_6
@@ -484,7 +484,7 @@ F_08004A24:
     .word 0x00000437
 .endif
 .L_case_11:
-    bl	F_0800C090
+    bl	ChooseDuelSettings
     ldr	r0, .L_pool_57
     ldr	r1, .L_pool_58
     add	r0, r0, r1
@@ -538,7 +538,7 @@ F_08004A24:
 .L_pool_62:
     .word 0x0000F001
 .L_case_12:
-    bl	F_0800C090
+    bl	ChooseDuelSettings
     cmp	r0, #0
     beq	.L_case_6
     movs	r0, #1

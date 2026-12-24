@@ -801,30 +801,3 @@ F_0808FA20:
     pop	{r1}
     bx	r1
     .hword 0x0000
-    ldr	r1, =REG_VCOUNT
-    ldrh	r0, [r1, #0]
-    cmp	r0, #79
-    bls	.L_skip_27
-    ldrh	r0, [r1, #0]
-    cmp	r0, #227
-    bne	.L_skip_28
-.L_skip_27:
-    ldr	r2, =REG_BG0VOFS
-    ldr	r1, =DuelFieldState
-    movs	r0, #40
-    ldrh	r1, [r1, #6]
-    sub	r0, r0, r1
-    strh	r0, [r2, #0]
-    b	.L_return
-    .ltorg
-.L_skip_28:
-    ldr	r0, =REG_BG0VOFS
-    ldr	r1, =DuelFieldState
-    ldrh	r1, [r1, #6]
-    ldr	r2, =0x0000FFD8
-    add	r1, r1, r2
-    strh	r1, [r0, #0]
-.L_return:
-    bx	lr
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
-    .ltorg

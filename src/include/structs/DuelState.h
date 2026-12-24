@@ -106,7 +106,7 @@ struct DuelState
     u32 command_index:8;
     u16 command_location:8 __attribute__((packed));
     u32 details_step:4;
-    u32 details_location:8;
+    u16 details_location:8;
     u8 looking_at_field:1; /* while a card list waits */
     u32 list_step:4 __attribute__((packed));
     u16 unk_20_2:4;

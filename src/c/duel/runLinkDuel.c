@@ -5,7 +5,7 @@
 #include "structs/SysState.h"
 
 extern const StepFunc link_duel_steps[];
-void F_08029430(void);
+void LeaveLinkDuel(void);
 
 /* 1 when it is over */
 s32 RunLinkDuel(void) {
@@ -20,6 +20,6 @@ s32 RunLinkDuel(void) {
         }
         return 0;
     }
-    F_08029430();
+    LeaveLinkDuel();
     return 1;
 }

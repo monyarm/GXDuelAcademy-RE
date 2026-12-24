@@ -4,7 +4,7 @@
 #include "structs/SysState.h"
 
 void LoadFieldLayout(void);
-void F_08099A84(void);
+void DrawAllZones(void);
 
 /* 1 when it is shown */
 s32 ChangeFieldLayout(u16 layout) {
@@ -25,7 +25,7 @@ s32 ChangeFieldLayout(u16 layout) {
             DuelFieldState.layout = layout;
             ((struct SaveCard *)&SaveData)->unk_1_6 = layout;
             LoadFieldLayout();
-            F_08099A84();
+            DrawAllZones();
             DuelFieldState.step++;
             break;
         case 3:

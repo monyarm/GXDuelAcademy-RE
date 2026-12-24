@@ -127,7 +127,7 @@ ScreenRouterDispatch:
     cmp	r3, #0
     beq	.L_skip_13
     bl	F_08009EB0
-    bl	F_08029430
+    bl	LeaveLinkDuel
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_7:
@@ -367,7 +367,7 @@ ScreenRouterDispatch:
 .L_pool_31:
     .word 0xFFFFFC03
 .L_case_6:
-    bl	F_0800C090
+    bl	ChooseDuelSettings
     ldr	r0, .L_pool_32
     movs	r2, #211
     lsl	r2, r2, #2
@@ -402,7 +402,7 @@ ScreenRouterDispatch:
 .L_pool_35:
     .word 0xFFFFFC03
 .L_case_7:
-    bl	F_0800C090
+    bl	ChooseDuelSettings
     ldr	r0, .L_pool_36
     ldr	r1, .L_pool_37
     add	r0, r0, r1

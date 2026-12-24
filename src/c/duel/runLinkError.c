@@ -6,7 +6,7 @@ s32 QueueDuelCommandNoArgs(u16 command);
 u32 FadeOut(s32 speed);
 void FadeOutMusic(void);
 void BgResetOffsets(void);
-void F_08029430(void);
+void LeaveLinkDuel(void);
 s32 LoadLinkErrorStep(void);
 s32 FadeInLinkError(void);
 s32 WaitOnLinkError(void);
@@ -32,31 +32,31 @@ s32 RunLinkError(void) {
                 IrqHandlerTable[1] = 0;
                 REG_IME = 1;
                 BgResetOffsets();
-                F_08029430();
+                LeaveLinkDuel();
                 NEXT_STEP();
             }
             return 0;
         case 1:
             if (LoadLinkErrorStep()) {
-                F_08029430();
+                LeaveLinkDuel();
                 NEXT_STEP();
             }
             return 0;
         case 2:
             if (FadeInLinkError()) {
-                F_08029430();
+                LeaveLinkDuel();
                 NEXT_STEP();
             }
             return 0;
         case 3:
             if (WaitOnLinkError()) {
-                F_08029430();
+                LeaveLinkDuel();
                 NEXT_STEP();
             }
             return 0;
         case 4:
             if (FadeOutLinkError()) {
-                F_08029430();
+                LeaveLinkDuel();
                 StopMusic();
                 SysState.resume_day_music = 1;
                 NEXT_STEP();

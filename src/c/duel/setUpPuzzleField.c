@@ -2,9 +2,9 @@
 #include "duels.h"
 #include "game/gfx.h"
 #include "structs/Duelist.h"
+#include "structs/LaterScreen.h"
 #include "structs/SysState.h"
 
-extern u8 DemoDuel[];
 extern const u16 ui_system_debug_font_pal[];
 void FastClearMemory(void *dst, s32 size);
 void SetUpPowerBondDemo(void);
@@ -41,5 +41,5 @@ void SetUpPuzzleField(void) {
     REG_BG0CNT = 5;
     LoadDataInWordChuncks((void *)&PLTT, ui_system_debug_font_pal, 32);
     *(u16 *)&PLTT = 0;
-    DemoDuel[0] = 0;
+    LaterScreen.step = 0;
 }
