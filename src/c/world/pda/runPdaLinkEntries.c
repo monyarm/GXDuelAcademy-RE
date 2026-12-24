@@ -6,7 +6,7 @@ s32 RunPdaLinkDuel(void);
 s32 RunPdaCardTrade(void);
 void PulsePdaCursor(void);
 s32 DrawPdaLinkEntries(void);
-void F_080C6530(void);
+void DrawPdaLinkText(void);
 void PlaySfx(u32 sound);
 
 /* a link duel or a trade; 1 to leave the page */
@@ -29,14 +29,14 @@ s32 RunPdaLinkEntries(void) {
         if (SysState.keys_pressed & KEY_LEFT) {
             if (PdaScreen.link_entry) {
                 PdaScreen.link_entry = 0;
-                F_080C6530();
+                DrawPdaLinkText();
                 PlaySfx(0);
             }
         }
         if (SysState.keys_pressed & KEY_RIGHT) {
             if (!PdaScreen.link_entry) {
                 PdaScreen.link_entry = 1;
-                F_080C6530();
+                DrawPdaLinkText();
                 PlaySfx(0);
             }
         }

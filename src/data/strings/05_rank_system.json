@@ -164,10 +164,12 @@
    "jp": "GBA専用通信ケーブルを利用してカードのトレードや通信対戦を行うことができます。"
   },
   {
+   "label": "str_duel_against_another_gba_via_game_link_c",
    "en": "Duel against another GBA via Game Link cable.",
    "jp": "通信ケーブルでつながれた別のGBAとデュエルを行います。"
   },
   {
+   "label": "str_trade_cards_with_another_gba_via_game_li",
    "en": "Trade cards with another GBA via Game Link cable.",
    "jp": "通信ケーブルでつながれた別のGBAとカードのトレードを行います。"
   },

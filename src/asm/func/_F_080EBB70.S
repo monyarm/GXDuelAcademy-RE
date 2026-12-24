@@ -10,7 +10,7 @@ F_080EBB70:
     ldrsh	r0, [r4, r1]
     cmp	r0, #0
     ble	.L_skip
-    ldr	r1, =table_17D7A7C
+    ldr	r1, =island_areas
     movs	r2, #42
     ldrsh	r0, [r4, r2]
     lsl	r0, r0, #4

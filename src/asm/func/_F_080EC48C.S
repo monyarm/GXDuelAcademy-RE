@@ -37,7 +37,7 @@ F_080EC48C:
     ldr	r3, =MapCursor
     ldr	r4, =TextState
     mov	r9, r4
-    ldr	r2, =table_17D7A7C
+    ldr	r2, =island_areas
     movs	r7, #0
     mov	sl, r7
 .L_loop_2:
@@ -135,7 +135,7 @@ F_080EC48C:
     ldr	r0, [r0, #0]
     mov	r4, r9
     str	r0, [r4, #4]
-    ldr	r4, =table_17D7A7C
+    ldr	r4, =island_areas
     add	r4, sl
     ldrh	r0, [r4, #4]
     bl	LoadAreaName
@@ -245,7 +245,7 @@ F_080EC48C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
-    ldr	r1, =table_17D7A7C
+    ldr	r1, =island_areas
     mov	r3, r9
     lsl	r0, r3, #4
     add	r2, r0, r1
@@ -268,7 +268,7 @@ F_080EC48C:
     b	.L_skip_16
     .ltorg
 .L_skip_6:
-    ldr	r1, =table_17D7A7C
+    ldr	r1, =island_areas
     mov	r2, r9
     lsl	r0, r2, #4
     add	r2, r0, r1

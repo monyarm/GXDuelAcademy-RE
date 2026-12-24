@@ -45,7 +45,7 @@ F_080EC1B4:
     movs	r2, #2
     movs	r3, #2
     bl	LoadTiles2D
-    ldr	r0, =table_17D7A7C
+    ldr	r0, =island_areas
     lsl	r2, r6, #4
     add	r2, r2, r0
     ldr	r0, [r7, #0]

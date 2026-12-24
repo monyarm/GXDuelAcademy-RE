@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate island_areas.S (file 0x17D7A48..0x17D7AFC: the menu lists, then
-table_17D7A7C) from src/data/island_areas.json; layout in
+island_areas) from src/data/island_areas.json; layout in
 export_island_areas.py."""
 
 import json
@@ -21,7 +21,7 @@ def main() -> int:
     w = cdata.CData()
     for k, a in enumerate(areas):
         w.label(f'island_area_menu_{k}').hwords16([code[(a['area'], n)] for n in a['menu']])
-    w.balign(4).label('table_17D7A7C')
+    w.balign(4).label('island_areas')
     for k, a in enumerate(areas):
         w.hwords16(a['pin'])
         w.words32([code[(a['area'], a['entrance'])]])

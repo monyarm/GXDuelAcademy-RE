@@ -14,8 +14,8 @@ void FindNextMapAreas(void) {
     }
     for (i = 0; i < 8; i++) {
         if ((MapScreen.pins[i] & 1) && i != MapCursor.area) {
-            s32 x = table_17D7A7C[i].pin_x - (MapCursor.x >> 4);
-            s32 y = table_17D7A7C[i].pin_y - (MapCursor.y >> 4);
+            s32 x = island_areas[i].pin_x - (MapCursor.x >> 4);
+            s32 y = island_areas[i].pin_y - (MapCursor.y >> 4);
             u32 distance;
             u32 way;
 

@@ -1,7 +1,7 @@
 #ifndef ISLAND_AREA_H
 #define ISLAND_AREA_H
 
-/* One of the 8 island-map areas (ROM table_17D7A7C; tools/export_island_areas.py, island_areas.json) */
+/* One of the 8 island-map areas (tools/export_island_areas.py, island_areas.json) */
 struct IslandArea
 {
     u16 pin_x;
@@ -13,6 +13,6 @@ struct IslandArea
 };
 ASSERT_SIZE(IslandArea, 0x10);
 
-extern const struct IslandArea table_17D7A7C[];
+extern const struct IslandArea island_areas[];
 
 #endif

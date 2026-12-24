@@ -122,7 +122,7 @@ F_080EB7C4:
     cmp	r8, r0
     beq	.L_skip_8
     ldr	r2, =MapCursor
-    ldr	r1, =table_17D7A7C
+    ldr	r1, =island_areas
     mov	r3, r8
     lsl	r0, r3, #4
     add	r0, r0, r1
@@ -143,7 +143,7 @@ F_080EB7C4:
     movs	r4, #0
     movs	r5, #0
     ldr	r0, =MapScreen
-    ldr	r1, =table_17D7A7C
+    ldr	r1, =island_areas
     add	r2, r0, #0
     add	r2, #16
     movs	r3, #1
@@ -189,7 +189,7 @@ F_080EB7C4:
     ldr	r1, =MapCursor
     mov	ip, r1
     ldr	r0, =MapScreen
-    ldr	r3, =table_17D7A7C
+    ldr	r3, =island_areas
     add	r6, r0, #0
     add	r6, #16
     movs	r2, #1
@@ -235,7 +235,7 @@ F_080EB7C4:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_14:
-    ldr	r1, =table_17D7A7C
+    ldr	r1, =island_areas
     mov	r6, r8
     lsl	r0, r6, #4
     add	r0, r0, r1

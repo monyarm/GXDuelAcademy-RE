@@ -75,7 +75,7 @@ F_080ED890:
     .ltorg
 .L_case_2:
     ldr	r6, =MapMenu
-    ldr	r0, =table_17D7A7C
+    ldr	r0, =island_areas
     lsl	r2, r7, #4
     add	r1, r0, #0
     add	r1, #8
@@ -194,7 +194,7 @@ F_080ED890:
 .L_case_3:
     ldr	r6, =MapMenu
     lsl	r0, r7, #4
-    ldr	r1, =table_17D7A7C
+    ldr	r1, =island_areas
     add	r0, r0, r1
     mov	r8, r0
     movs	r4, #0
@@ -332,7 +332,7 @@ F_080ED890:
     lsl	r0, r0, #2
     add	r0, r0, r2
     lsl	r1, r7, #4
-    ldr	r2, =table_17D7A7C
+    ldr	r2, =island_areas
     add	r1, r1, r2
     ldr	r1, [r1, #8]
     ldrh	r0, [r0, #16]
@@ -468,7 +468,7 @@ F_080ED890:
     ldr	r1, =MapMenu
     add	r0, r0, r1
     lsl	r1, r7, #4
-    ldr	r2, =table_17D7A7C
+    ldr	r2, =island_areas
     add	r1, r1, r2
     ldrh	r2, [r0, #16]
     ldr	r1, [r1, #8]
@@ -679,7 +679,7 @@ F_080ED890:
     ldr	r1, =MapMenu
     add	r0, r0, r1
     lsl	r1, r7, #4
-    ldr	r2, =table_17D7A7C
+    ldr	r2, =island_areas
     add	r1, r1, r2
     ldrh	r2, [r0, #16]
     ldr	r1, [r1, #8]
@@ -903,7 +903,7 @@ F_080ED890:
     ldr	r1, =0x0000FFFE
     cmp	r3, r1
     bne	.L_skip_49
-    ldr	r0, =table_17D7A7C
+    ldr	r0, =island_areas
     lsl	r1, r7, #4
     add	r0, #8
     add	r1, r1, r0
@@ -978,7 +978,7 @@ F_080ED890:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_49:
-    ldr	r3, =table_17D7A7C
+    ldr	r3, =island_areas
     lsl	r2, r7, #4
     add	r0, r3, #0
     add	r0, #8

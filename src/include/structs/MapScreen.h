@@ -1,6 +1,7 @@
 #ifndef MAP_SCREEN_H
 #define MAP_SCREEN_H
 
+#include "structs/PdaMail.h"
 #include "game/screen.h"
 
 struct MapScreen
@@ -14,13 +15,12 @@ struct MapScreen
     u16 unk_20;
     u16 unk_22;
     u16 unk_24;
-    u16 unk_26;
-    u16 unk_28;
-    u8 unk_2A;
-    u8 unk_2B;
+    u16 mail_event;
+    struct NewMail new_mail;
     u8 unk_2C_0:1;
     u8 unk_2C_1:7;
-    u8 unk_2D[7];
+    u8 unk_2D[3];
+    u8 unk_30[4];
     u16 unk_34;
     u16 unk_36;
     u16 unk_38;

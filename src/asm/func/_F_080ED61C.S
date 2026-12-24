@@ -61,7 +61,7 @@ F_080ED61C:
     add	r1, r2, #0
     orr	r0, r1
     strh	r0, [r4, #40]
-    ldr	r2, =table_17D7A7C
+    ldr	r2, =island_areas
     movs	r3, #44
     ldrsh	r1, [r4, r3]
     lsl	r1, r1, #4

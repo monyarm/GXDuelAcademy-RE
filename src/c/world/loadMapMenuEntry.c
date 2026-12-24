@@ -10,7 +10,7 @@ const char *LoadPlaceName(u32 room);
 /* with the name of a place of an area */
 void LoadMapMenuEntry(u32 index, u32 area, u32 choice) {
     struct MapMenuEntry *entry = MapMenu;
-    const u16 *menu = table_17D7A7C[area].menu;
+    const u16 *menu = island_areas[area].menu;
     u32 i;
     u8 *dst, *src;
     u32 height;
@@ -18,7 +18,7 @@ void LoadMapMenuEntry(u32 index, u32 area, u32 choice) {
     if (index > MAP_MENU_LAST) index = MAP_MENU_LAST;
     entry += index;
     {
-        u32 last = table_17D7A7C[area].menu_count - 1;
+        u32 last = island_areas[area].menu_count - 1;
 
         if (last > choice) last = choice;
         menu += last;
