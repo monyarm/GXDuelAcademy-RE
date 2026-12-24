@@ -17,14 +17,20 @@ struct SpecialWin
     u16 step:8;
     u32 substep:8;
     u16 frames:8 __attribute__((packed));
-    u16 unk_2_12:4;
-    u32 unk_4;
+    u16 picture_frames:8 __attribute__((packed)); /* of Exodia's hand, whose pictures `frames` counts */
+    u32 unk_4_4:28;
     struct ObjAnime effects[2];
     struct ObjAnime letters[5]; /* of the Destiny Board */
 };
 ASSERT_SIZE(SpecialWin, 0x94);
 
 extern struct SpecialWin SpecialWinScreen;
+
+#define NEXT_SUBSTEP()               \
+    do {                             \
+        SpecialWinScreen.frames = 0; \
+        SpecialWinScreen.substep++;  \
+    } while (0)
 
 /* functions, not macros: in a loop old_agbcc computes the address differently */
 static inline struct ObjAnime *GetWinEffect(u32 i) {

@@ -1,6 +1,6 @@
-.file "_F_080841EC.S"
+.file "loadPicture8bpp.S"
 .thumb
-F_080841EC:
+LoadPicture8bpp:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9

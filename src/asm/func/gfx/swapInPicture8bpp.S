@@ -1,6 +1,6 @@
-.file "_F_08083080.S"
+.file "swapInPicture8bpp.S"
 .thumb
-F_08083080:
+SwapInPicture8bpp:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9

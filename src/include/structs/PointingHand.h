@@ -4,7 +4,7 @@
 /* the hand that points at the cursor's place, in one of two blocks of tiles while the other is loaded */
 struct PointingHand
 {
-    u8 block:1;
+    u16 block:1;
     u8 loaded:1;
     u8 unk_0_2:6;
     u8 unk_1;

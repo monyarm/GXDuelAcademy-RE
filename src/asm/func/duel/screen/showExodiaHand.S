@@ -67,7 +67,7 @@ ShowExodiaHand:
     movs	r0, #0
     movs	r1, #32
     mov	r3, ip
-    bl	F_080841EC
+    bl	LoadPicture8bpp
     ldr	r3, =SpecialWinScreen
     b	.L_skip_3
     .ltorg
@@ -87,7 +87,7 @@ ShowExodiaHand:
     .ltorg
 .L_case_3:
     movs	r0, #0
-    bl	F_080835E4
+    bl	SlideInExodiaHand
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_4
@@ -163,7 +163,7 @@ ShowExodiaHand:
     .ltorg
 .L_case_5:
     .hword 0x2001
-    bl	F_080835E4
+    bl	SlideInExodiaHand
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_4
@@ -199,7 +199,7 @@ ShowExodiaHand:
     movs	r0, #0
     movs	r1, #0
     movs	r2, #2
-    bl	F_08083228
+    bl	SwapInTallPicture8bpp
     movs	r2, #128
     lsl	r2, r2, #19
     ldrh	r0, [r2, #0]

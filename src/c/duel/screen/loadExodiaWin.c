@@ -4,7 +4,7 @@
 #include "structs/SysState.h"
 
 extern const u8 scene_exodia_head[];
-void F_080841EC(u32, u32, u32, const void *scene, u32, u32);
+void LoadPicture8bpp(u32, u32, u32, const void *scene, u32, u32);
 void FastClearMemory(void *dst, s32 size);
 void PlayMusic(u32);
 
@@ -16,7 +16,7 @@ void LoadExodiaWin(void) {
     REG_BG1CNT = 0x1D83;
     REG_BG2CNT = 0x1B81;
     REG_BG3CNT = 0x1C81;
-    F_080841EC(0, 0, 2, scene_exodia_head, 0, 30);
+    LoadPicture8bpp(0, 0, 2, scene_exodia_head, 0, 30);
     *(vu16 *)&PLTT = 0;
     SpecialWinScreen.substep = 0;
     SpecialWinScreen.frames = 0;
