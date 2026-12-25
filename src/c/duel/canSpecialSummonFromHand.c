@@ -11,7 +11,7 @@ s32 CanPlayerSpecialSummon(u32 player);
 s32 CanPayLifePoints(u32 player, s32 location, u32 cost);
 s32 GetToonClass(u32 card);
 s32 CountCardInZones(u16 card, u32 exclude, u16 players, u32 zones, u32 states, u32 first_only);
-s32 CountOtherTributableMonsters(u32 player, u32 location, u32 states, u16 exclude);
+s32 CountOtherTributableMonsters(u32 player, u32 except, u32 tribute_for, u16 source);
 s32 CountEmptyFieldSlots(u32 player);
 s32 CountMonsters(u32 player);
 u16 CanTributeMagnetWarriors(u32 player, u32 source);
@@ -43,10 +43,14 @@ s32 CanSpecialSummonFromHand(s32 player, s32 location) {
                     return 0;
                 case 5:
                 case 6:
-                    if (CountOtherTributableMonsters(player, LOCATION_NONE, 3, LOCATION_NONE) > 0) return 1;
+                    if (CountOtherTributableMonsters(player, LOCATION_NONE, TRIBUTE_FOR_EFFECT,
+                                                     LOCATION_NONE) > 0)
+                        return 1;
                     return 0;
                 default:
-                    if (CountOtherTributableMonsters(player, LOCATION_NONE, 3, LOCATION_NONE) > 1) return 1;
+                    if (CountOtherTributableMonsters(player, LOCATION_NONE, TRIBUTE_FOR_EFFECT,
+                                                     LOCATION_NONE) > 1)
+                        return 1;
                     return 0;
             }
         case 3:
@@ -72,7 +76,9 @@ s32 CanSpecialSummonFromHand(s32 player, s32 location) {
             return 0;
         case CARD_LAVA_GOLEM:
             if (Duelist[player].normal_summon_used) return 0;
-            if (CountOtherTributableMonsters(OPPONENT(player), LOCATION_NONE, 2, location) > 1) return 1;
+            if (CountOtherTributableMonsters(OPPONENT(player), LOCATION_NONE, TRIBUTE_FOR_SPECIAL_SUMMON,
+                                             location) > 1)
+                return 1;
             return 0;
         case CARD_ARCHLORD_ZERATO:
             return CanSummonArchlordZerato(player);

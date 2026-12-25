@@ -8,7 +8,7 @@
 extern const struct UpkeepCost upkeep_costs[];
 extern const char str_there_are_d_spellcounter[]; /* "There are %d SpellCounter.\n" */
 s32 FindUpkeepCost(s32 location);
-s32 CountOtherTributableMonsters(u32 player, u32 location, u32 states, u16 exclude);
+s32 CountOtherTributableMonsters(u32 player, u32 except, u32 tribute_for, u16 source);
 void JustReturnsToo(void);
 
 /* 1 if the player can pay what keeps a card on the field (or it costs nothing) */
@@ -23,7 +23,8 @@ s32 CanPayUpkeep(u32 player, u32 location) {
             if ((u32)Duelist[player].life_points > upkeep_costs[entry].amount) return 1;
             break;
         case 1:
-            if (CountOtherTributableMonsters(player, location, 3, location) > upkeep_costs[entry].amount)
+            if (CountOtherTributableMonsters(player, location, TRIBUTE_FOR_EFFECT, location) >
+                upkeep_costs[entry].amount)
                 return 1;
             break;
         case 2:

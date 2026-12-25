@@ -19,7 +19,8 @@ s32 SelectTargetMystikWok(struct CardEffectArgs *args) {
         case 1:
             if (PickFieldLocation(PICK_MONSTER)) {
                 u32 location = DUEL_FIELD->select.picked_location;
-                if ((u16)CanTributeCard(location, 3, args->location) && SelectEffectTarget(args, location)) {
+                if ((u16)CanTributeCard(location, TRIBUTE_FOR_EFFECT, args->location) &&
+                    SelectEffectTarget(args, location)) {
                     AskMultiple(str_will_you_target_atk_or_def, str_atk, str_def, 0);
                     EffectContext.select_target_step++;
                     return 0;

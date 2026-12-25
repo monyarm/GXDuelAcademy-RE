@@ -6,7 +6,7 @@
 
 extern const u16 card_number_to_id[];
 
-u16 CanTributeCard(u32 location, u32 kind, u32 except);
+u16 CanTributeCard(u32 location, u32 tribute_for, u32 source);
 
 /* finds the monsters on the AI's field to remove from play for XYZ-Dragon Cannon and its like, the card at
    `location`; 1 if all are there */
@@ -15,7 +15,8 @@ u32 FindUnionFusionMaterials(u16 location, struct AiSummon *summon) {
     s32 i;
     u8 at;
 
-    SWITCH_CARDS_IN_ZONES_IF(i, at, 1, ZONE_MONSTER, ZONE_MONSTER + 4, CanTributeCard(at, 2, (u8)location)) {
+    SWITCH_CARDS_IN_ZONES_IF(i, at, 1, ZONE_MONSTER, ZONE_MONSTER + 4,
+                             CanTributeCard(at, TRIBUTE_FOR_SPECIAL_SUMMON, (u8)location)) {
         AI_MATERIAL_CASE(CARD_X_HEAD_CANNON, 0, at, ZONE_REMOVED)
         AI_MATERIAL_CASE(CARD_Y_DRAGON_HEAD, 1, at, ZONE_REMOVED)
         AI_MATERIAL_CASE(CARD_Z_METAL_TANK, 2, at, ZONE_REMOVED)

@@ -31,9 +31,9 @@ s32 RunTutorialText(void) {
             Tutorial.state++;
             /* fall through */
         case 2:
-            if (!(Tutorial.portrait & 0x80)) {
-                LoadDuelistPortraitObj(Tutorial.portrait & 0x7F, 0);
-                Tutorial.portrait = (Tutorial.portrait & 0xF7F) | 0x80;
+            if (!TUTORIAL_PORTRAIT_LOADED) {
+                LoadDuelistPortraitObj(TUTORIAL_PORTRAIT, 0);
+                SET_TUTORIAL_PORTRAIT_LOADED();
             }
             switch (GetPageState()) {
                 case 0:

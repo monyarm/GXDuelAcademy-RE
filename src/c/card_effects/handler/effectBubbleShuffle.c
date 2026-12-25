@@ -15,7 +15,7 @@
 u16 ConditionBubbleShuffle(struct CardEffectArgs *args, u32 target);
 u16 ConditionOnSummon(struct CardEffectArgs *args, u32 target);
 u16 ConditionDeckHasMatch(struct CardEffectArgs *args, u32 target);
-u16 CanTributeCard(u32 location, u32 kind, u32 except);
+u16 CanTributeCard(u32 location, u32 tribute_for, u32 source);
 void TributeCard(u32 player, u32 location, u32 source);
 u32 CanTargetBlockAttack(struct CardEffectArgs *args, u32 target);
 s32 SelectEffectTarget(struct CardEffectArgs *args, u32 target);
@@ -66,7 +66,7 @@ s32 EffectBubbleShuffle(struct CardEffectArgs *args, u32 target) {
             return 123;
         case 123:
             if (ConditionOnSummon(args, target) && ConditionDeckHasMatch(args, target) &&
-                CanTributeCard(args->targets[0], 3, args->location)) {
+                CanTributeCard(args->targets[0], TRIBUTE_FOR_EFFECT, args->location)) {
                 TributeCard(args->player, args->targets[0], args->location);
                 return 122;
             }

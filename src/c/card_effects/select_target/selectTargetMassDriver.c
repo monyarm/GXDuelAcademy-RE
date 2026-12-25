@@ -14,7 +14,8 @@ s32 SelectTargetMassDriver(struct CardEffectArgs *args) {
             args->target_count = 0;
             for (i = 0; i < 5; i++) {
                 u32 location = TargetSelect.field[args->player][i];
-                if (location != LOCATION_NONE && (u16)CanTributeCard(location, 3, args->location)) {
+                if (location != LOCATION_NONE &&
+                    (u16)CanTributeCard(location, TRIBUTE_FOR_EFFECT, args->location)) {
                     if (!(u16)TestCardFlagAt(args->location, CARD_FLAG_ACTIVATED)) {
                         AskYesOrNoQuestion(str_will_you_offer_a_monster_on_your_field_t);
                         EffectContext.select_target_step = 1;
@@ -34,7 +35,7 @@ s32 SelectTargetMassDriver(struct CardEffectArgs *args) {
         case 2:
             if (PickFieldLocation(PICK_MONSTER)) {
                 u32 location = DUEL_FIELD->select.picked_location;
-                if ((u16)CanTributeCard(location, 3, args->location)) {
+                if ((u16)CanTributeCard(location, TRIBUTE_FOR_EFFECT, args->location)) {
                     SelectEffectTarget(args, location);
                     TributeCard(args->player, location, args->location);
                     return 1;

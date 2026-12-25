@@ -10,7 +10,7 @@ s32 CanTargetGravekeepersCannonholder(struct CardEffectArgs *args, u16 target) {
     if (LOCATION_CARD(target).zone == PLAYER_ZONE(args->player, ZONE_MONSTER)) {
         switch (card_number_to_id[LOCATION_CARD(target).card]) {
             GRAVEKEEPERS_CANNONHOLDER_TRIBUTE_CASES
-            return (u16)CanTributeCard(target, 3, args->location);
+            return (u16)CanTributeCard(target, TRIBUTE_FOR_EFFECT, args->location);
         }
     }
     return 0;

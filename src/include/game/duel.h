@@ -307,6 +307,14 @@ enum SummonLimits
     SUMMON_LIMIT_SPECIAL = MASK_BIT(2),
 };
 
+/* what a monster is Tributed for (CanTributeCard) */
+enum TributeFor
+{
+    TRIBUTE_FOR_NORMAL_SUMMON = 1,
+    TRIBUTE_FOR_SPECIAL_SUMMON = 2,
+    TRIBUTE_FOR_EFFECT = 3,
+};
+
 /* how a monster in the hand may be Normal Summoned (GetNormalSummonWays) */
 enum NormalSummonWays
 {

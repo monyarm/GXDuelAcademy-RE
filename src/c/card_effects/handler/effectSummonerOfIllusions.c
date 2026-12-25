@@ -17,7 +17,9 @@ s32 EffectSummonerOfIllusions(struct CardEffectArgs *args) {
     switch (EffectContext.handler_step) {
         case 128:
             if (args->player == 1) return 0;
-            if (CountOtherTributableMonsters(args->player, args->location, 3, args->location) == 0) return 0;
+            if (CountOtherTributableMonsters(args->player, args->location, TRIBUTE_FOR_EFFECT,
+                                             args->location) == 0)
+                return 0;
             AskQuestion(str_select_your_monster_to_offer);
             return 127;
         case 127:

@@ -1,11 +1,11 @@
 #include "global.h"
+#include "game/duel.h"
 #include "structs/DuelField.h"
 
 s32 IsTributingAllowed(u32 player);
-u16 CanTributeCard(u32 location, u32, u16);
+u16 CanTributeCard(u32 location, u32 tribute_for, u16 source);
 
-/* all but the one at `location` */
-s32 CountOtherTributableMonsters(u32 player, u32 location, u32 a2, u16 a3) {
+s32 CountOtherTributableMonsters(u32 player, u32 except, u32 tribute_for, u16 source) {
     s32 count = 0;
     s32 i;
 
@@ -13,7 +13,7 @@ s32 CountOtherTributableMonsters(u32 player, u32 location, u32 a2, u16 a3) {
     for (i = 0; i < 5; i++) {
         u32 other = DUEL_FIELD->select.field[player][i];
 
-        if (other != 255 && other != location && CanTributeCard(other, a2, a3)) count++;
+        if (other != LOCATION_NONE && other != except && CanTributeCard(other, tribute_for, source)) count++;
     }
     return count;
 }

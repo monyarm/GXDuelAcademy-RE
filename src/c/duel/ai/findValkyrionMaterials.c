@@ -7,7 +7,7 @@
 
 extern const u16 card_number_to_id[];
 
-u16 CanTributeCard(u32 location, u32 kind, u32 except);
+u16 CanTributeCard(u32 location, u32 tribute_for, u32 source);
 s32 CountEmptyFieldSlots(u32 player);
 
 static inline s32 HasRoom(u32 player) {
@@ -36,7 +36,7 @@ u32 FindValkyrionMaterials(u16 location, struct AiSummon *summon) {
     for (i = 0; i < 5; i++) {
         u32 at = DUEL_FIELD->select.field[1][i];
         if (at == LOCATION_NONE || IS_TOKEN_SLOT_U32(LOCATION_SLOT(at))) continue;
-        if (!CanTributeCard(at, 2, (u8)location)) continue;
+        if (!CanTributeCard(at, TRIBUTE_FOR_SPECIAL_SUMMON, (u8)location)) continue;
         switch (card_number_to_id[LOCATION_U8_CARD(at).card]) {
             case CARD_ALPHA_THE_MAGNET_WARRIOR:
                 if (!(found & 1)) {

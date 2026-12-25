@@ -5,7 +5,7 @@
 #include "structs/DuelField.h"
 
 extern const u16 card_number_to_id[];
-u16 CanTributeCard(u32 location, u32 kind, u32 except);
+u16 CanTributeCard(u32 location, u32 tribute_for, u32 source);
 
 /* for ordinal 4380, probably Gate Guardian; 1 if all are there */
 u32 FindGateGuardianMaterials(u16 location, struct AiSummon *summon) {
@@ -17,7 +17,7 @@ u32 FindGateGuardianMaterials(u16 location, struct AiSummon *summon) {
         u32 at = DUEL_FIELD->select.field[1][i];
 
         if (at == LOCATION_NONE || IS_TOKEN_SLOT_U32(LOCATION_SLOT(at))) continue;
-        if (!CanTributeCard(at, 2, (u8)location)) continue;
+        if (!CanTributeCard(at, TRIBUTE_FOR_SPECIAL_SUMMON, (u8)location)) continue;
         switch (card_number_to_id[LOCATION_CARD(at).card]) {
             AI_MATERIAL_CASE(CARD_ORD_4377, 0, at, ZONE_GRAVEYARD)
             AI_MATERIAL_CASE(CARD_ORD_4378, 1, at, ZONE_GRAVEYARD)

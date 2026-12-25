@@ -3,6 +3,7 @@
 #include "game/card.h"
 #include "game/effect_list.h"
 #include "structs/EffectContext.h"
+#include "tokens.h"
 
 s32 EffectScapegoat(struct CardEffectArgs *args, u32 target) {
     if (!args->negated) {
@@ -12,7 +13,8 @@ s32 EffectScapegoat(struct CardEffectArgs *args, u32 target) {
                 EffectContext.handler_counter = 4;
                 EffectContext.handler_step--;
             case EFFECT_HANDLER_STEP_127:
-                if (EffectContext.handler_counter && SummonTokenInPosition(args->player, args->player, 3, 1))
+                if (EffectContext.handler_counter &&
+                    SummonTokenInPosition(args->player, args->player, TOKEN_SHEEP, 1))
                     goto next;
                 return EFFECT_HANDLER_STEP_10;
             case EFFECT_HANDLER_STEP_126:

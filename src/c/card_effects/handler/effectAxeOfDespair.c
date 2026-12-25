@@ -18,7 +18,8 @@ s32 EffectAxeOfDespair(struct CardEffectArgs *args, u32 target) {
     switch (EffectContext.handler_step) {
         case 128:
             if (args->player == 1) return 0;
-            if (CountOtherTributableMonsters(args->player, 255, 3, args->location) == 0) return 100;
+            if (CountOtherTributableMonsters(args->player, 255, TRIBUTE_FOR_EFFECT, args->location) == 0)
+                return 100;
             ReplaceStringInTemplate2(
                 text, str_5_s_7_has_been_sent_to_the_graveyard_wil_2,
                 IS_JAPANESE_ROM() && SAVE_JAPANESE_NAMES

@@ -6,8 +6,8 @@ void DrawObjFrame(void);
 void InitTutorialTextScreen(void);
 
 void StartTutorial(u16 duelist, const char *text) {
-    Tutorial.portrait = (Tutorial.portrait & 0xF7F) | 0x80;
-    Tutorial.portrait = (Tutorial.portrait & 0xF80) | (duelist & 0x7F);
+    SET_TUTORIAL_PORTRAIT_LOADED();
+    SET_TUTORIAL_PORTRAIT(duelist);
     LoadDuelistPortraitObj(duelist, 0);
     DrawObjFrame();
     InitTutorialTextScreen();

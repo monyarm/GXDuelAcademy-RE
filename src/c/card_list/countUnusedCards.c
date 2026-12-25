@@ -4,7 +4,7 @@
 #include "structs/CardStats.h"
 #include "structs/SaveData.h"
 
-void F_080AAFC8(u16 *counts);
+void CountCardsInDecks(u16 *counts);
 void FastClearMemory(void *dst, s32 size);
 s32 GetCardStat(u16 card, u16 stat);
 s32 F_080ABBA0(u16 op, u16 a, u16 b);
@@ -16,7 +16,7 @@ u16 CountUnusedCards(u16 *counts, u16 categories, u16 stat, u16 op, u16 value) {
     u16 total = 0;
     s32 card;
 
-    F_080AAFC8(used);
+    CountCardsInDecks(used);
     if (counts) FastClearMemory(counts, (card_total_number + 1) * 2);
     for (card = 1; card <= card_total_number; card++) {
         s32 count = (u8)SaveData.cards[card - 1].count - used[card];

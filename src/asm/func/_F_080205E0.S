@@ -229,11 +229,11 @@ F_080205E0:
     bl	F_08010C78
     cmp	r0, #0
     ble	.L_skip_10
-    bl	F_08011270
+    bl	GetFieldInEffect
     ldr	r1, =CARD_UMI
     cmp	r0, r1
     beq	.L_skip_11
-    bl	F_08011270
+    bl	GetFieldInEffect
     ldr	r1, =CARD_A_LEGENDARY_OCEAN
     cmp	r0, r1
     bne	.L_skip_10
@@ -2472,7 +2472,7 @@ F_080205E0:
     bl	F_08010C78
     cmp	r0, #0
     ble	.L_skip_147
-    bl	F_08011270
+    bl	GetFieldInEffect
     add	r1, r0, #0
     ldr	r0, =CARD_UMI
     cmp	r1, r0
@@ -2499,7 +2499,7 @@ F_080205E0:
     bl	F_08010C78
     cmp	r0, #0
     ble	.L_skip_149
-    bl	F_08011270
+    bl	GetFieldInEffect
     add	r1, r0, #0
     ldr	r0, =CARD_UMI
     cmp	r1, r0

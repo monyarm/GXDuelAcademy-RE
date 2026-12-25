@@ -65,7 +65,7 @@ struct Duelist
     u32 draw_skips:3; /* Draw Phases to skip, counted down by action 45 */
     u32 skip_standby:1;
     u32 skip_battle:1;
-    u8 unk_2AA6_6:1;
+    u8 battle_phase_used:1;   /* this turn: over, or given up for Makiu */
     u8 has_used_spell_trap:1; /* this turn */
     u8 unk_2AA7[1];
     u16 unk_2AA8_0:7;

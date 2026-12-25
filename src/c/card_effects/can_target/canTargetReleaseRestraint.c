@@ -9,5 +9,5 @@ s32 CanTargetReleaseRestraint(struct CardEffectArgs *args, u16 target) {
     if (LOCATION_PLAYER(LOCATION_CARD(target).zone) != args->player || !LOCATION_CARD(target).face_up ||
         card_number_to_id[LOCATION_CARD(target).card] != CARD_GEARFRIED_THE_IRON_KNIGHT)
         return 0;
-    return (u16)CanTributeCard(target, 3, args->location);
+    return (u16)CanTributeCard(target, TRIBUTE_FOR_EFFECT, args->location);
 }

@@ -7,9 +7,10 @@ s32 EffectCut4889(struct CardEffectArgs *args) {
     if (!args->negated) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:
-                if (CountOtherTributableMonsters(OPPONENT(args->player), LOCATION_NONE, 3, args->location))
+                if (CountOtherTributableMonsters(OPPONENT(args->player), LOCATION_NONE, TRIBUTE_FOR_EFFECT,
+                                                 args->location))
                     return 0;
-                RequestTribute(OPPONENT(args->player), LOCATION_NONE, 3, args->location);
+                RequestTribute(OPPONENT(args->player), LOCATION_NONE, TRIBUTE_FOR_EFFECT, args->location);
                 return EFFECT_HANDLER_STEP_127;
             case EFFECT_HANDLER_STEP_127:
                 return EFFECT_HANDLER_STEP_120;

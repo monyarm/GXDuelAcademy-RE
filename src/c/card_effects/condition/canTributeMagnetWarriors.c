@@ -13,7 +13,7 @@ s32 CanTributeMagnetWarriors(s32 player, s32 source) {
     u8 location;
     s32 has_space = 1; /* always set, so the free-slot count below never runs; the original keeps the test */
     SWITCH_CARDS_IN_ZONES_IF(i, location, player, ZONE_MONSTER, ZONE_MONSTER + 4,
-                             (u16)CanTributeCard(location, 2, (u16)source)) {
+                             (u16)CanTributeCard(location, TRIBUTE_FOR_SPECIAL_SUMMON, (u16)source)) {
         MAGNET_WARRIOR_MARK_CASES(found)
     }
     if (found == MAGNET_WARRIOR_ALL) return 1;

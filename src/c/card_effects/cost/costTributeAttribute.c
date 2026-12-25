@@ -33,7 +33,7 @@ s32 CostTributeAttribute(struct CardEffectArgs *args) {
         EffectContext.cost_step++;
     } else if (PickFieldLocation(PICK_MONSTER)) {
         u32 location = DUEL_FIELD->select.picked_location;
-        u16 allowed = CanTributeCard(location, 3, args->location);
+        u16 allowed = CanTributeCard(location, TRIBUTE_FOR_EFFECT, args->location);
         switch (card_number_to_id[LOCATION_CARD(args->location).card]) { SPIRITUAL_ARTS(REQUIRE_ATTRIBUTE) }
         if (allowed) {
             u16 tribute;

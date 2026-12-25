@@ -14,7 +14,7 @@ s32 CostTributeMonster(struct CardEffectArgs *args) {
     switch (EffectContext.cost_step) {
         case 0:
             if (args->player) {
-                RequestTribute(args->player, 255, 3, args->location);
+                RequestTribute(args->player, 255, TRIBUTE_FOR_EFFECT, args->location);
                 EffectContext.cost_step = 10;
                 break;
             }
@@ -32,7 +32,7 @@ s32 CostTributeMonster(struct CardEffectArgs *args) {
         case 1:
             if (!PickFieldLocation(PICK_MONSTER)) break;
             location = DUEL_FIELD->select.picked_location;
-            if ((u16)CanTributeCard(location, 3, args->location)) {
+            if ((u16)CanTributeCard(location, TRIBUTE_FOR_EFFECT, args->location)) {
                 switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
                     case CARD_CANNON_SOLDIER:
                     case CARD_TOON_CANNON_SOLDIER:
@@ -78,7 +78,8 @@ s32 CostTributeMonster(struct CardEffectArgs *args) {
                         }
                         break;
                     case CARD_MAN_THRO_TRO:
-                        if (location != LOCATION_NONE && (u16)CanTributeCard(location, 3, args->location)) {
+                        if (location != LOCATION_NONE &&
+                            (u16)CanTributeCard(location, TRIBUTE_FOR_EFFECT, args->location)) {
                             TributeCard(args->player, location, args->location);
                             return 1;
                         }

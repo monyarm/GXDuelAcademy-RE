@@ -2,6 +2,7 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/EffectContext.h"
+#include "tokens.h"
 
 s32 ConditionCanActivate(struct CardEffectArgs *args, u32 target);
 s32 CountMonsters(s32);
@@ -19,7 +20,7 @@ s32 EffectTrickysMagic4(struct CardEffectArgs *args, u32 target) {
             EffectContext.handler_step--;
         case 127:
             if (EffectContext.handler_counter == 0) return 0;
-            if (!SummonTokenInPosition(args->player, args->player, 13, 1)) return 0;
+            if (!SummonTokenInPosition(args->player, args->player, TOKEN_TRICKY, 1)) return 0;
             EffectContext.handler_counter--;
             return 126;
         case 126:

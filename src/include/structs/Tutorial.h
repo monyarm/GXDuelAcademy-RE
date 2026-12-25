@@ -7,7 +7,7 @@ struct Tutorial
     u8 running:1; /* a text of it is on the screen */
     u16 script:8 __attribute__((packed));
     u32 step:8 __attribute__((packed));
-    u16 portrait:12; /* of who talks: bits 0..6 the slot (duelist_bmp_root), bit 7 set once it is loaded */
+    u16 portrait:12; /* of who talks: TUTORIAL_PORTRAIT and the rest below */
     u8 revealing:1;  /* the page appears line by line (window 0) */
     u8 text_over:1;
     u8 page_over:1;
@@ -27,6 +27,15 @@ struct Tutorial
 };
 
 extern struct Tutorial Tutorial;
+
+/* the parts of `portrait`: the slot (duelist_bmp_root), whether it is loaded, the expression */
+#define TUTORIAL_PORTRAIT               (Tutorial.portrait & 0x7F)
+#define TUTORIAL_PORTRAIT_LOADED        (Tutorial.portrait & 0x80)
+#define TUTORIAL_EXPRESSION             (Tutorial.portrait >> 8)
+#define SET_TUTORIAL_PORTRAIT(slot)     Tutorial.portrait = (Tutorial.portrait & 0xF80) | ((slot) & 0x7F)
+#define SET_TUTORIAL_PORTRAIT_LOADED()  Tutorial.portrait = (Tutorial.portrait & 0xF7F) | 0x80
+#define FORGET_TUTORIAL_PORTRAIT()      Tutorial.portrait = Tutorial.portrait & 0xF7F /* to load it again */
+#define SET_TUTORIAL_EXPRESSION(number) Tutorial.portrait = (Tutorial.portrait & 0xFF) | ((number) & 0xF) << 8
 
 /* where the hand points: the mode, then x and y */
 struct TutorialHandPosition

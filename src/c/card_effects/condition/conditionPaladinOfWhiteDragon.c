@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/duel.h"
 #include "card_ids.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
@@ -13,7 +14,7 @@ s32 ConditionPaladinOfWhiteDragon(struct CardEffectArgs *args, u32 a1) {
             phase = DUEL_FIELD->select.phase;
             if (phase != PHASE_MAIN_1 && phase != PHASE_MAIN_2) return 0;
             if (!ConditionCanActivate(args, a1)) return 0;
-            if (!(u16)CanTributeCard(args->location, 3, args->location)) return 0;
+            if (!(u16)CanTributeCard(args->location, TRIBUTE_FOR_EFFECT, args->location)) return 0;
             if (!CountEffectCandidates(args->player, CARD_PALADIN_OF_WHITE_DRAGON, 0)) return 0;
             return 1;
     }

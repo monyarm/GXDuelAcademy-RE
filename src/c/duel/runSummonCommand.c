@@ -17,7 +17,7 @@ extern const char *const tribute_prompts[];
 void AskYesOrNoQuestion(const char *question);
 void AskQuestion(const char *question);
 s32 PickFieldLocation(u32 mask);
-u16 CanTributeCard(u32 location, u32 a1, u32 except);
+u16 CanTributeCard(u32 location, u32 tribute_for, u32 source);
 s32 CountMonsters(u32 player);
 void CleanupCardActions(void);
 void ProcessCardActions(void);
@@ -172,7 +172,7 @@ void RunSummonCommand(u16 face_up, u16 special) {
             DUEL_FIELD->select.command_step++;
             return;
         case 4: {
-            u32 location, ways;
+            u32 location, tribute_for;
 
             if (SysState.keys_pressed & KEY_B) {
                 DUEL_FIELD->select.summon_cost_cards = 0;
@@ -181,9 +181,9 @@ void RunSummonCommand(u16 face_up, u16 special) {
             }
             if (!PickFieldLocation(PICK_MONSTER)) return;
             location = DUEL_FIELD->select.picked_location;
-            ways = 1;
-            if (special) ways = 2;
-            if (CanTributeCard(location, ways, DuelState.command_location)) {
+            tribute_for = TRIBUTE_FOR_NORMAL_SUMMON;
+            if (special) tribute_for = TRIBUTE_FOR_SPECIAL_SUMMON;
+            if (CanTributeCard(location, tribute_for, DuelState.command_location)) {
                 DUEL_FIELD->select.summon_cost_cards = location;
                 PlaySfx(SOUND_CONFIRM);
                 QueueActionParams(ACTION_REFRESH_SELECTED_CARD, (u16)location, 1);
@@ -201,7 +201,7 @@ void RunSummonCommand(u16 face_up, u16 special) {
             DUEL_FIELD->select.command_step++;
             return;
         case 7: {
-            u32 location, ways;
+            u32 location, tribute_for;
 
             if (SysState.keys_pressed & KEY_B) {
                 DUEL_FIELD->select.summon_cost_cards = 0;
@@ -211,9 +211,9 @@ void RunSummonCommand(u16 face_up, u16 special) {
             if (!PickFieldLocation(PICK_MONSTER)) return;
             location = DUEL_FIELD->select.picked_location;
             if (DUEL_FIELD->select.summon_cost_cards != location) {
-                ways = 1;
-                if (special) ways = 2;
-                if (CanTributeCard(location, ways, DuelState.command_location)) {
+                tribute_for = TRIBUTE_FOR_NORMAL_SUMMON;
+                if (special) tribute_for = TRIBUTE_FOR_SPECIAL_SUMMON;
+                if (CanTributeCard(location, tribute_for, DuelState.command_location)) {
                     PlaySfx(SOUND_CONFIRM);
                     QueueActionParams(ACTION_REFRESH_SELECTED_CARD, location, 1);
                     location <<= 8;
@@ -248,7 +248,7 @@ void RunSummonCommand(u16 face_up, u16 special) {
             DUEL_FIELD->select.command_step++;
             return;
         case 11: {
-            u32 location, ways;
+            u32 location, tribute_for;
 
             if (SysState.keys_pressed & KEY_B) {
                 DUEL_FIELD->select.summon_cost_cards = 0;
@@ -257,9 +257,9 @@ void RunSummonCommand(u16 face_up, u16 special) {
             }
             if (!PickFieldLocation(PICK_MONSTER)) return;
             location = DUEL_FIELD->select.picked_location;
-            ways = 1;
-            if (special) ways = 2;
-            if (CanTributeCard(location, ways, DuelState.command_location)) {
+            tribute_for = TRIBUTE_FOR_NORMAL_SUMMON;
+            if (special) tribute_for = TRIBUTE_FOR_SPECIAL_SUMMON;
+            if (CanTributeCard(location, tribute_for, DuelState.command_location)) {
                 PlaySfx(SOUND_CONFIRM);
                 QueueActionParams(ACTION_REFRESH_SELECTED_CARD, location, 1);
                 DUEL_FIELD->select.summon_cost_cards = location | 0xFF00;

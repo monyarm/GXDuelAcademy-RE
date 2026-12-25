@@ -11,7 +11,7 @@ void ReplaceStringInTemplate2(char *dst, const char *template, const char *text)
 const char *GetCardNameFromOrdId(u16 card);
 void AskQuestion(const char *text);
 s32 PickFieldLocation(u32 mask);
-u16 CanTributeCard(u32 location, u32 a1, u32 a2);
+u16 CanTributeCard(u32 location, u32 tribute_for, u32 source);
 void TributeCard(u32 player, u32 location, u32 source);
 
 /* asks the player to Tribute a monster by name for a Special Summon from the hand; 1 once it is Tributed */
@@ -32,7 +32,7 @@ void TributeCard(u32 player, u32 location, u32 source);
                                                                                                     \
                     if (location != LOCATION_NONE && !IS_TOKEN_SLOT_U32(LOCATION_SLOT(location)) && \
                         card_number_to_id[LOCATION_CARD(location).card] == offered &&               \
-                        CanTributeCard(location, 1, LOCATION_NONE)) {                               \
+                        CanTributeCard(location, TRIBUTE_FOR_NORMAL_SUMMON, LOCATION_NONE)) {       \
                         TributeCard(LOCATION_PLAYER(LOCATION_CARD(location).zone), location,        \
                                     DuelState.command_location);                                    \
                         return 1;                                                                   \

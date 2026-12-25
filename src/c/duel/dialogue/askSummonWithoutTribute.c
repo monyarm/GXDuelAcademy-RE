@@ -8,7 +8,7 @@
 #include "game/duel.h"
 
 s32 CountEmptyFieldSlots(u32 player);
-s32 CountOtherTributableMonsters(u32 player, u32 location, u32 states, u16 exclude);
+s32 CountOtherTributableMonsters(u32 player, u32 except, u32 tribute_for, u16 source);
 void AskYesOrNoQuestion(const char *text);
 
 #define WITHOUT_TRIBUTE 1
@@ -31,7 +31,8 @@ s32 AskSummonWithoutTribute(s32 player) {
         if ((LOCATION_CARD(DuelState.command_location).zone & 127) == ZONE_HAND &&
             Duelist[player].hand_count == 1 && CountEmptyFieldSlots(player) > 0)
             ways = WITHOUT_TRIBUTE;
-        if (CountOtherTributableMonsters(player, 255, 1, 255) > 1) ways |= TWO_TRIBUTES;
+        if (CountOtherTributableMonsters(player, 255, TRIBUTE_FOR_NORMAL_SUMMON, 255) > 1)
+            ways |= TWO_TRIBUTES;
         switch (ways) {
             default:
                 AskYesOrNoQuestion(str_you_can_summon_this_card_without_a_tribu);

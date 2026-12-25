@@ -3,7 +3,7 @@
 #include "structs/SaveData.h"
 
 void AddToCardGroups(struct CardListHalf *half, u16 card, u32 row);
-void F_080AAFC8(u16 *used);
+void CountCardsInDecks(u16 *used);
 extern u16 card_total_number;
 
 /* fills a list with the copies in the trunk that no deck uses */
@@ -13,7 +13,7 @@ void LoadUnusedTrunkIntoList(u16 list) {
     u16 row = 0;
     s32 card;
 
-    F_080AAFC8(used);
+    CountCardsInDecks(used);
     for (card = 1; card <= card_total_number; card++) {
         s32 count = (u8)SaveData.cards[card - 1].count - used[card];
         struct CardListEntry *entry = &half->entries[row];

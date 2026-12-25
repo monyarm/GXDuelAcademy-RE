@@ -20,7 +20,7 @@ s32 CostCathedralOfNobles(struct CardEffectArgs *args) {
         u32 location = DUEL_FIELD->select.picked_location;
         if (location != LOCATION_NONE &&
             card_number_to_id[LOCATION_U8_CARD(location).card] == CARD_MYSTICAL_BEAST_SERKET &&
-            (u16)CanTributeCard(location, 3, args->location)) {
+            (u16)CanTributeCard(location, TRIBUTE_FOR_EFFECT, args->location)) {
             CleanupCardActions();
             SendCardToGraveyard(location,
                                 CARD_MOVE_BY(args->player) | CARD_MOVE_TRIBUTED | CARD_DESTINATION_GRAVEYARD,

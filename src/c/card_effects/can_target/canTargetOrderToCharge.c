@@ -14,5 +14,5 @@ s32 CanTargetOrderToCharge(struct CardEffectArgs *args, u16 target) {
     if (!LOCATION_CARD(target).face_up) return 0;
     if (!CARD_STATS_IS_MONSTER(card_stats[LOCATION_CARD(target).card])) return 0;
     if (CARD_STATS_CATEGORY(card_stats[LOCATION_CARD(target).card]) != CATEGORY_NORMAL) return 0;
-    return (u16)CanTributeCard(target, 3, args->location);
+    return (u16)CanTributeCard(target, TRIBUTE_FOR_EFFECT, args->location);
 }

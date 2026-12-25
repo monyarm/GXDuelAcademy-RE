@@ -8,7 +8,7 @@
 
 s32 CountEmptyFieldSlots(u32 player);
 s32 CountMonsters(u32 player);
-s32 CountOtherTributableMonsters(u32 player, u32 location, u32 a2, u32 a3);
+s32 CountOtherTributableMonsters(u32 player, u32 except, u32 tribute_for, u32 source);
 s32 GetToonClass(u32 card);
 u16 CanPlayerNormalSummon(u32 player);
 u16 HasAllThreeCutCards(u32 player);
@@ -55,13 +55,13 @@ u32 GetNormalSummonWays(u32 player, s32 location) {
             break;
         case 5:
         case 6:
-            if (CountOtherTributableMonsters(player, LOCATION_NONE, 1, 255) > 0) {
+            if (CountOtherTributableMonsters(player, LOCATION_NONE, TRIBUTE_FOR_NORMAL_SUMMON, 255) > 0) {
                 if (!CanPlayerNormalSummon(player)) return NORMAL_SUMMON_ALLOWED;
                 return NORMAL_SUMMON_ALLOWED | NORMAL_SUMMON_WITH_TRIBUTE;
             }
             break;
         default:
-            if (CountOtherTributableMonsters(player, LOCATION_NONE, 1, 255) > 1) {
+            if (CountOtherTributableMonsters(player, LOCATION_NONE, TRIBUTE_FOR_NORMAL_SUMMON, 255) > 1) {
                 if (!CanPlayerNormalSummon(player)) return NORMAL_SUMMON_ALLOWED;
                 return NORMAL_SUMMON_ALLOWED | NORMAL_SUMMON_WITH_TRIBUTE;
             }

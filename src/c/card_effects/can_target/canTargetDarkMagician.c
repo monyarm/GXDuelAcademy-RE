@@ -14,7 +14,7 @@ s32 CanTargetDarkMagician(struct CardEffectArgs *args, u16 target) {
     switch (card_number_to_id[LOCATION_CARD(target).card]) {
         case CARD_DARK_MAGICIAN:
         case CARD_ORD_5165:
-            return (u16)CanTributeCard(target, 3, args->location);
+            return (u16)CanTributeCard(target, TRIBUTE_FOR_EFFECT, args->location);
     }
     return 0;
 }

@@ -3,7 +3,7 @@
 
 void SetTargetSelectRequest(u32, u32, u16, u16);
 
-/* the player tributes a monster in one of the states, but not the one at the location `except` */
-void RequestTribute(u32 player, u8 except, u8 states, u32 source) {
-    SetTargetSelectRequest(player, REQUEST_TRIBUTE, except | (states << 8), source);
+/* the player Tributes a monster, but not the one at `except`, for the card at `source` */
+void RequestTribute(u32 player, u8 except, u8 tribute_for, u32 source) {
+    SetTargetSelectRequest(player, REQUEST_TRIBUTE, except | (tribute_for << 8), source);
 }

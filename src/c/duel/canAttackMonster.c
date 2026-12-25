@@ -6,7 +6,7 @@
 
 s32 GetToonClass(u16 card);
 u16 HasFaceUpToonMonster(u32 player);
-s32 F_08011270(void);
+s32 GetFieldInEffect(void);
 s32 CountFaceUpMonsters(s32 player, u16 card, s32 exclude);
 
 /* 1 when a monster may attack another as far as cards that forbid it go: Toon monsters attack Toon monsters first,
@@ -23,7 +23,7 @@ s32 CanAttackMonster(u16 attacker, u16 target) {
     }
     switch (card_number_to_id[card]) {
         case CARD_ORD_5069: {
-            s32 field = F_08011270();
+            s32 field = GetFieldInEffect();
 
             if (field == CARD_UMI || field == CARD_A_LEGENDARY_OCEAN) return 0;
         } break;

@@ -52,7 +52,7 @@ void ActionBeginTurn(void) {
         RESET_PILE_FLAGS(player, removed)
         RESET_PILE_FLAGS(player, hand)
         RESET_PILE_FLAGS(player, deck)
-        Duelist[player].unk_2AA6_6 = 0;
+        Duelist[player].battle_phase_used = 0;
         Duelist[player].has_used_spell_trap = 0;
         Duelist[player].normal_summon_used = 0;
         Duelist[player].has_normal_summoned = 0;

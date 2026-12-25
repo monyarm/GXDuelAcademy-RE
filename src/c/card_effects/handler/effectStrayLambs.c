@@ -3,6 +3,7 @@
 #include "game/card.h"
 #include "game/effect_list.h"
 #include "structs/EffectContext.h"
+#include "tokens.h"
 
 s32 EffectStrayLambs(struct CardEffectArgs *args, u32 target) {
     if (!args->negated) {
@@ -13,7 +14,7 @@ s32 EffectStrayLambs(struct CardEffectArgs *args, u32 target) {
                 EffectContext.handler_step--;
             case EFFECT_HANDLER_STEP_127:
                 if (EffectContext.handler_counter == 0) return 0;
-                if (SummonTokenInPosition(args->player, args->player, 12, 1)) goto next;
+                if (SummonTokenInPosition(args->player, args->player, TOKEN_LAMB, 1)) goto next;
                 return 0;
             case EFFECT_HANDLER_STEP_126:
                 if (EffectContext.handler_counter) return EFFECT_HANDLER_STEP_127;

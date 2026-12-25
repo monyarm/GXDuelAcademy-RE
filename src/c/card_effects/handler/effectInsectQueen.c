@@ -4,6 +4,7 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/EffectContext.h"
+#include "tokens.h"
 
 s32 EffectInsectQueen(struct CardEffectArgs *args) {
     s32 action;
@@ -15,7 +16,7 @@ s32 EffectInsectQueen(struct CardEffectArgs *args) {
                 action = 60;
             }
             QueueActionParams(action, args->location, 14);
-            SummonTokenInPosition(args->player, args->player, 1, 0);
+            SummonTokenInPosition(args->player, args->player, TOKEN_INSECT_MONSTER, 0);
             return 100;
         }
     }
