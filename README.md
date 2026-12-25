@@ -87,8 +87,7 @@ travels in a private `gXPh` PNG chunk, written only when some palette entry has 
 
 Preview helpers (not build inputs): `python3 tools/preview_sprites.py` renders every sprite
 animation's frames to `tmp/review/sprites/` and animated PNGs of every animation to
-`tmp/review/animations/`, and `python3 tools/review_gfx.py` builds the
-graphics review gallery for still-raw data in `tmp/review/index.html`.
+`tmp/review/animations/`.
 
 ## Sources
 

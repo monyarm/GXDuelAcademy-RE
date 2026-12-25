@@ -105,7 +105,6 @@ For each function: map to the card text/data, trace behavior, propose naming/str
 
 - `python3 tools/coverage.py` reports decoded ROM coverage and name coverage; use it before/after naming passes.
 - `python3 tools/name_literals.py` rewrites raw address literals; review naming changes through the batch workflow.
-- `python3 tools/gen_split_functions_plan.py` lists referenced raw functions still needing split sources.
 - `python3 tools/rom_inventory.py` / `RE/research/ram_map.md` help for RAM blocks and relative findings.
 - One heavy job at a time; cap make at `-j4`; do not use `pgrep` polling loops.
 - Use the repo's existing `tools/gxda/` modules and JSON registries; no new hardcoded counts or entity names.

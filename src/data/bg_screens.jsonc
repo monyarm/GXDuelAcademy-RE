@@ -2,7 +2,7 @@
 // its screen maps.  Offsets are file offsets; "first_tile" = map tile number
 // of block tile 0 (VRAM tile of the block minus the map copy's tile offset);
 // banks are BG palette banks.  Maps and tile offsets come from the loading
-// code (CopyScreenMap calls); see tools/find_loads.py.
+// code (CopyScreenMap calls).
 // "run": the stretch of ROM the entry's objects sit in (tmp/generated/ld/<tool>/<run>.ld,
 // INCLUDEd by src/ld; per part {"tiles": .., "palettes": ..} when they lie apart);
 // an entry without one is new data, linked after the original data (gxda.ldruns).
