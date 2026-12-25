@@ -1142,6 +1142,57 @@ class PackConditionTest(unittest.TestCase):
                          f'(SaveData.puzzles[1].won && SaveData.puzzles[2].won) || {flag("A")}')
 
 
+class StructEquatesTest(unittest.TestCase):
+    def test_missing_equates(self):
+        import check_struct_equates as cse
+        sources = {
+            'src/asm/a.S': 'ldr r0, =Duelist_life_points\n'
+                           'ldr r1, [r0, #Duelist_missing]\n',
+        }
+        self.assertEqual(
+            cse.missing_equates(sources, {'Duelist'},
+                                {'Duelist_life_points'}),
+            [('src/asm/a.S', 2, 'Duelist_missing')])
+
+    def test_comments_and_strings_are_ignored(self):
+        import check_struct_equates as cse
+        text = ('ldr r0, =Duelist_a @ Duelist_b\n'
+                '/* Duelist_c\n   Duelist_d */\n'
+                '.asciz "Duelist_e"\n'
+                'ldr r1, =Duelist_f // Duelist_g\n')
+        self.assertEqual(
+            cse.missing_equates({'x.S': text}, {'Duelist'}, set()),
+            [('x.S', 1, 'Duelist_a'), ('x.S', 5, 'Duelist_f')])
+
+
+class FuncDiffTest(unittest.TestCase):
+    def test_attribute_diffs(self):
+        import funcdiff
+        orig = bytes(range(32))
+        rebuilt = bytearray(orig)
+        rebuilt[12] ^= 0xFF
+        rebuilt[13] ^= 0xFF
+        rebuilt[20] ^= 0xFF
+        symbols = [(0, 'first'), (10, 'second'), (18, 'third')]
+        total, entries, unattributed = funcdiff.attribute_diffs(
+            orig, bytes(rebuilt), symbols)
+        self.assertEqual(total, 3)
+        self.assertEqual(unattributed, 0)
+        self.assertEqual([(e['name'], e['count'], e['offsets'])
+                          for e in entries],
+                         [('second', 2, [12, 13]),
+                          ('third', 1, [20])])
+
+    def test_shift_events(self):
+        import funcdiff
+        symbols = [(0x10, 'F_08000010'), (0x24, 'F_08000020'),
+                   (0x30, 'F_08000030')]
+        events = funcdiff.shift_events(symbols)
+        self.assertEqual([(e[0], e[3], e[5]) for e in events],
+                         [('F_08000020', 4, 'F_08000010'),
+                          ('F_08000030', 0, 'F_08000020')])
+
+
 class RegionFlagTest(unittest.TestCase):
     def test_c_tests_the_value(self):
         """REGION_<R> is 0 or 1 in C, so #ifdef and defined() are always true there."""
