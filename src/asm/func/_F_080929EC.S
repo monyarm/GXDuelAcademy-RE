@@ -1606,7 +1606,7 @@ F_080929EC:
     add	r0, r6, #0
     add	r0, #41
     ldrb	r0, [r0, #0]
-    bl	F_0807F454
+    bl	ScrollViewToRow
     lsl	r0, r0, #24
     lsr	r1, r0, #24
     cmp	r1, #0

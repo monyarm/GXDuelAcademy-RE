@@ -5,7 +5,7 @@
 
 extern const u8 sprites_field_hands_c[];
 u16 PlaceToCursor(u32 place);
-u8 F_0807F454(u8 row);
+u8 ScrollViewToRow(u8 row);
 u32 GetPlacePositionLayout2(u32 cursor);
 void CopyTilesToObjColumns(void *dst, const void *tiles, u16 width, u16 height, u16 stride);
 
@@ -27,7 +27,7 @@ void DrawPointingHandLayout2(u8 kind, u8 player, u8 zone, u8 index, u16 frame) {
             break;
     }
     cursor = PlaceToCursor((player & 1) << 7 | (zone & 127) | index << 8);
-    view = F_0807F454(cursor >> 8);
+    view = ScrollViewToRow(cursor >> 8);
     if (view != 0) FieldView.view = view;
     position = GetPlacePositionLayout2(cursor);
     x = position;

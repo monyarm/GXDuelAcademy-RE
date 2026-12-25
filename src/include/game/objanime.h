@@ -8,6 +8,8 @@ void ObjAnimeInit(struct ObjAnime *obj, const void *layout, u32 tile_palette, u1
 void ObjAnimeSetAnim(struct ObjAnime *obj, u16 anim, u16 loop);
 /* position: y << 16 | x; returns the number of tiles copied to VRAM */
 u16 ObjAnimeDraw(struct ObjAnime *obj, u32 position, u8 flip, u8 priority);
+/* flips: bit 0 left to right, bit 1 upside down */
+void ObjAnimeDrawFlipped(struct ObjAnime *obj, u32 position, u8 flips, u8 priority);
 u16 ObjAnimeUpdate(struct ObjAnime *obj); /* 0 when the animation has ended */
 void ObjAnimeGetPattern(struct ObjAnime *obj, u16 pattern);
 

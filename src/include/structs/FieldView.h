@@ -6,7 +6,7 @@ enum FieldViewPart
     FIELD_VIEW_LOWER = 1,
     FIELD_VIEW_MIDDLE = 2,
     FIELD_VIEW_UPPER = 3,
-};
+} __attribute__((packed));
 
 /* the part of the third field layout on the screen, which scrolls from one to another (ScrollFieldView) */
 struct FieldView
@@ -14,7 +14,7 @@ struct FieldView
     u16 step;
     u16 scroll; /* 0, 48 or 80 */
     u16 frames; /* left */
-    u8 view;    /* enum FieldViewPart */
+    enum FieldViewPart view;
     u8 unk_7;
     u16 left; /* to scroll, negative up */
     u8 moving:1;

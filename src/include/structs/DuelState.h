@@ -94,7 +94,7 @@ struct DuelState
     u32 screen_param;
     u16 screen_card;
     u8 screen_step; /* these two start at 0 in each state */
-    u8 screen_substep;
+    u16 screen_substep:8;
     struct CardPosition screen_from;
     struct CardPosition screen_to;
     u8 unk_18_0:1;

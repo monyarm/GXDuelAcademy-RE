@@ -29,7 +29,7 @@ F_080806B0:
     lsl	r0, r5, #1
     add	r0, r0, r5
     add	r0, #1
-    bl	F_0807F454
+    bl	ScrollViewToRow
     lsl	r0, r0, #24
     lsr	r1, r0, #24
     cmp	r1, #0

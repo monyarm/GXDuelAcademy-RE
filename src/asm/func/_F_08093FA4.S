@@ -234,7 +234,7 @@ F_08093FA4:
     cmp	r0, #4
     bne	.L_skip_16
     ldrb	r0, [r2, #0]
-    bl	F_0807F454
+    bl	ScrollViewToRow
     lsl	r0, r0, #24
     lsr	r1, r0, #24
     cmp	r1, #0
