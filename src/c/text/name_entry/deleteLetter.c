@@ -1,11 +1,5 @@
 #include "global.h"
-#include "audio_ids.h"
-#include "structs/ScreenWork.h"
-
-u16 F_080A8574(u16 place);
-void UpdateNameEntryLetterPlace(void);
-void DrawEnteredName(void);
-void PlaySfx(u32 id);
+#include "game/name_entry.h"
 
 s32 DeleteLetter(void) {
     if (NAME_ENTRY_SCREEN->length == 0) {
@@ -22,17 +16,17 @@ s32 DeleteLetter(void) {
         s32 next = place + 1;
         s32 after;
 
-        switch (F_080A8574(next)) {
-            case 3:
+        switch ((u16)GetLetterPart(next)) {
+            case LETTER_PART_SECOND:
                 *last = 0;
                 name[next] = 0;
                 NAME_ENTRY_SCREEN->length = place;
                 break;
-            case 1:
+            case LETTER_PART_WHOLE:
                 name[next] = 0;
                 NAME_ENTRY_SCREEN->length = next;
                 break;
-            case 2:
+            case LETTER_PART_FIRST:
                 name[next] = 0;
                 NAME_ENTRY_SCREEN->length = next;
                 after = place + 2;

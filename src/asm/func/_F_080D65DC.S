@@ -66,7 +66,7 @@ F_080D65DC:
     bcc	.L_loop
 .L_skip:
     mov	r0, r8
-    bl	F_080DD7C4
+    bl	GetCardFramePalette
     add	r2, r0, #0
     ldr	r0, =PLTT + 0x80
     add	r1, r2, #0

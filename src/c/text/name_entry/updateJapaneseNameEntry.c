@@ -1,12 +1,7 @@
 #include "global.h"
-#include "audio_ids.h"
-#include "game/gfx.h"
-#include "structs/ScreenWork.h"
-#include "structs/SysState.h"
+#include "game/name_entry.h"
 
 void DrawNameEntrySprites(void);
-u16 RunTextBox(u32 close);
-void ShowReturnUnchangedBox(void);
 void DeleteLetter(void);
 u16 RunNameEntryButtons(void);
 u16 RunNameEntryLetters(void);
@@ -23,10 +18,9 @@ u32 UpdateJapaneseNameEntry(void) {
         return 0;
     }
     if (SysState.keys_pressed & KEY_START) {
-        NAME_ENTRY_SCREEN->button = 2;
-        NAME_ENTRY_SCREEN->button_page = NAME_ENTRY_SCREEN->page;
-        NAME_ENTRY_SCREEN->cursor = NAME_CURSOR_BUTTON;
-        ObjAnimeSetAnim(&ScreenWork.objects[1], 3, 0);
+        NAME_ENTRY_SCREEN->button = NAME_BUTTON_END;
+        REMEMBER_NAME_PAGE();
+        SET_NAME_CURSOR(NAME_CURSOR_BUTTON)
         PlaySfx(SOUND_CONFIRM);
     }
     if (SysState.keys_pressed & KEY_B) {

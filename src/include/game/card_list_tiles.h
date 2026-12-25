@@ -21,6 +21,7 @@ enum CardListObjTile
     LIST_TILE_SORT_ICON = 0x2D6,
     LIST_TILE_CARD_NAME_BAR = 0x2D8,
     LIST_TILE_SPELL_COUNTER = 0x2DD,
+    LIST_TILE_CARD_PICTURE = 0x310, /* the first of its two places, the other 4 rows below */
     LIST_TILE_CARD_FRAMES = 0x318,
     LIST_TILE_CURSOR_BAR = 0x360, /* its left end, then the middle */
     LIST_TILE_CURSOR_BAR_RIGHT = 0x364,

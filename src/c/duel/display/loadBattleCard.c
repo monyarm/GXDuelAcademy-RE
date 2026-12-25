@@ -12,7 +12,7 @@
 
 void ShowCardOrTokenPicture(void *map, u32 cell, u8 location, u32 tile, u32 color);
 void LoadPicture4bppAs8bpp(u16 cell, u16 color, u16 tile, const void *scene);
-const void *F_080DD7C4(u16 card);
+const void *GetCardFramePalette(u16 card);
 void DrawTextMaskOnTiles(void *dst, u32 colors);
 void F_08002B14(u8 location);
 void DrawIconOn8bpp(u32 position, u32 canvas, u32 color, const void *tiles, const void *palette);
@@ -39,7 +39,7 @@ void LoadBattleCard(s32 side, u8 location) {
                           scene_card_info_monster_card_frame);
     if (IS_TOKEN_SLOT(LOCATION_SLOT(location)))
         LOAD_PALETTES(BG_PALETTE(right + 1), card_frame_palettes_token, 1);
-    else LoadDataInWordChuncks(BG_PALETTE(right + 1), F_080DD7C4(card), 32);
+    else LoadDataInWordChuncks(BG_PALETTE(right + 1), GetCardFramePalette(card), 32);
 
     InitTextCanvas8bpp(14, 2);
     TextState.ascii = USES_ASCII_FONT();

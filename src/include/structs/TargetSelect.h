@@ -48,7 +48,7 @@ struct TargetSelect
     u8 duel_over:1;
     u8 unk_18_7:1;
     u8 unk_19[3];
-    u16 turn; /* from 1 on */
+    u16 turn; /* the screen shows one more */
     u8 unk_1E_0:1;
     u8 turn_player:1;
     enum Phase phase:3;

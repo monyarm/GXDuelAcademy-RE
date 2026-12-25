@@ -54,7 +54,7 @@ F_08002E18:
     bl	DrawPicture
     ldr	r4, =PLTT + 0xA0
     add	r0, r5, #0
-    bl	F_080DD7C4
+    bl	GetCardFramePalette
     add	r1, r0, #0
     add	r0, r4, #0
     movs	r2, #32
@@ -111,7 +111,7 @@ F_08002E18:
     ldr	r4, =PLTT + 0xA0
     add	r0, r5, #0
 .L_skip_9:
-    bl	F_080DD7C4
+    bl	GetCardFramePalette
     add	r1, r0, #0
     add	r0, r4, #0
     movs	r2, #32
@@ -135,7 +135,7 @@ F_08002E18:
     bl	DrawPicture
     ldr	r4, =PLTT + 0xA0
     add	r0, r5, #0
-    bl	F_080DD7C4
+    bl	GetCardFramePalette
     add	r1, r0, #0
     add	r0, r4, #0
     movs	r2, #32

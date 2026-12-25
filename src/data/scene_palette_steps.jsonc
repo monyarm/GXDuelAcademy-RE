@@ -8,11 +8,10 @@
   "destiny_board_palette_steps": {"at": "0x11D79B4", "count": 24, "per_file": 8,
     "scenes": {"sprites/destiny_board": "all"}},
   // Card frame colors: GetCardFrameScene picks the frame scene (spells/traps vs
-  // monsters), F_080DD7C4 the palette by card type, loaded into the frame's
-  // BG bank (_F_080D65DC bank 4, _F_08002E18, _F_0808F654, _F_08090BF4,
-  // _F_0809CE64); the token palette is loaded directly by _F_0808F654.
+  // monsters), GetCardFramePalette the palette by card type; LoadBattleCard loads the
+  // token palette directly.
   "card_frame_palettes": {"at": "0x10BB778",
-    "names": ["normal", "effect", "fusion", "ritual", "trap", "spell", "token"],
+    "names": ["normal", "effect", "fusion", "ritual", "spell", "trap", "token"],
     "scenes": {"ui/card_info/monster_card_frame": ["normal", "effect", "fusion", "ritual", "token"],
-               "ui/card_info/spell_trap_card_frame": ["trap", "spell"]}}
+               "ui/card_info/spell_trap_card_frame": ["spell", "trap"]}}
 }

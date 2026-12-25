@@ -76,7 +76,7 @@
   "gradient": {"run": "gradient", "dir": "ui/bg", "tiles": "0x15352CC", "tiles_size": "0x2000", "first_tile": 0,
     "maps": [{"at": "0x15372EC", "width": 30, "rows": 20, "bank_offset": 1, "zero_is_blank": false}],
     "palettes": [{"at": "0x15372CC", "colors": 16, "bank": 1}]},
-  // Name entry screen (_F_080AA280): keyboard panels + backdrop per region, picked through
+  // Name entry screen (LoadNameEntryGraphics): keyboard panels + backdrop per region, picked through
   // the map table by the header's region byte (JP: maps 0-1, else 2-3)
   "name_entry": {"run": "name_entry", "dir": "ui/bg", "tiles": "0x144E1EC", "tiles_size": "0x2000", "first_tile": 0,
     "map_table": {"at": "0x145028C"},

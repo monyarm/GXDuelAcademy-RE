@@ -202,7 +202,7 @@ F_0808F654:
 .L_skip_13:
     ldr	r4, =OBJ_PLTT + 0x1C0
     add	r0, r5, #0
-    bl	F_080DD7C4
+    bl	GetCardFramePalette
     add	r1, r0, #0
     add	r0, r4, #0
     movs	r2, #32

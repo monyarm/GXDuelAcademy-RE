@@ -13,7 +13,7 @@ u16 CanChangePosition(u32 location);
 void F_08076660(void);
 s32 F_08079200(u32 player, u32 location);
 s32 CanActivateOutsideChain(u32 player, u32 location);
-s32 F_08061E2C(u32 player);
+s32 CanEnterBattlePhase(u32 player);
 void F_080086EC(u32);
 const char *GetCardName(u32 location);
 void ShowEffectActivationDialogue(u32 character, u32 a1, const char *name, u32 a3);
@@ -110,7 +110,7 @@ u16 RunAiBattlePhase(void) {
         case 2:
             DUEL_FIELD->select.phase_step = 0;
             DUEL_FIELD->select.phase_substep = 0;
-            if (!F_08061E2C(1)) return 1;
+            if (!CanEnterBattlePhase(1)) return 1;
             TriggerCardEffectEvent(0, MAIN_PHASE_END, 0);
             AiState.step++;
             return 0;

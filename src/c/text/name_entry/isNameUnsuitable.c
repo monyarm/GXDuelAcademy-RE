@@ -1,5 +1,5 @@
 #include "global.h"
 
-s32 F_080A84E8(void) {
+s32 IsNameUnsuitable(void) {
     return 0;
 }

@@ -151,9 +151,6 @@ struct SaveDay
     u16 event:15;
 };
 
-/* The save data, at the EWRAM base: AgbMain reads it from SRAM at boot, the game plays in
-   it, WriteSaveData writes it back whole. head_checksum covers +0..+0x3856 (with the
-   signature, IsSaveHeadValid), checksum the whole block before it (IsSaveChecksumValid). */
 /* what the player has done in duels against characters (RunCharacterDuel): SaveData.player.duel_feats */
 enum DuelFeat
 {
@@ -183,6 +180,9 @@ struct SavePlayer
     u8 unk_4CEB_2:6;
 };
 
+/* The save data, at the EWRAM base: AgbMain reads it from SRAM at boot, the game plays in
+   it, WriteSaveData writes it back whole. head_checksum covers +0..+0x3856 (with the
+   signature, IsSaveHeadValid), checksum the whole block before it (IsSaveChecksumValid). */
 struct SaveData
 {
     struct SaveCard cards[CARD_COUNT]; /* by card number - 1 */

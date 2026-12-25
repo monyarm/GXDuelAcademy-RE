@@ -1,6 +1,5 @@
 #include "global.h"
-#include "game/objanime.h"
-#include "structs/ScreenWork.h"
+#include "game/name_entry.h"
 
 /* the name entry's cursor goes to another panel or kind of field, and keeps its place there */
 s32 MoveNameEntryPanel(u16 was_menu, u16 was_wide) {
@@ -20,16 +19,13 @@ s32 MoveNameEntryPanel(u16 was_menu, u16 was_wide) {
         else if (was_wide) column = (u16)(column * 2);
         if (menu) {
             NAME_ENTRY_SCREEN->column = column / 10;
-            NAME_ENTRY_SCREEN->cursor = NAME_CURSOR_WORD;
-            ObjAnimeSetAnim(&ScreenWork.objects[1], 2, 0);
+            SET_NAME_CURSOR(NAME_CURSOR_WORD)
         } else if (wide) {
             NAME_ENTRY_SCREEN->column = column / 2;
-            NAME_ENTRY_SCREEN->cursor = NAME_CURSOR_WIDE_LETTER;
-            ObjAnimeSetAnim(&ScreenWork.objects[1], 1, 0);
+            SET_NAME_CURSOR(NAME_CURSOR_WIDE_LETTER)
         } else {
             NAME_ENTRY_SCREEN->column = column;
-            NAME_ENTRY_SCREEN->cursor = NAME_CURSOR_LETTER;
-            ObjAnimeSetAnim(&ScreenWork.objects[1], 0, 0);
+            SET_NAME_CURSOR(NAME_CURSOR_LETTER)
         }
         return 1;
     }

@@ -59,7 +59,7 @@ Referenced by code but not extracted yet (tile sheet/palette not identified):
 `0x111A7CC` (`_F_08090860`), `0x1124104` (`RunLoseScreen`),
 `0x1144654` (`LoadDuelResults`), `0x11480A8` (`OpenBattlePicture`), `0x114C0A4` (`RunBattlePicture`),
 `0x11E1004` (`ShowFinalCountdownTurn`), `0x11EEB58`/`0x11F2374` (`LoadFinalCountdownWin`), `0x14535DC`
-(`_F_080AA280`), `0x1511CF4` (`LoadCardTradeScreen`), `0x151F6E8`/`0x1521824` (`_F_080C9B68`,
+(`LoadNameEntryGraphics`), `0x1511CF4` (`LoadCardTradeScreen`), `0x151F6E8`/`0x1521824` (`_F_080C9B68`,
 `_F_080EB160`), `0x15233A8` (`_F_080CA71C`), `0x1531504` (`_F_080D4558`), `0x173B8BC`/
 `0x173BA4C` (title screen, `_F_080E88F8`). All 27 parse and rebuild byte-exactly.
 

@@ -80,7 +80,7 @@ struct NameEntryScreen
     u16 button_page:4; /* the page when a button was chosen */
     u8 text_box_shown:1;
     enum NameEntryCursor cursor:4;
-    u8 length:4;
+    u16 length:4;
     u8 unk_3;
     u8 name[8];
     u8 unk_C[8];

@@ -1,23 +1,20 @@
-// flags: -O2 -fvolatile
 #include "global.h"
-#include "structs/ScreenWork.h"
+#include "game/irq.h"
+#include "game/name_entry.h"
+#include "structs/SaveData.h"
 
-extern u8 UnkRam_02004CC8;
-
-s32 CopyEnteredName(s32); /* extern */
-s32 UpdateHeadChecksum(); /* extern */
-extern s32 IrqHandlerTable__s32[] asm("IrqHandlerTable");
-extern u8 ScreenWork__u8[] asm("ScreenWork");
+s32 CopyEnteredName(u8 *name);
+void UpdateHeadChecksum(void);
 
 s32 CloseNameEntry(void) {
-    if (!(1 & ScreenWork__u8[0])) {
-        CopyEnteredName(((u32)&UnkRam_02004CC8));
+    if (!NAME_ENTRY_SCREEN->may_cancel) {
+        CopyEnteredName((u8 *)SaveData.player.name);
         UpdateHeadChecksum();
     }
-    *(s16 *)&REG_IME = 0;
-    REG_IE &= 0xFFFD;
-    IrqHandlerTable__s32[1] = 0;
-    *(s16 *)&REG_IME = 1;
-    *(s16 *)&REG_DISPCNT = 0;
+    REG_IME = 0;
+    REG_IE &= ~IE_HBLANK;
+    IrqHandlerTable[IRQ_HBLANK] = 0;
+    REG_IME = 1;
+    REG_DISPCNT = 0;
     return 1;
 }

@@ -48,6 +48,7 @@ def git_mv(src: str, dst: str):
     if src != dst:
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         subprocess.run(['git', 'mv', src, dst], check=True)
+        os.utime(dst)  # newer than an object an earlier source of that name left
 
 
 def ld_replace(old: str, new: str):

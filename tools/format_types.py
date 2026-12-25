@@ -165,7 +165,7 @@ def emit_ptr_table_ui(t) -> str:
     )
     assert len(slots) == 120, len(slots)
     exprs = [f'(u32){s}' for s in slots]
-    return cdata.CData().label('type_ptr_table_ui').expr_words(exprs, set(slots)).render('format_types.py')
+    return cdata.CData().label('name_entry_words').expr_words(exprs, set(slots)).render('format_types.py')
 
 
 def emit_equates(t) -> str:

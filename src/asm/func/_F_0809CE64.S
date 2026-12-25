@@ -178,7 +178,7 @@ F_0809CE64:
     ldr	r0, =OBJ_PLTT
     add	r4, r4, r0
     ldr	r0, [sp, #0]
-    bl	F_080DD7C4
+    bl	GetCardFramePalette
     add	r1, r0, #0
     add	r0, r4, #0
     movs	r2, #32

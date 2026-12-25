@@ -104,7 +104,7 @@ RunMainAndBattlePhases:
 .L_case_3:
 .ifdef REGION_JP
     movs	r0, #0
-    bl	F_08061E2C
+    bl	CanEnterBattlePhase
     cmp	r0, #0
     beq	.L_jp_3
 .else
