@@ -49,7 +49,7 @@ void DrawTradeSprites(void) {
     }
     if (CardTrade.step <= 2 || !(card = CardTrade.received_card)) card = CardTrade.card;
     if (card) {
-        AddOamEntry(SCREEN_POSITION((s8)CardTrade.slide + 0x201, 49), OBJ_64x64, 0x30E0);
+        AddOamEntry(SCREEN_POSITION((s8)CardTrade.slide + 0x201, 49), OBJ_64x64, OBJ_TILE(0xE0, 0, 3));
         AddOamEntry8bpp(SCREEN_POSITION((s8)CardTrade.slide + 0x1405, 61), OBJ_32x32, 116);
     }
     switch (CardTrade.step) {

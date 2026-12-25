@@ -27,10 +27,10 @@ s32 StartCutIn(u8 character, u8 picture, const char *text) {
             state->show_step = 0;
             state->text_step = 0;
             state->text_wait = 0;
-            REG_WIN0H = 240;
-            REG_WIN0V = 0x4040;
-            REG_WININ = 0x11;
-            REG_WINOUT = 0x3F;
+            REG_WIN0H = WINDOW_RANGE(0, 240);
+            REG_WIN0V = WINDOW_RANGE(64, 64);
+            REG_WININ = WINCNT_BG0 | WINCNT_OBJ;
+            REG_WINOUT = WINCNT_ALL | WINCNT_BLD;
             state->flags |= FIELD_TEXT_SLIDING;
             break;
         case 1:
@@ -39,7 +39,7 @@ s32 StartCutIn(u8 character, u8 picture, const char *text) {
                 character = 0;
                 picture = 0;
             }
-            LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 7 * 32, cutin_palettes_table[character], 256);
+            LoadDataInWordChuncks(OBJ_PALETTE(7), cutin_palettes_table[character], 256);
             CopyTilesToPaletteBank(OBJ_TILE_ADDRESS(0x200), cutin_tiles_table[character][picture], 16, 16, 7);
             ObjAnimeInit(GetFieldObject(0), cutin_layouts_table[character][picture],
                          OBJ_TILE_PALETTE(0x200, 7), 1);
@@ -53,8 +53,8 @@ s32 StartCutIn(u8 character, u8 picture, const char *text) {
                 GetFieldObject(1)->color_256 = 1;
                 ObjAnimeSetAnim(GetFieldObject(1), 3, 1);
             }
-            LoadDataInWordChuncks((u8 *)&PLTT + 10 * 32, fx_cutin_backdrop_pal_blue + Random() % 5 * 32, 32);
-            LoadDataInWordChuncks((u8 *)&VRAM + 0xD800, fx_cutin_backdrop, 0x800);
+            LoadDataInWordChuncks(BG_PALETTE(10), fx_cutin_backdrop_pal_blue + Random() % 5 * 32, 32);
+            LoadDataInWordChuncks(BG_TILE_ADDRESS(3, 0xC0), fx_cutin_backdrop, 0x800);
             break;
         default:
             REG_IME = 0;

@@ -34,7 +34,7 @@ s32 RunCutIn(u8 character, u8 picture) {
             s32 row, column;
 
             REG_DISPCNT |= DISPCNT_WIN0;
-            cells = (u16 *)((u8 *)&VRAM + 0x100);
+            cells = BG_MAP_CELL(0, 0, 4);
             tile = 0xC0;
             for (row = 0; row < 8; row++) {
                 for (column = 0; column < 32; column++) cells[column] = (tile + column % 8) | 10 << 12;
@@ -55,7 +55,7 @@ s32 RunCutIn(u8 character, u8 picture) {
             }
             return 0;
         case 2:
-            FastClearMemory((u8 *)&VRAM + 0x100, 0x200);
+            FastClearMemory(BG_TILE_ADDRESS(0, 8), 0x200);
             REG_IME = 0;
             REG_IE &= ~IE_HBLANK;
             REG_IME = 1;

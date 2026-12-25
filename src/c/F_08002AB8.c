@@ -2,13 +2,13 @@
 #include "game/text.h"
 
 void F_08002AB8(u16 a0) {
-    u16 *map = (u16 *)&VRAM + 0xC20;
+    u16 *map = BG_MAP_CELL(3, 0, 1);
     u16 tile = 0x202;
     s32 row, column;
 
     InitTextCanvas(14, 2);
     F_080026DC(a0);
-    CopyTextToBg((u8 *)&VRAM + 0x8040, 0);
+    CopyTextToBg(BG_TILE_ADDRESS(2, 2), 0);
     for (row = 0; row <= 1; row++) {
         for (column = 0; column <= 13; column++) map[column] = tile++;
         map += 32;

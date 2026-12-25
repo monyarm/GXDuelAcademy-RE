@@ -22,15 +22,15 @@ void DrawPasswordBox(u16 frame, u16 frames) {
     } else {
         rise = frame * 24 / frames;
     }
-    AddOamEntry(502 | (rise + 232) % 256 << 16, OBJ_64x32, OBJ_TILE(0x98, 1, 8));
-    AddFlippedOamEntry(53 | (rise + 232) % 256 << 16, 0x40C0, 0x8498, 0x1000);
+    AddOamEntry(POSITION(502, (rise + 232) % 256), OBJ_64x32, OBJ_TILE(0x98, 1, 8));
+    AddFlippedOamEntry(POSITION(53, (rise + 232) % 256), OBJ_64x32, OBJ_TILE(0x98, 1, 8), 0x1000);
     if (open) {
-        AddFlippedOamEntry(502 | 144 << 16, 0x4080, 0x8498, 0x2000);
-        AddFlippedOamEntry(22 | 144 << 16, 0x4080, 0x849C, 0x2000);
-        AddFlippedOamEntry(53 | 144 << 16, 0x4080, 0x849C, 0x3000);
-        AddFlippedOamEntry(85 | 144 << 16, 0x4080, 0x8498, 0x3000);
+        AddFlippedOamEntry(POSITION(502, 144), OBJ_32x16, OBJ_TILE(0x98, 1, 8), 0x2000);
+        AddFlippedOamEntry(POSITION(22, 144), OBJ_32x16, OBJ_TILE(0x9C, 1, 8), 0x2000);
+        AddFlippedOamEntry(POSITION(53, 144), OBJ_32x16, OBJ_TILE(0x9C, 1, 8), 0x3000);
+        AddFlippedOamEntry(POSITION(85, 144), OBJ_32x16, OBJ_TILE(0x98, 1, 8), 0x3000);
     } else {
-        AddFlippedOamEntry(502 | (152 - rise) << 16, 0x40C0, 0x8498, 0x2000);
-        AddFlippedOamEntry(53 | (152 - rise) << 16, 0x40C0, 0x8498, 0x3000);
+        AddFlippedOamEntry(POSITION(502, 152 - rise), OBJ_64x32, OBJ_TILE(0x98, 1, 8), 0x2000);
+        AddFlippedOamEntry(POSITION(53, 152 - rise), OBJ_64x32, OBJ_TILE(0x98, 1, 8), 0x3000);
     }
 }

@@ -20,7 +20,7 @@ void F_080955A8(s32 a0) {
         type++;
         text = names[type];
     }
-    LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x180, ui_duel_cursor_pal, 32);
+    LoadDataInWordChuncks(OBJ_PALETTE(12), ui_duel_cursor_pal, 32);
     if (PromptState.unk_812 == PromptState.unk_814 + 1) color = 3;
     InitTextCanvas(26, 2);
     TextState.ascii = USES_ASCII_FONT();
@@ -28,5 +28,5 @@ void F_080955A8(s32 a0) {
     SELECT_FONT_GLYPHS();
     DrawText(2, 2, TEXT_OUTLINE | 11, text);
     DrawText(2, 2, color, text);
-    CopyTextToObj((u8 *)&OBJ_VRAM + 0x6800, 0);
+    CopyTextToObj(OBJ_TILE_ADDRESS(0x340), 0);
 }

@@ -7,6 +7,6 @@ void ClearPuzzleTitle(void) {
     void *dst;
 
     dst = (void *)&VRAM[0xC00];
-    REG_DISPCNT &= 0xF7FF;
+    REG_DISPCNT &= (u16)~DISPCNT_BG3;
     FastClearMemory(dst, 0x80);
 }

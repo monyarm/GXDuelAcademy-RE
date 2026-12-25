@@ -6,7 +6,7 @@
 u8 GetCardAtPlace(u16 place) {
     u32 player = LOCATION_PLAYER((u8)place);
     s32 zone = LOCATION_SLOT((u8)place);
-    u32 index = LOCATION_SLOT(place >> 8);
+    u32 index = LOCATION_SLOT(PLACE_INDEX(place));
 
     switch (zone) {
         case ZONE_HAND:

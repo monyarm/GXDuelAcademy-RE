@@ -13,7 +13,7 @@ u32 LeaveTitleScreen(void) {
     F_080E84C0();
     FadeOutMusic();
     if (done == 1) {
-        REG_DISPCNT &= 0xF0FF;
+        REG_DISPCNT &= (u16) ~(DISPCNT_BG0 | DISPCNT_BG1 | DISPCNT_BG2 | DISPCNT_BG3);
         switch (TITLE_SCREEN->choice) {
             case 0:
                 if (TITLE_SCREEN->has_save == 0) SysState.step_1 = 11;

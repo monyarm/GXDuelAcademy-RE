@@ -20,8 +20,7 @@ void LoadLayerFace(u32 index, u32 character, s32 face, u32 set, u8 *buffer) {
     if (set == 1) face += 6;
     if (buffer == NULL) {
         BlendPixelRowsWithOffset(dialog_sprite_tiles_table[character][face],
-                                 (u8 *)&OBJ_VRAM + 0x2400 + layer->first_tile * 32, layer->first_color,
-                                 0x1800);
+                                 OBJ_TILE_ADDRESS(0x120 + layer->first_tile), layer->first_color, 0x1800);
         return;
     }
     CopyPixelsWithColorOffset(dialog_sprite_tiles_table[character][face], buffer + 0x2400, layer->first_color,
@@ -30,7 +29,7 @@ void LoadLayerFace(u32 index, u32 character, s32 face, u32 set, u8 *buffer) {
         if (layers->uploads[i].tiles == NULL) {
             layers->uploads[i].tiles = buffer + 0x2400;
             layers->uploads[i].palette = NULL;
-            layers->uploads[i].tiles_dst = (u8 *)&OBJ_VRAM + 0x2400 + layer->first_tile * 32;
+            layers->uploads[i].tiles_dst = OBJ_TILE_ADDRESS(0x120 + layer->first_tile);
             layers->uploads[i].palette_dst = NULL;
             layers->uploads[i].size = 0x1800;
             return;

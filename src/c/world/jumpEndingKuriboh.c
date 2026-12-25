@@ -26,7 +26,7 @@ s32 JumpEndingKuriboh(void) {
 
             x = time * 14 / 32 + 56;
             y = -(sine_table[EndingScreen.count] * 48 / 256) + 8;
-            ObjAnimeDraw(&EndingScreen.objects[0], x | y << 16, 0, 0);
+            ObjAnimeDraw(&EndingScreen.objects[0], POSITION(x, y), 0, 0);
             ObjAnimeUpdate(&EndingScreen.objects[0]);
             if (EndingScreen.count > 31) {
                 ClearScreenFade();
@@ -42,13 +42,13 @@ s32 JumpEndingKuriboh(void) {
             x = time * 14 / 96 + 70;
             y = -(sine_table[(u8)(EndingScreen.count / 3) + 32] * 48 / 256) + 8;
             FadeOutWith(1, BLDCNT_BLACK | BLDCNT_BG3);
-            ObjAnimeDraw(&EndingScreen.objects[0], x | y << 16, 0, 0);
+            ObjAnimeDraw(&EndingScreen.objects[0], POSITION(x, y), 0, 0);
             ObjAnimeUpdate(&EndingScreen.objects[0]);
             if (EndingScreen.count > 95) {
                 REG_WIN0V = WINDOW_RANGE(57, 105);
                 REG_WIN0H = WINDOW_RANGE(83, 163);
-                REG_WININ = 31;
-                REG_WINOUT = 63;
+                REG_WININ = WINCNT_ALL;
+                REG_WINOUT = WINCNT_ALL | WINCNT_BLD;
                 REG_DISPCNT = DISPCNT_OBJ | DISPCNT_WIN0;
                 ObjAnimeSetAnim(&EndingScreen.objects[0], 3, 0);
                 EndingScreen.count = 0;

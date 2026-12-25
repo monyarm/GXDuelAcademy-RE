@@ -11,8 +11,8 @@ u16 ShowExodiaHand(void) {
     switch (SpecialWinScreen.substep) {
         case 0: {
             /* the picture shown so far, mirrored */
-            u16 *from = (u16 *)((u8 *)&VRAM + 0xF000);
-            u16 *to = (u16 *)((u8 *)&VRAM + 0xE83A);
+            u16 *from = (u16 *)BG_MAP(30);
+            u16 *to = BG_MAP_CELL(29, 29, 0);
             s32 row, column;
 
             for (row = 0; row < 20; row++) {
@@ -21,7 +21,7 @@ u16 ShowExodiaHand(void) {
                 u16 *cell = from;
                 u16 *mirrored = to;
 
-                for (column = 0; column < 30; column++) *mirrored-- = *cell++ ^ 0x400;
+                for (column = 0; column < 30; column++) *mirrored-- = *cell++ ^ SCREEN_HFLIP;
                 from = next_from;
                 to = next_to;
             }
@@ -42,16 +42,16 @@ u16 ShowExodiaHand(void) {
             return 0;
         case 3: {
             /* the hand is mirrored for the other side */
-            u16 *left = (u16 *)((u8 *)&VRAM + 0xE000);
-            u16 *right = (u16 *)((u8 *)&VRAM + 0xE03A);
+            u16 *left = (u16 *)BG_MAP(28);
+            u16 *right = BG_MAP_CELL(28, 29, 0);
             s32 row, column;
 
             for (row = 0; row < 20; row++) {
                 for (column = 0; column < 15; column++) {
                     u16 cell = right[-column];
 
-                    right[-column] = left[column] ^ 0x400;
-                    left[column] = cell ^ 0x400;
+                    right[-column] = left[column] ^ SCREEN_HFLIP;
+                    left[column] = cell ^ SCREEN_HFLIP;
                 }
                 left += 32;
                 right = left + 29;

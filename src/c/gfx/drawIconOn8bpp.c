@@ -9,11 +9,11 @@ void DrawIconOn8bpp(u32 position, void *canvas, u16 palette, const u8 *tiles, co
     u32 x = (u16)position, y = position >> 16;
 
     LoadPaletteAt(palette, colors);
-    DrawTile4bppOn8bpp(x | y << 16, palette, tiles, canvas);
+    DrawTile4bppOn8bpp(POSITION(x, y), palette, tiles, canvas);
     tiles += 32;
-    DrawTile4bppOn8bpp((x + 8) | y << 16, palette, tiles, canvas);
+    DrawTile4bppOn8bpp(POSITION(x + 8, y), palette, tiles, canvas);
     tiles += 32;
-    DrawTile4bppOn8bpp(x | (y + 8) << 16, palette, tiles, canvas);
+    DrawTile4bppOn8bpp(POSITION(x, y + 8), palette, tiles, canvas);
     tiles += 32;
-    DrawTile4bppOn8bpp((x + 8) | (y + 8) << 16, palette, tiles, canvas);
+    DrawTile4bppOn8bpp(POSITION(x + 8, y + 8), palette, tiles, canvas);
 }

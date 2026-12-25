@@ -14,11 +14,11 @@ void CreateChoiceFrame(void) {
     struct ExamScreen *screen = SysState.exam_screen;
     u32 i;
 
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x2A80, exam_ui_tiles_table[3], 4, 1);
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x2B00, exam_ui_tiles_table[4], 4, 1);
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x3C0, exam_ui_tiles_table[5], 1, 4);
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x3E0, exam_ui_tiles_table[6], 1, 4);
-    CopyData((u8 *)&OBJ_PLTT + 0x20, exam_ui_palettes_table[3], 32);
+    LoadTiles2D(OBJ_TILE_ADDRESS(0x154), exam_ui_tiles_table[3], 4, 1);
+    LoadTiles2D(OBJ_TILE_ADDRESS(0x158), exam_ui_tiles_table[4], 4, 1);
+    LoadTiles2D(OBJ_TILE_ADDRESS(0x1E), exam_ui_tiles_table[5], 1, 4);
+    LoadTiles2D(OBJ_TILE_ADDRESS(0x1F), exam_ui_tiles_table[6], 1, 4);
+    CopyData(OBJ_PALETTE(1), exam_ui_palettes_table[3], 32);
     screen->frame_x = GetExamChoiceX(screen->choice);
     screen->frame_y = 90;
     screen->arrows[0] = AllocateSprite(screen->frame_x, 90, 30);

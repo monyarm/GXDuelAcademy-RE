@@ -7,6 +7,6 @@ void F_080A9750(void) {
         u32 x = ScreenWork.unk_2_4 * 8;
 
         x += 88;
-        ObjAnimeDraw(&ScreenWork.objects[0], x | 12 << 16, 0, 2);
+        ObjAnimeDraw(&ScreenWork.objects[0], POSITION(x, 12), 0, 2);
     }
 }

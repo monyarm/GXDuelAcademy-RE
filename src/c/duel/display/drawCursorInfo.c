@@ -12,8 +12,8 @@ void DrawCursorPileInfo(u32 player, u32 zone);
 
 void DrawCursorInfo(void) {
     u16 place = GetCursorPlace();
-    u8 zone = place & 127;
-    u32 player = (u8)(place & 128) >> 7;
+    u8 zone = PLACE_ZONE(place);
+    u32 player = PLACE_PLAYER(place);
     u8 location = GetCardAtPlace(place);
 
     if (DuelFieldState.info_kept) DuelFieldState.flags |= FIELD_INFO_LOADED;

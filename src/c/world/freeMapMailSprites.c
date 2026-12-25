@@ -6,6 +6,6 @@ void FreeMapMailSprites(void) {
 
     FreeSprite(MapBand.icon);
     for (i = 0; i < MapBand.text_count; i++) FreeSprite(MapBand.text[i]);
-    REG_WINOUT = 0x3F1F;
+    REG_WINOUT = WINCNT_BUILD(WINCNT_ALL, WINCNT_ALL | WINCNT_BLD);
     MapBand.frames_left = 30;
 }

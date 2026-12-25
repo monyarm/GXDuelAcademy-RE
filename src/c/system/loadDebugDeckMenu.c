@@ -25,21 +25,21 @@ s32 LoadDebugDeckMenu(void) {
     LoadDebugFont();
     REG_DISPCNT = 0;
     SysState.unk_174 = 0;
-    REG_BG0CNT = 7;
+    REG_BG0CNT = BGCNT_PRIO(3) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(0);
     TextState.ascii = 0;
     TextState.large = 0;
     SELECT_FONT_GLYPHS();
     tile = 2;
     for (i = 0; i < 0x400; i++) map[i] = tile++;
-    FastClearMemory((u8 *)&VRAM + 0x4040, 0x5000);
+    FastClearMemory(BG_TILE_ADDRESS(1, 2), 0x5000);
     for (i = 0; i <= 3u; i++) {
         u16 x = 9, x2 = 8;
 
         DrawStringOnMap(2, x | (u8)(i * 16 + 4) << 8, 15, deck_screen_records[i].name);
         DrawStringOnMap(2, x2 | (u8)(i * 16 + 3) << 8, 7, deck_screen_records[i].name);
     }
-    LoadDataInWordChuncks((u8 *)&OBJ_VRAM + 0x5980, ui_deck_stat_glyphs, 320);
-    LoadDataInWordChuncks((u16 *)&OBJ_PLTT + 48, ui_deck_stat_glyphs_pal, 32);
+    LoadDataInWordChuncks(OBJ_TILE_ADDRESS(0x2CC), ui_deck_stat_glyphs, 320);
+    LoadDataInWordChuncks(OBJ_PALETTE(3), ui_deck_stat_glyphs_pal, 32);
     REG_DISPCNT = DISPCNT_BG0 | DISPCNT_OBJ;
     return 1;
 }

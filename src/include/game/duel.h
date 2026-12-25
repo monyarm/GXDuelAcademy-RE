@@ -28,6 +28,17 @@ static inline u16 OtherPlayer(u16 player) {
 #define LOCATION_U8_PLAYER(location) ((location) >> 7)
 #define LOCATION_U8_CARD(location)   (Duelist[LOCATION_U8_PLAYER(location)].cards[LOCATION_SLOT(location)])
 
+/* a place on the duel field: enum Zone in the low bits, the player in bit 7, the slot or the place in the pile above */
+#define FIELD_PLACE(player, zone, index) ((index) << 8 | (player) << 7 | (zone))
+/* the same put together from the player on: the compiler keeps the order */
+#define PLACE(player, zone, index) ((player) << 7 | (zone) | (index) << 8)
+#define PLACE_PLAYER(place)        ((u8)((place) & LOCATION_PLAYER_BIT) >> 7)
+#define PLACE_ZONE(place)          ((place) & 0x7F)
+#define PLACE_INDEX(place)         ((place) >> 8)
+/* what PlaceToCursor returns */
+#define CURSOR_ROW(cursor)    ((cursor) >> 8)
+#define CURSOR_COLUMN(cursor) ((u8)(cursor))
+
 /* Searches for given cards: a loop header, followed by the body of a switch on each card's id,
    SWITCH_CARDS_IN_PILE(i, player, hand) { case CARD_X: return 1; }
    pile is hand, deck, graveyard, ...; <KEY>_MARK_CASES(found) of card_predicates/<key>_cases.inc finds sets of cards */

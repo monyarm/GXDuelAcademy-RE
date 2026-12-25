@@ -24,17 +24,17 @@ void LoadDestinyBoardWin(void) {
     FadeScreenToBlack();
     REG_DISPCNT = 0;
     SysState.unk_174 = on;
-    REG_BG0CNT = 5;
-    REG_BG1CNT = 0x106;
+    REG_BG0CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(0);
+    REG_BG1CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(1);
     tile = DrawPicture(0, 16, 1, scene_destiny_board) + 1;
     DrawPicture(0x400, 32, tile, scene_explosion);
     /* a mistake of the original: this is the color at that place, not its address */
-    LoadDataInWordChuncks((void *)*(u16 *)((u8 *)&PLTT + 0x40), destiny_board_palette_steps, 256);
-    LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x140, sprites_destiny_board_letters_pal, 32);
+    LoadDataInWordChuncks((void *)*(u16 *)BG_PALETTE(2), destiny_board_palette_steps, 256);
+    LoadDataInWordChuncks(OBJ_PALETTE(10), sprites_destiny_board_letters_pal, 32);
     LoadTiles2D(&OBJ_VRAM, sprites_destiny_board_letters, 16, 16);
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x200, sprites_destiny_board_letters_part2, 16, 16);
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, sprites_destiny_board_effects, 16, 16);
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x4200, sprites_destiny_board_effects_part2, 16, 16);
+    LoadTiles2D(OBJ_TILE_ADDRESS(0x10), sprites_destiny_board_letters_part2, 16, 16);
+    LoadTiles2D(OBJ_TILE_ADDRESS(0x200), sprites_destiny_board_effects, 16, 16);
+    LoadTiles2D(OBJ_TILE_ADDRESS(0x210), sprites_destiny_board_effects_part2, 16, 16);
     for (i = 0; i <= 4; i++) {
         ObjAnimeInit(GetWinLetter(i), sprites_destiny_board_letters_layout, OBJ_TILE_PALETTE(0, 10), 1);
         GetWinLetter(i)->tiles_2d = 1;

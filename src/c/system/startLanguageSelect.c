@@ -35,7 +35,7 @@ u32 StartLanguageSelect(void) {
             SysState.step_3++;
             break;
         default:
-            REG_DISPCNT |= 256;
+            REG_DISPCNT |= DISPCNT_BG0;
             return FadeIn(SAVE_ANIMATION_SPEED + 1);
     }
     return 0;

@@ -8,7 +8,7 @@
 const char *GetEffectEventName(u32 event);
 
 static inline void *BG_TILE(u32 tile) {
-    return (u8 *)&VRAM + 0x4DE0 + tile * 32;
+    return BG_TILE_ADDRESS(1, 0x6F + tile);
 }
 
 /* the text of a row of the activation settings: an event, grey where the card has no effect for it */

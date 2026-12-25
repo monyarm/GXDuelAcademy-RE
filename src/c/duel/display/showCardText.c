@@ -23,13 +23,13 @@ s32 ShowCardText(u8 location) {
     switch (DuelFieldState.step) {
         case 0:
             DuelFieldState.flags |= FIELD_COVERED;
-            REG_WIN0H = 240;
-            REG_WIN0V = 0x90A0;
-            REG_WIN1H = 0x10E8;
-            REG_WIN1V = 0x1878;
-            REG_WININ = 0x3F3F;
-            REG_WINOUT = 47;
-            REG_BLDCNT = 0x3F40;
+            REG_WIN0H = WINDOW_RANGE(0, 240);
+            REG_WIN0V = WINDOW_RANGE(144, 160);
+            REG_WIN1H = WINDOW_RANGE(16, 232);
+            REG_WIN1V = WINDOW_RANGE(24, 120);
+            REG_WININ = WINCNT_BUILD(WINCNT_ALL | WINCNT_BLD, WINCNT_ALL | WINCNT_BLD);
+            REG_WINOUT = WINCNT_BG0 | WINCNT_BG1 | WINCNT_BG2 | WINCNT_BG3 | WINCNT_BLD;
+            REG_BLDCNT = BLDCNT_STD | BLDCNT_BOT(BLDCNT_ALL | BLDCNT_BACKDROP);
             REG_BLDALPHA = 0;
             REG_BLDY = 0;
             LoadCardTextWindow(location);
@@ -40,9 +40,9 @@ s32 ShowCardText(u8 location) {
             DuelFieldState.step++;
             return 0;
         case 2:
-            REG_BLDALPHA = (u8)(DuelFieldState.frames * 4) | (u8)(16 - DuelFieldState.frames * 4) << 8;
+            REG_BLDALPHA = BLEND_WEIGHTS(DuelFieldState.frames * 4, 16 - DuelFieldState.frames * 4);
             if (++DuelFieldState.frames > 4) {
-                REG_BLDCNT = 206;
+                REG_BLDCNT = BLDCNT_BLACK | BLDCNT_TOP(BLDCNT_BG1 | BLDCNT_BG2 | BLDCNT_BG3);
                 DuelFieldState.frames = 0;
                 DuelFieldState.step++;
             }
@@ -65,14 +65,14 @@ s32 ShowCardText(u8 location) {
         case 5:
             REG_BLDY = 8 - DuelFieldState.frames * 2;
             if (++DuelFieldState.frames > 4) {
-                REG_BLDCNT = 0x3F40;
+                REG_BLDCNT = BLDCNT_STD | BLDCNT_BOT(BLDCNT_ALL | BLDCNT_BACKDROP);
                 DuelFieldState.frames = 0;
                 DuelFieldState.step++;
             }
             DrawCardText(0);
             return 0;
         case 6:
-            REG_BLDALPHA = (u8)(16 - DuelFieldState.frames * 4) | (u8)(DuelFieldState.frames * 4) << 8;
+            REG_BLDALPHA = BLEND_WEIGHTS(16 - DuelFieldState.frames * 4, DuelFieldState.frames * 4);
             if (++DuelFieldState.frames > 4) {
                 DuelFieldState.frames = 0;
                 DuelFieldState.step++;

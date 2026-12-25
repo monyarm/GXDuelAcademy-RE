@@ -28,7 +28,7 @@ extern const u16 *const field_b_piece_ptrs[2];
 #define STAMP_FLIP_Y 0x800
 #define STAMP_FLIP   (STAMP_FLIP_X | STAMP_FLIP_Y)
 
-#define FIELD_MAP        ((u16 *)&VRAM + 0x400)
+#define FIELD_MAP        ((u16 *)BG_MAP(1))
 #define FIELD_FIRST_TILE 208
 
 void FastClearMemory(void *dst, u32 size);

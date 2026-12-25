@@ -20,7 +20,7 @@ void OpenTimedDuelTier(void) {
             if (SlideOutTimedDuelTiers()) {
                 TIMED_DUEL_SELECT->slide = 0;
                 TIMED_DUEL_SELECT->list_substep++;
-                FastClearMemory((u8 *)&VRAM + 0x800, 0x1000);
+                FastClearMemory(BG_MAP(1), 0x1000);
                 DrawTimedDuelTierTitle(y, TIMED_DUEL_SELECT->chosen_tier);
                 DrawTimedDuelTierBar(0, y, TIMED_DUEL_SELECT->chosen_tier);
             } else {

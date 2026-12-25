@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
 #include "structs/DuelState.h"
@@ -15,9 +16,9 @@ s32 RunFieldCommands(u16 timing, struct CardEffectArgs *trigger) {
     } else if (PickFieldPlace()) {
         if (timing != 0) {
             u16 place = DUEL_FIELD->select.picked_place;
-            u32 player = (u8)(place & LOCATION_PLAYER_BIT) >> 7;
-            u16 zone = (u8)LOCATION_SLOT(place);
-            u32 index = place >> 8 & 127;
+            u32 player = PLACE_PLAYER(place);
+            u16 zone = PLACE_ZONE((u8)place);
+            u32 index = LOCATION_SLOT(PLACE_INDEX(place));
 
             switch (zone) {
                 case ZONE_GRAVEYARD:

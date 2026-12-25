@@ -18,16 +18,16 @@ void DrawPointingHandLayout2(u8 kind, u8 player, u8 zone, u8 index, u16 frame) {
 
     switch (kind) {
         case 0:
-            CopyTilesToObjColumns((u8 *)&OBJ_VRAM + 0x11C0, sprites_field_hands_c + 0x1000 + frame * 128, 4,
-                                  4, 16);
+            CopyTilesToObjColumns(OBJ_TILE_ADDRESS(0x8E), sprites_field_hands_c + 0x1000 + frame * 128, 4, 4,
+                                  16);
             break;
         case 1:
-            CopyTilesToObjColumns((u8 *)&OBJ_VRAM + 0x11C0, sprites_field_hands_c + 0x1800 + frame * 128, 4,
-                                  4, 16);
+            CopyTilesToObjColumns(OBJ_TILE_ADDRESS(0x8E), sprites_field_hands_c + 0x1800 + frame * 128, 4, 4,
+                                  16);
             break;
     }
-    cursor = PlaceToCursor((player & 1) << 7 | (zone & 127) | index << 8);
-    view = ScrollViewToRow(cursor >> 8);
+    cursor = PlaceToCursor(PLACE(player & 1, zone & 127, index));
+    view = ScrollViewToRow(CURSOR_ROW(cursor));
     if (view != 0) FieldView.view = view;
     position = GetPlacePositionLayout2(cursor);
     x = position;
@@ -36,5 +36,5 @@ void DrawPointingHandLayout2(u8 kind, u8 player, u8 zone, u8 index, u16 frame) {
         x -= 24;
         y -= 24;
     }
-    if (!(FieldView.moving)) AddOamEntry(x | y << 16, OBJ_32x32, 142);
+    if (!(FieldView.moving)) AddOamEntry(POSITION(x, y), OBJ_32x32, 142);
 }

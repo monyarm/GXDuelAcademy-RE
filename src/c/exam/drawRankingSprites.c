@@ -8,7 +8,7 @@
 void DrawRankingSprites(void) {
     s32 i;
 
-    for (i = 0; i < 6; i++) AddOamEntry(24 + i * 32, 0x4080, 65 + i * 4);
+    for (i = 0; i < 6; i++) AddOamEntry(24 + i * 32, OBJ_32x16, 65 + i * 4);
     switch (StudentRankingScreen.step) {
         case 0:
             switch (StudentRankingScreen.substep) {

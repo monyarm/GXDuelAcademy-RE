@@ -21,7 +21,7 @@ s32 InitMapScreen(void) {
     ResetBgAffine();
     BgResetOffsets();
     FadeScreenToBlack();
-    REG_BG0CNT = 0x1F01;
+    REG_BG0CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(31);
     for (i = 0; i < 8; i++) {
         const u16 *room = island_areas[i].menu;
 

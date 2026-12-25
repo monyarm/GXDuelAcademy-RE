@@ -59,12 +59,14 @@ s32 ShowCardLeaveLayout2(u8 screen) {
     }
     switch (DuelFieldState.step) {
         case 0: {
-            u8 view = ScrollViewToRow(PlaceToCursor(player << 7 | zone | index << 8) >> 8);
+            u8 view = ScrollViewToRow(CURSOR_ROW(PlaceToCursor(PLACE(player, zone, index))));
 
             if (view) FieldView.view = view;
-            LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, sprites_field_cards_c_tiles_table[kind], 16, 4);
+            LoadTiles2D(OBJ_TILE_ADDRESS(0x200), sprites_field_cards_c_tiles_table[kind], 16, 4);
             ObjAnimeInit(OBJECT, sprites_field_cards_c_layouts_table[kind],
-                         FRAME_OBJ_PALETTE(DuelFieldState.scratch) | (kind == 4 ? 0x2000000 : 0x1F00000), 1);
+                         FRAME_OBJ_PALETTE(DuelFieldState.scratch) |
+                             (kind == 4 ? OBJ_TILE_PALETTE(0x200, 0) : OBJ_TILE_PALETTE(0x1F0, 0)),
+                         1);
             OBJECT->tiles_2d = 1;
             OBJECT->fixed_wait = 1;
             OBJECT->speed = 4 - SAVE_ANIMATION_SPEED;
@@ -83,7 +85,7 @@ s32 ShowCardLeaveLayout2(u8 screen) {
             }
             return 0;
         case 2:
-            ObjAnimeDraw(OBJECT, x | y << 16, 0, 0);
+            ObjAnimeDraw(OBJECT, POSITION(x, y), 0, 0);
             if ((u16)ObjAnimeUpdate(OBJECT)) return 0;
             break;
     }

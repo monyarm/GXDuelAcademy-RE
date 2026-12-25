@@ -16,8 +16,8 @@ void DrawLevelOrSubtype(u16 card) {
     switch (race) {
         case TYPE_DRAGON ... TYPE_REPTILE:
             for (i = 0; i < level; i++) {
-                if (level <= 9u) AddOamEntry((92 - i * 8) | 22 << 16, OBJ_8x8, 1);
-                else AddOamEntry((i * 80 / level + 20) | 22 << 16, OBJ_8x8, 1);
+                if (level <= 9u) AddOamEntry(POSITION(92 - i * 8, 22), OBJ_8x8, 1);
+                else AddOamEntry(POSITION(i * 80 / level + 20, 22), OBJ_8x8, 1);
             }
             break;
         case TYPE_SPELL:

@@ -15,6 +15,6 @@ void DrawListCursor(u16 index) {
         x = (u16)(index % 14u) * 16 + 8;
         y = (u16)(index / 14u) * 16 + 32;
     }
-    AddOamEntry(x | y << 16, OBJ_8x16, OBJ_TILE(0x360, 2, 1));
-    AddOamEntry((x + 8) | y << 16, OBJ_8x16, OBJ_TILE(0x365, 2, 1));
+    AddOamEntry(POSITION(x, y), OBJ_8x16, OBJ_TILE(0x360, 2, 1));
+    AddOamEntry(POSITION(x + 8, y), OBJ_8x16, OBJ_TILE(0x365, 2, 1));
 }

@@ -20,15 +20,15 @@ s32 RunSurrenderScreen(void) {
         case 0: {
             struct ObjAnime *object;
 
-            LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x140, ui_duel_text_surrender_pal_0, 192);
-            LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, duel_text_surrender_tiles[language], 16, 16);
+            LoadDataInWordChuncks(OBJ_PALETTE(10), ui_duel_text_surrender_pal_0, 192);
+            LoadTiles2D(OBJ_TILE_ADDRESS(0x200), duel_text_surrender_tiles[language], 16, 16);
             object = &DuelFieldState.objects[1];
             ObjAnimeInit(object, duel_text_surrender_layouts[language], OBJ_TILE_PALETTE(0x200, 10), 1);
             object->tiles_2d = 1;
             object->obj_mode = 1;
             ObjAnimeSetAnim(object, 0, 0);
-            REG_BLDCNT = 0x3F40;
-            REG_BLDALPHA = 0x1000;
+            REG_BLDCNT = BLDCNT_STD | BLDCNT_BOT(BLDCNT_ALL | BLDCNT_BACKDROP);
+            REG_BLDALPHA = BLDALPHA_BUILD(0, 16);
             DuelState.screen_step++;
             return 0;
         }
@@ -37,7 +37,7 @@ s32 RunSurrenderScreen(void) {
 
             object->palette = color + 10;
             ObjAnimeDraw(object, language ? SCREEN_POSITION(56, 56) : SCREEN_POSITION(56, 40), 0, 0);
-            REG_BLDALPHA = (u8)(DuelFieldState.frames >> 1) | (u8)(16 - (DuelFieldState.frames >> 1)) << 8;
+            REG_BLDALPHA = BLEND_WEIGHTS(DuelFieldState.frames >> 1, 16 - (DuelFieldState.frames >> 1));
             if (++DuelFieldState.frames > 32) {
                 DuelFieldState.frames = 0;
                 DuelState.screen_step++;

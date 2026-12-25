@@ -46,7 +46,7 @@ s32 RunActivationSettings(void) {
             if (keys & KEY_L) ACTIVATION_SETTING_SCREEN->settings = GetActivationSettingFlags();
             if (keys & KEY_B) {
                 REG_DISPCNT &= ~(DISPCNT_WIN0 | DISPCNT_WIN1 | DISPCNT_WINOBJ);
-                REG_BLDCNT = 0x3FC0;
+                REG_BLDCNT = BLDCNT_BLACK | BLDCNT_BOT(BLDCNT_ALL | BLDCNT_BACKDROP);
                 PlaySfx(2);
                 return 1;
             }

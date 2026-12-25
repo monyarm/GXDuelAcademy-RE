@@ -5,7 +5,7 @@
 
 /* before a new game */
 void DrawEraseDataWarning(void) {
-    u16 *map = (u16 *)((u8 *)&VRAM + 0xD000);
+    u16 *map = (u16 *)BG_MAP(26);
     u16 tile = 1;
     s32 row, i;
     u32 next;
@@ -26,5 +26,5 @@ void DrawEraseDataWarning(void) {
     DrawText(104 - GetTextWidth(str_warning) / 2, 32, 3, str_warning);
     DrawText(0, 48, TEXT_OUTLINE | 0x208, str_erase_data_warning);
     DrawText(0, 48, 7, str_erase_data_warning);
-    CopyTextToObj((u8 *)&VRAM + 0x20, 0);
+    CopyTextToObj(BG_TILE_ADDRESS(0, 1), 0);
 }

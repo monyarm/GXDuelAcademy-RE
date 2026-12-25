@@ -18,9 +18,9 @@ void RunSelectScreen(void) {
     GetCardAtPlace(place);
     cursor = PlaceToCursor(place);
     if (zone == ZONE_HAND) {
-        DuelFieldState.cursor_row = cursor >> 8;
+        DuelFieldState.cursor_row = CURSOR_ROW(cursor);
         if (Duelist[player].hand_count > 10u) {
-            u32 card = (u8)cursor;
+            u32 card = CURSOR_COLUMN(cursor);
             u8 first = DuelFieldState.first_hand_card[player];
             u8 shown;
 
@@ -37,11 +37,11 @@ void RunSelectScreen(void) {
             DuelFieldState.cursor_hand_card = shown;
         } else {
             DuelFieldState.first_hand_card[player] = 0;
-            DuelFieldState.cursor_hand_card = cursor;
+            DuelFieldState.cursor_hand_card = CURSOR_COLUMN(cursor);
         }
     } else {
-        DuelFieldState.cursor_column = cursor;
-        DuelFieldState.cursor_row = cursor >> 8;
+        DuelFieldState.cursor_column = CURSOR_COLUMN(cursor);
+        DuelFieldState.cursor_row = CURSOR_ROW(cursor);
     }
     if (DuelFieldState.layout == 0) PointingHandLayout0.loaded = 0;
     if (!FieldView.moving) {

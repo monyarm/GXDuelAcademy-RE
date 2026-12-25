@@ -22,25 +22,25 @@ void PlayMusic(u32 music);
 void LoadFinalCountdownWin(void) {
     s32 i;
 
-    FastClearMemory((u8 *)&VRAM + 0xB000, 0x5000);
+    FastClearMemory(BG_TILE_ADDRESS(2, 0x180), 0x5000);
     SetScreenWhite();
     REG_DISPCNT = 0;
     SysState.unk_174 = 1;
-    REG_BG0CNT = 4;
-    REG_BG1CNT = 0xDC01;
-    REG_BG2CNT = 0xD802;
-    REG_BG3CNT = 0x9603;
-    LoadDataInWordChuncks((u8 *)&VRAM + 0x20, bg_final_countdown, 0x7D80);
+    REG_BG0CNT = BGCNT_PRIO(0) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(0);
+    REG_BG1CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(28) | BGCNT_REG_64x64;
+    REG_BG2CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(24) | BGCNT_REG_64x64;
+    REG_BG3CNT = BGCNT_PRIO(3) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(22) | BGCNT_REG_32x64;
+    LoadDataInWordChuncks(BG_TILE_ADDRESS(0, 1), bg_final_countdown, 0x7D80);
     LoadDataInWordChuncks(&PLTT, bg_final_countdown_pal_0, 128);
-    CopyScreenMap((u8 *)&VRAM + 0xB000, bg_final_countdown_map_0, 0x2620, 0, 0);
+    CopyScreenMap(BG_MAP(22), bg_final_countdown_map_0, 0x2620, 0, 0);
     for (i = 0; i <= 3; i++)
-        CopyScreenMap((u8 *)&VRAM + 0xC000 + i * 0x800,
-                      bg_final_countdown_map_1 + ((i & 1) << 1 | (i & 2) >> 1) * 0x800, 0x2020, 0, 0);
+        CopyScreenMap(BG_MAP(0x18 + i), bg_final_countdown_map_1 + ((i & 1) << 1 | (i & 2) >> 1) * 0x800,
+                      0x2020, 0, 0);
     for (i = 0; i <= 3; i++)
-        CopyScreenMap((u8 *)&VRAM + 0xE000 + i * 0x800,
-                      bg_final_countdown_map_2 + ((i & 1) << 1 | (i & 2) >> 1) * 0x800, 0x2020, 0, 0);
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x400, fx_spiral, 16, 6);
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x600, fx_wipe_mask, 16, 13);
+        CopyScreenMap(BG_MAP(0x1C + i), bg_final_countdown_map_2 + ((i & 1) << 1 | (i & 2) >> 1) * 0x800,
+                      0x2020, 0, 0);
+    LoadTiles2D(OBJ_TILE_ADDRESS(0x20), fx_spiral, 16, 6);
+    LoadTiles2D(OBJ_TILE_ADDRESS(0x30), fx_wipe_mask, 16, 13);
     LoadDataInWordChuncks(&OBJ_PLTT, fx_spiral_pal_0, 64);
     ObjAnimeInit(GetWinEffect(0), fx_spiral_layout, OBJ_TILE_PALETTE(0x20, 0), 1);
     ObjAnimeInit(GetWinEffect(1), fx_wipe_mask_layout, OBJ_TILE_PALETTE(0x30, 1), 1);

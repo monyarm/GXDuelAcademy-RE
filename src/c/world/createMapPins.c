@@ -12,7 +12,7 @@ void CreateMapPins(void) {
     struct MapPin *pin = MapPins;
     u32 i;
 
-    LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x180, island_map_marker_palettes[0], 32);
+    LoadDataInWordChuncks(OBJ_PALETTE(12), island_map_marker_palettes[0], 32);
     for (i = 0; i < 8; pin++, i++) {
         s32 tile = Mod(i, 4) * 2 + Div(i, 4) * 64;
 
@@ -20,7 +20,7 @@ void CreateMapPins(void) {
         pin->frame = 0;
         pin->picture = 0;
         tile += 408;
-        LoadTiles2D((u8 *)&OBJ_VRAM + tile * 32, island_map_marker_tiles[0], 2, 2);
+        LoadTiles2D(OBJ_TILE_ADDRESS(tile), island_map_marker_tiles[0], 2, 2);
         pin->sprite = AllocateSprite(island_areas[i].pin_x - (MapScreen.x >> 4),
                                      island_areas[i].pin_y - (MapScreen.y >> 4), tile);
         SET_SPRITE_PRIORITY(pin->sprite, 0);

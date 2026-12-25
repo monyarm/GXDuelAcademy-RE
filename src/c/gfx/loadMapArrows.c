@@ -10,8 +10,8 @@ void CopyData(void *dst, const void *src, u32 size);
 void LoadMapArrows(void) {
     u32 i;
 
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x7280, island_map_arrow_tiles[0], 4, 2);
-    CopyData((u8 *)&OBJ_PLTT + 0x1E0, island_map_arrow_palettes[0], 32);
+    LoadTiles2D(OBJ_TILE_ADDRESS(0x394), island_map_arrow_tiles[0], 4, 2);
+    CopyData(OBJ_PALETTE(15), island_map_arrow_palettes[0], 32);
     MapArrows.sprites[0] = AllocateSprite(0, 0, 0x394);
     MapArrows.sprites[1] = AllocateSprite(0, 0, 0x394);
     MapArrows.sprites[2] = AllocateSprite(0, 0, 0x396);

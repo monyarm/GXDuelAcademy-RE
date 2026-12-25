@@ -12,5 +12,5 @@ void ClearMapRect(u32 block, u16 tile, u16 size) {
 }
 
 void ClearTilesAt4000(u16 tile, u16 count) {
-    FastClearMemory((u8 *)&VRAM + 0x4000 + tile * 32, count * 32);
+    FastClearMemory(BG_TILE_ADDRESS(1, tile), count * 32);
 }

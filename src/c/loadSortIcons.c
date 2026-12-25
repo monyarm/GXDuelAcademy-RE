@@ -13,8 +13,8 @@ void LoadSortIcons(void) {
         if (CardListData.unk_E18C >> i & 1) {
             u16 tile = count * 2;
 
-            LoadTiles2D((u8 *)&OBJ_VRAM + (tile + 160) * 32, ui_deck_sort_icons + i * 64, 2, 1);
-            LoadTiles2D((u8 *)&OBJ_VRAM + (tile + 192) * 32, ui_deck_sort_icons + 0x300 + i * 64, 2, 1);
+            LoadTiles2D(OBJ_TILE_ADDRESS(tile + 160), ui_deck_sort_icons + i * 64, 2, 1);
+            LoadTiles2D(OBJ_TILE_ADDRESS(tile + 192), ui_deck_sort_icons + 0x300 + i * 64, 2, 1);
             count++;
         }
     }

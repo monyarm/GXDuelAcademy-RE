@@ -28,5 +28,5 @@ u32 GetZonePositionLayout2(s32 player, s32 zone, s32 n, u8 mode) {
             }
         }
     }
-    return x | y << 16;
+    return POSITION(x, y);
 }

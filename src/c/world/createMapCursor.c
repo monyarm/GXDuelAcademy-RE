@@ -19,12 +19,12 @@ void CreateMapCursor(void) {
     s32 left, top;
     u32 i;
 
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x6280, island_map_cursor_tiles[0], 2, 2);
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x62C0, island_map_cursor_tiles[1], 2, 2);
-    CopyData((u8 *)&OBJ_PLTT + 0x1C0, island_map_cursor_palettes[0], 32);
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x6200, island_map_cursor_tiles[2], 1, 6);
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x6220, island_map_cursor_tiles[3], 1, 6);
-    CopyData((u8 *)&OBJ_PLTT + 0x1E0, island_map_cursor_palettes[2], 32);
+    LoadTiles2D(OBJ_TILE_ADDRESS(0x314), island_map_cursor_tiles[0], 2, 2);
+    LoadTiles2D(OBJ_TILE_ADDRESS(0x316), island_map_cursor_tiles[1], 2, 2);
+    CopyData(OBJ_PALETTE(14), island_map_cursor_palettes[0], 32);
+    LoadTiles2D(OBJ_TILE_ADDRESS(0x310), island_map_cursor_tiles[2], 1, 6);
+    LoadTiles2D(OBJ_TILE_ADDRESS(0x311), island_map_cursor_tiles[3], 1, 6);
+    CopyData(OBJ_PALETTE(15), island_map_cursor_palettes[2], 32);
     MapCursor.x = 0;
     MapCursor.y = 0;
     if (SysState.map_area == 0xFFFF) {

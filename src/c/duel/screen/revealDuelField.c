@@ -23,7 +23,7 @@ s32 RevealDuelField(void) {
             break;
         case 1:
             DuelFieldState.frames += 1 << SAVE_ANIMATION_SPEED;
-            REG_WIN0V = (u8)(DuelFieldState.frames + 80) | (u8)(80 - DuelFieldState.frames) << 8;
+            REG_WIN0V = WINDOW_RANGE_BYTES(80 - DuelFieldState.frames, DuelFieldState.frames + 80);
             if (DuelFieldState.frames > 79) {
                 DuelFieldState.frames = 0;
                 REG_IME = 0;

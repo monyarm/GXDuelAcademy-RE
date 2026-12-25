@@ -25,8 +25,8 @@ u16 ShowShakingCutIn(void) {
         case 1:
             if (DuelFieldState.frames < 30) {
                 ObjAnimeDraw(GetFieldObject(0),
-                             (120 - cutin_shake[0][DuelFieldState.frames % 10]) |
-                                 (96 - cutin_shake[1][DuelFieldState.frames % 10]) << 16,
+                             POSITION(120 - cutin_shake[0][DuelFieldState.frames % 10],
+                                      96 - cutin_shake[1][DuelFieldState.frames % 10]),
                              0, 3);
                 DuelFieldState.frames++;
             } else ObjAnimeDraw(GetFieldObject(0), SCREEN_POSITION(120, 96), 0, 3);

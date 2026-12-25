@@ -36,23 +36,23 @@ s32 LoadStudentRanking(void) {
     SetTextCanvas(&SpecialWinScreen);
     ClearSprites(&ScreenWork);
     FastClearMemory(&VRAM, 0x400);
-    FastClearMemory((u8 *)&VRAM + 0xB000, 0xA000);
+    FastClearMemory(BG_TILE_ADDRESS(2, 0x180), 0xA000);
     BgResetOffsets();
     FadeScreenToBlack();
     REG_DISPCNT = 0;
     SysState.unk_174 = done;
-    REG_BG0CNT = 0x1F00;
-    REG_BG1CNT = 0xD601;
-    REG_BG2CNT = 0xDA02;
-    REG_BG3CNT = 0x1E03;
-    LoadDataInWordChuncks((u8 *)&VRAM + 0x20, bg_puzzle, 48 * 32);
+    REG_BG0CNT = BGCNT_PRIO(0) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(31);
+    REG_BG1CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(22) | BGCNT_REG_64x64;
+    REG_BG2CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(26) | BGCNT_REG_64x64;
+    REG_BG3CNT = BGCNT_PRIO(3) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(30);
+    LoadDataInWordChuncks(BG_TILE_ADDRESS(0, 1), bg_puzzle, 48 * 32);
     LoadDataInWordChuncks(&PLTT, ui_system_debug_font_pal, 32);
-    LoadDataInWordChuncks((u8 *)&PLTT + 0x20, bg_puzzle_pal_0, 32);
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x20, ui_puzzle_selector_arrows, 16, 2);
+    LoadDataInWordChuncks(BG_PALETTE(1), bg_puzzle_pal_0, 32);
+    LoadTiles2D(OBJ_TILE_ADDRESS(1), ui_puzzle_selector_arrows, 16, 2);
     LoadDataInWordChuncks(&OBJ_PLTT, ui_system_debug_font_pal, 32);
-    LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x20, ui_puzzle_selector_arrows_pal, 32);
-    CopyScreenMap((u8 *)&VRAM + 0xF800, bg_puzzle_map_0, 0x141E, 1, 0);
-    CopyScreenMap((u8 *)&VRAM + 0xF000, bg_puzzle_map_1, 0x141E, 1, 0);
+    LoadDataInWordChuncks(OBJ_PALETTE(1), ui_puzzle_selector_arrows_pal, 32);
+    CopyScreenMap(BG_MAP(31), bg_puzzle_map_0, 0x141E, 1, 0);
+    CopyScreenMap(BG_MAP(30), bg_puzzle_map_1, 0x141E, 1, 0);
     {
         struct ObjAnime *page_arrow = &StudentRankingScreen.page_arrow;
         struct ObjAnime *scroll_arrow;
@@ -84,7 +84,7 @@ s32 LoadStudentRanking(void) {
     x = GetTextWidth(str_test_results);
     x = (192 - x) / 2;
     DrawText(x, 4, 8 << 4 | TEXT_WHITE, str_test_results);
-    CopyTextToObj((u8 *)&OBJ_VRAM + 0x820, 0);
+    CopyTextToObj(OBJ_TILE_ADDRESS(0x41), 0);
     REG_DISPCNT |= DISPCNT_BG0 | DISPCNT_BG1 | DISPCNT_BG2 | DISPCNT_BG3 | DISPCNT_OBJ;
     if (StudentRankingScreen.rows > 15u && player_row > 8) {
         s32 top = (player_row - 8) * 8;

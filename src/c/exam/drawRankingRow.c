@@ -15,6 +15,6 @@ void DrawRankingRow(u16 rank, u16 score, u16 row, u16 tile, u16 student) {
     DrawAsciiNumber(47, 3, 8 << 4 | TEXT_WHITE, score);
     DrawText(66, 2, 8 << 4 | TEXT_WHITE,
              LoadDuelistFullName(StudentRankingScreen.students[student].character));
-    CopyTextToBg((u8 *)&VRAM + tile * 32, 0);
-    DrawTilesOnTallMap(row, 0x218, (u16 *)((u8 *)&VRAM + 0xB006), tile);
+    CopyTextToBg(BG_TILE_ADDRESS(0, tile), 0);
+    DrawTilesOnTallMap(row, 0x218, BG_MAP_CELL(22, 3, 0), tile);
 }

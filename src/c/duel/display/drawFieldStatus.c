@@ -55,8 +55,8 @@ void DrawFieldStatus(void) {
                         AddOamEntry(i == 1 ? SCREEN_POSITION(15, 20) : SCREEN_POSITION(15, 108), OBJ_8x8,
                                     OBJ_TILE(hours + 18, 0, palette));
                     }
-                    AddOamEntry((27 - j * 5) | (i == 1 ? 20 : 108) << 16, OBJ_8x8, DIGIT(minutes));
-                    AddOamEntry((39 - j * 5) | (i == 1 ? 20 : 108) << 16, OBJ_8x8, DIGIT(seconds));
+                    AddOamEntry(POSITION(27 - j * 5, i == 1 ? 20 : 108), OBJ_8x8, DIGIT(minutes));
+                    AddOamEntry(POSITION(39 - j * 5, i == 1 ? 20 : 108), OBJ_8x8, DIGIT(seconds));
                     minutes /= 10;
                     seconds /= 10;
                 }
@@ -76,7 +76,7 @@ void DrawFieldStatus(void) {
                 x = 208;
                 DrawHandCount(i);
             }
-            AddOamEntry(x | (i == 1 ? 8 : 112) << 16, OBJ_32x16, OBJ_TILE(276, 1, 0));
+            AddOamEntry(POSITION(x, i == 1 ? 8 : 112), OBJ_32x16, OBJ_TILE(276, 1, 0));
         }
         if (DuelFieldState.flags & FIELD_CARD_AT_BACK) MoveFirstSpritesToBack();
     }

@@ -17,9 +17,9 @@ void RenderCardSpriteToVram(u16 token, u16 tile, u8 palette) {
     s32 row, i;
 
     for (row = 0; row < 10; row++) {
-        u16 *dst = (u16 *)((u8 *)&OBJ_VRAM + (row * 32 + tile) * 32);
+        u16 *dst = (u16 *)OBJ_TILE_ADDRESS(row * 32 + tile);
 
         for (i = 0; i < 80 * 8 / 2; i++) *dst++ = PaletteTransformPixel(*src++, palette);
     }
-    LoadDataInWordChuncks((u8 *)&OBJ_PLTT + palette * 32, token_pointer_table[token], 128);
+    LoadDataInWordChuncks(OBJ_PALETTE(palette), token_pointer_table[token], 128);
 }

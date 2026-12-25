@@ -14,7 +14,7 @@ u32 LoadPicture8bpp(u16 place, u16 color, u16 tile, const u8 *picture, u8 char_b
         *tiles_out++ = pixels;
         tiles++;
     }
-    LoadDataInWordChuncks((u8 *)&PLTT + color * 2, picture + 8, scene[0] * 2);
+    LoadDataInWordChuncks(BG_COLOR(color), picture + 8, scene[0] * 2);
     for (i = 0; i < *cell_count; i++) {
         u16 at = *cells++;
         u16 entry = *cells++;

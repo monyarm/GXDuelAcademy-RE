@@ -11,8 +11,8 @@ void LoadDeckScreenBackground(void) {
     u16 *dst;
     s32 x, y;
 
-    LoadDataInWordChuncks((u8 *)&VRAM + 0x4000, bg_deck, 0x2000);
-    LoadDataInWordChuncks((u8 *)&PLTT + 0x20, bg_deck_pal_0, 64);
+    LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 0), bg_deck, 0x2000);
+    LoadDataInWordChuncks(BG_PALETTE(1), bg_deck_pal_0, 64);
     src = bg_deck_map_0;
     dst = CardListScreen.bg_maps[0][0];
     for (y = 0; y < 20; y++) {

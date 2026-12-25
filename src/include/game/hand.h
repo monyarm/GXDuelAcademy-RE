@@ -26,20 +26,20 @@ void AddFlippedOamEntry(u32 position, u16 shape, u16 tile, u16 flip);
 
 /* the arrows beside a hand of more than 10 cards; one blinks while its key is pressed. `shift` is a u16 variable for
    their movement: the original reuses the cards' x, which its register allocation shows */
-#define DRAW_HAND_ARROWS(shift, left_x, right_x, y)                                    \
-    {                                                                                  \
-        u32 left = (SysState.keys_pressed & KEY_LEFT) != 0;                            \
-        u32 right = (SysState.keys_pressed & KEY_RIGHT) != 0;                          \
-        s32 x1 = left_x;                                                               \
-        s32 x2 = right_x;                                                              \
-        s32 row;                                                                       \
-                                                                                       \
-        if (left) left = SysState.frame_count >> 2 & 1;                                \
-        if (right) right = SysState.frame_count >> 2 & 1;                              \
-        shift = SysState.frame_count >> 2 & 3;                                         \
-        row = y;                                                                       \
-        AddOamEntry((x1 - shift) | row << 16, OBJ_FLIP_X, OBJ_TILE(left + 312, 1, 0)); \
-        AddOamEntry((x2 + shift) | row << 16, OBJ_8x8, OBJ_TILE(right + 312, 1, 0));   \
+#define DRAW_HAND_ARROWS(shift, left_x, right_x, y)                                     \
+    {                                                                                   \
+        u32 left = (SysState.keys_pressed & KEY_LEFT) != 0;                             \
+        u32 right = (SysState.keys_pressed & KEY_RIGHT) != 0;                           \
+        s32 x1 = left_x;                                                                \
+        s32 x2 = right_x;                                                               \
+        s32 row;                                                                        \
+                                                                                        \
+        if (left) left = SysState.frame_count >> 2 & 1;                                 \
+        if (right) right = SysState.frame_count >> 2 & 1;                               \
+        shift = SysState.frame_count >> 2 & 3;                                          \
+        row = y;                                                                        \
+        AddOamEntry(POSITION(x1 - shift, row), OBJ_FLIP_X, OBJ_TILE(left + 312, 1, 0)); \
+        AddOamEntry(POSITION(x2 + shift, row), OBJ_8x8, OBJ_TILE(right + 312, 1, 0));   \
     }
 
 #endif

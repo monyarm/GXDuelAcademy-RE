@@ -4,7 +4,7 @@
 void ClearShopTextRow(u32 at, u32 width);
 
 void F_080D9980(void) {
-    u16 *map = (u16 *)((u8 *)&VRAM + 0x1A10);
+    u16 *map = BG_MAP_CELL(3, 8, 8);
     s32 row, col;
 
     for (row = 0; row < 2; row++) {

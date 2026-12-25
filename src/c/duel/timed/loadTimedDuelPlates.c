@@ -13,8 +13,8 @@ void LoadTimedDuelPlates(u16 plate) {
     const u8 *src;
     s32 i;
 
-    LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x100, puzzle_plate_palettes[plate], 32);
-    dst = (u8 *)&OBJ_VRAM + 0x20;
+    LoadDataInWordChuncks(OBJ_PALETTE(8), puzzle_plate_palettes[plate], 32);
+    dst = OBJ_TILE_ADDRESS(1);
     src = puzzle_plate_tiles[plate];
     for (i = 0; i < 6; i++) {
         LoadDataInWordChuncks(dst, src, 7 * 32);

@@ -12,7 +12,7 @@ void DrawNumberOnObj(u16 tile, u16 number, u16 width) {
         u32 at = tile - 1;
 
         at += i;
-        LoadTiles2D((u8 *)&OBJ_VRAM + at * 32, ui_deck_stat_glyphs[(u16)(number % 10u)], 1, 1);
+        LoadTiles2D(OBJ_TILE_ADDRESS(at), ui_deck_stat_glyphs[(u16)(number % 10u)], 1, 1);
         number = number / 10u;
     }
 }

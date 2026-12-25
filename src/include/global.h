@@ -40,6 +40,7 @@ typedef signed int s32;
 #define IF_1(...) __VA_ARGS__
 
 #include "gba/gba.h"
+#include "video.h"
 #include "gba/syscall.h"
 
 #endif

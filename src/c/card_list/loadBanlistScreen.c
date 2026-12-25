@@ -44,12 +44,12 @@ void LoadBanlistScreen(void) {
     LoadDeckInfoSprites();
     REG_DISPCNT = 0;
     SysState.unk_174 = 1;
-    REG_BG3CNT = 7;
-    REG_BG2CNT = 0x10A;
-    REG_BG0CNT = 0x209;
+    REG_BG3CNT = BGCNT_PRIO(3) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(0);
+    REG_BG2CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(1);
+    REG_BG0CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(2);
     LoadListCornerTiles(11);
-    LoadDataInWordChuncks((u8 *)&VRAM + 0x4000, bg_pda, 0x2000);
-    LoadDataInWordChuncks((u16 *)&PLTT + 16, bg_pda_pal_0, 128);
+    LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 0), bg_pda, 0x2000);
+    LoadDataInWordChuncks(BG_PALETTE(1), bg_pda_pal_0, 128);
     CopyPdaMap(CardListData.lists[0].group);
     if (CardListScreen.scroll[0].as_pictures) DrawFirstListPictures();
     else ShowFirstListNames();
@@ -63,5 +63,5 @@ void LoadBanlistScreen(void) {
         SetCardMotion(CARD_MOTION_ENTER);
     }
     if (SysState.vblank_callback == NULL) SysState.vblank_callback = CopyCardListMaps;
-    REG_DISPCNT = 0x1D00;
+    REG_DISPCNT = DISPCNT_BG0 | DISPCNT_BG2 | DISPCNT_BG3 | DISPCNT_OBJ;
 }

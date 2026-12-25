@@ -19,7 +19,7 @@ void CloseTimedDuelTier(void) {
     switch (TIMED_DUEL_SELECT->list_substep) {
         case 0:
             if (SlideOutTimedDuels()) {
-                FastClearMemory((u8 *)&VRAM + 0x800, 0x1000);
+                FastClearMemory(BG_MAP(1), 0x1000);
                 TIMED_DUEL_SELECT->slide = 0;
                 TIMED_DUEL_SELECT->list_substep++;
                 DrawTimedDuelTierTitle(12, TIMED_DUEL_SELECT->chosen_tier);

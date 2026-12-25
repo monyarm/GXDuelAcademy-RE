@@ -18,9 +18,9 @@ u8 ScrollViewToRow(u32 row);
 
 #define OBJECT (&DuelFieldState.objects[1])
 
-#define DRAW_CARDS(player)                                                               \
-    do {                                                                                 \
-        ObjAnimeDraw(OBJECT, (192 - (player) * 152) | (72 - (player) * 32) << 16, 0, 0); \
+#define DRAW_CARDS(player)                                                              \
+    do {                                                                                \
+        ObjAnimeDraw(OBJECT, POSITION(192 - (player) * 152, 72 - (player) * 32), 0, 0); \
     } while (0)
 
 /* first brings the Deck into view, then five times over; 1 at the end */
@@ -39,7 +39,7 @@ s32 ShowDeckShuffleLayout2(s32 player) {
             return 0;
         case 2:
             DrawPile(player, ZONE_DECK, 0, 0);
-            LoadTiles2D((u8 *)&OBJ_VRAM + 0x5000, sprites_field_cards_c_tiles_table[3 - player], 16, 4);
+            LoadTiles2D(OBJ_TILE_ADDRESS(0x280), sprites_field_cards_c_tiles_table[3 - player], 16, 4);
             ObjAnimeInit(OBJECT, sprites_field_cards_c_layouts_table[3 - player], 0x2800001, 1);
             OBJECT->tiles_2d = 1;
             ObjAnimeSetAnim(OBJECT, 0, 0);

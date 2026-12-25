@@ -1,0 +1,58 @@
+#ifndef VIDEO_H
+#define VIDEO_H
+
+/* Places in video memory and the words the hardware and the game's drawing functions take, by what they mean. */
+
+/* the n-th palette of 16 colors, or a single color */
+#define BG_PALETTE(n)  ((u8 *)(&PLTT) + (n) * 32)
+#define OBJ_PALETTE(n) ((u8 *)(&OBJ_PLTT) + (n) * 32)
+#define BG_COLOR(n)    ((u16 *)(&PLTT) + (n))
+#define OBJ_COLOR(n)   ((u16 *)(&OBJ_PLTT) + (n))
+
+/* a tile of 16 colors: of BGs in one of the four blocks BGCNT_CHARBASE chooses from, of sprites */
+#define BG_TILE_ADDRESS(block, tile) ((u8 *)(&VRAM) + (block) * 0x4000 + (tile) * 32)
+#define OBJ_TILE_ADDRESS(tile)       ((u8 *)(&OBJ_VRAM) + (tile) * 32)
+
+/* the screen map BGCNT_SCREENBASE(n) shows, and a cell of it */
+#define BG_MAP(n)            ((u8 *)(&VRAM) + (n) * 0x800)
+#define BG_MAP_CELL(n, x, y) ((u16 *)((u8 *)(&VRAM) + (n) * 0x800 + (y) * 64 + (x) * 2))
+
+/* REG_WINnH, REG_WINnV; the second one for sides that are computed */
+#define WINDOW_RANGE(from, to)       ((from) << 8 | (to))
+#define WINDOW_RANGE_BYTES(from, to) ((u8)(to) | (u8)(from) << 8)
+
+/* REG_BLDALPHA with computed weights, 16 = all of it: of the layers of BLDCNT_TOP and of BLDCNT_BOT */
+#define BLEND_WEIGHTS(top, bottom) ((u8)(top) | (u8)(bottom) << 8)
+
+/* a sprite's size in pixels: OAM attribute 0's shape | attribute 1's size >> 8 */
+enum ObjShape
+{
+    OBJ_8x8 = 0,
+    OBJ_16x16 = 0x40,
+    OBJ_32x32 = 0x80,
+    OBJ_64x64 = 0xC0,
+    OBJ_16x8 = 0x4000,
+    OBJ_32x8 = 0x4040,
+    OBJ_32x16 = 0x4080,
+    OBJ_64x32 = 0x40C0,
+    OBJ_8x16 = 0x8000,
+    OBJ_8x32 = 0x8040,
+    OBJ_16x32 = 0x8080,
+    OBJ_32x64 = 0x80C0,
+    OBJ_FLIP_X = 0x10,
+    OBJ_FLIP_Y = 0x20,
+    OBJ_BLENDED = 0x400,
+};
+
+#define SCREEN_POSITION(x, y) ((y) << 16 | (x))
+/* the same with x computed first, which the compiler keeps to */
+#define POSITION(x, y)                    ((x) | (y) << 16)
+#define SCREEN_X(position)                ((u16)(position))
+#define SCREEN_Y(position)                ((position) >> 16)
+#define OBJ_TILE(tile, priority, palette) ((palette) << 12 | (priority) << 10 | (tile))
+/* AddScaledOamEntry; 256 = 1 */
+#define OBJ_SCALE(x, y)                 ((u16)(y) << 16 | (x))
+#define SCALE_ROTATION(scale, rotation) ((scale) << 16 | (rotation))
+#define OBJ_TILE_PALETTE(tile, palette) ((tile) << 16 | (palette)) /* ObjAnimeInit */
+
+#endif

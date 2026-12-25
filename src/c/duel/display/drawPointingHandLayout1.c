@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/duel.h"
 #include "game/gfx.h"
 
 extern const u8 sprites_field_hands_a[];
@@ -13,20 +14,20 @@ void DrawPointingHandLayout1(u8 kind, u8 player, u8 zone, u8 index, u16 frame) {
 
     switch (kind) {
         case 0:
-            CopyTilesToObjColumns((u8 *)&OBJ_VRAM + 0x11C0, sprites_field_hands_a + 0x1000 + frame * 128, 4,
-                                  4, 16);
+            CopyTilesToObjColumns(OBJ_TILE_ADDRESS(0x8E), sprites_field_hands_a + 0x1000 + frame * 128, 4, 4,
+                                  16);
             break;
         case 1:
-            CopyTilesToObjColumns((u8 *)&OBJ_VRAM + 0x11C0, sprites_field_hands_a + 0x1800 + frame * 128, 4,
-                                  4, 16);
+            CopyTilesToObjColumns(OBJ_TILE_ADDRESS(0x8E), sprites_field_hands_a + 0x1800 + frame * 128, 4, 4,
+                                  16);
             break;
     }
-    position = GetFieldCursorPosition(PlaceToCursor((player & 1) << 7 | (zone & 127) | index << 8));
+    position = GetFieldCursorPosition(PlaceToCursor(PLACE(player & 1, zone & 127, index)));
     x = position;
     y = position >> 16;
     if (kind != 0) {
         x -= 16;
         y -= 16;
     }
-    AddOamEntry(x | y << 16, OBJ_32x32, 142);
+    AddOamEntry(POSITION(x, y), OBJ_32x32, 142);
 }

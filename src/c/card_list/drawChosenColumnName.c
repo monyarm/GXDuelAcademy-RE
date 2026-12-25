@@ -19,5 +19,5 @@ void DrawChosenColumnName(void) {
                 break;
         }
     }
-    DrawNameBubble(0, name, (deck_edit_card_columns[list->group] + 6) | 36 << 16);
+    DrawNameBubble(0, name, POSITION(deck_edit_card_columns[list->group] + 6, 36));
 }

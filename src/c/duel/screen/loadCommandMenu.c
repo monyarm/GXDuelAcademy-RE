@@ -84,12 +84,12 @@ void LoadCommandMenu(u16 commands) {
             InitTextCanvas(16, 2);
             DrawText(2, 2, 0x2001, text);
             DrawText(2, 2, 14, text);
-            CopyTextToObj((u8 *)&OBJ_VRAM + tile * 32, 0);
+            CopyTextToObj(OBJ_TILE_ADDRESS(tile), 0);
             tile += 64;
             CommandMenu.count++;
         }
     }
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x20, ui_duel_slash, 4, 2);
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x40, ui_duel_slash - 0x100, 4, 2);
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x3800, ui_duel_command_icons, 26, 2);
+    LoadTiles2D(OBJ_TILE_ADDRESS(1), ui_duel_slash, 4, 2);
+    LoadTiles2D(OBJ_TILE_ADDRESS(2), ui_duel_slash - 0x100, 4, 2);
+    LoadTiles2D(OBJ_TILE_ADDRESS(0x1C0), ui_duel_command_icons, 26, 2);
 }

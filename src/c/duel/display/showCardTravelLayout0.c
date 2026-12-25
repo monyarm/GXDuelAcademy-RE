@@ -10,11 +10,11 @@ u32 GetZonePositionLayout0(s32 player, s32 zone, s32 index);
 u16 ShowCardLeaveLayout0(u8 screen);
 
 /* the card stands: 16 x 32 and 8 x 32 pixels beside each other */
-#define DRAW_CARD(frame)                                                                      \
-    {                                                                                         \
-        AddOamEntry(x | y << 16, OBJ_16x32, FRAME_TILE(face_up == 1 ? 57 : 54, frame));       \
-        AddOamEntry((x + 16) | y << 16, OBJ_8x32, FRAME_TILE(face_up == 1 ? 59 : 56, frame)); \
-        DuelFieldState.flags |= FIELD_CARD_AT_BACK;                                           \
+#define DRAW_CARD(frame)                                                                       \
+    {                                                                                          \
+        AddOamEntry(POSITION(x, y), OBJ_16x32, FRAME_TILE(face_up == 1 ? 57 : 54, frame));     \
+        AddOamEntry(POSITION(x + 16, y), OBJ_8x32, FRAME_TILE(face_up == 1 ? 59 : 56, frame)); \
+        DuelFieldState.flags |= FIELD_CARD_AT_BACK;                                            \
     }
 
 static inline s16 Sine(u16 angle) {

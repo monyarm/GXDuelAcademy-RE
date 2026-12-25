@@ -41,5 +41,5 @@ u32 GetPlacePositionLayout2(u16 place) {
             y = 0;
             break;
     }
-    return x | y << 16;
+    return POSITION(x, y);
 }

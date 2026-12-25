@@ -12,13 +12,13 @@ void DrawFieldNumber(u32 position, u16 number, u8 digits, u16 palette, u16 padde
         s32 i;
 
         for (i = 0; i < digits; i++) {
-            AddOamEntry((x - i * 5) | y << 16, OBJ_8x8,
+            AddOamEntry(POSITION(x - i * 5, y), OBJ_8x8,
                         OBJ_TILE(number % 10 + DIGIT_TILE, priority, palette));
             number /= 10;
         }
     } else {
         do {
-            AddOamEntry(x | y << 16, OBJ_8x8, OBJ_TILE(number % 10 + DIGIT_TILE, priority, palette));
+            AddOamEntry(POSITION(x, y), OBJ_8x8, OBJ_TILE(number % 10 + DIGIT_TILE, priority, palette));
             x -= 5;
             number /= 10;
         } while (number);

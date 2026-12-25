@@ -33,5 +33,5 @@ void DrawNameEntryCursor(void) {
             y = 64;
             break;
     }
-    ObjAnimeDraw(&ScreenWork.objects[1], x | y << 16, 0, priority);
+    ObjAnimeDraw(&ScreenWork.objects[1], POSITION(x, y), 0, priority);
 }

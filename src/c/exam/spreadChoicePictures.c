@@ -16,7 +16,7 @@ u32 SpreadChoicePictures(void) {
 
         x += i * (x + 40);
         x -= Div((x - 100) * screen->timer, 10);
-        MoveSprites(screen->choice_sprites[i], pieces, (u16)x | 90 << 16);
+        MoveSprites(screen->choice_sprites[i], pieces, POSITION((u16)x, 90));
     }
     screen->timer++;
     if (screen->timer > 10) {

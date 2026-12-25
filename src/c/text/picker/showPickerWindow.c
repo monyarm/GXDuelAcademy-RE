@@ -7,7 +7,7 @@ void ShowPickerWindow(void) {
 
     REG_WIN1H = WINDOW_RANGE(0, 240);
     REG_WIN1V = WINDOW_RANGE(128, 144);
-    REG_WINOUT = 0x3F;
+    REG_WINOUT = WINCNT_ALL | WINCNT_BLD;
     REG_WININ = (inside & 0xF) | 0x1000;
     REG_DISPCNT |= DISPCNT_WIN1;
 }

@@ -8,6 +8,6 @@ void DrawTutorialTextArrow(void) {
     s32 y = row * 14 + 44;
     s32 x = (u8)Tutorial.text_end * 6 + 85;
 
-    AddOamEntry(x | (row > 3 ? row * 14 + 40 : y) << 16, OBJ_8x8,
+    AddOamEntry(POSITION(x, row > 3 ? row * 14 + 40 : y), OBJ_8x8,
                 OBJ_TILE((SysState.vblank_count & 12) / 4 + 314, 1, 5));
 }

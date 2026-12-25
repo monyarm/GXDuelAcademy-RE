@@ -10,7 +10,7 @@ void MoveListRowUp(void) {
 
     ROW_LIST_SCREEN->top_row--;
     row = ROW_LIST_SCREEN->top_row;
-    dst = (u8 *)&VRAM + 0xB7C0;
+    dst = BG_TILE_ADDRESS(2, 0x1BE);
     dst += (u16)(row % 18u) * 384;
     CopyCanvasRows(dst, row, 1);
     FillRowTextMap();

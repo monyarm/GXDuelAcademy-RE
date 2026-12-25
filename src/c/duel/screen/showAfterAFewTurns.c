@@ -22,7 +22,7 @@ s32 ShowAfterAFewTurns(void) {
             DrawText(120 - font_desc_width[1][TextState.large] * StringLength(str_after_a_few_turns) / 2,
                      16 - font_desc_height[TextState.ascii][TextState.large] / 2, 0x87,
                      str_after_a_few_turns);
-            CopyTextToBg((u8 *)&VRAM + 0x4200, 0);
+            CopyTextToBg(BG_TILE_ADDRESS(1, 0x10), 0);
             LaterScreen.step++;
             return 0;
         case 1:

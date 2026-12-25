@@ -11,7 +11,7 @@ u32 FadeOutTitlePicture(void) {
     if (TITLE_SCREEN->choice == 0) done = FadeOut(4);
     else done = FadeOut(1);
     if (done == 1) {
-        REG_DISPCNT &= 0xF0FF;
+        REG_DISPCNT &= (u16) ~(DISPCNT_BG0 | DISPCNT_BG1 | DISPCNT_BG2 | DISPCNT_BG3);
         if (TITLE_SCREEN->choice == 0) {
             TITLE_SCREEN->choice = 1;
             SysState.step_1 = 0;

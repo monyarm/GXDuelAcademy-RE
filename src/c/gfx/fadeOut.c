@@ -3,7 +3,8 @@
 
 /* 1 once the screen is black */
 s32 FadeOut(s32 speed) {
-    REG_BLDCNT = 0x3FFF;
+    REG_BLDCNT =
+        BLDCNT_BLACK | BLDCNT_TOP(BLDCNT_ALL | BLDCNT_BACKDROP) | BLDCNT_BOT(BLDCNT_ALL | BLDCNT_BACKDROP);
     if (SysState.fade <= 30u) {
         SysState.fade += speed;
         if (SysState.fade > 31u) SysState.fade = 31;

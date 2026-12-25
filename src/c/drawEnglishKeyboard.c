@@ -26,8 +26,8 @@ void DrawEnglishKeyboard(void) {
         if (done) break;
         y += 16;
     }
-    CopyTextToBg((u8 *)&VRAM + 0x83A0, 0);
-    map = (u16 *)((u8 *)&VRAM + 0x1184);
+    CopyTextToBg(BG_TILE_ADDRESS(2, 0x1D), 0);
+    map = BG_MAP_CELL(2, 2, 6);
     tile = 29;
     for (row = 0; row <= 8; row++) {
         for (column = 0; column <= 26; column++) map[column] = tile++;

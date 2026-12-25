@@ -12,8 +12,8 @@ void DarkenOtherRows(void) {
     u16 *cell = CardListScreen.bg_maps[2][0];
     s32 y, x;
 
-    REG_BLDCNT = 0x3F41;
-    REG_BLDALPHA = 0xA06;
+    REG_BLDCNT = BLDCNT_STD | BLDCNT_TOP(BLDCNT_BG0) | BLDCNT_BOT(BLDCNT_ALL | BLDCNT_BACKDROP);
+    REG_BLDALPHA = BLDALPHA_BUILD(6, 10);
     cell += 4 * 32;
     for (y = 0; y < 10; y++) {
         FastClearMemory(cell, 8 * 2);

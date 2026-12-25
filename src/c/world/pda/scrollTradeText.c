@@ -18,14 +18,14 @@ void ScrollTradeText(void) {
 
             tile = rest - CardTrade.text_width;
         }
-        map = (u16 *)&VRAM + 0x500 + column;
+        map = BG_MAP_CELL(1, column, 8);
         cell = tile + 288;
         if (tile > CardTrade.text_width) {
             map[0] = 0;
-            ((u16 *)&VRAM + 0x520)[column] = 0;
+            (BG_MAP_CELL(1, 0, 9))[column] = 0;
         } else {
             map[0] = cell | 0x2000;
-            ((u16 *)&VRAM + 0x520)[column] = (cell + 64) | 0x2000;
+            (BG_MAP_CELL(1, 0, 9))[column] = (cell + 64) | 0x2000;
         }
         if (++CardTrade.next_column >= CardTrade.text_width + 5) CardTrade.next_column = 0;
     }

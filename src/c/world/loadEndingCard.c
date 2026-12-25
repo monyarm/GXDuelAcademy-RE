@@ -23,23 +23,23 @@ s32 LoadEndingCard(void) {
     SetTextCanvas(SpecialWinScreen);
     ClearSprites(&ScreenWork);
     FastClearMemory(&VRAM, 0x400);
-    FastClearMemory((u8 *)&VRAM + 0x8000, 0x400);
-    FastClearMemory((u8 *)&VRAM + 0xE800, 0x1800);
+    FastClearMemory(BG_TILE_ADDRESS(2, 0), 0x400);
+    FastClearMemory(BG_MAP(29), 0x1800);
     SysState.vblank_callback = NULL;
     BgResetOffsets();
     FadeScreenToBlack();
     REG_DISPCNT = 0;
     SysState.unk_174 = 1;
-    REG_BG0CNT = 0x1F08;
-    REG_BG2CNT = 0x1D01;
-    REG_BG3CNT = 0x1E02;
+    REG_BG0CNT = BGCNT_PRIO(0) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(31);
+    REG_BG2CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(29);
+    REG_BG3CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(30);
     LoadDataInWordChuncks(&PLTT, ui_system_debug_font_pal, 32);
     REG_DISPCNT = DISPCNT_BG0 | DISPCNT_BG3;
     ShuffleEndingCards(EndingScreen.order);
     DrawPictureOnScreen(71, 16, 1, scene_card_rotation_hero_signal[0], 0x1E00);
     LoadDataInWordChuncks(&OBJ_PLTT, sprites_winged_kuriboh_pal, 64);
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x400, sprites_winged_kuriboh, 16, 16);
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x600, sprites_winged_kuriboh + 0x2000, 16, 16);
+    LoadTiles2D(OBJ_TILE_ADDRESS(0x20), sprites_winged_kuriboh, 16, 16);
+    LoadTiles2D(OBJ_TILE_ADDRESS(0x30), sprites_winged_kuriboh + 0x2000, 16, 16);
     {
         struct ObjAnime *kuriboh = &EndingScreen.objects[0];
 

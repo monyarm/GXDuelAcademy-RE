@@ -14,5 +14,5 @@ void F_0808F0DC(u8 location) {
     SELECT_FONT_GLYPHS();
     F_08002B14(location);
     colors = CARD_STATS_IS_MONSTER(card_stats[LOCATION_CARD(location).card]) ? 0xC0C : 0xF0F;
-    CopyTextToObj((u8 *)&OBJ_VRAM + 0x3C40, colors);
+    CopyTextToObj(OBJ_TILE_ADDRESS(0x1E2), colors);
 }

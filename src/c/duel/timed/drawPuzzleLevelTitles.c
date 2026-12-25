@@ -18,7 +18,7 @@ void DrawPuzzleLevelTitles(void) {
             DrawText(24, 3, 15, titles[i]);
             DrawText(24, 2, 1, titles[i]);
         }
-        CopyTextToBg((u8 *)&VRAM + 0x4B40 + i * 0x800, 0);
+        CopyTextToBg(BG_TILE_ADDRESS(1, 0x5A + i * 64), 0);
     }
     TextState.pixels_4bpp = 0;
 }

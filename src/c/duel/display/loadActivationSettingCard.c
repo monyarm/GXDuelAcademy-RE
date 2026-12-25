@@ -30,7 +30,7 @@ void LoadActivationSettingCard(u16 in_duel) {
     DrawNumberOnObj(904, SCREEN->card, 4);
     REG_BG1HOFS = 208;
     TextState.large = 1;
-    FastClearMemory((u8 *)&VRAM + 0xC000, 32);
+    FastClearMemory(BG_TILE_ADDRESS(3, 0), 32);
     InitTextCanvas(64, 2);
     if (SCREEN->card <= card_total_number && SCREEN->card != 0) {
         name = IS_JAPANESE_ROM() && SAVE_JAPANESE_NAMES ? card_names_jp + card_name_offsets_jp[SCREEN->card]
@@ -44,13 +44,13 @@ void LoadActivationSettingCard(u16 in_duel) {
             SCREEN->name_column = 0;
             SCREEN->name_scroll = 208;
         }
-        map = (u16 *)((u8 *)&PLTT + 2);
+        map = BG_COLOR(1);
         *map = 0;
         if (!in_duel) SCREEN->limit = GetCardLimit(SCREEN->card);
         DrawText(2, 2, 0x2001, name);
         DrawText(2, 2, 7, name);
-        CopyTextToBg((u8 *)&VRAM + 0xC020, 0);
-        map = (u16 *)((u8 *)&VRAM + 0xC00);
+        CopyTextToBg(BG_TILE_ADDRESS(3, 1), 0);
+        map = BG_MAP_CELL(1, 0, 16);
         tile = 1;
         for (y = 0; y < 2; y++) {
             for (x = 0; x < 32; x++) {
@@ -74,9 +74,9 @@ void LoadActivationSettingCard(u16 in_duel) {
             frame = CARD_KIND(card_stats[SCREEN->card]);
             break;
     }
-    LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 11 * 32, ui_card_info_frame_small_pal_normal[frame], 32);
+    LoadDataInWordChuncks(OBJ_PALETTE(11), ui_card_info_frame_small_pal_normal[frame], 32);
     LoadTiles2D(OBJ_TILE_ADDRESS(704), ui_card_info_frame_small, 8, 8);
-    LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 12 * 32, card_thumb_palettes[SCREEN->card], 64);
+    LoadDataInWordChuncks(OBJ_PALETTE(12), card_thumb_palettes[SCREEN->card], 64);
     pixels = card_thumb_bitmaps[SCREEN->card];
     map = (u16 *)OBJ_TILE_ADDRESS(712);
     for (y = 0; y < 4; y++) {

@@ -15,11 +15,11 @@ void OpenBattleCardDisplay(u8 mine, u8 theirs) {
     if ((ActionQueue.current.id & 0x8000) || !BattleState.unk_0_0) LoadSmallBattleCard(1, theirs);
     DuelFieldState.show_step = 0;
     DuelFieldState.scratch = 0;
-    REG_WIN0H = 240;
-    REG_WIN0V = 0x2060;
-    REG_WININ = 0x3F;
-    REG_WINOUT = 0x1F;
-    REG_BLDCNT = 0xCE;
+    REG_WIN0H = WINDOW_RANGE(0, 240);
+    REG_WIN0V = WINDOW_RANGE(32, 96);
+    REG_WININ = WINCNT_ALL | WINCNT_BLD;
+    REG_WINOUT = WINCNT_ALL;
+    REG_BLDCNT = BLDCNT_BLACK | BLDCNT_TOP(BLDCNT_BG1 | BLDCNT_BG2 | BLDCNT_BG3);
     REG_BLDY = 8;
     REG_DISPCNT |= DISPCNT_WIN0;
     DuelFieldState.flags |= FIELD_COVERED;

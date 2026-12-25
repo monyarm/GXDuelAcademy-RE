@@ -2,7 +2,7 @@
 
 /* in the 2D mapping */
 void SetObjPixel8bpp(s32 x, s32 y, u8 color, u16 tile) {
-    u16 *pixels = (u16 *)((u8 *)&OBJ_VRAM + tile * 32);
+    u16 *pixels = (u16 *)OBJ_TILE_ADDRESS(tile);
 
     pixels = (u16 *)((u8 *)pixels + (y / 8) * 1024);
     pixels = (u16 *)((u8 *)pixels + (y - y / 8 * 8) * 8);

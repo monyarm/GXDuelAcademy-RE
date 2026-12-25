@@ -30,8 +30,8 @@ s32 DrawMonsterKindMark(u16 column, u16 card) {
                 break;
         }
         if (mark >= 0) {
-            LoadDataInWordChuncks((u8 *)&PLTT + 0x100, icon_deck_marks_effect_pal[mark], 32);
-            LoadDataInWordChuncks((u8 *)&VRAM + 0x92C0, icon_deck_marks_effect[mark], 128);
+            LoadDataInWordChuncks(BG_PALETTE(8), icon_deck_marks_effect_pal[mark], 32);
+            LoadDataInWordChuncks(BG_TILE_ADDRESS(2, 0x96), icon_deck_marks_effect[mark], 128);
             for (i = 0; i < 2; i++) {
                 CardListScreen.bg_maps[1][0][column + i] = (i + 150) | 0x8000;
                 CardListScreen.bg_maps[1][0][column + 32 + i] = (i + 152) | 0x8000;

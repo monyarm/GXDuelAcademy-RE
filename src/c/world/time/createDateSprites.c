@@ -22,7 +22,7 @@ u32 CreateDateSprites(u32 day, u32 tile, u32 palette, struct Sprite **sprites) {
     InitTextCanvas(tiles, 2);
     DrawText(1, 2, 0x2107, text);
     DrawText(1, 2, 0x101, text);
-    CopyTextToObj((u8 *)&OBJ_VRAM + tile * 32, 0);
+    CopyTextToObj(OBJ_TILE_ADDRESS(tile), 0);
     count = CreateSprites(sprites, SCREEN_POSITION(0, 120), (u16)tiles | 2 << 16, (u16)tile | palette << 16,
                           count);
     for (i = 0; i < count; i++) {
@@ -31,7 +31,7 @@ u32 CreateDateSprites(u32 day, u32 tile, u32 palette, struct Sprite **sprites) {
         SHOW_SPRITE(sprites[i]);
     }
     sprites[0]->scale_x = shown;
-    LoadDataInWordChuncks((u8 *)&OBJ_PLTT + palette * 32, ui_system_debug_font_pal, 32);
+    LoadDataInWordChuncks(OBJ_PALETTE(palette), ui_system_debug_font_pal, 32);
     *(u16 *)&PLTT = 0;
     FadeScreenToBlack();
     return count;

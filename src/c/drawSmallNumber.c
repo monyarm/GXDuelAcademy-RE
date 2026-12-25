@@ -14,7 +14,7 @@ void DrawSmallNumber(u16 x, u16 y, u16 number) {
         u16 digit = number % 10;
 
         x = narrow + (u16)(x + 0xFFFB); /* x - 5 */
-        AddOamEntry(x | y << 16, OBJ_8x8, (u16)((digit + narrow * 32 + 0x2CC) | 0x3800));
+        AddOamEntry(POSITION(x, y), OBJ_8x8, (u16)((digit + narrow * 32 + 0x2CC) | 0x3800));
         number /= 10;
         if (number == 0) break;
     }

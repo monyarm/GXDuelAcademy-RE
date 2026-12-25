@@ -48,6 +48,6 @@ void LoadCardTextWindow(u8 location) {
     rows = DuelFieldState.text_lines / 8;
     if (DuelFieldState.text_lines % 8) rows++;
     BlitTilesToVram(CARD_TEXT_ROW(1), 0, rows > 13 ? 13 : rows);
-    LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 7 * 32, ui_system_debug_font_pal, 32);
+    LoadDataInWordChuncks(OBJ_PALETTE(7), ui_system_debug_font_pal, 32);
     DuelFieldState.text_lines = rows + 1;
 }

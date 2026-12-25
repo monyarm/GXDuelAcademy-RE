@@ -12,8 +12,8 @@ s32 RunChainScreen(void) {
 
     switch (DuelState.screen_step) {
         case 0:
-            LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x140, ui_duel_text_chain_pal_0, 192);
-            LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, ui_duel_text_chain, 16, 12);
+            LoadDataInWordChuncks(OBJ_PALETTE(10), ui_duel_text_chain_pal_0, 192);
+            LoadTiles2D(OBJ_TILE_ADDRESS(0x200), ui_duel_text_chain, 16, 12);
             object = &DuelFieldState.objects[1];
             ObjAnimeInit(object, ui_duel_text_chain_layout, OBJ_TILE_PALETTE(0x200, 10), 1);
             object->tiles_2d = 1;

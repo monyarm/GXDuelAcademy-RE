@@ -30,7 +30,7 @@ void RunPopupOpening(void) {
                 else
                     palette = card_palettes[GetCardListCard(
                         CardListData.active_list, CardListData.lists[CardListData.active_list].chosen)];
-                LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x140, palette, 128);
+                LoadDataInWordChuncks(OBJ_PALETTE(10), palette, 128);
                 CardListScreen.text_line = 0;
                 CardListScreen.popup_shown = 1;
                 CardListScreen.box_step++;

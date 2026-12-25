@@ -16,9 +16,9 @@ void LoadExamChoiceCards(void) {
     for (i = 0; i < screen->choice_count; i++) {
         u32 tile, count;
 
-        LoadExamCard(screen->choice_cards[i], (u8 *)&OBJ_VRAM + exam_choice_tiles.color[i] * 32, 32, 1);
-        LoadDimmedExamCard(screen->choice_cards[i],
-                           (u8 *)&OBJ_VRAM + (tile = exam_choice_tiles.dimmed[i]) * 32, 96, 1);
+        LoadExamCard(screen->choice_cards[i], OBJ_TILE_ADDRESS(exam_choice_tiles.color[i]), 32, 1);
+        LoadDimmedExamCard(screen->choice_cards[i], OBJ_TILE_ADDRESS(tile = exam_choice_tiles.dimmed[i]), 96,
+                           1);
         count = CreateSprites(screen->choice_sprites[i], 90 << 16 | 100, 0x50005, tile >> 1, 0x2200);
         for (j = 0; j < count; j++) {
             struct Sprite *piece = screen->choice_sprites[i][j];

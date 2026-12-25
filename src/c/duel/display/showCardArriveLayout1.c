@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/duel.h"
 #include "game/gfx.h"
 #include "game/objanime.h"
 #include "structs/DuelFieldState.h"
@@ -20,12 +21,12 @@ s32 ShowCardArriveLayout1(u16 card) {
             DuelState.screen_step++;
             break;
         case 1: {
-            u32 position = GetFieldCursorPosition(PlaceToCursor((player << 7 & 128) | zone | index << 8));
+            u32 position = GetFieldCursorPosition(PlaceToCursor(PLAYER_ZONE(player, zone) | index << 8));
             u16 left = position;
             u32 x = left + 4;
             u32 y = (position >> 16) + 4;
 
-            ObjAnimeDraw(&DuelFieldState.objects[1], x | y << 16, 0, 0);
+            ObjAnimeDraw(&DuelFieldState.objects[1], POSITION(x, y), 0, 0);
             if (!ObjAnimeUpdate(&DuelFieldState.objects[1])) DuelState.screen_step++;
             break;
         }

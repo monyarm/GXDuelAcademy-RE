@@ -6,6 +6,6 @@ void DrawCalendarCursor(s32 column, s32 row) {
     s32 x = column * 13 + 14;
     s32 y = row * 19;
 
-    AddBlendedOamEntry(x | (y + 38) << 16, 0x40, 0xA682);
-    AddBlendedOamEntry(x | (y + 54) << 16, 0x4000, 0xA6C2);
+    AddBlendedOamEntry(POSITION(x, y + 38), OBJ_16x16, OBJ_TILE(0x282, 1, 10));
+    AddBlendedOamEntry(POSITION(x, y + 54), OBJ_16x8, OBJ_TILE(0x2C2, 1, 10));
 }

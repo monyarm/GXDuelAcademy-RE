@@ -14,5 +14,5 @@ void DrawFirstListName(s32 row, struct CardListEntry *entry) {
     InitTextCanvasClip(29, 2, 1, 12);
     if (entry->card <= card_total_number && entry->card != 0) CardListScreen.draw_entry(4, 3, entry);
     tile = row * 58;
-    CopyTextToBg((u8 *)&VRAM + 0xA840 + tile * 32, 0);
+    CopyTextToBg(BG_TILE_ADDRESS(2, 0x142 + tile), 0);
 }

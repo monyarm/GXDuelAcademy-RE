@@ -19,7 +19,7 @@ void DrawPasswordCardDetails(u16 card) {
     F_080D677C(card);
     DrawCardLevelOrSubtype(card);
     F_080D688C(card);
-    map = (u16 *)((u8 *)&VRAM + 0x1040);
+    map = BG_MAP_CELL(2, 0, 1);
     tile = 1;
     for (row = 0; row < 18; row++) {
         for (col = 0; col < 14; col++) *map++ = tile++;

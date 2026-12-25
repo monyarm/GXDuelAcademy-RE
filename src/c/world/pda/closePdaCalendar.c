@@ -14,13 +14,13 @@ s32 ClosePdaCalendar(void) {
     switch (PdaScreen.substep) {
         case 0:
             FastClearMemory(&OAM, sizeof(OAM));
-            FastClearMemory((u8 *)&VRAM + 0x1000, 0x800);
+            FastClearMemory(BG_MAP(2), 0x800);
             REG_DISPCNT &= ~DISPCNT_BG1;
-            FastClearMemory((u8 *)&VRAM + 0x1800, 0x800);
-            REG_BG0CNT = 0x304;
-            F_080C45E0((u8 *)&VRAM + 0x1800, 0, 0, 15, 8, scene_pda_ui_1);
+            FastClearMemory(BG_MAP(3), 0x800);
+            REG_BG0CNT = BGCNT_PRIO(0) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(3);
+            F_080C45E0(BG_MAP(3), 0, 0, 15, 8, scene_pda_ui_1);
             REG_DISPCNT |= DISPCNT_BG1;
-            REG_DISPCNT &= 0x97FF;
+            REG_DISPCNT &= (u16) ~(DISPCNT_BG3 | DISPCNT_WIN0 | DISPCNT_WIN1);
             BgResetOffsets();
             PdaScreen.substep++;
             break;

@@ -10,7 +10,7 @@ s32 ScrollCardTextUp(void) {
 
         CardListScreen.text_line--;
         row = CardListScreen.text_line;
-        dst = (u8 *)&OBJ_VRAM + 0x2C00;
+        dst = OBJ_TILE_ADDRESS(0x160);
         dst += (u16)(row % 14u) * 512;
         CopyCanvasRows(dst, row, 1);
         return 1;

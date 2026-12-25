@@ -22,10 +22,10 @@ void DrawNoCardsMessage(u16 list) {
     DrawText(x, 3, TEXT_OUTLINE | CARD_LIST_TEXT_BLACK, str_there_are_no_cards);
     DrawText(x, 3, CARD_LIST_TEXT_WHITE, str_there_are_no_cards);
     if (list == 1) {
-        CopyTextToBg((u8 *)&VRAM + 0xE240, 0);
+        CopyTextToBg(BG_TILE_ADDRESS(3, 0x112), 0);
         PlaceSecondListNames();
     } else {
-        CopyTextToBg((u8 *)&VRAM + 0xB6C0, 0);
+        CopyTextToBg(BG_TILE_ADDRESS(2, 0x1B6), 0);
         PlaceFirstListNames();
     }
 }

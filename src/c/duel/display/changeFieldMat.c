@@ -20,16 +20,16 @@ s32 ChangeFieldMat(u32 mat) {
             ClearScreenFade();
             switch (DuelFieldState.layout) {
                 case 0:
-                    REG_WINOUT = 0x3F1F;
-                    REG_WININ = 0x1F;
+                    REG_WINOUT = WINCNT_BUILD(WINCNT_ALL, WINCNT_ALL | WINCNT_BLD);
+                    REG_WININ = WINCNT_ALL;
                     REG_WIN0H = 0;
                     REG_WIN0V = 0;
                     break;
                 case 1:
                     REG_WIN0H = WINDOW_RANGE(74, 190);
                     REG_WIN0V = WINDOW_RANGE(40, 96);
-                    REG_WININ = 0x3F;
-                    REG_WINOUT = 0x1F;
+                    REG_WININ = WINCNT_ALL | WINCNT_BLD;
+                    REG_WINOUT = WINCNT_ALL;
                     break;
                 case 2:
                     REG_WIN0H = WINDOW_RANGE(57, 199);
@@ -44,8 +44,8 @@ s32 ChangeFieldMat(u32 mat) {
                             REG_WIN0V = WINDOW_RANGE(65, 136);
                             break;
                     }
-                    REG_WININ = 0x3F;
-                    REG_WINOUT = 0x1F;
+                    REG_WININ = WINCNT_ALL | WINCNT_BLD;
+                    REG_WINOUT = WINCNT_ALL;
                     break;
             }
             DuelFieldState.step++;
@@ -73,9 +73,9 @@ s32 ChangeFieldMat(u32 mat) {
                         tiles = 206;
                         break;
                 }
-                LoadDataInWordChuncks((u8 *)&VRAM + 0x4040, duel_field_designs[mat][DuelFieldState.layout],
+                LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 2), duel_field_designs[mat][DuelFieldState.layout],
                                       tiles * 32);
-                LoadDataInWordChuncks((u8 *)&PLTT + 8 * 32, duel_field_palettes[mat], 32);
+                LoadDataInWordChuncks(BG_PALETTE(8), duel_field_palettes[mat], 32);
                 DuelFieldState.mat = mat;
                 DuelFieldState.step++;
             }

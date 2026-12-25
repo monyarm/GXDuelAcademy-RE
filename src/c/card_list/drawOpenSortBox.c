@@ -20,11 +20,11 @@ void DrawOpenSortBox(void) {
                 F_080B7790(column * 16 + 23, top - 1);
                 DrawNameBubble(3, CardListScreen.box_choice, SCREEN_POSITION(column * 16 + 32, 48));
             }
-            AddOamEntry((column * 16 + 24) | top << 16, OBJ_16x16, (column * 2 + 160) | 0x2400);
-            AddOamEntry((column * 16 + 24) | (top - 8) << 16, OBJ_16x32, OBJ_TILE(0x21, 1, 4));
+            AddOamEntry(POSITION(column * 16 + 24, top), OBJ_16x16, (column * 2 + 160) | 0x2400);
+            AddOamEntry(POSITION(column * 16 + 24, top - 8), OBJ_16x32, OBJ_TILE(0x21, 1, 4));
             column++;
         }
     }
     AddOamEntry((top - 8) << 16 | 16, OBJ_8x32, OBJ_TILE(0x20, 1, 4));
-    AddOamEntry((column * 16 + 24) | (top - 8) << 16, OBJ_8x32, OBJ_TILE(0x2B, 1, 4));
+    AddOamEntry(POSITION(column * 16 + 24, top - 8), OBJ_8x32, OBJ_TILE(0x2B, 1, 4));
 }

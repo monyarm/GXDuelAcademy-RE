@@ -21,15 +21,15 @@ u16 ShowFinalCountdownTurn(u16 turn) {
 
     switch (SpecialWinScreen.step) {
         case 0:
-            LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x140, fx_fire_pal, 32);
-            LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, fx_fire, 16, 4);
+            LoadDataInWordChuncks(OBJ_PALETTE(10), fx_fire_pal, 32);
+            LoadTiles2D(OBJ_TILE_ADDRESS(0x200), fx_fire, 16, 4);
             for (i = 0; i < 2; i++) {
                 ObjAnimeInit(GetWinEffect(i), fx_fire_layout, OBJ_TILE_PALETTE(0x200, 10), 1);
                 GetWinEffect(i)->tiles_2d = 1;
                 ObjAnimeSetAnim(GetWinEffect(i), i, i);
             }
             SpecialWinScreen.flame_frames = 0;
-            REG_BLDCNT = 206;
+            REG_BLDCNT = BLDCNT_BLACK | BLDCNT_TOP(BLDCNT_BG1 | BLDCNT_BG2 | BLDCNT_BG3);
             REG_BLDY = 0;
             SpecialWinScreen.step++;
             return 0;
@@ -88,7 +88,7 @@ u16 ShowFinalCountdownTurn(u16 turn) {
             ObjAnimeUpdate(&SpecialWinScreen.effects[1]);
             REG_BLDY = 8 - SpecialWinScreen.substep++;
             if (SpecialWinScreen.substep > 8u) {
-                REG_BLDCNT = 191;
+                REG_BLDCNT = BLDCNT_WHITE | BLDCNT_TOP(BLDCNT_ALL | BLDCNT_BACKDROP);
                 SpecialWinScreen.substep = 0;
                 SpecialWinScreen.step++;
             }

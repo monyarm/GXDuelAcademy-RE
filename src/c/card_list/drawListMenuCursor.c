@@ -18,5 +18,5 @@ void DrawListMenuCursor(void) {
             row++;
         }
     }
-    DrawNameBubble(1, CardListScreen.menu_entry, (row * 24 + 36) | 48 << 16);
+    DrawNameBubble(1, CardListScreen.menu_entry, POSITION(row * 24 + 36, 48));
 }

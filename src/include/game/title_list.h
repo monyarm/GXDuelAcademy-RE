@@ -18,12 +18,12 @@ void AddOamEntry(u32 position, u16 size, u16 tile);
     }
 
 /* the chosen title as sprites, with how many of its duels are won */
-#define DEFINE_DRAW_TITLE(name, draw_count)                                                          \
-    void name(u16 y, u16 number) {                                                                   \
-        s32 i;                                                                                       \
-                                                                                                     \
-        draw_count(184, y + 10, number);                                                             \
-        for (i = 0; i < 6; i++) AddOamEntry(i * 32 | (y + 8) << 16, 0x4080, (i * 4 + 256) | 0xF400); \
+#define DEFINE_DRAW_TITLE(name, draw_count)                                                              \
+    void name(u16 y, u16 number) {                                                                       \
+        s32 i;                                                                                           \
+                                                                                                         \
+        draw_count(184, y + 10, number);                                                                 \
+        for (i = 0; i < 6; i++) AddOamEntry(POSITION(i * 32, y + 8), OBJ_32x16, (i * 4 + 256) | 0xF400); \
     }
 
 #endif

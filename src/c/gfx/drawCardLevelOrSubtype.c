@@ -21,7 +21,7 @@ void DrawCardLevelOrSubtype(u16 card) {
             palette = ui_duel_subtype_marks_pal_main;
             tiles = ui_duel_subtype_marks;
             tiles += (level - 1) * 32;
-            LoadDataInWordChuncks((u8 *)&PLTT + 0xC0, palette, 32);
+            LoadDataInWordChuncks(BG_PALETTE(6), palette, 32);
             DrawTile4bppOn8bpp(SCREEN_POSITION(88, 21), 96, tiles, (void *)0x40E0002);
             break;
         }

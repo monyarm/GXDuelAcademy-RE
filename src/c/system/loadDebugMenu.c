@@ -26,7 +26,7 @@ s32 LoadDebugMenu(void) {
             map = (u16 *)&VRAM;
             tile = 32;
             for (i = 0; i < 0x400; i++) *map++ = tile++;
-            FastClearMemory((u8 *)&VRAM + 0x4400, 0x5000);
+            FastClearMemory(BG_TILE_ADDRESS(1, 0x20), 0x5000);
             SysState.step_3++;
             break;
         }
@@ -43,7 +43,7 @@ s32 LoadDebugMenu(void) {
             DrawText(16, 80, 7, str_debug_tutorial);
             DrawText(16, 96, 7, str_debug_practical_exam);
             DrawText(16, 112, 7, str_debug_event_duel);
-            CopyTextToBg((u8 *)&VRAM + 0x4400, 0);
+            CopyTextToBg(BG_TILE_ADDRESS(1, 0x20), 0);
             DrawDebugDuelistName(DebugMenu.duelist);
             DrawDebugCategory(DebugMenu.values[5]);
             SysState.step_3++;

@@ -47,7 +47,7 @@ void DrawFieldMarksLayout0(void) {
         }
         x = GetPlacePoint(DuelFieldState.cursor_column | DuelFieldState.cursor_row << 8) & 0xFFFF;
         y = GetPlacePoint(DuelFieldState.cursor_column | DuelFieldState.cursor_row << 8) >> 16;
-        AddOamEntry(x | y << 16, PointingHandLayout0.shape, POINTING_HAND_TILE());
+        AddOamEntry(POSITION(x, y), PointingHandLayout0.shape, POINTING_HAND_TILE());
     } else {
         DuelFieldState.flags &= ~FIELD_CURSOR_SHOWN;
         PointingHandLayout0.loaded = 0;

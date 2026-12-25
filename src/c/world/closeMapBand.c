@@ -12,8 +12,8 @@ u32 CloseMapBand(void) {
     MapBand.frames_left = MapBand.frames_left < 0 ? 0 : MapBand.frames_left;
     height = Div(MapBand.frames_left * 12, 30);
     dark = 8;
-    REG_WIN0H = 240;
-    REG_WIN0V = (u8)(height + 36) | (u8)(36 - height) << 8;
+    REG_WIN0H = WINDOW_RANGE(0, 240);
+    REG_WIN0V = WINDOW_RANGE_BYTES(36 - height, height + 36);
     REG_BLDY = dark;
     if (MapBand.frames_left == 0) done = 1;
     return done;

@@ -16,6 +16,6 @@ void DrawPlacesToChoose(void) {
 
         x -= 4;
         rise -= MARK_HEIGHT;
-        AddOamEntry(x | (y + rise) << 16, OBJ_16x16, ARROW_TILE);
+        AddOamEntry(POSITION(x, y + rise), OBJ_16x16, ARROW_TILE);
     }
 }

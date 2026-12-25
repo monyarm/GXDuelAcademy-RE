@@ -15,8 +15,8 @@ void ShowPackName(u16 pack) {
     InitTextCanvas(20, 2);
     DrawText(8, y, TEXT_OUTLINE | 8, name);
     DrawText(8, y, 7, name);
-    CopyTextToBg((u8 *)&VRAM + 0x9780, 0);
-    map = (u16 *)&VRAM + 0xD08;
+    CopyTextToBg(BG_TILE_ADDRESS(2, 0xBC), 0);
+    map = BG_MAP_CELL(3, 8, 8);
     tile = 188;
     for (row = 0; row <= 1; row++) {
         for (column = 0; column <= 19; column++) *map++ = tile++;

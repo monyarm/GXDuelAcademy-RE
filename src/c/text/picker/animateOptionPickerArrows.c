@@ -11,8 +11,8 @@ void AnimateOptionPickerArrows(void) {
     u32 i;
 
     if (picker) {
-        if (picker->flags & OPTION_PICKER_ON_BG) color = (u16 *)((u8 *)&PLTT + 6 + picker->palette * 32);
-        else color = (u16 *)((u8 *)&OBJ_PLTT + 6 + picker->palette * 32);
+        if (picker->flags & OPTION_PICKER_ON_BG) color = BG_COLOR(3 + picker->palette * 16);
+        else color = OBJ_COLOR(3 + picker->palette * 16);
         first = *color;
         for (i = 1; i < 3; i++) {
             color[0] = color[1];

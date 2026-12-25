@@ -2,7 +2,7 @@
 
 /* the screen map of the two answers; the chosen one gets palette 1 */
 void DrawYesNoAnswers(u16 chosen) {
-    u16 *map = (u16 *)((u8 *)&VRAM + 0x1BC6);
+    u16 *map = BG_MAP_CELL(3, 3, 15);
     u16 tile = 0x214;
     s32 x, y;
     u32 palette = chosen == 0 ? 1 : 0;

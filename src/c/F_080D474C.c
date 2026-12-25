@@ -10,7 +10,7 @@ void F_080D474C(void) {
     vu16 *palette = (vu16 *)&PLTT;
 
     LoadCardStatIcons();
-    LoadDataInWordChuncks((u8 *)&VRAM + 0x9540, ui_deck_slot_blink, 64);
+    LoadDataInWordChuncks(BG_TILE_ADDRESS(2, 0xAA), ui_deck_slot_blink, 64);
     LoadDataInWordChuncks((void *)palette, ui_deck_slot_blink_pal_0, 32);
     *palette = 0x294A;
 }

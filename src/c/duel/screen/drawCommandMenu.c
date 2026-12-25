@@ -101,8 +101,8 @@ void DrawCommandMenu(void) {
     x = position + 6;
     if (DuelFieldState.layout == 0 && DuelFieldState.cursor_row == 5) x -= 8;
     if (DuelFieldState.cursor_row < 5)
-        AddOamEntry(x | (slash_y + StillClosed(speed)) << 16, OBJ_8x16, OBJ_TILE(1, 1, 0));
+        AddOamEntry(POSITION(x, slash_y + StillClosed(speed)), OBJ_8x16, OBJ_TILE(1, 1, 0));
     else
-        AddFlippedOamEntry(x | (slash_y - StillClosed(speed)) << 16, OBJ_8x16, OBJ_TILE(1, 1, 0),
+        AddFlippedOamEntry(POSITION(x, slash_y - StillClosed(speed)), OBJ_8x16, OBJ_TILE(1, 1, 0),
                            OBJ_ATTR1_VFLIP);
 }

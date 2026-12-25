@@ -25,8 +25,8 @@ void LoadLayerBody(u32 index, u32 character, u32 set, u8 *buffer) {
     layer = &layers->layers[index];
     if (buffer == NULL) {
         BlendPixelRowsWithOffset(dialog_sprite_tiles_table[character][body],
-                                 (u8 *)&OBJ_VRAM + layer->first_tile * 32, layer->first_color, 0x2400);
-        CopyData((u16 *)&OBJ_PLTT + layer->first_color, dialog_sprite_palettes_table[character], 224);
+                                 OBJ_TILE_ADDRESS(layer->first_tile), layer->first_color, 0x2400);
+        CopyData(OBJ_COLOR(layer->first_color), dialog_sprite_palettes_table[character], 224);
         return;
     }
     CopyPixelsWithColorOffset(dialog_sprite_tiles_table[character][body], buffer, layer->first_color, 0x2400);
@@ -34,8 +34,8 @@ void LoadLayerBody(u32 index, u32 character, u32 set, u8 *buffer) {
         if (layers->uploads[i].tiles == NULL) {
             layers->uploads[i].tiles = buffer;
             layers->uploads[i].palette = dialog_sprite_palettes_table[character];
-            layers->uploads[i].tiles_dst = (u8 *)&OBJ_VRAM + layer->first_tile * 32;
-            layers->uploads[i].palette_dst = (u16 *)&OBJ_PLTT + layer->first_color;
+            layers->uploads[i].tiles_dst = OBJ_TILE_ADDRESS(layer->first_tile);
+            layers->uploads[i].palette_dst = OBJ_COLOR(layer->first_color);
             layers->uploads[i].size = 0x2400;
             return;
         }

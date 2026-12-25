@@ -14,7 +14,7 @@ void RunPdaSettingsPage(void) {
             if (OpenPdaSettings(&PdaScreen.substep)) PdaScreen.page_step = 2;
             break;
         case 2:
-            REG_BLDCNT = 0x1442;
+            REG_BLDCNT = BLDCNT_STD | BLDCNT_TOP(BLDCNT_BG1) | BLDCNT_BOT(BLDCNT_BG2 | BLDCNT_OBJ);
             REG_BLDALPHA = 8 | 8 << 8;
             REG_DISPCNT |= DISPCNT_BG1;
             PdaScreen.page_step = 3;

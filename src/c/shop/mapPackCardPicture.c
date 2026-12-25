@@ -5,7 +5,7 @@
 void MapPackCardPicture(u16 place) {
     s32 set = (u16)(PackOpening.picture_set + 1) & 1;
     u16 tile = 0x14F + set * 54;
-    u16 *map = (u16 *)((u8 *)&VRAM + 0x1800);
+    u16 *map = (u16 *)BG_MAP(3);
     s32 row, column;
     u16 left = (u16)PackOpening.scroll_x / 8;
 

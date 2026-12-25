@@ -5,7 +5,7 @@
 void DrawResultTitle(const void *text) {
     s32 x;
 
-    FillTileRect((u16 *)&VRAM + 1, 80, 27, 1);
+    FillTileRect(BG_MAP_CELL(0, 1, 0), 80, 27, 1);
     InitTextCanvas(28, 2);
     TextState.ascii = USES_ASCII_FONT();
     TextState.large = 0;
@@ -13,5 +13,5 @@ void DrawResultTitle(const void *text) {
     x = (224 - GetTextWidth(text)) / 2;
     DrawText(x, 6, TEXT_OUTLINE | TEXT_DARK_GRAY, text);
     DrawText(x, 6, TEXT_WHITE, text);
-    CopyTextToBg((u8 *)&VRAM + 0x4A00, 0);
+    CopyTextToBg(BG_TILE_ADDRESS(1, 0x50), 0);
 }

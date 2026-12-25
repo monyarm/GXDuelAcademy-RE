@@ -13,12 +13,12 @@ void StartPhaseNameAnimation(u16 phase);
 s32 ShowPhaseName(u16 phase) {
     switch (DuelState.screen_step) {
         case 0:
-            REG_BLDCNT = 206;
+            REG_BLDCNT = BLDCNT_BLACK | BLDCNT_TOP(BLDCNT_BG1 | BLDCNT_BG2 | BLDCNT_BG3);
             if (phase == PHASE_DRAW) {
-                u16 cursor = PlaceToCursor(DUEL_FIELD->select.turn_player << 7 | ZONE_DECK);
+                u16 cursor = PlaceToCursor(PLACE(DUEL_FIELD->select.turn_player, ZONE_DECK, 0));
 
-                DuelFieldState.cursor_column = cursor;
-                DuelFieldState.cursor_row = cursor >> 8;
+                DuelFieldState.cursor_column = CURSOR_COLUMN(cursor);
+                DuelFieldState.cursor_row = CURSOR_ROW(cursor);
                 DuelFieldState.flags &= ~FIELD_INFO_LOADED;
             }
             StartPhaseNameAnimation(phase);

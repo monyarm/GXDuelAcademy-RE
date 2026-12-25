@@ -12,8 +12,8 @@ void DrawChosenCard(u16 x, u16 y, u16 current) {
     if (CardListScreen.card > card_total_number || CardListScreen.card == 0) return;
     if (current) tile = CardListScreen.picture_place ? 0x390 : 0x310;
     else tile = CardListScreen.picture_place >= 0 ? 0x390 : 0x310;
-    AddOamEntry8bpp((x + 4) | (y + 12) << 16, 0x80, tile / 2 | 0x800);
+    AddOamEntry8bpp(POSITION(x + 4, y + 12), OBJ_32x32, tile / 2 | 0x800);
     if (current) palette = CardListScreen.picture_place ? 15 : 14;
     else palette = CardListScreen.picture_place >= 0 ? 15 : 14;
-    AddOamEntry(x | y << 16, OBJ_64x64, palette << 12 | 0xB18);
+    AddOamEntry(POSITION(x, y), OBJ_64x64, palette << 12 | 0xB18);
 }

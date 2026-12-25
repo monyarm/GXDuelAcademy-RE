@@ -32,6 +32,6 @@ void DrawExamQuestion(void) {
     } else {
         DrawText(0, 0, 0x107, screen->question_text);
     }
-    CopyTextToBg((u8 *)&VRAM + 0x20, 0);
+    CopyTextToBg(BG_TILE_ADDRESS(0, 1), 0);
     screen->question_size = TextState.bottom;
 }

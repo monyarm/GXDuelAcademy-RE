@@ -10,7 +10,7 @@ extern const u8 *const exam_ui_tiles_table[];
 /* each in its own colors */
 void DrawExamAnswers(void) {
     struct ExamScreen *screen = SysState.exam_screen;
-    u8 *tiles = (u8 *)&VRAM + 0x4040;
+    u8 *tiles = BG_TILE_ADDRESS(1, 2);
     u32 i;
 
     REG_DISPCNT &= ~DISPCNT_BG2;
@@ -18,7 +18,7 @@ void DrawExamAnswers(void) {
         LoadExamCard(screen->question_cards[i], tiles, i * 64 + 16, 0);
         tiles += 0x640;
     }
-    tiles = (u8 *)&VRAM + 0x5300;
+    tiles = BG_TILE_ADDRESS(1, 0x98);
     Unpack4bppTo8bpp(tiles, exam_ui_tiles_table[24], 0, 0x180);
     tiles += 0x180;
     Unpack4bppTo8bpp(tiles, exam_ui_tiles_table[25], 0, 0x180);

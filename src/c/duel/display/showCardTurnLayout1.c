@@ -37,7 +37,7 @@ s32 ShowCardTurnLayout1(void) {
 
             DuelFieldState.scratch = field_positions_0[player][zone + index].x;
             DuelFieldState.scratch_2 = field_positions_0[player][zone + index].y;
-            location = GetCardAtPlace(player << 7 | zone | index << 8);
+            location = GetCardAtPlace(PLACE(player, zone, index));
             switch (zone) {
                 case ZONE_MONSTER:
                 case ZONE_SPELL_TRAP:
@@ -46,7 +46,7 @@ s32 ShowCardTurnLayout1(void) {
                 default:
                     return 1;
             }
-            LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, sprites_field_cards_a_tiles_table[1], 16, 10);
+            LoadTiles2D(OBJ_TILE_ADDRESS(0x200), sprites_field_cards_a_tiles_table[1], 16, 10);
             ObjAnimeInit(
                 OBJECT, sprites_field_cards_a_layouts_table[1],
                 0x2000000 |
@@ -56,14 +56,14 @@ s32 ShowCardTurnLayout1(void) {
             OBJECT->fixed_wait = 1;
             OBJECT->speed = 4 - SAVE_ANIMATION_SPEED;
             START_CARD_TURN(OBJECT, from, to);
-            ObjAnimeDrawFlipped(OBJECT, DuelFieldState.scratch | DuelFieldState.scratch_2 << 16, flips, 0);
+            ObjAnimeDrawFlipped(OBJECT, POSITION(DuelFieldState.scratch, DuelFieldState.scratch_2), flips, 0);
             DuelFieldState.frames = 0;
             PLAY_CARD_TURN_SOUND(from_face_up, to_face_up);
             DuelState.screen_substep++;
             break;
         }
         case 1:
-            ObjAnimeDrawFlipped(OBJECT, DuelFieldState.scratch | DuelFieldState.scratch_2 << 16, flips, 0);
+            ObjAnimeDrawFlipped(OBJECT, POSITION(DuelFieldState.scratch, DuelFieldState.scratch_2), flips, 0);
             if (!(u16)ObjAnimeUpdate(OBJECT)) {
                 DuelFieldState.frames = 0;
                 DuelState.screen_substep++;

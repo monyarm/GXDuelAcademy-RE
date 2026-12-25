@@ -26,8 +26,8 @@ void DrawEnteredName(void) {
             text += 2;
         }
     }
-    CopyTextToBg((u8 *)&VRAM + 0x8040, 0);
-    map = (u16 *)&VRAM + 0xC0B;
+    CopyTextToBg(BG_TILE_ADDRESS(2, 2), 0);
+    map = BG_MAP_CELL(3, 11, 0);
     tile = 2;
     for (i = 0; i <= 2; i++) {
         for (column = 0; column <= 8; column++) map[column] = tile++;

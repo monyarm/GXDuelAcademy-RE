@@ -29,5 +29,5 @@ u32 GetFieldCursorPosition(u16 place) {
     }
     if ((u16)(row - 1) <= 3) x -= 4;
     if (row == 5) x += 4;
-    return x | y << 16;
+    return POSITION(x, y);
 }

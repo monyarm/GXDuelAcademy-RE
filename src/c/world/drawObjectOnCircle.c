@@ -13,5 +13,5 @@ void DrawObjectOnCircle(s32 radius, s32 n, u8 angle) {
     angle = angle + step;
     x = (radius * sine_table[angle & 127]) / 256 + 120;
     y = (radius * sine_table[(angle + 32) & 127]) / 256 + 80;
-    ObjAnimeDraw(&EndingScreen.objects[1], x | y << 16, 0, 1);
+    ObjAnimeDraw(&EndingScreen.objects[1], POSITION(x, y), 0, 1);
 }

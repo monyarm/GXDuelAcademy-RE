@@ -8,7 +8,7 @@ void ClearExamTiles(void) {
     u32 i;
 
     for (i = 0; i < 16; i++) *tiles++ = 0;
-    tiles = (u16 *)((u8 *)&VRAM + 0x4000);
+    tiles = (u16 *)BG_MAP(8);
     for (i = 0; i < 32; i++) *tiles++ = 0;
     InitExamMaps();
 }

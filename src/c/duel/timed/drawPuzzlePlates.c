@@ -21,7 +21,7 @@ void DrawPuzzlePlates(u16 level, u16 count, u16 frame) {
             if (number >= count) return;
             if (x > 239) break;
             if (SaveData.puzzles[id].won) plate = 3;
-            AddOamEntry(x | (row * 24 + 48) << 16, OBJ_64x32,
+            AddOamEntry(POSITION(x, row * 24 + 48), OBJ_64x32,
                         ((plate & 1) * 8 + (plate >> 1) * 128 + 1) | 0x8800);
         }
     }

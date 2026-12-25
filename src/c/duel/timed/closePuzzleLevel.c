@@ -38,7 +38,7 @@ void ClosePuzzleLevel(void) {
         }
         case 1:
             if (SlideOutPuzzles()) {
-                FastClearMemory((u8 *)&VRAM + 0x800, 0x1000);
+                FastClearMemory(BG_MAP(1), 0x1000);
                 TimedDuelScreen.slide = 0;
                 TimedDuelScreen.puzzle_substep++;
                 DrawPuzzleLevelTitle(20, PUZZLE_LEVEL);

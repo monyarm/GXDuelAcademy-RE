@@ -10,7 +10,7 @@
 void LoadPicture4bppAs8bpp(u16 place, u16 color, u16 tile, const u8 *picture) {
     const u16 *tile_count = (const u16 *)(picture + (8 + *(const u16 *)picture * 2));
     const vu16 *tiles = (const u16 *)(picture + (16 + *(const u16 *)picture * 2));
-    u16 *out = (u16 *)((u8 *)&VRAM + 0x4000 + tile * 32);
+    u16 *out = (u16 *)BG_TILE_ADDRESS(1, tile);
     const u16 *cell_count = (const u16 *)((const u8 *)tiles + *tile_count * 32);
     const u16 *cells = cell_count + 4;
     u16 *map;

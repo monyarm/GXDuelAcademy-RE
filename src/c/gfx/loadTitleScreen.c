@@ -17,15 +17,15 @@ void LoadTitleScreen(void) {
     struct ObjAnime *objects, *object;
     s32 i;
 
-    LoadDataInWordChuncks((u8 *)&VRAM + 0x20, bg_title_scenery, 0x18E0);
+    LoadDataInWordChuncks(BG_TILE_ADDRESS(0, 1), bg_title_scenery, 0x18E0);
     LoadDataInWordChuncks((u8 *)&PLTT,
                           bg_title_scenery_palettes[TITLE_SCREEN->palette][TITLE_SCREEN->palette_step], 192);
-    CopyScreenMap((u8 *)&VRAM + 0xF000, bg_title_scenery_map_0, 32 | 64 << 8, 0, 0);
+    CopyScreenMap(BG_MAP(30), bg_title_scenery_map_0, 32 | 64 << 8, 0, 0);
     if (IS_JAPANESE_ROM()) DrawJapaneseTitleLogo();
     else DrawEnglishTitleLogo();
     LoadTiles2D((u8 *)&OBJ_VRAM, ui_title_backdrop, 16, 16);
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x200, ui_title_backdrop_part2, 16, 16);
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, ui_title_menu_buttons, 16, 8);
+    LoadTiles2D(OBJ_TILE_ADDRESS(0x10), ui_title_backdrop_part2, 16, 16);
+    LoadTiles2D(OBJ_TILE_ADDRESS(0x200), ui_title_menu_buttons, 16, 8);
     LoadDataInWordChuncks((u8 *)&OBJ_PLTT, ui_title_backdrop_pal_0, 224);
     for (i = 0, object = TITLE_SCREEN->objects, objects = object; i < 3; object++, i++) {
         if (i == 2) {

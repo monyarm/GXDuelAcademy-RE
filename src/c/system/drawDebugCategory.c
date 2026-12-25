@@ -9,5 +9,5 @@ void DrawDebugCategory(u32 category) {
     TextState.large = 1;
     SELECT_FONT_GLYPHS();
     DrawText(0, 0, TEXT_WHITE, debug_categories_table[category]);
-    CopyTextToObj((u8 *)&OBJ_VRAM + 0x3200, 0);
+    CopyTextToObj(OBJ_TILE_ADDRESS(0x190), 0);
 }

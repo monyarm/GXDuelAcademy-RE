@@ -2,7 +2,7 @@
 
 void DrawShopLabelBox(u16 cell, u16 width) {
     u16 tile = 0x10AA;
-    u16 *map = (u16 *)((u8 *)&VRAM + 0x1000);
+    u16 *map = (u16 *)BG_MAP(2);
     s32 i;
 
     map += cell;

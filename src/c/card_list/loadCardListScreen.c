@@ -47,12 +47,12 @@ void LoadCardListScreen(void) {
     LoadCardListSprites();
     REG_DISPCNT = 0;
     SysState.unk_174 = 1;
-    REG_BG3CNT = 7;
-    REG_BG2CNT = 0x10A;
-    REG_BG0CNT = 0x209;
+    REG_BG3CNT = BGCNT_PRIO(3) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(0);
+    REG_BG2CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(1);
+    REG_BG0CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(2);
     LoadListCornerTiles(11);
-    LoadDataInWordChuncks((u8 *)&VRAM + 0x4000, bg_deck_edit, 0x2000);
-    LoadDataInWordChuncks((u16 *)&PLTT + 16, bg_deck_edit_palettes[CardListScreen.unk_1903_0], 96);
+    LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 0), bg_deck_edit, 0x2000);
+    LoadDataInWordChuncks(BG_PALETTE(1), bg_deck_edit_palettes[CardListScreen.unk_1903_0], 96);
     LoadDeckEditBackground();
     DrawListTitles();
     if (CardListScreen.scroll[0].as_pictures) DrawFirstListPictures();
@@ -73,5 +73,5 @@ void LoadCardListScreen(void) {
         DrawChosenCardCounts(CardListData.active_list, CardListData.lists[CardListData.active_list].chosen);
         LoadChosenCardPicture(entry);
     }
-    REG_DISPCNT |= 0x1C00;
+    REG_DISPCNT |= DISPCNT_BG2 | DISPCNT_BG3 | DISPCNT_OBJ;
 }

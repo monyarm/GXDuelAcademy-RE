@@ -11,8 +11,8 @@ s32 OpenMiddleWindow(void) {
     shown = 20 - EventWork.frames_left;
     width = Div(shown * 120, 20);
     dark = Div(shown * 8, 20);
-    REG_WIN0H = (u8)(width + 120) | (u8)(120 - width) << 8;
-    REG_WIN0V = 0x88A0;
+    REG_WIN0H = WINDOW_RANGE_BYTES(120 - width, width + 120);
+    REG_WIN0V = WINDOW_RANGE(136, 160);
     REG_BLDY = dark;
     if (EventWork.frames_left == 0) return 1;
     return 0;

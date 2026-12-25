@@ -20,7 +20,7 @@ void DrawDuelistReply(u16 kind, u16 duelist, u16 a2) {
     InitTextCanvasWrap(12, 64, 1, 4);
     DrawText(1, 1, 0x2008, shadow);
     DrawText(1, 1, 7, text);
-    CopyCanvasRows((u8 *)&OBJ_VRAM + 0x4000, 0, 15);
+    CopyCanvasRows(OBJ_TILE_ADDRESS(0x200), 0, 15);
     TextState.pixels_4bpp = 0;
     PdaDuelistsScreen.text_height = (TextState.bottom + 7) / 8;
     PdaDuelistsScreen.unk_8 = 0;

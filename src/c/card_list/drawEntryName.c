@@ -24,5 +24,5 @@ void DrawEntryName(struct CardListEntry *entry) {
         if (width > 189) SetListRowHBlank(1, width / 8u + 6);
         else SetListRowHBlank(0, 0);
     }
-    CopyTextToBg((u8 *)&VRAM + 0x9840, 0);
+    CopyTextToBg(BG_TILE_ADDRESS(2, 0xC2), 0);
 }

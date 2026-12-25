@@ -8,11 +8,11 @@ void DrawListScrollArrows(u16 top, u16 row, u16 count) {
     s32 entry = top + row;
 
     if (entry > 0) {
-        AddOamEntry(112 | (y - 8) << 16, OBJ_16x8, 0x1698);
-        if (!REGION_JP) AddOamEntry(128 | (y - 8) << 16, OBJ_32x8, 0x169A);
+        AddOamEntry(POSITION(112, y - 8), OBJ_16x8, OBJ_TILE(0x298, 1, 1));
+        if (!REGION_JP) AddOamEntry(POSITION(128, y - 8), OBJ_32x8, OBJ_TILE(0x29A, 1, 1));
     }
     if (entry < count - 1) {
-        AddOamEntry(112 | (y + 16) << 16, OBJ_16x8, 0x16B8);
-        if (!REGION_JP) AddOamEntry(128 | (y + 16) << 16, OBJ_32x8, 0x16BA);
+        AddOamEntry(POSITION(112, y + 16), OBJ_16x8, OBJ_TILE(0x2B8, 1, 1));
+        if (!REGION_JP) AddOamEntry(POSITION(128, y + 16), OBJ_32x8, OBJ_TILE(0x2BA, 1, 1));
     }
 }

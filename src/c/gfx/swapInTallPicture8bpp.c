@@ -12,12 +12,12 @@ u32 SwapInTallPicture8bpp(u16 place, u32 color, u16 tile, const u8 *picture, u8 
     FastClearMemory(map, sizeof(map));
     DRAW_PICTURE_CELLS(540);
     WAIT_FOR_VBLANK();
-    CpuFastSet(picture + 10, (u8 *)&PLTT + 2, ((u32)(scene[0] - 1) / 2) & 0x1FFFFF);
+    CpuFastSet(picture + 10, BG_COLOR(1), ((u32)(scene[0] - 1) / 2) & 0x1FFFFF);
     *(vu16 *)&PLTT = 0;
     CpuFastSet(tiles, tiles_out, 0x18E0);
     CpuFastSet(map, map_out, sizeof(map) / 4);
     CpuFastSet(tiles, tiles_out, (*tile_count * 64 / 4) & 0x1FFFFF);
-    map_out = (u8 *)&VRAM + 0xF000;
+    map_out = BG_MAP(30);
     for (i = 0; i < *cell_count - 540; i++) {
         u16 at = *cells++;
         u16 entry = *cells++;

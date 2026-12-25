@@ -18,14 +18,14 @@ void ScrollRunningText(void) {
 
             column = left - ACTIVATION_SETTING_SCREEN->name_width;
         }
-        dst = (u16 *)((u8 *)&VRAM + 0xC00) + x;
+        dst = BG_MAP_CELL(1, 0, 16) + x;
         tile = (column + 1) & 0x1FF;
         if (column > ACTIVATION_SETTING_SCREEN->name_width) {
             *dst = 0;
-            ((u16 *)((u8 *)&VRAM + 0xC40))[x] = 0;
+            (BG_MAP_CELL(1, 0, 17))[x] = 0;
         } else {
             *dst = tile;
-            ((u16 *)((u8 *)&VRAM + 0xC40))[x] = tile + 64;
+            (BG_MAP_CELL(1, 0, 17))[x] = tile + 64;
         }
         if (++ACTIVATION_SETTING_SCREEN->name_column >= ACTIVATION_SETTING_SCREEN->name_width + 5)
             ACTIVATION_SETTING_SCREEN->name_column = 0;

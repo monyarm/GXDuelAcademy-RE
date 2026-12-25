@@ -26,7 +26,7 @@ void DrawPdaLinkText(void) {
             DrawText(4, 20, 8, str_trade_cards_with_another_gba_via_game_li);
             break;
     }
-    CopyTextToBg((u8 *)&VRAM + 0xA940, 0);
+    CopyTextToBg(BG_TILE_ADDRESS(2, 0x14A), 0);
     TextState.pixels_4bpp = 0;
     FillDuelRecordTextMap();
 }

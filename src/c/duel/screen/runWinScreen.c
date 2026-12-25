@@ -35,8 +35,8 @@ u16 RunWinScreen(void) {
 
     switch (DuelState.screen_step) {
         case 0:
-            LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x140, ui_duel_text_win_pal_0, 192);
-            LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, ui_duel_text_win, 16, 16);
+            LoadDataInWordChuncks(OBJ_PALETTE(10), ui_duel_text_win_pal_0, 192);
+            LoadTiles2D(OBJ_TILE_ADDRESS(0x200), ui_duel_text_win, 16, 16);
             DuelFieldState.scratch = 0;
             DuelState.screen_step++;
             PlaySfx(SOUND_DUEL_WIN);
@@ -80,8 +80,8 @@ u16 RunWinScreen(void) {
             DRAW_STANDING(LETTER_I);
             DRAW_STANDING(LETTER_N);
             if (++DuelState.screen_substep > 48u) {
-                REG_BLDCNT = 0x3F40;
-                REG_BLDALPHA = 16;
+                REG_BLDCNT = BLDCNT_STD | BLDCNT_BOT(BLDCNT_ALL | BLDCNT_BACKDROP);
+                REG_BLDALPHA = BLDALPHA_BUILD(16, 0);
                 DuelState.screen_substep = 0;
                 DuelState.screen_step++;
             }

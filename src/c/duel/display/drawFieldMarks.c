@@ -28,7 +28,7 @@ void DrawFieldMarks(void) {
             x += 2;
             y += 4;
         }
-        AddOamEntry(x | (y - 4) << 16, OBJ_32x32, flipped << 10 | 14);
+        AddOamEntry(POSITION(x, y - 4), OBJ_32x32, flipped << 10 | 14);
     } else {
         DuelFieldState.flags &= ~FIELD_CURSOR_SHOWN;
     }

@@ -19,8 +19,8 @@ u16 RunDuelResultScreen(u16 succeeded) {
 
     switch (DuelState.screen_step) {
         case 0:
-            LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x140, result_banner_palettes[succeeded], 192);
-            LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, result_banner_images[succeeded][english], 16, 8);
+            LoadDataInWordChuncks(OBJ_PALETTE(10), result_banner_palettes[succeeded], 192);
+            LoadTiles2D(OBJ_TILE_ADDRESS(0x200), result_banner_images[succeeded][english], 16, 8);
             DuelState.screen_step++;
             return 0;
         case 1:
@@ -71,8 +71,8 @@ u16 RunDuelResultScreen(u16 succeeded) {
             }
             if (++DuelFieldState.frames > 31u) {
                 DuelFieldState.frames = 0;
-                REG_BLDCNT = 0x3F40;
-                REG_BLDALPHA = 16;
+                REG_BLDCNT = BLDCNT_STD | BLDCNT_BOT(BLDCNT_ALL | BLDCNT_BACKDROP);
+                REG_BLDALPHA = BLDALPHA_BUILD(16, 0);
                 DuelState.screen_step++;
             }
             return 0;
@@ -88,7 +88,7 @@ u16 RunDuelResultScreen(u16 succeeded) {
                                       OBJ_SCALE(256, DuelFieldState.frames * 4 + 256));
                 }
             }
-            REG_BLDALPHA = (u8)(16 - DuelFieldState.frames / 2) | (u8)(DuelFieldState.frames / 2) << 8;
+            REG_BLDALPHA = BLEND_WEIGHTS(16 - DuelFieldState.frames / 2, DuelFieldState.frames / 2);
             if (++DuelFieldState.frames > 32u) {
                 DuelFieldState.frames = 0;
                 DuelState.screen_step++;

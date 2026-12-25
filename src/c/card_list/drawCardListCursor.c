@@ -36,8 +36,8 @@ void DrawCardListCursor(void) {
     u16 left, right, top, bottom;
     s32 gap; /* the column between two lists */
 
-    REG_BLDCNT = 0x3F41;
-    REG_BLDALPHA = 0x0A06;
+    REG_BLDCNT = BLDCNT_STD | BLDCNT_TOP(BLDCNT_BG0) | BLDCNT_BOT(BLDCNT_ALL | BLDCNT_BACKDROP);
+    REG_BLDALPHA = BLDALPHA_BUILD(6, 10);
     DrawDeckListTabs();
     map += 4 * 32;
     switch (CardListScreen.mode) {

@@ -15,7 +15,7 @@ Literals       : 10398/13599 (76.462%) named in function pools/tables
   placeholders : 227 of the named are UnkRam_/unk_ names awaiting review
 Functions in C : 3350/3834 (87.376%)
 Bytes in C     : 613980/990428 (61.991%) of the Thumb code
-C literals     : 18 raw address constants in 17 src/c files (want a gba.h name or a symbol)
+C literals     : 12 raw address constants in 11 src/c files (want a gba.h name or a symbol)
 Function names : 3387/3864 (87.655%) named, rest F_<ADDR>
 RAM names      : 95/145 (65.517%) named, rest UnkRam_<ADDR>
 Struct fields  : 1286/2085 (61.679%) named, rest unk_<off>

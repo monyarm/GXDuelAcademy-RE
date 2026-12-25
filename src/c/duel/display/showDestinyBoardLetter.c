@@ -15,14 +15,14 @@ void PlayMusic(u32 song);
 u16 ShowDestinyBoardLetter(u16 letter) {
     switch (SpecialWinScreen.step) {
         case 0:
-            LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x140, sprites_destiny_board_letters_pal, 32);
-            LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, sprites_destiny_board_letters, 16, 16);
-            LoadTiles2D((u8 *)&OBJ_VRAM + 0x4200, sprites_destiny_board_letters_part2, 16, 16);
+            LoadDataInWordChuncks(OBJ_PALETTE(10), sprites_destiny_board_letters_pal, 32);
+            LoadTiles2D(OBJ_TILE_ADDRESS(0x200), sprites_destiny_board_letters, 16, 16);
+            LoadTiles2D(OBJ_TILE_ADDRESS(0x210), sprites_destiny_board_letters_part2, 16, 16);
             ObjAnimeInit(&SpecialWinScreen.effects[0], sprites_destiny_board_letters_layout,
                          OBJ_TILE_PALETTE(0x200, 10), 1);
             GetWinEffect(0)->tiles_2d = 1;
             ObjAnimeSetAnim(&SpecialWinScreen.effects[0], 0, 0);
-            REG_BLDCNT = 206;
+            REG_BLDCNT = BLDCNT_BLACK | BLDCNT_TOP(BLDCNT_BG1 | BLDCNT_BG2 | BLDCNT_BG3);
             REG_BLDY = 0;
             if (letter == 5) PlayMusic(MUSIC_DESTINY_BOARD_WIN);
             SpecialWinScreen.step++;
@@ -56,7 +56,7 @@ u16 ShowDestinyBoardLetter(u16 letter) {
             if (SpecialWinScreen.substep > 8u) return 1;
             return 0;
         case 5:
-            REG_BLDCNT = 255;
+            REG_BLDCNT = BLDCNT_BLACK | BLDCNT_TOP(BLDCNT_ALL | BLDCNT_BACKDROP);
             REG_BLDY = SpecialWinScreen.substep++ + 8;
             ObjAnimeDraw(&SpecialWinScreen.effects[0], SCREEN_POSITION(88, 32), 0, 0);
             ObjAnimeUpdate(&SpecialWinScreen.effects[0]);

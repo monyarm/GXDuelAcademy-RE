@@ -15,8 +15,8 @@ void LoadPuzzlePlates(u16 level, u16 count) {
 
     if (level > 8) set = 4;
     else if (level > 6) set = 1;
-    LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x100, puzzle_plate_palettes[set], 32);
-    dst = (u8 *)&OBJ_VRAM + 32;
+    LoadDataInWordChuncks(OBJ_PALETTE(8), puzzle_plate_palettes[set], 32);
+    dst = OBJ_TILE_ADDRESS(1);
     src = puzzle_plate_tiles[set];
     for (i = 0; i < 6; i++) {
         LoadDataInWordChuncks(dst, src, 7 * 32);

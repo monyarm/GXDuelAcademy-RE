@@ -25,7 +25,7 @@ void DrawDeckListRow(u16 index) {
     tile += index;
     tile *= 4;
     tile += 0x142;
-    CopyTextToBg((u8 *)&VRAM + 0x8000 + tile * 32, 0);
+    CopyTextToBg(BG_TILE_ADDRESS(2, tile), 0);
     map = CardListScreen.bg_maps[1][0];
     map += index * 64 + 128;
     for (i = 0; i <= 9; i++) *map++ = tile++;

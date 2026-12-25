@@ -54,7 +54,7 @@ s32 RunEndingParts(void) {
         case 5:
             ObjAnimeDraw(&EndingScreen.objects[0], KURIBOH_PLACE, 0, 0);
             if (FadeOut(1)) {
-                FastClearMemory((u8 *)&VRAM + 0xF000, 0x800);
+                FastClearMemory(BG_MAP(30), 0x800);
                 DrawPictureOnScreen(0, 32, 358, scene_title_konami_logo, 0x1E00);
                 REG_DISPCNT = DISPCNT_BG3;
                 EndingScreen.substep = 0;

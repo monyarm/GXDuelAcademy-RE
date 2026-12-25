@@ -7,10 +7,10 @@ u32 CrossFadeRoomPictures(s32 total) {
     s32 level;
 
     total = total == 0 ? 1 : total;
-    REG_DISPCNT &= 0xE0FF;
-    REG_DISPCNT |= 0x1D00;
+    REG_DISPCNT &= (u16) ~(DISPCNT_BG0 | DISPCNT_BG1 | DISPCNT_BG2 | DISPCNT_BG3 | DISPCNT_OBJ);
+    REG_DISPCNT |= DISPCNT_BG0 | DISPCNT_BG2 | DISPCNT_BG3 | DISPCNT_OBJ;
     RoomState.wait_frames -= SAVE_ANIMATION_SPEED + 1;
     RoomState.wait_frames = RoomState.wait_frames < 0 ? 0 : RoomState.wait_frames;
     level = Div(RoomState.wait_frames * 16, total);
-    REG_BLDALPHA = (u8)level | (u8)(16 - level) << 8;
+    REG_BLDALPHA = BLEND_WEIGHTS(level, 16 - level);
 }

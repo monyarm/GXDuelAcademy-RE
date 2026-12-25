@@ -28,11 +28,11 @@ s32 ShowCardPutDownLayout0(void) {
 
     switch (DuelState.screen_substep) {
         case 0: {
-            u8 frame = GetCardFrame(GetCardAtPlace(player << 7 | zone | index << 8));
+            u8 frame = GetCardFrame(GetCardAtPlace(PLACE(player, zone, index)));
 
-            LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, sprites_field_cards_b_tiles_table[26], 16, 4);
+            LoadTiles2D(OBJ_TILE_ADDRESS(0x200), sprites_field_cards_b_tiles_table[26], 16, 4);
             ObjAnimeInit(OBJECT, sprites_field_cards_b_layouts_table[26],
-                         0x2000000 | FRAME_OBJ_PALETTE(frame), 1);
+                         OBJ_TILE_PALETTE(0x200, FRAME_OBJ_PALETTE(frame)), 1);
             OBJECT->tiles_2d = 1;
             OBJECT->fixed_wait = 1;
             OBJECT->reverse = 1;
@@ -49,7 +49,7 @@ s32 ShowCardPutDownLayout0(void) {
             s32 top = y;
 
             top += bounce;
-            ObjAnimeDraw(OBJECT, x | top << 16, 0, 0);
+            ObjAnimeDraw(OBJECT, POSITION(x, top), 0, 0);
             if (!ObjAnimeUpdate(OBJECT)) return 1;
             break;
         }

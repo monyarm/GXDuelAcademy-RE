@@ -31,16 +31,16 @@ void DrawListScrollBar(void) {
         y = (TRACK_HEIGHT - height) * ACTIVE_SCROLL.top / (s32)(count - shown);
     }
     height -= 6;
-    AddOamEntry(x | (y + 29) << 16, OBJ_8x8, OBJ_TILE(0x2AC, 2, 1));
+    AddOamEntry(POSITION(x, y + 29), OBJ_8x8, OBJ_TILE(0x2AC, 2, 1));
     y += 3;
     for (i = 0; i < height / 8; i++) {
-        AddOamEntry(x | (y + 34) << 16, OBJ_8x8, OBJ_TILE(0x2AE, 2, 1));
+        AddOamEntry(POSITION(x, y + 34), OBJ_8x8, OBJ_TILE(0x2AE, 2, 1));
         y += 8;
     }
     height &= 7;
     if (height != 0) {
-        AddOamEntry(x | (y + 34) << 16, OBJ_8x8, OBJ_TILE(0x2B6 - height, 2, 1));
+        AddOamEntry(POSITION(x, y + 34), OBJ_8x8, OBJ_TILE(0x2B6 - height, 2, 1));
         y += height;
     }
-    AddOamEntry(x | (y + 34) << 16, OBJ_8x8, OBJ_TILE(0x2AD, 2, 1));
+    AddOamEntry(POSITION(x, y + 34), OBJ_8x8, OBJ_TILE(0x2AD, 2, 1));
 }

@@ -11,9 +11,9 @@ void BlitCardSpriteDirect(u16 card, u16 tile, u8 palette) {
     s32 row, i;
 
     for (row = 0; row < 10; row++) {
-        u16 *dst = (u16 *)((u8 *)&OBJ_VRAM + (row * 32 + tile) * 32);
+        u16 *dst = (u16 *)OBJ_TILE_ADDRESS(row * 32 + tile);
 
         for (i = 0; i < 0x140; i++) *dst++ = PaletteTransformPixel(*src++, palette);
     }
-    LoadDataInWordChuncks((u8 *)&OBJ_PLTT + palette * 32, card_palettes[card], 128);
+    LoadDataInWordChuncks(OBJ_PALETTE(palette), card_palettes[card], 128);
 }

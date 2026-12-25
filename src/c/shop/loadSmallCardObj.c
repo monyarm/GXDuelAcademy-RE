@@ -28,11 +28,10 @@ void LoadSmallCardObj(u16 card, u16 slot) {
     } else {
         frame = (card_stats[card] & 0xC0000u) >> 18;
     }
-    LoadDataInWordChuncks((u16 *)&OBJ_PLTT + (slot * 3 + 1) * 16, ui_card_info_frame_small_pal_normal[frame],
-                          32);
+    LoadDataInWordChuncks(OBJ_PALETTE(slot * 3 + 1), ui_card_info_frame_small_pal_normal[frame], 32);
     palette = (u16)(slot * 3 + 2);
-    LoadDataInWordChuncks((u16 *)&OBJ_PLTT + palette * 16, card_thumb_palettes[card], 64);
-    dst = (u16 *)((u8 *)&OBJ_VRAM + 0x2000 + slot * 0x1000);
+    LoadDataInWordChuncks(OBJ_PALETTE(palette), card_thumb_palettes[card], 64);
+    dst = (u16 *)OBJ_TILE_ADDRESS(0x100 + slot * 128);
     src = card_thumb_bitmaps[card];
     for (y = 0; y < 4; y++) {
         for (x = 0; x < 128; x++) *dst++ = *src++ + ((palette << 12) + (palette << 4));

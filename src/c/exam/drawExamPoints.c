@@ -23,16 +23,16 @@ void DrawExamPoints(s32 points) {
         DrawAsciiNumber(x, 1, 0x2107, digit);
         DrawAsciiNumber(x, 1, 0x109, digit);
     }
-    CopyTextToObj((u8 *)&OBJ_VRAM + tile * 32, 0);
+    CopyTextToObj(OBJ_TILE_ADDRESS(tile), 0);
     tile = 222;
     digit = Mod(points, 10);
     InitTextCanvas(2, 2);
     DrawAsciiNumber(1, 1, 0x2107, digit);
     DrawAsciiNumber(1, 1, 0x109, digit);
-    CopyTextToObj((u8 *)&OBJ_VRAM + tile * 32, 0);
+    CopyTextToObj(OBJ_TILE_ADDRESS(tile), 0);
     tile += 64;
     InitTextCanvas(2, 2);
     DrawText(1, 1, 0x2107, str_points);
     DrawText(1, 1, 0x109, str_points);
-    CopyTextToObj((u8 *)&OBJ_VRAM + tile * 32, 0);
+    CopyTextToObj(OBJ_TILE_ADDRESS(tile), 0);
 }

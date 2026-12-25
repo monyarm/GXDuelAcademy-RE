@@ -14,5 +14,5 @@ void ResetBgAffine(void) {
     REG_BG3PB = 0;
     REG_BG3PC = 0;
     REG_BG3PD = 0x100;
-    REG_BG0CNT = 4;
+    REG_BG0CNT = BGCNT_PRIO(0) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(0);
 }

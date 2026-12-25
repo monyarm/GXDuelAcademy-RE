@@ -8,7 +8,7 @@ void ShowChoiceInColor(u32 n);
 /* moves the four corners of the frame to the choice made and lets its colours go round */
 void AnimateChoiceFrame(u16 has_cards) {
     struct ExamScreen *screen = SysState.exam_screen;
-    u16 *palette = (u16 *)&OBJ_PLTT + 16;
+    u16 *palette = (u16 *)OBJ_PALETTE(1);
     u16 first;
     u32 i;
 
@@ -27,7 +27,7 @@ void AnimateChoiceFrame(u16 has_cards) {
             screen->show_card_name = 1;
         }
     }
-    MoveSprites(screen->arrows, 4, screen->frame_x | screen->frame_y << 16);
+    MoveSprites(screen->arrows, 4, POSITION(screen->frame_x, screen->frame_y));
     first = palette[8];
     for (i = 8; i <= 14; i++) palette[i] = palette[i + 1];
     palette[15] = first;

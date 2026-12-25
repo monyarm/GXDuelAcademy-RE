@@ -10,9 +10,9 @@ void InitTextBox(struct TextBox *box, void *canvas, u32 tile, u32 palette, u32 f
     box->palette = palette;
     box->style = 0;
     if (flags & TEXT_BOX_ON_BG) {
-        LoadTextBoxPalette((u16 *)&PLTT + palette * 16, 0);
+        LoadTextBoxPalette((u16 *)BG_PALETTE(palette), 0);
     } else {
-        LoadTextBoxPalette((u16 *)&OBJ_PLTT + palette * 16, 0);
+        LoadTextBoxPalette((u16 *)OBJ_PALETTE(palette), 0);
     }
     box->canvas = canvas;
     if (canvas) SetTextCanvas(canvas);

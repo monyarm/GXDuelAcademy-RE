@@ -13,7 +13,8 @@ void DrawTimedDuelList(void);
 void TimedDuelRulesPopupSm(void) {
     switch (SELECT.list_substep) {
         case 0:
-            REG_BLDCNT = 0xF7;
+            REG_BLDCNT = BLDCNT_BLACK |
+                         BLDCNT_TOP(BLDCNT_BG0 | BLDCNT_BG1 | BLDCNT_BG2 | BLDCNT_OBJ | BLDCNT_BACKDROP);
             REG_BLDY = ++SELECT.slide & 0xFFFF;
             if (SELECT.slide > 11) SELECT.list_substep++;
             break;
@@ -30,7 +31,8 @@ void TimedDuelRulesPopupSm(void) {
             }
             break;
         case 3:
-            REG_BLDCNT = 0xF7;
+            REG_BLDCNT = BLDCNT_BLACK |
+                         BLDCNT_TOP(BLDCNT_BG0 | BLDCNT_BG1 | BLDCNT_BG2 | BLDCNT_OBJ | BLDCNT_BACKDROP);
             REG_BLDY = --SELECT.slide & 0xFFFF;
             if (SELECT.slide == 0) {
                 REG_BLDCNT = 0;

@@ -34,7 +34,7 @@ extern const struct FieldPosition field_positions_9[4][9];
             x = positions[player][zone + index].x;  \
             y = positions[player][zone + index].y;  \
         }                                           \
-        return x | y << 16;                         \
+        return POSITION(x, y);                      \
     }
 
 #endif

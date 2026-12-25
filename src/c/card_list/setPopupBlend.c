@@ -4,6 +4,6 @@
 void SetPopupBlend(s32 level) {
     u16 weight = level * 4;
 
-    REG_BLDCNT = 0x3F40;
-    REG_BLDALPHA = (u8)weight | (u8)(16 - weight) << 8;
+    REG_BLDCNT = BLDCNT_STD | BLDCNT_BOT(BLDCNT_ALL | BLDCNT_BACKDROP);
+    REG_BLDALPHA = BLEND_WEIGHTS(weight, 16 - weight);
 }

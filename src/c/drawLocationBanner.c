@@ -17,15 +17,15 @@ void DrawLocationBanner(void) {
     s32 x;
     if (SysState.event == EVENT_BLAIRS_SECRET && SaveData.room == ROOM_OBELISK_BLUE_BOYS_DORM_YOUR_ROOM)
         name = location_title_zane;
-    LoadDataInWordChuncks((u8 *)&VRAM + 0xA480, location_banner_set + 1, *location_banner_set);
-    LoadDataInWordChuncks((u8 *)&VRAM + 0xE000, b2 + 1, *b2);
-    CopyData((u8 *)&PLTT + 0x1A0, b1, 32);
+    LoadDataInWordChuncks(BG_TILE_ADDRESS(2, 0x124), location_banner_set + 1, *location_banner_set);
+    LoadDataInWordChuncks(BG_TILE_ADDRESS(3, 0x100), b2 + 1, *b2);
+    CopyData(BG_PALETTE(13), b1, 32);
     if (name) {
         InitTextCanvas(24, 2);
         SET_TEXT_FONT(1, 1, 0);
         x = 96 - (MeasureText(0, 0, TEXT_UNREAD | 1, name) & 0xFFFF) / 2;
         DrawText(x, 2, TEXT_OUTLINE | TEXT_UNREAD | 15, name);
         DrawText(x, 2, TEXT_UNREAD | 2, name);
-        DrawTextOnObj((u8 *)&VRAM + 0xA4E0, 0);
+        DrawTextOnObj(BG_TILE_ADDRESS(2, 0x127), 0);
     }
 }

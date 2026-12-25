@@ -21,7 +21,7 @@ void DrawCardText(u16 blended) {
         for (j = 0; j < 4; j++) {
             s32 y = DuelFieldState.text_scroll + 16;
 
-            AddOamEntry((104 + j * 32) | (y + i * 8) << 16, mode | OBJ_32x8,
+            AddOamEntry(POSITION(104 + j * 32, y + i * 8), mode | OBJ_32x8,
                         (u16)(row * CARD_TEXT_ROW_TILES + (j * 4 + CARD_TEXT_TILE)) | OBJ_TILE(0, 0, 7));
         }
         if (++row == CARD_TEXT_ROWS) row = 0;

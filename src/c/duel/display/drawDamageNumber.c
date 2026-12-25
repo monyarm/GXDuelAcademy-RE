@@ -13,11 +13,11 @@ void DrawDamageNumber(s32 x, s32 y, s32 number, s32 palette) {
     while (1) {
         s32 digit = number % 10;
 
-        AddOamEntry(x | y << 16, OBJ_16x16, OBJ_TILE(tile + digit * 2, 0, palette));
+        AddOamEntry(POSITION(x, y), OBJ_16x16, OBJ_TILE(tile + digit * 2, 0, palette));
         x -= 12;
         number /= 10;
         if (number == 0) {
-            if (signed_number != 0) AddOamEntry(x | y << 16, OBJ_16x16, OBJ_TILE(tile + 22, 0, palette));
+            if (signed_number != 0) AddOamEntry(POSITION(x, y), OBJ_16x16, OBJ_TILE(tile + 22, 0, palette));
             break;
         }
     }

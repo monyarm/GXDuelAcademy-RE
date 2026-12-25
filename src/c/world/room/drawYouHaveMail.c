@@ -10,6 +10,6 @@ void DrawYouHaveMail(u32 tile, u32 color) {
     SET_TEXT_FONT(1, 1, 0);
     DrawText(1, 2, TEXT_OUTLINE | TEXT_UNREAD | TEXT_BLUE, str_you_have_mail);
     DrawText(1, 2, TEXT_UNREAD | TEXT_WHITE, str_you_have_mail);
-    CopyTextToObj((u8 *)&OBJ_VRAM + tile * 32, 0);
-    CopyData((u16 *)&OBJ_PLTT + color * 16, ui_system_debug_font_pal, 32);
+    CopyTextToObj(OBJ_TILE_ADDRESS(tile), 0);
+    CopyData(OBJ_PALETTE(color), ui_system_debug_font_pal, 32);
 }

@@ -9,9 +9,9 @@ void DrawScrolledCardText(s32 scroll) {
     tile += 2;
 
     for (; y <= 143; y += 8, tile += 16) {
-        AddOamEntry(112 | y << 16, 0x4040, tile + 0x800);
-        AddOamEntry(144 | y << 16, 0x4040, tile + 0x804);
-        AddOamEntry(176 | y << 16, 0x4040, tile + 0x808);
-        AddOamEntry(208 | y << 16, 0x4040, tile + 0x80C);
+        AddOamEntry(POSITION(112, y), OBJ_32x8, tile + 0x800);
+        AddOamEntry(POSITION(144, y), OBJ_32x8, tile + 0x804);
+        AddOamEntry(POSITION(176, y), OBJ_32x8, tile + 0x808);
+        AddOamEntry(POSITION(208, y), OBJ_32x8, tile + 0x80C);
     }
 }

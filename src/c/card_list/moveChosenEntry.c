@@ -11,7 +11,7 @@ void DrawFirstListName(u32 at, struct CardListEntry *entry);
 void PlaceFirstListNames(void);
 void DrawCardListCursor(void);
 
-#define NAME_TILES           ((u8 *)&VRAM + 0x8000)
+#define NAME_TILES           (BG_TILE_ADDRESS(2, 0))
 #define ENTRY_NAME_TILES(at) (NAME_TILES + ((u16)((at) % 6u) * 58 + 322) * 32)
 
 static inline s32 ShownEntries(void) {

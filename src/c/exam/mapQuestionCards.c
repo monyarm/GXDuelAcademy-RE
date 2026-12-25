@@ -7,7 +7,7 @@ void MapQuestionCards(void) {
     struct ExamScreen *screen = SysState.exam_screen;
     u16 tile = 2;
     u16 *count = &screen->question_card_count;
-    u16 *map = (u16 *)((u8 *)&VRAM + 0x7882);
+    u16 *map = BG_MAP_CELL(15, 1, 2);
     u32 i;
 
     if (*count == 2) map += 2;

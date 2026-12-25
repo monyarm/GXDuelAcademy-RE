@@ -12,8 +12,7 @@ void LoadDeckMenuIcons(void) {
 
     for (entry = 0; entry < 3; entry++) {
         if ((CardListScreen.menu_entries >> entry) & 1) {
-            CopySheetDigit(ui_pda_deck_menu_icons, (u8 *)&OBJ_VRAM + 0x1400 + (u16)(count * 3) * 32, 12,
-                           entry);
+            CopySheetDigit(ui_pda_deck_menu_icons, OBJ_TILE_ADDRESS(0xA0 + (u16)(count * 3)), 12, entry);
             count++;
         }
     }

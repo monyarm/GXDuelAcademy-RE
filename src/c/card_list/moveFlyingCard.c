@@ -34,7 +34,7 @@ void MoveFlyingCard(void) {
     if (CardListScreen.motion_frame <= 7u) return;
     CardListScreen.card_motion &= ~CARD_FLYING_MASK;
     CardListScreen.motion_frame = 0;
-    FastClearMemory((u8 *)&VRAM + 0x1800, 0x1000);
+    FastClearMemory(BG_MAP(3), 0x1000);
     REG_DISPCNT &= ~DISPCNT_BG1;
     if (CardListScreen.adding_related) {
         if (AddNextRelatedCard()) return;

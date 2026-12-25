@@ -12,7 +12,7 @@ void DrawPdaDuelRecordLabels(void) {
     DrawCenteredText(0, 44, 2, str_result_record, 8, 7);
     DrawCenteredText(0, 44, 56, str_complete, 8, 7);
     DrawCenteredText(0, 44, 82, str_written_exam_record, 8, 7);
-    CopyTextToBg((u8 *)&VRAM + 0xA940, 0);
+    CopyTextToBg(BG_TILE_ADDRESS(2, 0x14A), 0);
     TextState.pixels_4bpp = 0;
     FillDuelRecordTextMap();
 }

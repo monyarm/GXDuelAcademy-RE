@@ -3,7 +3,7 @@
 
 /* two tiles of the color, the second without its last row, and a triangular corner in black */
 void LoadListCornerTiles(u16 color) {
-    u16 *tile = (u16 *)((u8 *)&VRAM + 0x8040);
+    u16 *tile = BG_MAP_CELL(16, 0, 1);
     u8 corner[32];
     u32 pixel, pair, fill;
     s32 x, y, i;

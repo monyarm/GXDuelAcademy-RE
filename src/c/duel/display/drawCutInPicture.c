@@ -15,7 +15,7 @@ void DrawCutInPicture(u16 blend) {
                 shape = 0x8080;
                 if (row == 4) shape = 0x40;
             }
-            AddOamEntry8bpp((column * 32 + 64) | (row * 32) << 16, shape | mode, row * 64 + 225 + column * 4);
+            AddOamEntry8bpp(POSITION(column * 32 + 64, row * 32), shape | mode, row * 64 + 225 + column * 4);
         }
     }
 }

@@ -5,7 +5,7 @@
 /* fills a 20x20 area of a screen map with ascending tiles */
 void FillTileSquare(void) {
     struct ExamScreen *screen = SysState.exam_screen;
-    u16 *map = (u16 *)((u8 *)&VRAM + 0x7082);
+    u16 *map = BG_MAP_CELL(14, 1, 2);
     u16 tile = 1;
     u32 row, col;
 

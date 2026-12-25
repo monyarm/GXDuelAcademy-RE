@@ -31,14 +31,14 @@ void SetUpPuzzleField(void) {
     }
     SysState.unk_174 = 3;
     REG_DISPCNT = 0;
-    FastClearMemory((u8 *)&VRAM + 0x4000, 0x2000);
+    FastClearMemory(BG_TILE_ADDRESS(1, 0), 0x2000);
     FastClearMemory(&VRAM, 0x800);
-    cell = (u16 *)&VRAM + 0x100;
+    cell = BG_MAP_CELL(0, 0, 8);
     tile = 16;
     for (i = 0; i < 128; i++) *cell++ = tile++;
     BgResetOffsets();
     ClearScreenFade();
-    REG_BG0CNT = 5;
+    REG_BG0CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(0);
     LoadDataInWordChuncks((void *)&PLTT, ui_system_debug_font_pal, 32);
     *(u16 *)&PLTT = 0;
     LaterScreen.step = 0;

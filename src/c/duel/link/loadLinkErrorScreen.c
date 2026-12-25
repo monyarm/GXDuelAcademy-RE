@@ -29,15 +29,15 @@ s32 LoadLinkErrorScreen(void) {
     FadeScreenToBlack();
     REG_DISPCNT = 0;
     SysState.unk_174 = 1;
-    REG_BG0CNT = 4;
-    REG_BG1CNT = 0x105;
+    REG_BG0CNT = BGCNT_PRIO(0) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(0);
+    REG_BG1CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(1);
     LoadDataInWordChuncks(&PLTT, ui_system_debug_font_pal, 32);
-    LoadDataInWordChuncks((u16 *)&PLTT + 160, bg_menu_d_pal_0, 32);
-    LoadDataInWordChuncks((u8 *)&VRAM + 0x4020, bg_menu_d, 0x920);
-    CopyScreenMap((u8 *)&VRAM + 0x800, bg_menu_d_map_0, 0x141E, 0, 0);
+    LoadDataInWordChuncks(BG_PALETTE(10), bg_menu_d_pal_0, 32);
+    LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 1), bg_menu_d, 0x920);
+    CopyScreenMap(BG_MAP(1), bg_menu_d_map_0, 0x141E, 0, 0);
     REG_DISPCNT |= DISPCNT_BG0 | DISPCNT_BG1;
     tile = 74;
-    map = (u16 *)&VRAM + 0x1C1;
+    map = BG_MAP_CELL(0, 1, 14);
     for (i = 0; i <= 3; i++) {
         for (j = 0; j <= 27; j++) map[j] = tile++;
         map += 32;
@@ -50,7 +50,7 @@ s32 LoadLinkErrorScreen(void) {
     x = (224 - x) / 2;
     DrawText(x, 11, 0x2008, text);
     DrawText(x, 11, 7, text);
-    CopyTextToBg((u8 *)&VRAM + 0x4940, 0);
+    CopyTextToBg(BG_TILE_ADDRESS(1, 0x4A), 0);
     DuelFieldState.step = 0;
     F_08026D20();
     return 1;

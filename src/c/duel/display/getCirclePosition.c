@@ -13,5 +13,5 @@ u32 GetCirclePosition(s32 radius, u8 angle, s32 n) {
     angle += step;
     x = radius * sine_table[angle & 127] / 256 + 120;
     y = radius * sine_table[(angle + 32) & 127] / 256 + 64;
-    return (u16)x | y << 16;
+    return POSITION((u16)x, y);
 }

@@ -80,7 +80,7 @@ void RunCardMoveScreen(void) {
                 case ZONE_SPELL_TRAP:
                 case ZONE_FIELD:
                     DrawCardInZone(to_player, to_zone + to_index, to_face_up, to_defense,
-                                   GetCardAtPlace(to_player << 7 | to_zone | to_index << 8));
+                                   GetCardAtPlace(PLACE(to_player, to_zone, to_index)));
                     break;
                 case ZONE_FUSION_DECK:
                 case ZONE_DECK:

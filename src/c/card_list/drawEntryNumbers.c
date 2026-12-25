@@ -8,7 +8,7 @@ void CopyCardListMaps(void);
 
 /* the places 1, 2, ... beside the names of a list that is put in order */
 void DrawEntryNumbers(void) {
-    u16 *map = (u16 *)((u8 *)&VRAM + 0x1900);
+    u16 *map = BG_MAP_CELL(3, 0, 4);
     s32 i;
 
     FastClearMemory(map, 1024);

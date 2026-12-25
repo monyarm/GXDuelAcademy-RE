@@ -14,7 +14,7 @@ void CreateNumberChoices(void) {
     SELECT_FONT_GLYPHS();
     for (i = 0; i < screen->choice_count; i++) {
         u32 tile = exam_choice_tiles.color[i];
-        void *tiles = (u8 *)&OBJ_VRAM + tile * 32;
+        void *tiles = OBJ_TILE_ADDRESS(tile);
         u32 size, count, x, y;
         u16 width, height;
 

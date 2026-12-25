@@ -41,7 +41,7 @@ void DrawDuelAppointment(u16 days, u16 period) {
     icon = period % 3;
     DrawText(44 - GetTextWidth(icons[icon]) / 2, 44, 7, icons[icon]);
     DrawText(4, 68, 8, str_request_duel_with);
-    CopyTextToBg((u8 *)&VRAM + 0xA940, 0);
+    CopyTextToBg(BG_TILE_ADDRESS(2, 0x14A), 0);
     TextState.pixels_4bpp = 0;
     FillDuelRecordTextMap();
 }

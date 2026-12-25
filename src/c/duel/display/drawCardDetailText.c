@@ -12,5 +12,5 @@ void DrawCardDetailText(const void *text) {
     DrawText(2, 2, TEXT_WHITE, text);
     CardDetailScreen.text_height = TextState.bottom + 2;
     CardDetailScreen.text_scroll = 0;
-    CopyTextToBg((u8 *)&OBJ_VRAM + 0x40, 8);
+    CopyTextToBg(OBJ_TILE_ADDRESS(2), 8);
 }

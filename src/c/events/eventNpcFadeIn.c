@@ -36,7 +36,7 @@ s32 EventNpcFadeIn(const u16 *args) {
     RoomState.wait_frames--;
     if (RoomState.wait_frames >= 0) {
         i = Div(RoomState.wait_frames * 16, FADE_FRAMES);
-        REG_BLDALPHA = (u8)i | (u8)(16 - i) << 8;
+        REG_BLDALPHA = BLEND_WEIGHTS(i, 16 - i);
     } else {
         REG_BLDALPHA = BLDALPHA_BUILD(0, 16);
     }
@@ -52,7 +52,7 @@ s32 EventNpcFadeIn(const u16 *args) {
             if (RoomNpcs.manager.layers[i].character == character) SetLayerPriority(i, 1);
     } else if (RoomState.wait_frames == -1) {
         REG_BLDALPHA = BLDALPHA_BUILD(16, 16);
-        REG_BLDCNT = 0x3F3F;
+        REG_BLDCNT = BLDCNT_TOP(BLDCNT_ALL | BLDCNT_BACKDROP) | BLDCNT_BOT(BLDCNT_ALL | BLDCNT_BACKDROP);
         done = 1;
     }
     return done;

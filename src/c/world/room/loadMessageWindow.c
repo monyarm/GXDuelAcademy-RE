@@ -15,9 +15,9 @@ extern const struct SizedTiles *const message_window_set_palette[] asm("message_
 extern const struct SizedTiles *const message_window_set_frame[] asm("message_window_set+8");
 
 void LoadMessageWindow(s32 set) {
-    LoadDataInWordChuncks((u8 *)&VRAM + 0xC020, message_window_set[set]->tiles,
+    LoadDataInWordChuncks(BG_TILE_ADDRESS(3, 1), message_window_set[set]->tiles,
                           message_window_set[set]->size);
-    LoadDataInWordChuncks((u8 *)&VRAM + 0xF5C0, message_window_set_frame[set]->tiles,
+    LoadDataInWordChuncks(BG_TILE_ADDRESS(3, 0x1AE), message_window_set_frame[set]->tiles,
                           message_window_set_frame[set]->size);
-    CopyData((u8 *)&PLTT + 0x1C0, message_window_set_palette[set], 32);
+    CopyData(BG_PALETTE(14), message_window_set_palette[set], 32);
 }

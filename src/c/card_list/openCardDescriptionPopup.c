@@ -21,13 +21,13 @@ s32 OpenCardDescriptionPopup(void) {
             CardListScreen.popup_darkness = 0;
             CardListScreen.popup_shown = 0;
             CardListScreen.unk_18E4_0 = 0;
-            REG_WIN0H = 240;
-            REG_WIN0V = 112;
-            REG_WININ = 63;
-            REG_WINOUT = 31;
+            REG_WIN0H = WINDOW_RANGE(0, 240);
+            REG_WIN0V = WINDOW_RANGE(0, 112);
+            REG_WININ = WINCNT_ALL | WINCNT_BLD;
+            REG_WINOUT = WINCNT_ALL;
             REG_DISPCNT |= DISPCNT_WIN0;
             FastClearMemory(CardListScreen.bg_maps[2], 0x380);
-            FastClearMemory((u8 *)&VRAM + 0x1000, 0x380);
+            FastClearMemory(BG_MAP(2), 0x380);
             CardListScreen.rows_blended = 0;
             SysState.vblank_callback = RunPopupOpening;
             DrawCardDescriptionPopup(&CardListData.lists[CardListData.active_list]

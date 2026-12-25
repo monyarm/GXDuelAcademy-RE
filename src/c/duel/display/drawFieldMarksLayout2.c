@@ -34,7 +34,7 @@ void DrawFieldMarksLayout2(void) {
                 y -= 4;
                 break;
         }
-        AddOamEntry(x | y << 16, OBJ_32x32, flipped << 10 | 14);
+        AddOamEntry(POSITION(x, y), OBJ_32x32, flipped << 10 | 14);
     } else {
         DuelFieldState.flags &= ~FIELD_CURSOR_SHOWN;
     }

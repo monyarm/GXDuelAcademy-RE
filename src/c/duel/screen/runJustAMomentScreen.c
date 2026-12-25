@@ -16,8 +16,8 @@ s32 RunJustAMomentScreen(void) {
         case 0: {
             struct ObjAnime *object;
 
-            LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x140, ui_duel_text_just_a_moment_pal_0, 192);
-            LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, duel_text_just_a_moment_tiles[language], 16,
+            LoadDataInWordChuncks(OBJ_PALETTE(10), ui_duel_text_just_a_moment_pal_0, 192);
+            LoadTiles2D(OBJ_TILE_ADDRESS(0x200), duel_text_just_a_moment_tiles[language], 16,
                         language ? 16 : 14);
             object = &DuelFieldState.objects[1];
             ObjAnimeInit(object, duel_text_just_a_moment_layouts[language], OBJ_TILE_PALETTE(0x200, 10), 1);

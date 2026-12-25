@@ -45,7 +45,7 @@ void DrawChoicesLeft(void) {
     DrawText(4, 2, 0x200B, text);
     PutNumberInText(text, template, CARDS_LEFT, 1, 1);
     DrawText(4, 2, 10, text);
-    CopyTextToBg((u8 *)&VRAM + 0xD3C0, 0);
+    CopyTextToBg(BG_TILE_ADDRESS(3, 0x9E), 0);
     map = (u16 *)CardListScreen.bg_maps[1];
     map += 23;
     tile = 0x29E;

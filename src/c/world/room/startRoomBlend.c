@@ -11,9 +11,10 @@ void StartRoomBlend(u16 kind, u32 frames) {
 
     if (frames == 0) frames = 1;
     RoomState.wait_frames = frames;
-    if (kind == 1) REG_BLDALPHA = 0x1000;
-    else REG_BLDALPHA = 16;
-    REG_BLDCNT = 0x1748;
+    if (kind == 1) REG_BLDALPHA = BLDALPHA_BUILD(0, 16);
+    else REG_BLDALPHA = BLDALPHA_BUILD(16, 0);
+    REG_BLDCNT =
+        BLDCNT_STD | BLDCNT_TOP(BLDCNT_BG3) | BLDCNT_BOT(BLDCNT_BG0 | BLDCNT_BG1 | BLDCNT_BG2 | BLDCNT_OBJ);
     SET_BG_PRIORITY(REG_BG0CNT, 1);
     SET_BG_PRIORITY(REG_BG1CNT, 2);
     SET_BG_PRIORITY(REG_BG2CNT, 3);

@@ -35,6 +35,6 @@ void ToggleCardListChoice(struct CardListEntry *entry) {
         }
         PlaySfx(1);
     }
-    if (CardListParams.chosen_count == 0) FastClearMemory((u8 *)&VRAM + 0x1800, 0x500);
+    if (CardListParams.chosen_count == 0) FastClearMemory(BG_MAP(3), 0x500);
     DrawChoicesLeft();
 }

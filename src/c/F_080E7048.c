@@ -12,5 +12,5 @@ void F_080E7048(void) {
     TextState.large = 1;
     SELECT_FONT_GLYPHS();
     F_080E087C(80, 1, 21, str_push_select_button);
-    CopyTextToBg((u8 *)&VRAM + 0x5A00, 12);
+    CopyTextToBg(BG_TILE_ADDRESS(1, 0xD0), 12);
 }

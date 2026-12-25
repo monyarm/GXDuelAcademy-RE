@@ -18,7 +18,7 @@ s32 DrawRankingList(void) {
         if (i == 0) {
             DrawRankingRow(StudentRankingScreen.students[0].rank, StudentRankingScreen.students[0].score, row,
                            49, 0);
-            CopyScreenMap((u8 *)&VRAM + 0xD0C0, bg_puzzle_map_3, 0x220, 1, 0);
+            CopyScreenMap(BG_MAP_CELL(26, 0, 3), bg_puzzle_map_3, 0x220, 1, 0);
             row += 2;
             StudentRankingScreen.rows += 2;
             rank = StudentRankingScreen.students[0].rank;
@@ -26,13 +26,13 @@ s32 DrawRankingList(void) {
             u16 gap = (u16)(StudentRankingScreen.students[i].rank - rank) / 5u;
 
             for (n = 0; n < gap; n++) {
-                CopyMapToTallMap(row, 0x120, (u16 *)((u8 *)&VRAM + 0xD000), bg_puzzle_map_4, 1);
+                CopyMapToTallMap(row, 0x120, (u16 *)BG_MAP(26), bg_puzzle_map_4, 1);
                 row++;
                 StudentRankingScreen.rows++;
             }
             DrawRankingRow(StudentRankingScreen.students[i].rank, StudentRankingScreen.students[i].score, row,
                            i * 48 + 49, i);
-            CopyMapToTallMap(row, 0x220, (u16 *)((u8 *)&VRAM + 0xD000), bg_puzzle_map_3, 1);
+            CopyMapToTallMap(row, 0x220, (u16 *)BG_MAP(26), bg_puzzle_map_3, 1);
             row += 2;
             StudentRankingScreen.rows += 2;
             rank = StudentRankingScreen.students[i].rank;

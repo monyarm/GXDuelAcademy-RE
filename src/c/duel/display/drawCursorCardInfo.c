@@ -13,13 +13,11 @@ void DrawCardNameInBar(u32 player, u32 card);
 void DrawCursorCardStats(u32 location);
 
 /* the icons of the monster's current type and attribute */
-#define LOAD_MONSTER_ICONS(monster)                                                                       \
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x180, dragon_icon + ((monster).race - 1) * 128, 2, 2);                 \
-    LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x100, icon_palettes + ((monster).race - 1) * 32, 32);        \
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x980, icon_attribute_large_light + ((monster).attribute - 1) * 128, 2, \
-                2);                                                                                       \
-    LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x120,                                                        \
-                          icon_attribute_large_light_pal + ((monster).attribute - 1) * 32, 32)
+#define LOAD_MONSTER_ICONS(monster)                                                                          \
+    LoadTiles2D(OBJ_TILE_ADDRESS(0xC), dragon_icon + ((monster).race - 1) * 128, 2, 2);                      \
+    LoadDataInWordChuncks(OBJ_PALETTE(8), icon_palettes + ((monster).race - 1) * 32, 32);                    \
+    LoadTiles2D(OBJ_TILE_ADDRESS(0x4C), icon_attribute_large_light + ((monster).attribute - 1) * 128, 2, 2); \
+    LoadDataInWordChuncks(OBJ_PALETTE(9), icon_attribute_large_light_pal + ((monster).attribute - 1) * 32, 32)
 
 #define SHOWN_CARD Duelist[LOCATION_PLAYER(location)].cards[slot]
 
@@ -48,14 +46,13 @@ void DrawCursorCardInfo(u8 location) {
                     LOAD_MONSTER_ICONS(SHOWN_CARD);
                 } else {
                     ClearCursorInfo();
-                    LoadTiles2D((u8 *)&OBJ_VRAM + 0x980, ATTRIBUTE_ICON(card_stats[SHOWN_CARD.card]), 2, 2);
-                    LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x120,
-                                          ATTRIBUTE_ICON_PALETTE(card_stats[LOCATION_CARD(location).card]),
-                                          32);
+                    LoadTiles2D(OBJ_TILE_ADDRESS(0x4C), ATTRIBUTE_ICON(card_stats[SHOWN_CARD.card]), 2, 2);
+                    LoadDataInWordChuncks(
+                        OBJ_PALETTE(9), ATTRIBUTE_ICON_PALETTE(card_stats[LOCATION_CARD(location).card]), 32);
                     if (CARD_STATS_SUBTYPE(card_stats[LOCATION_CARD(location).card])) {
-                        LoadTiles2D((u8 *)&OBJ_VRAM + 0x180,
+                        LoadTiles2D(OBJ_TILE_ADDRESS(0xC),
                                     SPELL_TRAP_ICON(card_stats[LOCATION_CARD(location).card]), 2, 2);
-                        LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x100, icon_spell_trap_pal, 32);
+                        LoadDataInWordChuncks(OBJ_PALETTE(8), icon_spell_trap_pal, 32);
                     }
                 }
             }
@@ -64,12 +61,12 @@ void DrawCursorCardInfo(u8 location) {
         if (!(DuelFieldState.flags & FIELD_INFO_STATS_DRAWN)) DrawCursorCardStats(location);
         AddOamEntry(SCREEN_POSITION(152, 144), OBJ_16x16, OBJ_TILE(12, 0, 8));
         AddOamEntry(SCREEN_POSITION(168, 144), OBJ_16x16, OBJ_TILE(76, 0, 9));
-        for (i = 0; i < 4; i++) AddOamEntry(i * 32 | 145 << 16, OBJ_32x16, i * 4 + 320);
+        for (i = 0; i < 4; i++) AddOamEntry(POSITION(i * 32, 145), OBJ_32x16, i * 4 + 320);
         AddOamEntry(SCREEN_POSITION(128, 145), OBJ_16x16, 336);
         AddOamEntry(SCREEN_POSITION(144, 145), OBJ_8x16, 338);
     } else {
         AddOamEntry(SCREEN_POSITION(224, 144), OBJ_16x16, OBJ_TILE(76, 0, 9));
-        for (i = 0; i < 6; i++) AddOamEntry(i * 32 | 145 << 16, OBJ_32x16, i * 4 + 320);
+        for (i = 0; i < 6; i++) AddOamEntry(POSITION(i * 32, 145), OBJ_32x16, i * 4 + 320);
         if (CARD_STATS_SUBTYPE(card_stats[LOCATION_CARD(location).card])) {
             AddOamEntry(SCREEN_POSITION(208, 144), OBJ_16x16, OBJ_TILE(12, 0, 8));
             AddOamEntry(SCREEN_POSITION(192, 145), OBJ_16x16, 344);

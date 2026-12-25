@@ -11,16 +11,16 @@ s32 CloseLetterbox(void) {
     EventWork.frames_left = EventWork.frames_left < 0 ? 0 : EventWork.frames_left;
     height = Div(EventWork.frames_left * 8, 20);
     darkness = Div(EventWork.frames_left * 8, 20);
-    REG_WIN0H = 240;
-    REG_WIN0V = (u8)(height + 88) | (u8)(88 - height) << 8;
+    REG_WIN0H = WINDOW_RANGE(0, 240);
+    REG_WIN0V = WINDOW_RANGE_BYTES(88 - height, height + 88);
     REG_BLDY = darkness;
     if (EventWork.frames_left == 0) {
-        REG_WININ = 0x3F3F;
-        REG_WINOUT = 0x3F3F;
-        REG_WIN0H = 240;
-        REG_WIN0V = 160;
+        REG_WININ = WINCNT_BUILD(WINCNT_ALL | WINCNT_BLD, WINCNT_ALL | WINCNT_BLD);
+        REG_WINOUT = WINCNT_BUILD(WINCNT_ALL | WINCNT_BLD, WINCNT_ALL | WINCNT_BLD);
+        REG_WIN0H = WINDOW_RANGE(0, 240);
+        REG_WIN0V = WINDOW_RANGE(0, 160);
         REG_DISPCNT &= ~DISPCNT_WIN0;
-        REG_BLDCNT = 0x3F3F;
+        REG_BLDCNT = BLDCNT_TOP(BLDCNT_ALL | BLDCNT_BACKDROP) | BLDCNT_BOT(BLDCNT_ALL | BLDCNT_BACKDROP);
         REG_BLDY = 0;
         return 1;
     } else return 0;

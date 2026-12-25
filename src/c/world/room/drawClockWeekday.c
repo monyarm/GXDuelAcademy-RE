@@ -12,9 +12,9 @@ struct SizedTiles
 extern const struct SizedTiles *const clock_day_icons[7];
 
 void DrawClockWeekday(void) {
-    u16 *map = (u16 *)((u8 *)&VRAM + 0xE000);
+    u16 *map = (u16 *)BG_MAP(28);
     u16 tile = 0x100;
-    u8 *vram = (u8 *)&VRAM + 0xA000;
+    u8 *vram = BG_TILE_ADDRESS(2, 0x100);
     u32 row, col;
     const struct SizedTiles *icon = clock_day_icons[WEEKDAY(SaveData.today)];
 

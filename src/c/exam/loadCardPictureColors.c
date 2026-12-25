@@ -23,6 +23,6 @@ void LoadCardPictureColors(s32 picture, s32 color, u16 for_objects) {
             palette = exam_ui_palettes_table[8];
             break;
     }
-    if (for_objects == 1) CopyData((u16 *)&OBJ_PLTT + color, palette, 128);
-    else CopyData((u16 *)&PLTT + color, palette, 128);
+    if (for_objects == 1) CopyData(OBJ_COLOR(color), palette, 128);
+    else CopyData(BG_COLOR(color), palette, 128);
 }

@@ -80,7 +80,7 @@ void DrawCursorPileInfo(u8 player, u8 zone) {
                 DrawAsciiNumber(x, 1, TEXT_LIGHT_GRAY, count);
             }
         }
-        CopyTextToObj((u8 *)&OBJ_VRAM + 0x2800, 0);
+        CopyTextToObj(OBJ_TILE_ADDRESS(0x140), 0);
         DuelFieldState.info_width = width;
         DuelFieldState.flags |= FIELD_INFO_LOADED;
         DuelFieldState.flags &= ~FIELD_INFO_CLEARED;
@@ -93,7 +93,7 @@ void DrawCursorPileInfo(u8 player, u8 zone) {
         rest = width / 32;
         if (rest) {
             for (i = 0; i < rest; i++) {
-                AddOamEntry(x | 145 << 16, OBJ_32x16, OBJ_TILE(tile, 0, 4));
+                AddOamEntry(POSITION(x, 145), OBJ_32x16, OBJ_TILE(tile, 0, 4));
                 x += 32;
                 tile += 4;
             }
@@ -103,7 +103,7 @@ void DrawCursorPileInfo(u8 player, u8 zone) {
             rest = width / 16;
             if (rest) {
                 for (i = 0; i < rest; i++) {
-                    AddOamEntry(x | 145 << 16, OBJ_16x16, OBJ_TILE(tile, 0, 4));
+                    AddOamEntry(POSITION(x, 145), OBJ_16x16, OBJ_TILE(tile, 0, 4));
                     x += 16;
                     tile += 2;
                 }
@@ -114,7 +114,7 @@ void DrawCursorPileInfo(u8 player, u8 zone) {
                 if (width % 8) rest++;
                 if (rest) {
                     for (i = 0; i < rest; i++) {
-                        AddOamEntry(x | 145 << 16, OBJ_8x16, OBJ_TILE(tile, 0, 4));
+                        AddOamEntry(POSITION(x, 145), OBJ_8x16, OBJ_TILE(tile, 0, 4));
                         x += 8;
                         tile++;
                     }

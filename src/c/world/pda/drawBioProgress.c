@@ -9,8 +9,8 @@ void DrawBioProgress(u16 done, u16 all) {
     u16 width = done * 72 / all;
     s32 i;
 
-    for (i = 0; i < width / 8; i++) AddOamEntry((i * 8 + 24) | 112 << 16, OBJ_8x8, OBJ_TILE(0x31F, 0, 9));
-    if (width & 7) AddOamEntry((i * 8 + 24) | 112 << 16, OBJ_8x8, (width & 7) + 0x931F);
+    for (i = 0; i < width / 8; i++) AddOamEntry(POSITION(i * 8 + 24, 112), OBJ_8x8, OBJ_TILE(0x31F, 0, 9));
+    if (width & 7) AddOamEntry(POSITION(i * 8 + 24, 112), OBJ_8x8, (width & 7) + 0x931F);
 }
 
 void F_080C22A4(void) {

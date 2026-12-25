@@ -15,22 +15,22 @@ s32 ShowExamNumber(u32 number) {
 
     if (number < least) number = least;
     if (number > 99) number = 99;
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x2E80, exam_ui_tiles_table[13], 4, 4);
+    LoadTiles2D(OBJ_TILE_ADDRESS(0x174), exam_ui_tiles_table[13], 4, 4);
     if (number < 10) {
-        u8 *tiles = (u8 *)&OBJ_VRAM + 0x2F00;
+        u8 *tiles = OBJ_TILE_ADDRESS(0x178);
 
         for (i = 0; i < 4; i++) {
             CallsFastClearMemory(tiles, 32);
             tiles += 32 * 32;
         }
-        tiles = (u8 *)&OBJ_VRAM + 0x2F60;
+        tiles = OBJ_TILE_ADDRESS(0x17B);
         for (i = 0; i < 4; i++) {
             CallsFastClearMemory(tiles, 32);
             tiles += 32 * 32;
         }
-        LoadTiles2D((u8 *)&OBJ_VRAM + 0x2F20, exam_ui_tiles_table[number + 14], 2, 4);
+        LoadTiles2D(OBJ_TILE_ADDRESS(0x179), exam_ui_tiles_table[number + 14], 2, 4);
     } else {
-        u8 *tiles = (u8 *)&OBJ_VRAM + 0x2F00;
+        u8 *tiles = OBJ_TILE_ADDRESS(0x178);
 
         LoadTiles2D(tiles, exam_ui_tiles_table[Div(number, 10) + 14], 2, 4);
         tiles += 2 * 32;

@@ -12,8 +12,8 @@ u16 PlaceToCursor(u32 place);
 u8 ScrollViewToRow(u8 row);
 u32 ScrollFieldView(void);
 
-#define DRAW_CARD(frame, scale_rotation)                                                                \
-    AddRotatedOamEntry((x - 4) | (y + 512) << 16, OBJ_32x32, FRAME_TILE(face_up == 1 ? 56 : 52, frame), \
+#define DRAW_CARD(frame, scale_rotation)                                                               \
+    AddRotatedOamEntry(POSITION(x - 4, y + 512), OBJ_32x32, FRAME_TILE(face_up == 1 ? 56 : 52, frame), \
                        scale_rotation);
 
 #define SHOW_CARD(visible, frame, scale_rotation) \
@@ -22,7 +22,7 @@ u32 ScrollFieldView(void);
 
 /* a place on the duel field, as FIELD_PLACE */
 static inline u16 Place(u8 player, u8 zone, u8 index) {
-    return player << 7 | zone | index << 8;
+    return PLACE(player, zone, index);
 }
 
 /* first brings the card into view, then scrolls with it; 1 at the end */
@@ -44,7 +44,7 @@ s32 ShowCardTravelLayout2(void) {
 
     switch (DuelState.screen_substep) {
         case 0: {
-            u8 view = ScrollViewToRow(PlaceToCursor(Place(from_player, from_zone, from_index)) >> 8);
+            u8 view = ScrollViewToRow(CURSOR_ROW(PlaceToCursor(Place(from_player, from_zone, from_index))));
 
             if (view) FieldView.view = view;
             if (FieldView.moving) DuelState.screen_substep = 1;
@@ -61,7 +61,7 @@ s32 ShowCardTravelLayout2(void) {
 
             GET_TRAVEL_FRAME(frame, card, player, zone, index)
             DuelFieldState.scratch = frame;
-            view = ScrollViewToRow(PlaceToCursor(Place(player, zone, index)) >> 8);
+            view = ScrollViewToRow(CURSOR_ROW(PlaceToCursor(Place(player, zone, index))));
             speed = GetScrollSpeed();
             position = GetZonePositionLayout2(player, zone, index, FieldView.view);
             DuelFieldState.scratch_2 = position;
@@ -104,7 +104,7 @@ s32 ShowCardTravelLayout2(void) {
                         DuelState.screen_substep++;
                         break;
                 }
-                view = ScrollViewToRow(PlaceToCursor(Place(player, zone, index)) >> 8);
+                view = ScrollViewToRow(CURSOR_ROW(PlaceToCursor(Place(player, zone, index))));
                 speed = GetScrollSpeed();
                 if (FieldView.moving) {
                     PLAN_VIEW_SCROLL(view, speed)
@@ -158,7 +158,7 @@ s32 ShowCardTravelLayout2(void) {
             break;
         }
         case 5: {
-            u8 view = ScrollViewToRow(PlaceToCursor(Place(player, zone, index)) >> 8);
+            u8 view = ScrollViewToRow(CURSOR_ROW(PlaceToCursor(Place(player, zone, index))));
 
             if (view) FieldView.view = view;
             rotation = player ? 64 : 0;

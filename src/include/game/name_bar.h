@@ -36,6 +36,6 @@ void DrawAsciiGlyph(u32 character, s32 x, s32 y, u32 color);
             name++;                                                             \
         }                                                                       \
     }                                                                           \
-    CopyTextToObj((u8 *)&OBJ_VRAM + 0x2800, 0)
+    CopyTextToObj(OBJ_TILE_ADDRESS(0x140), 0)
 
 #endif

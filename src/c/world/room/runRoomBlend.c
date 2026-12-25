@@ -14,9 +14,9 @@ s32 RunRoomBlend(s32 frames) {
     RoomState.wait_frames -= SAVE_ANIMATION_SPEED + 1;
     RoomState.wait_frames = RoomState.wait_frames < 0 ? 0 : RoomState.wait_frames;
     weight = Div(RoomState.wait_frames * 16, frames);
-    REG_BLDALPHA = (u8)(16 - weight) | (u8)weight << 8;
+    REG_BLDALPHA = BLEND_WEIGHTS(16 - weight, weight);
     if (RoomState.wait_frames == 0) {
-        REG_DISPCNT &= 0xE0FF;
+        REG_DISPCNT &= (u16) ~(DISPCNT_BG0 | DISPCNT_BG1 | DISPCNT_BG2 | DISPCNT_BG3 | DISPCNT_OBJ);
         REG_DISPCNT |= DISPCNT_BG3;
         for (i = 0; i < 2; i++) {
             if ((u16)IsLayerVisible((u16)i) == 1) {

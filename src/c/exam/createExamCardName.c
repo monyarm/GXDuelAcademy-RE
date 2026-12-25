@@ -24,7 +24,7 @@ void CreateExamCardName(void) {
     SELECT_FONT_GLYPHS();
     InitTextCanvasClip(30, 2, 0, 2);
     while (*screen->card_name && x < 224) x += DrawOutlinedCharacter(&screen->card_name, x);
-    CopyTextToObj((u8 *)&OBJ_VRAM + 0x7800, 0);
+    CopyTextToObj(OBJ_TILE_ADDRESS(0x3C0), 0);
     if (x > 162) {
         screen->card_name_scrolls = 1;
         screen->card_name_wait = 60;

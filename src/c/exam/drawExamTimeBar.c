@@ -5,7 +5,7 @@
 /* the bar at the top of the screen */
 void DrawExamTimeBar(void) {
     struct ExamScreen *screen = SysState.exam_screen;
-    u16 *map = (u16 *)((u8 *)&VRAM + 0xF280);
+    u16 *map = BG_MAP_CELL(30, 0, 10);
     u32 i, filled;
     u32 tile;
     s32 value = screen->time_left < 0 ? 0 : (u16)screen->time_left;

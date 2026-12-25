@@ -2,7 +2,7 @@
 #include "structs/DuelFieldState.h"
 
 void ClearCursorInfo(void) {
-    u16 *map = (u16 *)((u8 *)&VRAM + 0x4AE);
+    u16 *map = BG_MAP_CELL(0, 23, 18);
     s32 x, y;
 
     for (y = 0; y < 2; y++) {

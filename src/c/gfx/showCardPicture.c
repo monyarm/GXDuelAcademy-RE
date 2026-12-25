@@ -14,8 +14,8 @@ void ShowCardPicture(u16 *map, u16 cell, u16 card, u16 tile, u16 color) {
         for (x = 0; x < 10; x++) map[x] = number++;
         map += 32;
     }
-    CopyData((u16 *)&PLTT + (color >> 4) * 16, card_palettes[card], 128);
-    pixels = (u16 *)((u8 *)&VRAM + 0x4000 + tile * 32);
+    CopyData(BG_PALETTE(color >> 4), card_palettes[card], 128);
+    pixels = (u16 *)BG_TILE_ADDRESS(1, tile);
     CopyData(pixels, card_bitmaps[card], sizeof(card_bitmaps[0]));
     for (i = 0; i < 3200; i++) {
         *pixels = (*pixels & 0x3F3F) + ((u8)color << 8 | (u8)color);

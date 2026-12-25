@@ -10,7 +10,7 @@ void InitDeckPartBox(void) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        u8 *dst = (u8 *)&OBJ_VRAM + 0x1400 + (u16)(i * 3) * 32;
+        u8 *dst = OBJ_TILE_ADDRESS(0xA0 + (u16)(i * 3));
 
         CopySheetDigit(ui_deck_edit_commands, dst, 32, (u16)(17 + i));
     }

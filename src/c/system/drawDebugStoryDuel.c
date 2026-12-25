@@ -16,5 +16,5 @@ void DrawDebugStoryDuel(s32 index) {
     DrawText(0, 16, TEXT_GREEN, str_v_s_who);
     DrawText(64, 16, TEXT_WHITE, debug_duelists_table[GetDebugStoryDuelist(index)]);
     DrawText(0, 32, TEXT_WHITE, debug_story_duels[index].title);
-    CopyTextToBg((u8 *)&VRAM + 0x5C00, 9);
+    CopyTextToBg(BG_TILE_ADDRESS(1, 0xE0), 9);
 }

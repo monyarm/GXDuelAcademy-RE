@@ -3,7 +3,7 @@
 
 /* copies a title's tiles to the sprites' */
 void LoadChosenTitle(u16 number) {
-    u8 *tiles = (u8 *)&VRAM + 0x4B40 + number * 0x800;
+    u8 *tiles = BG_TILE_ADDRESS(1, 0x5A + number * 64);
 
-    LoadDataInWordChuncks((u8 *)&OBJ_VRAM + 0x2000, tiles, 0x800);
+    LoadDataInWordChuncks(OBJ_TILE_ADDRESS(0x100), tiles, 0x800);
 }

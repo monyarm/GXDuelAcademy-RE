@@ -53,13 +53,13 @@ void OpenActivationSettings(u16 card, u32 settings, u16 in_duel) {
     ClearSprites(ActivationSettingSprites);
     REG_DISPCNT = 0;
     SysState.unk_174 = 1;
-    REG_BG0CNT = 6;
-    REG_BG1CNT = 0x10C;
-    REG_BG2CNT = 0x205;
-    REG_BG3CNT = 0x307;
+    REG_BG0CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(0);
+    REG_BG1CNT = BGCNT_PRIO(0) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(1);
+    REG_BG2CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(2);
+    REG_BG3CNT = BGCNT_PRIO(3) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(3);
     if (in_duel) {
         LoadDataInWordChuncks(&OBJ_PLTT, ui_duel_number_glyphs_pal_token, 64);
-        LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x40, ui_duel_number_glyphs_pal_token + 128, 32);
+        LoadDataInWordChuncks(OBJ_PALETTE(2), ui_duel_number_glyphs_pal_token + 128, 32);
         LoadTiles2D(OBJ_TILE_ADDRESS(908), ui_duel_small_digits, 10, 1);
         CopyTilesToObjColumns(OBJ_TILE_ADDRESS(846), ui_duel_timer, 4, 2, 4);
         CopyTilesToObjColumns(OBJ_TILE_ADDRESS(850), ui_duel_timer + 256, 2, 2, 4);
@@ -77,23 +77,23 @@ void OpenActivationSettings(u16 card, u32 settings, u16 in_duel) {
         }
     }
     LoadDataInWordChuncks(&PLTT, ui_system_debug_font_pal, 32);
-    map = (u16 *)((u8 *)&PLTT + 0x10);
+    map = BG_COLOR(8);
     *map = 0;
-    LoadDataInWordChuncks((u8 *)&PLTT + 0x140, bg_menu_a_pal_0, 128);
-    LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x140, ui_duel_checkbox_pal, 32);
-    LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0xE0, ui_system_debug_font_pal, 32);
-    map = (u16 *)((u8 *)&OBJ_PLTT + 0xF0);
+    LoadDataInWordChuncks(BG_PALETTE(10), bg_menu_a_pal_0, 128);
+    LoadDataInWordChuncks(OBJ_PALETTE(10), ui_duel_checkbox_pal, 32);
+    LoadDataInWordChuncks(OBJ_PALETTE(7), ui_system_debug_font_pal, 32);
+    map = OBJ_COLOR(120);
     *map = 0;
-    map = (u16 *)((u8 *)&OBJ_PLTT + 0xE2);
+    map = OBJ_COLOR(113);
     *map = 0;
-    map = (u16 *)((u8 *)&OBJ_PLTT + 0xFC);
+    map = OBJ_COLOR(126);
     *map = 0x7BDE;
-    LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x1C0, ATTRIBUTE_ICON_PALETTE(STATS), 32);
-    LoadDataInWordChuncks((u16 *)((u8 *)&VRAM + 0x4040), bg_menu_a, 0xDA0);
+    LoadDataInWordChuncks(OBJ_PALETTE(14), ATTRIBUTE_ICON_PALETTE(STATS), 32);
+    LoadDataInWordChuncks(BG_MAP_CELL(8, 0, 1), bg_menu_a, 0xDA0);
     LoadTiles2D(OBJ_TILE_ADDRESS(840), ATTRIBUTE_ICON(STATS), 2, 2);
     LoadTiles2D(OBJ_TILE_ADDRESS(512), ui_duel_checkbox, 2, 2);
     if (CARD_STATS_SUBTYPE(STATS)) {
-        LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x1E0, icon_spell_trap_pal, 32);
+        LoadDataInWordChuncks(OBJ_PALETTE(15), icon_spell_trap_pal, 32);
         LoadTiles2D(OBJ_TILE_ADDRESS(842), SPELL_TRAP_ICON(STATS), 2, 2);
     } else {
         FastClearMemory(OBJ_TILE_ADDRESS(842), 64);
@@ -107,11 +107,11 @@ void OpenActivationSettings(u16 card, u32 settings, u16 in_duel) {
     DrawText(2, 4, 7, str_activation_setting);
     CopyTextToObj(OBJ_TILE_ADDRESS(640), 0);
     LoadActivationSettingCard(in_duel);
-    DRAW_SCREEN_MAP((u16 *)((u8 *)&VRAM + 0x1000), bg_menu_a_map_0, 20, +1)
-    DRAW_SCREEN_MAP((u16 *)((u8 *)&VRAM + 0x1800), bg_menu_a_map_1, 32, +1)
-    NUMBER_TILES((u16 *)((u8 *)&VRAM + 0x784), 111, 26, 2)
-    NUMBER_TILES((u16 *)((u8 *)&VRAM + 4), 163, 26, 2)
-    NUMBER_TILES((u16 *)((u8 *)&VRAM + 0x84), 215, 26, 28)
+    DRAW_SCREEN_MAP((u16 *)BG_MAP(2), bg_menu_a_map_0, 20, +1)
+    DRAW_SCREEN_MAP((u16 *)BG_MAP(3), bg_menu_a_map_1, 32, +1)
+    NUMBER_TILES(BG_MAP_CELL(0, 2, 30), 111, 26, 2)
+    NUMBER_TILES(BG_MAP_CELL(0, 2, 0), 163, 26, 2)
+    NUMBER_TILES(BG_MAP_CELL(0, 2, 2), 215, 26, 28)
     ACTIVATION_SETTING_SCREEN->row = 7;
     ACTIVATION_SETTING_SCREEN->cursor_line = 1;
     ACTIVATION_SETTING_SCREEN->scroll_y = 0;
@@ -132,7 +132,7 @@ void OpenActivationSettings(u16 card, u32 settings, u16 in_duel) {
     REG_WIN0V = WINDOW_RANGE(16, 48);
     REG_WIN1H = WINDOW_RANGE(0, 240);
     REG_WIN1V = WINDOW_RANGE(112, 160);
-    REG_WININ = 0x1F1F;
-    REG_WINOUT = 0x1F3F;
+    REG_WININ = WINCNT_BUILD(WINCNT_ALL, WINCNT_ALL);
+    REG_WINOUT = WINCNT_BUILD(WINCNT_ALL | WINCNT_BLD, WINCNT_ALL);
     REG_DISPCNT |= DISPCNT_BG0 | DISPCNT_BG1 | DISPCNT_BG2 | DISPCNT_BG3 | DISPCNT_OBJ;
 }

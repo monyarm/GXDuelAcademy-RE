@@ -3,12 +3,12 @@
 
 /* the windows and the map of a box over the duel field: empty (0), or with its 18x8 tiles (2) */
 void SetUpDuelTextBox(u16 mode) {
-    u16 *map = (u16 *)((u8 *)&VRAM + 0x154);
+    u16 *map = BG_MAP_CELL(0, 10, 5);
     u16 tile = 192;
     s32 height = 42;
     s32 x, y;
 
-    FastClearMemory((u8 *)&VRAM + 0xD800, 0x1200);
+    FastClearMemory(BG_TILE_ADDRESS(3, 0xC0), 0x1200);
     if (mode != 1) {
         for (y = 0; y < 8; y++) {
             u16 *next = map + 32;
@@ -27,12 +27,13 @@ void SetUpDuelTextBox(u16 mode) {
         }
     }
     DuelFieldState.text_width = 0;
-    REG_WIN0H = 0x5050;
+    REG_WIN0H = WINDOW_RANGE(80, 80);
     REG_WIN0V = (height + 12) | (u8)(height - 1) << 8;
     *(u16 *)&DuelFieldState.unk_20 = height << 8 | 80;
-    REG_WIN1H = 0x50E0;
-    REG_WIN1V = 0x2868;
-    REG_WININ = 0x3E3F;
-    REG_WINOUT = 63;
+    REG_WIN1H = WINDOW_RANGE(80, 224);
+    REG_WIN1V = WINDOW_RANGE(40, 104);
+    REG_WININ =
+        WINCNT_BUILD(WINCNT_ALL | WINCNT_BLD, WINCNT_BG1 | WINCNT_BG2 | WINCNT_BG3 | WINCNT_OBJ | WINCNT_BLD);
+    REG_WINOUT = WINCNT_ALL | WINCNT_BLD;
     REG_DISPCNT |= DISPCNT_WIN0 | DISPCNT_WIN1;
 }

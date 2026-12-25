@@ -10,17 +10,17 @@ void DrawPuzzlesSolved(u16 x, u16 y, u16 level) {
 
     if (count > 9) {
         ObjAnimeSetAnim(&TimedDuelScreen.objects[1], count / 10u + 3, 0);
-        ObjAnimeDraw(&TimedDuelScreen.objects[1], x | y << 16, 0, 1);
+        ObjAnimeDraw(&TimedDuelScreen.objects[1], POSITION(x, y), 0, 1);
     }
     ObjAnimeSetAnim(&TimedDuelScreen.objects[1], count % 10u + 3, 0);
-    ObjAnimeDraw(&TimedDuelScreen.objects[1], (x + 8) | y << 16, 0, 1);
+    ObjAnimeDraw(&TimedDuelScreen.objects[1], POSITION(x + 8, y), 0, 1);
     ObjAnimeSetAnim(&TimedDuelScreen.objects[1], 2, 0);
-    ObjAnimeDraw(&TimedDuelScreen.objects[1], (x + 16) | y << 16, 0, 1);
+    ObjAnimeDraw(&TimedDuelScreen.objects[1], POSITION(x + 16, y), 0, 1);
     count = CountPuzzlesInLevel(level);
     if (count > 9) {
         ObjAnimeSetAnim(&TimedDuelScreen.objects[1], count / 10u + 3, 0);
-        ObjAnimeDraw(&TimedDuelScreen.objects[1], (x + 24) | y << 16, 0, 1);
+        ObjAnimeDraw(&TimedDuelScreen.objects[1], POSITION(x + 24, y), 0, 1);
     }
     ObjAnimeSetAnim(&TimedDuelScreen.objects[1], count % 10u + 3, 0);
-    ObjAnimeDraw(&TimedDuelScreen.objects[1], (x + 32) | y << 16, 0, 1);
+    ObjAnimeDraw(&TimedDuelScreen.objects[1], POSITION(x + 32, y), 0, 1);
 }

@@ -15,7 +15,7 @@ s32 OpenPdaDuelists(void) {
             FastClearMemory(&PdaDuelistsScreen, sizeof(PdaDuelistsScreen));
             PdaDuelistsScreen.unk_0_4 = 1;
             PdaDuelistsScreen.unk_0_7 = 1;
-            FastClearMemory((u8 *)&VRAM + 0x1000, 0x800);
+            FastClearMemory(BG_MAP(2), 0x800);
             F_080C29F4();
             PdaScreen.substep++;
             break;
@@ -24,8 +24,8 @@ s32 OpenPdaDuelists(void) {
             PdaScreen.substep++;
             break;
         case 2:
-            LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x140, ui_pda_schedule_panels_pal, 32);
-            LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, ui_pda_schedule_panels, 22, 12);
+            LoadDataInWordChuncks(OBJ_PALETTE(10), ui_pda_schedule_panels_pal, 32);
+            LoadTiles2D(OBJ_TILE_ADDRESS(0x200), ui_pda_schedule_panels, 22, 12);
             PdaScreen.substep = 0;
             return 1;
     }

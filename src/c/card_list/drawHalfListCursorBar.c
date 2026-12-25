@@ -12,7 +12,8 @@ void DrawHalfListCursorBar(u16 row) {
     s32 x = GetListX();
     s32 i;
 
-    AddOamEntry(x | line * 8 << 16, OBJ_32x16, 0x1B60);
-    for (i = 0; i < 2; i++) AddOamEntry((x + (i + 1) * 32) | line * 8 << 16, OBJ_32x16, 0x1B61);
-    AddOamEntry((x + (i + 1) * 32) | line * 8 << 16, OBJ_16x16, 0x1B64);
+    AddOamEntry(POSITION(x, line * 8), OBJ_32x16, OBJ_TILE(0x360, 2, 1));
+    for (i = 0; i < 2; i++)
+        AddOamEntry(POSITION(x + (i + 1) * 32, line * 8), OBJ_32x16, OBJ_TILE(0x361, 2, 1));
+    AddOamEntry(POSITION(x + (i + 1) * 32, line * 8), OBJ_16x16, OBJ_TILE(0x364, 2, 1));
 }

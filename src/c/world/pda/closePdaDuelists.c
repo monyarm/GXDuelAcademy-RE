@@ -13,7 +13,7 @@ s32 ClosePdaDuelists(void) {
         case 0:
             LoadDebugFont();
             ((u16 *)&PLTT)[8] = 0;
-            CardPileBackgroundLoad((u8 *)&VRAM + 0x800, 2, 0, 13, 0x120, scene_pda_ui_2);
+            CardPileBackgroundLoad(BG_MAP(1), 2, 0, 13, 0x120, scene_pda_ui_2);
             REG_DISPCNT &= ~DISPCNT_BG3;
             PdaScreen.substep++;
             break;

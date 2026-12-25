@@ -4,7 +4,7 @@
 #include "game/text.h"
 
 void CopyResultCanvasToBg(void) {
-    FillTileRect((u16 *)&VRAM + 0x801, 1, 26, 26);
-    CopyTextToBg((u8 *)&VRAM + 0x8020, 0);
+    FillTileRect(BG_MAP_CELL(2, 1, 0), 1, 26, 26);
+    CopyTextToBg(BG_TILE_ADDRESS(2, 1), 0);
     TextState.pixels_4bpp = 0;
 }

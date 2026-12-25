@@ -21,6 +21,6 @@ void LoadMapCharacterIcon(u32 i, u32 character, u32 unused, u32 icon) {
     }
     icon = GetMapCharacterIcon(icon);
     tiles = icon * 256 + ui_pda_duelist_icons;
-    CopyTilesToObjColumns((u8 *)&OBJ_VRAM + slot->sprite->tile * 64, tiles, 8, 4, 232);
+    CopyTilesToObjColumns(OBJ_TILE_ADDRESS(slot->sprite->tile * 2), tiles, 8, 4, 232);
     SHOW_SPRITE(slot->sprite);
 }

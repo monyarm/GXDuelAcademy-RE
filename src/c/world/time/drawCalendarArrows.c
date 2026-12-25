@@ -26,6 +26,6 @@ void DrawCalendarArrows(void) {
         u32 tile = 5;
 
         if (CALENDAR_SCREEN->text_shown && SysState.keys_held & KEY_DOWN) tile = 6;
-        AddFlippedOamEntry(SCREEN_POSITION(232, 136), 0x8000, tile | 0xA680, 0x2000);
+        AddFlippedOamEntry(SCREEN_POSITION(232, 136), OBJ_8x16, tile | 0xA680, 0x2000);
     }
 }

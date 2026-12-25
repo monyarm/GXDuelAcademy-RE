@@ -46,7 +46,7 @@ void DrawPickerOption(u32 option) {
 
         DrawTextOnBg((void *)(block + tile), 0);
     } else {
-        DrawTextOnObj((u8 *)&OBJ_VRAM + 0x80 + picker->tile * 32, 0);
+        DrawTextOnObj(OBJ_TILE_ADDRESS(4 + picker->tile), 0);
     }
     if (picker->icons != NULL) {
         const void *icon = picker->icons[option];
@@ -57,7 +57,7 @@ void DrawPickerOption(u32 option) {
 
             CopyData((void *)(block + tile), icon, 128);
         } else {
-            LoadTiles2D((u8 *)&OBJ_VRAM + 0x40 + picker->tile * 32, icon, 2, 2);
+            LoadTiles2D(OBJ_TILE_ADDRESS(2 + picker->tile), icon, 2, 2);
         }
     }
 }

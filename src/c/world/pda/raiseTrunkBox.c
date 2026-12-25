@@ -12,5 +12,5 @@ void RaiseTrunkBox(u16 frame) {
         height = y >> 3;
         y = 160 - height;
     }
-    for (i = 0; i < 3; i++) AddOamEntry((24 + i * 64) | y << 16, OBJ_64x64, (u16)((i * 8 + 0x120) | 0x5000));
+    for (i = 0; i < 3; i++) AddOamEntry(POSITION(24 + i * 64, y), OBJ_64x64, (u16)((i * 8 + 0x120) | 0x5000));
 }

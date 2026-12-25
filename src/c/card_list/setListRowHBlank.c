@@ -18,9 +18,10 @@ void SetListRowHBlank(u16 on, u16 name_width) {
         REG_IME = on;
         REG_IE &= ~2;
         REG_IME = 1;
-        if (CardListScreen.rows_blended) REG_BLDCNT = 0x3F41;
+        if (CardListScreen.rows_blended)
+            REG_BLDCNT = BLDCNT_STD | BLDCNT_TOP(BLDCNT_BG0) | BLDCNT_BOT(BLDCNT_ALL | BLDCNT_BACKDROP);
         REG_BG0CNT &= ~3;
-        REG_BG0CNT |= 1;
+        REG_BG0CNT |= BGCNT_PRIO(1);
     }
     REG_BG0HOFS = 0;
     CardListScreen.name_scrolls = on;

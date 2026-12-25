@@ -15,7 +15,7 @@ s32 CloseNewMail(void) {
     switch (PdaScreen.substep) {
         case 0:
             REG_DISPCNT &= ~DISPCNT_BG1;
-            CardPileBackgroundLoad((u8 *)&VRAM + 0x800, 2, 0, 13, 0x120, scene_pda_ui_2);
+            CardPileBackgroundLoad(BG_MAP(1), 2, 0, 13, 0x120, scene_pda_ui_2);
             PdaScreen.substep++;
             break;
         case 1:
@@ -24,7 +24,7 @@ s32 CloseNewMail(void) {
             PdaScreen.substep++;
             break;
         case 2:
-            FastClearMemory((u8 *)&VRAM + 0x1000, 0x800);
+            FastClearMemory(BG_MAP(2), 0x800);
             BgResetOffsets();
             REG_BLDCNT = 0;
             REG_BLDALPHA = 0;

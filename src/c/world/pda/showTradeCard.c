@@ -36,8 +36,8 @@ void ShowTradeCard(u16 card) {
     const u16 *pixels;
     u8 frame;
 
-    LoadDataInWordChuncks((u8 *)&PLTT + 0x60, ui_deck_stat_glyphs_pal, 32);
-    LoadDataInWordChuncks((u8 *)&VRAM + 0x5540, ui_deck_stat_glyphs, 14 * 32);
+    LoadDataInWordChuncks(BG_PALETTE(3), ui_deck_stat_glyphs_pal, 32);
+    LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 0xAA), ui_deck_stat_glyphs, 14 * 32);
     WriteNumberToBgMap(MAP(0x1D2), card, 4, 1);
     if (CARD_STATS_RACE(card_stats[card]) <= 20) {
         map = MAP(0x1D6);
@@ -46,16 +46,16 @@ void ShowTradeCard(u16 card) {
             else *map = 0;
             map++;
         }
-        LoadDataInWordChuncks((u8 *)&VRAM + 0x5700,
+        LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 0xB8),
                               icon_attribute_large_light + (CARD_STATS_ATTRIBUTE(card_stats[card]) - 1) * 128,
                               128);
         LoadDataInWordChuncks(
-            (u8 *)&PLTT + 0x80,
-            icon_attribute_large_light_pal + (CARD_STATS_ATTRIBUTE(card_stats[card]) - 1) * 32, 32);
-        LoadDataInWordChuncks((u8 *)&VRAM + 0x5780,
+            BG_PALETTE(4), icon_attribute_large_light_pal + (CARD_STATS_ATTRIBUTE(card_stats[card]) - 1) * 32,
+            32);
+        LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 0xBC),
                               dragon_icon + (CARD_STATS_RACE(card_stats[card]) - 1) * 128, 128);
-        LoadDataInWordChuncks((u8 *)&PLTT + 0xA0,
-                              icon_palettes + (CARD_STATS_RACE(card_stats[card]) - 1) * 32, 32);
+        LoadDataInWordChuncks(BG_PALETTE(5), icon_palettes + (CARD_STATS_RACE(card_stats[card]) - 1) * 32,
+                              32);
         mark = 0;
         switch ((s32)CARD_STATS_CATEGORY(card_stats[card])) {
             case CATEGORY_EFFECT:
@@ -73,10 +73,8 @@ void ShowTradeCard(u16 card) {
         if (mark) {
             s32 first = (mark - 1) * 4 + 192;
 
-            LoadDataInWordChuncks((u8 *)&VRAM + 0x4000 + first * 32,
-                                  icon_deck_marks_effect + (mark - 1) * 128, 128);
-            LoadDataInWordChuncks((u8 *)&PLTT + (mark + 6) * 32, icon_deck_marks_effect_pal + (mark - 1) * 32,
-                                  32);
+            LoadDataInWordChuncks(BG_TILE_ADDRESS(1, first), icon_deck_marks_effect + (mark - 1) * 128, 128);
+            LoadDataInWordChuncks(BG_PALETTE(mark + 6), icon_deck_marks_effect_pal + (mark - 1) * 32, 32);
             tile = first;
             for (i = 0; i < 2; i++) {
                 map[i] = tile | (mark + 6) << 12;
@@ -128,8 +126,8 @@ void ShowTradeCard(u16 card) {
             map[i] = 0;
             map[i + 32] = 0;
         }
-        LoadDataInWordChuncks((u8 *)&VRAM + 0x5700, ATTRIBUTE_ICON(card_stats[card]), 128);
-        LoadDataInWordChuncks((u8 *)&PLTT + 0x80, ATTRIBUTE_ICON_PALETTE(card_stats[card]), 32);
+        LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 0xB8), ATTRIBUTE_ICON(card_stats[card]), 128);
+        LoadDataInWordChuncks(BG_PALETTE(4), ATTRIBUTE_ICON_PALETTE(card_stats[card]), 32);
         map = MAP(0x294);
         tile = 184;
         for (i = 0; i < 2; i++) {
@@ -137,8 +135,8 @@ void ShowTradeCard(u16 card) {
             map += 32;
         }
         if (CARD_STATS_SUBTYPE(card_stats[card])) {
-            LoadDataInWordChuncks((u8 *)&VRAM + 0x5780, SPELL_TRAP_ICON(card_stats[card]), 128);
-            LoadDataInWordChuncks((u8 *)&PLTT + 0xA0, icon_spell_trap_pal, 32);
+            LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 0xBC), SPELL_TRAP_ICON(card_stats[card]), 128);
+            LoadDataInWordChuncks(BG_PALETTE(5), icon_spell_trap_pal, 32);
         }
         map = MAP(0x298);
         tile = 188;
@@ -163,7 +161,7 @@ void ShowTradeCard(u16 card) {
         map += 32;
         tile += 32;
     }
-    FastClearMemory((u8 *)&VRAM + 0x6400, 0x1000);
+    FastClearMemory(BG_TILE_ADDRESS(1, 0x120), 0x1000);
     CardTrade.scroll = -48;
     REG_BG1HOFS = (s8)CardTrade.scroll;
     InitTextCanvasWrap(64, 2, 1, 3);
@@ -171,7 +169,7 @@ void ShowTradeCard(u16 card) {
     SELECT_FONT_GLYPHS();
     DrawText(2, 2, 0x2008, CardName(card));
     DrawText(2, 2, 7, CardName(card));
-    CopyTextToBg((u8 *)&VRAM + 0x6400, 0);
+    CopyTextToBg(BG_TILE_ADDRESS(1, 0x120), 0);
     width = GetTextWidth(CardName(card));
     if (width & 7) columns = width / 8 + 1;
     else columns = width / 8;
@@ -180,9 +178,9 @@ void ShowTradeCard(u16 card) {
         CardTrade.text_width = columns;
         CardTrade.text_scrolls = 1;
     } else CardTrade.text_scrolls = 0;
-    LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x80, card_thumb_palettes[card], 64);
+    LoadDataInWordChuncks(OBJ_PALETTE(4), card_thumb_palettes[card], 64);
     pixels = card_thumb_bitmaps[card];
-    map = (u16 *)((u8 *)&OBJ_VRAM + 0x1D00);
+    map = (u16 *)OBJ_TILE_ADDRESS(0xE8);
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 128; j++) map[j] = *pixels++ + 0x4040;
         map += 512;
@@ -196,6 +194,6 @@ void ShowTradeCard(u16 card) {
             frame = CARD_KIND(card_stats[card]);
             break;
     }
-    LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x60, ui_card_info_frame_small_pal_normal[frame], 32);
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x1C00, ui_card_info_frame_small, 8, 8);
+    LoadDataInWordChuncks(OBJ_PALETTE(3), ui_card_info_frame_small_pal_normal[frame], 32);
+    LoadTiles2D(OBJ_TILE_ADDRESS(0xE0), ui_card_info_frame_small, 8, 8);
 }

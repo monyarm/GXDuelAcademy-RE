@@ -13,7 +13,7 @@ void DrawTimedDuelTierTitles(void) {
         PutNumberInText(text, str_timed_duel_level_6_d_7, i + 1, 0, 1);
         DrawText(24, 3, 15, text);
         DrawText(24, 2, 1, text);
-        CopyTextToBg((u8 *)&VRAM + 0x4B40 + i * 0x800, 0);
+        CopyTextToBg(BG_TILE_ADDRESS(1, 0x5A + i * 64), 0);
     }
     TextState.pixels_4bpp = 0;
 }

@@ -20,8 +20,8 @@ s32 SlideInLocationPicture(void) {
             break;
         case 1: {
             u8 *tiles = (u8 *)&ScreenWork;
-            u8 *left = (u8 *)&OBJ_VRAM + 0x4200;
-            u8 *right = (u8 *)&OBJ_VRAM + 0x6300;
+            u8 *left = OBJ_TILE_ADDRESS(0x210);
+            u8 *right = OBJ_TILE_ADDRESS(0x318);
 
             for (i = 0; i < 8; i++) {
                 CopyData(left, tiles, 0x200);
@@ -30,8 +30,7 @@ s32 SlideInLocationPicture(void) {
                 left += 0x400;
                 right += 0x400;
             }
-            CopyData((u8 *)&OBJ_PLTT + 0x100, location_thumb_palettes[SaveData.period][picture->location],
-                     128);
+            CopyData(OBJ_PALETTE(8), location_thumb_palettes[SaveData.period][picture->location], 128);
             picture->frames_left = 10;
             picture->step++;
             break;

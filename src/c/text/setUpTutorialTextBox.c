@@ -5,12 +5,12 @@ void FastClearMemory(void *dst, u32 size);
 
 /* sets up the tutorial's text box: its map cells (0 none, 2 the text canvas) and the windows around it */
 void SetUpTutorialTextBox(u16 mode) {
-    u16 *map = (u16 *)((u8 *)&VRAM + 0x1954);
+    u16 *map = BG_MAP_CELL(3, 10, 5);
     u16 tile = 256;
     u32 y = 42;
     s32 row, i;
 
-    FastClearMemory((u8 *)&VRAM + 0x6000, 0x1200);
+    FastClearMemory(BG_TILE_ADDRESS(1, 0x100), 0x1200);
     if (mode != 1) {
         for (row = 0; row < 8; row++) {
             for (i = 0; i < 18; i++) {
@@ -32,7 +32,8 @@ void SetUpTutorialTextBox(u16 mode) {
     Tutorial.revealed = y << 8 | 80;
     REG_WIN1H = 224 | 80 << 8;
     REG_WIN1V = 104 | 40 << 8;
-    REG_WININ = 0x3D3F;
-    REG_WINOUT = 63;
+    REG_WININ =
+        WINCNT_BUILD(WINCNT_ALL | WINCNT_BLD, WINCNT_BG0 | WINCNT_BG2 | WINCNT_BG3 | WINCNT_OBJ | WINCNT_BLD);
+    REG_WINOUT = WINCNT_ALL | WINCNT_BLD;
     REG_DISPCNT |= DISPCNT_WIN0 | DISPCNT_WIN1;
 }

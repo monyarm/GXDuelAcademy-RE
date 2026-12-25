@@ -13,7 +13,7 @@ extern const void *const exam_ui_palettes_table[];
 /* loads the answers to choose from and the arrows beside them */
 void LoadExamChoices(void) {
     struct ExamScreen *screen = SysState.exam_screen;
-    u8 *map = (u8 *)&VRAM + 0x4040;
+    u8 *map = BG_MAP_CELL(8, 0, 1);
     u32 i;
 
     REG_DISPCNT &= ~DISPCNT_BG2;
@@ -28,7 +28,7 @@ void LoadExamChoices(void) {
         map += 26 * 4 * 32;
     }
     LoadTiles2D(&OBJ_VRAM, exam_ui_tiles_table[26], 1, 2);
-    CopyData((u8 *)&PLTT + 0x600, exam_ui_palettes_table[26], 32);
+    CopyData(BG_PALETTE(48), exam_ui_palettes_table[26], 32);
     for (i = 0; i <= 1; i++) {
         screen->arrows[i] = AllocateSprite(i * 224 + 8, 112, 0);
         SET_SPRITE_PRIORITY(screen->arrows[i], 0);

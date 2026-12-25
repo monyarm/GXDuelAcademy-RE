@@ -95,7 +95,7 @@ void DrawPointingHandLayout0(u8 kind, u8 player, u8 zone, u8 index, u16 frame) {
             }
             break;
     }
-    position = GetPlacePoint(PlaceToCursor((player & 1) << 7 | (zone & 127) | index << 8));
+    position = GetPlacePoint(PlaceToCursor(PLACE(player & 1, zone & 127, index)));
     x = position;
     y = position >> 16;
     if (kind != 0) {
@@ -120,5 +120,5 @@ void DrawPointingHandLayout0(u8 kind, u8 player, u8 zone, u8 index, u16 frame) {
             }
         }
     }
-    AddOamEntry(x | y << 16, PointingHandLayout0.shape, POINTING_HAND_TILE());
+    AddOamEntry(POSITION(x, y), PointingHandLayout0.shape, POINTING_HAND_TILE());
 }

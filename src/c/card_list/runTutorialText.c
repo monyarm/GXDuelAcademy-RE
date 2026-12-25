@@ -27,7 +27,7 @@ s32 RunTutorialText(void) {
             break;
         case 1:
             DrawTutorialText(Tutorial.text);
-            CopyTextToBg((u8 *)&VRAM + 0x6000, 0);
+            CopyTextToBg(BG_TILE_ADDRESS(1, 0x100), 0);
             Tutorial.state++;
             /* fall through */
         case 2:
@@ -58,7 +58,7 @@ s32 RunTutorialText(void) {
                                 y += 14;
                                 REG_WIN1V = 104 | (u8)(y - 1) << 8;
                                 REG_WIN0H = (u8)x | 80 << 8;
-                                REG_WIN0V = (u8)(y + 13) | (u8)(y - 1) << 8;
+                                REG_WIN0V = WINDOW_RANGE_BYTES(y - 1, y + 13);
                             } else {
                                 REG_WIN0H = (u8)x | 80 << 8;
                             }
@@ -87,7 +87,7 @@ s32 RunTutorialText(void) {
                         Tutorial.state++;
                     } else {
                         DrawTutorialText(Tutorial.text);
-                        DrawTextOnBg((u8 *)&VRAM + 0x6000, 0);
+                        DrawTextOnBg(BG_TILE_ADDRESS(1, 0x100), 0);
                         Tutorial.page_state = 0;
                     }
                     break;

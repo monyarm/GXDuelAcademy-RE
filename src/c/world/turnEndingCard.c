@@ -12,9 +12,10 @@ void LoadEndingPicture(u32, u32, u32, const void *scene, u32);
 s32 TurnEndingCard(void) {
     switch (EndingScreen.substep) {
         case 0:
-            CallsFastClearMemory((u8 *)&VRAM + 0xE800, 0x800);
-            REG_BLDCNT = 0x3E41;
-            REG_BLDALPHA = 0x1000;
+            CallsFastClearMemory(BG_MAP(29), 0x800);
+            REG_BLDCNT = BLDCNT_STD | BLDCNT_TOP(BLDCNT_BG0) |
+                         BLDCNT_BOT(BLDCNT_BG1 | BLDCNT_BG2 | BLDCNT_BG3 | BLDCNT_OBJ | BLDCNT_BACKDROP);
+            REG_BLDALPHA = BLDALPHA_BUILD(0, 16);
             EndingScreen.count = 0;
             EndingScreen.substep++;
             break;

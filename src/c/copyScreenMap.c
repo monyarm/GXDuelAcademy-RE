@@ -10,7 +10,8 @@ void CopyScreenMap(u16 *map, const u16 *cells, u16 size, u8 bank, u16 first_tile
 
     for (y = 0; y < height; y++) {
         for (x = 0; x < width; x++) {
-            if (*cells & 0x3FF) map[x] = ((first_tile + *cells) & 0xFFF) | ((*cells & 0xF000) + (bank << 12));
+            if (*cells & SCREEN_ID_MASK)
+                map[x] = ((first_tile + *cells) & 0xFFF) | ((*cells & 0xF000) + (bank << 12));
             cells++;
         }
         map += 32;

@@ -9,8 +9,8 @@
 void DrawHandLayout2(u8 player) {
     s32 speed = GetScrollSpeed();
     u16 place = GetCursorPlace();
-    u8 cursor_zone = place & 127;
-    u32 cursor_player = (u8)(place & 128) >> 7;
+    u8 cursor_zone = PLACE_ZONE(place);
+    u32 cursor_player = PLACE_PLAYER(place);
     s32 count = Duelist[player].hand_count;
     s32 i;
     u16 revealed = IsHandRevealed(1);
@@ -36,7 +36,7 @@ void DrawHandLayout2(u8 player) {
             u16 y = i == DuelFieldState.cursor_hand_card && DuelFieldState.cursor_row == 0 ? 115 : 122;
 
             if (FieldView.scroll > 48) y += FieldView.frames * speed;
-            AddOamEntry((x - 4) | y << 16, OBJ_32x32, HAND_CARD_TILE(56, frame));
+            AddOamEntry(POSITION(x - 4, y), OBJ_32x32, HAND_CARD_TILE(56, frame));
             x += step;
         } else {
             u16 y;
@@ -59,8 +59,9 @@ void DrawHandLayout2(u8 player) {
                 y = y * speed + 495;
             } else y = 495;
             if (!revealed)
-                AddFlippedOamEntry((x - 4) | y << 16, OBJ_32x32, HAND_CARD_TILE(52, frame), OBJ_ATTR1_VFLIP);
-            else AddFlippedOamEntry((x - 4) | y << 16, OBJ_32x32, HAND_CARD_TILE(56, frame), OBJ_ATTR1_VFLIP);
+                AddFlippedOamEntry(POSITION(x - 4, y), OBJ_32x32, HAND_CARD_TILE(52, frame), OBJ_ATTR1_VFLIP);
+            else
+                AddFlippedOamEntry(POSITION(x - 4, y), OBJ_32x32, HAND_CARD_TILE(56, frame), OBJ_ATTR1_VFLIP);
             x -= step;
         }
     }

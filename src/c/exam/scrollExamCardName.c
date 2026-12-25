@@ -29,7 +29,7 @@ s32 ScrollExamCardName(void) {
             s32 x, place;
 
             if (screen->card_name_scroll - screen->card_name_places[i] > 32) {
-                u8 *tiles = (u8 *)&OBJ_VRAM + screen->card_name_sprites[i]->tile * 32;
+                u8 *tiles = OBJ_TILE_ADDRESS(screen->card_name_sprites[i]->tile);
                 u8 *buffer = TextState.pixels + 0xFE80;
 
                 TextState.large = 1;

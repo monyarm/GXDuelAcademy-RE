@@ -9,7 +9,7 @@ s32 ClosePdaSettings(u16 *step) {
         case 0:
             FastClearMemory(&OAM, sizeof(OAM));
             REG_DISPCNT &= ~DISPCNT_BG1;
-            FastClearMemory((u8 *)&VRAM + 0x1000, 2048);
+            FastClearMemory(BG_MAP(2), 2048);
             REG_BLDCNT = 0;
             REG_BLDALPHA = 0;
             LoadPdaIcons();

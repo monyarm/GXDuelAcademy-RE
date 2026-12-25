@@ -14,7 +14,7 @@ s32 MoveShopTextBoxIn(void) {
             REG_IME = 0;
             REG_IE |= IE_HBLANK;
             REG_IME = 1;
-            CardPileBackgroundLoad((u8 *)&VRAM + 0x1800, 3, 0x180, 1, 0xB0, scene_text_background);
+            CardPileBackgroundLoad(BG_MAP(3), 3, 0x180, 1, 0xB0, scene_text_background);
             F_080D9920();
             ShopState.text_box_offset = 0;
             ShopState.text_box_moving = 1;
@@ -32,7 +32,7 @@ s32 MoveShopTextBoxIn(void) {
             REG_IME = 0;
             REG_IE &= ~IE_HBLANK;
             REG_IME = 1;
-            REG_BLDCNT = 0x3F44;
+            REG_BLDCNT = BLDCNT_STD | BLDCNT_TOP(BLDCNT_BG2) | BLDCNT_BOT(BLDCNT_ALL | BLDCNT_BACKDROP);
             REG_BG3VOFS = 0;
             ShopState.text_box_offset = 0;
             ShopState.unk_70_25 = 0;

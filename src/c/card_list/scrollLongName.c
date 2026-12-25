@@ -16,7 +16,7 @@ void ScrollLongName(void) {
     if (!CardListScreen.name_scrolls) return;
     CardListScreen.name_scroll++;
     if (CardListScreen.name_scroll >= CardListScreen.name_width * 8) {
-        map = (u16 *)((u8 *)&VRAM + 0x140C);
+        map = BG_MAP_CELL(2, 6, 16);
         for (i = 6; i > 0; i--) {
             map[-i] = 0;
             map[32 - i] = 0;

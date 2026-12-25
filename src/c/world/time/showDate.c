@@ -17,7 +17,7 @@ u32 ShowDate(struct Sprite **sprites, u32 count, u32 *step, s32 *timer) {
 
     switch (*step) {
         case 0:
-            MoveSprites(sprites, count, (u16)x | 72 << 16);
+            MoveSprites(sprites, count, POSITION((u16)x, 72));
             REG_DISPCNT = DISPCNT_OBJ;
             *timer = 30;
             if (FadeIn(SAVE_ANIMATION_SPEED + 1) == 1) (*step)++;
@@ -28,7 +28,7 @@ u32 ShowDate(struct Sprite **sprites, u32 count, u32 *step, s32 *timer) {
                 *timer = 90;
                 (*step)++;
             }
-            MoveSprites(sprites, count, (u16)x | 72 << 16);
+            MoveSprites(sprites, count, POSITION((u16)x, 72));
             break;
         case 2:
             if (SysState.keys_pressed & (KEY_A | KEY_B)) *timer = 0;
@@ -45,7 +45,7 @@ u32 ShowDate(struct Sprite **sprites, u32 count, u32 *step, s32 *timer) {
                 *timer = 0;
                 (*step)++;
             }
-            MoveSprites(sprites, count, (u16)x | 72 << 16);
+            MoveSprites(sprites, count, POSITION((u16)x, 72));
             break;
         case 4:
             for (i = 0; i < count; i++) FreeSprite(sprites[i]);

@@ -8,11 +8,11 @@ void DrawCardImageIcon16(u32 position, u16 a1, const u8 *tiles, u32 a3) {
     u16 x = position;
     u16 y = position >> 16;
 
-    F_080DF0C4(x | y << 16, a1, tiles, a3);
+    F_080DF0C4(POSITION(x, y), a1, tiles, a3);
     tiles += 32;
-    F_080DF0C4((x + 8) | y << 16, a1, tiles, a3);
+    F_080DF0C4(POSITION(x + 8, y), a1, tiles, a3);
     tiles += 32;
-    F_080DF0C4(x | (y + 8) << 16, a1, tiles, a3);
+    F_080DF0C4(POSITION(x, y + 8), a1, tiles, a3);
     tiles += 32;
-    F_080DF0C4((x + 8) | (y + 8) << 16, a1, tiles, a3);
+    F_080DF0C4(POSITION(x + 8, y + 8), a1, tiles, a3);
 }

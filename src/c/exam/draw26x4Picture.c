@@ -3,7 +3,7 @@ void CallsFastClearMemory(void *dst, u32 size);
 
 /* the screen map of a 26x4 tile picture in the middle of the screen */
 void Draw26x4Picture(u32 picture) {
-    u16 *map = (u16 *)((u8 *)&VRAM + 0x7800);
+    u16 *map = (u16 *)BG_MAP(15);
     u32 tile, x, y;
 
     REG_DISPCNT &= ~DISPCNT_BG2;

@@ -10,6 +10,6 @@ void InitExamDisplay(void) {
     REG_BG2CNT = BGCNT_PRIO(0) | BGCNT_CHARBASE(1) | BGCNT_8BPP | BGCNT_SCREENBASE(15);
     REG_BG3CNT = BGCNT_PRIO(3) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(31);
     CallsFastClearMemory((void *)&VRAM, sizeof(VRAM));
-    LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x1E0, ui_system_debug_font_pal, 32);
+    LoadDataInWordChuncks(OBJ_PALETTE(15), ui_system_debug_font_pal, 32);
     LoadDataInWordChuncks((void *)&PLTT, ui_system_debug_font_pal, 32);
 }

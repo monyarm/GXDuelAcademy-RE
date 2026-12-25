@@ -40,22 +40,22 @@ s32 RunDestinyBoardWin(void) {
         case 0:
             REG_BG0VOFS = SpecialWinScreen.substep++ * 4 - 64;
             if (SpecialWinScreen.substep > 16) {
-                REG_BLDCNT = 0xC2;
+                REG_BLDCNT = BLDCNT_BLACK | BLDCNT_TOP(BLDCNT_BG1);
                 REG_BLDY = 16;
                 REG_DISPCNT |= DISPCNT_BG1;
                 NEXT_PICTURE();
             }
             return 0;
         case 1:
-            LoadDataInWordChuncks((u8 *)&PLTT + 0x20,
+            LoadDataInWordChuncks(BG_PALETTE(1),
                                   destiny_board_palette_steps + 0x100 + SpecialWinScreen.substep++ * 32, 32);
             REG_BLDY = 16 - SpecialWinScreen.substep;
             if (SpecialWinScreen.substep > 15) NEXT_PICTURE();
             return 0;
         case 2:
             LoadDataInWordChuncks(
-                (u8 *)&PLTT + 0x20,
-                destiny_board_palette_steps + 0x100 + (15 - SpecialWinScreen.substep++) * 32, 32);
+                BG_PALETTE(1), destiny_board_palette_steps + 0x100 + (15 - SpecialWinScreen.substep++) * 32,
+                32);
             if (SpecialWinScreen.substep > 15) NEXT_PICTURE();
             return 0;
         case 3:

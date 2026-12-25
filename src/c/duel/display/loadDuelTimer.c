@@ -9,16 +9,16 @@ void LoadDuelTimer(void) {
     u16 tile;
     s32 i;
 
-    LoadDataInWordChuncks((u8 *)&PLTT + 0xC0, ui_duel_number_glyphs_pal_token, 32);
-    LoadDataInWordChuncks((u8 *)&VRAM + 0x8740, ui_duel_timer, 512);
-    map = (u16 *)((u8 *)&VRAM + 0x1B80);
+    LoadDataInWordChuncks(BG_PALETTE(6), ui_duel_number_glyphs_pal_token, 32);
+    LoadDataInWordChuncks(BG_TILE_ADDRESS(2, 0x3A), ui_duel_timer, 512);
+    map = BG_MAP_CELL(3, 0, 14);
     tile = 0x23A;
     for (i = 0; i < 8; i++) {
         if (i == 4) tile += 4;
         map[i] = (tile + i) | 0x6000;
         map[i + 32] = (tile + i + 4) | 0x6000;
     }
-    LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x120, ui_duel_number_glyphs_pal_normal, 32);
-    LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x140, (const u8 *)ui_duel_number_glyphs_pal_normal + 96, 32);
-    LoadDataInWordChuncks((u8 *)&OBJ_VRAM + 0x7CE0, ui_duel_small_digits, 0x140);
+    LoadDataInWordChuncks(OBJ_PALETTE(9), ui_duel_number_glyphs_pal_normal, 32);
+    LoadDataInWordChuncks(OBJ_PALETTE(10), (const u8 *)ui_duel_number_glyphs_pal_normal + 96, 32);
+    LoadDataInWordChuncks(OBJ_TILE_ADDRESS(0x3E7), ui_duel_small_digits, 0x140);
 }

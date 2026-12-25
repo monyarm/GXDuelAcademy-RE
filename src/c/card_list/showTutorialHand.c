@@ -10,7 +10,7 @@ void DrawTutorialHand(u32 position, u32 mode);
 u32 ShowTutorialHand(u16 index, u16 frames) {
     switch (Tutorial.state) {
         case 0:
-            LoadTiles2D((u8 *)&OBJ_VRAM + 0x2B40, ui_hand_cursor, 4, 8);
+            LoadTiles2D(OBJ_TILE_ADDRESS(0x15A), ui_hand_cursor, 4, 8);
             Tutorial.state++;
             Tutorial.frames = 0;
             break;

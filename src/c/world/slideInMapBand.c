@@ -12,7 +12,7 @@ u32 SlideInMapBand(void) {
     width = 240 - Div(MapBand.frames_left * 240, 30);
     dark = 8 - Div(MapBand.frames_left * 8, 30);
     REG_WIN0H = (u8)width;
-    REG_WIN0V = 0x1830;
+    REG_WIN0V = WINDOW_RANGE(24, 48);
     REG_BLDY = dark;
     if (MapBand.frames_left == 0) done = 1;
     return done;

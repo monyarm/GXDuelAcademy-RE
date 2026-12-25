@@ -10,9 +10,9 @@ void LoadDuelistPortraitAt(s32 duelist, u8 variant, u16 tile, u8 palette) {
     u16 *dst;
     s32 half, row, i;
 
-    LoadDataInWordChuncks((u8 *)&OBJ_PLTT + palette * 32, duelist_pal_root[duelist], 64 * 2);
+    LoadDataInWordChuncks(OBJ_PALETTE(palette), duelist_pal_root[duelist], 64 * 2);
     src = duelist_bmp_root[duelist][variant];
-    dst = (u16 *)((u8 *)&OBJ_VRAM + tile * 32);
+    dst = (u16 *)OBJ_TILE_ADDRESS(tile);
     for (half = 0; half < 2; half++) {
         for (row = 0; row < 4; row++) {
             for (i = 0; i < 8 * 32; i++) {
@@ -26,6 +26,6 @@ void LoadDuelistPortraitAt(s32 duelist, u8 variant, u16 tile, u8 palette) {
             }
             dst += 0x200;
         }
-        dst = (u16 *)((u8 *)&OBJ_VRAM + (tile + 16) * 32);
+        dst = (u16 *)OBJ_TILE_ADDRESS(tile + 16);
     }
 }

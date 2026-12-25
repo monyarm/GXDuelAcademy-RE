@@ -7,7 +7,7 @@ void CallsFastClearMemory(void *dst, u32 size);
 void FreeExamChoiceTexts(void) {
     struct ExamScreen *screen = SysState.exam_screen;
     u32 i;
-    void *map = (u8 *)&VRAM + 0x7800;
+    void *map = BG_MAP(15);
 
     REG_DISPCNT &= ~DISPCNT_BG2;
     CallsFastClearMemory(map, 0x800);

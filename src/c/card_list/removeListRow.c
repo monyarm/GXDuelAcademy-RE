@@ -10,8 +10,8 @@ void CopyCardListMaps(void);
 
 #define NAME_ROWS    6 /* in VRAM, used in a ring */
 #define NAME_TILES   58
-#define FIRST_NAMES  ((u8 *)&VRAM + 0xA840)
-#define SECOND_NAMES ((u8 *)&VRAM + 0xD3C0)
+#define FIRST_NAMES  (BG_TILE_ADDRESS(2, 0x142))
+#define SECOND_NAMES (BG_TILE_ADDRESS(3, 0x9E))
 
 /* the names from the removed row on move up, and the one that comes into view is drawn */
 #define MOVE_NAMES(vram)                                                                   \

@@ -9,5 +9,5 @@ void LoadPdaDeckMenuButton(u16 entry) {
 
     src += entry * 768;
     CardListScreen.button_copy++;
-    LoadTiles2D((u8 *)&OBJ_VRAM + ((u16)(CardListScreen.button_copy * 2) * 32 + 20) * 32, src, 12, 2);
+    LoadTiles2D(OBJ_TILE_ADDRESS((u16)(CardListScreen.button_copy * 2) * 32 + 20), src, 12, 2);
 }

@@ -15,7 +15,7 @@ void DrawQuestionLine(void) {
     SELECT_FONT_GLYPHS();
     InitTextCanvas(224, 2);
     DrawText(0, 4, TEXT_UNREAD | TEXT_BLUE << 4 | TEXT_WHITE, text);
-    CopyTextToBg((u8 *)&VRAM + 0x20, 0);
+    CopyTextToBg(BG_TILE_ADDRESS(0, 1), 0);
     /* the width without the color codes */
     while (*text) {
         if (*text == '@') text += 2;

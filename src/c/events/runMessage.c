@@ -24,7 +24,7 @@ u16 RunMessage(void) {
             RoomMessage.timer -= SAVE_ANIMATION_SPEED + 1;
             RoomMessage.timer = MAX0(RoomMessage.timer);
             if (RoomMessage.timer == 0) {
-                REG_DISPCNT |= 0x200;
+                REG_DISPCNT |= DISPCNT_BG1;
                 RoomMessage.step++;
             }
             break;

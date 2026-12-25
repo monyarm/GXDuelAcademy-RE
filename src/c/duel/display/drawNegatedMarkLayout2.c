@@ -20,24 +20,24 @@ void DrawNegatedMarkLayout2(void) {
         case 2:
             break;
         case 1:
-            if ((u16)place & 128) return;
+            if ((u16)place & LOCATION_PLAYER_BIT) return;
             break;
         case 3:
-            if (!((u16)place & 128)) return;
+            if (!((u16)place & LOCATION_PLAYER_BIT)) return;
             break;
     }
-    if ((place & 127) > 10u) return;
+    if (PLACE_ZONE(place) > 10u) return;
     if (location == LOCATION_NONE) return;
     if (!LOCATION_CARD(location).face_up) return;
     if (TestCardFlagAt(location, CARD_FLAG_NEGATED)) {
         u32 position;
         u16 x, y;
 
-        CopyTilesToObjColumns((u8 *)&OBJ_VRAM + 0x43C0, sprites_field_hands_c + 0x800, 2, 4, 16);
+        CopyTilesToObjColumns(OBJ_TILE_ADDRESS(0x21E), sprites_field_hands_c + 0x800, 2, 4, 16);
         position = GetPlacePositionLayout2(DuelFieldState.cursor_column | DuelFieldState.cursor_row << 8);
         x = position;
         y = position >> 16;
-        AddOamEntry((x - 16) | (y - 8) << 16, OBJ_16x32, OBJ_TILE(0x21E, 1, 0));
-        AddOamEntry(x | (y - 8) << 16, OBJ_16x32 | OBJ_FLIP_X | OBJ_FLIP_Y, OBJ_TILE(0x21E, 1, 0));
+        AddOamEntry(POSITION(x - 16, y - 8), OBJ_16x32, OBJ_TILE(0x21E, 1, 0));
+        AddOamEntry(POSITION(x, y - 8), OBJ_16x32 | OBJ_FLIP_X | OBJ_FLIP_Y, OBJ_TILE(0x21E, 1, 0));
     }
 }

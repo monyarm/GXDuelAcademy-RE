@@ -12,7 +12,9 @@ void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
 void CopyData(void *dst, const void *src, u32 size);
 
 void LoadExamTimeBar(void) {
-    LoadDataInWordChuncks((u8 *)&VRAM + 0xA000, exam_ui_tiles_table[1]->tiles, exam_ui_tiles_table[1]->size);
-    LoadDataInWordChuncks((u8 *)&VRAM + 0xA020, exam_ui_tiles_table[2]->tiles, exam_ui_tiles_table[2]->size);
-    CopyData((u8 *)&PLTT + 0x1E0, exam_ui_palettes_table[1], 32);
+    LoadDataInWordChuncks(BG_TILE_ADDRESS(2, 0x100), exam_ui_tiles_table[1]->tiles,
+                          exam_ui_tiles_table[1]->size);
+    LoadDataInWordChuncks(BG_TILE_ADDRESS(2, 0x101), exam_ui_tiles_table[2]->tiles,
+                          exam_ui_tiles_table[2]->size);
+    CopyData(BG_PALETTE(15), exam_ui_palettes_table[1], 32);
 }

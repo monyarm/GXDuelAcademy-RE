@@ -16,7 +16,7 @@ s32 SpreadExamChoices(void) {
         if (screen->timer == 0) {
             for (j = 0; j < count; j++) SHOW_SPRITE(screen->choice_sprites[i][j]);
         }
-        MoveSprites(screen->choice_sprites[i], count, (u16)x | 90 << 16);
+        MoveSprites(screen->choice_sprites[i], count, POSITION((u16)x, 90));
     }
     if (++screen->timer > 10) done = 1;
     return done;

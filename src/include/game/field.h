@@ -8,9 +8,6 @@
 #include "structs/Duelist.h"
 #include "structs/FieldGridCell.h"
 
-/* a place on the duel field: enum Zone in the low bits, the player in bit 7, the slot or the place in the pile above */
-#define FIELD_PLACE(player, zone, index) ((index) << 8 | (player) << 7 | (zone))
-
 /* the slot in Duelist.cards of the card at a field place, 0xFF without one */
 u8 GetCardAtPlace(u16 place);
 /* the cursor's place for a field place: row 0 (own hand) to 5 (opponent's hand) in the high byte, column in the low one */
@@ -57,7 +54,7 @@ static inline void DrawZone(u32 player, u32 zone, u16 shown, u16 frame, u16 heig
                 x = x - column * step;                                           \
                 break;                                                           \
         }                                                                        \
-        return x | y << 16;                                                      \
+        return POSITION(x, y);                                                   \
     }
 
 extern const u16 *const duel_field_maps[]; /* by layout, 30 cells wide */
@@ -65,7 +62,7 @@ extern const u16 *const duel_field_maps[]; /* by layout, 30 cells wide */
 /* draws the duel field's map (20 rows, 24 in layout 2), whose tiles start at 1; an empty cell keeps what is
    there (a macro over the function's own variables: as an inline function only one user matches) */
 #define DRAW_FIELD_MAP(dst, src, row, column, rows)                          \
-    dst = (u16 *)((u8 *)&VRAM + 0x1000);                                     \
+    dst = (u16 *)BG_MAP(2);                                                  \
     src = duel_field_maps[DuelFieldState.layout];                            \
     for (row = 0; row < (rows); row++) {                                     \
         for (column = 0; column < 30; column++) {                            \

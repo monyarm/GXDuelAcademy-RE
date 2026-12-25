@@ -12,7 +12,8 @@ u16 ShowExodiaAttack(void) {
         case 0:
             if (SpecialWinScreen.frames++ > 1u) {
                 REG_DISPCNT &= ~DISPCNT_BG2;
-                REG_BG3CNT = 0x5B81;
+                REG_BG3CNT =
+                    BGCNT_PRIO(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(27) | BGCNT_8BPP | BGCNT_REG_64x32;
                 NEXT_SUBSTEP();
             }
             return 0;
@@ -36,7 +37,7 @@ u16 ShowExodiaAttack(void) {
             if (SpecialWinScreen.frames++ > 5u) {
                 ShowExodiaPicture(0, 0, 2, fx_exodia_attack_2, 0, 30);
                 NEXT_SUBSTEP();
-                REG_BLDCNT = 191;
+                REG_BLDCNT = BLDCNT_WHITE | BLDCNT_TOP(BLDCNT_ALL | BLDCNT_BACKDROP);
                 REG_BLDY = 0;
             }
             return 0;

@@ -9,6 +9,6 @@ void DrawScrollBarCardName(u16 card) {
     InitTextCanvas(4, 2);
     DrawTextClipped(1, 3, TEXT_OUTLINE | TEXT_DARK_GRAY, name);
     DrawTextClipped(1, 3, TEXT_WHITE, name);
-    CopyTextToBg((u8 *)&OBJ_VRAM + 0x1400, 0);
+    CopyTextToBg(OBJ_TILE_ADDRESS(0xA0), 0);
     TextState.pixels_4bpp = 0;
 }

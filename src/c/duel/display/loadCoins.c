@@ -19,12 +19,12 @@ void LoadCoins(void) {
     SysState.unk_174 = 1;
     REG_DISPCNT = 0;
     BgResetOffsets();
-    CopyTilesToObjColumns((u8 *)&OBJ_VRAM + 0x7A00, ui_duel_arrow_parts + 0xA0, 1, 1, 4);
-    colors = (u16 *)&OBJ_PLTT + 0xA0;
+    CopyTilesToObjColumns(OBJ_TILE_ADDRESS(0x3D0), ui_duel_arrow_parts + 0xA0, 1, 1, 4);
+    colors = (u16 *)OBJ_PALETTE(10);
     colors[1] = 0;
     colors[15] = 0x1CE7;
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, ui_duel_coin, 16, 10);
-    LoadDataInWordChuncks((u16 *)&OBJ_PLTT + 0x70, ui_duel_coin_pal, 32);
+    LoadTiles2D(OBJ_TILE_ADDRESS(0x200), ui_duel_coin, 16, 10);
+    LoadDataInWordChuncks(OBJ_PALETTE(7), ui_duel_coin_pal, 32);
     heads = &DuelFieldState.objects[1];
     ObjAnimeInit(heads, ui_duel_coin_layout, OBJ_TILE_PALETTE(0x200, 7), 1);
     tails = &DuelFieldState.objects[0];

@@ -32,23 +32,23 @@ s32 LoadDuelField(void) {
     SetTextCanvas(&SpecialWinScreen);
     FadeScreenToBlack();
     FastClearMemory(&VRAM, 0x2000);
-    FastClearMemory((u8 *)&VRAM + 0x4000, 0x800);
+    FastClearMemory(BG_MAP(8), 0x800);
     REG_DISPCNT = 0;
     SysState.unk_174 = 1;
-    REG_BG0CNT = 0x000C;
-    REG_BG1CNT = 0x0105;
-    REG_BG2CNT = 0x0206;
-    REG_BG3CNT = 0x030E;
+    REG_BG0CNT = BGCNT_PRIO(0) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(0);
+    REG_BG1CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(1);
+    REG_BG2CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(2);
+    REG_BG3CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(3);
     LoadDataInWordChuncks(&PLTT, ui_duel_number_glyphs_pal_token, 7 * 32);
     LoadDataInWordChuncks(&OBJ_PLTT, ui_duel_number_glyphs_pal_token, 7 * 32);
-    LoadDataInWordChuncks((u8 *)&PLTT + 8 * 32, duel_field_palettes[DuelFieldState.mat], 32);
-    FastClearMemory((u8 *)&VRAM + 0xC000, 64);
-    LoadDataInWordChuncks((u8 *)&VRAM + 0xC040, ui_duel_number_glyphs, 0x7C0);
+    LoadDataInWordChuncks(BG_PALETTE(8), duel_field_palettes[DuelFieldState.mat], 32);
+    FastClearMemory(BG_TILE_ADDRESS(3, 0), 64);
+    LoadDataInWordChuncks(BG_TILE_ADDRESS(3, 2), ui_duel_number_glyphs, 0x7C0);
     frame = GetRoomFrameTiles();
-    LoadDataInWordChuncks((u8 *)&VRAM + 0xC800, room_frame_tiles_table[frame], 0x1000);
-    LoadDataInWordChuncks((u8 *)&PLTT + 9 * 32, room_frame_palette_table[frame], 32);
+    LoadDataInWordChuncks(BG_TILE_ADDRESS(3, 0x40), room_frame_tiles_table[frame], 0x1000);
+    LoadDataInWordChuncks(BG_PALETTE(9), room_frame_palette_table[frame], 32);
     DRAW_SCREEN_MAP((u16 *)&VRAM, bg_duel_hud_map_0, 20, +1)
-    DRAW_SCREEN_MAP((u16 *)((u8 *)&VRAM + 0x1800), bg_duel_hud_map_1, 20, )
+    DRAW_SCREEN_MAP((u16 *)BG_MAP(3), bg_duel_hud_map_1, 20, )
     LoadTiles2D(OBJ_TILE_ADDRESS(0x12), ui_duel_small_digits, 10, 1);
     LoadTiles2D(OBJ_TILE_ADDRESS(0x1C), ui_duel_counters, 4, 10);
     LoadTiles2D(OBJ_TILE_ADDRESS(0x10C), ui_duel_counters + 40 * 32, 4, 2);

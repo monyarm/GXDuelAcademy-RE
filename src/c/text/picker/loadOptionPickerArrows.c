@@ -17,9 +17,9 @@ void LoadOptionPickerArrows(void) {
         u32 tile = picker->tile * 32 + (u32)&VRAM;
 
         CopyData((void *)(block + tile), skip_arrows_tiles_ptr, 128);
-        CopyData((u8 *)&PLTT + picker->palette * 32, skip_arrows_palette_ptr, 16);
+        CopyData(BG_PALETTE(picker->palette), skip_arrows_palette_ptr, 16);
     } else {
-        LoadTiles2D((u8 *)&OBJ_VRAM + picker->tile * 32, skip_arrows_tiles_ptr, 2, 2);
-        CopyData((u8 *)&OBJ_PLTT + picker->palette * 32, skip_arrows_palette_ptr, 16);
+        LoadTiles2D(OBJ_TILE_ADDRESS(picker->tile), skip_arrows_tiles_ptr, 2, 2);
+        CopyData(OBJ_PALETTE(picker->palette), skip_arrows_palette_ptr, 16);
     }
 }

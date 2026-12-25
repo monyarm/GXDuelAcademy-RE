@@ -20,7 +20,7 @@ s32 ShowDeckShuffleLayout0(s32 player) {
     switch (DuelState.screen_step) {
         case 0:
             DrawPile(player, ZONE_DECK, 0, 0);
-            LoadTiles2D((u8 *)&OBJ_VRAM + 0x5000, sprites_field_cards_b_tiles_table[22 - player], 16,
+            LoadTiles2D(OBJ_TILE_ADDRESS(0x280), sprites_field_cards_b_tiles_table[22 - player], 16,
                         4 - player * 2);
             ObjAnimeInit(OBJECT, sprites_field_cards_b_layouts_table[22 - player], 0x2800001, 1);
             OBJECT->tiles_2d = 1;
@@ -34,7 +34,7 @@ s32 ShowDeckShuffleLayout0(s32 player) {
 
             if (frame == 0) PlaySfx(SOUND_CARD_SLIDE);
             ObjAnimeGetPattern(OBJECT, pattern);
-            ObjAnimeDraw(OBJECT, (184 - player * 136) | (80 - player * 48) << 16, 0, 0);
+            ObjAnimeDraw(OBJECT, POSITION(184 - player * 136, 80 - player * 48), 0, 0);
             if (++DuelFieldState.frames >= 16 / (SAVE_ANIMATION_SPEED + 1)) {
                 DuelFieldState.frames = 0;
                 if (++DuelState.screen_substep > 4) DuelState.screen_step++;

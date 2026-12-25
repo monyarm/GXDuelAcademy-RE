@@ -24,15 +24,15 @@ void LoadPdaScreen(void) {
     BgResetOffsets();
     LoadDebugFont();
     ((u16 *)&PLTT)[8] = 0;
-    REG_BG2CNT = 0x106;
-    REG_BG1CNT = 0x209;
-    REG_BG0CNT = 0x304;
+    REG_BG2CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(1);
+    REG_BG1CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(2);
+    REG_BG0CNT = BGCNT_PRIO(0) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(3);
     LoadPdaBackgrounds();
-    LoadDataInWordChuncks((u8 *)&PLTT + 0x1C0, ui_pda_dp_digits_pal_slifer + PdaScreen.dorm * 32, 32);
+    LoadDataInWordChuncks(BG_PALETTE(14), ui_pda_dp_digits_pal_slifer + PdaScreen.dorm * 32, 32);
     LoadPdaIcons();
     ShowPdaScreen();
     F_080C4BDC();
     PDA_SLIDE_IN(15);
-    REG_DISPCNT |= 0x1500;
+    REG_DISPCNT |= DISPCNT_BG0 | DISPCNT_BG2 | DISPCNT_OBJ;
     if (!SysState.mail_waiting) REG_DISPCNT |= DISPCNT_BG1;
 }

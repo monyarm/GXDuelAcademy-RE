@@ -28,5 +28,5 @@ u32 GetPlacePoint(u16 place) {
             y = 4;
             break;
     }
-    return x | y << 16;
+    return POSITION(x, y);
 }

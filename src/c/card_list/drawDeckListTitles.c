@@ -24,7 +24,7 @@ void DrawDeckListTitles(void) {
     InitTextCanvas(8, 2);
     DrawText(3, 3, TEXT_OUTLINE | CARD_LIST_TEXT_WHITE, name);
     DrawText(3, 3, CARD_LIST_TEXT_BLACK, name);
-    CopyTextToBg((u8 *)&VRAM + 0x80C0, 0);
+    CopyTextToBg(BG_TILE_ADDRESS(2, 6), 0);
     cell = CardListScreen.bg_maps[1][0];
     PUT_TITLE_CELLS(cell, 6);
     map = &CardListScreen.bg_maps[1][0][22];
@@ -43,7 +43,7 @@ void DrawDeckListTitles(void) {
     InitTextCanvas(width, 2);
     DrawText(1, 2, TEXT_OUTLINE | CARD_LIST_TEXT_WHITE, name);
     DrawText(1, 2, CARD_LIST_TEXT_BLACK, name);
-    CopyTextToBg((u8 *)&VRAM + 0x82C0, 0);
+    CopyTextToBg(BG_TILE_ADDRESS(2, 0x16), 0);
     cell = CardListScreen.bg_maps[1][0];
     cell += 30 - width;
     PUT_TITLE_CELLS(cell, 22);

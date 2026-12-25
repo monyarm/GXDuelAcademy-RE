@@ -11,10 +11,10 @@ void DrawOpenedPackCard(u16 x, u16 y, u16 index) {
     u32 tile = (index << 23) + 0x1000000;
 
     if (!PackOpening.glows[index].ended) {
-        ObjAnimeDraw(&PackOpening.glows[index], x | y << 16, 0, 1);
+        ObjAnimeDraw(&PackOpening.glows[index], POSITION(x, y), 0, 1);
         ObjAnimeUpdate(&PackOpening.glows[index]);
     }
-    AddOamEntry8bpp((x + 4) | (y + 12) << 16, 128, tile >> 17 | 0x800);
+    AddOamEntry8bpp(POSITION(x + 4, y + 12), OBJ_32x32, tile >> 17 | 0x800);
     palette = index * 3 + 1;
-    AddOamEntry(x | y << 16, OBJ_64x64, palette << 12 >> 0 | 0x802);
+    AddOamEntry(POSITION(x, y), OBJ_64x64, palette << 12 >> 0 | 0x802);
 }

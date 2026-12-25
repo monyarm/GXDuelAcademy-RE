@@ -18,14 +18,14 @@ void DrawMoneyBox(u16 shown) {
             AddOamEntry(SCREEN_POSITION(x + 8, 139), OBJ_8x8, (frame + 184) | 0x1000);
             break;
         case 2:
-            AddFlippedOamEntry(SCREEN_POSITION(x + 11, 139), 0, (frame + 184) | 0x1000);
+            AddFlippedOamEntry(SCREEN_POSITION(x + 11, 139), OBJ_8x8, (frame + 184) | 0x1000);
             break;
     }
-    AddOamEntry(x | y << 16, OBJ_64x32, 128);
+    AddOamEntry(POSITION(x, y), OBJ_64x32, 128);
     x += 64;
     if (x > 239) return;
-    AddOamEntry(x | y << 16, OBJ_16x32, 136);
+    AddOamEntry(POSITION(x, y), OBJ_16x32, 136);
     x += 16;
     if (x > 239) return;
-    AddOamEntry(x | y << 16, OBJ_64x32, 138);
+    AddOamEntry(POSITION(x, y), OBJ_64x32, 138);
 }

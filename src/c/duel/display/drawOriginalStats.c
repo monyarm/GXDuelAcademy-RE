@@ -27,5 +27,5 @@ void DrawOriginalStats(u8 location) {
     if (HasVariableAtkDef(card)) {
         if (FindStatText(card) != -1) DrawStatTexts(FindStatText(card));
     } else DrawAtkDef(atk, def);
-    CopyTextToObj((u8 *)&OBJ_VRAM + 0x7840, dimmed ? 0xF0F : 0xC0C);
+    CopyTextToObj(OBJ_TILE_ADDRESS(0x3C2), dimmed ? 0xF0F : 0xC0C);
 }

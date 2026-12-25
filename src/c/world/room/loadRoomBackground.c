@@ -27,8 +27,8 @@ void LoadRoomBackground(u32 room, u32 period) {
     const u8 *const *palettes = location_bg_palette_table[room];
 
     CallsFastClearMemory(&VRAM, 32);
-    LoadDataInWordChuncks((u8 *)&VRAM + 0x20, tiles[period]->data, tiles[period]->size);
-    LoadDataInWordChuncks((u8 *)&VRAM + 0xF800, maps[period]->data, maps[period]->size);
+    LoadDataInWordChuncks(BG_TILE_ADDRESS(0, 1), tiles[period]->data, tiles[period]->size);
+    LoadDataInWordChuncks(BG_MAP(31), maps[period]->data, maps[period]->size);
     CopyData(&PLTT, palettes[period], 256);
     RoomBackdrop.room = room;
     RoomBackdrop.period = period;

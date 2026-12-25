@@ -13,9 +13,9 @@ void OpenFullScreenText(const void *text) {
     SELECT_FONT_GLYPHS();
     if (text) {
         DrawOutlinedWrappedText(2, 2, 32, 16 << 8 | 12, text);
-        CopyTextToBg((u8 *)&OBJ_VRAM + 0x7800, 0);
+        CopyTextToBg(OBJ_TILE_ADDRESS(0x3C0), 0);
     } else {
-        FastClearMemory((u8 *)&OBJ_VRAM + 0x7800, 0x800);
+        FastClearMemory(OBJ_TILE_ADDRESS(0x3C0), 0x800);
     }
     DuelFieldState.flags |= FIELD_TEXT_SLIDING;
 }

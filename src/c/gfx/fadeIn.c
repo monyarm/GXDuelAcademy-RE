@@ -8,7 +8,8 @@ s32 FadeIn(s32 speed) {
     else SysState.fade = 0;
     if (SysState.fade != 0) {
         REG_BLDY = SysState.fade;
-        REG_BLDCNT = 0x3FFF;
+        REG_BLDCNT = BLDCNT_BLACK | BLDCNT_TOP(BLDCNT_ALL | BLDCNT_BACKDROP) |
+                     BLDCNT_BOT(BLDCNT_ALL | BLDCNT_BACKDROP);
         return 0;
     }
     ClearScreenFade();

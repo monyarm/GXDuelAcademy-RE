@@ -4,7 +4,7 @@
 
 #define ARROW_TILE 0xC8
 #define DRAW_ARROW() \
-    AddOamEntry((x - 7) | (y - MARK_HEIGHT + bounce) << 16, OBJ_16x16, OBJ_TILE(ARROW_TILE, 1, 0))
+    AddOamEntry(POSITION(x - 7, y - MARK_HEIGHT + bounce), OBJ_16x16, OBJ_TILE(ARROW_TILE, 1, 0))
 
 u32 GetPlacePositionLayout2(u16 cursor);
 

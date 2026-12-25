@@ -13,19 +13,19 @@ s32 RunDuelStartScreen(void) {
         case 0: {
             struct ObjAnime *object;
 
-            LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x140, ui_duel_text_duel_pal_0, 96);
-            LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, ui_duel_text_duel, 16, 10);
+            LoadDataInWordChuncks(OBJ_PALETTE(10), ui_duel_text_duel_pal_0, 96);
+            LoadTiles2D(OBJ_TILE_ADDRESS(0x200), ui_duel_text_duel, 16, 10);
             object = &DuelFieldState.objects[1];
             ObjAnimeInit(object, ui_duel_text_duel_layout, OBJ_TILE_PALETTE(0x200, 10), 1);
             object->tiles_2d = 1;
             object->speed = 2;
             object->piece_palettes = 1;
             ObjAnimeSetAnim(object, 0, 0);
-            REG_BLDCNT = 0xCE;
-            REG_WIN0H = 240;
-            REG_WIN0V = 0x4444;
-            REG_WININ = 0x1F;
-            REG_WINOUT = 0x3F;
+            REG_BLDCNT = BLDCNT_BLACK | BLDCNT_TOP(BLDCNT_BG1 | BLDCNT_BG2 | BLDCNT_BG3);
+            REG_WIN0H = WINDOW_RANGE(0, 240);
+            REG_WIN0V = WINDOW_RANGE(68, 68);
+            REG_WININ = WINCNT_ALL;
+            REG_WINOUT = WINCNT_ALL | WINCNT_BLD;
             REG_DISPCNT |= DISPCNT_WIN0;
             DuelFieldState.scratch = 68;
             DuelFieldState.scratch_2 = 120;
@@ -44,16 +44,16 @@ s32 RunDuelStartScreen(void) {
                     REG_BLDY = (DuelFieldState.objects[1].frame + 1) * 2;
                     break;
                 case 4:
-                    REG_WIN0V = (u8)(DuelFieldState.scratch + 3) | (u8)(DuelFieldState.scratch - 3) << 8;
+                    REG_WIN0V = WINDOW_RANGE_BYTES(DuelFieldState.scratch - 3, DuelFieldState.scratch + 3);
                     break;
                 case 5:
-                    REG_WIN0V = (u8)(DuelFieldState.scratch + 6) | (u8)(DuelFieldState.scratch - 6) << 8;
+                    REG_WIN0V = WINDOW_RANGE_BYTES(DuelFieldState.scratch - 6, DuelFieldState.scratch + 6);
                     break;
                 case 6:
-                    REG_WIN0V = (u8)(DuelFieldState.scratch + 8) | (u8)(DuelFieldState.scratch - 8) << 8;
+                    REG_WIN0V = WINDOW_RANGE_BYTES(DuelFieldState.scratch - 8, DuelFieldState.scratch + 8);
                     break;
                 case 7:
-                    REG_WIN0V = (u8)(DuelFieldState.scratch + 16) | (u8)(DuelFieldState.scratch - 16) << 8;
+                    REG_WIN0V = WINDOW_RANGE_BYTES(DuelFieldState.scratch - 16, DuelFieldState.scratch + 16);
                     break;
                 case 8:
                     if (DuelFieldState.scratch_3 == 0) {

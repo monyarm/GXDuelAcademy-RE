@@ -20,13 +20,13 @@ s32 ShowCardArriveLayout0(u16 card) {
             DuelState.screen_step++;
             break;
         case 1: {
-            u32 position = GetPlacePoint(PlaceToCursor(player << 7 | zone | index << 8));
+            u32 position = GetPlacePoint(PlaceToCursor(PLACE(player, zone, index)));
             u16 left = position;
             u32 x = left + 8;
             u32 y = (position >> 16) + 4;
 
             if (zone == ZONE_SPELL_TRAP && player == 0) x = left + 6;
-            ObjAnimeDraw(&DuelFieldState.objects[1], x | y << 16, 0, 0);
+            ObjAnimeDraw(&DuelFieldState.objects[1], POSITION(x, y), 0, 0);
             if (!ObjAnimeUpdate(&DuelFieldState.objects[1])) DuelState.screen_step++;
             break;
         }

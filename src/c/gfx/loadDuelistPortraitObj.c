@@ -11,9 +11,9 @@ void LoadDuelistPortraitObj(s32 duelist, u8 variant) {
     u16 *dst;
     s32 row, i;
 
-    LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 96 * 2, duelist_pal_root[duelist], 64 * 2);
+    LoadDataInWordChuncks(OBJ_PALETTE(6), duelist_pal_root[duelist], 64 * 2);
     src = duelist_bmp_root[duelist][variant];
-    dst = (u16 *)((u8 *)&OBJ_VRAM + 0x2400);
+    dst = (u16 *)OBJ_TILE_ADDRESS(0x120);
     for (row = 0; row < 8; row++) {
         for (i = 0; i < 8 * 32; i++) {
             u16 pixels = *src;

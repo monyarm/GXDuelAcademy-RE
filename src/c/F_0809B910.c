@@ -15,11 +15,11 @@ void F_0809B910(void) {
 
     if (DuelSettings.step > 1) {
         x = DuelSettings.timer << (SAVE_ANIMATION_SPEED + 1);
-        PulsePalette((u16 *)&OBJ_PLTT + palette * 16 + 11,
-                     ui_duel_number_glyphs_pal_token + palette * 16 + 11, 4, 256);
+        PulsePalette(OBJ_COLOR(0xB + palette * 16), ui_duel_number_glyphs_pal_token + palette * 16 + 11, 4,
+                     256);
     } else {
-        PulsePalette((u16 *)&OBJ_PLTT + palette * 16 + 11,
-                     ui_duel_number_glyphs_pal_token + palette * 16 + 11, 4, 0x600140);
+        PulsePalette(OBJ_COLOR(0xB + palette * 16), ui_duel_number_glyphs_pal_token + palette * 16 + 11, 4,
+                     0x600140);
     }
     {
         struct ObjAnime *object = &DuelFieldState.objects[0];

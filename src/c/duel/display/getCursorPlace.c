@@ -5,7 +5,7 @@
 
 /* FIELD_PLACE with an index that is computed */
 static inline u16 Place(u32 player, u32 zone, u8 index) {
-    return zone | player << 7 | index << 8;
+    return PLACE(player, zone, index);
 }
 
 /* the place on the duel field the cursor is at (the reverse of PlaceToCursor); 0xFFFF where there is none */

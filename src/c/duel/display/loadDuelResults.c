@@ -37,19 +37,19 @@ s32 LoadDuelResults(u16 final) {
     DuelEndScreen.final = final;
     REG_DISPCNT = 0;
     SysState.unk_174 = 1;
-    REG_BG0CNT = 4;
-    REG_BG1CNT = 0x105;
-    REG_BG2CNT = 0x820A;
-    REG_BG3CNT = 0x407;
-    LoadDataInWordChuncks((u8 *)&PLTT + 32, bg_menu_b_pal_0, 32);
+    REG_BG0CNT = BGCNT_PRIO(0) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(0);
+    REG_BG1CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(1);
+    REG_BG2CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(2) | BGCNT_REG_32x64;
+    REG_BG3CNT = BGCNT_PRIO(3) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(4);
+    LoadDataInWordChuncks(BG_PALETTE(1), bg_menu_b_pal_0, 32);
     LoadDataInWordChuncks(&PLTT, ui_system_debug_font_pal, 32);
-    *(u16 *)((u8 *)&PLTT + 8) = 0;
-    LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 32, ui_duel_number_glyphs_pal_token, 32);
-    LoadDataInWordChuncks((u8 *)&VRAM + 0x4020, bg_menu_b, 0x9E0);
+    *BG_COLOR(4) = 0;
+    LoadDataInWordChuncks(OBJ_PALETTE(1), ui_duel_number_glyphs_pal_token, 32);
+    LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 1), bg_menu_b, 0x9E0);
     LoadTiles2D(OBJ_TILE_ADDRESS(2), ui_scroll_arrows, 2, 1);
-    FastClearMemory((u8 *)&VRAM + 0x8000, 32);
-    CopyScreenMap((u16 *)((u8 *)&VRAM + 0x2000), bg_menu_b_map_1, 0x141E, 1, 0);
-    CopyScreenMap((u16 *)((u8 *)&VRAM + 0x800), final ? bg_menu_b_map_2 : bg_menu_b_map_0, 0x141E, 1, 0);
+    FastClearMemory(BG_TILE_ADDRESS(2, 0), 32);
+    CopyScreenMap((u16 *)BG_MAP(4), bg_menu_b_map_1, 0x141E, 1, 0);
+    CopyScreenMap((u16 *)BG_MAP(1), final ? bg_menu_b_map_2 : bg_menu_b_map_0, 0x141E, 1, 0);
     switch (SysState.duel_kind) {
         case DUEL_KIND_CHARACTER:
             if (final) {
@@ -86,8 +86,8 @@ s32 LoadDuelResults(u16 final) {
     }
     REG_WIN0H = WINDOW_RANGE(0, 240);
     REG_WIN0V = final ? WINDOW_RANGE(0, 54) : WINDOW_RANGE(0, 15);
-    REG_WININ = 0x2B;
-    REG_WINOUT = 0x3F;
+    REG_WININ = WINCNT_BG0 | WINCNT_BG1 | WINCNT_BG3 | WINCNT_BLD;
+    REG_WINOUT = WINCNT_ALL | WINCNT_BLD;
     REG_DISPCNT |= DISPCNT_BG0 | DISPCNT_BG1 | DISPCNT_BG2 | DISPCNT_BG3 | DISPCNT_OBJ | DISPCNT_WIN0;
     return 1;
 }

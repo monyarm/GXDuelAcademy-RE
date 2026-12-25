@@ -21,13 +21,13 @@ extern const u8 icon_attribute_small_light[], icon_attribute_small_light_pal[], 
 
 #define FRAME_TILE   (side * 296 + 2)
 #define FRAME_CANVAS ((u16)FRAME_TILE | 14 << 16 | 0x4000000)
-#define NAME_TILES   ((u8 *)&VRAM + 0x43C0 + side * 0x2500)
+#define NAME_TILES   (BG_TILE_ADDRESS(1, 0x1E + side * 296))
 
 /* one of the two cards of a battle's picture: side 0 on the left, 1 on the right */
 void LoadBattleCard(s32 side, u8 location) {
     u32 card = LOCATION_CARD(location).card;
     s32 i;
-    void *map = (u8 *)&VRAM + side * 0x1000;
+    void *map = BG_MAP(side * 2);
     u16 column = side * 14 + 3;
     u32 cell = column + 5 * 32;
     u32 tile = side * 200 + 0x252;
@@ -37,8 +37,8 @@ void LoadBattleCard(s32 side, u8 location) {
     LoadPicture4bppAs8bpp(side * 14 + 1 + (side * 64 + 1) * 32, (right + 1) << 4, FRAME_TILE,
                           scene_card_info_monster_card_frame);
     if (IS_TOKEN_SLOT(LOCATION_SLOT(location)))
-        LoadDataInWordChuncks((u8 *)&PLTT + (right + 1) * 32, card_frame_palettes_token, 32);
-    else LoadDataInWordChuncks((u8 *)&PLTT + (right + 1) * 32, F_080DD7C4(card), 32);
+        LoadDataInWordChuncks(BG_PALETTE(right + 1), card_frame_palettes_token, 32);
+    else LoadDataInWordChuncks(BG_PALETTE(right + 1), F_080DD7C4(card), 32);
 
     InitTextCanvas8bpp(14, 2);
     TextState.ascii = USES_ASCII_FONT();

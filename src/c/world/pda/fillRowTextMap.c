@@ -3,7 +3,7 @@
 
 /* the map of the rows' text: 8 rows of 24 tiles in the tiles of 9 rows */
 void FillRowTextMap(void) {
-    u16 *map = (u16 *)((u8 *)&VRAM + 0xE2);
+    u16 *map = BG_MAP_CELL(0, 17, 3);
     u16 tile = ROW_LIST_SCREEN->top_row * 12;
     s32 x, y;
 

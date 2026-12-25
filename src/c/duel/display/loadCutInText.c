@@ -15,7 +15,7 @@ void LoadCutInText(const char *text) {
     s32 row, column, i;
     s32 top, bottom;
     u8 *canvas;
-    u16 *tiles = (u16 *)((u8 *)&OBJ_VRAM + 0x2800);
+    u16 *tiles = (u16 *)OBJ_TILE_ADDRESS(0x140);
 
     InitTextCanvas(96, 2);
     TextState.large = 1;

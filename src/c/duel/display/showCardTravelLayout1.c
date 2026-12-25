@@ -7,8 +7,8 @@
 u32 GetZonePositionLayout1(s32 player, s32 zone, s32 index);
 u16 ShowCardLeaveLayout1(u8 screen);
 
-#define DRAW_CARD(frame, scale_rotation)                                                          \
-    AddRotatedOamEntry(x | (y + 512) << 16, OBJ_16x32, FRAME_TILE(face_up == 1 ? 58 : 56, frame), \
+#define DRAW_CARD(frame, scale_rotation)                                                           \
+    AddRotatedOamEntry(POSITION(x, y + 512), OBJ_16x32, FRAME_TILE(face_up == 1 ? 58 : 56, frame), \
                        scale_rotation);
 
 #define SHOW_CARD(visible, frame, scale_rotation) \

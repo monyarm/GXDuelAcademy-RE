@@ -14,7 +14,7 @@ extern const struct SpriteLayout fx_sparkle_layout;
 void LoadArrivingCardAnimation(u16 a0) {
     struct ObjAnime *sparkle;
 
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, fx_sparkle, 16, 4);
+    LoadTiles2D(OBJ_TILE_ADDRESS(0x200), fx_sparkle, 16, 4);
     sparkle = &DuelFieldState.objects[1];
     ObjAnimeInit(sparkle, &fx_sparkle_layout, OBJ_TILE_PALETTE(0x200, 1), 1);
     sparkle->tiles_2d = 1;

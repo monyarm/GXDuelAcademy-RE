@@ -16,14 +16,14 @@ void LoadFieldLayout1(void) {
     s32 row, column;
 
     FastClearMemory(&PointingHandLayout1, sizeof(PointingHandLayout1));
-    FastClearMemory((u8 *)&VRAM + 0x800, 0x1000);
-    LoadDataInWordChuncks((u8 *)&VRAM + 0x5A00, ui_duel_field_zones_a, 0xA20);
-    LoadDataInWordChuncks((u8 *)&VRAM + 0x4040, duel_field_designs[DuelFieldState.mat][DuelFieldState.layout],
-                          0xDE0);
+    FastClearMemory(BG_MAP(1), 0x1000);
+    LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 0xD0), ui_duel_field_zones_a, 0xA20);
+    LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 2),
+                          duel_field_designs[DuelFieldState.mat][DuelFieldState.layout], 0xDE0);
     DRAW_FIELD_MAP(dst, src, row, column, 20);
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x700, sprites_field_card_back_a, 2, 4);
-    LoadTiles2D((u8 *)&OBJ_VRAM + 0x740, sprites_field_card_slot, 2, 4);
-    CopyTilesToObjColumns((u8 *)&OBJ_VRAM + 0x1C0, sprites_field_hands_a + 0x1000, 4, 4, 16);
-    CopyTilesToObjColumns((u8 *)&OBJ_VRAM + 0x1800, sprites_field_hands_a, 2, 4, 16);
-    CopyTilesToObjColumns((u8 *)&OBJ_VRAM + 0x1900, sprites_field_hands_a + 0x3800, 2, 2, 16);
+    LoadTiles2D(OBJ_TILE_ADDRESS(0x38), sprites_field_card_back_a, 2, 4);
+    LoadTiles2D(OBJ_TILE_ADDRESS(0x3A), sprites_field_card_slot, 2, 4);
+    CopyTilesToObjColumns(OBJ_TILE_ADDRESS(0xE), sprites_field_hands_a + 0x1000, 4, 4, 16);
+    CopyTilesToObjColumns(OBJ_TILE_ADDRESS(0xC0), sprites_field_hands_a, 2, 4, 16);
+    CopyTilesToObjColumns(OBJ_TILE_ADDRESS(0xC8), sprites_field_hands_a + 0x3800, 2, 2, 16);
 }

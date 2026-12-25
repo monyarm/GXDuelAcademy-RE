@@ -24,21 +24,21 @@ void RunMapAreaName(void) {
             for (i = 0; i < 8; i++) {
                 if (CURSOR_IS_ON(i) && MapScreen.pins[i] & 1) {
                     const u8 *src = island_map_panel_tiles[1];
-                    u8 *dst = (u8 *)&OBJ_VRAM + 0x7A80;
+                    u8 *dst = OBJ_TILE_ADDRESS(0x3D4);
                     u8 *tiles;
                     u32 j;
 
                     LoadTiles2D(dst, src, 4, 2);
                     src = dst;
-                    dst = (u8 *)&OBJ_VRAM + 0x7800;
+                    dst = OBJ_TILE_ADDRESS(0x3C0);
                     for (j = 0; j < 2; j++) {
                         CopyData(dst, src, 32);
                         CopyData(dst + 32, dst, 19 * 32);
                         src += 32 * 32;
                         dst += 32 * 32;
                     }
-                    tiles = (u8 *)&OBJ_VRAM + 0x7800;
-                    CopyData((u8 *)&OBJ_PLTT + 0x1A0, island_map_panel_palettes[0], 32);
+                    tiles = OBJ_TILE_ADDRESS(0x3C0);
+                    CopyData(OBJ_PALETTE(13), island_map_panel_palettes[0], 32);
                     InitTextCanvas(22, 2);
                     TextState.wrap = 0;
                     TextState.large = 1;

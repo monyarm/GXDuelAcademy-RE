@@ -13,7 +13,7 @@ void InitResultLinesCanvas(void) {
 #endif
     u16 tile;
 
-    map = (u16 *)&VRAM + 66;
+    map = BG_MAP_CELL(0, 2, 2);
     tile = 136;
     for (row = 0; row <= 4; row++) {
         for (column = 0; column <= 26; column++) map[column] = tile++;

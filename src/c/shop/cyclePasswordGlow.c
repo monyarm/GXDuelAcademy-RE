@@ -14,6 +14,6 @@ void CyclePasswordGlow(u16 frames) {
         step %= 8;
         src = ui_password_ui_password_digits_pal_glow_0;
         src += step * 32;
-        LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x80, src, 32);
+        LoadDataInWordChuncks(OBJ_PALETTE(4), src, 32);
     }
 }

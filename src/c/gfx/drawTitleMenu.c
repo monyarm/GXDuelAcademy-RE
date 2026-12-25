@@ -9,13 +9,13 @@ void DrawTitleMenu(void) {
     if (TITLE_SCREEN->has_save == 1) {
         switch (TITLE_SCREEN->choice) {
             case 0:
-                F_080E841C(32 | 120 << 16, 1);
-                F_080E843C(152 | 120 << 16, 0);
+                F_080E841C(POSITION(32, 120), 1);
+                F_080E843C(POSITION(152, 120), 0);
                 break;
             case 1:
-                F_080E841C(32 | 120 << 16, 0);
-                F_080E843C(152 | 120 << 16, 1);
+                F_080E841C(POSITION(32, 120), 0);
+                F_080E843C(POSITION(152, 120), 1);
                 break;
         }
-    } else F_080E841C(92 | 120 << 16, 1);
+    } else F_080E841C(POSITION(92, 120), 1);
 }

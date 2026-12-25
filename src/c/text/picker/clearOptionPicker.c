@@ -26,7 +26,7 @@ void ClearOptionPicker(void) {
         u32 i, row;
 
         for (i = 0, row = 2; i < 2; i++) {
-            CallsFastClearMemory((u8 *)&OBJ_VRAM + (picker->tile + row) * 32, picker->width * 32 + 64);
+            CallsFastClearMemory(OBJ_TILE_ADDRESS(picker->tile + row), picker->width * 32 + 64);
             row += 32;
         }
     }

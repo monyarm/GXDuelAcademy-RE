@@ -9,7 +9,7 @@ extern const u16 ui_card_info_frame_small_pal_normal[][16], card_thumb_palettes[
 #define LOAD_PICTURE(palettes, pictures)                                                     \
     {                                                                                        \
         palette = (player & 1) * 2 + 12;                                                     \
-        LoadDataInWordChuncks((u8 *)&OBJ_PLTT + palette * 32, palettes[card], 64);           \
+        LoadDataInWordChuncks(OBJ_PALETTE(palette), palettes[card], 64);                     \
         pixels = pictures[card];                                                             \
         map = (u16 *)OBJ_TILE_ADDRESS(player ? 0x288 : 0x208);                               \
         for (y = 0; y < 4; y++) {                                                            \
@@ -30,8 +30,7 @@ void LoadSmallBattleCard(u32 player, u8 location) {
 
     if (IS_TOKEN_SLOT(slot)) {
         LOAD_PICTURE(token_thumb_palettes, token_thumbs);
-        LoadDataInWordChuncks((u8 *)&OBJ_PLTT + ((player & 1) + 10) * 32, ui_card_info_frame_small_pal_token,
-                              32);
+        LoadDataInWordChuncks(OBJ_PALETTE((player & 1) + 10), ui_card_info_frame_small_pal_token, 32);
     } else {
         LOAD_PICTURE(card_thumb_palettes, card_thumb_bitmaps);
         switch ((s32)CARD_KIND(card_stats[card])) {
@@ -43,7 +42,6 @@ void LoadSmallBattleCard(u32 player, u8 location) {
                 frame = CARD_KIND(card_stats[card]);
                 break;
         }
-        LoadDataInWordChuncks((u8 *)&OBJ_PLTT + ((player & 1) + 10) * 32,
-                              ui_card_info_frame_small_pal_normal[frame], 32);
+        LoadDataInWordChuncks(OBJ_PALETTE((player & 1) + 10), ui_card_info_frame_small_pal_normal[frame], 32);
     }
 }

@@ -7,7 +7,7 @@ void CopyData(void *dst, const void *src, u32 size);
 /* from `tile` on, its colors from `color` on */
 void LoadCardPictureObj(s32 card, s32 tile, s32 color) {
     const u8 *src = card_bitmaps[card];
-    u8 *dst = (u8 *)&OBJ_VRAM + tile * 32;
+    u8 *dst = OBJ_TILE_ADDRESS(tile);
     u32 y, x;
 
     for (y = 0; y < 10; y++) {
@@ -22,5 +22,5 @@ void LoadCardPictureObj(s32 card, s32 tile, s32 color) {
             }
         dst += 384;
     }
-    CopyData((u16 *)&OBJ_PLTT + color, card_palettes[card], 128);
+    CopyData(OBJ_COLOR(color), card_palettes[card], 128);
 }

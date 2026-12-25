@@ -33,9 +33,9 @@ s32 ShowCardLeaveLayout1(u8 screen) {
     }
     switch (DuelFieldState.step) {
         case 0:
-            LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, sprites_field_cards_a_tiles_table[kind], 16, 4);
+            LoadTiles2D(OBJ_TILE_ADDRESS(0x200), sprites_field_cards_a_tiles_table[kind], 16, 4);
             ObjAnimeInit(OBJECT, sprites_field_cards_a_layouts_table[kind],
-                         0x2000000 | FRAME_OBJ_PALETTE(DuelFieldState.scratch), 1);
+                         OBJ_TILE_PALETTE(0x200, FRAME_OBJ_PALETTE(DuelFieldState.scratch)), 1);
             OBJECT->tiles_2d = 1;
             OBJECT->fixed_wait = 1;
             OBJECT->speed = 4 - SAVE_ANIMATION_SPEED;
@@ -51,7 +51,7 @@ s32 ShowCardLeaveLayout1(u8 screen) {
             DuelFieldState.step++;
             break;
         case 1:
-            ObjAnimeDraw(OBJECT, x | y << 16, 0, 0);
+            ObjAnimeDraw(OBJECT, POSITION(x, y), 0, 0);
             if (!ObjAnimeUpdate(OBJECT)) return 1;
             break;
         default:
