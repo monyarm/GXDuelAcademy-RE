@@ -3,7 +3,7 @@
 #include "structs/LinkQueue.h"
 #include "structs/SysState.h"
 
-extern const u16 table_17F3B08[];
+extern const u16 empty_link_record[];
 u16 SendLinkRecord(const void *record);
 
 #define QUEUE SysState.link_queue
@@ -16,6 +16,6 @@ void SendQueuedLinkRecord(void) {
             LoadDataInWordChuncks(QUEUE->waiting[QUEUE->i], QUEUE->waiting[QUEUE->i + 1],
                                   sizeof(QUEUE->waiting[0]));
     } else {
-        SendLinkRecord(table_17F3B08);
+        SendLinkRecord(empty_link_record);
     }
 }

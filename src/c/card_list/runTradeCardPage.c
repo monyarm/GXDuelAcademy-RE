@@ -6,7 +6,7 @@
 #include "game/save.h"
 #include "game/gfx.h"
 
-void F_080C6EF8(void);
+void DrawTradeSprites(void);
 s32 FadeOut(u32 speed);
 s32 OpenUnusedTrunkList(s32 a);
 s32 RunTrunkListSteps(void);
@@ -16,7 +16,7 @@ u16 GetPickedListCard(void);
 s32 RunTradeCardPage(void) {
     switch (CardTrade.substep) {
         case 0:
-            F_080C6EF8();
+            DrawTradeSprites();
             if (SysState.keys_pressed & (KEY_UP | KEY_DOWN)) {
                 if (CardTrade.card) {
                     CardTrade.choice = ~CardTrade.choice;
@@ -44,7 +44,7 @@ s32 RunTradeCardPage(void) {
             }
             return 0;
         case 1:
-            F_080C6EF8();
+            DrawTradeSprites();
             if (FadeOut(SAVE_ANIMATION_SPEED + 1)) CardTrade.substep++;
             return 0;
         case 2:

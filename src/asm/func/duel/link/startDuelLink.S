@@ -7,9 +7,9 @@
     bx	r1
     .word DuelEngine
 .endif
-.file "_F_080293DC.S"
+.file "startDuelLink.S"
 .thumb
-F_080293DC:
+StartDuelLink:
     push	{lr}
     ldr	r0, =DuelEngine
     ldr	r1, =0x000005E4
@@ -17,7 +17,7 @@ F_080293DC:
     ldr	r0, =UnkRam_02020C90
     ldr	r1, =DispatchDuelCommands+1
     movs	r2, #0
-    bl	F_080DC3C4
+    bl	StartLinkQueue
 .ifndef REGION_JP
     ldr	r1, =Duelist
     ldr	r0, =0x00005630

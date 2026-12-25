@@ -1,5 +1,6 @@
 #include "global.h"
 #include "game/steps.h"
+#include "structs/LinkQueue.h"
 
 u16 ShowCreditsOpening(void);
 u16 ShowCreditsStaff(void);
@@ -43,9 +44,8 @@ const StepFunc ending_steps[] = {
     LoadEndingCard, FadeInEnding, RunEndingParts, FadeOutEnding, CloseEnding, NULL,
 };
 
-/* packets of the link code (SendLinkRecord): SendQueuedLinkRecord sends the first, F_080DC120 the others */
-const u16 table_17F3B08[] = {61442, 0, 0, 0, 0, 0, 0};
+const u16 empty_link_record[] = {LINK_RECORD_EMPTY | 2, 0, 0, 0, 0, 0, 0};
 
-const u16 table_17F3B16[] = {53250, 0, 0, 0, 0, 0, 0};
+const u16 repeated_link_record[] = {LINK_RECORD_REPEATED | 2, 0, 0, 0, 0, 0, 0};
 
-const u16 table_17F3B24[] = {57346, 0, 0, 0, 0, 0, 0, 0};
+const u16 resend_link_record[] = {LINK_RECORD_RESEND | 2, 0, 0, 0, 0, 0, 0, 0};

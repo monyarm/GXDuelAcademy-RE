@@ -605,6 +605,7 @@
    "jp": "トレードが完了しました。"
   },
   {
+   "label": "str_end_trade",
    "en": "End Trade",
    "jp": "トレード終了"
   },

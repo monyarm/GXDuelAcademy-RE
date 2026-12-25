@@ -21,24 +21,13 @@ struct LinkState
 {
     u32 *serial_handler; /* these two are cleared when the link ends (EndLink) */
     u32 *timer_handler;
-    u16 unk_8;
-    u8 unk_A[0x102];
-    u16 unk_10C;
-    u8 unk_10E[0xA6];
-    u16 unk_1B4_0:6;
-    u16 unk_1B4_6:8;
-    u16 unk_1B4_14:2;
-    u8 unk_1B6[1];
-    u8 unk_1B7_0:6;
-    u8 unk_1B7_6:2;
-    u16 unk_1B8_0:6;
-    u16 unk_1B8_6:8;
-    u16 unk_1B8_14:2;
-    u8 unk_1BA[0xA];
-    u8 unk_1C4;
-    u8 unk_1C5[0x173];
-    u8 unk_338[2];
-    u8 unk_33A[2];
+    /* the record to send, its first packet with a kind and size before it */
+    u16 outgoing_header;
+    u16 outgoing[81];
+    u16 incoming[2][2][81]; /* two buffers that take turns, for each player */
+    u8 unk_334[4];
+    u8 incoming_read[2]; /* which of the two */
+    u8 incoming_filled[2];
     u8 unk_33C[2];
     u8 leader;       /* 8 for the player whose GBA times the transfers, else 0 */
     u8 step;         /* 0 connecting, 1 connected */
@@ -77,11 +66,12 @@ struct LinkState
     {
         u32 word;
         struct SioMulti multi;
-    } sio; /* as it was read last */
-    u16 had_new_packets;
+    } sio;       /* as it was read last */
+    u16 scratch; /* had_new_packets in ReceiveLinkPackets, the player in ReceiveLinkRecord */
     u16 sum;
-    u16 status; /* packets_checked, bit 7 for the leader */
-    u8 unk_436[0x22];
+    u16 status;        /* packets_checked, bit 7 for the leader */
+    u16 packets[2][8]; /* the last ones that came, of each player */
+    u8 unk_456[2];
 };
 ASSERT_SIZE(LinkState, 0x458);
 

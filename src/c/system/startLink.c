@@ -18,8 +18,8 @@ void StartLink(u32 *serial_handler, u32 *timer_handler) {
     LinkState.checking = LinkState.buffers[2];
     for (i = 0; i < 2; i++) {
         LinkState.unk_348[i] |= 0xFF;
-        LinkState.unk_338[i] = 0;
-        LinkState.unk_33A[i] = 0;
+        LinkState.incoming_read[i] = 0;
+        LinkState.incoming_filled[i] = 0;
     }
     LinkState.unk_346 = 0;
     REG_RCNT = 0xC000;

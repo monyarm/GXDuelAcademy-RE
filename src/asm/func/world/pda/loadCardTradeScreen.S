@@ -1,6 +1,6 @@
-.file "_F_080C7AA4.S"
+.file "loadCardTradeScreen.S"
 .thumb
-F_080C7AA4:
+LoadCardTradeScreen:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -339,7 +339,7 @@ F_080C7AA4:
     movs	r1, #0
     bl	CopyTextToBg
     mov	r0, sl
-    bl	F_080C7298
+    bl	ShowTradeCard
 .L_skip_4:
     movs	r0, #23
     movs	r1, #4

@@ -103,8 +103,8 @@ struct SysState
     ScreenFunc screen;
     void (*vblank_callback)(void);
     void (*vblank_callback_2)(void);
-    u32 unk_1EC;
-    u8 fade:6; /* 0 shown .. 31 black (FadeOut, FadeIn) */
+    void (*frame_callback)(void); /* RunMainLoop's */
+    u8 fade:6;                    /* 0 shown .. 31 black (FadeOut, FadeIn) */
     u16 unk_1F0_6:8 __attribute__((packed));
     /* the steps of the screens running inside each other (game/steps.h), outermost first */
     u16 step_0:8 __attribute__((packed));

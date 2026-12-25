@@ -1,6 +1,6 @@
-.file "_F_080DE47C.S"
+.file "receiveLinkRecord.S"
 .thumb
-F_080DE47C:
+ReceiveLinkRecord:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -13,7 +13,7 @@ F_080DE47C:
     ble	.L_skip
     b	.L_skip_2
 .L_skip:
-    ldr	r4, =LinkState + LinkState_unk_436
+    ldr	r4, =LinkState + LinkState_packets
     add	r0, r4, #0
     bl	UpdateLink
     sub	r3, r4, #6

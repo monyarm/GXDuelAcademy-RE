@@ -14,7 +14,7 @@ s32 RunLinkDuel(void) {
             SysState.duel_step++;
             SysState.duel_substep = 0;
         }
-        if (DUEL_FIELD->select.unk_20_0 && SysState.duel_step != 0 && SysState.duel_step <= 2u) {
+        if (DUEL_FIELD->select.link_lost && SysState.duel_step != 0 && SysState.duel_step <= 2u) {
             SysState.duel_step = 4;
             SysState.duel_substep = 0;
         }

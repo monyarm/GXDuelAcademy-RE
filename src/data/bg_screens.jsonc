@@ -122,7 +122,7 @@
     "maps": [{"at": "0x1106368", "width": 30, "rows": 20, "first_tile": -1, "name": "duel_hud_frame"},
              {"at": "0x1112A18", "width": 30, "rows": 20, "name": "duel_hud_back"}],
     "view_palettes": [{"at": "0x1112EC8", "colors": 112, "bank": 0}, {"at": "0x1112878", "colors": 16, "bank": 9}]},
-  // Gray panels (_F_080C7AA4): map entries + 1 (tile 0 blank), bank 1 takes
+  // Gray panels (LoadCardTradeScreen): map entries + 1 (tile 0 blank), bank 1 takes
   // the dorm palette (Slifer / Ra / Obelisk)
   "gray_panels": {"run": "gray_panels", "dir": "ui/bg", "tiles": "0x150F9F4", "tiles_size": "0x1500", "first_tile": 1,
     "maps": [{"at": "0x1511424", "width": 30, "rows": 20},

@@ -141,7 +141,7 @@ F_0808B51C:
     mov	r3, sp
     bl	DrawText
     ldr	r3, =Duelist
-    ldr	r5, =TargetSelect - Duelist + TargetSelect_unk_20_0 + 0x1
+    ldr	r5, =TargetSelect - Duelist + TargetSelect_link_lost + 0x1
     add	r7, r3, r5
     mov	r0, r9
     ldrb	r1, [r7, #0]

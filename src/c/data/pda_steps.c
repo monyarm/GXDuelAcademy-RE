@@ -13,11 +13,11 @@ u16 RunPdaSavePage(void);
 u16 RunPdaDuelistsPage(void);
 u16 RunPdaSettingsPage(void);
 u16 RunPdaLinkPage(void);
-u16 F_080C7FD4(void);
+u16 OpenCardTrade(void);
 u16 RunTradeCardPage(void);
-u16 F_080C8120(void);
-u16 F_080C84A0(void);
-u16 F_080C86AC(void);
+u16 ExchangeTradeCards(void);
+u16 RunTradeResult(void);
+u16 FadeOutCardTrade(void);
 u16 FadeInTimedDuelList(void);
 u16 TimedDuelSelectionSm(void);
 u16 FadeOutTimedDuelList(void);
@@ -57,7 +57,7 @@ const u16 pda_slide_delays[] = {2, 1, 0, 0};
 
 /* RunCardTrade */
 const StepFunc card_trade_steps[] = {
-    F_080C7FD4, RunTradeCardPage, F_080C8120, F_080C84A0, F_080C86AC, NULL,
+    OpenCardTrade, RunTradeCardPage, ExchangeTradeCards, RunTradeResult, FadeOutCardTrade, NULL,
 };
 
 /* RunTimedDuelSelect */

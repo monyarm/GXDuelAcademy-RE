@@ -10,11 +10,11 @@ u16 ReceiveLinkPackets(u16 (*received)[8]) {
     LinkState.packet_read = (u16 *)LinkState.checking;
     LinkState.checking = LinkState.received;
     LinkState.received = (void *)LinkState.packet_read;
-    LinkState.had_new_packets = LinkState.has_new_packets;
+    LinkState.scratch = LinkState.has_new_packets;
     LinkState.has_new_packets = 0;
     REG_IME = 1;
     LinkState.packets_checked = 0;
-    if (LinkState.had_new_packets) {
+    if (LinkState.scratch) {
         for (LinkState.player = 0; LinkState.player <= 1; LinkState.player++) {
             LinkState.packet_read = LinkState.checking[LinkState.player];
             LinkState.sum = 0;

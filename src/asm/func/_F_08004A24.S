@@ -90,7 +90,7 @@ F_08004A24:
     bne	.L_skip_2
     bl	InitDuelState
 .L_skip_2:
-    bl	F_080293DC
+    bl	StartDuelLink
     bl	LoadSavedDeck
     movs	r0, #0
     bl	FillDecks

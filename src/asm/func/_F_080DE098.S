@@ -201,7 +201,7 @@ F_080DE098:
     add	r0, r5, r2
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #4
-    ldr	r3, =LinkState + LinkState_unk_8
+    ldr	r3, =LinkState + LinkState_outgoing_header
     add	r0, r0, r3
     mov	r1, sp
     add	r1, #34
@@ -329,7 +329,7 @@ F_080DE098:
     add	r0, r5, r2
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #4
-    ldr	r3, =LinkState + LinkState_unk_8
+    ldr	r3, =LinkState + LinkState_outgoing_header
     add	r0, r0, r3
     mov	r1, sp
     add	r1, #34
@@ -445,7 +445,7 @@ F_080DE098:
     movs	r1, #162
     add	r4, r5, #0
     mul	r4, r1
-    ldr	r1, =LinkState + LinkState_unk_A + 0xA2
+    ldr	r1, =LinkState + LinkState_incoming
     add	r4, r4, r1
     add	r1, r4, #0
     movs	r2, #7

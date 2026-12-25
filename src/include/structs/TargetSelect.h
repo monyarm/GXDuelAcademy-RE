@@ -56,7 +56,7 @@ struct TargetSelect
     u8 unk_1E_6:2;
     u8 unk_1F_0:5;
     u8 duel_result:3; /* enum DuelResult */
-    u8 unk_20_0:1;
+    u8 link_lost:1;
     u8 unk_20_1:1;
     u8 unk_20_2:1;
     u32 unk_20_3:8;
