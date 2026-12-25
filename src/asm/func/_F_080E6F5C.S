@@ -65,7 +65,7 @@ F_080E6F5C:
     movs	r0, #2
     movs	r1, #18
     movs	r2, #7
-    bl	F_080E087C
+    bl	DrawTitleText
     ldrb	r1, [r5, #8]
     and	r4, r1
     mov	r0, r9

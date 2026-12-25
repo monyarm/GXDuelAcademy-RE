@@ -3,7 +3,7 @@
   // names card-valued pool literals loaded into these registers right before the call.
   // Evidence: what the callee does with the register.
   "CardIdToNumber": {"r0": "card"},             // binary-searches card_number_to_id for r0 (card id -> number)
-  "MoveCardToDeckTop": {"r0": "card"},             // compares r0 with the card ids of the player's cards
+  "PutOpponentCardOnDeckTop": {"r0": "card"}, // compares r0 with the ids of the cards in the opponent's deck
   "CountCardInZones": {"r0": "card"}, // passes r0 on to FindCardInZones
   "FindCardInZones": {"r0": "card"}              // card shown in the confirmation prompt
 }

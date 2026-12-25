@@ -3,7 +3,9 @@
 #include "game/text.h"
 #include "strings/debug_strings.h"
 
-void F_080E7048(void) {
+s32 DrawTitleText(u32 x, u32 y, u16 color, const void *text);
+
+void DrawPushSelectButton(void) {
     InitTextCanvas(32, 2);
     TextState.ascii = 0;
     TextState.large = 1;
@@ -11,6 +13,6 @@ void F_080E7048(void) {
     TextState.ascii = 1;
     TextState.large = 1;
     SELECT_FONT_GLYPHS();
-    F_080E087C(80, 1, 21, str_push_select_button);
+    DrawTitleText(80, 1, 21, str_push_select_button);
     CopyTextToBg(BG_TILE_ADDRESS(1, 0xD0), 12);
 }

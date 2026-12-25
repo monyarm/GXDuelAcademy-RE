@@ -5,7 +5,7 @@
 u16 CardIdToNumber(u32 id);
 void AddDuelCard(u32 player, u32 card);
 void FillDecks(u32 player);
-void ShuffleZone(u32 player, u32 zone);
+void ShuffleDeck(u32 player, u32 rounds);
 void JustReturnsToo(void);
 
 struct DeckEntry
@@ -26,6 +26,6 @@ void FillAndShuffleDeck(u32 player, const struct DeckEntry *cards, s32 count) {
         }
     }
     FillDecks(player);
-    ShuffleZone(player, 8);
+    ShuffleDeck(player, 8);
     JustReturnsToo();
 }

@@ -100,35 +100,35 @@ ShowEffectActivationDialogue:
     b	.L_case
 .L_skip_7:
     ldr	r0, =CARD_RAIGEKI
-    bl	MoveCardToDeckTop
+    bl	PutOpponentCardOnDeckTop
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_case
     ldr	r0, =CARD_DARK_HOLE
-    bl	MoveCardToDeckTop
+    bl	PutOpponentCardOnDeckTop
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_case
     ldr	r0, =CARD_MIRROR_FORCE
-    bl	MoveCardToDeckTop
+    bl	PutOpponentCardOnDeckTop
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_case
     ldr	r0, =CARD_NEGATE_ATTACK
-    bl	MoveCardToDeckTop
+    bl	PutOpponentCardOnDeckTop
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_case
     ldr	r0, =CARD_POLYMERIZATION
-    bl	MoveCardToDeckTop
+    bl	PutOpponentCardOnDeckTop
     b	.L_case
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
     ldr	r0, =CARD_POWER_BOND
-    bl	MoveCardToDeckTop
+    bl	PutOpponentCardOnDeckTop
     ldr	r0, =CARD_CYBER_DRAGON
-    bl	MoveCardToDeckTop
+    bl	PutOpponentCardOnDeckTop
 .L_case:
     ldr	r2, =char_duel_quote_table
     ldr	r6, =SysState

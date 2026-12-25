@@ -13,7 +13,7 @@ void InitDuelState(void);
 void FastClearMemory(void *, s32);
 void LoadSavedDeck(void);
 void FillDecks(s32);
-void ShuffleZone(s32, s32);
+void ShuffleDeck(s32, s32);
 void BuildFittedDeck(s32);
 void FillAndShuffleDeck(s32, const void *, u16);
 void SetDuelTimers(s32);
@@ -22,12 +22,12 @@ void SetDuelTimers(s32);
 #define PRESET_DECK(deck, count)        \
     FillAndShuffleDeck(1, deck, count); \
     FillDecks(1);                       \
-    ShuffleZone(1, 8)
+    ShuffleDeck(1, 8)
 #define PRESET_DECK_BOTH(deck, count)       \
     for (i = 0; i < 2; i++) {               \
         FillAndShuffleDeck(i, deck, count); \
         FillDecks(i);                       \
-        ShuffleZone(i, 8);                  \
+        ShuffleDeck(i, 8);                  \
     }
 
 s32 StartCharacterDuel(void) {
@@ -66,7 +66,7 @@ s32 StartCharacterDuel(void) {
     FillDecks(0);
     BuildFittedDeck(SysState.duel_opponent);
     FillDecks(1);
-    ShuffleZone(1, 8);
+    ShuffleDeck(1, 8);
     switch (SysState.duel) { PRESET_DECK_CASES }
     SetDuelTimers(0);
     DuelState.setup_step = 0;

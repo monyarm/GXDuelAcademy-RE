@@ -289,7 +289,7 @@ F_080E71D4:
     add	r0, r1, #0
 .endif
     bl	SetLanguage
-    bl	F_080E7048
+    bl	DrawPushSelectButton
 .L_skip_19:
 .ifdef REGION_JP
     ldrh	r1, [r5, #0]

@@ -11,7 +11,7 @@ void LoadDebugFont(void);
 void BgResetOffsets(void);
 void ClearScreenFade(void);
 void *SetTextCanvas(void *pixels);
-void F_080E7048(void);
+void DrawPushSelectButton(void);
 void F_080E6F5C(u16 choice);
 void F_080E70B8(void);
 u16 FadeIn(s32 speed);
@@ -29,7 +29,7 @@ u32 StartLanguageSelect(void) {
             BgResetOffsets();
             ClearScreenFade();
             SetTextCanvas(UnkRam_0202B0D0);
-            F_080E7048();
+            DrawPushSelectButton();
             F_080E6F5C(*(u16 *)&ScreenWork);
             F_080E70B8();
             SysState.step_3++;

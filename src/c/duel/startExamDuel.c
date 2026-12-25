@@ -9,7 +9,7 @@ void FastClearMemory(void *dst, s32 size);
 void LoadSavedDeck(void);
 void FillDecks(s32 player);
 void BuildFittedDeck(s32 character);
-void ShuffleZone(s32 player, s32 times);
+void ShuffleDeck(s32 player, s32 rounds);
 void SetDuelTimers(s32 seconds);
 
 /* a step of a DuelRunner */
@@ -21,7 +21,7 @@ u16 StartExamDuel(void) {
     FillDecks(0);
     BuildFittedDeck(SysState.duel_opponent);
     FillDecks(1);
-    ShuffleZone(1, 8);
+    ShuffleDeck(1, 8);
     SetDuelTimers(0);
     DuelState.setup_step = 0;
     DuelState.setup_prompt = 2;

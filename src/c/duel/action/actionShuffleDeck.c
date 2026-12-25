@@ -6,7 +6,7 @@
 #include "structs/DuelField.h"
 #include "structs/SysState.h"
 
-void ShuffleZone(u32 player, u32 zone);
+void ShuffleDeck(u32 player, u32 rounds);
 void SendPlayerDeck(u32 player);
 
 /* in a link duel the other side gets the new order */
@@ -21,7 +21,7 @@ void ActionShuffleDeck(void) {
                 ActionQueue.unk_90E_6 = 0;
                 ActionQueue.unk_90F_5 = 0;
                 ActionQueue.step++;
-                ShuffleZone(player, ZONE_DECK);
+                ShuffleDeck(player, 12);
                 StartCardAnimation(NULL, CARD_ANIMATION_SHUFFLE + player);
             }
             break;
