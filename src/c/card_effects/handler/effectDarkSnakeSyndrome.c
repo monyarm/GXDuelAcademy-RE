@@ -34,7 +34,8 @@ s32 EffectDarkSnakeSyndrome(struct CardEffectArgs *args) {
         }
         if (damaged[OPPONENT(args->player)]) {
             i = FindCardInZones(CARD_DARK_ROOM_OF_NIGHTMARE, LOCATION_NONE, (u16)PLAYER_MASK(args->player),
-                                ZONE_MASK_SPELL_TRAP, STATE_FACE_UP | STATE_ATTACK | STATE_UNK_8, 0, &found);
+                                ZONE_MASK_SPELL_TRAP, STATE_FACE_UP | STATE_ATTACK | STATE_IN_EFFECT, 0,
+                                &found);
             if (i > 0 && found != LOCATION_NONE) {
                 QueueActionParams(PLAYER_ACTION(args->player == 0, ACTION_HIGHLIGHT_CARD), found, 1);
                 QueueActionParams(PLAYER_ACTION(args->player == 0, ACTION_DAMAGE), (u16)(i * 300), 0);

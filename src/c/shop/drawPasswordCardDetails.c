@@ -1,6 +1,6 @@
 #include "global.h"
 
-void F_080D65DC(u16);
+void DrawPasswordCardFrame(u16);
 void F_080D6688(u16);
 void LoadAttributeIcon(u16);
 void F_080D677C(u16);
@@ -13,7 +13,7 @@ void DrawPasswordCardDetails(u16 card) {
     s32 row, col;
 
     if (card == 0) return;
-    F_080D65DC(card);
+    DrawPasswordCardFrame(card);
     F_080D6688(card);
     LoadAttributeIcon(card);
     F_080D677C(card);

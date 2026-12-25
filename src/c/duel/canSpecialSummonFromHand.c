@@ -35,7 +35,7 @@ s32 CanSpecialSummonFromHand(s32 player, s32 location) {
         case 1:
         case 2:
             if (!CountCardInZones(CARD_TOON_WORLD, LOCATION_NONE, PLAYER_MASK_BOTH, ZONE_MASK_SPELL_TRAP,
-                                  STATE_UNK_8 | STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE, 1))
+                                  STATE_IN_EFFECT | STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE, 1))
                 return 0;
             switch (LOCATION_CARD(location).level) {
                 case 0 ... 4:

@@ -214,7 +214,7 @@ s32 FinishSummon(u32 player, s32 location, s32 kind, u16 flags) {
             break;
         case CARD_MYSTICAL_BEAST_SERKET:
             if (!CountCardInZones(CARD_CATHEDRAL_OF_NOBLES, LOCATION_NONE, (u16)PLAYER_MASK(player),
-                                  ZONE_MASK_SPELL_TRAP, STATE_FACE_UP | STATE_ATTACK | STATE_UNK_8, 1)) {
+                                  ZONE_MASK_SPELL_TRAP, STATE_FACE_UP | STATE_ATTACK | STATE_IN_EFFECT, 1)) {
                 QueueShowCardToGraveyard(player, location);
                 DestroyCard(player, location, location);
             }

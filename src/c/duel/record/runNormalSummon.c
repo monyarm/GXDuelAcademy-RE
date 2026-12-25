@@ -77,8 +77,8 @@ s32 RunNormalSummon(void) {
             }
             if (first != LOCATION_NONE && second != LOCATION_NONE) {
                 count = FindCardInZones(CARD_PRECIOUS_CARDS_FROM_BEYOND, LOCATION_NONE, PLAYER_MASK_BOTH,
-                                        ZONE_MASK_SPELL_TRAP, STATE_FACE_UP | STATE_ATTACK | STATE_UNK_8, 0,
-                                        &found);
+                                        ZONE_MASK_SPELL_TRAP, STATE_FACE_UP | STATE_ATTACK | STATE_IN_EFFECT,
+                                        0, &found);
                 if (count > 0) {
                     QueueHighlightCard(MonsterRecord.player, found);
                     if (DrawCards(MonsterRecord.player, count * 2))

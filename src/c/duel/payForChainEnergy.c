@@ -12,7 +12,7 @@ void PayForChainEnergy(s32 arg0) {
 
     spC = 0xFF;
     temp_r0 = FindCardInZones(CARD_CHAIN_ENERGY, LOCATION_NONE, PLAYER_MASK_BOTH, ZONE_MASK_SPELL_TRAP,
-                              STATE_FACE_UP | STATE_ATTACK | STATE_UNK_8, 0, &spC);
+                              STATE_FACE_UP | STATE_ATTACK | STATE_IN_EFFECT, 0, &spC);
     if ((temp_r0 > 0) && (spC != 0xFF)) {
         QueueHighlightCard(arg0, spC);
         PayLifePoints(arg0, temp_r0 * 0x1F4);

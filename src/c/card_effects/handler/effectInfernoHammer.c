@@ -21,7 +21,7 @@ s32 EffectInfernoHammer(struct CardEffectArgs *args) {
             if (args->player == 1) return 0;
             if (CountCardInZones(CARD_LIGHT_OF_INTERVENTION, LOCATION_NONE, PLAYER_MASK_BOTH,
                                  ZONE_MASK_SPELL_TRAP,
-                                 STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE | STATE_UNK_8, 1))
+                                 STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE | STATE_IN_EFFECT, 1))
                 return 0;
             for (i = 0; i <= 4; i++) {
                 u32 location = TargetSelect.field[1 - args->player][i];

@@ -50,7 +50,7 @@ u32 GetFieldCardCommands(s32 location, u16 timing, struct CardEffectArgs *trigge
             }
             if (CountCardInZones(CARD_LIGHT_OF_INTERVENTION, LOCATION_NONE, PLAYER_MASK_BOTH,
                                  ZONE_MASK_SPELL_TRAP,
-                                 STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE | STATE_UNK_8, 1))
+                                 STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE | STATE_IN_EFFECT, 1))
                 FORBID_COMMAND(COMMAND_SET);
             break;
         case ZONE_SPELL_TRAP:

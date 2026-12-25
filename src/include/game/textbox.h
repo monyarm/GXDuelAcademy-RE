@@ -5,6 +5,15 @@
 
 #define TEXT_BOX_SIZE(width, height) ((width) | (height) << 16)
 
+/* the extra space between two lines */
+static inline u32 TextBoxLineGap(const struct TextBox *box) {
+    if (box->flags & TEXT_BOX_LARGE_FONT) return 4;
+    return 2;
+}
+/* how DrawText and MeasureText are told the color and font of a box's text */
+#define TEXT_BOX_FONT(box)                ((box)->flags & TEXT_BOX_LARGE_FONT ? 1 : 0)
+#define TEXT_BOX_TEXT_STYLE(large, color) ((u16)((u8)(large) << 8 | (color)))
+
 /* sizes: the width in the low half, the height in the high one, in tiles */
 void InitTextBox(struct TextBox *box, void *canvas, u32 tile, u32 palette, u32 flags);
 void ShowTextBox(u32 size, u32 style, const void *text);

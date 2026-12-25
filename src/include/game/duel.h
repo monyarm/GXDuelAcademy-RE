@@ -144,7 +144,7 @@ enum CardStateMask
     STATE_FACE_UP = MASK_BIT(1),
     STATE_ATTACK = MASK_BIT(2),
     STATE_DEFENSE = MASK_BIT(3),
-    STATE_UNK_8 = MASK_BIT(8), /* also tests card flags 31 (must be clear) and 32 (must be set) */
+    STATE_IN_EFFECT = MASK_BIT(8), /* activated and not negated */
 };
 
 /* the cards PickFieldLocation lets the player point at (tested by LocationMatchesPickMask): a monster
