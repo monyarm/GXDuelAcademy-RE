@@ -4,7 +4,7 @@
 #include "structs/TextBox.h"
 
 #include "structs/LayerManager.h"
-#include "structs/EventQueue.h"
+#include "structs/CopyQueue.h"
 #include "structs/OptionPicker.h"
 #include "structs/Dialogue.h"
 #include "structs/Sprite.h"
@@ -93,7 +93,7 @@ struct SysState
     u8 unk_176[0x46];
     struct ObjAffine *obj_affine; /* the OAM copy, seen as its affine parameters */
     struct LinkQueue *link_queue;
-    struct EventQueue *unk_1C4;
+    struct CopyQueue *copy_queue; /* or NULL */
     struct Dialogue *dialogue; /* GetDialogueTiles and GetDialogueMap find its background's tiles and map */
     struct LayerManager *layers;
     struct TextBox *text_box;   /* the one shown, or NULL */

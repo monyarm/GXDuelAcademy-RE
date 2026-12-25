@@ -39,9 +39,10 @@ def emit(out_path: str) -> None:
     ordered = sorted(events)
 
     cd = cdata.CData()
-    labels = [f'loc_bmp_table_{p}' for p in locations.PERIODS] +              [f'loc_pal_table_{p}' for p in locations.PERIODS]
-    cd.label('location_thumb_root').expr_words(
-        [f'(u32){x}' for x in labels], labels)
+    for name, kind in (('thumb_root', 'bmp'), ('thumb_palettes', 'pal')):
+        labels = [f'loc_{kind}_table_{p}' for p in locations.PERIODS]
+        cd.label(f'location_{name}').expr_words(
+            [f'(u32){x}' for x in labels], labels)
     for period in locations.PERIODS:
         labels = [f'loc_bmp_{row["code"]:02d}_{period}' for row in rows]
         cd.label(f'loc_bmp_table_{period}').expr_words(

@@ -8,23 +8,28 @@
 struct MapMenuEntry
 {
     struct Sprite *sprites[4];
-    u16 unk_10;
-    u16 height; /* 16 when just loaded */
-    u16 from_x; /* it moves from here to target_x */
-    u16 target_x;
-    u16 frame;
-    u16 frames_left; /* of the 10 of a movement */
+    s16 choice; /* in the menu of the area, or MAP_MENU_TOP_EDGE, MAP_MENU_BOTTOM_EDGE */
+    u16 width;  /* in tiles; 0 until it is loaded */
+    s16 from_x; /* it moves from here to target_x */
+    s16 target_x;
+    s16 frame;
+    s16 frames; /* of the movement, 0 when it does not move */
 };
 extern struct MapMenuEntry MapMenu[7];
+
+/* pictures as high as half an entry around the choices */
+#define MAP_MENU_TOP_EDGE       -2
+#define MAP_MENU_BOTTOM_EDGE    -1
+#define IS_MAP_MENU_EDGE(entry) ((u16)((entry)->choice - MAP_MENU_TOP_EDGE) <= 1)
 
 #define MAP_MENU_LAST 6
 
 extern const u8 *const island_map_panel_tiles[];
 void CopyData(void *dst, const void *src, u32 size);
 
-/* loads the tiles of a menu entry: a background and, at the byte distances `first` and `second` in the
+/* loads the tiles of an edge of the menu: a background and, at the byte distances `first` and `second` in the
    picture, its two ends */
-#define DEFINE_LOAD_MENU_ENTRY(name, first, second)                       \
+#define DEFINE_LOAD_MENU_EDGE(name, first, second)                        \
     void name(u32 index) {                                                \
         struct MapMenuEntry *entry = MapMenu;                             \
         const u8 *src;                                                    \
@@ -35,7 +40,7 @@ void CopyData(void *dst, const void *src, u32 size);
         entry += index;                                                   \
         src = island_map_panel_tiles[2];                                  \
         dst = (u8 *)&OBJ_VRAM + 0x4000 + index * 0x800;                   \
-        entry->height = 16;                                               \
+        entry->width = 16;                                                \
         CopyData(dst, src, 32);                                           \
         CopyData((u8 *)&OBJ_VRAM + 0x4020 + index * 0x800, dst, 14 * 32); \
         src += first;                                                     \
@@ -57,7 +62,7 @@ void CopyData(void *dst, const void *src, u32 size);
                                                           \
         if (index > MAP_MENU_LAST) index = MAP_MENU_LAST; \
         entry += index;                                   \
-        entry->frames_left = 10 - entry->frame;           \
+        entry->frames = 10 - entry->frame;                \
         entry->frame = 0;                                 \
         entry->from_x = entry->sprites[0]->x;             \
         entry->target_x = target;                         \

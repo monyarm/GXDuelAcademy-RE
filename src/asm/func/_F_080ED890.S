@@ -50,7 +50,7 @@ F_080ED890:
     .word .L_case_11
     .word .L_case_12
 .L_case:
-    bl	F_080EC780
+    bl	CreateMapMenuSprites
     ldr	r1, =MapScreen
     movs	r0, #0
     strh	r0, [r1, #34]
@@ -230,11 +230,11 @@ F_080ED890:
     .ltorg
 .L_skip_7:
     add	r0, r4, #0
-    bl	F_080ECA4C
+    bl	LoadMapMenuTopEdge
     b	.L_skip_9
 .L_skip_8:
     add	r0, r4, #0
-    bl	F_080ECAEC
+    bl	LoadMapMenuBottomEdge
 .L_skip_9:
     add	r0, r4, #0
     movs	r1, #0
@@ -302,7 +302,7 @@ F_080ED890:
     b	.L_skip_13
     .ltorg
 .L_skip_12:
-    bl	F_080ECB8C
+    bl	SlideInMapMenuEntry
 .L_skip_13:
     ldr	r1, =MapScreen
     ldr	r0, [r1, #12]
@@ -348,7 +348,7 @@ F_080ED890:
     cmp	r4, r7
     beq	.L_skip_15
     add	r0, r4, #0
-    bl	F_080ECBEC
+    bl	TuckMapMenuEntry
 .L_skip_15:
     add	r4, #1
     ldrh	r0, [r5, #32]
@@ -393,7 +393,7 @@ F_080ED890:
     and	r0, r6
     cmp	r0, #0
     beq	.L_skip_18
-    bl	F_080ECD6C
+    bl	ChangeLocationPicture
     cmp	r0, #1
     bne	.L_skip_17
     movs	r0, #2
@@ -584,12 +584,12 @@ F_080ED890:
     cmp	r5, r0
     bge	.L_skip_26
     add	r0, r5, #0
-    bl	F_080ECBEC
+    bl	TuckMapMenuEntry
     ldrh	r0, [r4, #36]
     add	r0, #1
     strh	r0, [r4, #36]
     ldrh	r0, [r4, #36]
-    bl	F_080ECB8C
+    bl	SlideInMapMenuEntry
     movs	r0, #0
     bl	PlaySfx
     ldr	r1, =0x000001F3
@@ -620,12 +620,12 @@ F_080ED890:
     ldrh	r0, [r4, #36]
     cmp	r0, #0
     beq	.L_skip_29
-    bl	F_080ECBEC
+    bl	TuckMapMenuEntry
     ldrh	r0, [r4, #36]
     sub	r0, #1
     strh	r0, [r4, #36]
     ldrh	r0, [r4, #36]
-    bl	F_080ECB8C
+    bl	SlideInMapMenuEntry
     movs	r0, #0
     bl	PlaySfx
     ldr	r1, =0x000001F3
@@ -657,7 +657,7 @@ F_080ED890:
     bne	.L_skip_30
     b	.L_F_080EE230
 .L_skip_30:
-    bl	F_080ECD6C
+    bl	ChangeLocationPicture
     cmp	r0, #1
     beq	.L_skip_31
     b	.L_F_080EE230
@@ -773,7 +773,7 @@ F_080ED890:
     and	r0, r6
     cmp	r0, #0
     beq	.L_skip_38
-    bl	F_080ECD6C
+    bl	ChangeLocationPicture
     cmp	r0, #1
     bne	.L_skip_37
     movs	r0, #2
@@ -819,7 +819,7 @@ F_080ED890:
     and	r0, r6
     cmp	r0, #0
     beq	.L_skip_40
-    bl	F_080ECD6C
+    bl	ChangeLocationPicture
     b	.L_skip_54
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -843,7 +843,7 @@ F_080ED890:
     add	r5, r2, #0
 .L_loop_7:
     add	r0, r4, #0
-    bl	F_080ECC20
+    bl	SlideOutMapMenuEntry
     add	r4, #1
     ldrh	r7, [r5, #32]
     cmp	r4, r7
@@ -1131,7 +1131,7 @@ F_080ED890:
     strb	r0, [r1, #0]
 .L_F_080EE230:
     bl	RunMapAreaName
-    bl	F_080EC850
+    bl	MoveMapMenu
     bl	PlaceMapCharacterIcons
     ldr	r0, [sp, #0]
     add	sp, #12

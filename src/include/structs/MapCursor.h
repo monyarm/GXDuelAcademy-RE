@@ -9,14 +9,15 @@ struct MapCursor
     struct Sprite *sprite;
     s32 x; /* in 1/16 pixels */
     s32 y;
-    struct Sprite *others[4];
-    u8 unk_1C[2];
-    u16 ways;          /* a bit per next_areas that is not -1 */
-    s16 next_areas[4]; /* the nearest one above, below, left and right; -1 for none */
-    s16 area;
-    u8 unk_2A[4];
-    u16 unk_2E;
-    u16 unk_30;
+    struct Sprite *arrows[4]; /* above, below, left and right of it, for the ways it can go */
+    s16 frame;                /* of the 30 of the arrows' movement */
+    u16 ways;                 /* a bit per next_areas that is not -1 */
+    s16 next_areas[4];        /* the nearest one above, below, left and right; -1 for none */
+    s16 area;                 /* -1 while it moves */
+    s16 from_area;
+    s16 to_area;
+    s16 frames_left; /* of `frames`, the length of the movement */
+    s16 frames;
     u8 unk_32[2];
 };
 

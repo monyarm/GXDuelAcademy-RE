@@ -9,7 +9,7 @@ struct MapLocationPicture
     struct Sprite *sprites[2];
     u16 x;
     u16 y;
-    u16 frames_left;
+    s16 frames_left;
     u16 unk_E;
     u16 location;
     u16 step;

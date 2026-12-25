@@ -84,7 +84,7 @@
 .equ RoomBackdrop, 0x03002EB8   @ scroll position, room and period of the background
 .equ EventWork, 0x03002EC0   @ what the running event command keeps: result, frames left
 .equ MapCursor, 0x03002ED0   @ position and sprites of the island map's cursor
-.equ MapBand, 0x03002F10   @ the band sliding over the island map, and its sprites
+.equ MapBand, 0x03002F10
 .equ MapAreaName, 0x03002F40   @ the area's name on the island map: 6 sprites
 .equ RoomDialog, 0x030030D0   @ the dialogue window of the room
 .equ RoomMessage, 0x03003280   @ StartMessage / RunMessage: step, timer, text, font size
@@ -173,7 +173,7 @@
 .equ UnkRam_03001966, 0x03001966
 .equ UnkRam_030019B0, 0x030019B0
 .equ RoomNpcs, 0x03002EF0
-.equ UnkRam_03002F70, 0x03002F70
+.equ MapArrows, 0x03002F70
 .equ UnkRam_03007FFA, 0x03007FFA
 @ ---- end of unidentified RAM ----
 

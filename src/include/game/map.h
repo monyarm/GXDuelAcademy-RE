@@ -6,6 +6,23 @@
 #include "structs/SaveData.h"
 #include "structs/SysState.h"
 
+/* the places of the steps in map_screen_steps */
+enum MapStep
+{
+    MAP_STEP_CHOOSE_AREA = 3,
+    MAP_STEP_AREA_MENU,
+    MAP_STEP_ENTER_PLACE,
+    MAP_STEP_CLOSE_MENU,
+    MAP_STEP_PDA,
+    MAP_STEP_SHOP,
+    MAP_STEP_ENDING,
+    MAP_STEP_NEW_MAIL,
+    MAP_STEP_LEAVE,
+};
+
+/* goes on with a step once the current one returns 1, which moves on to the next */
+#define NEXT_MAP_STEP(step) (SysState.step_1 = (step) - 1)
+
 /* leaves the island map for another screen, which stands for a room; 1 once it is faded out */
 #define DEFINE_LEAVE_MAP(name, next, next_room)               \
     s32 FadeOut(s32 speed);                                   \
@@ -22,9 +39,9 @@
                 }                                             \
                 break;                                        \
             case 1:                                           \
-                MapScreen.unk_C = 0;                          \
+                MapScreen.menu_frame = 0;                     \
                 MapScreen.next_screen = next;                 \
-                SysState.step_1 = 10;                         \
+                NEXT_MAP_STEP(MAP_STEP_LEAVE);                \
                 SaveData.room = next_room;                    \
                 done = 1;                                     \
                 break;                                        \

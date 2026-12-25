@@ -11,14 +11,14 @@ struct MapScreen
     s32 y;
     s16 drawn_x; /* the map is drawn for this place, in pixels */
     s16 drawn_y;
-    u32 unk_C;
-    u16 pins[8]; /* bit 0: the area can be entered */
-    u16 unk_20;
+    s32 menu_frame; /* while the menu slides in, an entry every 4 frames */
+    u16 pins[8];    /* bit 0: the area can be entered */
+    u16 menu_count; /* entries of MapMenu in use */
     u16 unk_22;
-    u16 unk_24;
+    u16 menu_choice; /* the chosen one of them */
     u16 mail_event;
     struct NewMail new_mail;
-    u8 unk_2C_0:1;
+    u8 picture_changes:1; /* the picture of the location slides in */
     u8 unk_2C_1:7;
     u8 unk_2D[3];
     struct SpriteList sprites;
@@ -115,7 +115,7 @@ struct MapPin
     struct Sprite *sprite;
     u16 frame;
     u16 picture;
-    u32 unk_8;
+    u8 unk_8_0:1; /* set and not read */
 };
 extern struct MapPin MapPins[8] asm("NextScreen");
 

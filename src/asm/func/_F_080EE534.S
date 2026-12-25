@@ -134,7 +134,7 @@ F_080EE534:
     b	.L_skip_8
     .ltorg
 .L_skip_9:
-    bl	F_080ECB8C
+    bl	SlideInMapMenuEntry
 .L_skip_8:
     ldr	r1, =MapScreen
     ldr	r0, [r1, #12]
@@ -163,7 +163,7 @@ F_080EE534:
     bcs	.L_skip_11
 .L_loop_2:
     add	r0, r4, #0
-    bl	F_080ECC20
+    bl	SlideOutMapMenuEntry
     add	r4, #1
     ldrh	r2, [r5, #32]
     cmp	r4, r2
@@ -278,7 +278,7 @@ F_080EE534:
     bl	RunMapAreaName
     cmp	r7, #0
     bne	.L_skip_13
-    bl	F_080EC850
+    bl	MoveMapMenu
     bl	PlaceMapCharacterIcons
 .L_skip_13:
     ldr	r0, =MapScreen

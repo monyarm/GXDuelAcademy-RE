@@ -10,5 +10,5 @@ void ShowMapCursor(u16 shown) {
         return;
     }
     HIDE_SPRITE(MapCursor.sprite);
-    for (i = 0; i < 4; i++) HIDE_SPRITE(MapCursor.others[i]);
+    for (i = 0; i < 4; i++) HIDE_SPRITE(MapCursor.arrows[i]);
 }

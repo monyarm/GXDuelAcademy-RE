@@ -59,7 +59,7 @@
 #include "structs/DuelEngine.h"
 #include "structs/DuelField.h"
 #include "structs/EndingScreen.h"
-#include "structs/EventQueue.h"
+#include "structs/CopyQueue.h"
 #include "structs/FieldPosition.h"
 #include "structs/LayerManager.h"
 #include "structs/LinkQueue.h"

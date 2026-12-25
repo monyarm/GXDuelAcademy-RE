@@ -13,7 +13,7 @@ void LoadMapMenuEntry(u32 index, u32 area, u32 choice) {
     const u16 *menu = island_areas[area].menu;
     u32 i;
     u8 *dst, *src;
-    u32 height;
+    u32 width;
 
     if (index > MAP_MENU_LAST) index = MAP_MENU_LAST;
     entry += index;
@@ -24,9 +24,9 @@ void LoadMapMenuEntry(u32 index, u32 area, u32 choice) {
         menu += last;
     }
     dst = (u8 *)&OBJ_VRAM + 0x4000 + index * 0x800;
-    height = 16;
+    width = 16;
     src = (u8 *)&OBJ_VRAM + 0x4180 + index * 0x800;
-    entry->height = height;
+    entry->width = width;
     LoadTiles2D(src, island_map_panel_tiles[0], 4, 2);
     for (i = 0; i < 2; i++) {
         u32 row = 32 * 32, tiles = 11;

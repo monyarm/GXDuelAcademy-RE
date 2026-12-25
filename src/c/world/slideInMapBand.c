@@ -1,10 +1,6 @@
 #include "global.h"
+#include "structs/MapBand.h"
 #include "structs/SaveData.h"
-extern struct
-{
-    u8 unk_0[0x20];
-    s16 frames_left;
-} MapBand;
 
 /* over the map's top; 1 once it is there */
 u32 SlideInMapBand(void) {

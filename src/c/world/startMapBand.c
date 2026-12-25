@@ -1,12 +1,7 @@
 #include "global.h"
+#include "structs/MapBand.h"
 
-extern struct
-{
-    u8 unk_0[0x20];
-    u16 frames_left;
-} MapBand;
-
-void F_080ED120(void) {
+void StartMapBand(void) {
     REG_WININ = 0x3F3F;
     REG_WINOUT = 0x3F1F;
     REG_WIN0H = 240;

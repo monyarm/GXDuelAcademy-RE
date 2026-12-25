@@ -48,7 +48,7 @@ F_080EE254:
     cmp	r5, r0
     beq	.L_skip_9
     add	r0, r5, #0
-    bl	F_080ECC20
+    bl	SlideOutMapMenuEntry
 .L_skip_9:
     add	r5, #1
     ldrh	r1, [r4, #32]
@@ -317,7 +317,7 @@ F_080EE254:
     mov	r0, r8
     cmp	r0, #0
     bne	.L_skip_21
-    bl	F_080EC850
+    bl	MoveMapMenu
     bl	PlaceMapCharacterIcons
 .L_skip_21:
     mov	r0, r8
