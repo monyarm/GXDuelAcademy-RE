@@ -5,8 +5,8 @@
 u16 RunCardAnimationLayout0(void);
 u16 RunCardAnimationLayout1(void);
 u16 RunCardAnimationLayout2(void);
-u16 F_0808E964(void);
-u16 F_0808E404(void);
+u16 RunCoinToss(void);
+u16 RunDieRoll(void);
 
 s32 RunCardAnimation(void) {
     u32 kind = DuelState.screen_param;
@@ -24,9 +24,9 @@ s32 RunCardAnimation(void) {
         switch (kind) {
             case 8:
             case 9:
-                return F_0808E964();
+                return RunCoinToss();
             case 10:
-                return F_0808E404();
+                return RunDieRoll();
         }
     }
     return 1;

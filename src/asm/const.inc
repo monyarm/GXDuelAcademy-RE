@@ -151,7 +151,7 @@
 .equ UnkRam_0203CDD2, 0x0203CDD2
 .equ UnkRam_0203CDE0, 0x0203CDE0
 .equ UnkRam_0203CE50, 0x0203CE50
-.equ UnkRam_0203F210, 0x0203F210
+.equ MenuOptionTexts, 0x0203F210
 .equ UnkRam_03000024, 0x03000024
 .equ MixerCode, 0x030006C8    @ MixSound runs here
 .equ SfxSlots, 0x03000D6C       @ SoundDriver.sfx_slots
