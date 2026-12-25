@@ -11,7 +11,6 @@ u32 GetPlacePoint(u16 cursor);
 u32 GetFieldCursorPosition(u16 cursor);
 u32 GetPlacePositionLayout2(u16 cursor);
 
-#define CURSOR_PLACE (DuelFieldState.cursor_column | DuelFieldState.cursor_row << 8)
 /* how far the lines have moved apart, 16 when the menu is open */
 #define OPENED (CommandMenu.open_frames * speed)
 
@@ -43,15 +42,15 @@ void DrawCommandMenu(void) {
     if (CommandMenu.width % 16) cells++;
     switch (DuelFieldState.layout) {
         case 0:
-            position = GetPlacePoint(CURSOR_PLACE);
+            position = GetPlacePoint(FIELD_CURSOR());
             if (DuelFieldState.cursor_row == 0) position |= SCREEN_POSITION(0, 113);
             break;
         case 1:
-            position = GetFieldCursorPosition(CURSOR_PLACE);
+            position = GetFieldCursorPosition(FIELD_CURSOR());
             if (DuelFieldState.cursor_row == 0) position |= SCREEN_POSITION(0, 122);
             break;
         case 2:
-            position = GetPlacePositionLayout2(CURSOR_PLACE);
+            position = GetPlacePositionLayout2(FIELD_CURSOR());
             if (DuelFieldState.cursor_row == 0) position |= SCREEN_POSITION(0, 115);
             break;
     }

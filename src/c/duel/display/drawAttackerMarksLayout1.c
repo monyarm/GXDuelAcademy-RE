@@ -4,7 +4,7 @@
 extern const u8 sprites_field_hands_a[];
 u32 GetFieldCursorPosition(u16 cursor);
 
-void DrawAttackerMarks(void) {
+void DrawAttackerMarksLayout1(void) {
     s32 i;
 
     LOAD_ATTACKER_MARK(sprites_field_hands_a, 24, 2);

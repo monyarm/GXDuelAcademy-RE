@@ -2,7 +2,7 @@
 #include "structs/DuelFieldState.h"
 
 void DrawFieldMarksLayout0(void);
-void DrawFieldMarks(void);
+void DrawFieldMarksLayout1(void);
 void DrawFieldMarksLayout2(void);
 
 void DrawDuelFieldMarks(void) {
@@ -11,7 +11,7 @@ void DrawDuelFieldMarks(void) {
             DrawFieldMarksLayout0();
             break;
         case 1:
-            DrawFieldMarks();
+            DrawFieldMarksLayout1();
             break;
         case 2:
             DrawFieldMarksLayout2();

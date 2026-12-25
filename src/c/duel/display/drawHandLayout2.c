@@ -5,7 +5,6 @@
 #include "game/field_view.h"
 #include "game/hand.h"
 
-/* the card under the cursor stands out */
 void DrawHandLayout2(u8 player) {
     s32 speed = GetScrollSpeed();
     u16 place = GetCursorPlace();
@@ -18,22 +17,20 @@ void DrawHandLayout2(u8 player) {
     u8 step;
 
     ClampFirstHandCard(player);
-    if (count > 10) count = 10;
+    if (count > HAND_CARDS_SHOWN) count = HAND_CARDS_SHOWN;
     if (player == 0) {
         x = 56;
-        if (count > 5) step = 128 / (count - 1);
-        else step = 32;
+        SET_HAND_CARD_STEP(128, 32);
     } else {
         x = 180;
-        if (count > 5) step = 128 / (count - 1);
-        else step = 32;
+        SET_HAND_CARD_STEP(128, 32);
     }
 
     for (i = 0; i < count; i++) {
         u8 frame = HAND_CARD_FRAME(player, i);
 
         if (player == 0) {
-            u16 y = i == DuelFieldState.cursor_hand_card && DuelFieldState.cursor_row == 0 ? 115 : 122;
+            u16 y = IS_CURSOR_ON_HAND_CARD(i) ? 115 : 122;
 
             if (FieldView.scroll > 48) y += FieldView.frames * speed;
             AddOamEntry(POSITION(x - 4, y), OBJ_32x32, HAND_CARD_TILE(56, frame));
@@ -65,8 +62,7 @@ void DrawHandLayout2(u8 player) {
             x -= step;
         }
     }
-    if (Duelist[player].hand_count > (u32)HAND_CARDS_SHOWN && cursor_zone == ZONE_HAND &&
-        cursor_player == player && !FieldView.moving) {
+    if (HAND_SCROLLS(player) && !FieldView.moving) {
         DRAW_HAND_ARROWS(x, player ? 54 : 56, player ? 196 : 198, player ? 0 : 128)
     }
 }

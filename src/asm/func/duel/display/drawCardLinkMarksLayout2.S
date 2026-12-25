@@ -1,6 +1,6 @@
-.file "_F_08080D10.S"
+.file "drawCardLinkMarksLayout2.S"
 .thumb
-F_08080D10:
+DrawCardLinkMarksLayout2:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9

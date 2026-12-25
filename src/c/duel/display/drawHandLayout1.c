@@ -3,7 +3,6 @@
 #include "structs/Duelist.h"
 #include "game/hand.h"
 
-/* the card under the cursor stands out */
 void DrawHandLayout1(u8 player) {
     s32 y;
     u16 place = GetCursorPlace();
@@ -16,23 +15,21 @@ void DrawHandLayout1(u8 player) {
     u8 step;
 
     ClampFirstHandCard(player);
-    if (count > 10) count = 10;
+    if (count > HAND_CARDS_SHOWN) count = HAND_CARDS_SHOWN;
     if (player == 0) {
         x = 77;
-        if (count > 5) step = 95 / (count - 1);
-        else step = 24;
+        SET_HAND_CARD_STEP(95, 24);
     } else {
         x = 172;
         y = 508;
-        if (count > 5) step = 95 / (count - 1);
-        else step = 24;
+        SET_HAND_CARD_STEP(95, 24);
     }
 
     for (i = 0; i < count; i++) {
         u8 frame = HAND_CARD_FRAME(player, i);
 
         if (player == 0) {
-            y = i == DuelFieldState.cursor_hand_card && DuelFieldState.cursor_row == 0 ? 122 : 126;
+            y = IS_CURSOR_ON_HAND_CARD(i) ? 122 : 126;
             AddOamEntry(POSITION(x, y - 4), OBJ_16x32, HAND_CARD_TILE(58, frame));
             x += step;
         } else {
@@ -45,8 +42,7 @@ void DrawHandLayout1(u8 player) {
             x -= step;
         }
     }
-    if (Duelist[player].hand_count > (u32)HAND_CARDS_SHOWN && cursor_zone == ZONE_HAND &&
-        cursor_player == player) {
+    if (HAND_SCROLLS(player)) {
         DRAW_HAND_ARROWS(x, player ? 78 : 72, player ? 185 : 180, player ? 0 : 128)
     }
 }

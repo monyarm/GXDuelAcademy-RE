@@ -5,7 +5,7 @@
 
 u32 GetFieldCursorPosition(u16 cursor);
 
-void DrawPlacesToChoose(void) {
+void DrawPlacesToChooseLayout1(void) {
     s32 i;
 
     for (i = 0; i < DuelFieldState.place_count; i++) {

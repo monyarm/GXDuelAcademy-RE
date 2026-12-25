@@ -7,7 +7,29 @@
 #include "game/gfx.h"
 #include "structs/DuelField.h"
 #include "structs/DuelFieldState.h"
+#include "structs/DuelState.h"
 #include "structs/SysState.h"
+
+/* a card list that looks at the field shows them although a screen runs */
+#define SHOWS_FIELD_MARKS() (!DuelState.screen_running || DuelState.looking_at_field)
+#define SHOWS_FIELD_CURSOR()                                                                     \
+    ((DuelFieldState.flags & (FIELD_CURSOR_SHOWN | FIELD_MARKS_HIDDEN)) == FIELD_CURSOR_SHOWN && \
+     !DuelState.screen_running)
+#define SHOWS_ATTACKER_MARKS()                                                                    \
+    ((DUEL_FIELD->select.phase == PHASE_BATTLE && !(DuelFieldState.flags & FIELD_MARKS_HIDDEN) && \
+      !DuelState.screen_running) ||                                                               \
+     DuelState.looking_at_field)
+
+/* what a layout draws over the field after its cursor (DrawFieldMarksLayout0..2) */
+#define DRAW_FIELD_MARKS(layout)                              \
+    if (SHOWS_FIELD_MARKS()) DrawCursorCardCounter();         \
+    if (SHOWS_ATTACKER_MARKS()) DrawAttackerMarks##layout();  \
+    else DuelFieldState.flags &= ~FIELD_ATTACKER_MARK_LOADED; \
+    if (SHOWS_FIELD_MARKS()) {                                \
+        DrawPlacesToChoose##layout();                         \
+        DrawNegatedMark##layout();                            \
+        DrawCardLinkMarks##layout();                          \
+    }
 
 #define ATTACKER_MARK_TILE 0x8C
 #define MARK_HEIGHT        12 /* above the card */

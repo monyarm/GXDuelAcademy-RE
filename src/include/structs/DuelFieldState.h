@@ -86,4 +86,7 @@ ASSERT_SIZE(DuelFieldState, 0x98);
 
 extern struct DuelFieldState DuelFieldState;
 
+/* the cursor as PlaceToCursor gives it (CURSOR_ROW, CURSOR_COLUMN) */
+#define FIELD_CURSOR() (DuelFieldState.cursor_column | DuelFieldState.cursor_row << 8)
+
 #endif

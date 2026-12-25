@@ -2,7 +2,7 @@
 #include "structs/DuelFieldState.h"
 
 s32 ShowCardPutDownLayout0(void);
-s32 ShowCardPutDown(void);
+s32 ShowCardPutDownLayout1(void);
 s32 ShowCardPutDownLayout2(void);
 
 /* 1 at the end */
@@ -15,7 +15,7 @@ u16 RunCardPutDown(void) {
             result = ShowCardPutDownLayout0();
             break;
         case 1:
-            result = ShowCardPutDown();
+            result = ShowCardPutDownLayout1();
             break;
         case 2:
             result = ShowCardPutDownLayout2();

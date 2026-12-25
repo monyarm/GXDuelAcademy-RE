@@ -14,6 +14,7 @@ enum DuelObjTile
     DUEL_TILE_LP_DIGITS = 0x1C0,
     DUEL_TILE_COMMAND_ICONS = 0x1C0,
     DUEL_TILE_WIN_LETTERS = 0x200, /* also the banner of a duel with a task */
+    DUEL_TILE_NEGATED_MARK = 0x21E,
     DUEL_TILE_BURST_RING = 0x220,
 };
 

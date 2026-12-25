@@ -24,7 +24,20 @@ void AddFlippedOamEntry(u32 position, u16 shape, u16 tile, u16 flip);
     GetCardFrame(GetCardAtPlace((u16)((u8)(((player) & 1) << 7 | ZONE_HAND) | \
                                       (u8)(DuelFieldState.first_hand_card[player] + (i)) << 8)))
 
-/* the arrows beside a hand of more than 10 cards; one blinks while its key is pressed. `shift` is a u16 variable for
+/* the distance between the cards shown: `apart`, or so that they fill `width` */
+#define SET_HAND_CARD_STEP(width, apart)         \
+    if (count > 5) step = (width) / (count - 1); \
+    else step = apart
+
+/* the card under the cursor stands out */
+#define IS_CURSOR_ON_HAND_CARD(i) ((i) == DuelFieldState.cursor_hand_card && DuelFieldState.cursor_row == 0)
+
+/* the hand has more cards than it shows and the cursor is in it */
+#define HAND_SCROLLS(player)                                                           \
+    (Duelist[player].hand_count > (u32)HAND_CARDS_SHOWN && cursor_zone == ZONE_HAND && \
+     cursor_player == (player))
+
+/* the arrows beside such a hand; one blinks while its key is pressed. `shift` is a u16 variable for
    their movement: the original reuses the cards' x, which its register allocation shows */
 #define DRAW_HAND_ARROWS(shift, left_x, right_x, y)                                     \
     {                                                                                   \

@@ -1,6 +1,7 @@
 #include "global.h"
 #include "game/duel.h"
 #include "game/gfx.h"
+#include "game/negated_mark.h"
 #include "structs/DuelFieldState.h"
 #include "structs/Duelist.h"
 #include "structs/FieldPosition.h"
@@ -8,25 +9,20 @@
 extern const u8 sprites_field_hands[];
 u32 GetCursorPlace(void);
 u32 GetCardAtPlace(u16 place);
-u16 TestCardFlagAt(u32 location, u32 flag);
-void CopyTilesToObjColumns(void *dst, const void *tiles, u16 width, u16 height, u16 stride);
 
 void DrawNegatedMarkLayout0(void) {
     u16 place = GetCursorPlace();
     s32 zone = PLACE_ZONE(place);
     s32 location = GetCardAtPlace(place);
 
-    if (zone > 10) return;
-    if (location == LOCATION_NONE) return;
-    if (!LOCATION_CARD(location).face_up) return;
+    RETURN_WITHOUT_FACE_UP_CARD(zone, location);
     if (TestCardFlagAt(location, CARD_FLAG_NEGATED)) {
         s32 x, y;
         u32 side = LOCATION_PLAYER(place);
 
-        CopyTilesToObjColumns(OBJ_TILE_ADDRESS(0x21E), sprites_field_hands + (68 - side * 4) * 32, 2, 4, 16);
+        LOAD_NEGATED_MARK(sprites_field_hands + (68 - side * 4) * 32);
         x = field_positions_6[DuelFieldState.cursor_row - 1][DuelFieldState.cursor_column].x;
         y = field_positions_6[DuelFieldState.cursor_row - 1][DuelFieldState.cursor_column].y;
-        AddOamEntry(POSITION(x - 8, y - 8), OBJ_16x32, OBJ_TILE(0x21E, 1, 0));
-        AddOamEntry(POSITION(x + 8, y - 8), OBJ_16x32 | OBJ_FLIP_X | OBJ_FLIP_Y, OBJ_TILE(0x21E, 1, 0));
+        DRAW_NEGATED_MARK(x - 8, x + 8, y - 8);
     }
 }

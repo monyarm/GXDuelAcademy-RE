@@ -7,7 +7,7 @@ u32 GetCardAtPlace(u16 place);
 u16 GetCardFrame(s32 location);
 
 /* 1 at the end */
-s32 ShowCardPutDown(void) {
+s32 ShowCardPutDownLayout1(void) {
     u32 player = DuelState.screen_to.player;
     u32 zone = DuelState.screen_to.zone;
     u32 index = DuelState.screen_to.index;
