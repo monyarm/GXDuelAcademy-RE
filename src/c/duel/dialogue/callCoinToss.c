@@ -25,7 +25,7 @@ s32 CallCoinToss(s32 player) {
             u16 toss = Random() & 1;
             u16 call = 1 - PromptState.answer;
 
-            QueueActionParams(player ? 0x8009 : 9, toss, call);
+            QueueActionParams(PLAYER_ACTION(player, ACTION_TOSS_COIN), toss, call);
             if (toss == call) DUEL_FIELD->select.answers[0] = 1;
             else DUEL_FIELD->select.answers[0] = 0;
             DUEL_FIELD->select.action_step++;

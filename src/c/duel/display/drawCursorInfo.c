@@ -10,19 +10,19 @@ void ClearCursorInfo(void);
 void DrawCursorCardInfo(u32 location);
 void DrawCursorPileInfo(u32 player, u32 zone);
 
-void DrawFieldCursor(void) {
+void DrawCursorInfo(void) {
     u16 place = GetCursorPlace();
     u8 zone = place & 127;
     u32 player = (u8)(place & 128) >> 7;
     u8 location = GetCardAtPlace(place);
 
-    if (DuelFieldState.unk_18_0) DuelFieldState.flags |= 2;
-    if (DuelFieldState.flags & 16) {
-        location = DuelFieldState.unk_14;
+    if (DuelFieldState.info_kept) DuelFieldState.flags |= FIELD_INFO_LOADED;
+    if (DuelFieldState.flags & FIELD_INFO_FIXED) {
+        location = DuelFieldState.info_card;
         player = 0;
         zone = 0;
     }
-    if (DuelFieldState.flags & (0x8000 | FIELD_TEXT_SLIDING)) {
+    if (DuelFieldState.flags & (FIELD_INFO_HIDDEN | FIELD_TEXT_SLIDING)) {
         if (DuelFieldState.flags & FIELD_TEXT_SLIDING) ClearCursorInfo();
         return;
     }

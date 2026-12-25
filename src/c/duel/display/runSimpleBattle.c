@@ -51,7 +51,7 @@ s32 RunSimpleBattle(u16 value, u16 value2, u16 shown) {
         case 5:
             ClearScreenFade();
             REG_DISPCNT &= ~DISPCNT_WIN0;
-            DuelFieldState.flags &= ~0x40;
+            DuelFieldState.flags &= ~FIELD_COVERED;
             NEXT_STEP();
             return 0;
     }

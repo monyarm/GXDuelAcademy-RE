@@ -15,7 +15,7 @@ s32 RevealCut4764(struct CardEffectArgs *args, u16 location) {
     if (LOCATION_CARD(location).face_up) return 0;
     if (!LOCATION_CARD(location).defense_position) return 0;
     if (card_number_to_id[LOCATION_CARD(location).card] != CARD_ORD_4764) return 0;
-    QueueActionParam(PLAYER_ACTION(args->player, 58), location);
+    QueueActionParam(PLAYER_ACTION(args->player, ACTION_UNK_58), location);
     QueueShowSummonFromHand(args->player, location);
     return 1;
 }

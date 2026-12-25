@@ -10,7 +10,7 @@ s32 OpenCommandMenu(u32 mask) {
     if (DuelFieldState.step == 0) {
         DuelState.command = 0;
         while (!(mask & 1 << (u8)DuelState.command)) DuelState.command++;
-        DuelFieldState.flags &= ~0x100;
+        DuelFieldState.flags &= ~FIELD_CURSOR_SHOWN;
         LoadCommandMenu(mask);
         DuelFieldState.step++;
     }

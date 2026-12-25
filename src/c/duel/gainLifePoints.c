@@ -25,7 +25,7 @@ void GainLifePoints(s32 player, u32 amount) {
     players = (u16)(1 << player);
     CountCardInZones(card, 255, (u16)players, 1, 14, 0);
     if (amount == 0) return;
-    QueueActionParams(player ? 0x8029 : 41, (u16)amount, amount >> 16);
+    QueueActionParams(PLAYER_ACTION(player, ACTION_GAIN_LP), (u16)amount, amount >> 16);
     count = FindCardInZones(card, 255, (u16)players, 1, 14, 0, &from);
     if (count > 0 && from != 255) {
         QueueHighlightCard(player, from);

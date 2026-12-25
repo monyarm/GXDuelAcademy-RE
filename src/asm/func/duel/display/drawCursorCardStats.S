@@ -1,6 +1,6 @@
-.file "_F_08096A5C.S"
+.file "drawCursorCardStats.S"
 .thumb
-F_08096A5C:
+DrawCursorCardStats:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9

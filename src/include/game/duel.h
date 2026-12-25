@@ -160,6 +160,7 @@ enum Action
     ACTION_REFRESH_CARD_STATS =
         3, /* ActionRefreshCardStats: the same with screen effect 1 (action 1 plays effect 2) */
     ACTION_SHOW_MESSAGE = 4,      /* parameters: the address of the text, low halfword first */
+    ACTION_FIX_CURSOR_INFO = 8,   /* parameters: the card shown at the bottom of the field, on */
     ACTION_TOSS_COIN = 9,         /* parameters: the side it falls on, the side that was called */
     ACTION_TOSS_THREE_COINS = 10, /* parameter: how many show heads */
     ACTION_ROLL_DIE = 11,         /* parameter: the number it shows */

@@ -72,7 +72,7 @@ s32 RunCutIn(u8 character, u8 picture) {
             REG_DISPCNT &= ~DISPCNT_WIN0;
             DuelFieldState.show_step = 0;
             DuelFieldState.frames = 0;
-            DuelFieldState.flags &= ~(FIELD_TEXT_SLIDING | 2);
+            DuelFieldState.flags &= ~(FIELD_TEXT_SLIDING | FIELD_INFO_LOADED);
             DuelFieldState.step++;
             return 0;
         default:

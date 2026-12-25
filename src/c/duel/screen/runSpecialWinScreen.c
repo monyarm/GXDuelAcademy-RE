@@ -22,7 +22,7 @@ void RunSpecialWinScreen(void) {
             switch (DuelState.screen_step) {
                 case 0:
                     if (FadeOutToWhite(1)) {
-                        DuelFieldState.flags |= 0x8040;
+                        DuelFieldState.flags |= FIELD_INFO_HIDDEN | FIELD_COVERED;
                         OpenSpecialWin(0);
                         DuelState.screen_step++;
                     }
@@ -35,13 +35,13 @@ void RunSpecialWinScreen(void) {
                     break;
                 case 3:
                     if (FadeOutByOneStep()) {
-                        DuelFieldState.flags &= 0x7FBF;
+                        DuelFieldState.flags &= ~(FIELD_INFO_HIDDEN | FIELD_COVERED);
                         DuelState.screen_step++;
                     }
                     break;
                 case 4:
                     if (ReloadDuelField()) {
-                        DuelFieldState.flags &= 0x7FBF;
+                        DuelFieldState.flags &= ~(FIELD_INFO_HIDDEN | FIELD_COVERED);
                         DuelState.screen_step++;
                     }
                     break;
@@ -68,7 +68,7 @@ void RunSpecialWinScreen(void) {
                     DuelState.screen_running = 0;
                     break;
                 case 3:
-                    DuelFieldState.flags |= 0x8000;
+                    DuelFieldState.flags |= FIELD_INFO_HIDDEN;
                     OpenSpecialWin(1);
                     DuelState.screen_step++;
                     break;
@@ -80,13 +80,13 @@ void RunSpecialWinScreen(void) {
                     break;
                 case 6:
                     if (FadeOutByOneStep()) {
-                        DuelFieldState.flags &= 0x7FBF;
+                        DuelFieldState.flags &= ~(FIELD_INFO_HIDDEN | FIELD_COVERED);
                         DuelState.screen_step++;
                     }
                     break;
                 case 7:
                     if (ReloadDuelField()) {
-                        DuelFieldState.flags &= 0x7FBF;
+                        DuelFieldState.flags &= ~(FIELD_INFO_HIDDEN | FIELD_COVERED);
                         DuelState.screen_step++;
                     }
                     break;
@@ -113,7 +113,7 @@ void RunSpecialWinScreen(void) {
                     DuelState.screen_running = 0;
                     break;
                 case 3:
-                    DuelFieldState.flags |= 0x8000;
+                    DuelFieldState.flags |= FIELD_INFO_HIDDEN;
                     OpenSpecialWin(2);
                     DuelState.screen_step++;
                     break;
@@ -128,7 +128,7 @@ void RunSpecialWinScreen(void) {
                     break;
                 case 7:
                     if (ReloadDuelField()) {
-                        DuelFieldState.flags &= 0x7FBF;
+                        DuelFieldState.flags &= ~(FIELD_INFO_HIDDEN | FIELD_COVERED);
                         DuelState.screen_step++;
                     }
                     break;

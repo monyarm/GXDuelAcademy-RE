@@ -24,6 +24,6 @@ s32 SlideFullScreenText(void) {
             if (DuelFieldState.text_width > 239) DuelFieldState.scratch++;
             return 0;
     }
-    DuelFieldState.flags &= 0xFBFD;
+    DuelFieldState.flags &= ~(FIELD_TEXT_SLIDING | FIELD_INFO_LOADED);
     return 1;
 }

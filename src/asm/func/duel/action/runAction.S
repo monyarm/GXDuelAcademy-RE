@@ -295,7 +295,7 @@ RunAction:
     bl	F_0801E9BC
     b	.L_skip_2
 .L_case_8:
-    bl	F_0801F2DC
+    bl	ActionFixCursorInfo
     b	.L_skip_2
 .L_case_6:
     bl	F_0801EA14

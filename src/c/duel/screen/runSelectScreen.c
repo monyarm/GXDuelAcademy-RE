@@ -45,7 +45,7 @@ void RunSelectScreen(void) {
     }
     if (DuelFieldState.layout == 0) PointingHandLayout0.loaded = 0;
     if (!FieldView.moving) {
-        DuelFieldState.flags &= ~2;
+        DuelFieldState.flags &= ~FIELD_INFO_LOADED;
         DuelState.screen_running = 0;
     }
 }

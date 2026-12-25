@@ -58,7 +58,7 @@ void RunCardMoveScreen(void) {
                     DuelState.screen_running = 0;
                     return;
             }
-            DuelFieldState.flags &= ~2;
+            DuelFieldState.flags &= ~FIELD_INFO_LOADED;
             DuelState.screen_step++;
             return;
         case 1: {

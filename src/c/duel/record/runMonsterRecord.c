@@ -45,7 +45,7 @@ s32 RunMonsterRecord(void) {
             if (!DuelEngine.unk_350_0) return 1;
         }
         MonsterRecord.active = 0;
-        QueueActionParams(8, 255, 0);
+        QueueActionParams(ACTION_FIX_CURSOR_INFO, LOCATION_NONE, 0);
         PlayDuelMusic();
         if (MonsterRecord.from_link && !MonsterRecord.player) QueueDuelCommandNoArgs(0xF05B);
     }

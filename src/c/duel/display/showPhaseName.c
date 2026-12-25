@@ -19,7 +19,7 @@ s32 ShowPhaseName(u16 phase) {
 
                 DuelFieldState.cursor_column = cursor;
                 DuelFieldState.cursor_row = cursor >> 8;
-                DuelFieldState.flags &= ~2;
+                DuelFieldState.flags &= ~FIELD_INFO_LOADED;
             }
             StartPhaseNameAnimation(phase);
             DuelState.screen_step++;

@@ -25,7 +25,7 @@ s32 RunSpecialSummon(void) {
             MonsterRecord.step++;
             return 0;
         case 2:
-            QueueActionParams(85, MonsterRecord.location, 1);
+            QueueActionParams(ACTION_UNK_85, MonsterRecord.location, 1);
             MonsterRecord.step++;
             MonsterRecord.finish_step = 0;
             return 0;

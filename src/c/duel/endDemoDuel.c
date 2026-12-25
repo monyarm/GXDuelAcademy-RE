@@ -16,7 +16,7 @@ s32 FadeOutDuelDisplay(void);
 u32 EndDemoDuel(void) {
     switch (DUEL_FIELD->select.phase_state) {
         case 0:
-            QueueActionParam(15, 1);
+            QueueActionParam(ACTION_END_DUEL, 1);
             DUEL_FIELD->select.phase_state++;
             break;
         case 1:

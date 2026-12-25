@@ -49,7 +49,7 @@ s32 RunSpecialSummonWithTributes(void) {
                 MonsterRecord.step = 10;
                 return 0;
             }
-            QueueActionParams(85, MonsterRecord.location, 1);
+            QueueActionParams(ACTION_UNK_85, MonsterRecord.location, 1);
             MonsterRecord.finish_step = 0;
             MonsterRecord.step++;
             return 0;

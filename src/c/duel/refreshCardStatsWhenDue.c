@@ -25,7 +25,7 @@ s32 RefreshCardStatsWhenDue(void) {
                     if (SysState.duel_linked) {
                         if (!DuelEngine.unk_34F_5) {
                             RefreshAllCardStats();
-                            DuelFieldState.flags &= 0xFFFD;
+                            DuelFieldState.flags &= ~FIELD_INFO_LOADED;
                             QueueDuelCommandNoArgs(0xF008);
                             DuelEngine.unk_34F_5 = 1;
                             DuelEngine.unk_34F_6 = 0;
@@ -37,7 +37,7 @@ s32 RefreshCardStatsWhenDue(void) {
                         }
                     } else {
                         RefreshAllCardStats();
-                        DuelFieldState.flags &= 0xFFFD;
+                        DuelFieldState.flags &= ~FIELD_INFO_LOADED;
                         DUEL_FIELD->select.unk_18_0 = 0;
                     }
                     return 0;
@@ -45,7 +45,7 @@ s32 RefreshCardStatsWhenDue(void) {
         }
     } else if (DuelEngine.unk_34F_5) {
         RefreshAllCardStats();
-        DuelFieldState.flags &= 0xFFFD;
+        DuelFieldState.flags &= ~FIELD_INFO_LOADED;
         QueueDuelCommandNoArgs(0xF009);
         DuelEngine.unk_34F_5 = 0;
         return 0;

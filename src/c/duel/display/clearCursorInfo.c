@@ -9,5 +9,5 @@ void ClearCursorInfo(void) {
         for (x = 0; x < 7; x++) map[x] = 19;
         map += 32;
     }
-    DuelFieldState.flags &= ~8;
+    DuelFieldState.flags &= ~FIELD_INFO_STATS_DRAWN;
 }

@@ -17,7 +17,7 @@ s32 FlipMonsterFaceUp(void) {
         case 0:
             QueueActionParams(PLAYER_ACTION(MonsterRecord.player, ACTION_CHANGE_POSITION),
                               MonsterRecord.location, 1);
-            QueueActionParams(85, MonsterRecord.location, 1);
+            QueueActionParams(ACTION_UNK_85, MonsterRecord.location, 1);
             MonsterRecord.step++;
             break;
         case 1:

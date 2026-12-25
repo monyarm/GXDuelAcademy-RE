@@ -7,12 +7,20 @@
 enum DuelFieldFlag
 {
     FIELD_CHANGING_LAYOUT = 0x1,
+    /* the info at the bottom about the card or pile under the cursor */
+    FIELD_INFO_LOADED = 0x2,
+    FIELD_INFO_CLEARED = 0x4, /* it is loaded in the next frame */
+    FIELD_INFO_STATS_DRAWN = 0x8,
+    FIELD_INFO_FIXED = 0x10,   /* to the card info_card (FixCursorInfo) */
     FIELD_MARKS_HIDDEN = 0x20, /* neither the cursor nor the marks over the attackers are drawn */
     FIELD_COVERED = 0x40,      /* by a card's text, the cards of a battle or a chain's banner */
     FIELD_ATTACKER_MARK_LOADED = 0x80,
     FIELD_CURSOR_SHOWN = 0x100,
-    FIELD_TEXT_SLIDING = 0x400,  /* a text over the full screen or a cut-in is shown */
+    FIELD_TEXT_SLIDING = 0x400, /* a text over the full screen or a cut-in is shown */
+    FIELD_TIME_WARNING = 0x800, /* the first player's time is running out (IsTimeWarningOn) */
+    FIELD_TIME_WARNING_OPPONENT = 0x1000,
     FIELD_CARD_AT_BACK = 0x2000, /* the first sprite, a travelling card, goes behind the others */
+    FIELD_INFO_HIDDEN = 0x8000,
 };
 
 struct DuelFieldState
@@ -29,11 +37,11 @@ struct DuelFieldState
     u16 scratch; /* what a screen needs besides its step: a step of its own, a count, a row */
     u16 scratch_2;
     u16 scratch_3;
-    u16 unk_10[2];
-    u8 unk_14;
+    u16 time_warning_start[2]; /* the time left then, by player */
+    u8 info_card;
     u8 unk_15[1];
-    u16 unk_16;
-    u8 unk_18_0:1;
+    u16 info_width; /* of the text about a pile */
+    u8 info_kept:1; /* the fixed card's info is loaded: it does not change with the cursor */
     u8 unk_18_1:7;
     u8 unk_19;
     u8 unk_1A_0:4;

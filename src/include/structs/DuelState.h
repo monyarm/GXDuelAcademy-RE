@@ -97,7 +97,7 @@ struct DuelState
     u16 screen_substep:8;
     struct CardPosition screen_from;
     struct CardPosition screen_to;
-    u8 unk_18_0:1;
+    u8 info_fixed:1;
     u8 command_menu_step:4;
     u16 command:4; /* enum CardCommand; the card it is for: */
     u16 commands:16 __attribute__((packed));

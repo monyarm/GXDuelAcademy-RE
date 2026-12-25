@@ -18,7 +18,8 @@ s32 SelectTargetBlackLusterSoldierEnvoyOfTheBeginning(struct CardEffectArgs *arg
         case 1:
             if (PickFieldLocation(PICK_BOTH(PICK_MONSTER))) {
                 if (SelectEffectTarget(args, DUEL_FIELD->select.picked_location)) {
-                    QueueActionParams(args->player ? 0x803B : 59, args->location, 25);
+                    QueueActionParams(PLAYER_ACTION(args->player, ACTION_SET_CARD_FLAG), args->location,
+                                      CARD_FLAG_NO_ATTACK_THIS_TURN);
                     return 1;
                 }
                 PlaySfx(SOUND_ERROR);

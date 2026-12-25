@@ -48,10 +48,10 @@ void ProcessMonsterRecord(void) {
         case MONSTER_RECORD_SPECIAL_SUMMON:
         case MONSTER_RECORD_SPECIAL_SUMMON_ASK_POSITION:
         case MONSTER_RECORD_SPECIAL_SUMMON_WITH_TRIBUTES:
-            QueueActionParams(8, MonsterRecord.location, 1);
+            QueueActionParams(ACTION_FIX_CURSOR_INFO, MonsterRecord.location, 1);
             break;
         case MONSTER_RECORD_NORMAL_SUMMON:
-            QueueActionParams(8, LOCATION_NONE, 1);
+            QueueActionParams(ACTION_FIX_CURSOR_INFO, LOCATION_NONE, 1);
             break;
         case MONSTER_RECORD_TOKEN:
         case MONSTER_RECORD_TOKEN_ASK_POSITION:
