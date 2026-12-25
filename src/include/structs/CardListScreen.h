@@ -7,7 +7,7 @@
 struct CardListScroll
 {
     u8 drawing_names:1; /* a card a frame */
-    u32 names_drawn:4;
+    u8 names_drawn:4;
     u8 as_pictures:1; /* else a card in a row, with its name */
     u16 top:12 __attribute__((packed));
     u16 cursor:8; /* below it */
