@@ -50,6 +50,7 @@ def enums() -> dict:
     card_list = cards.load()
     raw = jsonc.load_jsonc(REGISTRY)
     out = {name: make(enumerate(values)) for name, values in raw.get('enums', {}).items()}
+    out['command'] = make((int(op), c['name'].rstrip('?')) for op, c in raw['step'].items())
     out |= {
         'character': make((i, c.get('slug') or c.get('en_short') or c.get('en')) for i, c in enumerate(characters.load())),
         'room': make((r['code'], r['display_name']) for r in locations.load()),

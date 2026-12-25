@@ -4,7 +4,7 @@
 #include "game/pda.h"
 #include "structs/SysState.h"
 
-extern u8 PdaTextBox[], UnkRam_0202B140[];
+extern u8 PdaTextCanvas[], UnkRam_0202B140[];
 extern const u8 ui_pda_dp_digits_pal_slifer[];
 void SetTextCanvas(void *canvas);
 void ClearSprites(void *sprites);
@@ -17,7 +17,7 @@ void F_080C4BDC(void);
 
 void LoadPdaScreen(void) {
     SysState.unk_174 = 1;
-    SetTextCanvas(PdaTextBox);
+    SetTextCanvas(PdaTextCanvas);
     ClearSprites(UnkRam_0202B140);
     REG_DISPCNT = 0;
     FastClearMemory(&VRAM, 0x10000);

@@ -1,10 +1,8 @@
 #include "global.h"
-#include "structs/RoomState.h"
+#include "game/event.h"
 
-u16 RunEventCommand(void);
-
-u32 F_080A1EF0(void) {
-    u16 result = RunEventCommand();
+u16 RunSubCommand(u32 command, const u16 *args) {
+    u16 result = RunEventCommand(command, args);
     u32 i;
 
     if (result == 1) {

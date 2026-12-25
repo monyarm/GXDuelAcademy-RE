@@ -4,7 +4,7 @@
 u16 GetFlag(u32 flag);
 void SetFlag(u32 flag);
 s32 GetDuelStatByType(u32 duelists, u32 stat);
-u16 F_080E95A4(void);
+u16 HasWonFirst50Puzzles(void);
 
 /* 1 the first time the player has beaten everybody (flag 80), and once more
    when they have beaten the others and won every timed duel too (flag 81) */
@@ -21,7 +21,7 @@ s32 UpdatePuzzleUnlocks(void) {
         return 1;
     }
     if (GetDuelStatByType(4, DUEL_STAT_UNK_A) == -GetDuelStatByType(4, DUEL_STAT_DUELS)) return 0;
-    if (!F_080E95A4()) return 0;
+    if (!HasWonFirst50Puzzles()) return 0;
     SetFlag(FLAG_MORE_TUTORIALS);
     return 1;
 }

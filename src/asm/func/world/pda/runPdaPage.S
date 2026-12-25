@@ -430,7 +430,7 @@ RunPdaPage:
     .ltorg
 .L_skip_26:
     ldr	r0, .L_pool_1
-    ldr	r1, =PdaTextBox
+    ldr	r1, =PdaTextCanvas
     str	r4, [sp, #0]
     movs	r2, #128
     movs	r3, #1

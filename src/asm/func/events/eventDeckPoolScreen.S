@@ -188,7 +188,7 @@ EventDeckPoolScreen:
     strh	r2, [r0, #2]
     strh	r2, [r0, #4]
     movs	r0, #36
-    bl	F_080A1EF0
+    bl	RunSubCommand
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1

@@ -9,15 +9,6 @@
 
 extern char MessageText[];
 
-/* the part of RoomState a command may use */
-struct CommandWork
-{
-    u16 step;
-    s16 wait_frames;
-    s16 counters[8];
-};
-extern struct CommandWork CommandWork asm("NextScreen");
-
 s32 OpenFilteredTrunkList(u16 must_choose, u16 categories, u16 stat, u16 op, u16 value);
 s32 RunTrunkListSteps(void);
 s32 GetPickedListCard(void);
@@ -41,10 +32,7 @@ s32 EventPickGiftCard(void) {
     u32 i;
 
     if (!RoomState.work_cleared) {
-        CommandWork.step = 0;
-        CommandWork.wait_frames = 0;
-        for (i = 0; i < 8; i++) CommandWork.counters[i] = 0;
-        RoomState.work_cleared = 1;
+        CLEAR_COMMAND_WORK();
     }
     switch (CommandWork.step) {
         case 0:
@@ -68,7 +56,7 @@ s32 EventPickGiftCard(void) {
             break;
         case 4:
             if (RunTrunkListSteps() == 1) {
-                CommandWork.counters[0] = GetPickedListCard();
+                CommandWork.values[0] = GetPickedListCard();
                 CommandWork.step++;
             }
             break;
@@ -85,16 +73,16 @@ s32 EventPickGiftCard(void) {
             }
             break;
         case 7:
-            RemoveCardFromTrunk(CommandWork.counters[0], 1);
+            RemoveCardFromTrunk(CommandWork.values[0], 1);
             CommandWork.step++;
             break;
         case 8:
             if ((REGION_JP || IS_JAPANESE_ROM()) && SAVE_JAPANESE_NAMES)
                 ReplaceStringInTemplate2(text, str_gave_card_as_present,
-                                         card_names_jp + card_name_offsets_jp[CommandWork.counters[0]]);
+                                         card_names_jp + card_name_offsets_jp[CommandWork.values[0]]);
             else
                 ReplaceStringInTemplate2(text, str_gave_card_as_present,
-                                         card_names + card_name_offsets_lookup[CommandWork.counters[0]]);
+                                         card_names + card_name_offsets_lookup[CommandWork.values[0]]);
             StartMessage(text, 12);
             CommandWork.step++;
             break;

@@ -79,7 +79,7 @@ F_080D9F60:
     movs	r4, #100
     sub	r3, r4, r5
     add	r0, r6, #0
-    bl	F_080D7978
+    bl	DrawPackArt
     ldr	r3, =UnkRam_0203B5B3
     ldrb	r3, [r3, #0]
     lsr	r0, r3, #3
@@ -120,7 +120,7 @@ F_080D9F60:
     lsr	r2, r2, #30
     sub	r4, r4, r5
     add	r3, r4, #0
-    bl	F_080D7978
+    bl	DrawPackArt
     ldr	r4, =UnkRam_0203B5B3
     ldrb	r4, [r4, #0]
     lsr	r1, r4, #3
@@ -167,7 +167,7 @@ F_080D9F60:
     mov	r6, r9
     sub	r3, r6, r5
     add	r0, r4, #0
-    bl	F_080D7978
+    bl	DrawPackArt
 .L_skip_5:
     ldr	r2, =sine_table
     ldr	r4, =ShopState
@@ -223,7 +223,7 @@ F_080D9F60:
     mov	r3, ip
     sub	r5, r3, r5
     add	r3, r5, #0
-    bl	F_080D7978
+    bl	DrawPackArt
 .L_skip_6:
     mov	r5, r8
     ldrb	r3, [r5, #0]
@@ -321,7 +321,7 @@ F_080D9F60:
     sub	r3, r4, r5
     add	r0, r1, #0
     add	r1, r6, #0
-    bl	F_080D7978
+    bl	DrawPackArt
     ldr	r3, =UnkRam_0203B5B3
     ldrb	r3, [r3, #0]
     lsr	r0, r3, #3
@@ -362,7 +362,7 @@ F_080D9F60:
     lsr	r2, r2, #30
     sub	r4, r4, r5
     add	r3, r4, #0
-    bl	F_080D7978
+    bl	DrawPackArt
     ldr	r0, =UnkRam_0203B5B3
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #3
@@ -409,7 +409,7 @@ F_080D9F60:
     mov	r6, r9
     sub	r3, r6, r5
     add	r0, r4, #0
-    bl	F_080D7978
+    bl	DrawPackArt
 .L_skip_10:
     ldr	r2, =sine_table
     ldr	r4, =ShopState
@@ -465,7 +465,7 @@ F_080D9F60:
     mov	r3, ip
     sub	r5, r3, r5
     add	r3, r5, #0
-    bl	F_080D7978
+    bl	DrawPackArt
 .L_skip_11:
     mov	r5, r8
     ldrb	r3, [r5, #0]

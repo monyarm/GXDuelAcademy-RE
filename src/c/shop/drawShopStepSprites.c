@@ -9,7 +9,7 @@ void DrawBasketInfo(void);
 void F_080D76A4(void);
 void DrawPackFigures(u16 pack);
 void DrawPackOffer(u16 pack);
-void F_080D7978(u32 x, u32 y, u16 index, u32);
+void DrawPackArt(u32 x, u32 y, u16 index, u32);
 void GetPackPercent(u16 pack);
 
 static inline void DrawRisingPack(void) {
@@ -18,7 +18,7 @@ static inline void DrawRisingPack(void) {
 
         if (y > 80) y = 80;
         DrawPackOffer(ShopState.pack);
-        F_080D7978(32, y, ShopState.pack_place, 100);
+        DrawPackArt(32, y, ShopState.pack_place, 100);
     }
 }
 
@@ -48,7 +48,7 @@ void DrawShopStepSprites(void) {
         case 9:
             GetPackPercent(ShopState.pack);
             DrawPackOffer(ShopState.pack);
-            F_080D7978(32, 48, ShopState.pack_place, 100);
+            DrawPackArt(32, 48, ShopState.pack_place, 100);
             break;
     }
 }

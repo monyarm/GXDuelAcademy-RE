@@ -70,7 +70,9 @@
 .equ SpecialWinScreen, 0x0202B4D0   @ Exodia, Destiny Board and Final Countdown displays; other screens have their text canvas here
 .equ PasswordTextBox, 0x0202B510   @ a TextBox
 .equ NameEntryTextBox, 0x0202B530   @ a TextBox
-.equ PdaTextBox, 0x0202B550   @ a TextBox
+.equ PdaTextBox, 0x0202B0F0   @ a TextBox
+.equ PdaPicker, 0x0202B120   @ an OptionPicker
+.equ PdaTextCanvas, 0x0202B550
 .equ NameEntryCanvas, 0x0202B560   @ the text canvas of the name entry screen
 .equ IslandMapCells, 0x0203B4C0   @ the island map's screen cells, unpacked (LoadIslandMap)
 .equ CardListTextBox, 0x0203B4F0   @ a TextBox

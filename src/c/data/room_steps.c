@@ -6,7 +6,7 @@ u16 RoomUiInit(void);
 u16 RoomScriptExecutor(void);
 u16 RoomUiUpdate(void);
 u16 FadeInRoom(void);
-u16 F_0809E5E8(void);
+u16 RunEventScript(void);
 u16 FadeOutRoom(void);
 u16 LeaveRoomForNextDay(void);
 u16 LoadRoomScreen(void);
@@ -62,8 +62,8 @@ const char *const month_names_unused[] = {
 
 /* RunRoom */
 const StepFunc room_steps[] = {
-    RoomUiInit, RoomScriptExecutor, RoomUiUpdate,        FadeInRoom,
-    F_0809E5E8, FadeOutRoom,        LeaveRoomForNextDay, NULL,
+    RoomUiInit,     RoomScriptExecutor, RoomUiUpdate,        FadeInRoom,
+    RunEventScript, FadeOutRoom,        LeaveRoomForNextDay, NULL,
 };
 
 /* RunRoomAtNight */

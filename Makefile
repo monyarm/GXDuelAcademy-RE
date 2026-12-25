@@ -752,7 +752,7 @@ $(STAMP_DIR)/format_pda_mails.stamp: $(STAMP_DIR)/format_text_pool.stamp
 # C enums of the event-script id spaces (rooms, periods, characters, packs, music, sounds):
 # tools/format_enums.py, from the registries gxda.events.enums() reads; each header is
 # rewritten only when it changes. card_ids.h (enum CardId) comes with the card tables.
-ENUM_HEADERS := $(addprefix $(GENERATED_ASM_DIR)/include/,rooms.h characters.h event_ids.h packs.h schedule.h flags.h counters.h duels.h audio_ids.h tokens.h card_frames.h) $(PACKS_INC)
+ENUM_HEADERS := $(addprefix $(GENERATED_ASM_DIR)/include/,rooms.h characters.h event_ids.h event_commands.h packs.h schedule.h flags.h counters.h duels.h audio_ids.h tokens.h card_frames.h) $(PACKS_INC)
 CARD_IDS_H := $(GENERATED_ASM_DIR)/include/card_ids.h
 # the tile sheets with their sizes (LOAD_SHEET, LOAD_TILES)
 SHEETS_H := $(GENERATED_ASM_DIR)/include/sheets.h
