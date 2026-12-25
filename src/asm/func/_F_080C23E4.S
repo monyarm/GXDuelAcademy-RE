@@ -159,7 +159,7 @@ F_080C23E4:
     lsl	r2, r2, #1
     bl	LoadDataInWordChuncks
     movs	r0, #0
-    bl	F_080C22B8
+    bl	DrawBioPattern
     ldr	r0, =OBJ_PLTT + 0x140
     ldr	r1, =ui_pda_mail_icon_pal
     movs	r2, #32

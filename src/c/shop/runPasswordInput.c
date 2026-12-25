@@ -4,12 +4,12 @@
 #include "structs/SysState.h"
 
 void ShowPasswordMessage(void);
-void F_080D5940(void);
-u16 F_080D5B88(void);
-void F_080D5C3C(void);
+void EnterPassword(void);
+u16 CheckPassword(void);
+void OfferPasswordCard(void);
 void PlaySfx(u32);
 
-s32 F_080D5DF8(void) {
+s32 RunPasswordInput(void) {
     switch (PASSWORD_SCREEN->step) {
         case 1:
             if (SysState.keys_pressed & KEY_A) {
@@ -19,11 +19,11 @@ s32 F_080D5DF8(void) {
                 break;
             }
         case 0:
-            F_080D5940();
+            EnterPassword();
             break;
         case 2:
             if (PASSWORD_SCREEN->frames++ > 128) {
-                if (F_080D5B88()) {
+                if (CheckPassword()) {
                     PlaySfx(SOUND_SUCCESS);
                     PASSWORD_SCREEN->step = 3;
                 } else {
@@ -34,7 +34,7 @@ s32 F_080D5DF8(void) {
             }
             break;
         case 3:
-            F_080D5C3C();
+            OfferPasswordCard();
             break;
         case 5:
             if (PASSWORD_SCREEN->frames > 128) {

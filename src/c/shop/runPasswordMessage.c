@@ -5,24 +5,6 @@
 #include "structs/SysState.h"
 #include "structs/TextBox.h"
 
-struct Work
-{
-    u8 unk_0[10];
-    u16 card;
-    u32 cost;
-    u8 message:4;
-    u8 unk_10_4:1;
-    u8 box_shown:1;
-    u8 picker_shown:1;
-    u8 unk_10_7:1;
-    u8 unk_11_0:4;
-    u8 unk_11_4:4;
-    u8 unk_12;
-    u8 unk_13_0:4;
-    u16 view_step:8 __attribute__((packed));
-};
-#define WORK ((struct Work *)&ScreenWork)
-
 s32 RunOptionPicker(void);
 s32 GetPickedOption(void);
 u16 RunTextBox(u32 close);
@@ -37,42 +19,42 @@ s32 RunPasswordMessage(void) {
     u16 step = SysState.text_box->step;
     u16 picked;
 
-    if (WORK->picker_shown) picked = RunOptionPicker();
+    if (PASSWORD_SCREEN->picker_shown) picked = RunOptionPicker();
     else picked = GetPickedOption();
     if (RunTextBox(picked != 0)) {
         HidePickerWindow();
-        WORK->picker_shown = 0;
-        WORK->box_shown = 0;
-        switch (WORK->unk_11_0) {
+        PASSWORD_SCREEN->picker_shown = 0;
+        PASSWORD_SCREEN->box_shown = 0;
+        switch (PASSWORD_SCREEN->box) {
             case 0:
                 if (picked == 1) return 1;
                 break;
-            case 1:
+            case PASSWORD_BOX_BUY:
                 if (picked == 3) {
-                    WORK->unk_10_4 = 1;
-                    WORK->view_step = 0;
+                    PASSWORD_SCREEN->showing_card = 1;
+                    PASSWORD_SCREEN->card_step = 0;
                     return 0;
                 }
                 if (picked == 1) {
-                    SaveData.cards[WORK->card - 1].unk_4_2 = 1;
-                    AddCopiesToTrunk(WORK->card, 1);
-                    SaveData.duel_points -= WORK->cost;
+                    SaveData.cards[PASSWORD_SCREEN->card - 1].password_used = 1;
+                    AddCopiesToTrunk(PASSWORD_SCREEN->card, 1);
+                    SaveData.duel_points -= PASSWORD_SCREEN->price;
                     UpdateHeadChecksum();
                 }
                 return 1;
-            case 2:
+            case PASSWORD_BOX_MESSAGE:
                 return 1;
         }
     }
-    if (WORK->unk_11_0 != 2 && step != SysState.text_box->step) {
+    if (PASSWORD_SCREEN->box != PASSWORD_BOX_MESSAGE && step != SysState.text_box->step) {
         switch (step) {
             case 1:
                 ShowPickerWindow();
-                WORK->picker_shown = 1;
+                PASSWORD_SCREEN->picker_shown = 1;
                 break;
             case 2:
                 HidePickerWindow();
-                WORK->picker_shown = 0;
+                PASSWORD_SCREEN->picker_shown = 0;
                 break;
         }
     }

@@ -90,7 +90,7 @@ _TIER_SLUGS = ['common', 'rare', 'super_rare', 'ultra_rare', 'secret_rare']
 
 
 def _write_pack_data(packs: list, out_path: str):
-    """Emit pack_data.c using labels + C inicializers.
+    """Emit pack_data.c using labels + C initializers.
 
     Every rarity section gets a label; directory/header pointer fields are
     stored as pointer words resolved by the linker."""

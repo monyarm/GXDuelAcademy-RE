@@ -10,7 +10,7 @@ s32 FadeIn(s32 speed);
 void RoomCleanupForMenu(u32);
 u16 F_080A88AC(void);
 s32 F_080A8810(void);
-void F_080A8820(u8 *name);
+void SetEnteredName(u8 *name);
 u16 FadeInNameEntry(void);
 u16 F_080A9458(void);
 u16 FadeOutNameEntry(void);
@@ -43,7 +43,7 @@ s32 EventNameEntry(const u16 *args) {
         case 1:
             if (F_080A88AC() != 1) break;
             F_080A8810();
-            F_080A8820((u8 *)SaveData.player.name);
+            SetEnteredName((u8 *)SaveData.player.name);
             RoomState.step++;
             break;
         case 2:

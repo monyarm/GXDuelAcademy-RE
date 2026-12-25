@@ -3,7 +3,7 @@
 #include "structs/SaveData.h"
 #include "structs/SysState.h"
 #include "structs/TimedDuelScreen.h"
-void F_080C89AC(u16 x);
+void SetTimedDuelRowOffset(u16 x);
 void DrawTimedDuelTierBar(s32 x, s32 y, s32 tier);
 void DrawTimedDuelTierTitle(s32 y, s32 tier);
 void DrawTimedDuelTiers(u16 state);
@@ -48,7 +48,7 @@ void ChooseTimedDuel(void) {
     } else if (SysState.keys_pressed & KEY_B) {
         TIMED_DUEL_SELECT->list_step = 2;
         TIMED_DUEL_SELECT->slide = 60;
-        F_080C89AC(0);
+        SetTimedDuelRowOffset(0);
         PlaySfx(SOUND_CANCEL);
     }
     DrawTimedDuels(1);

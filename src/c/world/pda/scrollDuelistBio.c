@@ -9,7 +9,7 @@ void DrawRecordRowPattern(u32);
 void UpdateLayers(void);
 void ScrollMailTextDown(void);
 void SetPdaRowWindow(u32, u32);
-void F_080C22B8(u16);
+void DrawBioPattern(u16);
 
 /* twice as fast while A is held; 1 at its end or when R is pressed */
 u32 ScrollDuelistBio(void) {
@@ -37,6 +37,6 @@ u32 ScrollDuelistBio(void) {
     DrawRecordRowPattern(row);
     UpdateLayers();
     frame = SysState.vblank_count & 255;
-    if (!((u8)SysState.vblank_count & 7)) F_080C22B8(frame >> 3);
+    if (!((u8)SysState.vblank_count & 7)) DrawBioPattern(frame >> 3);
     return 0;
 }

@@ -1,12 +1,6 @@
 #include "global.h"
-#include "structs/TextState.h"
+#include "structs/PasswordCost.h"
 #include "game/card.h"
-extern const struct
-{
-    u16 unk_0;
-    u16 id;
-    u32 cost;
-} password_costs[];
 
 /* -1 if the card has none */
 s32 FindPasswordCost(u16 card) {

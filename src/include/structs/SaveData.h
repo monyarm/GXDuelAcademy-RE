@@ -71,7 +71,7 @@ struct SaveCard
     u8 unk_2[2];
     u16 unk_4_0:1;
     u8 obtained:1;
-    u16 unk_4_2:1;
+    u16 password_used:1; /* bought at the password machine */
     u16 count:8;
     u16 unk_4_11:5;
     u8 unk_6[2];

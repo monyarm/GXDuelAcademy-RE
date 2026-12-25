@@ -103,7 +103,7 @@ F_080D9D68:
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #31
     lsr	r0, r0, #31
-    bl	F_080D7104
+    bl	LoadShopkeeper
     ldr	r5, =VRAM + 0x1000
     movs	r0, #186
     movs	r1, #128

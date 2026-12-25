@@ -7,18 +7,18 @@ u16 FadeOutPasswordScreen(void);
 u16 ClosePasswordScreen(void);
 
 s32 F_080D61D4(void) {
-    switch (ScreenWork.unk_10_12) {
+    switch (PASSWORD_SCREEN->screen_step) {
         case 0:
-            if (InitPasswordScreen()) ScreenWork.unk_10_12 = 1;
+            if (InitPasswordScreen()) PASSWORD_SCREEN->screen_step = 1;
             break;
         case 1:
-            if (FadeInPasswordScreen()) ScreenWork.unk_10_12 = 2;
+            if (FadeInPasswordScreen()) PASSWORD_SCREEN->screen_step = 2;
             break;
         case 2:
-            if (RunPasswordScreen()) ScreenWork.unk_10_12 = 3;
+            if (RunPasswordScreen()) PASSWORD_SCREEN->screen_step = 3;
             break;
         case 3:
-            if (FadeOutPasswordScreen()) ScreenWork.unk_10_12 = 4;
+            if (FadeOutPasswordScreen()) PASSWORD_SCREEN->screen_step = 4;
             break;
         case 4:
             if (ClosePasswordScreen()) return 1;

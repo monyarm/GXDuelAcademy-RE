@@ -12,7 +12,7 @@ void DrawPasswordArrow(void);
 void DrawPasswordError(void);
 
 void DrawPasswordScreen(void) {
-    if (PASSWORD_SCREEN->unk_10_7) DrawPrice(SaveData.duel_points);
+    if (PASSWORD_SCREEN->points_shown) DrawPrice(SaveData.duel_points);
     switch (PASSWORD_SCREEN->step) {
         case 0:
             DrawPasswordInput();

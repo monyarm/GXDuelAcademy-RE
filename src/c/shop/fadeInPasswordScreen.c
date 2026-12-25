@@ -13,7 +13,7 @@ s32 FadeInPasswordScreen(void) {
     if (FadeIn(SAVE_ANIMATION_SPEED + 1)) {
         REG_BLDCNT = BLDCNT_STD | BLDCNT_TOP(BLDCNT_BG3) | BLDCNT_BOT(BLDCNT_ALL | BLDCNT_BACKDROP);
         REG_BLDALPHA = BLDALPHA_BUILD(8, 8);
-        PASSWORD_SCREEN->unk_10_7 = 1;
+        PASSWORD_SCREEN->points_shown = 1;
         REG_DISPCNT |= DISPCNT_BG3;
         return 1;
     }

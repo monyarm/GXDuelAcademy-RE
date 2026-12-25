@@ -24,15 +24,8 @@ struct ShopState
     u8 text_box_moving:1;
     u8 points_shown:1;
     u8 unk_77_6:2;
-    u8 unk_78;
-    u8 unk_79;
-    u8 unk_7A[0x32];
-    u8 unk_AC;
-    u8 unk_AD[0x17];
-    u8 unk_C4_0:1;
-    u8 unk_C4_1:7;
-    u8 unk_C5[0x13];
-    u8 sadie:1; /* on Saturdays Sadie is behind the counter, not Dorothy */
+    u8 face_banks[48][2]; /* the palette bank of each cell of the keeper's face */
+    u8 sadie:1;           /* on Saturdays Sadie is behind the counter, not Dorothy */
     u8 expression:4;
     u8 blinking:1;
     u8 speaking:1;

@@ -14,7 +14,7 @@ u32 RunMessage(void);
 s32 FadeOut(s32 speed);
 s32 FadeIn(s32 speed);
 void RoomCleanupForMenu(u32);
-void F_080D9098(u32, u32, u32 pack, u32);
+void AddPacksToBasket(u32, u32, u32 pack, u32);
 u16 OpenBasketPacks(void);
 u16 RunPackOpening(void);
 void ClearRoomNpcs(void);
@@ -47,7 +47,7 @@ s32 EventGivePack(const u16 *args) {
             if (FadeOut(SAVE_ANIMATION_SPEED + 1) != 1) break;
             RoomCleanupForMenu(0);
             RoomState.step++;
-            F_080D9098(1, 1, pack, 1);
+            AddPacksToBasket(1, 1, pack, 1);
             break;
         case 2:
             if (OpenBasketPacks() != 1) break;

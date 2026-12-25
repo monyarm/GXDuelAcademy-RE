@@ -16,7 +16,7 @@ void F_080D51D8(void);
 void AnimateChosenCard(void);
 void DrawListScrollBar(void);
 void DrawPackListCursorBar(u32 row);
-void F_080D53B8(void);
+void DrawPackListArrows(void);
 
 void DrawPackOpeningList(void) {
     s32 arrows = 0, cursor = 0;
@@ -48,5 +48,5 @@ void DrawPackOpeningList(void) {
     AnimateChosenCard();
     DrawListScrollBar();
     if (cursor) DrawPackListCursorBar(CardListScreen.scroll[CardListData.active_list].cursor);
-    if (arrows) F_080D53B8();
+    if (arrows) DrawPackListArrows();
 }

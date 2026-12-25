@@ -106,25 +106,45 @@ struct TitleScreen
 ASSERT_SIZE(TitleScreen, 0x58);
 #define TITLE_SCREEN ((struct TitleScreen *)&ScreenWork)
 
+/* RunPasswordMessage's box: what follows when it is closed */
+enum PasswordBox
+{
+    PASSWORD_BOX_BUY = 1, /* yes, no or the card's details */
+    PASSWORD_BOX_MESSAGE = 2,
+};
+
+/* the texts of password_messages */
+enum PasswordMessage
+{
+    PASSWORD_UNKNOWN = 1,
+    PASSWORD_BLOCKED = 2,
+    PASSWORD_USED = 3,
+    PASSWORD_OPTIONS = 4, /* yes, no, details */
+};
+
 /* that of the password machine */
 struct PasswordScreen
 {
     u8 digits[8];
     u8 cursor:4;
     u8 last:4; /* the last one entered or chosen so far */
-    u8 unk_9[7];
-    u8 unk_10_0:4;
-    u8 unk_10_4:1;
-    u8 unk_10_5:1;
-    u8 unk_10_6:1;
-    u8 unk_10_7:1;
-    u8 unk_11;
-    u16 unk_12_0:4;
-    u16 step:8;
-    u16 unk_12_12:4;
-    u8 unk_14[2];
+    u8 unk_9;
+    u16 card;
+    u32 price;
+    u8 message:4;
+    u8 showing_card:1;
+    u8 box_shown:1;
+    u8 picker_shown:1;
+    u8 points_shown:1;
+    u8 box:4;
+    u32 screen_step:8 __attribute__((packed));
+    u16 step:8 __attribute__((packed));
+    u16 card_step:8 __attribute__((packed)); /* of ShowPasswordCard */
+    u8 unk_14_4:4;
+    u8 unk_15;
     u16 frames;
 };
+ASSERT_SIZE(PasswordScreen, 24);
 #define PASSWORD_SCREEN ((struct PasswordScreen *)&ScreenWork)
 
 enum ActivationSettingStep

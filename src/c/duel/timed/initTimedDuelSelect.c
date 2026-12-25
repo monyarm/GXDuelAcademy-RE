@@ -7,7 +7,7 @@ void OpenTimedDuelsInReach(void);
 void CountTimedDuelsWon(void);
 void LoadTimedDuelSelect(void);
 void DrawTimedDuelTierMaps(void);
-void F_080C89AC(u16);
+void SetTimedDuelRowOffset(u16);
 
 s32 InitTimedDuelSelect(void) {
     FastClearMemory(TIMED_DUEL_SELECT, sizeof(struct TimedDuelSelect));
@@ -15,7 +15,7 @@ s32 InitTimedDuelSelect(void) {
     CountTimedDuelsWon();
     LoadTimedDuelSelect();
     DrawTimedDuelTierMaps();
-    F_080C89AC(0x110);
+    SetTimedDuelRowOffset(0x110);
     TIMED_DUEL_SELECT->chosen_tier = 5;
     SysState.unk_224_23 = 1;
     return 1;

@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/SysState.h"
 #include "structs/TimedDuelScreen.h"
-void F_080C89AC(u16 x);
+void SetTimedDuelRowOffset(u16 x);
 void DrawTimedDuelTierBar(s32 x, s32 y, s32 tier);
 void DrawTimedDuelTierTitle(s32 y, s32 tier);
 void DrawTimedDuelTiers(u16 state);
@@ -30,7 +30,7 @@ void CloseTimedDuelTier(void) {
             u16 distance = y - 12;
 
             if (++TIMED_DUEL_SELECT->slide > distance >> 3) {
-                F_080C89AC(272);
+                SetTimedDuelRowOffset(272);
                 DrawTimedDuelTierMaps();
                 TIMED_DUEL_SELECT->slide = 0;
                 TIMED_DUEL_SELECT->list_substep++;

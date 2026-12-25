@@ -5,7 +5,7 @@
 
 s32 F_080A88AC(void);
 s32 F_080A8810(void);
-void F_080A8820(u8 *name);
+void SetEnteredName(u8 *name);
 s32 FadeInNameEntry(void);
 s32 F_080A9458(void);
 s32 FadeOutNameEntry(void);
@@ -26,7 +26,7 @@ s32 RunDeckNaming(void) {
             REG_IME = 1;
             F_080A88AC();
             F_080A8810();
-            F_080A8820((u8 *)SaveData.decks[CardListScreen.deck].name);
+            SetEnteredName((u8 *)SaveData.decks[CardListScreen.deck].name);
             CardListScreen.box_step = 1;
             break;
         case 1:

@@ -264,6 +264,36 @@ A near miss is more often a wrong header or a different spelling of the same acc
 
 Steps 2 to 4 are mechanical, so try them all by script (every occurrence alone and all together, three best kept, a few rounds) before the permuter; that solved in minutes what the permuter had not.
 
+## 6f. Shapes Found While Matching by Hand (old_agbcc)
+
+**Values and types**
+- A local's width can fix a register swap by itself (`u16 flags = ...` instead of `u32`). Declaration order fixes the order in which initializers are scheduled.
+- `u8 target; u8 slot = target >> 8` keeps a zero slot in a register; the original really has it.
+- `u16 location = target;` as a second copy after `if (target == LOCATION_NONE) return 0;` explains a repeated `lsl #16; lsr #16`.
+- `s32 Random(void)` in the prototype gives `__modsi3`, `u32` gives `__umodsi3`. A `u32` return type in a local prototype drops the narrowing after the call.
+- `x > N - 1u` and `x >= N` differ, as do `(x + 16) / 16` and `x >> 4` on a `u16`.
+- `movs #2; negs; ands` is a bitfield being cleared, not a mask in the source.
+
+**Accessors and macros**
+- A loop that never matches often reads its array through an accessor: `static inline u32 GetHandCard(player, i)`. The same goes for places: `static inline u16 *Cell(u32 x, u16 y)` for a cell of a screen map; the parameter's width decides where the shifts go.
+- `do { ... } while (0)` around a test or a statement changes the block layout: the original was a macro. The permuter finds this as an odd rewrite; put the macro back instead of keeping the rewrite.
+- `OtherPlayer()` as a `u16` inline gives `eor`.
+
+**Loops**
+- `for (i = 0; i < N; i++) array[i] = x;` is reversed into a count down to 0 by the compiler. Writing the count down in the source gives other code.
+- A value built in two statements (`left = i * 32 - out; left += 568;`) stops strength reduction.
+
+**Branches and returns**
+- `switch` with one case instead of `if (x == CARD)` in a search through a pile.
+- `if (!X) return 0;` as its own guard and `&&` put the return block in different places.
+- `if (bad) error = 1; else { ...; return 1; ... } return 0;`, with one shared `return 0` at the end, explains an inline `movs r0, #1; b` in the middle of the function.
+- Identical tails (`...; return;` in each branch) are merged by the compiler; for a `switch` the special cases come first and `default` last.
+- A range test compiled to two comparisons is `switch (x) { case 2: case 3: case 4: }`.
+
+**Leftovers**
+- Unreachable code behind a function that no source produces: a top-level `asm(".byte ...")` in the order the bytes have in the ROM, with `.word symbol` where there is a relocation.
+- A local struct over a RAM block is often only a codegen shape. Check whether the shared header can take the same field types before keeping it, and look at the assembly that uses its `_MASK`/`_SHIFT` names.
+
 ## 7. Function Pointer Calls
 
 agbcc emits `bl _call_via_rN` stubs for pointer dereferences. The original object has these pre-named; name them before asmlift to avoid relocation mismatches.
