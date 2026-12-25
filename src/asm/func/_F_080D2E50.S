@@ -293,7 +293,7 @@ F_080D2E50:
     orr	r0, r3
     str	r0, [r1, #0]
 .L_skip_12:
-    bl	F_080D50C4
+    bl	ShowOpenedCardAtCursor
     mov	r0, r8
     bl	SetCardMotion
     ldr	r0, =PackOpening

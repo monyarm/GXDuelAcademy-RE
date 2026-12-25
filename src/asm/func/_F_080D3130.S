@@ -489,7 +489,7 @@ F_080D3130:
     mov	r0, sl
     cmp	r0, #0
     beq	.L_skip_18
-    bl	F_080D50C4
+    bl	ShowOpenedCardAtCursor
     movs	r0, #0
     bl	PlaySfx
 .L_skip_18:

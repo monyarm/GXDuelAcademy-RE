@@ -454,7 +454,7 @@ RunAction:
     bl	ActionShuffleDeck
     b	.L_skip_2
 .L_case_55:
-    bl	F_0801E838
+    bl	ActionHighlightZone
 .L_case_56:
     bl	F_0801BDB4
     movs	r4, #1

@@ -215,7 +215,7 @@ StateMachineDuelPhases:
     .hword 0xF00F
     .hword 0xFC5E, 0xA802   @ mrrc2	8, 0, sl, lr, cr2
 .endif
-    bl	F_08071A68
+    bl	ChooseAttack
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     bl	RestoreDuelistsForAi
@@ -534,7 +534,7 @@ StateMachineDuelPhases:
     bl	SaveDuelistsForAi
     add	r4, sp, #272
     add	r0, r4, #0
-    bl	F_08071A68
+    bl	ChooseAttack
     ldr	r1, =PromptState
     ldr	r2, =PromptState_answer
     add	r5, r1, r2

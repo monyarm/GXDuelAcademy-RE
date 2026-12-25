@@ -18,6 +18,9 @@ struct TokenRecord
 };
 ASSERT_SIZE(TokenRecord, 0x10);
 
+/* race, taken out of the halfword it shares with attribute, as the text of a token's description reads it */
+#define TOKEN_RACE(record) (*(const u16 *)&(record)->attribute >> 8)
+
 extern const struct TokenRecord token_records[];
 extern const struct TokenRecord token_records_jp[];
 

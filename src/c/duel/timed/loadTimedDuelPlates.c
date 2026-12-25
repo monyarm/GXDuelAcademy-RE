@@ -5,7 +5,7 @@ extern const u8 *const puzzle_plate_palettes[];
 extern const u8 *const puzzle_plate_tiles[];
 void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
 void FastClearMemory(void *dst, s32 size);
-void F_080C978C(u16, u16);
+void DrawTimedDuelNumber(u16, u16);
 
 /* loads the plate of a puzzle: six blocks of 2 x 7 tiles, each row with an empty tile after it */
 void LoadTimedDuelPlates(u16 plate) {
@@ -32,5 +32,5 @@ void LoadTimedDuelPlates(u16 plate) {
             dst += 32 * 32;
         }
     }
-    for (i = 0; i < 20; i++) F_080C978C(plate * 20 + i, i);
+    for (i = 0; i < 20; i++) DrawTimedDuelNumber(plate * 20 + i, i);
 }

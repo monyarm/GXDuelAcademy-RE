@@ -264,7 +264,7 @@ A near miss is more often a wrong header or a different spelling of the same acc
 
 Steps 2 to 4 are mechanical, so try them all by script (every occurrence alone and all together, three best kept, a few rounds) before the permuter; that solved in minutes what the permuter had not.
 
-## 6f. Shapes Found While Matching by Hand (old_agbcc)
+## 6h. Shapes Found While Matching by Hand (old_agbcc)
 
 **Values and types**
 - A local's width can fix a register swap by itself (`u16 flags = ...` instead of `u32`). Declaration order fixes the order in which initializers are scheduled.

@@ -5,7 +5,8 @@
    card.json `effect`); hooks are NULL or -1 where the card has none */
 struct CardEffect
 {
-    u32 card;
+    u16 card;
+    u8 unk_2[2];
     void *handler;
     u32 flags;
     void *can_target;

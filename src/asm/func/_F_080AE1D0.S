@@ -81,7 +81,7 @@ F_080AE1D0:
     sub	r4, r5, r0
     add	r0, r4, #0
     mov	r1, r9
-    bl	F_080AE130
+    bl	GetAngle
     lsl	r0, r0, #16
     lsr	r6, r0, #16
     ldr	r1, [r7, #16]

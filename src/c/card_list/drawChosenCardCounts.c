@@ -6,7 +6,7 @@
 u16 GetCardListCard(u16 list, u16 index);
 u16 GetCardLocationInList(u32 list, u32 card);
 void DrawHeaderMarks(u32 full, u32 more);
-void F_080888C0(u32 entry);
+void DrawEntryCounters(u32 entry);
 void FastClearMemory(void *dst, u32 size);
 void WriteNumberToMap(u16 *map, u32 number, u32 digits, u32 show_zeros);
 void CopyCardListMaps(void);
@@ -54,7 +54,7 @@ void DrawChosenCardCounts(u16 list, u16 index) {
             if (count > 99) count = 99;
             break;
         case LIST_SCREEN_DUEL:
-            F_080888C0(index);
+            DrawEntryCounters(index);
             return;
         default:
             return;

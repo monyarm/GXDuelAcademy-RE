@@ -81,7 +81,7 @@ SimulateAiAttacks:
     mov	sl, r1
 .L_loop_2:
     add	r0, r4, #0
-    bl	F_08071A68
+    bl	ChooseAttack
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_3

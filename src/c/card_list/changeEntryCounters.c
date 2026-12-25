@@ -10,7 +10,7 @@
 extern const char dummy_text[];
 void DebugPrintf(const char *format, ...);
 void JustReturnsToo(void);
-void F_080888C0(u32 index);
+void DrawEntryCounters(u32 index);
 void DrawChoicesLeft(void);
 
 /* puts a Spell Counter more or fewer on the card of an entry, of those there are to share out; 1 when it could */
@@ -53,7 +53,7 @@ s32 ChangeEntryCounters(u16 index, u16 more) {
     CardListParams.counters[index] += step;
     if (step >= 0) CardListParams.chosen_count++;
     else CardListParams.chosen_count--;
-    F_080888C0(index);
+    DrawEntryCounters(index);
     DrawChoicesLeft();
     PlaySfx(SOUND_CURSOR);
     return 1;

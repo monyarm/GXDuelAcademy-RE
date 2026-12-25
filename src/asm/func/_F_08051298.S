@@ -209,7 +209,7 @@ F_08051298:
     .ltorg
 .L_skip_17:
     add	r0, r5, #0
-    bl	F_080511D4
+    bl	WantsToPayUpkeep
     ldr	r1, =PromptState
     ldr	r2, =PromptState_answer
     add	r1, r1, r2
