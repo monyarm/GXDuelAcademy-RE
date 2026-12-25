@@ -4,6 +4,7 @@
 /* the marks over cards of the duel field that bob up and down, one pixel every 4 frames */
 
 #include "game/duel.h"
+#include "game/duel_tiles.h"
 #include "game/gfx.h"
 #include "structs/DuelField.h"
 #include "structs/DuelFieldState.h"
@@ -31,9 +32,8 @@
         DrawCardLinkMarks##layout();                          \
     }
 
-#define ATTACKER_MARK_TILE 0x8C
-#define MARK_HEIGHT        12 /* above the card */
-#define MARK_BOUNCE_STEP   (SysState.frame_count >> 2 & 3)
+#define MARK_HEIGHT      12 /* above the card */
+#define MARK_BOUNCE_STEP (SysState.frame_count >> 2 & 3)
 /* the field place of the turn player's monster `index` */
 #define ATTACKER_PLACE(index) \
     ((u8)PLAYER_ZONE(DUEL_FIELD->select.turn_player & 1, ZONE_MONSTER) | (u8)(index) << 8)
@@ -46,7 +46,7 @@ void CopyTilesToObjColumns(void *dst, const void *tiles, u16 width, u16 height, 
 /* loads the turn player's mark from `sheet`, 16 tiles wide, whose marks start in `row` */
 #define LOAD_ATTACKER_MARK(sheet, row, height)                                                              \
     if (!(DuelFieldState.flags & FIELD_ATTACKER_MARK_LOADED)) {                                             \
-        CopyTilesToObjColumns(OBJ_TILE_ADDRESS(ATTACKER_MARK_TILE),                                         \
+        CopyTilesToObjColumns(OBJ_TILE_ADDRESS(DUEL_TILE_ATTACKER_MARK),                                    \
                               (sheet) + (DUEL_FIELD->select.turn_player * (height) + (row)) * (16 * 32), 2, \
                               (height), 16);                                                                \
         DuelFieldState.flags |= FIELD_ATTACKER_MARK_LOADED;                                                 \

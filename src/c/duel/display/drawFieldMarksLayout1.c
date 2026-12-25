@@ -4,6 +4,7 @@
 #include "structs/DuelFieldState.h"
 #include "structs/DuelState.h"
 #include "game/gfx.h"
+#include "game/pointing_hand.h"
 
 u32 GetFieldCursorPosition(u16 cursor);
 void DrawCursorCardCounter(void);
@@ -26,7 +27,7 @@ void DrawFieldMarksLayout1(void) {
             x += 2;
             y += 4;
         }
-        AddOamEntry(POSITION(x, y - 4), OBJ_32x32, OBJ_TILE(14, priority, 0));
+        AddOamEntry(POSITION(x, y - 4), OBJ_32x32, OBJ_TILE(POINTER_TILE, priority, 0));
     } else {
         DuelFieldState.flags &= ~FIELD_CURSOR_SHOWN;
     }

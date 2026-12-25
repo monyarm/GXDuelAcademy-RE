@@ -61,10 +61,10 @@ void OpenActivationSettings(u16 card, u32 settings, u16 in_duel) {
     if (in_duel) {
         LOAD_PALETTES(&OBJ_PLTT, ui_duel_number_glyphs_pal_token, 2);
         LOAD_PALETTES(OBJ_PALETTE(2), ui_duel_number_glyphs_pal_token + 128, 1);
-        LOAD_SHEET(OBJ_TILE_ADDRESS(908), ui_duel_small_digits);
-        CopyTilesToObjColumns(OBJ_TILE_ADDRESS(846), ui_duel_timer, 4, 2, 4);
-        CopyTilesToObjColumns(OBJ_TILE_ADDRESS(850), ui_duel_timer + 256, 2, 2, 4);
-        map = (u16 *)OBJ_TILE_ADDRESS(845);
+        LOAD_SHEET(OBJ_TILE_ADDRESS(SETTING_TILE_TIME_DIGITS), ui_duel_small_digits);
+        CopyTilesToObjColumns(OBJ_TILE_ADDRESS(SETTING_TILE_TIME + 2), ui_duel_timer, 4, 2, 4);
+        CopyTilesToObjColumns(OBJ_TILE_ADDRESS(SETTING_TILE_TIME + 6), ui_duel_timer + 256, 2, 2, 4);
+        map = (u16 *)OBJ_TILE_ADDRESS(SETTING_TILE_TIME + 1);
         src = (const u16 *)(ui_duel_timer + 320);
         for (y = 0; y < 2; y++) {
             for (x = 0; x < 8; x++) {
@@ -74,7 +74,7 @@ void OpenActivationSettings(u16 card, u32 settings, u16 in_duel) {
                 src += 2;
             }
             src = (const u16 *)(ui_duel_timer + 448);
-            map = (u16 *)OBJ_TILE_ADDRESS(877);
+            map = (u16 *)OBJ_TILE_ADDRESS(SETTING_TILE_TIME + 32 + 1);
         }
     }
     LOAD_PALETTES(&PLTT, ui_system_debug_font_pal, 1);
@@ -91,14 +91,14 @@ void OpenActivationSettings(u16 card, u32 settings, u16 in_duel) {
     *map = 0x7BDE;
     LoadDataInWordChuncks(OBJ_PALETTE(14), ATTRIBUTE_ICON_PALETTE(STATS), 32);
     LOAD_TILES(BG_MAP_CELL(8, 0, 1), bg_menu_a);
-    LoadTiles2D(OBJ_TILE_ADDRESS(840), ATTRIBUTE_ICON(STATS), 2, 2);
-    LOAD_SHEET(OBJ_TILE_ADDRESS(512), ui_duel_checkbox);
+    LoadTiles2D(OBJ_TILE_ADDRESS(SETTING_TILE_ATTRIBUTE), ATTRIBUTE_ICON(STATS), 2, 2);
+    LOAD_SHEET(OBJ_TILE_ADDRESS(SETTING_TILE_CHECK_MARK), ui_duel_checkbox);
     if (CARD_STATS_SUBTYPE(STATS)) {
         LOAD_PALETTES(OBJ_PALETTE(15), icon_spell_trap_pal, 1);
-        LoadTiles2D(OBJ_TILE_ADDRESS(842), SPELL_TRAP_ICON(STATS), 2, 2);
+        LoadTiles2D(OBJ_TILE_ADDRESS(SETTING_TILE_SUBTYPE), SPELL_TRAP_ICON(STATS), 2, 2);
     } else {
-        FastClearMemory(OBJ_TILE_ADDRESS(842), 64);
-        FastClearMemory(OBJ_TILE_ADDRESS(874), 64);
+        FastClearMemory(OBJ_TILE_ADDRESS(SETTING_TILE_SUBTYPE), 64);
+        FastClearMemory(OBJ_TILE_ADDRESS(SETTING_TILE_SUBTYPE + 32), 64);
     }
     InitTextCanvas(12, 2);
     TextState.ascii = USES_ASCII_FONT();
@@ -106,7 +106,7 @@ void OpenActivationSettings(u16 card, u32 settings, u16 in_duel) {
     SELECT_FONT_GLYPHS();
     DrawText(2, 4, 0x2008, str_activation_setting);
     DrawText(2, 4, 7, str_activation_setting);
-    CopyTextToObj(OBJ_TILE_ADDRESS(640), 0);
+    CopyTextToObj(OBJ_TILE_ADDRESS(SETTING_TILE_TITLE), 0);
     LoadActivationSettingCard(in_duel);
     DRAW_SCREEN_MAP((u16 *)BG_MAP(2), bg_menu_a_map_0, 20, +1)
     DRAW_SCREEN_MAP((u16 *)BG_MAP(3), bg_menu_a_map_1, 32, +1)

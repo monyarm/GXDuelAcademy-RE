@@ -27,6 +27,7 @@ void DrawAttackerMarksLayout2(void) {
         }
         bounce = MARK_BOUNCE_STEP;
         if (bounce == 3) bounce = 1;
-        AddOamEntry(POSITION(x - 7, y - MARK_HEIGHT + bounce), OBJ_16x32, OBJ_TILE(ATTACKER_MARK_TILE, 1, 0));
+        AddOamEntry(POSITION(x - 7, y - MARK_HEIGHT + bounce), OBJ_16x32,
+                    OBJ_TILE(DUEL_TILE_ATTACKER_MARK, 1, 0));
     }
 }

@@ -1,8 +1,6 @@
 #include "global.h"
 #include "game/field_marks.h"
 
-#define ARROW_TILE 0xC8
-
 u32 GetFieldCursorPosition(u16 cursor);
 
 void DrawPlacesToChooseLayout1(void) {
@@ -16,6 +14,6 @@ void DrawPlacesToChooseLayout1(void) {
 
         x -= 4;
         rise -= MARK_HEIGHT;
-        AddOamEntry(POSITION(x, y + rise), OBJ_16x16, ARROW_TILE);
+        AddOamEntry(POSITION(x, y + rise), OBJ_16x16, DUEL_TILE_PLACE_ARROW);
     }
 }

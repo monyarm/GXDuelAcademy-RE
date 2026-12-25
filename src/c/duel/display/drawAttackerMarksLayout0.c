@@ -20,7 +20,7 @@ void DrawAttackerMarksLayout0(void) {
 
             if (bounce == 3) bounce = 1;
             rise = bounce - MARK_HEIGHT;
-            AddOamEntry(POSITION(x, y + rise), OBJ_16x16, ATTACKER_MARK_TILE);
+            AddOamEntry(POSITION(x, y + rise), OBJ_16x16, DUEL_TILE_ATTACKER_MARK);
         }
     }
 }

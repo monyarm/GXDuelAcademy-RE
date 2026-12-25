@@ -3,7 +3,7 @@
 #include "game/field_marks.h"
 
 /* the arrow for a place of the opponent is smaller */
-#define ARROW_TILE(player) (264 - (player) * 64)
+#define ARROW_TILE(player) (DUEL_TILE_PLACE_ARROW + 64 - (player) * 64)
 
 u32 GetPlacePoint(u32 cursor);
 

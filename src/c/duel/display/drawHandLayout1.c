@@ -30,14 +30,14 @@ void DrawHandLayout1(u8 player) {
 
         if (player == 0) {
             y = IS_CURSOR_ON_HAND_CARD(i) ? HAND_Y_1 - 4 : HAND_Y_1;
-            AddOamEntry(POSITION(x, y - 4), OBJ_16x32, HAND_CARD_TILE(58, frame));
+            AddOamEntry(POSITION(x, y - 4), OBJ_16x32, HAND_CARD_TILE(HAND_CARD_TILES_1, frame));
             x += step;
         } else {
             if (!revealed)
-                AddFlippedOamEntry(POSITION(x, y - 12), OBJ_16x32, HAND_CARD_TILE(56, frame),
+                AddFlippedOamEntry(POSITION(x, y - 12), OBJ_16x32, HAND_CARD_TILE(HAND_BACK_TILES_1, frame),
                                    OBJ_ATTR1_VFLIP);
             else
-                AddFlippedOamEntry(POSITION(x, y - 12), OBJ_16x32, HAND_CARD_TILE(58, frame),
+                AddFlippedOamEntry(POSITION(x, y - 12), OBJ_16x32, HAND_CARD_TILE(HAND_CARD_TILES_1, frame),
                                    OBJ_ATTR1_VFLIP);
             x -= step;
         }

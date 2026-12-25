@@ -27,7 +27,7 @@ void LoadActivationSettingCard(u16 in_duel) {
     s32 x, y;
     u8 frame;
 
-    DrawNumberOnObj(904, SCREEN->card, 4);
+    DrawNumberOnObj(SETTING_TILE_CARD_NUMBER, SCREEN->card, 4);
     REG_BG1HOFS = 208;
     TextState.large = 1;
     FastClearMemory(BG_TILE_ADDRESS(3, 0), 32);
@@ -75,10 +75,10 @@ void LoadActivationSettingCard(u16 in_duel) {
             break;
     }
     LoadDataInWordChuncks(OBJ_PALETTE(11), ui_card_info_frame_small_pal_normal[frame], 32);
-    LOAD_SHEET(OBJ_TILE_ADDRESS(704), ui_card_info_frame_small);
+    LOAD_SHEET(OBJ_TILE_ADDRESS(SETTING_TILE_CARD_FRAME), ui_card_info_frame_small);
     LoadDataInWordChuncks(OBJ_PALETTE(12), card_thumb_palettes[SCREEN->card], 64);
     pixels = card_thumb_bitmaps[SCREEN->card];
-    map = (u16 *)OBJ_TILE_ADDRESS(712);
+    map = (u16 *)OBJ_TILE_ADDRESS(SETTING_TILE_CARD_PICTURE);
     for (y = 0; y < 4; y++) {
         for (x = 0; x < 128; x++) map[x] = *pixels++ + 0xC0C0; /* two pixels, in the colors from 192 on */
         map += 512;

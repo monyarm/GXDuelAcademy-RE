@@ -33,4 +33,14 @@ enum HandPlaces
     OPPONENT_HAND_WIDTH_2 = 128,
 };
 
+/* the OBJ tiles of the cards in the hands, by layout: a face-up card, the back of a card, and the opponent's face-up
+   one where it is smaller */
+#define HAND_CARD_TILES_0          57
+#define HAND_BACK_TILES_0          52
+#define OPPONENT_HAND_CARD_TILES_0 116
+#define HAND_CARD_TILES_1          58
+#define HAND_BACK_TILES_1          56
+#define HAND_CARD_TILES_2          56
+#define HAND_BACK_TILES_2          52
+
 #endif

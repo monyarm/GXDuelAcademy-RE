@@ -13,7 +13,10 @@ enum DuelObjTile
     DUEL_TILE_ATTRIBUTE_ICON = 0x4C,
     DUEL_TILE_PHASE_LIT = 0x5E, /* the phases once more, lit */
     DUEL_TILE_COUNTER_BOXES = 0xB8,
-    DUEL_TILE_TIME = 0x10C, /* its left and its right half */
+    DUEL_TILE_ATTACKER_MARK = 0x8C,
+    DUEL_TILE_LINK_MARK = 0xC0,
+    DUEL_TILE_PLACE_ARROW = 0xC8, /* the opponent's in layout 0, the player's below it */
+    DUEL_TILE_TIME = 0x10C,       /* its left and its right half */
     DUEL_TILE_TIME_RIGHT = 0x110,
     DUEL_TILE_HAND_COUNT = 0x114,
     DUEL_TILE_TIME_BUTTON = 0x11C,
