@@ -45,10 +45,6 @@ def fix_cmd(match):
     args = match.group(2).replace(' ', ',')  # Escape quotes in the argument
     return f"{cmd}(\"{args}\")"
 
-def c_snippet(match):
-    arg = match.group(1)
-    return f".include \"original_code/{arg}.s\""
-
 
 def process(content, source_path=None):
     """Expand custom syntax and namespace file-local labels."""
@@ -61,7 +57,6 @@ def process(content, source_path=None):
     updated_content = re.sub(r'.sjis\s+"((?:[^"\\]|\\.)*)"', replace_sjis, content)
     for cmd in header_commands:
         updated_content = re.sub(rf'\.({cmd})\s+"(.*)"', fix_cmd, updated_content)
-    updated_content = re.sub(r'\.c_snippet\s+"(.*)"', c_snippet, updated_content)
     return re.sub(r'\.asciz\s+"(.*)"',
                   lambda m: f'.asciz "{m.group(1)}"\n    .balign 2',
                   updated_content)

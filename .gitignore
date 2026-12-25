@@ -28,7 +28,6 @@ __pycache__/
 .codegraph/
 RE/PreviousGames/ref_roms/
 RE/PreviousGames/repos/
-.baseline/
 /src/png/cards/*.png
 /src/png/cards/*.gbapal
 /src/png/cards/tokens/

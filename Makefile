@@ -36,7 +36,6 @@ BASE_ROM := $(ROM_$(BASE_REGION))
 ORIG_ROM := $(BASE_ROM)
 export GXDA_REGION := $(BASE_REGION)
 REGION_OUT := $(foreach r,$(BUILD_REGIONS),rebuilt_$(r).gba)
-DISASM_ASM := tmp/rom.s
 OUT_BASE := tmp/rebuilt_base.gba
 LINKER_SCRIPT := src/linker.ld
 
@@ -198,11 +197,6 @@ PREPROCESSED_ASM_DIR := $(PREPROCESSED_DIR)/asm
 PREPROCESSED_ASM_FILES := $(filter %.S, $(patsubst $(ASM_DIR)/%, $(PREPROCESSED_ASM_DIR)/%, $(ASM_FILES)))
 PREPROCESSED_ASM_SYM := $(filter-out %.S, $(patsubst $(ASM_DIR)/%, $(PREPROCESSED_ASM_DIR)/%, $(ASM_FILES)))
 
-SNIPPET_SRC_DIR := $(ASM_DIR)/original_code
-SNIPPET_OUT_DIR := $(GENERATED_ASM_DIR)/original_code
-SNIPPET_C_FILES := $(shell find $(SNIPPET_SRC_DIR) -type f -name "*.c")
-SNIPPET_S_FILES := $(patsubst $(SNIPPET_SRC_DIR)/%.c, $(SNIPPET_OUT_DIR)/%.c.s, $(SNIPPET_C_FILES))
-
 # Never keep a partially-written target after a failed recipe.
 .DELETE_ON_ERROR:
 
@@ -228,10 +222,6 @@ $(PREPROCESSED_ASM_DIR)/%: $(ASM_DIR)/%
 	@mkdir -p $(dir $@)
 	@echo "Symlinking $< to $@"
 	ln -sf $(abspath $<) $@
-
-$(SNIPPET_OUT_DIR)/%.c.s: $(SNIPPET_SRC_DIR)/%.c tools/c_snippet.py
-	@mkdir -p $(dir $@)
-	python3 tools/c_snippet.py $< $@
 
 # Icon graphics are extracted from the ROM (PNGs land in
 # src/png/icons/type/, gitignored). See tools/export_icons.py.
@@ -365,7 +355,7 @@ CARD_ART_BINS := $(foreach d,cards card_thumbs,$(foreach stem,$(CARD_ART_STEMS),
                   $(GFX_DIR)/$(d)/$(stem).gbapal))
 
 
-.PHONY: all clean verify reassemble disassemble diff-generated check-tools hooks format format-check \
+.PHONY: all clean verify reassemble check-tools hooks format format-check \
         export-data export-types export-cards export-shop export-datasets \
         export-ai-groups export-starter-decks export-tokens export-font export-sound-data
 
@@ -386,17 +376,9 @@ format-check:
 hooks:
 	git config core.hooksPath tools/hooks
 
-diff-generated:
-	@python3 tools/check_generated.py .baseline/generated
-
 all: verify
 
 .DEFAULT_GOAL := all
-
-disassemble: $(DISASM_ASM)
-
-$(DISASM_ASM): $(ORIG_ROM)
-	python3 tools/disassemble.py $< $@
 
 reassemble: $(REGION_OUT)
 
@@ -1058,7 +1040,7 @@ C_S_FILES += $(CONST_SYMBOLS_S)
 
 # Everything a ROM object may include (generated sources, derived bins, preprocessed
 # sources); each object also records what it really included (as --MD).
-ROM_PREREQS = $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_SORT_RANK_S) $(CARD_ART_BIN) $(SHOP_STRINGS_S) $(SHOP_OFFSETS_C) $(PACK_DATA_C) $(ROSTER_FILES) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_C) $(LOC_BINS) $(LOC_THUMBS_S) $(LOCATION_TITLE_S) $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(SOUND_DIRECT_S) $(TYPES_S) $(TYPES_C) $(TYPES_INC) $(PACKS_INC) $(STRUCT_OFFSETS_INC) $(FONT_S) $(FONT_DESC_S) $(ICON_SETS_C) $(STAMP_DIR)/format_ui_gfx.stamp $(STAMP_DIR)/format_cutins.stamp $(STAMP_DIR)/format_dialog_sprites.stamp $(STAMP_DIR)/format_shopkeepers.stamp $(STAMP_DIR)/format_scenes.stamp $(DATASET_STAMPS) $(SYSTEM_STRING_S) $(STAMP_DIR)/format_system_strings.stamp $(STAMP_DIR)/boot_screens.stamp $(STAMP_DIR)/location_backgrounds.stamp $(STAMP_DIR)/island_map.stamp $(STAMP_DIR)/duel_fields.stamp $(STAMP_DIR)/exam_ui.stamp $(STAMP_DIR)/tile_images.stamp $(STAMP_DIR)/format_events.stamp $(STAMP_DIR)/format_text_pool.stamp $(STAMP_DIR)/format_music.stamp $(STAMP_DIR)/bg_screens.stamp $(STAMP_DIR)/scene_palette_steps.stamp $(STAMP_DIR)/starter_decks.stamp $(STAMP_DIR)/card_tables.stamp $(GENERATED_ASM_DIR)/c/debug_font.s $(GENERATED_ASM_DIR)/c/stat_font.s $(GENERATED_ASM_DIR)/c/math_tables.s $(GENERATED_ASM_DIR)/c/toupper_table.s $(GENERATED_ASM_DIR)/c/mask_bit_lists.s $(GENERATED_ASM_DIR)/c/sound_tables.s
+ROM_PREREQS = $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_SORT_RANK_S) $(CARD_ART_BIN) $(SHOP_STRINGS_S) $(SHOP_OFFSETS_C) $(PACK_DATA_C) $(ROSTER_FILES) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_C) $(LOC_BINS) $(LOC_THUMBS_S) $(LOCATION_TITLE_S) $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(SOUND_DIRECT_S) $(TYPES_S) $(TYPES_C) $(TYPES_INC) $(PACKS_INC) $(STRUCT_OFFSETS_INC) $(FONT_S) $(FONT_DESC_S) $(ICON_SETS_C) $(STAMP_DIR)/format_ui_gfx.stamp $(STAMP_DIR)/format_cutins.stamp $(STAMP_DIR)/format_dialog_sprites.stamp $(STAMP_DIR)/format_shopkeepers.stamp $(STAMP_DIR)/format_scenes.stamp $(DATASET_STAMPS) $(SYSTEM_STRING_S) $(STAMP_DIR)/format_system_strings.stamp $(STAMP_DIR)/boot_screens.stamp $(STAMP_DIR)/location_backgrounds.stamp $(STAMP_DIR)/island_map.stamp $(STAMP_DIR)/duel_fields.stamp $(STAMP_DIR)/exam_ui.stamp $(STAMP_DIR)/tile_images.stamp $(STAMP_DIR)/format_events.stamp $(STAMP_DIR)/format_text_pool.stamp $(STAMP_DIR)/format_music.stamp $(STAMP_DIR)/bg_screens.stamp $(STAMP_DIR)/scene_palette_steps.stamp $(STAMP_DIR)/starter_decks.stamp $(STAMP_DIR)/card_tables.stamp $(GENERATED_ASM_DIR)/c/debug_font.s $(GENERATED_ASM_DIR)/c/stat_font.s $(GENERATED_ASM_DIR)/c/math_tables.s $(GENERATED_ASM_DIR)/c/toupper_table.s $(GENERATED_ASM_DIR)/c/mask_bit_lists.s $(GENERATED_ASM_DIR)/c/sound_tables.s
 
 # The ROM is the objects src/linker.ld lists, in that order: tmp/obj/<path>.o is
 # assembled from src/asm/<path>.S (preprocessed), tmp/generated/<path>.S or, for C,

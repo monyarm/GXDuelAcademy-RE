@@ -11,7 +11,6 @@ from gxda import cdata, paths, slug  # noqa: E402
 
 
 def _escape_snippet_line(s: str) -> str:
-    # Keep in sync with tools/c_snippet.py.
     out = []
     i = 0
     while i < len(s):

@@ -146,8 +146,6 @@ is expected to fail; that is the signal, not a fault.
   tracked in git.
 - ROM-derived files sit at their normal `src/data/`, `src/png/`,
   `src/audio/` paths, listed explicitly in `.gitignore`.
-- `.baseline/` (git-ignored): frozen snapshots used by `make diff-generated`
-  to prove tooling refactors regenerate identical content.
 
 ## Adding new data
 
