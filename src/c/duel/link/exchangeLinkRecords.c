@@ -2,6 +2,7 @@
 #include "game/debug.h"
 #include "strings/debug_strings.h"
 #include "structs/LinkQueue.h"
+#include "structs/LinkState.h"
 #include "structs/SysState.h"
 
 void StoreLinkRecord(const void *record);
@@ -22,7 +23,7 @@ s32 ExchangeLinkRecords(void) {
     QUEUE->exchanging = 1;
     QUEUE->received[0] = 0;
     QUEUE->received_size =
-        ReceiveLinkRecord(other_gba_id[(REG_SIOCNT & 0x30) >> 4], QUEUE->received, sizeof(QUEUE->records[0]));
+        ReceiveLinkRecord(other_gba_id[LINK_ID], QUEUE->received, sizeof(QUEUE->records[0]));
     if (QUEUE->received_size != 0) {
         if (QUEUE->received_number == ((QUEUE->received[0] >> 8) & 15)) {
             SendLinkRecord(repeated_link_record);

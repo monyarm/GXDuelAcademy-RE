@@ -1,6 +1,21 @@
 #ifndef LINK_STATE_H
 #define LINK_STATE_H
 
+/* the first halfword of a packet: its kind and a size in bytes */
+enum LinkPacketKind
+{
+    LINK_PACKET_EMPTY = 0x1000,
+    LINK_PACKET_FIRST = 0x2000, /* with the size of the record */
+    LINK_PACKET_LAST = 0x3000,  /* of a record of one packet also with its size */
+    LINK_PACKET_MIDDLE = 0x4000,
+    LINK_PACKET_RESEND = 0x5000,
+};
+#define LINK_PACKET_KIND(header) ((header) & 0xF000)
+#define LINK_PACKET_SIZE(header) ((header) & 0x1FF)
+
+/* the number of this GBA, 0 or 1 */
+#define LINK_ID ((REG_SIOCNT & 0x30) >> 4)
+
 /* REG_SIOCNT in multi-player mode */
 struct SioMulti
 {

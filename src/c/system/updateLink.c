@@ -24,7 +24,7 @@ u16 UpdateLink(u16 (*received)[8]) {
                 LinkState.leader = 8;
                 LinkState.unk_344[0] = 1;
             }
-            if (!LinkState.packet.data[0]) LinkState.packet.data[0] = 0x1000;
+            if (!LinkState.packet.data[0]) LinkState.packet.data[0] = LINK_PACKET_EMPTY;
             LinkState.step = 1;
             /* fall through */
         case 1:

@@ -11,8 +11,8 @@ u32 StartLinkTransfer(const void *src, s32 size) {
         LinkState.packet_count[player] = (size + 16) / 16;
         LinkState.transfer_size[player] = size + 1;
         LinkState.packet_index[player] = 0;
-        if (size <= 14) LinkState.outgoing_header = size | 0x3000;
-        else LinkState.outgoing_header = size | 0x2000;
+        if (size <= 14) LinkState.outgoing_header = size | LINK_PACKET_LAST;
+        else LinkState.outgoing_header = size | LINK_PACKET_FIRST;
         CpuSet(src, LinkState.outgoing, size / 2 & 0x1FFFFF);
         FillLinkPacket(&LinkState.outgoing_header);
     }

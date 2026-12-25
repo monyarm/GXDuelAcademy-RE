@@ -29,7 +29,7 @@ void StartLink(u32 *serial_handler, u32 *timer_handler) {
     REG_SIOCNT |= 0x2000;
     REG_RCNT = 0;
     LinkState.position = 12;
-    LinkState.packet.data[0] = 0x1000;
+    LinkState.packet.data[0] = LINK_PACKET_EMPTY;
     LinkState.serial_handler = serial_handler;
     LinkState.timer_handler = timer_handler;
     REG_IME = 0;
