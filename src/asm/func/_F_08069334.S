@@ -151,7 +151,7 @@ F_08069334:
     orr	r1, r2
     orr	r0, r1
     movs	r1, #0
-    bl	F_080314B4
+    bl	TryTriggerCardEffect
 .L_skip_2:
     movs	r0, #1
     add	sp, #8

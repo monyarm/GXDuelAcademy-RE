@@ -7,6 +7,11 @@ extern const s32 font_desc_height[2][2];
 extern const s32 font_desc_width[2][2];
 void F_080DEA2C(u32 *tiles, s32 x, s32 shift, const u16 *glyph, u32 color);
 
+/* where a character goes, in pixels from the first tile */
+#define GLYPH_POSITION(x, y) ((u8)(x) | (u8)(y) << 8)
+void DrawAsciiGlyphOnMap(u16 tile, u16 position, u32 color, u32 character);
+void DrawSjisGlyphOnMap(u16 tile, u16 position, u32 color, u32 character);
+
 #define MAP_TILE(tile) ((u32 *)((u8 *)&VRAM + 0x4000 + (tile) * 32))
 
 /* draws a character straight on BG tiles, `position` pixels (x | y << 8) from the first; TextState.width is the

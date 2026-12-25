@@ -157,7 +157,7 @@ ChangeBattlePosition:
     orr	r1, r2
     orr	r0, r1
     add	r1, r5, #0
-    bl	F_080314B4
+    bl	TryTriggerCardEffect
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -248,7 +248,7 @@ ChangeBattlePosition:
     orr	r1, r2
     orr	r0, r1
     add	r1, r5, #0
-    bl	F_080314B4
+    bl	TryTriggerCardEffect
     movs	r0, #1
     mov	r9, r0
 .L_skip_10:

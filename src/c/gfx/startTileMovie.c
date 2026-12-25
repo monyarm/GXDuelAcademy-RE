@@ -1,15 +1,5 @@
 #include "global.h"
-
-struct TileMovie
-{
-    const u16 *file;
-    const u16 *position;
-    u16 unk_8;
-    u16 frame_count;
-    u16 frame;
-    u16 picture_count;
-    u16 piece_count;
-};
+#include "structs/TileMovie.h"
 
 /* goes to the first frame: behind the pictures, each a size in tiles and the tiles */
 void StartTileMovie(struct TileMovie *movie) {

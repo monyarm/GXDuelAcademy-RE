@@ -651,7 +651,7 @@ ActionMoveCard:
     orr	r2, r5
     lsl	r2, r2, #16
     orr	r1, r2
-    bl	F_080314B4
+    bl	TryTriggerCardEffect
     cmp	r0, #0
     beq	.L_skip_25
     movs	r2, #1
@@ -743,7 +743,7 @@ ActionMoveCard:
     orr	r2, r5
     lsl	r2, r2, #16
     orr	r1, r2
-    bl	F_080314B4
+    bl	TryTriggerCardEffect
     cmp	r0, #0
     beq	.L_skip_25
     movs	r0, #1
@@ -1075,7 +1075,7 @@ ActionMoveCard:
     orr	r2, r5
     lsl	r2, r2, #16
     orr	r1, r2
-    bl	F_080314B4
+    bl	TryTriggerCardEffect
     cmp	r0, #0
     bne	.L_skip_92
     b	.L_skip_56
@@ -1454,7 +1454,7 @@ ActionMoveCard:
     orr	r2, r5
     lsl	r2, r2, #16
     orr	r1, r2
-    bl	F_080314B4
+    bl	TryTriggerCardEffect
     b	.L_case
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -1491,7 +1491,7 @@ ActionMoveCard:
     orr	r2, r5
     lsl	r2, r2, #16
     orr	r1, r2
-    bl	F_080314B4
+    bl	TryTriggerCardEffect
     b	.L_skip_56
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -1528,7 +1528,7 @@ ActionMoveCard:
     orr	r2, r5
     lsl	r2, r2, #16
     orr	r1, r2
-    bl	F_080314B4
+    bl	TryTriggerCardEffect
     movs	r3, #1
     str	r3, [sp, #36]
 .L_skip_56:

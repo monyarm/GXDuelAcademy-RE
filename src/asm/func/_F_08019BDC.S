@@ -524,7 +524,7 @@ F_08019BDC:
     orr	r1, r2
     orr	r0, r1
     movs	r1, #0
-    bl	F_080314B4
+    bl	TryTriggerCardEffect
     movs	r0, #1
     b	.L_skip_34
     .hword 0x0000   @ pad to 4-byte boundary before the pool

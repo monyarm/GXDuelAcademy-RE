@@ -1,12 +1,8 @@
 #include "global.h"
-#include "structs/TextState.h"
-
-#define POS(x, y) ((u8)(x) | (y) << 8)
-extern const u32 font_desc_width[2][2];
-void DrawAsciiGlyphOnMap(u16 a0, u16 position, void *map, u32 letter);
+#include "game/glyph_tiles.h"
 
 /* the last digit at `position` */
-void DrawHexOnMap(u16 a0, u16 position, void *map, u16 value) {
+void DrawHexOnMap(u16 tile, u16 position, u32 color, u16 value) {
     s32 width = font_desc_width[1][TextState.large];
     s32 x = (u8)position;
     s32 y = position >> 8;
@@ -14,8 +10,8 @@ void DrawHexOnMap(u16 a0, u16 position, void *map, u16 value) {
     do {
         s32 digit = value & 15;
 
-        if (digit <= 9) DrawAsciiGlyphOnMap(a0, POS(x, y), map, digit + '0');
-        else DrawAsciiGlyphOnMap(a0, POS(x, y), map, digit - 10 + 'A');
+        if (digit <= 9) DrawAsciiGlyphOnMap(tile, GLYPH_POSITION(x, y), color, digit + '0');
+        else DrawAsciiGlyphOnMap(tile, GLYPH_POSITION(x, y), color, digit - 10 + 'A');
         x -= width;
         value >>= 4;
     } while (value);

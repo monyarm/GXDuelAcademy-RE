@@ -1268,7 +1268,7 @@ F_08067E60:
     orr	r1, r2
     ldrh	r3, [r3, #0]
     orr	r1, r3
-    bl	F_080314B4
+    bl	TryTriggerCardEffect
     b	.L_skip_31
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

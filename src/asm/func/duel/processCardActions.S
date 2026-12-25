@@ -1114,7 +1114,7 @@ ProcessCardActions:
     orr	r4, r3
     lsl	r4, r4, #16
     orr	r1, r4
-    bl	F_080314B4
+    bl	TryTriggerCardEffect
 .L_skip_57:
     ldr	r4, =Duelist
     mov	r9, r4
@@ -1199,7 +1199,7 @@ ProcessCardActions:
     lsl	r2, r6, #16
     orr	r2, r3
     orr	r1, r2
-    bl	F_080314B4
+    bl	TryTriggerCardEffect
 .L_skip_55:
     add	r0, r6, #0
     movs	r2, #127
@@ -1356,7 +1356,7 @@ ProcessCardActions:
     lsl	r2, r6, #16
     orr	r2, r3
     orr	r1, r2
-    bl	F_080314B4
+    bl	TryTriggerCardEffect
     b	.L_skip_64
 .L_skip_63:
     ldr	r0, [r1, #48]
@@ -1391,7 +1391,7 @@ ProcessCardActions:
     lsl	r2, r6, #16
     orr	r2, r3
     orr	r1, r2
-    bl	F_080314B4
+    bl	TryTriggerCardEffect
 .L_skip_64:
     add	r0, r6, #0
     movs	r5, #127
@@ -1633,7 +1633,7 @@ ProcessCardActions:
     lsr	r3, r3, #8
     orr	r3, r2
     orr	r1, r3
-    bl	F_080314B4
+    bl	TryTriggerCardEffect
 .L_skip_59:
     ldr	r3, =0x00004040
     add	r1, r3, #0
@@ -1874,7 +1874,7 @@ ProcessCardActions:
     lsl	r2, r4, #16
     orr	r2, r3
     orr	r1, r2
-    bl	F_080314B4
+    bl	TryTriggerCardEffect
     b	.L_skip_100
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -1956,7 +1956,7 @@ ProcessCardActions:
     lsl	r2, r4, #16
     orr	r2, r3
     orr	r1, r2
-    bl	F_080314B4
+    bl	TryTriggerCardEffect
 .L_skip_100:
     ldr	r5, =Duelist
     mov	r9, r5
@@ -2188,7 +2188,7 @@ ProcessCardActions:
     lsl	r2, r5, #16
     orr	r2, r3
     orr	r1, r2
-    bl	F_080314B4
+    bl	TryTriggerCardEffect
     b	.L_skip_125
 .L_skip_124:
     ldr	r0, [sp, #84]
@@ -2320,7 +2320,7 @@ ProcessCardActions:
     orr	r0, r2
     orr	r1, r0
     add	r0, r3, #0
-    bl	F_080314B4
+    bl	TryTriggerCardEffect
     b	.L_skip_125
     .ltorg
 .L_skip_130:
@@ -2366,7 +2366,7 @@ ProcessCardActions:
     lsl	r2, r5, #16
     orr	r2, r3
     orr	r1, r2
-    bl	F_080314B4
+    bl	TryTriggerCardEffect
 .L_skip_125:
     ldr	r7, [sp, #92]
     cmp	r7, #0

@@ -241,7 +241,7 @@ F_0801A600:
     orr	r0, r1
     lsl	r1, r5, #16
     orr	r1, r6
-    bl	F_080314B4
+    bl	TryTriggerCardEffect
     b	.L_skip_7
     .ltorg
 .L_skip_13:
@@ -274,7 +274,7 @@ F_0801A600:
     orr	r0, r1
     lsl	r1, r5, #16
     orr	r1, r6
-    bl	F_080314B4
+    bl	TryTriggerCardEffect
 .L_skip_7:
     ldr	r0, =EffectContext
     movs	r2, #192
