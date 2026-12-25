@@ -64,7 +64,7 @@ F_080D7978:
     add	r0, r6, #0
     movs	r1, #192
     add	r2, r4, #0
-    bl	F_080E3954
+    bl	AddRotatedOamEntry8bpp
     b	.L_skip_2
 .L_skip:
     mov	r2, r8
@@ -145,7 +145,7 @@ F_080D7978:
     add	r0, r6, #0
     add	r1, r5, #0
     add	r2, r4, #0
-    bl	F_080E3954
+    bl	AddRotatedOamEntry8bpp
     b	.L_return
     .ltorg
 .L_skip_3:

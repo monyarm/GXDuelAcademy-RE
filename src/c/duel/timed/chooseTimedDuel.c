@@ -41,8 +41,8 @@ void ChooseTimedDuel(void) {
         TIMED_DUEL_SELECT->list_substep = 0;
     } else if (SysState.keys_pressed & KEY_A) {
         if (SaveData.timed_duels[TIMED_DUEL_SELECT->chosen_tier * 20 + TIMED_DUEL_SELECT->chosen_duel].open) {
-            TIMED_DUEL_SELECT->pack_choice_open = 1;
-            TIMED_DUEL_SELECT->unk_B_6 = 0;
+            TIMED_DUEL_SELECT->duel_open = 1;
+            TIMED_DUEL_SELECT->duel_step = 0;
             PlaySfx(SOUND_CONFIRM);
         } else PlaySfx(SOUND_ERROR);
     } else if (SysState.keys_pressed & KEY_B) {

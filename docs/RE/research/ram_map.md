@@ -52,7 +52,7 @@ with that name.
 |---|---|---|
 | CardListParams, size 0x30 | 0x0200A270 | initCardListScreen clears it with CardListScreen and stores its arguments: 10-bit value at bits 11-20 of +0, pointer at +4, list kind (low 11 bits of +8, compared with 7), a field at bits 12-16 of +8; renderDuelFieldBackground picks the filter bar from +8 |
 | DuelSettings | 0x02028200 | main user `ChooseDuelSettings` is the duel setup screen ('Select heads or tails', 'Select to go first or second', 'Are these settings OK?', 'Start Duel', 'Single', '%d minutes'); the duel-table functions 0x0809A9EC..0x0809BDDC read +0..+2 |
-| TimedDuelScreen | 0x0202B000 | users: timedDuelSelectionSm, timedDuelRulesPopupSm, timedDuelPackChoiceSm and helpers |
+| TimedDuelScreen | 0x0202B000 | users: timedDuelSelectionSm, timedDuelRulesPopupSm, runTimedDuel and helpers |
 | TargetSelect | 0x02027860 | users: duel functions asking for a target ('Select monster to destroy', 'Select opponent's monster to destroy', 'There is no card that can be the target' ...), incl. cardSpecificEffectDispatcher |
 
 ## crt0 (2026-10-15)

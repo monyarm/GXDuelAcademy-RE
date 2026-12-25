@@ -30,12 +30,16 @@ struct OamEntry
     s16 affine;
 };
 
+#define OAM_ENTRIES         128
+#define OAM_AFFINE_MATRICES 32
+
 /* the same as entries, which AddOamEntry fills */
 struct OamBuffer
 {
-    struct OamEntry entries[128];
+    struct OamEntry entries[OAM_ENTRIES];
     u8 count;
-    u8 unk_401[3];
+    u8 affine_count; /* matrices in use */
+    u8 unk_402[2];
 };
 
 #define OAM_BUFFER ((struct OamBuffer *)SysState.obj_affine)

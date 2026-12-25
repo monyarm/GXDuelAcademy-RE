@@ -40,9 +40,9 @@ struct TimedDuelSelect
     u16 won[5];
     u16 chosen_tier:4; /* 5 for none */
     u16 chosen_duel:8; /* of the 20 of the tier, 4 to a row */
-    u8 pack_choice_open:1;
+    u8 duel_open:1;
     u8 rules_open:1;
-    u8 unk_B_6:4 __attribute__((packed));
+    u8 duel_step:4 __attribute__((packed));
     u8 list_step:4;
     u16 list_substep:4;
     u8 step:3;

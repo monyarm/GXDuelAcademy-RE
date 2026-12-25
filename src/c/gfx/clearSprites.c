@@ -2,7 +2,7 @@
 #include "structs/SysState.h"
 
 void CallsFastClearMemory(void *dst, u32 size);
-void F_080E2BF4(void);
+void FillOam(void);
 
 /* clears the sprites' palettes and tiles, and takes the OAM copy to use unless it is NULL */
 void ClearSprites(void *oam) {
@@ -24,5 +24,5 @@ void ClearSprites(void *oam) {
             break;
     }
     if (oam != NULL) SysState.obj_affine = oam;
-    F_080E2BF4();
+    FillOam();
 }

@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/TimedDuelScreen.h"
 
-void TimedDuelPackChoiceSm(void);
+void RunTimedDuel(void);
 void TimedDuelRulesPopupSm(void);
 s32 SlideInTimedDuelTiers(void);
 s32 SlideOutTimedDuelTiers(void);
@@ -12,7 +12,7 @@ void ChooseTimedDuel(void);
 void DrawTimedDuelTiers(u32);
 
 s32 TimedDuelSelectionSm(void) {
-    if (TIMED_DUEL_SELECT->pack_choice_open) TimedDuelPackChoiceSm();
+    if (TIMED_DUEL_SELECT->duel_open) RunTimedDuel();
     else if (TIMED_DUEL_SELECT->rules_open) TimedDuelRulesPopupSm();
     else switch (TIMED_DUEL_SELECT->list_step) {
             case 0:

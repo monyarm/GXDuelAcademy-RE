@@ -7,7 +7,7 @@ void AddShapedOamEntry(s16 x, s16 y, u16 shape, u16 tile) {
     u16 second = shape << 8 & 0xFE00;
     u16 *entry;
 
-    if (OAM_BUFFER->count == 128) return;
+    if (OAM_BUFFER->count == OAM_ENTRIES) return;
     entry = (u16 *)(OAM_BUFFER->count * 8 + (u32)OAM_BUFFER);
     entry[0] = first | y & 255;
     entry[1] = x & 511 | second;
