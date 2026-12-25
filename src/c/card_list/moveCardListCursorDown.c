@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "game/gfx.h"
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
@@ -17,7 +18,7 @@ s32 MoveCardListCursorDown(void) {
         CardListScreen.scroll[CardListData.active_list].cursor++;
     } else {
         if (CardListScreen.scroll[CardListData.active_list].top >= count - 5) {
-            PlaySfx(3);
+            PlaySfx(SOUND_ERROR);
             return 0;
         }
         CardListScreen.scroll[CardListData.active_list].top++;
@@ -25,6 +26,6 @@ s32 MoveCardListCursorDown(void) {
     }
     SetCardMotion(CARD_MOTION_UNCOVER);
     ShowCardAtCursor();
-    PlaySfx(0);
+    PlaySfx(SOUND_CURSOR);
     return 1;
 }

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "structs/BattleState.h"
 #include "structs/DuelFieldState.h"
 #include "structs/SaveData.h"
@@ -26,8 +27,8 @@ s32 RunSimpleBattle(u16 value, u16 value2, u16 shown) {
         case 2:
             if (DuelFieldState.scratch == 0) {
                 if (!BATTLE_SHOWS(shown, BATTLE_SHOWS_CARD, 1) || !BATTLE_SHOWS(shown, BATTLE_SHOWS_CARD, 0))
-                    PlaySfx(9);
-                else PlaySfx(8);
+                    PlaySfx(SOUND_IMPACT);
+                else PlaySfx(SOUND_CARD_CLASH);
             }
             DrawSimpleBattle(DuelFieldState.show_step, shown);
             DuelFieldState.scratch += SAVE_ANIMATION_SPEED + 1;

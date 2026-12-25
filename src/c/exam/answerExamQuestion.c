@@ -34,14 +34,14 @@ s32 AnswerExamQuestion(void) {
             FreeExamCardName();
             screen->choice--;
             MoveChoiceFrame(screen->choice);
-            PlaySfx(0);
+            PlaySfx(SOUND_CURSOR);
         }
         if (SysState.keys_pressed & KEY_RIGHT && screen->choice < screen->choice_count - 1) {
             DimExamChoice(screen->choice);
             FreeExamCardName();
             screen->choice++;
             MoveChoiceFrame(screen->choice);
-            PlaySfx(0);
+            PlaySfx(SOUND_CURSOR);
         }
         AnimateChoiceFrame(1);
     } else if (screen->choice_kind == EXAM_CHOICE_TEXTS) {
@@ -49,12 +49,12 @@ s32 AnswerExamQuestion(void) {
             if (SysState.keys_pressed & KEY_LEFT && screen->choice) {
                 screen->choice--;
                 StartChoiceTextChange();
-                PlaySfx(27);
+                PlaySfx(SOUND_EXAM_PAGE);
             }
             if (SysState.keys_pressed & KEY_RIGHT && screen->choice < screen->choice_count - 1) {
                 screen->choice++;
                 StartChoiceTextChange();
-                PlaySfx(27);
+                PlaySfx(SOUND_EXAM_PAGE);
             }
         } else {
             SwitchExamChoice();
@@ -64,12 +64,12 @@ s32 AnswerExamQuestion(void) {
         if (SysState.keys_pressed & KEY_LEFT && screen->choice) {
             screen->choice--;
             MoveChoiceFrame(screen->choice);
-            PlaySfx(0);
+            PlaySfx(SOUND_CURSOR);
         }
         if (SysState.keys_pressed & KEY_RIGHT && screen->choice < screen->choice_count - 1) {
             screen->choice++;
             MoveChoiceFrame(screen->choice);
-            PlaySfx(0);
+            PlaySfx(SOUND_CURSOR);
         }
         AnimateChoiceFrame(0);
         screen->show_card_name = 0;

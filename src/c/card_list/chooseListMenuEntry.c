@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "structs/CardListScreen.h"
 void LoadListButton(u32, u32 entry);
 void PlaySfx(u32 sound);
@@ -15,9 +16,9 @@ s32 ChooseListMenuEntry(u16 choice) {
             else CardListScreen.lower_menu_half = 0;
         }
         LoadListButton(1, CardListScreen.menu_entry);
-        PlaySfx(0);
+        PlaySfx(SOUND_CURSOR);
         return 1;
     }
-    PlaySfx(3);
+    PlaySfx(SOUND_ERROR);
     return 0;
 }

@@ -74,7 +74,7 @@ s32 SelectTargetDonZaloog(struct CardEffectArgs *args, u32 target) {
         case 11:
             if (PickFieldLocation(PICK_BOTH(PICK_SPELL_TRAP))) {
                 if (SelectEffectTarget(args, DUEL_FIELD->select.picked_location)) {
-                    PlaySfx(1);
+                    PlaySfx(SOUND_CONFIRM);
                     return 1;
                 }
                 PlaySfx(SOUND_ERROR);
@@ -83,7 +83,7 @@ s32 SelectTargetDonZaloog(struct CardEffectArgs *args, u32 target) {
         case 12:
             if (PickFieldLocation(PICK_BOTH(PICK_FIELD))) {
                 if (SelectEffectTarget(args, DUEL_FIELD->select.picked_location)) {
-                    PlaySfx(1);
+                    PlaySfx(SOUND_CONFIRM);
                     return 1;
                 }
                 PlaySfx(SOUND_ERROR);
@@ -92,7 +92,7 @@ s32 SelectTargetDonZaloog(struct CardEffectArgs *args, u32 target) {
         case 13:
             if (PickFieldLocation(PICK_OPPONENT(PICK_MONSTER))) {
                 if (SelectEffectTarget(args, DUEL_FIELD->select.picked_location)) {
-                    PlaySfx(1);
+                    PlaySfx(SOUND_CONFIRM);
                     return 1;
                 }
                 PlaySfx(SOUND_ERROR);

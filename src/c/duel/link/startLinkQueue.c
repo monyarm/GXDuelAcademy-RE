@@ -1,9 +1,9 @@
 #include "global.h"
+#include "game/irq.h"
 #include "game/gfx.h"
 #include "structs/LinkQueue.h"
 #include "structs/SysState.h"
 
-extern u32 IrqHandlerTable[];
 void EndLink(void);
 void StartLink(u32 *serial_handler, u32 *timer_handler);
 void LinkTimerInterrupt(void);
@@ -13,12 +13,12 @@ void StartLinkQueue(struct LinkQueue *queue, void (*handler)(void), void (*frame
     if (queue) SysState.link_queue = queue;
     EndLink();
     FastClearMemory(SysState.link_queue, sizeof(*SysState.link_queue));
-    StartLink(&IrqHandlerTable[0], &IrqHandlerTable[7]);
+    StartLink(&IrqHandlerTable[IRQ_SERIAL], &IrqHandlerTable[IRQ_TIMER3]);
     SysState.link_queue->received_number = 15;
     SysState.link_queue->handler = handler;
     SysState.frame_callback = frame_callback;
     SysState.vblank_callback_2 = 0;
-    IrqHandlerTable[6] = (u32)LinkTimerInterrupt;
+    IrqHandlerTable[IRQ_TIMER2] = (u32)LinkTimerInterrupt;
     REG_IME = 0;
     REG_IE |= IE_TIMER2;
     REG_IME = 1;

@@ -54,30 +54,18 @@ s32 ShowCardTurnLayout2(void) {
                         break;
                 }
             }
-            switch (zone) {
-                case ZONE_MONSTER:
-                case ZONE_SPELL_TRAP:
-                case ZONE_FIELD:
-                    break;
-                default:
-                    return 1;
-            }
-            LOAD_CARD_OBJECT(c, 1, 14,
-                             OBJ_TILE_PALETTE(CARD_TILES, GetCardFrame(location) == CARD_FRAME_TOKEN
-                                                              ? 0
-                                                              : ((u16)GetCardFrame(location) & 15) + 1));
+            RETURN_UNLESS_ON_FIELD(zone)
+            LOAD_CARD_OBJECT(c, 1, 14, OBJ_TILE_PALETTE(CARD_TILES, TURNING_CARD_PALETTE(location)));
             SET_CARD_OBJECT_SPEED();
             START_CARD_TURN(CARD_OBJECT, from, to);
-            ObjAnimeDrawFlipped(CARD_OBJECT, POSITION(DuelFieldState.scratch, DuelFieldState.scratch_2),
-                                flips, 0);
+            DRAW_TURNING_CARD(flips);
             DuelFieldState.frames = 0;
             PLAY_CARD_TURN_SOUND(from_face_up, to_face_up);
             DuelState.screen_substep++;
             return 0;
         }
         case 3:
-            ObjAnimeDrawFlipped(CARD_OBJECT, POSITION(DuelFieldState.scratch, DuelFieldState.scratch_2),
-                                flips, 0);
+            DRAW_TURNING_CARD(flips);
             if (!(u16)ObjAnimeUpdate(CARD_OBJECT)) {
                 DuelFieldState.frames = 0;
                 DuelState.screen_substep++;

@@ -60,7 +60,7 @@ s32 StartCutIn(u8 character, u8 picture, const char *text) {
         default:
             REG_IME = 0;
             REG_IE &= ~IE_HBLANK;
-            IrqHandlerTable[1] = (u32)AnnounceMoveHBlank;
+            IrqHandlerTable[IRQ_HBLANK] = (u32)AnnounceMoveHBlank;
             REG_IME = 1;
             REG_IME = 0;
             REG_IE |= IE_HBLANK;

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "game/gfx.h"
 #include "structs/ScreenWork.h"
 #include "structs/SysState.h"
@@ -26,16 +27,16 @@ u32 UpdateNameEntry(void) {
         NAME_ENTRY_SCREEN->unk_0_11 = NAME_ENTRY_SCREEN->unk_0_7;
         NAME_ENTRY_SCREEN->unk_2_0 = 3;
         ObjAnimeSetAnim(&ScreenWork.objects[1], 3, 0);
-        PlaySfx(1);
+        PlaySfx(SOUND_CONFIRM);
     }
     if (SysState.keys_pressed & KEY_B) {
         if (NAME_ENTRY_SCREEN->length == 0) {
             if (!NAME_ENTRY_SCREEN->unk_0_0) {
-                PlaySfx(3);
+                PlaySfx(SOUND_ERROR);
             } else {
                 NAME_ENTRY_SCREEN->unk_0_1 = 1;
                 ShowReturnUnchangedBox();
-                PlaySfx(2);
+                PlaySfx(SOUND_CANCEL);
             }
         } else {
             DeleteLetter();

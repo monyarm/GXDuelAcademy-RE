@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 
@@ -13,7 +14,7 @@ s32 MoveCardListCursorUp(void) {
         CardListScreen.scroll[CardListData.active_list].cursor--;
     } else {
         if (CardListScreen.scroll[CardListData.active_list].top == 0) {
-            PlaySfx(3);
+            PlaySfx(SOUND_ERROR);
             return 0;
         }
         CardListScreen.scroll[CardListData.active_list].top--;
@@ -21,6 +22,6 @@ s32 MoveCardListCursorUp(void) {
     }
     SetCardMotion(CARD_MOTION_COVER);
     ShowCardAtCursor();
-    PlaySfx(0);
+    PlaySfx(SOUND_CURSOR);
     return 1;
 }

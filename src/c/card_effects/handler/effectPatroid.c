@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "structs/TargetSelect.h"
 #include "card_ids.h"
 #include "game/duel.h"
@@ -31,7 +32,7 @@ s32 EffectPatroid(struct CardEffectArgs *args) {
                         args->targets[0] = location;
                         return EFFECT_HANDLER_STEP_126;
                     }
-                    PlaySfx(3);
+                    PlaySfx(SOUND_ERROR);
                 }
                 return EFFECT_HANDLER_STEP_127;
             case EFFECT_HANDLER_STEP_126:

@@ -28,6 +28,8 @@ static inline void DrawZone(u32 player, u32 zone, u16 shown, u16 frame, u16 heig
                       (face_up & 1));
 }
 
+void CopyTilesToObjColumns(void *dst, const void *tiles, u16 width, u16 height, u16 stride);
+
 /* where card n of a player's hand is drawn: the player's own from the left, the opponent's from the right;
    `step` apart, or squeezed into `width` when there are more than 5 */
 #define DEFINE_HAND_POSITION(name, x0, y0, step0, width0, x1, y1, step1, width1) \
@@ -71,5 +73,14 @@ extern const u16 *const duel_field_maps[]; /* by layout, 30 cells wide */
         }                                                                    \
         dst += 32;                                                           \
     }
+
+extern const void *const *const duel_field_designs[]; /* by mat and layout */
+
+/* the background of a layout: the sheet of its zones, and `size` bytes of tiles of the mat */
+#define LOAD_FIELD_MAT(zones, size)              \
+    FastClearMemory(BG_MAP(1), 0x1000);          \
+    LOAD_TILES(BG_TILE_ADDRESS(1, 0xD0), zones); \
+    LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 2), \
+                          duel_field_designs[DuelFieldState.mat][DuelFieldState.layout], size)
 
 #endif

@@ -8,11 +8,11 @@ void F_0808F9F4(u16 a) {
         case 2:
         case 3:
         case 4:
-            PlaySfx(13);
+            PlaySfx(SOUND_CARD_ACTIVATE);
             break;
         case 7:
         case 8:
-            PlaySfx(12);
+            PlaySfx(SOUND_EFFECT_TRIGGER);
             break;
     }
 }

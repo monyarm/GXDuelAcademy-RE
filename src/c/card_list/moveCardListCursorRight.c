@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 
@@ -32,9 +33,9 @@ move:
     CardListScreen.scroll[CardListData.active_list].cursor = cursor + 1;
     SetCardMotion(CARD_MOTION_UNCOVER);
     ShowCardAtCursor();
-    PlaySfx(0);
+    PlaySfx(SOUND_CURSOR);
     return 1;
 end:
-    PlaySfx(3);
+    PlaySfx(SOUND_ERROR);
     return 0;
 }

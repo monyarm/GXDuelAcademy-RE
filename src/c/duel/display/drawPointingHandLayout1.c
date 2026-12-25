@@ -1,9 +1,9 @@
 #include "global.h"
+#include "game/pointing_hand.h"
 #include "game/duel.h"
 #include "game/gfx.h"
 
 extern const u8 sprites_field_hands_a[];
-void CopyTilesToObjColumns(void *dst, const void *tiles, u16 width, u16 height, u16 stride);
 u32 PlaceToCursor(u32 place);
 u32 GetFieldCursorPosition(u16 cursor);
 
@@ -12,16 +12,7 @@ void DrawPointingHandLayout1(u8 kind, u8 player, u8 zone, u8 index, u16 frame) {
     u16 x, y;
     u32 position;
 
-    switch (kind) {
-        case 0:
-            CopyTilesToObjColumns(OBJ_TILE_ADDRESS(0x8E), sprites_field_hands_a + 0x1000 + frame * 128, 4, 4,
-                                  16);
-            break;
-        case 1:
-            CopyTilesToObjColumns(OBJ_TILE_ADDRESS(0x8E), sprites_field_hands_a + 0x1800 + frame * 128, 4, 4,
-                                  16);
-            break;
-    }
+    LOAD_FIELD_HAND(sprites_field_hands_a, kind, frame)
     position = GetFieldCursorPosition(PlaceToCursor(PLACE(player & 1, zone & 127, index)));
     x = position;
     y = SCREEN_Y(position);
@@ -29,5 +20,5 @@ void DrawPointingHandLayout1(u8 kind, u8 player, u8 zone, u8 index, u16 frame) {
         x -= 16;
         y -= 16;
     }
-    AddOamEntry(POSITION(x, y), OBJ_32x32, 142);
+    AddOamEntry(POSITION(x, y), OBJ_32x32, FIELD_HAND_TILE);
 }

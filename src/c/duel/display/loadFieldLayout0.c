@@ -5,9 +5,6 @@
 #include "structs/DuelFieldState.h"
 #include "structs/PointingHand.h"
 
-extern const void *const *const duel_field_designs[];
-void CopyTilesToObjColumns(void *dst, const void *tiles, u16 width, u16 height, u16 stride);
-
 /* its mat, zones, cards and hands */
 void LoadFieldLayout0(void) {
     const u16 *src;
@@ -15,10 +12,7 @@ void LoadFieldLayout0(void) {
     s32 row, column;
 
     FastClearMemory(&PointingHandLayout0, sizeof(PointingHandLayout0));
-    FastClearMemory(BG_MAP(1), 0x1000);
-    LOAD_TILES(BG_TILE_ADDRESS(1, 0xD0), ui_duel_field_zones_b);
-    LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 2),
-                          duel_field_designs[DuelFieldState.mat][DuelFieldState.layout], 0x13E0);
+    LOAD_FIELD_MAT(ui_duel_field_zones_b, 0x13E0);
     DRAW_FIELD_MAP(dst, src, row, column, 20);
     LOAD_SHEET(OBJ_TILE_ADDRESS(0x34), sprites_field_card_back_b);
     LOAD_SHEET(OBJ_TILE_ADDRESS(0x74), sprites_field_marker);

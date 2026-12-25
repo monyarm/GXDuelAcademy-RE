@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "sheets.h"
 #include "structs/ObjAnime.h"
 #include "game/bg.h"
@@ -55,6 +56,6 @@ s32 LoadEndingCard(void) {
         kuriboh->tiles_2d = 1;
         ObjAnimeSetAnim(kuriboh, 4, 1);
     }
-    PlayMusic(19);
+    PlayMusic(MUSIC_CREDITS);
     return 1;
 }

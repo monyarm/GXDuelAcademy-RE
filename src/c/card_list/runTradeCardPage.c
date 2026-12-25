@@ -20,23 +20,23 @@ s32 RunTradeCardPage(void) {
             if (SysState.keys_pressed & (KEY_UP | KEY_DOWN)) {
                 if (CardTrade.card) {
                     CardTrade.choice = ~CardTrade.choice;
-                    PlaySfx(0);
+                    PlaySfx(SOUND_CURSOR);
                 } else {
-                    PlaySfx(3);
+                    PlaySfx(SOUND_ERROR);
                 }
             } else if (SysState.keys_pressed & KEY_B) {
                 CardTrade.step = 3;
-                PlaySfx(2);
+                PlaySfx(SOUND_CANCEL);
                 return 1;
             } else if (SysState.keys_pressed & KEY_A) {
                 switch (CardTrade.choice) {
                     case 0:
-                        PlaySfx(1);
+                        PlaySfx(SOUND_CONFIRM);
                         CardTrade.substep++;
                         break;
                     case 1:
                         if (CardTrade.card) {
-                            PlaySfx(1);
+                            PlaySfx(SOUND_CONFIRM);
                             return 1;
                         }
                         break;

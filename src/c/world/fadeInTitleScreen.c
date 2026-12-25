@@ -11,8 +11,8 @@ void PlayMusic(u32);
 s32 FadeInTitleScreen(void) {
     F_080E84C0();
     if (FadeIn(SAVE_ANIMATION_SPEED + 1)) {
-        if (TITLE_SCREEN->menu_shown) PlayMusic(18);
-        else PlayMusic(45);
+        if (TITLE_SCREEN->menu_shown) PlayMusic(MUSIC_TITLE);
+        else PlayMusic(MUSIC_TITLE_INTRO);
         return 1;
     }
     return 0;

@@ -35,7 +35,7 @@ void LoadBanlistScreen(void) {
     BgResetOffsets();
     REG_IME = 0;
     REG_IE &= ~IE_HBLANK;
-    IrqHandlerTable[1] = (u32)CardListVCount;
+    IrqHandlerTable[IRQ_HBLANK] = (u32)CardListVCount;
     REG_IME = 1;
     SetTextCanvas(&ScreenWork);
     ClearSprites(UnkRam_0203B0C0);

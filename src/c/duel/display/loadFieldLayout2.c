@@ -6,8 +6,6 @@
 #include "structs/FieldView.h"
 #include "structs/SysState.h"
 
-extern const void *const *const duel_field_designs[];
-void CopyTilesToObjColumns(void *dst, const void *tiles, u16 width, u16 height, u16 stride);
 void SetFieldViewScroll(void);
 
 /* only a part of it fits on the screen */
@@ -17,10 +15,7 @@ void LoadFieldLayout2(void) {
     u16 *dst;
 
     FastClearMemory(&FieldView, sizeof(FieldView));
-    FastClearMemory(BG_MAP(1), 0x1000);
-    LOAD_TILES(BG_TILE_ADDRESS(1, 0xD0), ui_duel_field_zones_c);
-    LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 2),
-                          duel_field_designs[DuelFieldState.mat][DuelFieldState.layout], 0x19C0);
+    LOAD_FIELD_MAT(ui_duel_field_zones_c, 0x19C0);
     DRAW_FIELD_MAP(dst, src, row, column, 24);
     LOAD_SHEET(OBJ_TILE_ADDRESS(0x34), sprites_field_card_back_c);
     LOAD_SHEET(OBJ_TILE_ADDRESS(0x38), sprites_field_card_icon);

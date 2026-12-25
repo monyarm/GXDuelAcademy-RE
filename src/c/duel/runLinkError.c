@@ -29,7 +29,7 @@ s32 RunLinkError(void) {
                 REG_IME = 1;
                 REG_IME = 0;
                 REG_IE &= ~IE_HBLANK;
-                IrqHandlerTable[1] = 0;
+                IrqHandlerTable[IRQ_HBLANK] = 0;
                 REG_IME = 1;
                 BgResetOffsets();
                 LeaveLinkDuel();

@@ -61,7 +61,7 @@ s32 RunCutIn(u8 character, u8 picture) {
             REG_IME = 1;
             REG_IME = 0;
             REG_IE &= ~IE_HBLANK;
-            IrqHandlerTable[1] = 0;
+            IrqHandlerTable[IRQ_HBLANK] = 0;
             REG_IME = 1;
             CUTIN_TEXT_SPRITES = 0;
             CUTIN_TEXT_SPOKEN = 0;

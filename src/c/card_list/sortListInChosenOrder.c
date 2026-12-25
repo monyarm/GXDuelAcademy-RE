@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 
@@ -10,7 +11,7 @@ s32 SortListInChosenOrder(u16 order) {
         if (CardListScreen.box_choice != order) {
             CardListScreen.box_choice = order;
             LoadListButton(3, CardListScreen.box_choice);
-            PlaySfx(0);
+            PlaySfx(SOUND_CURSOR);
         }
         return 1;
     }

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "game/calendar.h"
 #include "game/pda.h"
 #include "structs/SaveData.h"
@@ -29,8 +30,8 @@ s32 RunPdaLinkDuel(void) {
             {
                 u32 day = WEEKDAY(SaveData.today);
 
-                if (day == 6 || day == 0) PlayMusic(0);
-                else PlayMusic(1);
+                if (day == 6 || day == 0) PlayMusic(MUSIC_WEEKEND);
+                else PlayMusic(MUSIC_WEEKDAY);
             }
             PdaScreen.link_duel_step = 5;
             break;

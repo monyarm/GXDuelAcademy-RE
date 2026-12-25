@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "game/bg.h"
 #include "structs/TimedDuelScreen.h"
 
@@ -16,7 +17,7 @@ s32 InitPuzzleScreen(void) {
     UpdatePuzzleUnlocks();
     TimedDuelScreen.entry_count = CountPuzzleLevels();
     CountPuzzlesSolved();
-    PlayMusic(4);
+    PlayMusic(MUSIC_DUEL_PUZZLE);
     F_080EB160();
     DrawPuzzleLevelMaps();
     StartLineScroll(272);

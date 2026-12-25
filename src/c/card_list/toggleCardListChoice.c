@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "structs/CardListData.h"
 #include "structs/CardListParams.h"
 #include "structs/Duelist.h"
@@ -22,10 +23,10 @@ void ToggleCardListChoice(struct CardListEntry *entry) {
         entry->mark = 0;
         if (CardListParams.chosen_count >= count) CardListParams.chosen_count -= count;
         else CardListParams.chosen_count = 0;
-        PlaySfx(2);
+        PlaySfx(SOUND_CANCEL);
     } else {
         if (CardListParams.chosen_count >= CardListParams.required_count) {
-            PlaySfx(3);
+            PlaySfx(SOUND_ERROR);
             return;
         }
         entry->mark = 1;
@@ -33,7 +34,7 @@ void ToggleCardListChoice(struct CardListEntry *entry) {
             u32 chosen = CardListParams.chosen_count;
             CardListParams.chosen_count = count + chosen;
         }
-        PlaySfx(1);
+        PlaySfx(SOUND_CONFIRM);
     }
     if (CardListParams.chosen_count == 0) FastClearMemory(BG_MAP(3), 0x500);
     DrawChoicesLeft();

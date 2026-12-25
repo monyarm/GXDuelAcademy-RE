@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "structs/ScreenWork.h"
 #include "game/activation_settings.h"
 #include "game/gfx.h"
@@ -20,7 +21,7 @@ s32 RunActivationSettings(void) {
                 else ACTIVATION_SETTING_SCREEN->step = SETTINGS_LIST_UP;
                 if ((s16)--ACTIVATION_SETTING_SCREEN->row < 0)
                     ACTIVATION_SETTING_SCREEN->row = GetActivationSettingCount() - 1;
-                PlaySfx(0);
+                PlaySfx(SOUND_CURSOR);
             }
             if (keys & KEY_DOWN) {
                 if (ACTIVATION_SETTING_SCREEN->cursor_line <= 2u)
@@ -28,7 +29,7 @@ s32 RunActivationSettings(void) {
                 else ACTIVATION_SETTING_SCREEN->step = SETTINGS_LIST_DOWN;
                 if (++ACTIVATION_SETTING_SCREEN->row >= GetActivationSettingCount())
                     ACTIVATION_SETTING_SCREEN->row = 0;
-                PlaySfx(0);
+                PlaySfx(SOUND_CURSOR);
             }
             if (keys & KEY_A) {
                 u32 event = 1 << activation_setting_events[ACTIVATION_SETTING_SCREEN->row];
@@ -47,7 +48,7 @@ s32 RunActivationSettings(void) {
             if (keys & KEY_B) {
                 REG_DISPCNT &= ~(DISPCNT_WIN0 | DISPCNT_WIN1 | DISPCNT_WINOBJ);
                 REG_BLDCNT = BLDCNT_BLACK | BLDCNT_BOT(BLDCNT_ALL | BLDCNT_BACKDROP);
-                PlaySfx(2);
+                PlaySfx(SOUND_CANCEL);
                 return 1;
             }
             break;

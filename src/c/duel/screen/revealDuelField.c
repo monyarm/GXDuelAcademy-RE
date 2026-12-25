@@ -1,9 +1,9 @@
 #include "global.h"
+#include "game/irq.h"
 #include "game/gfx.h"
 #include "structs/DuelFieldState.h"
 #include "structs/SaveData.h"
 
-extern u32 IrqHandlerTable[];
 void SlideSetupTextApart(void);
 void DrawSlidingBox(void);
 s32 FadeOutToWhite(u32 speed);
@@ -33,7 +33,7 @@ s32 RevealDuelField(void) {
                 DuelFieldState.frames = 0;
                 REG_IME = 0;
                 REG_IE &= ~IE_HBLANK;
-                IrqHandlerTable[1] = (u32)SlideSetupTextApart;
+                IrqHandlerTable[IRQ_HBLANK] = (u32)SlideSetupTextApart;
                 REG_IME = 1;
                 REG_IME = 0;
                 REG_IE |= IE_HBLANK;

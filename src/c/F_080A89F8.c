@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "game/gfx.h"
 #include "structs/ScreenWork.h"
 
@@ -10,5 +11,5 @@ void F_080A89F8(void) {
     else NAME_ENTRY_SCREEN->unk_0_7--;
     F_080AA048();
     F_080A9D9C();
-    PlaySfx(0);
+    PlaySfx(SOUND_CURSOR);
 }

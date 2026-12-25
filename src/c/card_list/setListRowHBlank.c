@@ -9,7 +9,7 @@ void SetListRowHBlank(u16 on, u16 name_width) {
     if (on) {
         REG_IME = 0;
         REG_IE &= ~2;
-        IrqHandlerTable[1] = (u32)CardListVCount;
+        IrqHandlerTable[IRQ_HBLANK] = (u32)CardListVCount;
         REG_IME = 1;
         REG_IME = 0;
         REG_IE |= 2;

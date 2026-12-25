@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "game/pda.h"
 #include "structs/SysState.h"
 
@@ -30,22 +31,22 @@ s32 RunPdaLinkEntries(void) {
             if (PdaScreen.link_entry) {
                 PdaScreen.link_entry = 0;
                 DrawPdaLinkText();
-                PlaySfx(0);
+                PlaySfx(SOUND_CURSOR);
             }
         }
         if (SysState.keys_pressed & KEY_RIGHT) {
             if (!PdaScreen.link_entry) {
                 PdaScreen.link_entry = 1;
                 DrawPdaLinkText();
-                PlaySfx(0);
+                PlaySfx(SOUND_CURSOR);
             }
         }
         if (SysState.keys_pressed & KEY_A) {
             PdaScreen.link_entry_running = 1;
             PDA_SLIDE_OUT();
-            PlaySfx(1);
+            PlaySfx(SOUND_CONFIRM);
         } else if (SysState.keys_pressed & KEY_B) {
-            PlaySfx(2);
+            PlaySfx(SOUND_CANCEL);
             return 1;
         }
     }

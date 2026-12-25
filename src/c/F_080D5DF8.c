@@ -24,10 +24,10 @@ s32 F_080D5DF8(void) {
         case 2:
             if (PASSWORD_SCREEN->frames++ > 128) {
                 if (F_080D5B88()) {
-                    PlaySfx(22);
+                    PlaySfx(SOUND_SUCCESS);
                     PASSWORD_SCREEN->step = 3;
                 } else {
-                    PlaySfx(23);
+                    PlaySfx(SOUND_FAILURE);
                     PASSWORD_SCREEN->step = 5;
                 }
                 PASSWORD_SCREEN->frames = 0;

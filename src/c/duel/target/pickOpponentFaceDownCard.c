@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "game/duel.h"
 #include "structs/TextState.h"
 #include "structs/CardEffectArgs.h"
@@ -22,7 +23,7 @@ s32 PickOpponentFaceDownCard(struct CardEffectArgs *args) {
         EffectContext.select_target_step = 0;
     } else if (PickFieldLocation(PICK_OPPONENT(PICK_FACE_DOWN_MONSTER | PICK_FACE_DOWN_SPELL_TRAP))) {
         if (SelectEffectTarget(args, DUEL_FIELD->select.picked_location)) return 1;
-        PlaySfx(3);
+        PlaySfx(SOUND_ERROR);
     }
     return 0;
 }

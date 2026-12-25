@@ -36,10 +36,10 @@ s32 ShowAnswerResult(void) {
             ShowExamPicture();
             if (result == ANSWER_RIGHT) {
                 screen->expression = 2;
-                PlaySfx(22);
+                PlaySfx(SOUND_SUCCESS);
             } else {
                 screen->expression = 4;
-                PlaySfx(23);
+                PlaySfx(SOUND_FAILURE);
             }
             screen->sub_step++;
             break;

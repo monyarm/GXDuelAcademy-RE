@@ -91,8 +91,8 @@ s32 RunBattlePicture(u16 value, u16 value2, u16 shown) {
 
             if (DuelFieldState.scratch == 0) {
                 if (!BATTLE_SHOWS(shown, BATTLE_SHOWS_CARD, 1) || !BATTLE_SHOWS(shown, BATTLE_SHOWS_CARD, 0))
-                    PlaySfx(9);
-                else PlaySfx(8);
+                    PlaySfx(SOUND_IMPACT);
+                else PlaySfx(SOUND_CARD_CLASH);
             }
             for (player = 0; player < 2; player++) {
                 if (SHOWN(BATTLE_SHOWS_DAMAGE)) {

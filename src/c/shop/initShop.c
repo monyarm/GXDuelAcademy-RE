@@ -45,6 +45,6 @@ void InitShop(void) {
     if (count == 1) ShopState.single_pack = 1;
     REG_IME = 0;
     REG_IE &= ~IE_HBLANK;
-    IrqHandlerTable[1] = (u32)ShopHBlankHandler;
+    IrqHandlerTable[IRQ_HBLANK] = (u32)ShopHBlankHandler;
     REG_IME = 1;
 }

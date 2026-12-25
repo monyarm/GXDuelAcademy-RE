@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 
 s32 FadeOutToWhite(s32 speed);
 void PlayMusic(u32 song);
@@ -11,7 +12,7 @@ s32 StartExodiaWin(void) {
         done = 0;
     } else {
         REG_DISPCNT = DISPCNT_WIN0 | DISPCNT_BG0;
-        PlayMusic(15);
+        PlayMusic(MUSIC_EXODIA_WIN);
         done = 1;
     }
     return done;

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "strings/debug_strings.h"
 #include "structs/CardListData.h"
 #include "structs/CardListParams.h"
@@ -46,7 +47,7 @@ s32 ChangeEntryCounters(u16 index, u16 more) {
     refuse:
         DebugPrintf(error);
         JustReturnsToo();
-        PlaySfx(3);
+        PlaySfx(SOUND_ERROR);
         return 0;
     }
     CardListParams.counters[index] += step;
@@ -54,6 +55,6 @@ s32 ChangeEntryCounters(u16 index, u16 more) {
     else CardListParams.chosen_count--;
     F_080888C0(index);
     DrawChoicesLeft();
-    PlaySfx(0);
+    PlaySfx(SOUND_CURSOR);
     return 1;
 }

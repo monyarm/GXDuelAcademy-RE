@@ -10,6 +10,20 @@ void CopyTilesToObjColumns(void *dst, const void *tiles, u16 width, u16 height, 
 /* where the tiles of layout 0's hand are, which are loaded in turns in two blocks */
 #define POINTING_HAND_TILE() (!PointingHandLayout0.block ? 14 : 142)
 
+/* the hand of layouts 1 and 2: open or closed (`kind`), each with a row of pictures 4 x 4 tiles large */
+#define FIELD_HAND_TILE 142
+#define LOAD_FIELD_HAND(sheet, kind, frame)                                                                \
+    switch (kind) {                                                                                        \
+        case 0:                                                                                            \
+            CopyTilesToObjColumns(OBJ_TILE_ADDRESS(FIELD_HAND_TILE), sheet + 0x1000 + frame * (4 * 32), 4, \
+                                  4, 16);                                                                  \
+            break;                                                                                         \
+        case 1:                                                                                            \
+            CopyTilesToObjColumns(OBJ_TILE_ADDRESS(FIELD_HAND_TILE), sheet + 0x1800 + frame * (4 * 32), 4, \
+                                  4, 16);                                                                  \
+            break;                                                                                         \
+    }
+
 /* loads a picture of layout 0's hand; width and height in tiles */
 #define LOAD_POINTING_HAND(obj_shape, offset, width, height)                                           \
     PointingHandLayout0.shape = obj_shape;                                                             \

@@ -26,30 +26,18 @@ s32 ShowCardTurnLayout1(void) {
             DuelFieldState.scratch = field_positions_0[player][zone + index].x;
             DuelFieldState.scratch_2 = field_positions_0[player][zone + index].y;
             location = GetCardAtPlace(PLACE(player, zone, index));
-            switch (zone) {
-                case ZONE_MONSTER:
-                case ZONE_SPELL_TRAP:
-                case ZONE_FIELD:
-                    break;
-                default:
-                    return 1;
-            }
-            LOAD_CARD_OBJECT(a, 1, 10,
-                             OBJ_TILE_PALETTE(CARD_TILES, GetCardFrame(location) == CARD_FRAME_TOKEN
-                                                              ? 0
-                                                              : ((u16)GetCardFrame(location) & 15) + 1));
+            RETURN_UNLESS_ON_FIELD(zone)
+            LOAD_CARD_OBJECT(a, 1, 10, OBJ_TILE_PALETTE(CARD_TILES, TURNING_CARD_PALETTE(location)));
             SET_CARD_OBJECT_SPEED();
             START_CARD_TURN(CARD_OBJECT, from, to);
-            ObjAnimeDrawFlipped(CARD_OBJECT, POSITION(DuelFieldState.scratch, DuelFieldState.scratch_2),
-                                flips, 0);
+            DRAW_TURNING_CARD(flips);
             DuelFieldState.frames = 0;
             PLAY_CARD_TURN_SOUND(from_face_up, to_face_up);
             DuelState.screen_substep++;
             break;
         }
         case 1:
-            ObjAnimeDrawFlipped(CARD_OBJECT, POSITION(DuelFieldState.scratch, DuelFieldState.scratch_2),
-                                flips, 0);
+            DRAW_TURNING_CARD(flips);
             if (!(u16)ObjAnimeUpdate(CARD_OBJECT)) {
                 DuelFieldState.frames = 0;
                 DuelState.screen_substep++;

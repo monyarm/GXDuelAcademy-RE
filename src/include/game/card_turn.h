@@ -79,6 +79,25 @@ enum CardPose
         }                                          \
     } while (0)
 
+/* the function returns 1 for a card that is not on the field */
+#define RETURN_UNLESS_ON_FIELD(zone) \
+    switch (zone) {                  \
+        case ZONE_MONSTER:           \
+        case ZONE_SPELL_TRAP:        \
+        case ZONE_FIELD:             \
+            break;                   \
+        default:                     \
+            return 1;                \
+    }
+
+/* of the frame it is drawn with */
+#define TURNING_CARD_PALETTE(location) \
+    (GetCardFrame(location) == CARD_FRAME_TOKEN ? 0 : ((u16)GetCardFrame(location) & 15) + 1)
+
+/* at the place kept in `scratch` and `scratch_2`, upside down on the opponent's side (`flips`) */
+#define DRAW_TURNING_CARD(flips) \
+    ObjAnimeDrawFlipped(CARD_OBJECT, POSITION(DuelFieldState.scratch, DuelFieldState.scratch_2), flips, 0)
+
 #define PLAY_CARD_TURN_SOUND(was_face_up, face_up)                \
     do {                                                          \
         if ((was_face_up) != (face_up)) PlaySfx(SOUND_CARD_FLIP); \

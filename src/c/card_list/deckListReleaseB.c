@@ -11,8 +11,8 @@ s32 DeckListReleaseB(void) {
     if (state == 0 && CardListScreen.b_pressed) {
         FORGET_HELD_BUTTONS();
         PushCardListCommand(LIST_COMMAND_CHOOSE_GROUP, 0, 0, 0);
-        if (CardListScreen.no_groups) PlaySfx(3);
-        else PlaySfx(2);
+        if (CardListScreen.no_groups) PlaySfx(SOUND_ERROR);
+        else PlaySfx(SOUND_CANCEL);
         return 1;
     }
     return 0;
