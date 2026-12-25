@@ -13,7 +13,7 @@ void DrawPackArt(u32 x, u32 y, u16 index, u32);
 void GetPackPercent(u16 pack);
 
 static inline void DrawRisingPack(void) {
-    if (ShopState.unk_70_25) {
+    if (ShopState.turn_direction) {
         u32 y = ShopState.text_box_offset + 48;
 
         if (y > 80) y = 80;

@@ -35,7 +35,7 @@ s32 MoveShopTextBoxIn(void) {
             REG_BLDCNT = BLDCNT_STD | BLDCNT_TOP(BLDCNT_BG2) | BLDCNT_BOT(BLDCNT_ALL | BLDCNT_BACKDROP);
             REG_BG3VOFS = 0;
             ShopState.text_box_offset = 0;
-            ShopState.unk_70_25 = 0;
+            ShopState.turn_direction = SHOP_TURN_IDLE;
             ShopState.text_box_step = 0;
             ShopState.text_box_moving = 0;
             return 1;

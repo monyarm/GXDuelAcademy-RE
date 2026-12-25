@@ -3,7 +3,7 @@
 F_080D893C:
     push	{r4, r5, r6, r7, lr}
     bl	SlideShopWindow
-    bl	F_080D9F60
+    bl	TurnShopPackWheel
     cmp	r0, #0
     beq	.L_skip
     b	.L_skip_2
