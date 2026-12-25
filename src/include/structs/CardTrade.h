@@ -13,17 +13,17 @@ struct CardTrade
     u16 frames;  /* waited for the other player */
     u8 choice:1; /* 0 choose the card, 1 trade it */
     u8 failed:1; /* the other player is gone */
-    u8 unk_8_2:1;
+    u8 signal_shown:1;
     u8 too_many:1;                        /* copies of the received card in the trunk */
     u16 slide:8;                          /* where the cards are, in pixels */
     u16 scroll:8 __attribute__((packed)); /* the text that runs from right to left, in pixels */
-    u8 unk_A_4:1;
+    u8 text_scrolls:1;
     u16 text_width:8;                          /* in tiles */
     u16 next_column:8 __attribute__((packed)); /* of the text, to come in next */
     u8 unk_C_5:3;
     u8 unk_D[3];
     struct ObjAnime cursor;
-    struct ObjAnime machine;
+    struct ObjAnime signal; /* a line with waves while the cards are sent */
 };
 
 extern struct CardTrade CardTrade;

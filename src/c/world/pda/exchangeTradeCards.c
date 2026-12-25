@@ -28,7 +28,7 @@ s32 ExchangeTradeCards(void) {
     DrawTradeSprites();
     switch (CardTrade.substep) {
         case 0:
-            ObjAnimeSetAnim(&CardTrade.machine, 3, 1);
+            ObjAnimeSetAnim(&CardTrade.signal, 3, 1);
             CardTrade.substep++;
             return 0;
         case 1:

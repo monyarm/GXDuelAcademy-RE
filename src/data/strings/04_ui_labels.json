@@ -292,6 +292,7 @@
    "jp": "通信ケーブルの接続を確認して下さい。"
   },
   {
+   "label": "str_cannot_hold_more_copies",
    "en": "You cannot hold more copies of this card.",
    "jp": "このカードは、これ以上持てません。"
   },
