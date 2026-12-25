@@ -10,6 +10,6 @@ void MoveSprites(struct Sprite **sprites, u32 count, u32 position) {
         struct Sprite *sprite = *sprites;
 
         sprite->x = position + (sprite->x - x);
-        sprite->y = (position >> 16) + ((*sprites++)->y - y);
+        sprite->y = (SCREEN_Y(position)) + ((*sprites++)->y - y);
     }
 }

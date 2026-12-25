@@ -88,6 +88,10 @@ struct CardChain
 /* what TriggerCardEffectEventAtLocation takes */
 #define EFFECT_TRIGGER(player, event, origin, location) \
     (((player) & 1) << 31 | ((event) & 63) << 25 | ((origin) & 15) << 21 | ((location) & 0xFF))
+#define TRIGGER_PLAYER(trigger)   ((trigger) >> 31)
+#define TRIGGER_EVENT(trigger)    (((trigger) & 0x7E000000) >> 25)
+#define TRIGGER_ORIGIN(trigger)   (((trigger) & 0x1E00000) >> 21)
+#define TRIGGER_LOCATION(trigger) ((trigger) & 0xFF)
 
 /* the player bit as the code tests it, through byte 0 */
 #define CARD_EFFECT_ARGS_PLAYER(args) (((u8 *)(args))[0] & 1)

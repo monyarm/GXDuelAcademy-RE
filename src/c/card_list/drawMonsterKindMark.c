@@ -33,8 +33,8 @@ s32 DrawMonsterKindMark(u16 column, u16 card) {
             LoadDataInWordChuncks(BG_PALETTE(8), icon_deck_marks_effect_pal[mark], 32);
             LoadDataInWordChuncks(BG_TILE_ADDRESS(2, 0x96), icon_deck_marks_effect[mark], 128);
             for (i = 0; i < 2; i++) {
-                CardListScreen.bg_maps[1][0][column + i] = (i + 150) | 0x8000;
-                CardListScreen.bg_maps[1][0][column + 32 + i] = (i + 152) | 0x8000;
+                CardListScreen.bg_maps[1][0][column + i] = MAP_TILE(i + 150, 8);
+                CardListScreen.bg_maps[1][0][column + 32 + i] = MAP_TILE(i + 152, 8);
             }
             return 1;
         }

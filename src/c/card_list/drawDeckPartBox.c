@@ -10,8 +10,8 @@ void DrawDeckPartBox(u16 width) {
 
     AddOamEntry(POSITION(pitch * 3 + 48, y), OBJ_8x32, OBJ_TILE(0x2B, 1, 4));
     for (i = 3; i >= 0; i--) {
-        AddOamEntry(POSITION(x, 68), OBJ_16x32, (i * 3 + 160) | 0x3400);
-        AddOamEntry(POSITION(x + 16, 68), OBJ_8x32, (i * 3 + 162) | 0x3400);
+        AddOamEntry(POSITION(x, 68), OBJ_16x32, OBJ_TILE(i * 3 + 160, 1, 3));
+        AddOamEntry(POSITION(x + 16, 68), OBJ_8x32, OBJ_TILE(i * 3 + 162, 1, 3));
         AddOamEntry(POSITION(x, y), OBJ_16x32, OBJ_TILE(0x21, 1, 4));
         AddOamEntry(POSITION(x + 16, y), OBJ_8x32, OBJ_TILE(0x21, 1, 4));
         x -= pitch;

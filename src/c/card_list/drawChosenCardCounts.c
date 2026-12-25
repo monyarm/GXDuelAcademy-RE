@@ -62,13 +62,13 @@ void DrawChosenCardCounts(u16 list, u16 index) {
     map = &CardListScreen.bg_maps[1][18][6];
     if (first == 0) FastClearMemory(map, 6);
     else {
-        *map++ = (first + 167) | 0x9000;
+        *map++ = MAP_TILE(first + 167, 9);
         WriteNumberToMap(map, count, 2, 0);
     }
     map = &CardListScreen.bg_maps[1][19][6];
     if (second == 0) FastClearMemory(map, 6);
     else {
-        *map++ = (second + 167) | 0x9000;
+        *map++ = MAP_TILE(second + 167, 9);
         WriteNumberToMap(map, other, 2, 0);
     }
     if (SysState.vblank_callback == NULL) SysState.vblank_callback = CopyCardListMaps;

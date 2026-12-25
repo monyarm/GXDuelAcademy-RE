@@ -20,7 +20,7 @@ Function names : 3395/3864 (87.862%) named, rest F_<ADDR>
 RAM names      : 95/145 (65.517%) named, rest UnkRam_<ADDR>
 Struct fields  : 1286/2085 (61.679%) named, rest unk_<off>
 C arguments    : 3082/3567 (86.403%) named, rest a<N>/arg<N>
-C locals       : 4599/4792 (95.972%) named, rest v<N>/p<N>/temp_/var_
+C locals       : 4593/4786 (95.967%) named, rest v<N>/p<N>/temp_/var_
 Total          : 76.016% (weighted: WEIGHTS in tools/coverage.py)
 ```
 <!-- coverage:end -->

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/duel.h"
 #include "structs/DuelState.h"
 #include "structs/TextState.h"
 #include "game/action.h"
@@ -16,6 +17,5 @@ void DuelistAnnouncingMove(u16 player, u16 kind, const char *text, u16 card, u16
     if (card != 0) card_name = GetCardNameFromOrdId(CardIdToNumber(card));
     if (other != 0) other_name = GetCardNameFromOrdId(CardIdToNumber(other));
     ReplaceMonsterOrSpellInTemplate(text, card_name, other_name);
-    QueueActionParams3(257, (u16)((u8)player | (u8)kind << 8), (u16)(u32)DuelState_unk_43B,
-                       (u32)DuelState_unk_43B >> 16);
+    QueueActionParams3(257, (u16)((u8)player | (u8)kind << 8), WORD_PARAMS(DuelState_unk_43B));
 }

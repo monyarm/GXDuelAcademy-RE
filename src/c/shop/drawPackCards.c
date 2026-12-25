@@ -1,14 +1,13 @@
 #include "global.h"
+#include "game/pack_draw.h"
 #include "packs.h"
 #include "structs/PackHeader.h"
 #include "structs/SaveData.h"
 
 extern const u16 card_total_number;
 extern const u16 thresholds_17F0DC4[];
-s32 Random(void);
 u16 CardIdToNumber(u16 id);
 void DrawGiftPackCards(u16 *cards);
-u16 IsCardDrawn(u16 card, u16 *cards, u16 count);
 
 /* takes a pack out of the stock and draws its cards: card numbers, the rarity in the top 3 bits */
 void DrawPackCards(u16 pack, u16 *cards) {
@@ -36,7 +35,7 @@ void DrawPackCards(u16 pack, u16 *cards) {
             u16 number = CardIdToNumber(card);
 
             if (number != 0 && number < card_total_number) {
-                cards[drawn] = (tier & 7) << 13 | (card & 0x1FFF);
+                cards[drawn] = DRAWN_CARD(card, tier & 7);
                 drawn++;
                 break;
             }
@@ -50,22 +49,14 @@ void DrawPackCards(u16 pack, u16 *cards) {
         if (!IsCardDrawn(card, cards, drawn)) {
             u16 number = CardIdToNumber(card);
 
-            if (number != 0 && number < card_total_number) cards[drawn++] = card & 0x1FFF;
+            if (number != 0 && number < card_total_number) cards[drawn++] = DRAWN_NUMBER(card);
         }
     }
     for (i = 0; i < size; i++) {
-        u16 rarity = (cards[i] & 0xE000) >> 13;
-        u16 number = CardIdToNumber(cards[i] & 0x1FFF);
+        u16 rarity = DRAWN_RARITY(cards[i]);
+        u16 number = CardIdToNumber(DRAWN_NUMBER(cards[i]));
 
-        cards[i] = rarity << 13 | (number & 0x1FFF);
+        cards[i] = DRAWN_CARD(number, rarity);
     }
-    for (i = 0; i < size; i++) {
-        u16 a = Random() % size;
-        u16 b = Random() % size;
-        u16 swapped = cards[a];
-
-        if (a == b) b = (b + 1) % size;
-        cards[a] = cards[b];
-        cards[b] = swapped;
-    }
+    SHUFFLE_DRAWN_CARDS(cards, size, i)
 }

@@ -15,7 +15,7 @@ void WriteNumberToMap(u16 *map, u16 number, u16 digits, u16 show_zeros) {
         u16 digit = (u16)(number / divisor) % 10;
 
         if (digit != 0) show_zeros = 1;
-        if (digit != 0 || i == digits - 1 || show_zeros) *map = (digit + 154) | 0x9000;
+        if (digit != 0 || i == digits - 1 || show_zeros) *map = MAP_TILE(digit + 154, 9);
         else *map = show_zeros;
         map++;
         divisor /= 10;

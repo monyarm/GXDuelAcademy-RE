@@ -5,11 +5,10 @@
 
 s32 EffectSelfDestructButton(struct CardEffectArgs *args) {
     if (!args->negated) {
-        QueueActionParams(PLAYER_ACTION(args->player, ACTION_DAMAGE), (u16)Duelist[args->player].life_points,
-                          (u16)(Duelist[args->player].life_points >> 16));
+        QueueActionParams(PLAYER_ACTION(args->player, ACTION_DAMAGE),
+                          WORD_PARAMS(Duelist[args->player].life_points));
         QueueActionParams(PLAYER_ACTION(!args->player, ACTION_DAMAGE),
-                          (u16)Duelist[OPPONENT(args->player)].life_points,
-                          (u16)(Duelist[OPPONENT(args->player)].life_points >> 16));
+                          WORD_PARAMS(Duelist[OPPONENT(args->player)].life_points));
     }
     return 0;
 }

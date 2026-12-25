@@ -17,7 +17,7 @@ void DrawSortOrderBox(u16 width) {
     place = count - 1;
     for (i = 11; i >= 0; i--) {
         if (CardListData.unk_E18C >> i & 1) {
-            AddOamEntry(POSITION(x, y), OBJ_16x16, (place * 2 + 160) | 0x3400);
+            AddOamEntry(POSITION(x, y), OBJ_16x16, OBJ_TILE(place * 2 + 160, 1, 3));
             AddOamEntry(POSITION(x, y - 8), OBJ_16x32, OBJ_TILE(0x21, 1, 4));
             x -= pitch;
             place--;

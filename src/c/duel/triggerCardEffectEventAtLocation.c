@@ -10,18 +10,17 @@ void SwapEffectPlayers(struct CardEffectArgs *args);
 void QueueDuelCommand(u16 command, const void *data, u32 size);
 void QueueShowSummonFromHand(u32 player, u32 location);
 
-/* queues the effect of the card at a location for an event; `trigger` packs its player (bit 31), the event (bits
-   25-30), the trigger variant (21-24) and the location, `cards` the event's two cards. In a link duel the other
-   side is told instead when it is not this one's turn */
+/* queues the effect of the card at a location for an event; `trigger` is an EFFECT_TRIGGER, `cards` the event's two cards. In
+   a link duel the other side is told instead when it is not this one's turn */
 void TriggerCardEffectEventAtLocation(u32 trigger, u32 cards) {
     struct CardEffectArgs args;
     u16 data[4];
     s32 busy;
 
-    args.player = trigger >> 31;
-    args.location = trigger & 0xFF;
-    args.event = (trigger & 0x7E000000) >> 25;
-    args.origin = (trigger & 0x1E00000) >> 21;
+    args.player = TRIGGER_PLAYER(trigger);
+    args.location = TRIGGER_LOCATION(trigger);
+    args.event = TRIGGER_EVENT(trigger);
+    args.origin = TRIGGER_ORIGIN(trigger);
     args.negated = 0;
     args.unk_2_4 = 0;
     args.event_value = cards;

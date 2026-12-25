@@ -28,8 +28,7 @@ s32 EffectDarkSage(struct CardEffectArgs *args) {
             QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));
             return EFFECT_HANDLER_STEP_10;
         case 50:
-            QueueActionParams(ACTION_SHOW_MESSAGE, (u16)(u32)str_there_are_no_cards_in_your_deck_that_you,
-                              (u32)str_there_are_no_cards_in_your_deck_that_you >> 16);
+            QueueActionParams(ACTION_SHOW_MESSAGE, WORD_PARAMS(str_there_are_no_cards_in_your_deck_that_you));
             QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));
             return EFFECT_HANDLER_STEP_10;
     }

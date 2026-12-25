@@ -17,12 +17,12 @@ void DrawEntryNumbers(void) {
             s32 at = CardListScreen.scroll[CardListData.active_list].top + i;
             s32 digit = at % 10;
 
-            map[1] = (digit + 0x2E6) | 0xF000;
-            map[33] = (digit + 0x2F0) | 0xF000;
+            map[1] = MAP_TILE(digit + 0x2E6, 15);
+            map[33] = MAP_TILE(digit + 0x2F0, 15);
             if (at > 8) {
                 digit = (at + 1) / 10;
-                map[0] = (digit + 0x2E5) | 0xF000;
-                map[32] = (digit + 0x2EF) | 0xF000;
+                map[0] = MAP_TILE(digit + 0x2E5, 15);
+                map[32] = MAP_TILE(digit + 0x2EF, 15);
             }
             map += 64;
         }

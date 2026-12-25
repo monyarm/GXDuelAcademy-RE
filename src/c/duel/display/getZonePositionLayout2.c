@@ -12,7 +12,7 @@ u32 GetZonePositionLayout2(s32 player, s32 zone, s32 n, u8 mode) {
         u32 position = GetHandPositionLayout2(player, n);
 
         x = position;
-        y = position >> 16;
+        y = SCREEN_Y(position);
     } else {
         if (zone > ZONE_FIELD) n = 0;
         x = field_positions_8[player][zone + n].x;

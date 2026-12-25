@@ -44,10 +44,10 @@ s32 ShowCardTravelLayout0(void) {
             DuelFieldState.scratch = frame;
             position = GetZonePositionLayout0(player, zone, index);
             DuelFieldState.scratch_2 = position;
-            DuelFieldState.scratch_3 = position >> 16;
+            DuelFieldState.scratch_3 = SCREEN_Y(position);
             position = GetZonePositionLayout0(from_player, from_zone, from_index);
             x = position;
-            y = position >> 16;
+            y = SCREEN_Y(position);
             DuelFieldState.scratch_2 -= x;
             height = DuelFieldState.scratch_3;
             height -= 16;
@@ -77,7 +77,7 @@ s32 ShowCardTravelLayout0(void) {
             if (SAVE_ANIMATION_SPEED) angle = 0; /* has no effect */
             position = GetZonePositionLayout0(from_player, from_zone, from_index);
             x = position;
-            y = position >> 16;
+            y = SCREEN_Y(position);
             do {
                 if ((s16)DuelFieldState.scratch_3 <= 0) angle = 0;
                 else y += DuelFieldState.scratch_3;
@@ -95,7 +95,7 @@ s32 ShowCardTravelLayout0(void) {
         case 3:
             position = GetZonePositionLayout0(player, zone, index);
             x = position;
-            y = position >> 16;
+            y = SCREEN_Y(position);
             DRAW_CARD(DuelFieldState.scratch)
             DuelState.screen_substep++;
             done = 1;

@@ -6,7 +6,7 @@
 /* right-aligned: position is that of the last digit; with `padded` always `digits` digits, else as many as it has */
 void DrawFieldNumber(u32 position, u16 number, u8 digits, u16 palette, u16 padded, u8 priority) {
     u16 x = position;
-    u16 y = position >> 16;
+    u16 y = SCREEN_Y(position);
 
     if (padded) {
         s32 i;

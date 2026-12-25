@@ -33,7 +33,7 @@ void DrawNegatedMarkLayout2(void) {
         LOAD_NEGATED_MARK(sprites_field_hands_c + 0x800);
         position = GetPlacePositionLayout2(FIELD_CURSOR());
         x = position;
-        y = position >> 16;
+        y = SCREEN_Y(position);
         DRAW_NEGATED_MARK(x - 16, x, y - 8);
     }
 }

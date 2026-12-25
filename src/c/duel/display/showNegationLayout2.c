@@ -36,7 +36,7 @@ s32 ShowNegationLayout2(u16 card) {
             u32 position =
                 GetPlacePositionLayout2(PlaceToCursor(PLAYER_ZONE(player, PLACE_ZONE(zone)) | index << 8));
             u16 x = position;
-            u16 y = (position >> 16) + 8;
+            u16 y = (SCREEN_Y(position)) + 8;
 
             ObjAnimeDraw(&DuelFieldState.objects[1], POSITION(x, y), 0, 0);
             if (!(u16)ObjAnimeUpdate(&DuelFieldState.objects[1])) DuelState.screen_step++;

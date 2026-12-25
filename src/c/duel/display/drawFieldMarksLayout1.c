@@ -19,14 +19,14 @@ void DrawFieldMarksLayout1(void) {
     if (shown || DuelState.looking_at_field) {
         u32 x = GetFieldCursorPosition(FIELD_CURSOR()) & 0xFFFF;
         u32 y = GetFieldCursorPosition(FIELD_CURSOR()) >> 16;
-        u32 flipped = 0;
+        u32 priority = 0;
 
         if (DuelFieldState.cursor_row == 0) {
-            flipped = 1;
+            priority = 1;
             x += 2;
             y += 4;
         }
-        AddOamEntry(POSITION(x, y - 4), OBJ_32x32, flipped << 10 | 14);
+        AddOamEntry(POSITION(x, y - 4), OBJ_32x32, OBJ_TILE(14, priority, 0));
     } else {
         DuelFieldState.flags &= ~FIELD_CURSOR_SHOWN;
     }

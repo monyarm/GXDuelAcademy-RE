@@ -15,8 +15,8 @@ void LoadDuelTimer(void) {
     tile = 0x23A;
     for (i = 0; i < 8; i++) {
         if (i == 4) tile += 4;
-        map[i] = (tile + i) | 0x6000;
-        map[i + 32] = (tile + i + 4) | 0x6000;
+        map[i] = MAP_TILE(tile + i, 6);
+        map[i + 32] = MAP_TILE(tile + i + 4, 6);
     }
     LOAD_PALETTES(OBJ_PALETTE(9), ui_duel_number_glyphs_pal_normal, 1);
     LoadDataInWordChuncks(OBJ_PALETTE(10), (const u8 *)ui_duel_number_glyphs_pal_normal + 96, 32);

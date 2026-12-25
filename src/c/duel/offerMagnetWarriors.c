@@ -40,7 +40,7 @@ s32 OfferMagnetWarriors(void) {
                     QueueActionParam(ACTION_REFRESH_SELECTED_CARD, location);
                     switch (DUEL_FIELD->select.summon_cost_paid) {
                         case 0:
-                            DUEL_FIELD->select.summon_cost_cards = location | 0xFF00;
+                            DUEL_FIELD->select.summon_cost_cards = HALFWORD(location, LOCATION_NONE);
                             DUEL_FIELD->select.summon_cost_step = 1;
                             DUEL_FIELD->select.summon_cost_paid++;
                             return 0;

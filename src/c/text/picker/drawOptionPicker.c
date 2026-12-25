@@ -81,50 +81,50 @@ void DrawOptionPicker(void) {
         if (SysState.obj_affine == NULL) return;
         mosaic = 0;
         if (picker->changing && (picker->flags & OPTION_PICKER_CHANGE) == OPTION_PICKER_MOSAIC)
-            mosaic = 0x1000;
+            mosaic = OBJ_ATTR0_MOSAIC;
         if (picker->icons != NULL) x = picker->x - (picker->width - 3) * 4 - 28;
         else x = picker->x - picker->width * 4 - 16;
         if (picker->option != 0 && picker->option < picker->count) {
-            if (picker->moved_right) shape = picker->changing ? 0x200 : 0;
+            if (picker->moved_right) shape = picker->changing ? OBJ_ATTR0_HIDE : 0;
             else shape = mosaic;
-            AddOamEntry(POSITION((u16)x, picker->y), shape | 0x40,
-                        picker->palette << 12 | picker->priority << 10 | picker->tile);
+            AddOamEntry(POSITION((u16)x, picker->y), shape | OBJ_16x16,
+                        OBJ_TILE(picker->tile, picker->priority, picker->palette));
         }
         x += 16;
         if (picker->icons != NULL) {
             x += 8;
-            AddOamEntry(POSITION((u16)x, picker->y), mosaic | 0x40,
-                        picker->palette << 12 | picker->priority << 10 | (picker->tile + 2));
+            AddOamEntry(POSITION((u16)x, picker->y), mosaic | OBJ_16x16,
+                        OBJ_TILE(picker->tile + 2, picker->priority, picker->palette));
             left = picker->width - 3;
             x += 16;
         } else left = picker->width;
         tile = picker->tile + 4;
         while (left >= 4) {
-            AddOamEntry(POSITION((u16)x, picker->y), mosaic | 0x4080,
-                        picker->palette << 12 | picker->priority << 10 | tile);
+            AddOamEntry(POSITION((u16)x, picker->y), mosaic | OBJ_32x16,
+                        OBJ_TILE(tile, picker->priority, picker->palette));
             x += 32;
             tile += 4;
             left -= 4;
         }
         while (left >= 2) {
-            AddOamEntry(POSITION((u16)x, picker->y), mosaic | 0x40,
-                        picker->palette << 12 | picker->priority << 10 | tile);
+            AddOamEntry(POSITION((u16)x, picker->y), mosaic | OBJ_16x16,
+                        OBJ_TILE(tile, picker->priority, picker->palette));
             x += 16;
             tile += 2;
             left -= 2;
         }
         while (left > 0) {
-            AddOamEntry(POSITION((u16)x, picker->y), mosaic | 0x8000,
-                        picker->palette << 12 | picker->priority << 10 | tile);
+            AddOamEntry(POSITION((u16)x, picker->y), mosaic | OBJ_8x16,
+                        OBJ_TILE(tile, picker->priority, picker->palette));
             x += 8;
             tile++;
             left--;
         }
         if (picker->option < picker->count - 1) {
-            if (!picker->moved_right) shape = picker->changing ? 0x200 : 0;
+            if (!picker->moved_right) shape = picker->changing ? OBJ_ATTR0_HIDE : 0;
             else shape = mosaic;
-            AddFlippedOamEntry(POSITION((u16)x, picker->y), shape | 0x40,
-                               picker->palette << 12 | picker->priority << 10 | picker->tile, 0x1000);
+            AddFlippedOamEntry(POSITION((u16)x, picker->y), shape | OBJ_16x16,
+                               OBJ_TILE(picker->tile, picker->priority, picker->palette), OBJ_ATTR1_HFLIP);
         }
     }
 }

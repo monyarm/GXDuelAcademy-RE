@@ -164,7 +164,9 @@ enum PickMask
 
 /* an action queue id (QueueAction / QueueActionParam / QueueActionParams, run by RunAction);
    ACTION_PLAYER_1 tags it with player 1. Ids not listed here are not traced yet. */
-#define ACTION_PLAYER_1               0x8000
+#define ACTION_PLAYER_1 0x8000
+/* a number or a text as two of the halfwords an action takes */
+#define WORD_PARAMS(value)            (u16)(u32)(value), (u32)(value) >> 16
 #define PLAYER_ACTION(player, action) ((player) ? ACTION_PLAYER_1 | (action) : (action))
 enum Action
 {

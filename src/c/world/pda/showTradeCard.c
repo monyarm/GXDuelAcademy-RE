@@ -17,8 +17,6 @@ u16 HasVariableAtkDef(u32 card);
 s32 FindStatText(u32 card);
 void WriteNumberToBgMap(u16 *map, u16 number, u16 digits, u16 zeros);
 
-#define MAP(at) ((u16 *)((u8 *)&VRAM + (at)))
-
 static inline char FirstOfAtkText(s32 index) {
     return card_stat_text[index].atk[0];
 }
@@ -39,11 +37,11 @@ void ShowTradeCard(u16 card) {
 
     LOAD_PALETTES(BG_PALETTE(3), ui_deck_stat_glyphs_pal, 1);
     LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 0xAA), ui_deck_stat_glyphs, 14 * 32);
-    WriteNumberToBgMap(MAP(0x1D2), card, 4, 1);
+    WriteNumberToBgMap(BG_MAP_CELL(0, 9, 7), card, 4, 1);
     if (CARD_STATS_RACE(card_stats[card]) <= 20) {
-        map = MAP(0x1D6);
+        map = BG_MAP_CELL(0, 11, 7);
         for (i = 0; i < 12; i++) {
-            if (i < (s32)CARD_STATS_LEVEL(card_stats[card])) *map = 0x30B5;
+            if (i < (s32)CARD_STATS_LEVEL(card_stats[card])) *map = MAP_TILE(0xB5, 3);
             else *map = 0;
             map++;
         }
@@ -70,7 +68,7 @@ void ShowTradeCard(u16 card) {
                 else mark = 0;
                 break;
         }
-        map = MAP(0x2AA);
+        map = BG_MAP_CELL(0, 21, 10);
         if (mark) {
             s32 first = (mark - 1) * 4 + 192;
 
@@ -78,8 +76,8 @@ void ShowTradeCard(u16 card) {
             LoadDataInWordChuncks(BG_PALETTE(mark + 6), icon_deck_marks_effect_pal + (mark - 1) * 32, 32);
             tile = first;
             for (i = 0; i < 2; i++) {
-                map[i] = tile | (mark + 6) << 12;
-                map[i + 32] = (tile + 2) | (mark + 6) << 12;
+                map[i] = MAP_TILE(tile, mark + 6);
+                map[i + 32] = MAP_TILE(tile + 2, mark + 6);
                 tile++;
             }
         } else {
@@ -88,72 +86,72 @@ void ShowTradeCard(u16 card) {
                 map[i + 32] = 0;
             }
         }
-        map = MAP(0x294);
+        map = BG_MAP_CELL(0, 10, 10);
         tile = 184;
         for (i = 0; i < 2; i++) {
             for (j = 0; j < 2; j++) {
-                map[j] = tile | 0x4000;
-                map[j + 2] = (tile + 4) | 0x5000;
+                map[j] = MAP_TILE(tile, 4);
+                map[j + 2] = MAP_TILE(tile + 4, 5);
                 tile++;
             }
             map += 32;
         }
-        map = MAP(0x29E);
+        map = BG_MAP_CELL(0, 15, 10);
         tile = 182;
         for (i = 0; i < 2; i++) {
-            *map = tile++ | 0x3000;
+            *map = MAP_TILE(tile++, 3);
             map += 32;
         }
         if (HasVariableAtkDef(card)) {
             if (FirstOfAtkText(FindStatText(card)) == '?') {
-                map = MAP(0x2A6);
-                *map = 0x30B4;
-            } else WriteNumberToBgMap(MAP(0x2A6), CARD_STATS_ATK(card_stats[card]) * 10, 4, 0);
-        } else WriteNumberToBgMap(MAP(0x2A6), CARD_STATS_ATK(card_stats[card]) * 10, 4, 0);
+                map = BG_MAP_CELL(0, 19, 10);
+                *map = MAP_TILE(0xB4, 3);
+            } else WriteNumberToBgMap(BG_MAP_CELL(0, 19, 10), CARD_STATS_ATK(card_stats[card]) * 10, 4, 0);
+        } else WriteNumberToBgMap(BG_MAP_CELL(0, 19, 10), CARD_STATS_ATK(card_stats[card]) * 10, 4, 0);
         if (HasVariableAtkDef(card) && FirstOfDefText(FindStatText(card)) == '?') {
-            map = MAP(0x2E6);
-            *map = 0x30B4;
-        } else WriteNumberToBgMap(MAP(0x2E6), CARD_STATS_DEF(card_stats[card]) * 10, 4, 0);
+            map = BG_MAP_CELL(0, 19, 11);
+            *map = MAP_TILE(0xB4, 3);
+        } else WriteNumberToBgMap(BG_MAP_CELL(0, 19, 11), CARD_STATS_DEF(card_stats[card]) * 10, 4, 0);
     } else {
-        map = MAP(0x1D4);
+        map = BG_MAP_CELL(0, 10, 7);
         for (i = 0; i < 12; i++) *map++ = 0;
-        map = MAP(0x29E);
+        map = BG_MAP_CELL(0, 15, 10);
         for (i = 0; i < 5; i++) {
             map[i] = 0;
             map[i + 32] = 0;
         }
-        map = MAP(0x2AA);
+        map = BG_MAP_CELL(0, 21, 10);
         for (i = 0; i < 2; i++) {
             map[i] = 0;
             map[i + 32] = 0;
         }
         LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 0xB8), ATTRIBUTE_ICON(card_stats[card]), 128);
         LoadDataInWordChuncks(BG_PALETTE(4), ATTRIBUTE_ICON_PALETTE(card_stats[card]), 32);
-        map = MAP(0x294);
+        map = BG_MAP_CELL(0, 10, 10);
         tile = 184;
         for (i = 0; i < 2; i++) {
-            for (j = 0; j < 2; j++) map[j] = tile++ | 0x4000;
+            for (j = 0; j < 2; j++) map[j] = MAP_TILE(tile++, 4);
             map += 32;
         }
         if (CARD_STATS_SUBTYPE(card_stats[card])) {
             LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 0xBC), SPELL_TRAP_ICON(card_stats[card]), 128);
             LOAD_PALETTES(BG_PALETTE(5), icon_spell_trap_pal, 1);
         }
-        map = MAP(0x298);
+        map = BG_MAP_CELL(0, 12, 10);
         tile = 188;
         for (i = 0; i < 2; i++) {
             for (j = 0; j < 2; j++) {
-                if (CARD_STATS_SUBTYPE(card_stats[card])) map[j] = tile++ | 0x5000;
+                if (CARD_STATS_SUBTYPE(card_stats[card])) map[j] = MAP_TILE(tile++, 5);
                 else map[j] = 0;
             }
             map += 32;
         }
     }
-    map = MAP(0xA00);
+    map = BG_MAP_CELL(1, 0, 8);
     tile = 0x120;
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 32; j++) {
-            if (j <= 24) map[j] = tile++ | 0x2000;
+            if (j <= 24) map[j] = MAP_TILE(tile++, 2);
             else {
                 map[j] = 0;
                 tile++;

@@ -31,7 +31,7 @@ void DrawPointingHandLayout2(u8 kind, u8 player, u8 zone, u8 index, u16 frame) {
     if (view != 0) FieldView.view = view;
     position = GetPlacePositionLayout2(cursor);
     x = position;
-    y = position >> 16;
+    y = SCREEN_Y(position);
     if (kind != 0) {
         x -= 24;
         y -= 24;

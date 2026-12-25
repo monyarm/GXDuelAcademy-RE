@@ -13,7 +13,7 @@ void F_080C1734(void) {
     for (; i <= 2; i++) {
         r = (u32)__modsi3(t + i, 3);
         r <<= 16;
-        AddOamEntry(0x100000 | x, OBJ_16x16, (u16)(((r >> 15) + 0x2CC) | 0x3800));
+        AddOamEntry(0x100000 | x, OBJ_16x16, OBJ_TILE((r >> 15) + 0x2CC, 2, 3));
         x += 0x28;
     }
 }

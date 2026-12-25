@@ -17,11 +17,11 @@ void DrawTimeLeft(u32 time) {
     s32 i;
 
     if (warning && (SysState.frame_count >> 2 & 1)) palette = 2;
-    AddOamEntry(SCREEN_POSITION(207, 116), OBJ_8x8, palette << 12 | (hours % 10 + DIGIT_TILE));
+    AddOamEntry(SCREEN_POSITION(207, 116), OBJ_8x8, OBJ_TILE(hours % 10 + DIGIT_TILE, 0, palette));
     for (i = 0; i < 2; i++) {
-        AddOamEntry(POSITION(219 - i * 5, 116), OBJ_8x8, palette << 12 | (minutes % 10 + DIGIT_TILE));
+        AddOamEntry(POSITION(219 - i * 5, 116), OBJ_8x8, OBJ_TILE(minutes % 10 + DIGIT_TILE, 0, palette));
         minutes /= 10;
-        AddOamEntry(POSITION(231 - i * 5, 116), OBJ_8x8, palette << 12 | (seconds % 10 + DIGIT_TILE));
+        AddOamEntry(POSITION(231 - i * 5, 116), OBJ_8x8, OBJ_TILE(seconds % 10 + DIGIT_TILE, 0, palette));
         seconds /= 10;
         AddOamEntry(POSITION(i * 32 + 176, 112), OBJ_32x16, i * 4 + 844);
     }

@@ -63,10 +63,11 @@ void RunDragonCannonFusion(void) {
             if (card == DUEL_FIELD->select.summon_cost_cards) {
                 switch (DUEL_FIELD->select.summon_cost_step) {
                     case 0:
-                        MonsterRecord.tributes = (u16)(location | 0xFF00) | 0xFFFF0000;
+                        MonsterRecord.tributes = (u16)(location | 0xFF00) | NO_THIRD_TRIBUTE;
                         break;
                     case 1:
-                        MonsterRecord.tributes = (u8)MonsterRecord.tributes | location << 8 | 0xFFFF0000;
+                        MonsterRecord.tributes =
+                            LOW_BYTE(MonsterRecord.tributes) | location << 8 | NO_THIRD_TRIBUTE;
                         break;
                     case 2:
                         MonsterRecord.tributes = (u16)MonsterRecord.tributes | (u16)(location | 0xFF00) << 16;

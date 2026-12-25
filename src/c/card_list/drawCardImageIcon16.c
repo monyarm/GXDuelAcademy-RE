@@ -6,7 +6,7 @@ void F_080DF0C4(u32 position, u32 a1, const u8 *tile, u32 a3);
 /* one 8x8 tile after the other */
 void DrawCardImageIcon16(u32 position, u16 a1, const u8 *tiles, u32 a3) {
     u16 x = position;
-    u16 y = position >> 16;
+    u16 y = SCREEN_Y(position);
 
     F_080DF0C4(POSITION(x, y), a1, tiles, a3);
     tiles += 32;

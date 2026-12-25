@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/duel.h"
 #include "audio_ids.h"
 #include "game/card_list.h"
 #include "structs/CardListData.h"
@@ -41,8 +42,7 @@ u32 RunTutorialStep(void) {
     arg2 = GetArg2(script, Tutorial.step);
     switch (GetKind(script, Tutorial.step)) {
         case TUTORIAL_TEXT:
-            PushCardListCommand(LIST_COMMAND_START_TUTORIAL, (u16)(u32)FindHelpText(arg2),
-                                (u32)FindHelpText(arg2) >> 16, what);
+            PushCardListCommand(LIST_COMMAND_START_TUTORIAL, WORD_PARAMS(FindHelpText(arg2)), what);
             break;
         case TUTORIAL_HAND:
             PushCardListCommand(LIST_COMMAND_SHOW_TUTORIAL_HAND, what, arg2, 0);

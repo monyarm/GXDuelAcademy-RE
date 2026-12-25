@@ -40,6 +40,8 @@ struct MonsterRecord
 ASSERT_SIZE(MonsterRecord, 0x68);
 
 #define NO_TRIBUTES 0xFFFFFF
+/* or-ed to those of one or two */
+#define NO_THIRD_TRIBUTE 0xFFFF0000
 
 extern struct MonsterRecord MonsterRecord;
 

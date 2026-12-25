@@ -1,13 +1,12 @@
 #include "global.h"
+#include "game/pack_draw.h"
 #include "game/card.h"
 #include "packs.h"
 #include "structs/PackHeader.h"
 #include "structs/SaveData.h"
 
 extern const u16 card_total_number;
-s32 Random(void);
 u16 GetCardCollectionCount(u32);
-u16 IsCardDrawn(u16 card, u16 *cards, u16 count);
 
 /* draws the cards of Dorothy's Gift: up to a third of them ones the player does not have, the others any */
 void DrawGiftPackCards(u16 *cards) {
@@ -25,7 +24,7 @@ void DrawGiftPackCards(u16 *cards) {
         for (card = 1; card <= card_total_number; card++) {
             if ((u8)SaveData.cards[card - 1].count == 0) {
                 if (n == pick) {
-                    if (!IsCardDrawn(card, cards, drawn)) cards[drawn++] = card & 0x1FFF;
+                    if (!IsCardDrawn(card, cards, drawn)) cards[drawn++] = DRAWN_NUMBER(card);
                     break;
                 }
                 n++;
@@ -35,15 +34,7 @@ void DrawGiftPackCards(u16 *cards) {
     while (drawn < size) {
         u16 pick = Random() % card_total_number + 1;
 
-        if (!IsCardDrawn(pick, cards, drawn)) cards[drawn++] = pick & 0x1FFF;
+        if (!IsCardDrawn(pick, cards, drawn)) cards[drawn++] = DRAWN_NUMBER(pick);
     }
-    for (i = 0; i < size; i++) {
-        u16 a = Random() % size;
-        u16 b = Random() % size;
-        u16 swapped = cards[a];
-
-        if (a == b) b = (b + 1) % size;
-        cards[a] = cards[b];
-        cards[b] = swapped;
-    }
+    SHUFFLE_DRAWN_CARDS(cards, size, i)
 }

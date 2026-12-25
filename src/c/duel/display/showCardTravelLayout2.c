@@ -59,10 +59,10 @@ s32 ShowCardTravelLayout2(void) {
             speed = GetScrollSpeed();
             position = GetZonePositionLayout2(player, zone, index, FieldView.view);
             DuelFieldState.scratch_2 = position;
-            DuelFieldState.scratch_3 = position >> 16;
+            DuelFieldState.scratch_3 = SCREEN_Y(position);
             GET_POSITION(GetZonePositionLayout2(from_player, from_zone, from_index, FieldView.view));
             x = position;
-            y = position >> 16;
+            y = SCREEN_Y(position);
             DuelFieldState.scratch_2 -= x;
             DuelFieldState.scratch_3 -= y;
             rotation = 0;
@@ -100,7 +100,7 @@ s32 ShowCardTravelLayout2(void) {
             END_TOKEN_TRAVEL(zone)
             GET_POSITION(GetZonePositionLayout2(from_player, from_zone, from_index, FieldView.view));
             x = position;
-            y = position >> 16;
+            y = SCREEN_Y(position);
             speed = GetScrollSpeed();
             turns = 0;
             dx = (s16)DuelFieldState.scratch_2 * DuelFieldState.frames / 12;
@@ -144,7 +144,7 @@ s32 ShowCardTravelLayout2(void) {
             if (defense) rotation += QUARTER_TURN;
             position = GetZonePositionLayout2(player, zone, index, FieldView.view);
             x = position;
-            y = position >> 16;
+            y = SCREEN_Y(position);
             DRAW_CARD(DuelFieldState.scratch, SCALE_ROTATION(256, rotation))
             DuelFieldState.flags |= FIELD_CARD_AT_BACK;
             FieldView.moving = 0;

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/MonsterRecord.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
 #include "audio_ids.h"
@@ -237,7 +238,7 @@ void RunSummonCommand(u16 face_up, u16 special) {
                 SPECIAL_SUMMON(SUMMON_PROPER);
             } else {
                 RecordNormalSummon(0, DuelState.command_location,
-                                   DUEL_FIELD->select.summon_cost_cards | 0xFFFF0000, face_up);
+                                   DUEL_FIELD->select.summon_cost_cards | NO_THIRD_TRIBUTE, face_up);
             }
             END_COMMAND();
         case 10:
@@ -262,7 +263,7 @@ void RunSummonCommand(u16 face_up, u16 special) {
             if (CanTributeCard(location, tribute_for, DuelState.command_location)) {
                 PlaySfx(SOUND_CONFIRM);
                 QueueActionParams(ACTION_REFRESH_SELECTED_CARD, location, 1);
-                DUEL_FIELD->select.summon_cost_cards = location | 0xFF00;
+                DUEL_FIELD->select.summon_cost_cards = HALFWORD(location, LOCATION_NONE);
                 DUEL_FIELD->select.command_step++;
             } else {
                 PlaySfx(SOUND_ERROR);

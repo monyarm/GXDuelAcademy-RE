@@ -14,7 +14,7 @@ void DrawNegatedMarkLayout2(void);
 void DrawCardLinkMarksLayout2(void);
 
 void DrawFieldMarksLayout2(void) {
-    u32 flipped = 0;
+    u32 priority = 0;
     s32 shown = 0;
 
     if (FieldView.moving) return;
@@ -25,14 +25,14 @@ void DrawFieldMarksLayout2(void) {
 
         switch (DuelFieldState.cursor_row) {
             case 0:
-                flipped = 1;
+                priority = 1;
                 break;
             case 5:
                 x += 4;
                 y -= 4;
                 break;
         }
-        AddOamEntry(POSITION(x, y), OBJ_32x32, flipped << 10 | 14);
+        AddOamEntry(POSITION(x, y), OBJ_32x32, OBJ_TILE(14, priority, 0));
     } else {
         DuelFieldState.flags &= ~FIELD_CURSOR_SHOWN;
     }

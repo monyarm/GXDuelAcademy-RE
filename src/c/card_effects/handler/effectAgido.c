@@ -21,8 +21,7 @@ s32 EffectAgido(struct CardEffectArgs *args, u32 target) {
             args->targets[0] = Random() % 6 + 1;
             QueueActionParam(PLAYER_ACTION(args->player, ACTION_ROLL_DIE), args->targets[0]);
             if (CountEffectCandidates(args->player, CARD_AGIDO, args->targets[0]) > 0) return 127;
-            QueueActionParams(ACTION_SHOW_MESSAGE, (u16)(u32)str_there_is_no_card_you_can_special_summon,
-                              (u32)str_there_is_no_card_you_can_special_summon >> 16);
+            QueueActionParams(ACTION_SHOW_MESSAGE, WORD_PARAMS(str_there_is_no_card_you_can_special_summon));
             break;
         case 127:
             if (args->player == 1) {

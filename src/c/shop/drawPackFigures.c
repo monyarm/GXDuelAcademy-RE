@@ -27,9 +27,9 @@ void DrawPackFigures(u16 pack) {
 
         x |= y << 16;
         AddOamEntry(x, OBJ_16x16, OBJ_TILE(0x38, 0, 1));
-        AddOamEntry(POSITION(y, y), OBJ_8x16, (taken / 10u + 1) | 0x2000);
+        AddOamEntry(POSITION(y, y), OBJ_8x16, OBJ_TILE(taken / 10u + 1, 0, 2));
         x = 104;
         x |= y << 16;
-        AddOamEntry(x, OBJ_8x16, (taken % 10u + 1) | 0x2000);
+        AddOamEntry(x, OBJ_8x16, OBJ_TILE(taken % 10u + 1, 0, 2));
     }
 }

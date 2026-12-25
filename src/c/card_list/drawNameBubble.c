@@ -8,7 +8,7 @@ void AddFlippedOamEntry(u32 position, u32, u16 tile, u16 flip);
 /* draws a speech bubble with a name (the tables: its width) beside a point, to its left past x = 128 */
 void DrawNameBubble(u16 kind, u16 name, u32 position) {
     u16 x = position;
-    u16 y = position >> 16;
+    u16 y = SCREEN_Y(position);
     u16 left = x - 8;
     u16 flip = 0;
     u16 width;

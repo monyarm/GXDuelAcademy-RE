@@ -17,6 +17,9 @@
 #define BG_MAP(n)            ((u8 *)(&VRAM) + (n) * 0x800)
 #define BG_MAP_CELL(n, x, y) ((u16 *)((u8 *)(&VRAM) + (n) * 0x800 + (y) * 64 + (x) * 2))
 
+/* what a cell holds */
+#define MAP_TILE(tile, palette) ((tile) | (palette) << 12)
+
 /* REG_WINnH, REG_WINnV; the second one for sides that are computed */
 #define WINDOW_RANGE(from, to)       ((from) << 8 | (to))
 #define WINDOW_RANGE_BYTES(from, to) ((u8)(to) | (u8)(from) << 8)
