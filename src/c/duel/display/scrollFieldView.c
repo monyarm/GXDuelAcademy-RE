@@ -1,36 +1,13 @@
 #include "global.h"
-#include "structs/FieldView.h"
-#include "structs/SaveData.h"
+#include "game/field_view.h"
 
 /* only in the third layout; 1 when it is there */
 u16 ScrollFieldView(void) {
-    s32 frames;
-    s32 speed;
-    s32 value = (u16)(SAVE_ANIMATION_SPEED - 1) <= 1 ? 8 : (SAVE_ANIMATION_SPEED + 1) * 4;
+    s32 speed = GetScrollSpeed();
 
-    speed = value;
     switch (FieldView.step) {
         case 0:
-            FieldView.left = 0;
-            switch (FieldView.view) {
-                case 3:
-                    FieldView.left = 0;
-                    if (FieldView.scroll == 80) FieldView.far = 1;
-                    else FieldView.far = 0;
-                    break;
-                case 2:
-                    FieldView.left = 48;
-                    break;
-                case 1:
-                    FieldView.left = 80;
-                    if (FieldView.scroll == 0) FieldView.far = 1;
-                    else FieldView.far = 0;
-                    break;
-            }
-            FieldView.left -= FieldView.scroll;
-            if ((s16)FieldView.left < 0) frames = 0;
-            else frames = FieldView.left / speed;
-            FieldView.frames = frames;
+            PLAN_VIEW_SCROLL(FieldView.view, speed)
             FieldView.step++;
             break;
         case 1:

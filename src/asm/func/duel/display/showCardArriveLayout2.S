@@ -1,6 +1,6 @@
-.file "_F_080808F0.S"
+.file "showCardArriveLayout2.S"
 .thumb
-F_080808F0:
+ShowCardArriveLayout2:
     push	{r4, r5, r6, r7, lr}
     lsl	r0, r0, #16
     lsr	r3, r0, #16

@@ -2,14 +2,14 @@
 #include "structs/FieldPosition.h"
 #include "structs/TextState.h"
 #include "game/duel.h"
-u32 F_0807FBA0(s32 player, s32 n);
+u32 GetHandPositionLayout2(s32 player, s32 n);
 
 /* the screen position of a zone (or of the n-th card of a hand) */
-u32 GetZonePosition(s32 player, s32 zone, s32 n, u8 mode) {
+u32 GetZonePositionLayout2(s32 player, s32 zone, s32 n, u8 mode) {
     u16 x, y;
 
     if (zone == ZONE_HAND) {
-        u32 position = F_0807FBA0(player, n);
+        u32 position = GetHandPositionLayout2(player, n);
 
         x = position;
         y = position >> 16;

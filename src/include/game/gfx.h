@@ -28,6 +28,8 @@ void LoadTiles2D(void *dst, const void *tiles, u16 width, u16 height);
 void AddOamEntry(u32 position, u16 shape, u16 tile);
 /* scale: y << 16 | x, 0x100 = 1 */
 void AddScaledOamEntry(u32 position, u16 shape, u32 tile, u32 scale);
+/* scale_rotation: SCALE_ROTATION; 128 is a full turn */
+void AddRotatedOamEntry(u32 position, u16 shape, u16 tile, u32 scale_rotation);
 void ClearScreenFade(void);
 void PlaySfx(u32 sound);
 
@@ -39,6 +41,7 @@ void PlaySfx(u32 sound);
 #define OBJ_TILE(tile, priority, palette) ((palette) << 12 | (priority) << 10 | (tile))
 /* AddScaledOamEntry; 256 = 1 */
 #define OBJ_SCALE(x, y)                 ((u16)(y) << 16 | (x))
+#define SCALE_ROTATION(scale, rotation) ((scale) << 16 | (rotation))
 #define OBJ_TILE_ADDRESS(tile)          ((u8 *)&OBJ_VRAM + (tile) * 32)
 #define OBJ_TILE_PALETTE(tile, palette) ((tile) << 16 | (palette)) /* ObjAnimeInit */
 

@@ -11,7 +11,8 @@ enum DuelFieldFlag
     FIELD_COVERED = 0x40,      /* by a card's text, the cards of a battle or a chain's banner */
     FIELD_ATTACKER_MARK_LOADED = 0x80,
     FIELD_CURSOR_SHOWN = 0x100,
-    FIELD_TEXT_SLIDING = 0x400, /* a text over the full screen or a cut-in is shown */
+    FIELD_TEXT_SLIDING = 0x400,  /* a text over the full screen or a cut-in is shown */
+    FIELD_CARD_AT_BACK = 0x2000, /* the first sprite, a travelling card, goes behind the others */
 };
 
 struct DuelFieldState

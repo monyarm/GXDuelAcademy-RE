@@ -329,7 +329,7 @@ DrawSprites:
     ldrh	r4, [r4, #18]
     orr	r3, r4
     add	r1, r6, #0
-    bl	F_080E3574
+    bl	AddRotatedOamEntry
 .L_skip_18:
     add	r7, #1
     movs	r2, #4

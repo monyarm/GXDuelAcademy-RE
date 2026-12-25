@@ -4,7 +4,7 @@
 
 u16 RunCardAnimationLayout0(void);
 u16 RunCardAnimationLayout1(void);
-u16 F_080809C4(void);
+u16 RunCardAnimationLayout2(void);
 u16 F_0808E964(void);
 u16 F_0808E404(void);
 
@@ -18,7 +18,7 @@ s32 RunCardAnimation(void) {
             case 1:
                 return RunCardAnimationLayout1();
             case 2:
-                return F_080809C4();
+                return RunCardAnimationLayout2();
         }
     } else {
         switch (kind) {

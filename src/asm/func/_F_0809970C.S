@@ -383,7 +383,7 @@ F_0809970C:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_2
-    bl	F_080994C8
+    bl	MoveFirstSpritesToBack
 .L_skip_2:
     add	sp, #16
     pop	{r3, r4, r5}
