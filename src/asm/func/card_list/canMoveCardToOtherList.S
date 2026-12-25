@@ -1,6 +1,6 @@
-.file "_F_080AB5D0.S"
+.file "canMoveCardToOtherList.S"
 .thumb
-F_080AB5D0:
+CanMoveCardToOtherList:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}

@@ -1,6 +1,6 @@
-.file "_F_080908CC.S"
+.file "drawDamageNumber.S"
 .thumb
-F_080908CC:
+DrawDamageNumber:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9

@@ -24,7 +24,7 @@ u32 OpenRelatedCards(u16 player, u16 copy, u16 card) {
                 if (!F_080B5CEC(related, player, copy, card)) return 0;
                 break;
         }
-        CardListScreen.unk_18EE_3 = 1;
+        CardListScreen.adding_related = 1;
     }
     return 1;
 }

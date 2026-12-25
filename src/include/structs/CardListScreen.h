@@ -111,7 +111,7 @@ struct CardListScreen
     u16 text_box_shown:1;
     u16 option_picker_shown:1;
     u16 unk_18EE_2:1;
-    u16 unk_18EE_3:1;
+    u16 adding_related:1; /* one a frame (AddNextRelatedCard) */
     /* whose related cards are listed: bits 0..11 the card, 12 which copy, 13 the player */
     u32 related_card:14 __attribute__((packed));
     u8 unk_18F0_2:6;

@@ -7,7 +7,7 @@
 
 u16 ScrollCardTextKeys(void);
 void DrawCardText(u16 shown);
-void DrawCardArtWithDescription(u8 location);
+void LoadCardTextWindow(u8 location);
 
 /* while R is held; 1 when it is over */
 s32 ShowCardText(u8 location) {
@@ -32,7 +32,7 @@ s32 ShowCardText(u8 location) {
             REG_BLDCNT = 0x3F40;
             REG_BLDALPHA = 0;
             REG_BLDY = 0;
-            DrawCardArtWithDescription(location);
+            LoadCardTextWindow(location);
             DuelFieldState.step++;
             return 0;
         case 1:

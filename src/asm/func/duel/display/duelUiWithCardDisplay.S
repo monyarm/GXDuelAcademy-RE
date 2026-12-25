@@ -146,7 +146,7 @@ DuelUiWithCardDisplay:
     and	r0, r3
     cmp	r0, #0
     beq	.L_skip_8
-    bl	DuelCardIterationOrSelection
+    bl	AddNextRelatedCard
     cmp	r0, #0
     bne	.L_return
     movs	r0, #9

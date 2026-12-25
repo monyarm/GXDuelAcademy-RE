@@ -25,7 +25,7 @@ MoveCardToOtherList:
     ldr	r0, [sp, #4]
     add	r1, r7, #0
     add	r2, r6, #0
-    bl	F_080AB5D0
+    bl	CanMoveCardToOtherList
     cmp	r0, #0
     bne	.L_skip
     movs	r0, #0

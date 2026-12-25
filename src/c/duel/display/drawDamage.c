@@ -2,7 +2,7 @@
 #include "structs/SaveData.h"
 #include "structs/SysState.h"
 
-void F_080908CC(s32 x, s32 y, s32 number, s32 shape);
+void DrawDamageNumber(s32 x, s32 y, s32 number, s32 shape);
 
 /* draws the damage to a player's life points, moving at the start with `animated` */
 void DrawDamage(s32 player, s32 number, u16 animated) {
@@ -52,5 +52,5 @@ void DrawDamage(s32 player, s32 number, u16 animated) {
         palette = 2;
     }
     if (animated) palette -= SysState.frame_count >> 2 & 1;
-    F_080908CC(x, y, -number, palette);
+    DrawDamageNumber(x, y, -number, palette);
 }
