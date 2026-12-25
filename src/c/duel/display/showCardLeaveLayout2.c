@@ -63,11 +63,8 @@ s32 ShowCardLeaveLayout2(u8 screen) {
 
             if (view) FieldView.view = view;
             LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, sprites_field_cards_c_tiles_table[kind], 16, 4);
-            ObjAnimeInit(
-                OBJECT, sprites_field_cards_c_layouts_table[kind],
-                (DuelFieldState.scratch == CARD_FRAME_TOKEN ? 0 : (DuelFieldState.scratch & 15) + 1) |
-                    (kind == 4 ? 0x2000000 : 0x1F00000),
-                1);
+            ObjAnimeInit(OBJECT, sprites_field_cards_c_layouts_table[kind],
+                         FRAME_OBJ_PALETTE(DuelFieldState.scratch) | (kind == 4 ? 0x2000000 : 0x1F00000), 1);
             OBJECT->tiles_2d = 1;
             OBJECT->fixed_wait = 1;
             OBJECT->speed = 4 - SAVE_ANIMATION_SPEED;

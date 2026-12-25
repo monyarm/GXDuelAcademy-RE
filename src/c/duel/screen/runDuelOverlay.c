@@ -314,7 +314,7 @@ void RunDuelOverlay(void) {
                 case 2:
                     UpdateDuelDisplay();
                     if (FadeOut(1)) {
-                        DuelFieldState.unk_0_0 = 0;
+                        DuelFieldState.shown = 0;
                         SysState.vblank_callback = 0;
                         SetUpPuzzleField();
                         DuelState.list_step++;

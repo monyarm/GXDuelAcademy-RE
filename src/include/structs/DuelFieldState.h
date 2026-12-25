@@ -17,7 +17,7 @@ enum DuelFieldFlag
 
 struct DuelFieldState
 {
-    u8 unk_0_0:1;
+    u8 shown:1; /* the duel field is what the screen shows */
     u16 unk_0_1:8 __attribute__((packed));
     u16 step:8 __attribute__((packed));
     u16 show_step:8; /* of what the screen shows, once `step` has loaded it (battles, cut-ins) */

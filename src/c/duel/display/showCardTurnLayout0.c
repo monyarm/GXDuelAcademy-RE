@@ -82,7 +82,7 @@ s32 ShowCardTurnLayout0(void) {
             frame = GetCardFrame(GetCardAtPlace(player << 7 | zone | index << 8));
             LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, sprites_field_cards_b_tiles_table[sprite], 16, rows);
             ObjAnimeInit(OBJECT, sprites_field_cards_b_layouts_table[sprite],
-                         0x2000000 | (frame == CARD_FRAME_TOKEN ? 0 : (frame & 15) + 1), 1);
+                         0x2000000 | FRAME_OBJ_PALETTE(frame), 1);
             OBJECT->tiles_2d = 1;
             OBJECT->fixed_wait = 1;
             OBJECT->speed = 4 - SAVE_ANIMATION_SPEED;

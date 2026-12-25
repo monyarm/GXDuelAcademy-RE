@@ -51,8 +51,8 @@ s32 ShowCardPutDownLayout2(void) {
             if (view) FieldView.view = view;
             frame = GetCardFrame(GetCardAtPlace(place));
             LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, sprites_field_cards_c_tiles_table[5], 16, 4);
-            ObjAnimeInit(OBJECT, sprites_field_cards_c_layouts_table[5],
-                         0x1F00000 | (frame == CARD_FRAME_TOKEN ? 0 : (frame & 15) + 1), 1);
+            ObjAnimeInit(OBJECT, sprites_field_cards_c_layouts_table[5], 0x1F00000 | FRAME_OBJ_PALETTE(frame),
+                         1);
             OBJECT->tiles_2d = 1;
             OBJECT->fixed_wait = 1;
             OBJECT->reverse = 1;

@@ -374,7 +374,7 @@ F_080981B4:
     add	r1, r7, #0
     movs	r2, #3
     movs	r3, #1
-    bl	F_080993B4
+    bl	DrawFieldNumber
     lsl	r0, r4, #16
     orr	r0, r6
     movs	r1, #129
@@ -401,7 +401,7 @@ F_080981B4:
     mov	r1, r8
     movs	r2, #3
     movs	r3, #1
-    bl	F_080993B4
+    bl	DrawFieldNumber
     lsl	r0, r4, #16
     orr	r0, r6
     movs	r1, #129

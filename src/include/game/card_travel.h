@@ -47,7 +47,7 @@ s32 GetCardFrame(s32 location);
 #define HAS_CARD (DuelFieldState.scratch != CARD_FRAME_TOKEN)
 
 /* the tile of a card's sprite in the colors of its frame */
-#define FRAME_TILE(tile, frame) OBJ_TILE(tile, 1, (frame) == CARD_FRAME_TOKEN ? 0 : ((frame) & 15) + 1)
+#define FRAME_TILE(tile, frame) OBJ_TILE(tile, 1, FRAME_OBJ_PALETTE(frame))
 
 /* in its own block, which the register allocation of the original needs */
 #define GET_POSITION(call) \

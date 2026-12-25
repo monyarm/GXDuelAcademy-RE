@@ -89,6 +89,8 @@ enum CardFrame
     CARD_FRAME_CLOSED_ZONE = 6, /* the mark of a zone that cannot be used (DrawClosedZone) */
     CARD_FRAME_TOKEN = 7,
 };
+/* the OBJ palette with the colors of a card frame */
+#define FRAME_OBJ_PALETTE(frame) ((frame) == CARD_FRAME_TOKEN ? 0 : ((frame) & 15) + 1)
 
 /* the zones of a duelist's field and piles (DuelCard.zone); the field zones are slot ranges
    of TargetSelect: monsters 0..4, Spell/Trap 5..9, field 10 */

@@ -2,14 +2,14 @@
 #include "structs/DuelFieldState.h"
 
 void UpdateDuelDisplay(void) {
-    if ((1 & *(u8 *)&DuelFieldState) != 0) {
+    if (DuelFieldState.shown) {
         RunDuelScreenState();
         F_0809A588();
         DrawFieldCursor();
-        if ((65 & ((u16 *)&DuelFieldState)[2]) == 0) {
+        if (!(DuelFieldState.flags & (FIELD_COVERED | FIELD_CHANGING_LAYOUT))) {
             DrawDuelFieldMarks();
             DrawHands();
         }
-        F_0809970C();
+        DrawFieldStatus();
     }
 }

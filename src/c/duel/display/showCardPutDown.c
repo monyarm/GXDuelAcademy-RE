@@ -35,8 +35,8 @@ s32 ShowCardPutDown(void) {
             u8 frame = GetCardFrame(GetCardAtPlace(player << 7 | zone | index << 8));
 
             LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, sprites_field_cards_a_tiles_table[5], 16, 4);
-            ObjAnimeInit(OBJECT, sprites_field_cards_a_layouts_table[5],
-                         0x2000000 | (frame == CARD_FRAME_TOKEN ? 0 : (frame & 15) + 1), 1);
+            ObjAnimeInit(OBJECT, sprites_field_cards_a_layouts_table[5], 0x2000000 | FRAME_OBJ_PALETTE(frame),
+                         1);
             OBJECT->tiles_2d = 1;
             OBJECT->fixed_wait = 1;
             OBJECT->reverse = 1;
