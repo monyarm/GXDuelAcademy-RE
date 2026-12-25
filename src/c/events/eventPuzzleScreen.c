@@ -7,12 +7,12 @@
 void ClearScreenFade(void);
 s32 FadeOut(s32 speed);
 s32 FadeIn(s32 speed);
-void RoomCleanupForMenu(u32);
+void LeaveRoomForScreen(u32);
 u16 InitPuzzleScreen(void);
 u16 RunPuzzleScreen(void);
 void ClearRoomNpcs(void);
 void F_0809BF84(void);
-s32 RoomMenuTransitionUpdate(u32, u32);
+s32 ReturnToRoom(u32, u32);
 void FadeScreenToBlack(void);
 
 s32 EventPuzzleScreen(void) {
@@ -29,7 +29,7 @@ s32 EventPuzzleScreen(void) {
     switch (RoomState.step) {
         case 0:
             if (FadeOut(SAVE_ANIMATION_SPEED + 1) != 1) break;
-            RoomCleanupForMenu(0);
+            LeaveRoomForScreen(0);
             RoomState.step++;
             break;
         case 1:
@@ -43,7 +43,7 @@ s32 EventPuzzleScreen(void) {
             RoomState.step++;
             break;
         case 3:
-            if (RoomMenuTransitionUpdate(0, 1) != 1) break;
+            if (ReturnToRoom(0, 1) != 1) break;
             FadeScreenToBlack();
             RoomState.step++;
             break;

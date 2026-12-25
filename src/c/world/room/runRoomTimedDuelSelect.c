@@ -6,7 +6,7 @@
 
 s32 FadeOut(s32 speed);
 s16 GetPlayingSong(void);
-void RoomCleanupForMenu(u32);
+void LeaveRoomForScreen(u32);
 u16 InitTimedDuelSelect(void);
 u16 RunTimedDuelSelect(void);
 
@@ -17,7 +17,7 @@ s32 RunRoomTimedDuelSelect(void) {
             if (FadeOut(SAVE_ANIMATION_SPEED + 1) == 1) {
                 REG_DISPCNT = 0;
                 RoomState.previous_song = GetPlayingSong();
-                RoomCleanupForMenu(0);
+                LeaveRoomForScreen(0);
                 SysState.step_2++;
             }
             break;

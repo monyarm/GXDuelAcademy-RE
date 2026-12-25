@@ -6,7 +6,7 @@
 #include "structs/SysState.h"
 void ClearDialogueFunction(s32 index);
 void F_0809C030(void);
-void F_080A1814(void);
+void CloseMessageWindow(void);
 void RestockPacks(void);
 u16 AdvanceTime(void);
 void ClearFlag(s32 flag);
@@ -20,7 +20,7 @@ s32 EndDay(void) {
     REG_DISPCNT = 0;
     for (i = 0; i < 3; i++) ClearDialogueFunction(i);
     F_0809C030();
-    F_080A1814();
+    CloseMessageWindow();
     CloseSprites();
     SysState.vblank_callback = NULL;
     if (WEEKDAY(SaveData.today) == MONDAY) {

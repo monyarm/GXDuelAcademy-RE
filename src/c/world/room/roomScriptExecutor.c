@@ -1,13 +1,8 @@
 #include "global.h"
+#include "game/room.h"
 #include "structs/RoomState.h"
 
 extern void (*const table_17D6F98[])(const u16 *args);
-
-struct EventCommand
-{
-    u16 opcode:12;
-    u8 halfwords:4;
-};
 
 /* runs the commands of an event script that do not take time, up to the next one that does */
 s32 RoomScriptExecutor(void) {

@@ -7,12 +7,12 @@
 void ClearScreenFade(void);
 s32 FadeOut(s32 speed);
 s32 FadeIn(s32 speed);
-void RoomCleanupForMenu(u32);
+void LeaveRoomForScreen(u32);
 void ClearEndingScreen(void);
 u16 RunEnding(void);
 void ClearRoomNpcs(void);
 void F_0809BF84(void);
-s32 RoomMenuTransitionUpdate(u32, u32);
+s32 ReturnToRoom(u32, u32);
 void FadeScreenToBlack(void);
 
 /* event opcode 55: runs the ending and goes back to the room, or stays dark for args[0] */
@@ -31,7 +31,7 @@ s32 EventIntro(const u16 *args) {
     switch (RoomState.step) {
         case 0:
             if (FadeOut(1) != 1) break;
-            RoomCleanupForMenu(1);
+            LeaveRoomForScreen(1);
             RoomState.step++;
             break;
         case 1:
@@ -45,7 +45,7 @@ s32 EventIntro(const u16 *args) {
             RoomState.step++;
             break;
         case 3:
-            if (RoomMenuTransitionUpdate(0, 1) != 1) break;
+            if (ReturnToRoom(0, 1) != 1) break;
             if (skip != 1) {
                 done = 1;
                 break;

@@ -7,7 +7,7 @@
 
 s32 FadeOut(u32 speed);
 u16 GetPlayingSong(void);
-void RoomCleanupForMenu(u32 a);
+void LeaveRoomForScreen(u32 a);
 u16 InitPuzzleScreen(void);
 u16 RunPuzzleScreen(void);
 void PlayMusic(u32 music);
@@ -19,7 +19,7 @@ s32 RunPuzzleMenu(void) {
             if (FadeOut(SAVE_ANIMATION_SPEED + 1) == 1) {
                 REG_DISPCNT = 0;
                 RoomState.previous_song = GetPlayingSong();
-                RoomCleanupForMenu(0);
+                LeaveRoomForScreen(0);
                 SysState.step_2++;
             }
             break;

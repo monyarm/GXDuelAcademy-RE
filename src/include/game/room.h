@@ -48,11 +48,18 @@ enum NightRoomStep
 /* what the running step, which must then return 1, is followed by */
 #define NEXT_NIGHT_ROOM_STEP(step) SysState.step_1 = (step) - 1
 
+/* the first halfword of a command of an event script */
+struct EventCommand
+{
+    u16 opcode:12;
+    u8 halfwords:4; /* of the whole command */
+};
+
 /* the size of the message window, in tiles, for DrawMessageWindow */
 #define WINDOW_SIZE(width, height) ((u16)(width) | (height) << 16)
 #define FULL_WINDOW                WINDOW_SIZE(30, 9)
 
 void LoadMessageWindow(s32 set);
-void DrawMessageWindow(u32 size, u32 clear);
+void DrawMessageWindow(u32 size, u16 clear);
 
 #endif

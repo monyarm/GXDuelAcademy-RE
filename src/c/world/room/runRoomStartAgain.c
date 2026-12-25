@@ -7,7 +7,7 @@
 
 extern const StepFunc room_steps[];
 void F_0809C030(void);
-void F_080A1814(void);
+void CloseMessageWindow(void);
 
 /* a room step that runs the steps 1..5 itself, then goes on with step 14 */
 s32 RunRoomStartAgain(void) {
@@ -26,7 +26,7 @@ s32 RunRoomStartAgain(void) {
     }
     if (SysState.step_2 == 6) {
         F_0809C030();
-        F_080A1814();
+        CloseMessageWindow();
         NEXT_NIGHT_ROOM_STEP(NIGHT_ROOM_ADVANCE_TIME);
         return 1;
     }

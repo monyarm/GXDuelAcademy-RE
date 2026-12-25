@@ -13,13 +13,13 @@ void StartMessage(const char *text, u32 size);
 u32 RunMessage(void);
 s32 FadeOut(s32 speed);
 s32 FadeIn(s32 speed);
-void RoomCleanupForMenu(u32);
+void LeaveRoomForScreen(u32);
 void AddPacksToBasket(u32, u32, u32 pack, u32);
 u16 OpenBasketPacks(void);
 u16 RunPackOpening(void);
 void ClearRoomNpcs(void);
 void F_0809BF84(void);
-s32 RoomMenuTransitionUpdate(u32, u32);
+s32 ReturnToRoom(u32, u32);
 void FadeScreenToBlack(void);
 
 s32 EventGivePack(const u16 *args) {
@@ -45,7 +45,7 @@ s32 EventGivePack(const u16 *args) {
             break;
         case 1:
             if (FadeOut(SAVE_ANIMATION_SPEED + 1) != 1) break;
-            RoomCleanupForMenu(0);
+            LeaveRoomForScreen(0);
             RoomState.step++;
             AddPacksToBasket(1, 1, pack, 1);
             break;
@@ -60,7 +60,7 @@ s32 EventGivePack(const u16 *args) {
             RoomState.step++;
             break;
         case 4:
-            if (RoomMenuTransitionUpdate(0, 0) != 1) break;
+            if (ReturnToRoom(0, 0) != 1) break;
             FadeScreenToBlack();
             RoomState.step++;
             break;

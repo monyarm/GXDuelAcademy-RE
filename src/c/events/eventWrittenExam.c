@@ -11,9 +11,9 @@ void InitExamScreen(struct ExamScreen *screen, void *npcs, void *layer_buffer, u
 void ExamVBlank(void);
 void ClearScreenFade(void);
 s32 FadeOut(s32 speed);
-void RoomCleanupForMenu(u32 music);
+void LeaveRoomForScreen(u32 music);
 u16 RunExamSteps(void);
-s32 RoomMenuTransitionUpdate(u32, u32);
+s32 ReturnToRoom(u32, u32);
 void FadeScreenToBlack(void);
 s32 FadeIn(s32 speed);
 const u16 *GetEventScript(u32 event);
@@ -49,7 +49,7 @@ s32 EventWrittenExam(const u16 *args) {
     switch (RoomState.step) {
         case 0:
             if (FadeOut(SAVE_ANIMATION_SPEED + 1) == 1) {
-                RoomCleanupForMenu(1);
+                LeaveRoomForScreen(1);
                 RoomState.step++;
             }
             break;
@@ -61,7 +61,7 @@ s32 EventWrittenExam(const u16 *args) {
             }
             break;
         case 2:
-            if (RoomMenuTransitionUpdate(event, 1) == 1) {
+            if (ReturnToRoom(event, 1) == 1) {
                 RoomState.frame_callback = NULL;
                 FadeScreenToBlack();
                 RoomState.step++;

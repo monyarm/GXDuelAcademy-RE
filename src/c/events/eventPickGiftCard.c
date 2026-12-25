@@ -28,8 +28,8 @@ u32 RunMessage(void);
 void ClearScreenFade(void);
 s32 FadeOut(s32 speed);
 s32 FadeIn(s32 speed);
-void RoomCleanupForMenu(u32);
-s32 RoomMenuTransitionUpdate(u32, u32);
+void LeaveRoomForScreen(u32);
+s32 ReturnToRoom(u32, u32);
 void FadeScreenToBlack(void);
 void UpdateHeadChecksum(void);
 
@@ -59,7 +59,7 @@ s32 EventPickGiftCard(void) {
             break;
         case 2:
             if (FadeOut(SAVE_ANIMATION_SPEED + 1) == 1) {
-                RoomCleanupForMenu(0);
+                LeaveRoomForScreen(0);
                 CommandWork.step++;
             }
             break;
@@ -73,7 +73,7 @@ s32 EventPickGiftCard(void) {
             }
             break;
         case 5:
-            if (RoomMenuTransitionUpdate(0, 0) == 1) {
+            if (ReturnToRoom(0, 0) == 1) {
                 FadeScreenToBlack();
                 CommandWork.step++;
             }

@@ -5,11 +5,11 @@
 #include "structs/SaveData.h"
 
 s32 GetPlayerRoom(void);
-void RoomCleanupForMenu(u32);
+void LeaveRoomForScreen(u32);
 void ClearRoomNpcs(void);
 void F_0809BF84(void);
 void UpdateHeadChecksum(void);
-s32 RoomMenuTransitionUpdate(u32, u32);
+s32 ReturnToRoom(u32, u32);
 void FadeScreenToBlack(void);
 s32 FadeIn(s32 speed);
 s32 FadeOut(s32 speed);
@@ -32,7 +32,7 @@ s32 EventGotoRoom(const u16 *args) {
     switch (RoomState.step) {
         case 0:
             if (FadeOut(SAVE_ANIMATION_SPEED + 1) == 1) {
-                RoomCleanupForMenu(0);
+                LeaveRoomForScreen(0);
                 RoomState.step++;
             }
             break;
@@ -45,7 +45,7 @@ s32 EventGotoRoom(const u16 *args) {
             RoomState.step++;
             break;
         case 2:
-            if (RoomMenuTransitionUpdate(0, 0) == 1) {
+            if (ReturnToRoom(0, 0) == 1) {
                 FadeScreenToBlack();
                 RoomState.step++;
             }

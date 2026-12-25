@@ -7,7 +7,7 @@
 void ClearScreenFade(void);
 s32 FadeOut(s32 speed);
 s32 FadeIn(s32 speed);
-void RoomCleanupForMenu(u32);
+void LeaveRoomForScreen(u32);
 u16 OpenNameEntry(void);
 s32 F_080A8810(void);
 void SetEnteredName(u8 *name);
@@ -18,7 +18,7 @@ u16 CloseNameEntry(void);
 s32 CopyEnteredName(u8 *name);
 void ClearRoomNpcs(void);
 void F_0809BF84(void);
-s32 RoomMenuTransitionUpdate(u32, u32);
+s32 ReturnToRoom(u32, u32);
 void FadeScreenToBlack(void);
 
 /* lets the player enter their name; goes to the script args[0] if they do not */
@@ -37,7 +37,7 @@ s32 EventNameEntry(const u16 *args) {
     switch (RoomState.step) {
         case 0:
             if (FadeOut(SAVE_ANIMATION_SPEED + 1) != 1) break;
-            RoomCleanupForMenu(0);
+            LeaveRoomForScreen(0);
             RoomState.step++;
             break;
         case 1:
@@ -67,7 +67,7 @@ s32 EventNameEntry(const u16 *args) {
             RoomState.step++;
             break;
         case 6:
-            if (RoomMenuTransitionUpdate(RoomState.name_entered ? 0 : script, 0) != 1) break;
+            if (ReturnToRoom(RoomState.name_entered ? 0 : script, 0) != 1) break;
             FadeScreenToBlack();
             RoomState.step++;
             break;

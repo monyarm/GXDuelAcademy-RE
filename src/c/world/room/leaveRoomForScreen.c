@@ -10,7 +10,7 @@ u16 GetPlayingSong(void);
 void FadeOutMusic(void);
 
 /* puts the room away for another screen; music: its song too */
-void RoomCleanupForMenu(u16 music) {
+void LeaveRoomForScreen(u16 music) {
     u32 i;
 
     for (i = 0; i < 2; i++) {

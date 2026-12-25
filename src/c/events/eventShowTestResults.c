@@ -7,13 +7,13 @@
 void ClearScreenFade(void);
 s32 FadeOut(s32 speed);
 s32 FadeIn(s32 speed);
-void RoomCleanupForMenu(u32);
+void LeaveRoomForScreen(u32);
 u16 LoadStudentRanking(void);
 s32 FadeInStudentRanking(void);
 s32 RunStudentRanking(void);
 s32 F_080CADFC(void);
 s32 F_080CAE18(void);
-s32 RoomMenuTransitionUpdate(u32, u32);
+s32 ReturnToRoom(u32, u32);
 void FadeScreenToBlack(void);
 
 s32 EventShowTestResults(void) {
@@ -30,7 +30,7 @@ s32 EventShowTestResults(void) {
     switch (RoomState.step) {
         case 0:
             if (FadeOut(SAVE_ANIMATION_SPEED + 1) != 1) break;
-            RoomCleanupForMenu(1);
+            LeaveRoomForScreen(1);
             RoomState.step++;
             break;
         case 1:
@@ -54,7 +54,7 @@ s32 EventShowTestResults(void) {
             RoomState.step++;
             break;
         case 6:
-            if (RoomMenuTransitionUpdate(0, 1) != 1) break;
+            if (ReturnToRoom(0, 1) != 1) break;
             FadeScreenToBlack();
             RoomState.step++;
             break;

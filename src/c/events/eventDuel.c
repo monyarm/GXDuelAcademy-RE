@@ -20,10 +20,10 @@ void CountDuelResult(u32 character, u32 result);
 void ClearScreenFade(void);
 s32 FadeOut(s32 speed);
 s32 FadeIn(s32 speed);
-void RoomCleanupForMenu(u32);
+void LeaveRoomForScreen(u32);
 void ClearRoomNpcs(void);
 void F_0809BF84(void);
-s32 RoomMenuTransitionUpdate(u32, u32);
+s32 ReturnToRoom(u32, u32);
 void FadeScreenToBlack(void);
 
 /* args: the duel, the events to go on with if it is won, lost or drawn */
@@ -73,7 +73,7 @@ s32 EventDuel(const u16 *args) {
     switch (RoomState.step) {
         case 0:
             if (FadeOut(SAVE_ANIMATION_SPEED + 1) == 1) {
-                RoomCleanupForMenu(0);
+                LeaveRoomForScreen(0);
                 RoomState.step++;
             }
             break;
@@ -104,7 +104,7 @@ s32 EventDuel(const u16 *args) {
             RoomState.step++;
             break;
         case 3:
-            if (RoomMenuTransitionUpdate(event, 1) == 1) {
+            if (ReturnToRoom(event, 1) == 1) {
                 FadeScreenToBlack();
                 RoomState.step++;
             }
