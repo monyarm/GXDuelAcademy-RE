@@ -13,7 +13,7 @@ s32 DuelListPressL(void) {
             if (GoToNextListEntry(0)) return 1;
             break;
         case LIST_MODE_SORT_BOX:
-            PushCardListCommand(LIST_COMMAND_SORT, CardListScreen.box_choice | 0x8000, 0, 0);
+            PushCardListCommand(LIST_COMMAND_SORT, CardListScreen.box_choice | SORT_DESCENDING, 0, 0);
             PushCardListCommand(LIST_COMMAND_CLOSE_SORT_BOX, 0, 0, 0);
             return 1;
     }

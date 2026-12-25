@@ -1,6 +1,7 @@
 #include "global.h"
 #include "audio_ids.h"
 #include "sheets.h"
+#include "game/duel_tiles.h"
 #include "game/gfx.h"
 #include "game/objanime.h"
 #include "structs/DuelFieldState.h"
@@ -14,10 +15,11 @@ s32 RunDuelStartScreen(void) {
         case 0: {
             struct ObjAnime *object;
 
-            LOAD_PALETTES(OBJ_PALETTE(10), ui_duel_text_duel_pal_0, 3);
-            LOAD_SHEET(OBJ_TILE_ADDRESS(0x200), ui_duel_text_duel);
+            LOAD_PALETTES(OBJ_PALETTE(BANNER_PALETTE), ui_duel_text_duel_pal_0, 3);
+            LOAD_SHEET(OBJ_TILE_ADDRESS(DUEL_TILE_BANNER), ui_duel_text_duel);
             object = &DuelFieldState.objects[1];
-            ObjAnimeInit(object, ui_duel_text_duel_layout, OBJ_TILE_PALETTE(0x200, 10), 1);
+            ObjAnimeInit(object, ui_duel_text_duel_layout, OBJ_TILE_PALETTE(DUEL_TILE_BANNER, BANNER_PALETTE),
+                         1);
             object->tiles_2d = 1;
             object->speed = 2;
             object->piece_palettes = 1;

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "audio_ids.h"
+#include "game/duel_tiles.h"
 #include "game/gfx.h"
 #include "structs/DuelFieldState.h"
 #include "structs/DuelState.h"
@@ -8,27 +9,24 @@
 extern const u8 *const result_banner_palettes[];
 extern const u8 *const *const result_banner_images[];
 
-#define BANNER_TILE    0x200
-#define BANNER_PALETTE 10 /* the first of the colors it goes through */
-#define COLORS         6
-#define COLOR_FRAMES   4
-#define STEP_FRAMES    32
-#define TOP            32
+#define STEP_FRAMES 32
+#define TOP         32
 
 #define HALF_POSITION(i, y) (((i) * 64 + 56) | (y) << 16)
-#define HALF_TILE(i)        OBJ_TILE((i) * 8 + BANNER_TILE, 0, color + BANNER_PALETTE)
+#define HALF_TILE(i)        OBJ_TILE((i) * 8 + DUEL_TILE_BANNER, 0, color + BANNER_PALETTE)
 
 /* "SUCCEEDED" or "FAILED" of a duel with a task, in two halves; 1 at the end */
 u16 RunDuelResultScreen(u16 succeeded) {
     s32 english = !IS_JAPANESE_ROM();
-    u16 color = (u16)(SysState.frame_count % 23u) / COLOR_FRAMES % (u32)COLORS;
+    u16 color = BANNER_COLOR();
     s32 i;
 
     switch (DuelState.screen_step) {
         case 0:
             LoadDataInWordChuncks(OBJ_PALETTE(BANNER_PALETTE), result_banner_palettes[succeeded],
-                                  COLORS * 32);
-            LoadTiles2D(OBJ_TILE_ADDRESS(BANNER_TILE), result_banner_images[succeeded][english], 2 * 8, 8);
+                                  BANNER_COLORS * 32);
+            LoadTiles2D(OBJ_TILE_ADDRESS(DUEL_TILE_BANNER), result_banner_images[succeeded][english], 2 * 8,
+                        8);
             DuelState.screen_step++;
             return 0;
         case 1:

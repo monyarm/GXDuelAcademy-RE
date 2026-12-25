@@ -40,7 +40,7 @@ s32 ShowCardText(u8 location) {
             DuelFieldState.step++;
             return 0;
         case 2:
-            REG_BLDALPHA = BLEND_WEIGHTS(DuelFieldState.frames * 4, 16 - DuelFieldState.frames * 4);
+            REG_BLDALPHA = BLEND_WEIGHTS(DuelFieldState.frames * 4, BLEND_FULL - DuelFieldState.frames * 4);
             if (++DuelFieldState.frames > 4) {
                 REG_BLDCNT = BLDCNT_BLACK | BLDCNT_TOP(BLDCNT_BG1 | BLDCNT_BG2 | BLDCNT_BG3);
                 DuelFieldState.frames = 0;
@@ -72,7 +72,7 @@ s32 ShowCardText(u8 location) {
             DrawCardText(0);
             return 0;
         case 6:
-            REG_BLDALPHA = BLEND_WEIGHTS(16 - DuelFieldState.frames * 4, DuelFieldState.frames * 4);
+            REG_BLDALPHA = BLEND_WEIGHTS(BLEND_FULL - DuelFieldState.frames * 4, DuelFieldState.frames * 4);
             if (++DuelFieldState.frames > 4) {
                 DuelFieldState.frames = 0;
                 DuelFieldState.step++;

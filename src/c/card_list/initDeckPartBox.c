@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/card_list_tiles.h"
 #include "structs/CardListScreen.h"
 
 extern u8 ui_deck_edit_commands[];
@@ -10,7 +11,7 @@ void InitDeckPartBox(void) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        u8 *dst = OBJ_TILE_ADDRESS(0xA0 + (u16)(i * 3));
+        u8 *dst = OBJ_TILE_ADDRESS(LIST_TILE_BOX_PICTURES + (u16)(i * 3));
 
         CopySheetDigit(ui_deck_edit_commands, dst, 32, (u16)(17 + i));
     }

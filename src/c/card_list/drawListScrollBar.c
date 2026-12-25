@@ -2,6 +2,7 @@
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 #include "game/card_list.h"
+#include "game/card_list_tiles.h"
 #include "game/gfx.h"
 
 #define TRACK_HEIGHT 76
@@ -31,16 +32,16 @@ void DrawListScrollBar(void) {
         y = (TRACK_HEIGHT - height) * ACTIVE_SCROLL.top / (s32)(count - shown);
     }
     height -= 6;
-    AddOamEntry(POSITION(x, y + 29), OBJ_8x8, OBJ_TILE(0x2AC, 2, 1));
+    AddOamEntry(POSITION(x, y + 29), OBJ_8x8, OBJ_TILE(LIST_TILE_SCROLL_BAR, 2, 1));
     y += 3;
     for (i = 0; i < height / 8; i++) {
-        AddOamEntry(POSITION(x, y + 34), OBJ_8x8, OBJ_TILE(0x2AE, 2, 1));
+        AddOamEntry(POSITION(x, y + 34), OBJ_8x8, OBJ_TILE(LIST_TILE_SCROLL_BAR + 2, 2, 1));
         y += 8;
     }
     height &= 7;
     if (height != 0) {
-        AddOamEntry(POSITION(x, y + 34), OBJ_8x8, OBJ_TILE(0x2B6 - height, 2, 1));
+        AddOamEntry(POSITION(x, y + 34), OBJ_8x8, OBJ_TILE(LIST_TILE_SCROLL_BAR + 10 - height, 2, 1));
         y += height;
     }
-    AddOamEntry(POSITION(x, y + 34), OBJ_8x8, OBJ_TILE(0x2AD, 2, 1));
+    AddOamEntry(POSITION(x, y + 34), OBJ_8x8, OBJ_TILE(LIST_TILE_SCROLL_BAR + 1, 2, 1));
 }

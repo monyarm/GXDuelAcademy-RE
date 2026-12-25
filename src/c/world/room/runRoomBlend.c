@@ -14,7 +14,7 @@ s32 RunRoomBlend(s32 frames) {
     RoomState.wait_frames -= SAVE_ANIMATION_SPEED + 1;
     RoomState.wait_frames = RoomState.wait_frames < 0 ? 0 : RoomState.wait_frames;
     weight = Div(RoomState.wait_frames * 16, frames);
-    REG_BLDALPHA = BLEND_WEIGHTS(16 - weight, weight);
+    REG_BLDALPHA = BLEND_WEIGHTS(BLEND_FULL - weight, weight);
     if (RoomState.wait_frames == 0) {
         REG_DISPCNT &= (u16) ~(DISPCNT_BG0 | DISPCNT_BG1 | DISPCNT_BG2 | DISPCNT_BG3 | DISPCNT_OBJ);
         REG_DISPCNT |= DISPCNT_BG3;

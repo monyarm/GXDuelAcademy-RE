@@ -7,7 +7,7 @@ void DrawPictureOnScreen(u32, u32, u32, const void *scene, u32);
 
 s32 LoadCongratulations(void) {
     REG_BLDCNT = CONGRATULATIONS_BLEND;
-    REG_BLDALPHA = BLDALPHA_BUILD(0, 16);
+    REG_BLDALPHA = BLDALPHA_BUILD(0, BLEND_FULL);
     REG_WIN0H = WINDOW_RANGE(0, 240);
     REG_WIN0V = WINDOW_RANGE(32, 60);
     REG_WIN1H = WINDOW_RANGE(0, 240);

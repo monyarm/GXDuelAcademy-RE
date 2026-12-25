@@ -12,5 +12,5 @@ u32 CrossFadeRoomPictures(s32 total) {
     RoomState.wait_frames -= SAVE_ANIMATION_SPEED + 1;
     RoomState.wait_frames = RoomState.wait_frames < 0 ? 0 : RoomState.wait_frames;
     level = Div(RoomState.wait_frames * 16, total);
-    REG_BLDALPHA = BLEND_WEIGHTS(level, 16 - level);
+    REG_BLDALPHA = BLEND_WEIGHTS(level, BLEND_FULL - level);
 }

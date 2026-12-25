@@ -9,11 +9,11 @@
 extern const u8 ui_duel_text_win_pal_0[];
 
 /* the tiles of ui_duel_text_win, and the first of its palettes */
-#define TILE_W   DUEL_TILE_WIN_LETTERS
+#define TILE_W   DUEL_TILE_BANNER
 #define TILE_I   (TILE_W + 0x100)
 #define TILE_N   (TILE_W + 8)
-#define PALETTE  10
-#define PALETTES 6
+#define PALETTE  BANNER_PALETTE
+#define PALETTES BANNER_COLORS
 #define TOP      34
 
 #define ARRIVE_FRAMES 18

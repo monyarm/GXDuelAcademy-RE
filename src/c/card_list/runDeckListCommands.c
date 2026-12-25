@@ -119,7 +119,7 @@ u16 RunDeckListCommands(void) {
             ShowCardListGroup(arg);
             break;
         case LIST_COMMAND_SORT:
-            SortShownList(arg & 0x7FFF, arg >> 15);
+            SortShownList(arg & (SORT_DESCENDING - 1), arg >> 15);
             break;
         case LIST_COMMAND_SHOW_DECK_PART:
             ShowDeckPart(arg);

@@ -15,7 +15,7 @@ s32 TurnEndingCard(void) {
             CallsFastClearMemory(BG_MAP(29), 0x800);
             REG_BLDCNT = BLDCNT_STD | BLDCNT_TOP(BLDCNT_BG0) |
                          BLDCNT_BOT(BLDCNT_BG1 | BLDCNT_BG2 | BLDCNT_BG3 | BLDCNT_OBJ | BLDCNT_BACKDROP);
-            REG_BLDALPHA = BLDALPHA_BUILD(0, 16);
+            REG_BLDALPHA = BLDALPHA_BUILD(0, BLEND_FULL);
             EndingScreen.count = 0;
             EndingScreen.substep++;
             break;

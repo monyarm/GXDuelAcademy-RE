@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/card_list_tiles.h"
 #include "structs/TextState.h"
 #include "structs/CardListScreen.h"
 void CopySheetDigit(const u8 *src, void *dst, u32 width, u32 index);
@@ -13,8 +14,11 @@ void LoadListMenuPictures(void) {
     for (i = 0; i <= 15; i++) {
         if (CardListScreen.menu_entries >> i & 1) {
             if ((u32)i <= 1)
-                CopySheetDigit(ui_deck_command_arrows, OBJ_TILE_ADDRESS(0xA0 + (u16)(count * 3)), 8, i);
-            else CopySheetDigit(ui_deck_edit_commands, OBJ_TILE_ADDRESS(0xA0 + (u16)(count * 3)), 32, i);
+                CopySheetDigit(ui_deck_command_arrows,
+                               OBJ_TILE_ADDRESS(LIST_TILE_BOX_PICTURES + (u16)(count * 3)), 8, i);
+            else
+                CopySheetDigit(ui_deck_edit_commands,
+                               OBJ_TILE_ADDRESS(LIST_TILE_BOX_PICTURES + (u16)(count * 3)), 32, i);
             count++;
         }
     }

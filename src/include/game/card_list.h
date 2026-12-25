@@ -66,6 +66,9 @@ enum CardListCommand
     LIST_COMMAND_LOOK_AT_FIELD = 43,
 };
 
+/* with the key LIST_COMMAND_SORT sorts by */
+#define SORT_DESCENDING 0x8000
+
 /* the entries of a card list's menu, by their picture; the bits of CardListScreen.menu_entries */
 enum ListMenuEntry
 {

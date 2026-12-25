@@ -146,7 +146,7 @@ s32 RunBattlePicture(u16 value, u16 value2, u16 shown) {
                     if (destroyed) {
                         REG_BLDCNT =
                             BLDCNT_STD | BLDCNT_BOT(BLDCNT_BG0 | BLDCNT_BG1 | BLDCNT_BG2 | BLDCNT_BG3);
-                        REG_BLDALPHA = BLDALPHA_BUILD(16, 0);
+                        REG_BLDALPHA = BLDALPHA_BUILD(BLEND_FULL, 0);
                     }
                 }
                 DuelFieldState.scratch = 0;
@@ -162,7 +162,7 @@ s32 RunBattlePicture(u16 value, u16 value2, u16 shown) {
 
                     REG_DISPCNT &= ~(DISPCNT_BG0 << player);
                     level = DuelFieldState.scratch;
-                    REG_BLDALPHA = BLEND_WEIGHTS(16 - level / 3, level / 3);
+                    REG_BLDALPHA = BLEND_WEIGHTS(BLEND_FULL - level / 3, level / 3);
                     if (player == 0) {
                         if (ObjAnimeUpdate(&DuelFieldState.objects[1]))
                             ObjAnimeDraw(&DuelFieldState.objects[1], SCREEN_POSITION(4, 10), 0, 0);

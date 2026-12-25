@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/card_list_tiles.h"
 #include "structs/CardListData.h"
 #include "structs/TextState.h"
 #include "game/text.h"
@@ -17,7 +18,7 @@ void DrawCardDescriptionPopup(struct CardListEntry *entry) {
     }
     if (!drawn) DrawText(2, 0, 7, card_descriptions + card_desc_offsets_lookup[entry->card]);
     CardListScreen.text_lines = (TextState.bottom + 7) / 8;
-    CopyCanvasRows(OBJ_TILE_ADDRESS(0x160), 0, 14);
+    CopyCanvasRows(OBJ_TILE_ADDRESS(LIST_TILE_CARD_TEXT), 0, 14);
     TextState.pixels_4bpp = 0;
     CardListScreen.unk_18E4_0 = 1;
 }

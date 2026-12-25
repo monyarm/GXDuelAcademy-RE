@@ -23,10 +23,15 @@ enum DuelObjTile
     DUEL_TILE_CARD_NAME = 0x140,   /* the bar at the bottom: name, or values of a monster */
     DUEL_TILE_LP_DIGITS = 0x1C0,
     DUEL_TILE_COMMAND_ICONS = 0x1C0,
-    DUEL_TILE_WIN_LETTERS = 0x200, /* also the banner of a duel with a task */
+    DUEL_TILE_BANNER = 0x200, /* the texts that cross the screen, and what is shown in their place */
     DUEL_TILE_NEGATED_MARK = 0x21E,
     DUEL_TILE_BURST_RING = 0x220,
 };
+
+/* the palettes of a banner, which goes through their colors */
+#define BANNER_PALETTE 10
+#define BANNER_COLORS  6
+#define BANNER_COLOR() ((u16)(SysState.frame_count % 23u) / 4 % (u32)BANNER_COLORS)
 
 /* the sheet ui_duel_lp_digits: 0 to 9 of 2 x 2 tiles each, then the sign */
 #define LP_DIGIT(digit) ((digit) * 2)

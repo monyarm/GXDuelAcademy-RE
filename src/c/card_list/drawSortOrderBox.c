@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/card_list_tiles.h"
 #include "game/gfx.h"
 #include "structs/CardListData.h"
 
@@ -13,15 +14,15 @@ void DrawSortOrderBox(u16 width) {
     for (i = 0; i < 12; i++)
         if (CardListData.unk_E18C >> i & 1) count++;
     x = pitch * (count - 1) + 24;
-    AddOamEntry(POSITION(x + 16, y - 8), OBJ_8x32, OBJ_TILE(0x2B, 1, 4));
+    AddOamEntry(POSITION(x + 16, y - 8), OBJ_8x32, OBJ_TILE(LIST_TILE_BOX_RIGHT, 1, 4));
     place = count - 1;
     for (i = 11; i >= 0; i--) {
         if (CardListData.unk_E18C >> i & 1) {
             AddOamEntry(POSITION(x, y), OBJ_16x16, OBJ_TILE(place * 2 + 160, 1, 3));
-            AddOamEntry(POSITION(x, y - 8), OBJ_16x32, OBJ_TILE(0x21, 1, 4));
+            AddOamEntry(POSITION(x, y - 8), OBJ_16x32, OBJ_TILE(LIST_TILE_BOX_MIDDLE, 1, 4));
             x -= pitch;
             place--;
         }
     }
-    AddOamEntry(POSITION(16, y - 8), OBJ_8x32, OBJ_TILE(0x20, 1, 4));
+    AddOamEntry(POSITION(16, y - 8), OBJ_8x32, OBJ_TILE(LIST_TILE_BOX_LEFT, 1, 4));
 }

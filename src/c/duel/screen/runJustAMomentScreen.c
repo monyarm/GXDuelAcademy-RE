@@ -1,5 +1,6 @@
 #include "global.h"
 #include "sheets.h"
+#include "game/duel_tiles.h"
 #include "game/gfx.h"
 #include "game/objanime.h"
 #include "structs/DuelFieldState.h"
@@ -17,11 +18,12 @@ s32 RunJustAMomentScreen(void) {
         case 0: {
             struct ObjAnime *object;
 
-            LOAD_PALETTES(OBJ_PALETTE(10), ui_duel_text_just_a_moment_pal_0, 6);
-            LoadTiles2D(OBJ_TILE_ADDRESS(0x200), duel_text_just_a_moment_tiles[language], 16,
+            LOAD_PALETTES(OBJ_PALETTE(BANNER_PALETTE), ui_duel_text_just_a_moment_pal_0, BANNER_COLORS);
+            LoadTiles2D(OBJ_TILE_ADDRESS(DUEL_TILE_BANNER), duel_text_just_a_moment_tiles[language], 16,
                         language ? 16 : 14);
             object = &DuelFieldState.objects[1];
-            ObjAnimeInit(object, duel_text_just_a_moment_layouts[language], OBJ_TILE_PALETTE(0x200, 10), 1);
+            ObjAnimeInit(object, duel_text_just_a_moment_layouts[language],
+                         OBJ_TILE_PALETTE(DUEL_TILE_BANNER, BANNER_PALETTE), 1);
             object->tiles_2d = 1;
             object->speed = 3;
             object->piece_palettes = 1;

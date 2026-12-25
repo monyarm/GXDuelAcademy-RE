@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/card_list_tiles.h"
 #include "game/gfx.h"
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
@@ -15,6 +16,6 @@ void DrawListCursor(u16 index) {
         x = (u16)(index % 14u) * 16 + 8;
         y = (u16)(index / 14u) * 16 + 32;
     }
-    AddOamEntry(POSITION(x, y), OBJ_8x16, OBJ_TILE(0x360, 2, 1));
-    AddOamEntry(POSITION(x + 8, y), OBJ_8x16, OBJ_TILE(0x365, 2, 1));
+    AddOamEntry(POSITION(x, y), OBJ_8x16, OBJ_TILE(LIST_TILE_CURSOR_BAR, 2, 1));
+    AddOamEntry(POSITION(x + 8, y), OBJ_8x16, OBJ_TILE(LIST_TILE_CURSOR_BAR_RIGHT + 1, 2, 1));
 }
