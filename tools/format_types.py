@@ -181,7 +181,8 @@ def emit_equates(t) -> str:
     for a in t.attributes:
         equ(f'ATTR_{a["key"].upper()}', a['code'])
     for c in t.categories:
-        equ(f'CATEGORY_{c["key"].upper()}', c['code'])
+        if c['code'] is not None:
+            equ(f'CATEGORY_{c["key"].upper()}', c['code'])
     for s in t.subtypes:
         equ(f'SUBTYPE_{s["key"].upper().replace("-", "_")}', s['code'])
     return w.text()
@@ -202,7 +203,8 @@ def emit_c_header(t) -> str:
 
     enum('Type', [(f'TYPE_{r["key"].upper().replace("-", "_")}', r['code']) for r in t.races if r['code'] is not None])
     enum('Attribute', [(f'ATTR_{a["key"].upper()}', a['code']) for a in t.attributes])
-    enum('CardCategory', [(f'CATEGORY_{c["key"].upper()}', c['code']) for c in t.categories])
+    enum('CardCategory', [(f'CATEGORY_{c["key"].upper()}', c['code']) for c in t.categories
+                           if c['code'] is not None])
     enum('SpellTrapSubtype', [(f'SUBTYPE_{s["key"].upper().replace("-", "_")}', s['code']) for s in t.subtypes])
     out.append('#endif')
     return '\n'.join(out) + '\n'

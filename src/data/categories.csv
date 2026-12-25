@@ -1,5 +1,6 @@
-code,key,en
-0,normal,Normal
-1,effect,Effect
-2,fusion,Fusion
-3,ritual,Ritual
+code,key,en,frame,frame_scene
+0,normal,Normal,0,ui/card_info/monster_card_frame
+1,effect,Effect,1,ui/card_info/monster_card_frame
+2,fusion,Fusion,2,ui/card_info/monster_card_frame
+3,ritual,Ritual,3,ui/card_info/monster_card_frame
+,token,Token,7,ui/card_info/monster_card_frame

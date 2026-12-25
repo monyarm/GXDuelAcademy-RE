@@ -1,13 +1,13 @@
 #ifndef GAME_LIST_CARD_PICTURE_H
 #define GAME_LIST_CARD_PICTURE_H
 
+#include "card_frames.h"
 #include "sheets.h"
 #include "game/card_list_tiles.h"
 #include "game/gfx.h"
 #include "structs/CardListScreen.h"
 
-extern const u16 ui_card_info_frame_small_pal_normal[][16]; /* one per card frame, a Token's last */
-#define SMALL_FRAME_TOKEN 6
+extern const u16 SMALL_FRAME_PALETTES[][16]; /* by frame, a Token's at CARD_FRAME_PALETTE_TOKEN */
 
 /* Loads a small picture with its colors and its frame's into the place that is not shown, and shows that place.
    LOAD_FRAME: more to load, after the frame's palette. One `palette` for both (it is narrower than what is stored
@@ -23,7 +23,7 @@ extern const u16 ui_card_info_frame_small_pal_normal[][16]; /* one per card fram
                                                                                               \
         CardListScreen.picture_place = ~((u32)CardListScreen.picture_place << 31 >> 31);      \
         palette = CardListScreen.picture_place ? 15 : 14;                                     \
-        LOAD_PALETTES(OBJ_PALETTE(palette), ui_card_info_frame_small_pal_normal[frame], 1);   \
+        LOAD_PALETTES(OBJ_PALETTE(palette), SMALL_FRAME_PALETTES[frame], 1);                  \
         LOAD_FRAME;                                                                           \
         tile = LIST_TILE_CARD_PICTURE + (CardListScreen.picture_place ? 4 * 32 : 0);          \
         to = (u16 *)OBJ_TILE_ADDRESS(tile);                                                   \

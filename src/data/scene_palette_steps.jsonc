@@ -1,17 +1,13 @@
 // Palette variants of one-bank scenes (tools/scene_palette_steps.py):
 // label -> {at: file offset of the block, count + per_file (numbered steps)
-// or names (named palettes), scenes: scene stem -> "all" | [names]}.
+// or names (named palettes), scenes: scene stem -> "all" | [names]};
+// "names_from": "card_frames" takes names and scenes from the frames in races.csv and categories.csv.
 {
   // Destiny Board: _F_080846FC loads step sequence[n] (src/c/data/field_positions.c
   // "sequence", steps 0-7) into its bank each frame; LoadDestinyBoardWin loads the
   // first 8 at once.  Steps 8-23: reader not traced.
   "destiny_board_palette_steps": {"at": "0x11D79B4", "count": 24, "per_file": 8,
     "scenes": {"sprites/destiny_board": "all"}},
-  // Card frame colors: GetCardFrameScene picks the frame scene (spells/traps vs
-  // monsters), GetCardFramePalette the palette by card type; LoadBattleCard loads the
-  // token palette directly.
-  "card_frame_palettes": {"at": "0x10BB778",
-    "names": ["normal", "effect", "fusion", "ritual", "spell", "trap", "token"],
-    "scenes": {"ui/card_info/monster_card_frame": ["normal", "effect", "fusion", "ritual", "token"],
-               "ui/card_info/spell_trap_card_frame": ["spell", "trap"]}}
+  // One palette for each card frame, on that frame's scene.
+  "card_frame_palettes": {"at": "0x10BB778", "names_from": "card_frames"}
 }

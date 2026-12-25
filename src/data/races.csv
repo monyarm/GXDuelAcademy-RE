@@ -1,23 +1,23 @@
-code,key,en,icon
-1,dragon,Dragon,dragon
-2,zombie,Zombie,zombie
-3,fiend,Fiend,fiend
-4,pyro,Pyro,pyro
-5,sea-serpent,Sea Serpent,sea-serpent
-6,rock,Rock,rock
-7,machine,Machine,machine
-8,fish,Fish,fish
-9,dinosaur,Dinosaur,dinosaur
-10,insect,Insect,insect
-11,beast,Beast,beast
-12,beast-warrior,Beast-Warrior,beast-warrior
-13,plant,Plant,plant
-14,aqua,Aqua,aqua
-15,warrior,Warrior,warrior
-16,winged-beast,Winged Beast,winged-beast
-17,fairy,Fairy,fairy
-18,spellcaster,Spellcaster,spellcaster
-19,thunder,Thunder,thunder
-20,reptile,Reptile,reptile
-21,trap,Trap,
-22,spell,Spell,
+code,key,en,icon,frame,frame_scene
+1,dragon,Dragon,dragon,,
+2,zombie,Zombie,zombie,,
+3,fiend,Fiend,fiend,,
+4,pyro,Pyro,pyro,,
+5,sea-serpent,Sea Serpent,sea-serpent,,
+6,rock,Rock,rock,,
+7,machine,Machine,machine,,
+8,fish,Fish,fish,,
+9,dinosaur,Dinosaur,dinosaur,,
+10,insect,Insect,insect,,
+11,beast,Beast,beast,,
+12,beast-warrior,Beast-Warrior,beast-warrior,,
+13,plant,Plant,plant,,
+14,aqua,Aqua,aqua,,
+15,warrior,Warrior,warrior,,
+16,winged-beast,Winged Beast,winged-beast,,
+17,fairy,Fairy,fairy,,
+18,spellcaster,Spellcaster,spellcaster,,
+19,thunder,Thunder,thunder,,
+20,reptile,Reptile,reptile,,
+21,trap,Trap,,5,ui/card_info/spell_trap_card_frame
+22,spell,Spell,,4,ui/card_info/spell_trap_card_frame

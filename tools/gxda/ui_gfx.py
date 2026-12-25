@@ -5,7 +5,7 @@ import os
 
 import struct
 
-from gxda import jsonc, paths, region_offsets, rom
+from gxda import card_frames, jsonc, paths, region_offsets, rom
 
 REGISTRY = os.path.join(paths.DATA_DIR, 'ui_gfx.jsonc')
 
@@ -39,6 +39,9 @@ def load(region=None) -> dict:
     from gxda import rom
     region = region or rom.current_region()
     raw = jsonc.load_jsonc(REGISTRY)
+    for d in raw.values():
+        if 'names_from' in d:
+            d['names'] = card_frames.palette_names(d)
     offs = region_offsets.offsets_for(region)
     if region:
         cfg = jsonc.load_jsonc(os.path.join(paths.DATA_DIR, 'regions.jsonc'))

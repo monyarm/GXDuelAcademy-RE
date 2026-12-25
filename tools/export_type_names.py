@@ -103,6 +103,15 @@ def extract() -> dict:
 
 def write_csv(path: str, header: list, rows: list) -> None:
     import csv as _csv
+    if os.path.exists(path) and 'key' in header:    # keep what is not read from the ROM: the frames
+        with open(path, encoding='utf-8', newline='') as f:
+            old = list(_csv.DictReader(line for line in f if not line.startswith('#')))
+        extra = [c for c in old[0] if c not in header]
+        if extra:
+            by_key = {r['key']: r for r in old}
+            rows = [{**r, **{c: by_key.get(r['key'], {}).get(c, '') for c in extra}} for r in rows]
+            rows += [r for r in old if not r['code']]
+            header = header + extra
     with open(path, 'w', encoding='utf-8', newline='') as f:
         w = _csv.DictWriter(f, fieldnames=header, lineterminator='\n')
         w.writeheader()

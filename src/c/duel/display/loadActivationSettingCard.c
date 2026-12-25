@@ -2,15 +2,14 @@
 #include "sheets.h"
 #include "structs/ScreenWork.h"
 #include "game/activation_settings.h"
-#include "game/card.h"
+#include "game/card_frame.h"
 #include "game/gfx.h"
 #include "game/text.h"
 #include "structs/SaveData.h"
 #include "structs/TextState.h"
 
 extern const u16 card_total_number;
-extern const u16 ui_card_info_frame_small_pal_normal[][16], card_thumb_palettes[][32],
-    card_thumb_bitmaps[][512];
+extern const u16 card_thumb_palettes[][32], card_thumb_bitmaps[][512];
 void FastClearMemory(void *dst, u32 size);
 u32 GetCardLimit(u16 card);
 void DrawNumberOnObj(u16 tile, u16 number, u16 digits);
@@ -65,16 +64,8 @@ void LoadActivationSettingCard(u16 in_duel) {
             tile += 32;
         }
     }
-    switch ((s32)CARD_KIND(card_stats[SCREEN->card])) {
-        case CARD_KIND_SPELL:
-        case CARD_KIND_TRAP:
-            frame = CARD_KIND(card_stats[SCREEN->card]) - 3;
-            break;
-        default:
-            frame = CARD_KIND(card_stats[SCREEN->card]);
-            break;
-    }
-    LoadDataInWordChuncks(OBJ_PALETTE(11), ui_card_info_frame_small_pal_normal[frame], 32);
+    SET_FRAME_BY_KIND(frame, card_stats[SCREEN->card])
+    LoadDataInWordChuncks(OBJ_PALETTE(11), SMALL_FRAME_PALETTES[frame], 32);
     LOAD_SHEET(OBJ_TILE_ADDRESS(SETTING_TILE_CARD_FRAME), ui_card_info_frame_small);
     LoadDataInWordChuncks(OBJ_PALETTE(12), card_thumb_palettes[SCREEN->card], 64);
     pixels = card_thumb_bitmaps[SCREEN->card];

@@ -25,14 +25,18 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, cdata, jsonc, paths, pngio, rom  # noqa: E402
+from gxda import asmout, card_frames, cdata, jsonc, paths, pngio, rom  # noqa: E402
 from gxda.scenes import bgr, rgb  # noqa: E402
 
 REGISTRY = os.path.join(paths.DATA_DIR, 'scene_palette_steps.jsonc')
 
 
 def registry() -> dict:
-    return {label: dict(e, at=int(e['at'], 16)) for label, e in jsonc.load_jsonc(REGISTRY).items()}
+    out = {label: dict(e, at=int(e['at'], 16)) for label, e in jsonc.load_jsonc(REGISTRY).items()}
+    for e in out.values():
+        if e.get('names_from') == 'card_frames':
+            e.update(names=card_frames.palette_names(e), scenes=card_frames.scenes())
+    return out
 
 
 def files(e: dict) -> list:

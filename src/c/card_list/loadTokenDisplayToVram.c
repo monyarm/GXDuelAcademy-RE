@@ -7,7 +7,7 @@ extern const u16 token_thumb_palettes[][32], token_thumbs[][512];
 /* the small picture of a Token */
 void LoadTokenDisplayToVram(u16 token) {
     u8 unused[0x400];
-    u32 frame = SMALL_FRAME_TOKEN;
+    u32 frame = CARD_FRAME_PALETTE_TOKEN;
 
     CardListScreen.card = token;
     LOAD_LIST_CARD_PICTURE(frame,

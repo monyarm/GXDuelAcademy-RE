@@ -601,7 +601,7 @@ UI_ASSETS := $(foreach a,$(UI_ART),$(PNG_DIR)/$(a).png)
 UI_BINS := $(foreach a,$(UI_ART),$(GFX_DIR)/$(a).8bpp $(GFX_DIR)/$(a).gbapal)
 UI_LAYOUTS := $(foreach a,$(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import ui_gfx; print(" ".join(ui_gfx.layout_names()))'),$(PNG_DIR)/$(a).sprites $(PNG_DIR)/$(a).anim)
 
-$(STAMP_DIR)/export_ui_gfx.stamp: tools/export_ui_gfx.py tools/gxda/ui_gfx.py tools/gxda/sprites.py $(DATA_DIR)/ui_gfx.jsonc $(ORIG_ROM)
+$(STAMP_DIR)/export_ui_gfx.stamp: tools/export_ui_gfx.py tools/gxda/card_frames.py $(DATA_DIR)/races.csv $(DATA_DIR)/categories.csv tools/gxda/ui_gfx.py tools/gxda/sprites.py $(DATA_DIR)/ui_gfx.jsonc $(ORIG_ROM)
 	@mkdir -p $(STAMP_DIR)
 	python3 tools/export_ui_gfx.py
 	@touch $@
@@ -625,7 +625,7 @@ UI_OBJECTS := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from 
 UI_C := $(addprefix $(GENERATED_ASM_DIR)/c_src/,$(patsubst c/%,%.c,$(UI_OBJECTS)))
 UI_S := $(addprefix $(GENERATED_ASM_DIR)/c/,$(patsubst c/%,%.s,$(UI_OBJECTS)))
 C_S_FILES += $(UI_S)
-$(STAMP_DIR)/format_ui_gfx.stamp: tools/format_ui_gfx.py tools/gxda/ui_gfx.py tools/gxda/ldruns.py tools/gxda/sprites.py tools/gxda/cdata.py $(DATA_DIR)/ui_gfx.jsonc $(UI_BINS) $(UI_LAYOUTS)
+$(STAMP_DIR)/format_ui_gfx.stamp: tools/format_ui_gfx.py tools/gxda/card_frames.py $(DATA_DIR)/races.csv $(DATA_DIR)/categories.csv tools/gxda/ui_gfx.py tools/gxda/ldruns.py tools/gxda/sprites.py tools/gxda/cdata.py $(DATA_DIR)/ui_gfx.jsonc $(UI_BINS) $(UI_LAYOUTS)
 	@mkdir -p $(STAMP_DIR)
 	python3 tools/format_ui_gfx.py
 	@touch $@
@@ -752,7 +752,7 @@ $(STAMP_DIR)/format_pda_mails.stamp: $(STAMP_DIR)/format_text_pool.stamp
 # C enums of the event-script id spaces (rooms, periods, characters, packs, music, sounds):
 # tools/format_enums.py, from the registries gxda.events.enums() reads; each header is
 # rewritten only when it changes. card_ids.h (enum CardId) comes with the card tables.
-ENUM_HEADERS := $(addprefix $(GENERATED_ASM_DIR)/include/,rooms.h characters.h event_ids.h packs.h schedule.h flags.h counters.h duels.h audio_ids.h tokens.h) $(PACKS_INC)
+ENUM_HEADERS := $(addprefix $(GENERATED_ASM_DIR)/include/,rooms.h characters.h event_ids.h packs.h schedule.h flags.h counters.h duels.h audio_ids.h tokens.h card_frames.h) $(PACKS_INC)
 CARD_IDS_H := $(GENERATED_ASM_DIR)/include/card_ids.h
 # the tile sheets with their sizes (LOAD_SHEET, LOAD_TILES)
 SHEETS_H := $(GENERATED_ASM_DIR)/include/sheets.h
@@ -808,7 +808,7 @@ $(DUELIST_NAMES_C): $(STAMP_DIR)/format_duelist_names.stamp
 $(C_S_FILES): | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(SHEETS_H) $(STRING_HEADERS) $(TEXT_POOL_H)
 # the struct headers include them for their enum-typed fields
 $(STAMP_DIR)/struct_offsets.stamp: | $(ENUM_HEADERS) $(CARD_IDS_H)
-$(STAMP_DIR)/format_enums.stamp: tools/format_enums.py tools/gxda/events.py tools/gxda/duels.py tools/gxda/story_decks.py tools/gxda/tokens.py $(DATA_DIR)/tokens.json $(DATA_DIR)/duels.json $(STORY_DECKS_YDK) $(CHARACTERS_JSON) $(SHOP_PACKS) $(CARD_JSON) \
+$(STAMP_DIR)/format_enums.stamp: tools/format_enums.py tools/gxda/card_frames.py $(TYPES_CSVS) tools/gxda/events.py tools/gxda/duels.py tools/gxda/story_decks.py tools/gxda/tokens.py $(DATA_DIR)/tokens.json $(DATA_DIR)/duels.json $(STORY_DECKS_YDK) $(CHARACTERS_JSON) $(SHOP_PACKS) $(CARD_JSON) \
                                  $(DATA_DIR)/locations.jsonc $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/event_names.jsonc $(DATA_DIR)/flags.jsonc $(DATA_DIR)/sfx_direct.json tools/gxda/songs.py $(MUSIC_MIDIS) $(DATA_DIR)/strings/05_rank_system.json
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)/include
 	python3 tools/format_enums.py
@@ -983,7 +983,7 @@ $(BG_C): $(STAMP_DIR)/bg_screens.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
 # Scene palette animation steps (tools/scene_palette_steps.py).
-$(STAMP_DIR)/scene_palette_steps.stamp: tools/scene_palette_steps.py tools/gxda/cdata.py $(DATA_DIR)/scene_palette_steps.jsonc $(wildcard $(PNG_DIR)/*/*_steps_*.* $(PNG_DIR)/*/*/*_palettes.*)
+$(STAMP_DIR)/scene_palette_steps.stamp: tools/scene_palette_steps.py tools/gxda/card_frames.py $(DATA_DIR)/races.csv $(DATA_DIR)/categories.csv tools/gxda/cdata.py $(DATA_DIR)/scene_palette_steps.jsonc $(wildcard $(PNG_DIR)/*/*_steps_*.* $(PNG_DIR)/*/*/*_palettes.*)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/scene_palette_steps.py format
 	@touch $@

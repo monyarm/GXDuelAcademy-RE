@@ -1,6 +1,6 @@
 #include "global.h"
 #include "sheets.h"
-#include "game/card.h"
+#include "game/card_frame.h"
 #include "game/card_icons.h"
 #include "game/duel.h"
 #include "game/gfx.h"
@@ -11,8 +11,7 @@
 
 extern const u8 dragon_icon[], icon_palettes[], icon_deck_marks_effect[], icon_deck_marks_effect_pal[];
 extern const u8 ui_deck_stat_glyphs_pal[];
-extern const u16 ui_card_info_frame_small_pal_normal[][16], card_thumb_palettes[][32],
-    card_thumb_bitmaps[][512];
+extern const u16 card_thumb_palettes[][32], card_thumb_bitmaps[][512];
 u16 HasVariableAtkDef(u32 card);
 s32 FindStatText(u32 card);
 void WriteNumberToBgMap(u16 *map, u16 number, u16 digits, u16 zeros);
@@ -184,15 +183,7 @@ void ShowTradeCard(u16 card) {
         for (j = 0; j < 128; j++) map[j] = *pixels++ + 0x4040;
         map += 512;
     }
-    switch ((s32)CARD_KIND(card_stats[card])) {
-        case CARD_KIND_SPELL:
-        case CARD_KIND_TRAP:
-            frame = CARD_KIND(card_stats[card]) - 3;
-            break;
-        default:
-            frame = CARD_KIND(card_stats[card]);
-            break;
-    }
-    LoadDataInWordChuncks(OBJ_PALETTE(3), ui_card_info_frame_small_pal_normal[frame], 32);
+    SET_FRAME_BY_KIND(frame, card_stats[card])
+    LoadDataInWordChuncks(OBJ_PALETTE(3), SMALL_FRAME_PALETTES[frame], 32);
     LOAD_SHEET(OBJ_TILE_ADDRESS(0xE0), ui_card_info_frame_small);
 }

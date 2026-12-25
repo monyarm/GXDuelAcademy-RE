@@ -42,6 +42,7 @@
   // and is src/png/<dir>/<asset>.png; with "names", one palette per name in
   // ROM order, each its own src/png/<dir>/<asset>/<name>.png (all of an
   // asset's PNGs must keep the same tiles).
+  // "names_from": "card_frames" names the palettes after the card frames (races.csv, categories.csv; "names" come first).
   // "trim": true drops blank columns on the right of the image.
   // "run": the stretch of ROM the entry's objects sit in (tmp/generated/ld/ui_gfx/<run>.ld,
   // INCLUDEd by src/ld; per part {"tiles": .., "palettes[_k]": .., "layout": ..} when they
@@ -49,7 +50,7 @@
   "frame_small": {"run": "frame_small", "dir": "ui/card_info",
     "tiles": "0x10BB858", "width": 8, "trim": true,
     "palettes": "0x10BC058",
-    "names": ["normal", "effect", "fusion", "ritual", "spell", "trap", "token"]
+    "names_from": "card_frames"
   },
   "number_glyphs": {"run": {"tiles": "number_glyphs", "palettes": "number_glyphs_2"}, "dir": "ui/duel", 
     // digits, LP and bar glyphs (loaded by LoadDuelField).  LoadDuelField puts
@@ -57,7 +58,7 @@
     // the card-type colors (0 gray, 1 yellow, 2 orange, 3 purple, 4 blue,
     // 5 green, 6 pink) used e.g. by the field card sprites (bank = type + 1)
     "tiles": "0x1105B88", "size": "0x7C0", "width": 31, "palettes": "0x1112EC8",
-    "names": ["token", "normal", "effect", "fusion", "ritual", "spell", "trap"]
+    "names": ["token"], "names_from": "card_frames"
   },
   // Single-palette sheets dumped as-is (sizes from the loaders' copy lengths)
   "coin": {"run": "number_glyphs_2", "dir": "ui/duel", "layout": "0x1119930", "tiles": "0x1118510", "width": 16, "palettes": "0x1119910"},

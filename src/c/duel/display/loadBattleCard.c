@@ -17,7 +17,6 @@ void DrawTextMaskOnTiles(void *dst, u32 colors);
 void F_08002B14(u8 location);
 void DrawIconOn8bpp(u32 position, u32 canvas, u32 color, const void *tiles, const void *palette);
 void DrawTile4bppOn8bpp(u32 position, u16 color, const void *tile, u32 canvas);
-extern const u8 scene_card_info_monster_card_frame[], card_frame_palettes_token[];
 extern const u8 icon_attribute_small_light[], icon_attribute_small_light_pal[];
 
 #define FRAME_TILE   (side * 296 + 2)

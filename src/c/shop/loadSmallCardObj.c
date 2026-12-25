@@ -1,9 +1,9 @@
 #include "global.h"
+#include "card_frames.h"
 #include "game/card.h"
 #include "game/gfx.h"
 
 extern const u16 card_total_number;
-extern const u16 ui_card_info_frame_small_pal_normal[][16];
 extern const u16 card_thumb_palettes[][32];
 extern const u16 card_thumb_bitmaps[][512];
 
@@ -21,14 +21,14 @@ void LoadSmallCardObj(u16 card, u16 slot) {
     race = CARD_STATS_RACE(card_stats[card]);
     if (race == TYPE_TRAP) goto trap;
     if (race == TYPE_SPELL) {
-        frame = 4;
+        frame = CARD_FRAME_SPELL;
     } else if (0) {
     trap:
-        frame = 5;
+        frame = CARD_FRAME_TRAP;
     } else {
-        frame = (card_stats[card] & 0xC0000u) >> 18;
+        frame = CARD_STATS_CATEGORY(card_stats[card]);
     }
-    LoadDataInWordChuncks(OBJ_PALETTE(slot * 3 + 1), ui_card_info_frame_small_pal_normal[frame], 32);
+    LoadDataInWordChuncks(OBJ_PALETTE(slot * 3 + 1), SMALL_FRAME_PALETTES[frame], 32);
     palette = (u16)(slot * 3 + 2);
     LoadDataInWordChuncks(OBJ_PALETTE(palette), card_thumb_palettes[card], 64);
     dst = (u16 *)OBJ_TILE_ADDRESS(0x100 + slot * 128);

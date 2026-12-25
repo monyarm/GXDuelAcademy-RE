@@ -1,6 +1,8 @@
 #ifndef GAME_DUEL_H
 #define GAME_DUEL_H
 
+#include "card_frames.h"
+
 /* the other duelist (players are 0 and 1) */
 #define OPPONENT(player) (1 - (player))
 /* the same as an exclusive or, in u16: the few functions that compute it that way */
@@ -107,14 +109,8 @@ enum CardMoveFlag
 /* the top bit of the same flags: the player who moves the card */
 #define CARD_MOVE_BY(player) ((player) << 15)
 
-/* the frame a card is drawn with (GetCardFrame): a monster's is its category */
-enum CardFrame
-{
-    CARD_FRAME_SPELL = 4,
-    CARD_FRAME_TRAP = 5,
-    CARD_FRAME_CLOSED_ZONE = 6, /* the mark of a zone that cannot be used (DrawClosedZone) */
-    CARD_FRAME_TOKEN = 7,
-};
+/* the frame that is none of a card (enum CardFrame): the mark of a zone that cannot be used (DrawClosedZone) */
+#define CARD_FRAME_CLOSED_ZONE 6
 /* the OBJ palette with the colors of a card frame */
 #define FRAME_OBJ_PALETTE(frame) ((frame) == CARD_FRAME_TOKEN ? 0 : ((frame) & 15) + 1)
 

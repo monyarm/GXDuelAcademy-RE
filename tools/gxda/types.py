@@ -9,7 +9,11 @@ Each CSV is the single source for its packed-word codes, file keys
 
 CSV rules: header row required; '#' lines are comments; blank 'code'
 means the entry has no packed-word code yet (e.g. Divine Beast-Type);
-blank 'icon' means no icon art exists.
+blank 'icon' means no icon art exists.  'frame' is the number of the
+card frame (gxda.card_frames) cards of the category or type are drawn
+in, 'frame_scene' the scene (under src/png) of the big picture's frame;
+blank = the category's.  A Token's frame is the last category, which has
+no code because no card is one.
 """
 
 import csv
@@ -81,6 +85,7 @@ def _read(name: str) -> list:
         for row in csv.DictReader(lines):
             row['code'] = int(row['code']) if row.get('code') else None
             row['icon'] = (row.get('icon') or '').strip()
+            row['frame'] = int(row['frame']) if row.get('frame') else None
             rows.append(row)
     keys = rows[0].keys()
     assert 'code' in keys and 'key' in keys and 'en' in keys, path

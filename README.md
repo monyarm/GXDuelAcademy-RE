@@ -19,9 +19,9 @@ C literals     : 10 raw address constants in 9 src/c files (want a gba.h name or
 Function names : 3460/3866 (89.498%) named, rest F_<ADDR>
 RAM names      : 95/144 (65.972%) named, rest UnkRam_<ADDR>
 Struct fields  : 1310/2087 (62.770%) named, rest unk_<off>
-C arguments    : 3184/3658 (87.042%) named, rest a<N>/arg<N>
-C locals       : 4734/4914 (96.337%) named, rest v<N>/p<N>/temp_/var_
-Total          : 77.066% (weighted: WEIGHTS in tools/coverage.py)
+C arguments    : 3182/3656 (87.035%) named, rest a<N>/arg<N>
+C locals       : 4732/4912 (96.336%) named, rest v<N>/p<N>/temp_/var_
+Total          : 77.065% (weighted: WEIGHTS in tools/coverage.py)
 ```
 <!-- coverage:end -->
 
