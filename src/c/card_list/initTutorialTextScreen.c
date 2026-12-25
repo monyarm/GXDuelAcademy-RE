@@ -6,7 +6,7 @@
 #include "game/text.h"
 extern const u8 ui_duel_number_glyphs_pal_token[];
 
-void F_080BA538(void) {
+void InitTutorialTextScreen(void) {
     FastClearMemory((u8 *)&VRAM + 0x1800, 0x800);
     REG_BG1CNT = 0x304;
     REG_DISPCNT |= 0x200;
@@ -17,9 +17,9 @@ void F_080BA538(void) {
     TextState.large = 0;
     SELECT_FONT_GLYPHS();
     LoadDataInWordChuncks((u8 *)&PLTT + 0x1E0, ui_duel_number_glyphs_pal_token, 32);
-    Tutorial.unk_2_14 = 0;
-    Tutorial.unk_2_15 = 0;
-    Tutorial.unk_4_0 = 0;
+    Tutorial.text_over = 0;
+    Tutorial.page_over = 0;
+    Tutorial.clear_page = 0;
     Tutorial.text_end = 0;
-    Tutorial.unk_A_0 = 15;
+    Tutorial.text_color = 15;
 }

@@ -225,7 +225,7 @@ EffectRitualSummon:
     orr	r0, r2
     cmp	r5, r0
     bge	.L_skip_8
-    ldr	r1, =EffectContext + EffectContext_unk_808
+    ldr	r1, =EffectContext + EffectContext_monster_to_summon
     mov	r8, r1
 .L_loop_2:
     lsl	r0, r3, #31

@@ -26,8 +26,8 @@ struct Work
 s32 RunOptionPicker(void);
 s32 GetPickedOption(void);
 u16 RunTextBox(u32 close);
-void EnablePdaWindow(void);
-void DisablePdaWindow(void);
+void ShowPickerWindow(void);
+void HidePickerWindow(void);
 void AddCopiesToTrunk(u32 card, u32 count);
 void UpdateHeadChecksum(void);
 
@@ -40,7 +40,7 @@ s32 RunPasswordMessage(void) {
     if (WORK->picker_shown) picked = RunOptionPicker();
     else picked = GetPickedOption();
     if (RunTextBox(picked != 0)) {
-        DisablePdaWindow();
+        HidePickerWindow();
         WORK->picker_shown = 0;
         WORK->box_shown = 0;
         switch (WORK->unk_11_0) {
@@ -67,11 +67,11 @@ s32 RunPasswordMessage(void) {
     if (WORK->unk_11_0 != 2 && step != SysState.text_box->step) {
         switch (step) {
             case 1:
-                EnablePdaWindow();
+                ShowPickerWindow();
                 WORK->picker_shown = 1;
                 break;
             case 2:
-                DisablePdaWindow();
+                HidePickerWindow();
                 WORK->picker_shown = 0;
                 break;
         }

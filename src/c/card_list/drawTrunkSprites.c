@@ -8,7 +8,7 @@ void PulsePaletteColor(u32, u32, u32);
 void DrawListScrollPointer(u32 entry, u32 count);
 void DrawPopupSprites(void);
 void AnimateChosenCard(void);
-void F_080ADC6C(void);
+void DrawListScrollBar(void);
 void F_080C1734(void);
 void F_080C1788(void);
 void DrawListCursorBar(u32 cursor);
@@ -32,7 +32,7 @@ void DrawTrunkSprites(void) {
             break;
     }
     AnimateChosenCard();
-    F_080ADC6C();
+    DrawListScrollBar();
     F_080C1734();
     F_080C1788();
     if (cursor_shown) DrawListCursorBar(CardListScreen.scroll[CardListData.active_list].cursor);

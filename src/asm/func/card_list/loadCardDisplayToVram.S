@@ -9,12 +9,12 @@ LoadCardDisplayToVram:
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     ldr	r2, =CardListScreen
-    ldr	r3, =CardListScreen_unk_18DA + 0x1
+    ldr	r3, =CardListScreen_name_width + 0x1
     add	r1, r2, r3
     strb	r7, [r1, #0]
     lsr	r0, r0, #24
     movs	r1, #15
-    ldr	r4, =CardListScreen_unk_18DA + 0x2
+    ldr	r4, =CardListScreen_name_width + 0x2
     add	r3, r2, r4
     and	r0, r1
     sub	r1, #31

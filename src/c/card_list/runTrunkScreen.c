@@ -5,7 +5,7 @@
 s32 RunSmallDeckBox(void);
 u16 RunTrunkStep(void);
 void RunListNameDrawing(void);
-void F_080B002C(void);
+void ScrollLongName(void);
 void DrawTrunkSprites(void);
 
 u32 RunTrunkScreen(void) {
@@ -22,7 +22,7 @@ u32 RunTrunkScreen(void) {
     }
     if (!TrunkScreen.detail_shown) {
         RunListNameDrawing();
-        F_080B002C();
+        ScrollLongName();
         DrawTrunkSprites();
     }
     return done;

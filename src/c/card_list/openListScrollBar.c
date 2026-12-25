@@ -10,7 +10,7 @@ void OpenListScrollBar(void) {
     DrawScrollBarCardName(
         GetCardListCard(CardListData.active_list, CardListData.lists[CardListData.active_list].chosen));
     SetCardMotion(CARD_MOTION_LEAVE);
-    CardListScreen.unk_18D8_0 = 0;
+    CardListScreen.name_scrolls = 0;
     CardListScreen.scroll_bar_entry = CardListScreen.scroll[CardListData.active_list].top +
                                       CardListScreen.scroll[CardListData.active_list].cursor;
     CardListScreen.mode = LIST_MODE_SCROLL_BAR;

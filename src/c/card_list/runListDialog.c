@@ -8,7 +8,7 @@ void AskCopyDeck(void);
 void DrawCardListSprites(void);
 void AskEraseDeck(void);
 void ChooseRelatedCard(void);
-void F_080B002C(void);
+void ScrollLongName(void);
 
 void RunListDialog(void) {
     switch (CardListScreen.mode) {
@@ -32,7 +32,7 @@ void RunListDialog(void) {
         case LIST_MODE_RELATED_CARDS:
             ChooseRelatedCard();
             DrawCardListSprites();
-            F_080B002C();
+            ScrollLongName();
             break;
         default:
             SET_LIST_DIALOG_OPEN(0);

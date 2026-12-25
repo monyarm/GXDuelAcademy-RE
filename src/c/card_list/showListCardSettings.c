@@ -12,7 +12,7 @@ void SetCardMotion(u32);
 s32 FadeInActivationSettings(void);
 s32 RunActivationSettings(void);
 s32 CloseActivationSettings(s32 a);
-void SetListRowHBlank(u16 on, u16 kind);
+void SetListRowHBlank(u16 on, u16 name_width);
 void LoadCardListScreen(void);
 void DrawCardListCursor(void);
 void DrawCardListSprites(void);
@@ -46,7 +46,7 @@ void ShowListCardSettings(void) {
             break;
         case 3:
             if (CloseActivationSettings(0)) {
-                if (CardListScreen.unk_18D8_0) SetListRowHBlank(1, CardListScreen.unk_18DA);
+                if (CardListScreen.name_scrolls) SetListRowHBlank(1, CardListScreen.name_width);
                 LoadCardListScreen();
                 SetCardMotion(CARD_MOTION_HIDDEN);
                 CardListScreen.box_step = 4;

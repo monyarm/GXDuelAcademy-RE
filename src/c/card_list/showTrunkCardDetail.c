@@ -10,7 +10,7 @@ u16 GetCardListCard(u16 list, u32 entry);
 void OpenCardDetailScreen(u16 card, u16 a, void *b, void *text_canvas);
 void SetCardMotion(u32);
 u16 RunCardDetailScreen(void);
-void SetListRowHBlank(u16 on, u16 kind);
+void SetListRowHBlank(u16 on, u16 name_width);
 void LoadBanlistScreen(void);
 s32 FadeInDuelCardList(void);
 void DrawTrunkSprites(void);
@@ -34,7 +34,7 @@ void ShowTrunkCardDetail(void) {
             break;
         case 2:
             if (RunCardDetailScreen()) {
-                if (CardListScreen.unk_18D8_0) SetListRowHBlank(1, CardListScreen.unk_18DA);
+                if (CardListScreen.name_scrolls) SetListRowHBlank(1, CardListScreen.name_width);
                 LoadBanlistScreen();
                 SetCardMotion(CARD_MOTION_HIDDEN);
                 TrunkScreen.box_step = 3;

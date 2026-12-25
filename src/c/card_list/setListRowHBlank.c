@@ -5,7 +5,7 @@
 void CardListVCount(void);
 
 /* switches the HBlank handler that moves the list's rows on or off */
-void SetListRowHBlank(u16 on, u16 kind) {
+void SetListRowHBlank(u16 on, u16 name_width) {
     if (on) {
         REG_IME = 0;
         REG_IE &= ~2;
@@ -23,8 +23,8 @@ void SetListRowHBlank(u16 on, u16 kind) {
         REG_BG0CNT |= 1;
     }
     REG_BG0HOFS = 0;
-    CardListScreen.unk_18D8_0 = on;
-    CardListScreen.unk_18D8_1 = 63;
-    CardListScreen.unk_18D8_7 = 0;
-    CardListScreen.unk_18DA = kind;
+    CardListScreen.name_scrolls = on;
+    CardListScreen.name_column = 63;
+    CardListScreen.name_scroll = 0;
+    CardListScreen.name_width = name_width;
 }

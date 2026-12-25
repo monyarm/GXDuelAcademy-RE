@@ -3,29 +3,29 @@
 #include "structs/CardListScreen.h"
 #include "game/card_list.h"
 void RunListDialog(void);
-void F_080B05BC(void);
+void RunCardListTextBox(void);
 void HandleDeckListKeys(void);
 u16 RunDeckListCommands(void);
 void RunListNameDrawing(void);
-void F_080B002C(void);
+void ScrollLongName(void);
 void MoveFlyingCard(void);
 void DrawCardListSprites(void);
 void SaveEditedDeck(void);
 void SaveSideDecking(void);
 
 /* 1 when it closes */
-s32 CardSelectionScreenMainLoop(void) {
+s32 RunDeckListFrame(void) {
     u16 done;
 
     if (CardListQueue.dialog_open) {
         RunListDialog();
         return 0;
     }
-    if (CardListScreen.text_box_shown) F_080B05BC();
+    if (CardListScreen.text_box_shown) RunCardListTextBox();
     HandleDeckListKeys();
     done = RunDeckListCommands();
     RunListNameDrawing();
-    F_080B002C();
+    ScrollLongName();
     MoveFlyingCard();
     DrawCardListSprites();
     if (done) {

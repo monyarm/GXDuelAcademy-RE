@@ -1,5 +1,5 @@
 #include "global.h"
-#include "game/gfx.h"
+#include "game/textbox.h"
 #include "game/duel.h"
 #include "strings/system_string.h"
 #include "structs/CardListData.h"
@@ -11,9 +11,7 @@
 u32 F_0805A25C(u8 monster, u8 *materials, s32 count);
 void ReplaceStringInTemplate2(char *out, const char *text, const char *replacement);
 const char *GetCardNameFromOrdId(u32 card);
-void InitTextBox(void *box, void *canvas, u32 size, u32 a3, u32 a4);
-void ShowTextBoxFitted(u32 place, u32 a1, const char *text);
-extern u8 CardListTextBox[];
+extern struct TextBox CardListTextBox;
 
 /* 1 if the chosen entries are right for the Ritual Monster to summon, else shows what is wrong */
 s32 CheckChosenTributes(void) {
@@ -28,27 +26,30 @@ s32 CheckChosenTributes(void) {
         if (entry.mark != 0) message[count++] = entry.location;
     }
     CardListScreen.text_box_shown = 0;
-    switch ((s32)F_0805A25C(EffectContext.unk_808, (u8 *)message, count)) {
+    switch ((s32)F_0805A25C(EffectContext.monster_to_summon, (u8 *)message, count)) {
         case 2:
         case 3:
-            ReplaceStringInTemplate2(message, str_you_have_not_selected_the_correct_offeri_2,
-                                     GetCardNameFromOrdId(LOCATION_CARD(EffectContext.unk_808).card));
+            ReplaceStringInTemplate2(
+                message, str_you_have_not_selected_the_correct_offeri_2,
+                GetCardNameFromOrdId(LOCATION_CARD(EffectContext.monster_to_summon).card));
             CardListScreen.text_box_shown = 1;
             break;
         case 4:
-            ReplaceStringInTemplate2(message, str_you_did_not_select_a_correct_offering_to,
-                                     GetCardNameFromOrdId(LOCATION_CARD(EffectContext.unk_808).card));
+            ReplaceStringInTemplate2(
+                message, str_you_did_not_select_a_correct_offering_to,
+                GetCardNameFromOrdId(LOCATION_CARD(EffectContext.monster_to_summon).card));
             CardListScreen.text_box_shown = 1;
             break;
         case 1:
-            ReplaceStringInTemplate2(message, str_you_have_not_selected_the_correct_offeri,
-                                     GetCardNameFromOrdId(LOCATION_CARD(EffectContext.unk_808).card));
+            ReplaceStringInTemplate2(
+                message, str_you_have_not_selected_the_correct_offeri,
+                GetCardNameFromOrdId(LOCATION_CARD(EffectContext.monster_to_summon).card));
             CardListScreen.text_box_shown = 1;
             break;
     }
     if (CardListScreen.text_box_shown) {
-        InitTextBox(CardListTextBox, &ScreenWork, 0x120, 5, 0);
-        ShowTextBoxFitted(SCREEN_POSITION(20, 10), 0, message);
+        InitTextBox(&CardListTextBox, &ScreenWork, 0x120, 5, 0);
+        ShowTextBoxFitted(TEXT_BOX_SIZE(20, 10), 0, message);
         return 0;
     }
     return 1;

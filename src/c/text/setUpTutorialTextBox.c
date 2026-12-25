@@ -29,7 +29,7 @@ void SetUpTutorialTextBox(u16 mode) {
     Tutorial.text_end = 0;
     REG_WIN0H = 80 | 80 << 8;
     REG_WIN0V = (y + 14) | (u8)(y - 1) << 8;
-    Tutorial.unk_8 = y << 8 | 80;
+    Tutorial.revealed = y << 8 | 80;
     REG_WIN1H = 224 | 80 << 8;
     REG_WIN1V = 104 | 40 << 8;
     REG_WININ = 0x3D3F;

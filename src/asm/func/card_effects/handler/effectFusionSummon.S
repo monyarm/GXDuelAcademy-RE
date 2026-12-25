@@ -427,7 +427,7 @@ EffectFusionSummon:
     ldr	r4, =card_number_to_id
     ldr	r3, =Duelist
     ldr	r0, =EffectContext
-    ldr	r1, =EffectContext_unk_808
+    ldr	r1, =EffectContext_monster_to_summon
     add	r5, r0, r1
     ldrb	r2, [r5, #0]
     movs	r0, #127

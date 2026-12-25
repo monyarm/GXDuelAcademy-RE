@@ -24,7 +24,7 @@ F_080B8150:
     cmp	r0, #0
     bne	.L_skip_2
     ldrb	r0, [r4, #2]
-    bl	F_080BB444
+    bl	OpenTutorialDeckList
 .L_skip_2:
     ldr	r1, =deck_screen_records
     ldrh	r2, [r4, #0]

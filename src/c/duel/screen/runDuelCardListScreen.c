@@ -14,7 +14,7 @@ u16 RunDuelCardListScreen(void) {
     }
     if (CardListScreen.text_box_shown && RunTextBox(0)) {
         CardListScreen.text_box_shown = 0;
-        LoadDuelUiGraphics080ad728();
+        LoadCardListSprites();
         LoadCardInfoSprites();
     }
     HandleDuelListKeys();
@@ -24,7 +24,7 @@ u16 RunDuelCardListScreen(void) {
         REG_DISPCNT &= ~0x100;
     }
     RunListNameDrawing();
-    F_080B002C();
+    ScrollLongName();
     DrawDuelCardListSprites();
     if (CardListParams.marks_changed) {
         CardListParams.marks_changed = 0;

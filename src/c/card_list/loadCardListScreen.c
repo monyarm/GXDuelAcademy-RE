@@ -17,7 +17,7 @@ void ClearSprites(void *buffer);
 void CardListVCount(void);
 void LoadCardListTextColors(void);
 void LoadCardStatIcons(void);
-void LoadDuelUiGraphics080ad728(void);
+void LoadCardListSprites(void);
 void LoadListCornerTiles(u32);
 void LoadDeckEditBackground(void);
 void DrawListTitles(void);
@@ -44,7 +44,7 @@ void LoadCardListScreen(void) {
     ClearSprites(UnkRam_0203B0C0);
     LoadCardListTextColors();
     LoadCardStatIcons();
-    LoadDuelUiGraphics080ad728();
+    LoadCardListSprites();
     REG_DISPCNT = 0;
     SysState.unk_174 = 1;
     REG_BG3CNT = 7;

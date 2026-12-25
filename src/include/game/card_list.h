@@ -133,6 +133,21 @@ extern struct CardListQueue CardListQueue;
     CardListQueue.end = 0;            \
     CardListQueue.first = 0
 
+/* the option picker is there only while the text box above it is; `step` is the box's before RunTextBox */
+#define SHOW_PICKER_WITH_BOX(step)                      \
+    if (step != SysState.text_box->step) {              \
+        switch (step) {                                 \
+            case TEXT_BOX_SLIDE_IN:                     \
+                ShowPickerWindow();                     \
+                CardListScreen.option_picker_shown = 1; \
+                break;                                  \
+            case TEXT_BOX_SHOWN:                        \
+                HidePickerWindow();                     \
+                CardListScreen.option_picker_shown = 0; \
+                break;                                  \
+        }                                               \
+    }
+
 /* the one that is running */
 #define LIST_COMMAND CardListQueue.commands[CardListQueue.first]
 #define END_LIST_COMMAND()                                \

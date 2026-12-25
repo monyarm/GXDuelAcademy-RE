@@ -9,7 +9,7 @@ void MoveCardNameToBg(void) {
     u16 *map;
     s32 i;
 
-    if (CardListScreen.unk_18D8_0) {
+    if (CardListScreen.name_scrolls) {
         map = CardListScreen.bg_maps[2][0];
         FastClearMemory(CardListScreen.bg_maps[1][16], 2 * sizeof(CardListScreen.bg_maps[1][16]));
     } else {

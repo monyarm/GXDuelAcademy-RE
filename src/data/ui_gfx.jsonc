@@ -198,7 +198,7 @@
   "stat_glyphs": {"run": "card_type_frames", "dir": "ui/deck", "tiles": "0x14586D8", "size": "0x280", "width": 10, "palettes": "0x1458958"},   // LoadCardStatIcons, BG bank 9
   "count_digits": {"run": "card_type_frames", "dir": "ui/deck", "tiles": "0x1458458", "size": "0x280", "width": 10, "palettes": "0x14592F8"},
   "info_frame": {"run": "card_type_frames", "dir": "ui/deck", "tiles": "0x1458978", "size": "0x980", "width": 19, "palettes_from": "count_digits"},
-  "slots": {"run": "card_type_frames", "dir": "ui/deck", "tiles": "0x145C958", "size": "0x780", "width": 12, "palettes": "0x145D0D8", "names": ["slifer", "ra", "obelisk"]},   // palette by dorm (LoadDuelUiGraphics080ad728)
+  "slots": {"run": "card_type_frames", "dir": "ui/deck", "tiles": "0x145C958", "size": "0x780", "width": 12, "palettes": "0x145D0D8", "names": ["slifer", "ra", "obelisk"]},   // palette by dorm (LoadCardListSprites)
   "meter_bar": {"run": "card_type_frames", "dir": "ui/deck", "tiles": "0x145D138", "size": "0x140", "width": 10, "palettes_from": "count_digits"},
   "blue_bar": {"run": "card_type_frames", "dir": "ui/deck", "tiles": "0x145D278", "size": "0x140", "width": 5, "palettes_from": "count_digits"},
   "hand_cursor": {"run": "card_type_frames", "dir": "ui", "tiles": "0x145D3B8", "size": "0x400", "width": 4, "palettes_from": "number_glyphs/normal"},

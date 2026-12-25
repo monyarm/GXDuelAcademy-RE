@@ -98,15 +98,16 @@ struct CardListScreen
     u8 button_copy:1;     /* LoadListButton loads into the one of the two places not shown */
     u8 deck:4;            /* the deck being edited */
     u8 deck_list_shown:1; /* the names of the decks instead of the first list */
-    u16 unk_1822_7:4;
+    u16 copy_to:4;        /* the deck it is copied to (AskCopyDeck) */
     u16 unk_1822_11:5;
-    u8 unk_1824[0x94];
-    u32 unk_18B8;
-    u8 unk_18BC[0x1C];
-    u16 unk_18D8_0:1;
-    u16 unk_18D8_1:6;
-    u16 unk_18D8_7:9;
-    u8 unk_18DA;
+    u8 unk_1824[4];
+    char deck_names[8][18]; /* those one can copy to */
+    const char *deck_choices[8];
+    /* a name longer than the screen moves past (ScrollLongName) */
+    u16 name_scrolls:1;
+    u16 name_column:6;                   /* the last one that came in */
+    u16 name_scroll:9;                   /* in pixels */
+    u8 name_width;                       /* in tiles, with the gap behind it */
     u16 card:12 __attribute__((packed)); /* the one whose picture is shown */
     u16 motion_frame:8;
     s8 picture_place:1; /* in VRAM, one is for the card before */

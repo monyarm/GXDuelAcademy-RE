@@ -11,7 +11,7 @@ void SetCardMotion(u32);
 s32 FadeInActivationSettings(void);
 s32 RunActivationSettings(void);
 s32 CloseActivationSettings(s32 a);
-void SetListRowHBlank(u16 on, u16 kind);
+void SetListRowHBlank(u16 on, u16 name_width);
 void F_080D55B8(void);
 s32 FadeInOpenedPack(void);
 void DarkenOtherRows(void);
@@ -43,7 +43,7 @@ void RunOpenedCardSettings(void) {
             break;
         case 3:
             if (CloseActivationSettings(0)) {
-                if (CardListScreen.unk_18D8_0) SetListRowHBlank(1, CardListScreen.unk_18DA);
+                if (CardListScreen.name_scrolls) SetListRowHBlank(1, CardListScreen.name_width);
                 F_080D55B8();
                 SetCardMotion(CARD_MOTION_HIDDEN);
                 PackOpening.unk_17AC = 4;

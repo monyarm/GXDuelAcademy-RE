@@ -237,7 +237,7 @@ ScreenRouterDispatch:
     bl	FadeInCardList
     b	.L_skip_15
 .L_case_9:
-    bl	CardSelectionScreenMainLoop
+    bl	RunDeckListFrame
     b	.L_skip_15
 .L_case_10:
     bl	FadeOutCardList

@@ -4,7 +4,7 @@
 
 s32 RunOpenedCardListStep(void);
 void RunListNameDrawing(void);
-void F_080B002C(void);
+void ScrollLongName(void);
 void F_080D2BE8(void);
 void DrawPackOpeningList(void);
 
@@ -18,7 +18,7 @@ s32 RunOpenedCardList(void) {
     }
     if (PackOpening.unk_17A4_8) return done;
     RunListNameDrawing();
-    F_080B002C();
+    ScrollLongName();
     F_080D2BE8();
     DrawPackOpeningList();
     return done;

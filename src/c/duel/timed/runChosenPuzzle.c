@@ -14,7 +14,7 @@ u16 GetPuzzleId(u16 level, u16 number);
 extern const u16 lesson_topic_values[];
 u16 FadeOutPuzzleScreen(void);
 u16 FadeInPuzzleScreen(void);
-void F_080BB444(u32 question);
+void OpenTutorialDeckList(u32 question);
 u16 RunDeckEditStepsByIndex(void);
 void StartDuel(u32 kind, u32 duel);
 void UpdatePuzzleUnlocks(void);
@@ -31,7 +31,7 @@ void RunChosenPuzzle(void) {
                 u16 topic = lesson_topic_values[GetPuzzleId(PUZZLE_LEVEL, TimedDuelScreen.chosen_puzzle)];
 
                 if (PUZZLE_LEVEL == 1) {
-                    F_080BB444(topic);
+                    OpenTutorialDeckList(topic);
                     TimedDuelScreen.run = RunDeckEditStepsByIndex;
                 } else {
                     StartDuel(4, topic);

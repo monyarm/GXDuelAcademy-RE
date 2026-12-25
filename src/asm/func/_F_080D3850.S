@@ -81,14 +81,14 @@ F_080D3850:
     cmp	r0, #0
     .hword 0xD048   @ beq.n	0x80d39ac
     ldr	r2, =CardListScreen
-    ldr	r0, =CardListScreen_unk_18D8_0
+    ldr	r0, =CardListScreen_name_scrolls
     add	r1, r2, r0
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_8
-    ldr	r1, =CardListScreen_unk_18DA
+    ldr	r1, =CardListScreen_name_width
     add	r0, r2, r1
     ldrb	r1, [r0, #0]
     movs	r0, #1

@@ -14,7 +14,7 @@ void DrawColumnCounts(void);
 void F_080B8548(void);
 void F_080D51D8(void);
 void AnimateChosenCard(void);
-void F_080ADC6C(void);
+void DrawListScrollBar(void);
 void DrawPackListCursorBar(u32 row);
 void F_080D53B8(void);
 
@@ -46,7 +46,7 @@ void DrawPackOpeningList(void) {
     F_080B8548();
     F_080D51D8();
     AnimateChosenCard();
-    F_080ADC6C();
+    DrawListScrollBar();
     if (cursor) DrawPackListCursorBar(CardListScreen.scroll[CardListData.active_list].cursor);
     if (arrows) F_080D53B8();
 }

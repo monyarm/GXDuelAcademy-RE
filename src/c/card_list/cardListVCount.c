@@ -9,7 +9,7 @@ void CardListVCount(void) {
         if (CardListScreen.rows_blended) REG_BLDCNT = 0;
         REG_BG0CNT &= ~BGCNT_PRIO_MASK & 0xFFFF;
         REG_BG0CNT |= 2;
-        REG_BG0HOFS = CardListScreen.unk_18D8_7;
+        REG_BG0HOFS = CardListScreen.name_scroll;
     } else if ((u16)(line - 147) <= 10) {
         if (CardListScreen.rows_blended) REG_BLDCNT = 0x3F41;
         REG_BG0CNT &= ~BGCNT_PRIO_MASK & 0xFFFF;

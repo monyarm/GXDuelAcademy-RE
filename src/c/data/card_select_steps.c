@@ -3,23 +3,23 @@
 #include "game/obj_frame.h"
 
 u16 FadeInCardList(void);
-u16 CardSelectionScreenMainLoop(void);
+u16 RunDeckListFrame(void);
 u16 FadeOutCardList(void);
 u16 CloseCardList(void);
 
 /* RunDeckEditorSteps */
 const StepFunc deck_editor_steps[] = {
-    FadeInCardList, CardSelectionScreenMainLoop, FadeOutCardList, CloseCardList, NULL,
+    FadeInCardList, RunDeckListFrame, FadeOutCardList, CloseCardList, NULL,
 };
 
 /* RunTrunkListSteps */
 const StepFunc trunk_list_steps[] = {
-    FadeInCardList, CardSelectionScreenMainLoop, FadeOutCardList, CloseCardList, NULL,
+    FadeInCardList, RunDeckListFrame, FadeOutCardList, CloseCardList, NULL,
 };
 
 /* RunSideDeckEditorSteps */
 const StepFunc side_deck_editor_steps[] = {
-    FadeInCardList, CardSelectionScreenMainLoop, FadeOutCardList, CloseCardList, NULL,
+    FadeInCardList, RunDeckListFrame, FadeOutCardList, CloseCardList, NULL,
 };
 
 /* the four corners of the cursor F_080B0D7C draws, in three sizes */

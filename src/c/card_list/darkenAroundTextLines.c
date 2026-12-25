@@ -7,6 +7,6 @@ void CardListVCount(void);
 void DarkenAroundTextLines(void) {
     if ((u16)(REG_VCOUNT - 111) <= 48) {
         if (CardListScreen.popup_darkness) REG_BLDY = 0;
-        if (CardListScreen.unk_18D8_0) CardListVCount();
+        if (CardListScreen.name_scrolls) CardListVCount();
     } else if (CardListScreen.popup_darkness) REG_BLDY = CardListScreen.popup_darkness;
 }
