@@ -37,10 +37,10 @@ static inline s32 CARD_STATS_DEF(s32 w) {
 static inline u32 CARD_STATS_ATK(s32 w) {
     return (u32)(w << 14) >> 23;
 }
-static inline u32 CARD_STATS_CATEGORY(s32 w) {
+static inline enum CardCategory CARD_STATS_CATEGORY(s32 w) {
     return (u32)(w & 192 << 12) >> 18;
 }
-static inline u32 CARD_STATS_SUBTYPE(s32 w) {
+static inline enum SpellTrapSubtype CARD_STATS_SUBTYPE(s32 w) {
     return (u32)(w & 224 << 12) >> 17;
 }
 static inline u32 CARD_STATS_RACE(s32 w) {
@@ -49,7 +49,7 @@ static inline u32 CARD_STATS_RACE(s32 w) {
 static inline u32 CARD_STATS_LEVEL(s32 w) {
     return (u32)(w & 240 << 21) >> 25;
 }
-static inline u32 CARD_STATS_ATTRIBUTE(s32 w) {
+static inline enum Attribute CARD_STATS_ATTRIBUTE(s32 w) {
     return (u32)w >> 29;
 }
 /* monster races run 1..TYPE_REPTILE; TYPE_TRAP and TYPE_SPELL follow */

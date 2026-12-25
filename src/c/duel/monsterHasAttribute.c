@@ -13,9 +13,7 @@ struct MonsterStats
 s32 MonsterHasAttribute(struct MonsterStats *monster, s32 attribute) {
     if (monster != NULL) {
         if (card_number_to_id[monster->card] == CARD_ELEMENTAL_MISTRESS_DORIADO) {
-            s32 stats = card_stats[monster->card];
-
-            if (monster->race_attribute >> 5 == CARD_STATS_ATTRIBUTE(stats)) {
+            if (monster->race_attribute >> 5 == CARD_STATS_ATTRIBUTE(card_stats[monster->card])) {
                 switch (attribute) {
                     case ATTR_WATER:
                     case ATTR_FIRE:

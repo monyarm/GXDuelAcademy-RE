@@ -12,6 +12,14 @@ s32 IsFusionMonster(u16 card);
 s32 IsRitualMonster(u16 card);
 u16 CardIdToNumber(u16 card_id);
 
+/* the monster's category, or one for a Spell or Trap: the picture of the card's frame */
+#define CARD_KIND_SPELL 7
+#define CARD_KIND_TRAP  8
+#define CARD_KIND(stats)                                     \
+    (CARD_STATS_RACE(stats) == TYPE_SPELL  ? CARD_KIND_SPELL \
+     : CARD_STATS_RACE(stats) == TYPE_TRAP ? CARD_KIND_TRAP  \
+                                           : CARD_STATS_CATEGORY(stats))
+
 /* the categories with a summoning rule of their own, one per line */
 // clang-format off
 #define EXTRA_DECK_CATEGORIES(X, ...) \

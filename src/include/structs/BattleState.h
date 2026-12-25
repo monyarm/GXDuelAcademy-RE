@@ -1,6 +1,16 @@
 #ifndef BATTLE_STATE_H
 #define BATTLE_STATE_H
 
+/* what the display of a battle shows of a player's side; in one halfword, 8 bits for each player */
+enum BattleShown
+{
+    BATTLE_SHOWS_CARD = 1,
+    BATTLE_SHOWS_DEF = 2,
+    BATTLE_SHOWS_DESTROYED = 4,
+    BATTLE_SHOWS_DAMAGE = 8,
+};
+#define BATTLE_SHOWS(shown, what, player) ((shown) & (what) << (player) * 8)
+
 /* one player's side of a battle */
 struct BattleSide
 {
@@ -9,7 +19,7 @@ struct BattleSide
     u8 unk_4_1:7;
     u8 unk_5[7];
     s32 values[2]; /* only of the second: what the battle compares, by player */
-    u16 unk_14;
+    u16 shown;     /* and this too: enum BattleShown */
     u8 unk_16[2];
 };
 

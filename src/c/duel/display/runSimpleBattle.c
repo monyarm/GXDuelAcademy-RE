@@ -18,14 +18,15 @@ s32 RunSimpleBattle(u16 value, u16 value2, u16 shown) {
             if (DuelFieldState.scratch > 24) {
                 VALUES.values[0] = value;
                 VALUES.values[1] = value2;
-                VALUES.unk_14 = shown;
+                VALUES.shown = shown;
                 DuelFieldState.scratch = 0;
                 NEXT_STEP();
             }
             return 0;
         case 2:
             if (DuelFieldState.scratch == 0) {
-                if (!(shown & 0x100) || !(shown & 1)) PlaySfx(9);
+                if (!BATTLE_SHOWS(shown, BATTLE_SHOWS_CARD, 1) || !BATTLE_SHOWS(shown, BATTLE_SHOWS_CARD, 0))
+                    PlaySfx(9);
                 else PlaySfx(8);
             }
             DrawSimpleBattle(DuelFieldState.show_step, shown);

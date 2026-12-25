@@ -4,15 +4,15 @@
 #include "structs/BattleState.h"
 #include "structs/DuelFieldState.h"
 
-void LoadDuelParticipantCardDisplay(u32 player, u8 location);
+void LoadSmallBattleCard(u32 player, u8 location);
 extern const u8 ui_card_info_frame_small[], ui_duel_lp_digits[];
 
 /* the two cards of a battle, or the attacker alone in a direct attack */
 void OpenBattleCardDisplay(u8 mine, u8 theirs) {
     LoadTiles2D(&OBJ_VRAM[0x4000], ui_card_info_frame_small, 8, 8);
     LoadTiles2D(&OBJ_VRAM[0x3800], ui_duel_lp_digits, 26, 2);
-    if (!(ActionQueue.current.id & 0x8000) || !BattleState.unk_0_0) LoadDuelParticipantCardDisplay(0, mine);
-    if ((ActionQueue.current.id & 0x8000) || !BattleState.unk_0_0) LoadDuelParticipantCardDisplay(1, theirs);
+    if (!(ActionQueue.current.id & 0x8000) || !BattleState.unk_0_0) LoadSmallBattleCard(0, mine);
+    if ((ActionQueue.current.id & 0x8000) || !BattleState.unk_0_0) LoadSmallBattleCard(1, theirs);
     DuelFieldState.show_step = 0;
     DuelFieldState.scratch = 0;
     REG_WIN0H = 240;

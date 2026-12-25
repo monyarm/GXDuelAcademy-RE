@@ -15,11 +15,6 @@ void FastClearMemory(void *dst, u32 size);
 u32 GetCardLimit(u16 card);
 void DrawNumberOnObj(u16 tile, u16 number, u16 digits);
 
-/* the monster's category, or 7 for a Spell and 8 for a Trap */
-#define CARD_KIND(stats)                       \
-    (CARD_STATS_RACE(stats) == TYPE_SPELL  ? 7 \
-     : CARD_STATS_RACE(stats) == TYPE_TRAP ? 8 \
-                                           : CARD_STATS_CATEGORY(stats))
 #define SCREEN ACTIVATION_SETTING_SCREEN
 
 /* the card's number, name and small picture; outside of a duel the name shows the card's limit */
@@ -71,8 +66,8 @@ void LoadActivationSettingCard(u16 in_duel) {
         }
     }
     switch ((s32)CARD_KIND(card_stats[SCREEN->card])) {
-        case 7:
-        case 8:
+        case CARD_KIND_SPELL:
+        case CARD_KIND_TRAP:
             frame = CARD_KIND(card_stats[SCREEN->card]) - 3;
             break;
         default:

@@ -10,7 +10,7 @@
 #include "structs/TextState.h"
 
 void ShowCardOrTokenPicture(void *map, u32 cell, u8 location, u32 tile, u32 color);
-void F_08090A28(u16 cell, u16 color, u16 tile, const void *scene);
+void LoadPicture4bppAs8bpp(u16 cell, u16 color, u16 tile, const void *scene);
 const void *F_080DD7C4(u16 card);
 void DrawTextMaskOnTiles(void *dst, u32 colors);
 void F_08002B14(u8 location);
@@ -34,8 +34,8 @@ void LoadBattleCard(s32 side, u8 location) {
     u32 right = side & 1;
 
     ShowCardOrTokenPicture(map, cell, location, tile, (right * 4 + 3) << 4);
-    F_08090A28(side * 14 + 1 + (side * 64 + 1) * 32, (right + 1) << 4, FRAME_TILE,
-               scene_card_info_monster_card_frame);
+    LoadPicture4bppAs8bpp(side * 14 + 1 + (side * 64 + 1) * 32, (right + 1) << 4, FRAME_TILE,
+                          scene_card_info_monster_card_frame);
     if (IS_TOKEN_SLOT(LOCATION_SLOT(location)))
         LoadDataInWordChuncks((u8 *)&PLTT + (right + 1) * 32, card_frame_palettes_token, 32);
     else LoadDataInWordChuncks((u8 *)&PLTT + (right + 1) * 32, F_080DD7C4(card), 32);

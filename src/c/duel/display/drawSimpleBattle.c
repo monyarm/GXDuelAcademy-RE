@@ -9,7 +9,7 @@ void DrawDamage(s32 player, s32 number, u16 animated);
 
 #define VALUES (BattleState.sides[1].values)
 
-/* the cards of a battle, one that was hit shaking; `shown`: 8 bits for each player (RunSimpleBattle) */
+/* the cards of a battle, one that was hit shaking; `shown`: enum BattleShown */
 void DrawSimpleBattle(u16 step, u16 shown) {
     s32 player;
 
@@ -23,18 +23,20 @@ void DrawSimpleBattle(u16 step, u16 shown) {
             case 1:
                 break;
             case 2:
-                if (shown & 8 << player * 8) DrawDamage(player, VALUES[1 - player] - VALUES[player], 1);
-                if (shown & 12 << player * 8) {
+                if (BATTLE_SHOWS(shown, BATTLE_SHOWS_DAMAGE, player))
+                    DrawDamage(player, VALUES[1 - player] - VALUES[player], 1);
+                if (BATTLE_SHOWS(shown, BATTLE_SHOWS_DESTROYED | BATTLE_SHOWS_DAMAGE, player)) {
                     x = player * 78 + 61 + battle_shake[0][SysState.frame_count % 10];
                     y = battle_shake[1][SysState.frame_count % 10] + 36;
                 }
                 break;
             case 3:
-                if (shown & 8 << player * 8) DrawDamage(player, VALUES[1 - player] - VALUES[player], 0);
-                if (!(shown & 4 << player * 8)) break;
+                if (BATTLE_SHOWS(shown, BATTLE_SHOWS_DAMAGE, player))
+                    DrawDamage(player, VALUES[1 - player] - VALUES[player], 0);
+                if (!(BATTLE_SHOWS(shown, BATTLE_SHOWS_DESTROYED, player))) break;
                 continue;
             case 4:
-                if (shown & 4 << player * 8) card = 0;
+                if (BATTLE_SHOWS(shown, BATTLE_SHOWS_DESTROYED, player)) card = 0;
                 break;
         }
         if (card) {
