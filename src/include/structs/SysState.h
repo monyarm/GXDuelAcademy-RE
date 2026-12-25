@@ -164,4 +164,8 @@ ASSERT_SIZE(SysState, 0x230);
 
 extern struct SysState SysState;
 
+#define WAIT_FOR_VBLANK()        \
+    SysState.vblank_flags &= ~1; \
+    while (!(SysState.vblank_flags & 1))
+
 #endif

@@ -8,8 +8,7 @@ u32 SwapExodiaPicture(u32 a0, u16 tile, const void *src, u8 char_block, u8 scree
     u8 *tiles = (u8 *)&VRAM + (char_block & 3) * 0x4000;
     void *dst = tiles + tile * 32;
 
-    SysState.vblank_flags &= ~1;
-    while (!(SysState.vblank_flags & 1));
+    WAIT_FOR_VBLANK();
     if (screen_block == 27) REG_DISPCNT |= DISPCNT_BG3;
     else REG_DISPCNT &= ~DISPCNT_BG3;
     CopyWords64(dst, src, 0xB900);

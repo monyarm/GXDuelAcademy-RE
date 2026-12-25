@@ -18,8 +18,7 @@ u32 ShowExodiaPicture(u32 a0, u32 a1, u16 tile, const void *src, u8 char_block, 
         }
         map += 32;
     }
-    SysState.vblank_flags &= ~1;
-    while (!(SysState.vblank_flags & 1));
+    WAIT_FOR_VBLANK();
     REG_DISPCNT ^= DISPCNT_BG3;
     CopyWords64(dst, src, 0xB900);
     return 0;

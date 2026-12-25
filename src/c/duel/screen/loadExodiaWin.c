@@ -1,10 +1,10 @@
 #include "global.h"
 #include "audio_ids.h"
+#include "game/picture_8bpp.h"
 #include "structs/SpecialWin.h"
 #include "structs/SysState.h"
 
 extern const u8 scene_exodia_head[];
-void LoadPicture8bpp(u32, u32, u32, const void *scene, u32, u32);
 void FastClearMemory(void *dst, s32 size);
 void PlayMusic(u32);
 

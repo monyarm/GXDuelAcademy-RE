@@ -1,10 +1,10 @@
 #include "global.h"
+#include "game/picture_8bpp.h"
 #include "structs/SpecialWin.h"
 
 extern const u16 sine_table[];
 extern const u8 scene_exodia_blast[];
 s32 FadeInFromWhite(s32 speed);
-void SwapInPicture8bpp(u32, u32, u32, const void *scene, u32, u32);
 void BgResetOffsets(void);
 
 /* the picture of Exodia opens from the middle, swings and gives way to the blast; 1 at the end */
