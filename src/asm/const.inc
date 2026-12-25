@@ -17,6 +17,7 @@
 .equ MapScreen, 0x03001930       @ island map (travel) screen state
 .equ PdaScreen, 0x0200A1D0       @ PDA screen state
 .equ PromptState, 0x020278D0     @ question prompt: answer texts in 4 x 0x200 slots (+1), then count/cursor/result at +0x801..
+.equ ScreenTextCanvas, 0x0202B0E0 @ the text canvas of the screens that use the start of ScreenWork
 .equ ScreenWork, 0x0202B0C0      @ small work area shared by many screens (title, boot, intro, name entry, PDA, trade, password, puzzle, lessons, debug menu, map, duel)
 .equ SCREEN_WORK_SIZE, 0x54
 .equ CardListParams, 0x0200A270  @ what the card list screen shows (initCardListScreen stores its arguments here)
@@ -137,7 +138,7 @@
 .equ UnkRam_0202C5D0, 0x0202C5D0
 .equ ExamScreen, 0x0203B0C0       @ the written exam; other screens use this memory too
 .equ UnkRam_0203B0C0, 0x0203B0C0
-.equ UnkRam_0203B0E0, 0x0203B0E0
+.equ ActivationSettingSprites, 0x0203B0E0
 .equ UnkRam_0203B120, 0x0203B120
 .equ UnkRam_0203B2A0, 0x0203B2A0
 .equ UnkRam_0203B440, 0x0203B440

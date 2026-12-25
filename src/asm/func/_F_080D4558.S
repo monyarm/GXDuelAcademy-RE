@@ -18,7 +18,7 @@ F_080D4558:
     bl	FastClearMemory
     ldr	r0, =UnkRam_0202B540
     bl	SetTextCanvas
-    ldr	r0, =ScreenWork + 0x20
+    ldr	r0, =ScreenTextCanvas
     bl	ClearSprites
     movs	r1, #128
     lsl	r1, r1, #19

@@ -21,22 +21,6 @@ void DrawCursorCardInfo(u32 location);
 void FixCursorInfo(u32 location, u32 on);
 void DrawLifePoints(u32 player, u32 number);
 
-/* draws the cells of a screen map that are not blank */
-#define ADD_HUD_MAP(cells, screen_map, first_tile)          \
-    map = cells;                                            \
-    src = screen_map;                                       \
-    for (y = 0; y < 20; y++) {                              \
-        u16 *row = map;                                     \
-                                                            \
-        for (x = 0; x < 30; x++) {                          \
-            u16 tile_bits = 0x3FF;                          \
-                                                            \
-            if (tile_bits & *src) row[x] = *src first_tile; \
-            src++;                                          \
-        }                                                   \
-        map += 32;                                          \
-    }
-
 /* everything the duel field shows besides the cards */
 s32 LoadDuelField(void) {
     u16 *map;
@@ -63,8 +47,8 @@ s32 LoadDuelField(void) {
     frame = GetRoomFrameTiles();
     LoadDataInWordChuncks((u8 *)&VRAM + 0xC800, room_frame_tiles_table[frame], 0x1000);
     LoadDataInWordChuncks((u8 *)&PLTT + 9 * 32, room_frame_palette_table[frame], 32);
-    ADD_HUD_MAP((u16 *)&VRAM, bg_duel_hud_map_0, +1)
-    ADD_HUD_MAP((u16 *)((u8 *)&VRAM + 0x1800), bg_duel_hud_map_1, )
+    DRAW_SCREEN_MAP((u16 *)&VRAM, bg_duel_hud_map_0, 20, +1)
+    DRAW_SCREEN_MAP((u16 *)((u8 *)&VRAM + 0x1800), bg_duel_hud_map_1, 20, )
     LoadTiles2D(OBJ_TILE_ADDRESS(0x12), ui_duel_small_digits, 10, 1);
     LoadTiles2D(OBJ_TILE_ADDRESS(0x1C), ui_duel_counters, 4, 10);
     LoadTiles2D(OBJ_TILE_ADDRESS(0x10C), ui_duel_counters + 40 * 32, 4, 2);

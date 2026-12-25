@@ -127,22 +127,41 @@ struct PasswordScreen
 };
 #define PASSWORD_SCREEN ((struct PasswordScreen *)&ScreenWork)
 
+enum ActivationSettingStep
+{
+    SETTINGS_IDLE = 0,
+    SETTINGS_CURSOR_UP = 1, /* the cursor moves to the next line shown */
+    SETTINGS_CURSOR_DOWN = 2,
+    SETTINGS_LIST_UP = 3, /* the list moves under the cursor */
+    SETTINGS_LIST_DOWN = 4,
+};
+
 /* the dialog that sets when a card asks to be activated (str_activation_setting) */
 struct ActivationSettingScreen
 {
-    u8 unk_0[6];
+    u8 step; /* enum ActivationSettingStep */
+    u8 in_duel:1;
+    u8 unk_1_1:7;
+    u16 row;          /* chosen, of the list; DrawActivationSettingRow draws at it */
+    u8 cursor_line:4; /* where the row is shown: 1 to 3 */
+    u8 unk_4_4:4;
     u16 scroll_y;
     u16 card:12;
     u16 unk_8_12:4;
     u8 unk_A[2];
-    u32 unk_C;
-    u32 unk_10;
-    u8 unk_14[3];
-    u8 text_runs:1; /* ScrollRunningText */
-    u8 blink:2;     /* the colour of the blinking part, 0 for none */
+    u32 allowed;  /* a bit per enum CardEffectEvent: those the card's effects can answer */
+    u32 settings; /* and those it asks at */
+    /* a name too long for its line runs through it (ScrollRunningText) */
+    u8 name_scroll;
+    u8 name_width;  /* in tiles */
+    u8 name_column; /* the next one to draw */
+    u8 name_runs:1;
+    u8 limit:2; /* of the card, which the name blinks in the color of; 0 for none */
     u8 unk_17_3:5;
-    u8 unk_18[4];
+    u16 frames;
+    u8 unk_1A[2];
 };
+ASSERT_SIZE(ActivationSettingScreen, 0x1C);
 #define ACTIVATION_SETTING_SCREEN ((struct ActivationSettingScreen *)&ScreenWork)
 
 /* and that of the list at 0x080BE000, whose map holds 18 of its rows */

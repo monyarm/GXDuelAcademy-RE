@@ -57,4 +57,21 @@ static inline void FillTileRect(u16 *map, u16 tile, s32 last_column, s32 last_ro
     }
 }
 
+/* draws the cells of a 30-tile wide screen map that are not blank, into a 32-tile wide BG map; uses the locals
+   `map`, `src`, `x` and `y` */
+#define DRAW_SCREEN_MAP(cells, screen_map, rows, first_tile) \
+    map = cells;                                             \
+    src = screen_map;                                        \
+    for (y = 0; y < (rows); y++) {                           \
+        u16 *row = map;                                      \
+                                                             \
+        for (x = 0; x < 30; x++) {                           \
+            u16 tile_bits = 0x3FF;                           \
+                                                             \
+            if (tile_bits & *src) row[x] = *src first_tile;  \
+            src++;                                           \
+        }                                                    \
+        map += 32;                                           \
+    }
+
 #endif

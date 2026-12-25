@@ -268,7 +268,7 @@ F_08030834:
     .ltorg
 .L_skip_9:
     add	r0, r6, #0
-    bl	F_0800DB44
+    bl	ActsInDamageStep
     cmp	r0, #0
     bne	.L_skip_11
 .L_case_2:

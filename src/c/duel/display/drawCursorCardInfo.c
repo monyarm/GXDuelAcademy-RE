@@ -1,15 +1,12 @@
 #include "global.h"
-#include "game/card.h"
+#include "game/card_icons.h"
 #include "game/duel.h"
 #include "game/gfx.h"
 #include "structs/DuelFieldState.h"
 #include "structs/DuelState.h"
 #include "structs/Duelist.h"
 
-extern const u8 dragon_icon[], icon_palettes[], icon_attribute_large_light[],
-    icon_attribute_large_light_pal[], icon_attribute_large_trap[], icon_attribute_large_trap_pal[],
-    icon_attribute_large_spell[], icon_attribute_large_spell_pal[], icon_spell_trap_counter[],
-    icon_spell_trap_pal[];
+extern const u8 dragon_icon[], icon_palettes[];
 void ClearCursorInfo(void);
 void DrawTokenNameInBar(u32 player, u32 token);
 void DrawCardNameInBar(u32 player, u32 card);
@@ -23,12 +20,6 @@ void DrawCursorCardStats(u32 location);
                 2);                                                                                       \
     LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x120,                                                        \
                           icon_attribute_large_light_pal + ((monster).attribute - 1) * 32, 32)
-
-/* what belongs to the attribute, or to a Spell or Trap */
-#define ATTRIBUTE_ICON(stats, size, spell, trap, light) \
-    (CARD_STATS_RACE(stats) == TYPE_SPELL  ? spell      \
-     : CARD_STATS_RACE(stats) == TYPE_TRAP ? trap       \
-                                           : light + (CARD_STATS_ATTRIBUTE(stats) - 2) * size)
 
 #define SHOWN_CARD Duelist[LOCATION_PLAYER(location)].cards[slot]
 
@@ -57,22 +48,13 @@ void DrawCursorCardInfo(u8 location) {
                     LOAD_MONSTER_ICONS(SHOWN_CARD);
                 } else {
                     ClearCursorInfo();
-                    LoadTiles2D((u8 *)&OBJ_VRAM + 0x980,
-                                ATTRIBUTE_ICON(card_stats[SHOWN_CARD.card], 128, icon_attribute_large_spell,
-                                               icon_attribute_large_trap, icon_attribute_large_light),
-                                2, 2);
+                    LoadTiles2D((u8 *)&OBJ_VRAM + 0x980, ATTRIBUTE_ICON(card_stats[SHOWN_CARD.card]), 2, 2);
                     LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x120,
-                                          ATTRIBUTE_ICON(card_stats[LOCATION_CARD(location).card], 32,
-                                                         icon_attribute_large_spell_pal,
-                                                         icon_attribute_large_trap_pal,
-                                                         icon_attribute_large_light_pal),
+                                          ATTRIBUTE_ICON_PALETTE(card_stats[LOCATION_CARD(location).card]),
                                           32);
                     if (CARD_STATS_SUBTYPE(card_stats[LOCATION_CARD(location).card])) {
                         LoadTiles2D((u8 *)&OBJ_VRAM + 0x180,
-                                    icon_spell_trap_counter +
-                                        (CARD_STATS_SUBTYPE(card_stats[LOCATION_CARD(location).card]) - 1) *
-                                            128,
-                                    2, 2);
+                                    SPELL_TRAP_ICON(card_stats[LOCATION_CARD(location).card]), 2, 2);
                         LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x100, icon_spell_trap_pal, 32);
                     }
                 }

@@ -29,7 +29,7 @@ F_080D55B8:
     strh	r0, [r3, #0]
     ldr	r0, =UnkRam_0202B540
     bl	SetTextCanvas
-    ldr	r0, =ScreenWork + 0x20
+    ldr	r0, =ScreenTextCanvas
     bl	ClearSprites
     bl	LoadCardListTextColors
     bl	F_080D474C

@@ -59,7 +59,7 @@ F_080D3850:
     bl	GetCardListCard
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r2, =ScreenWork + 0x20
+    ldr	r2, =ScreenTextCanvas
     ldr	r3, =UnkRam_0202B540
     movs	r1, #0
     bl	OpenCardDetailScreen

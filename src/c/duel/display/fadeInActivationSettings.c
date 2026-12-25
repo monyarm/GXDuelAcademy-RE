@@ -1,18 +1,15 @@
 #include "global.h"
+#include "game/activation_settings.h"
+#include "game/save.h"
 #include "structs/SaveData.h"
 
 s32 FadeInActivationSettings(void) {
-    volatile u16 *v0;
-    s32 v1;
-    F_0808BE1C();
-    if (FadeIn(SAVE_ANIMATION_SPEED + 1) == 0) {
-        v1 = 0;
-    } else {
+    DrawActivationSettings();
+    if (FadeIn(SAVE_ANIMATION_SPEED + 1)) {
         REG_BLDCNT = 217;
         REG_BLDY = 8;
-        v0 = (u16 *)&REG_DISPCNT;
-        *v0 = *v0 | 224 << 8;
-        v1 = 1;
+        REG_DISPCNT |= DISPCNT_WIN0 | DISPCNT_WIN1 | DISPCNT_WINOBJ;
+        return 1;
     }
-    return v1;
+    return 0;
 }
