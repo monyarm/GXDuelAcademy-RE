@@ -55,6 +55,31 @@ enum CardListCommand
     LIST_COMMAND_MOVE_CARD = 40,
     LIST_COMMAND_ADD_COUNTER = 41,
     LIST_COMMAND_REMOVE_COUNTER = 42,
+    LIST_COMMAND_LOOK_AT_FIELD = 43,
+};
+
+/* the entries of a card list's menu, by their picture; the bits of CardListScreen.menu_entries */
+enum ListMenuEntry
+{
+    LIST_MENU_MOVE_CARD = 0,
+    LIST_MENU_EDIT_DECK = 1,
+    /* the first two in a duel's list that is put in order */
+    LIST_MENU_MOVE_UP = 0,
+    LIST_MENU_MOVE_DOWN = 1,
+    LIST_MENU_CHOOSE = 2,
+    LIST_MENU_GROUPS = 3,
+    LIST_MENU_SORT = 4,
+    LIST_MENU_PICTURES = 5, /* pictures or names */
+    LIST_MENU_FINISH = 6,
+    LIST_MENU_DECK_PARTS = 7,
+    LIST_MENU_DECKS = 8,
+    LIST_MENU_COPY_DECK = 9,
+    LIST_MENU_ERASE_DECK = 10,
+    LIST_MENU_NAME_DECK = 11,
+    LIST_MENU_CARD_SETTINGS = 12,
+    LIST_MENU_LEAVE = 13,
+    LIST_MENU_LOOK_AT_FIELD = 14,
+    LIST_MENU_RESTORE_ORDER = 15,
 };
 
 /* what the card list is asked to do, one command after the other (RunDuelListCommands runs them) */
@@ -232,5 +257,12 @@ enum CardListMessage
             PlaySfx(SOUND_CONFIRM);                                                  \
         }                                                                            \
     }
+
+/* the two rows of a title `width` tiles wide, drawn at tile `first` */
+#define PUT_TITLE_CELLS(cell, first)              \
+    tile = first;                                 \
+    for (i = 0; i < width; i++) *cell++ = tile++; \
+    cell += 32 - width;                           \
+    for (i = 0; i < width; i++) *cell++ = tile++
 
 #endif

@@ -319,7 +319,7 @@ F_080D40A8:
     lsr	r0, r0, #28
     lsl	r1, r1, #24
     lsr	r1, r1, #31
-    bl	F_080B7C4C
+    bl	SortShownList
     ldr	r0, .L_pool_35
     ldr	r3, .L_pool_36
     add	r0, r0, r3

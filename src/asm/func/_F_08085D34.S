@@ -62,7 +62,7 @@ F_08085D34:
     beq	.L_return
 .L_skip:
     movs	r0, #0
-    bl	F_0808596C
+    bl	DrawListPrompt
 .L_return:
     pop	{r4, r5, r6, r7}
     pop	{r0}

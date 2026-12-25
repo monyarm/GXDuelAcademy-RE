@@ -155,12 +155,12 @@ RunDuelListCommands:
 .L_case_2:
     bl	StartChoosingGroup
     movs	r0, #1
-    bl	F_0808596C
+    bl	DrawListPrompt
     b	.L_case_5
 .L_case_6:
     bl	StartChoosingCard
     movs	r0, #0
-    bl	F_0808596C
+    bl	DrawListPrompt
     b	.L_case_5
 .L_case_7:
     ldr	r3, =0x00001804
@@ -429,7 +429,7 @@ RunDuelListCommands:
     ldr	r0, =0x00007FFF
     and	r0, r5
     lsr	r1, r5, #15
-    bl	F_080B7C4C
+    bl	SortShownList
     b	.L_case_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -570,7 +570,7 @@ RunDuelListCommands:
     cmp	r5, r4
     bcs	.L_skip_42
     movs	r0, #0
-    bl	F_08088494
+    bl	MoveChosenEntry
 .L_skip_39:
     cmp	r0, #0
     beq	.L_case_5
@@ -584,7 +584,7 @@ RunDuelListCommands:
     bls	.L_case_5
 .L_skip_16:
     movs	r0, #1
-    bl	F_08088494
+    bl	MoveChosenEntry
 .L_skip_41:
     cmp	r0, #0
     beq	.L_case_5
@@ -632,7 +632,7 @@ RunDuelListCommands:
     .ltorg
 .L_skip_45:
     movs	r0, #1
-    bl	F_0808596C
+    bl	DrawListPrompt
     movs	r0, #3
     bl	PlaySfx
     b	.L_case_5

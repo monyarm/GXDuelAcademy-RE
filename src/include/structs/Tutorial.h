@@ -39,4 +39,16 @@ struct TutorialHandPosition
 };
 extern const struct TutorialHandPosition tutorial_hand_positions[];
 
+struct TutorialCard
+{
+    u8 deck:4;
+    u8 unk_0_4:4;
+    u8 unk_1;
+    u16 card; /* CARD_ */
+    u8 in_side_deck:1;
+    u8 unk_4_1:7;
+    u8 unk_5[3];
+};
+extern const struct TutorialCard tutorial_cards[];
+
 #endif

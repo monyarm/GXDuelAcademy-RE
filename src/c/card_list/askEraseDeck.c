@@ -18,7 +18,7 @@ void DisablePdaWindow(void);
 void EnablePdaWindow(void);
 void ClearSavedDeck(s32 deck);
 void ClearSavedDeckName(u32 deck);
-void F_080AB268(u32 list, u32 deck);
+void FillListWithEditedDeck(u32 list, u32 deck);
 void CountListedCards(void);
 void DrawSecondListPictures(void);
 void ShowSecondListNames(void);
@@ -42,7 +42,7 @@ void AskEraseDeck(void) {
                 if (picked == 1) {
                     ClearSavedDeck(CardListScreen.deck);
                     ClearSavedDeckName(CardListScreen.deck);
-                    F_080AB268(1, CardListScreen.deck);
+                    FillListWithEditedDeck(1, CardListScreen.deck);
                     CountListedCards();
                     if (CardListScreen.scroll[1].as_pictures) DrawSecondListPictures();
                     else ShowSecondListNames();

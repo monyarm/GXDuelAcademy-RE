@@ -1,6 +1,6 @@
-.file "_F_08088494.S"
+.file "moveChosenEntry.S"
 .thumb
-F_08088494:
+MoveChosenEntry:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9

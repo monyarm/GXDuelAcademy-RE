@@ -4,11 +4,11 @@
 #include "structs/CardListScreen.h"
 #include "game/card_list.h"
 
-void F_080AC14C(u32);
+void DrawDeckCursor(u32);
 void PlaySfx(u32 id);
-void F_080AC288(void);
-void F_080BB140(u32 list, u32 deck);
-void F_080AB268(u32 list, u32 deck);
+void DrawDeckListTitles(void);
+void FillListWithTutorialCards(u32 list, u32 deck);
+void FillListWithEditedDeck(u32 list, u32 deck);
 void CountListedCards(void);
 void DrawSecondListPictures(void);
 void ShowSecondListNames(void);
@@ -21,15 +21,15 @@ s32 ChangeEditedDeck(u16 deck) {
             if (CardListScreen.deck != deck) {
                 CardListQueue.box_moving = 1;
                 CardListScreen.deck = deck;
-                F_080AC14C(0);
+                DrawDeckCursor(0);
                 CardListScreen.box_frame++;
                 PlaySfx(SOUND_CURSOR);
             }
             break;
         case 1:
-            F_080AC288();
-            if (CardListData.unk_E188_0) F_080BB140(1, deck);
-            else F_080AB268(1, deck);
+            DrawDeckListTitles();
+            if (CardListData.tutorial) FillListWithTutorialCards(1, deck);
+            else FillListWithEditedDeck(1, deck);
             CountListedCards();
             if (CardListScreen.scroll[1].as_pictures) DrawSecondListPictures();
             else ShowSecondListNames();

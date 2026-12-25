@@ -1,6 +1,6 @@
-.file "_F_080B1134.S"
+.file "toggleListPictures.S"
 .thumb
-F_080B1134:
+ToggleListPictures:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -97,7 +97,7 @@ F_080B1134:
     cmp	r5, #34
     bgt	.L_skip_8
 .L_skip_7:
-    ldr	r0, =CardListData_unk_E188_0
+    ldr	r0, =CardListData_tutorial
     add	r0, sl
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
@@ -178,7 +178,7 @@ F_080B1134:
     str	r0, [r3, #0]
 .L_skip_9:
     ldr	r1, =CardListScreen
-    ldr	r0, =CardListData_unk_E188_0
+    ldr	r0, =CardListData_tutorial
     add	r0, sl
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
@@ -329,7 +329,7 @@ F_080B1134:
     orr	r1, r0
     str	r1, [r3, #0]
 .L_skip_4:
-    ldr	r4, =CardListData_unk_E188_0
+    ldr	r4, =CardListData_tutorial
     add	r4, sl
     ldr	r1, [r4, #0]
     lsl	r1, r1, #13

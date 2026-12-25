@@ -1,6 +1,6 @@
-.file "_F_0808596C.S"
+.file "drawListPrompt.S"
 .thumb
-F_0808596C:
+DrawListPrompt:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r9
     mov	r6, r8

@@ -11,7 +11,7 @@ u16 RunDuelListCommands(void);
 void RunListNameDrawing(void);
 void F_080B002C(void);
 void DrawCardListSprites(void);
-void F_080861A8(void);
+void DrawEntryMarks(void);
 
 /* the deck editor's (0) forgets the tutorial */
 u32 OpenCardListScreen(u16 type, u16 a1, void *a2, u16 a3) {
@@ -36,6 +36,6 @@ s32 RunDeckEditorFrame(void) {
     RunListNameDrawing();
     F_080B002C();
     DrawCardListSprites();
-    F_080861A8();
+    DrawEntryMarks();
     return result;
 }

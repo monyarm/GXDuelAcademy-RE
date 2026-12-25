@@ -135,7 +135,7 @@ RunListMenuEntry:
     movs	r1, #0
     b	.L_skip_5
 .L_case_6:
-    bl	F_080B1134
+    bl	ToggleListPictures
     b	.L_case_3
 .L_case_7:
     ldr	r3, =CardListData

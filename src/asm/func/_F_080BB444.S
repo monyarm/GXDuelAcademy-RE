@@ -36,14 +36,14 @@ F_080BB444:
     strb	r0, [r2, #0]
     movs	r0, #0
     movs	r1, #0
-    bl	F_080BB140
+    bl	FillListWithTutorialCards
     ldr	r0, =0x0000E18A
     add	r4, r4, r0
     ldrb	r4, [r4, #0]
     lsl	r1, r4, #25
     lsr	r1, r1, #28
     movs	r0, #1
-    bl	F_080BB140
+    bl	FillListWithTutorialCards
     ldr	r0, [r5, #0]
     ldr	r1, =0xFFF87FFF
     and	r0, r1

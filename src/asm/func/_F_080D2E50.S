@@ -183,7 +183,7 @@ F_080D2E50:
     add	r0, r1, #0
     bl	F_080E2B1C
     bl	ListOpenedCards
-    bl	F_080B84CC
+    bl	DrawSortIcon
     ldr	r1, =CardListScreen
     ldr	r0, =CardListScreen_scroll
     add	r1, r1, r0
@@ -226,7 +226,7 @@ F_080D2E50:
     .ltorg
 .L_skip_11:
     ldr	r6, =CardListScreen
-    ldr	r0, =CardListData_unk_E188_0
+    ldr	r0, =CardListData_tutorial
     add	r5, r5, r0
     ldr	r0, [r5, #0]
     lsl	r1, r0, #13

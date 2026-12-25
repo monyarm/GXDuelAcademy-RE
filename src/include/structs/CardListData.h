@@ -77,7 +77,7 @@ enum CardListScreenKind
 struct CardListData
 {
     struct CardListHalf lists[2];
-    u8 unk_E188_0:1;
+    u8 tutorial:1; /* the lists of the deck edit tutorial */
     u16 unk_E188_1:1;
     u16 unk_E188_2:1;
     u16 step:8;

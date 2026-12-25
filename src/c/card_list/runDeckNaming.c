@@ -12,7 +12,7 @@ s32 FadeOutNameEntry(void);
 s32 CloseNameEntry(void);
 s32 CopyEnteredName(u8 *name);
 void LoadCardListScreen(void);
-u16 F_080ACBE0(u32 deck);
+u16 ShowDeckList(u32 deck);
 void DrawCardListSprites(void);
 s32 FadeInCardList(void);
 s32 FadeOut(u32 frames);
@@ -40,7 +40,7 @@ s32 RunDeckNaming(void) {
                 CloseNameEntry();
                 CopyEnteredName((u8 *)SaveData.decks[CardListScreen.deck].name);
                 LoadCardListScreen();
-                while (!F_080ACBE0(CardListScreen.deck));
+                while (!ShowDeckList(CardListScreen.deck));
                 CardListScreen.box_step = 4;
                 DrawCardListSprites();
             }

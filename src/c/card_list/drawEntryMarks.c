@@ -5,16 +5,16 @@
 
 extern u16 CardListParams_[] asm("CardListParams");
 
-void F_08088760(void);
-void F_08088B58(void);
+void DrawEntryNumbers(void);
+void DrawChosenMarks(void);
 
-void F_080861A8(void) {
+void DrawEntryMarks(void) {
     u16 *p = CardListParams_;
     s32 type = (((u32)p[4]) << 20) >> 20;
 
     switch (type) {
         case 7:
-            F_08088760();
+            DrawEntryNumbers();
             break;
         case 0:
         case 8:
@@ -22,7 +22,7 @@ void F_080861A8(void) {
             break;
         default:
             if (0x7FE & p[0]) {
-                F_08088B58();
+                DrawChosenMarks();
             }
             break;
     }

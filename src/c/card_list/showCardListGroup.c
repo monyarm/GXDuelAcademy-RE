@@ -4,7 +4,7 @@
 #include "structs/CardListScreen.h"
 
 u16 HasFusionGroups(void);
-void F_080B84CC(void);
+void DrawSortIcon(void);
 void LoadListButton(u32, u32 sort);
 void DrawSecondListPictures(void);
 void ShowSecondListNames(void);
@@ -30,7 +30,7 @@ s32 ShowCardListGroup(u16 group) {
     list->group = group;
     CardListScreen.scroll[CardListData.active_list].top = 0;
     CardListScreen.scroll[CardListData.active_list].cursor = 0;
-    F_080B84CC();
+    DrawSortIcon();
     LoadListButton(0, name);
     if (CardListData.active_list == 1) {
         if (CardListScreen.scroll[1].as_pictures) DrawSecondListPictures();

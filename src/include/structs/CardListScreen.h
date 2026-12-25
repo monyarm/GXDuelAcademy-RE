@@ -92,10 +92,10 @@ struct CardListScreen
     u16 box_choice:4;
     u16 has_menu_halves:1;
     u8 lower_menu_half:1;
-    u8 related_shown:1; /* the menu has "Related Cards" */
-    u8 button_copy:1;   /* LoadListButton loads into the one of the two places not shown */
-    u8 deck:4;          /* the deck being edited */
-    u8 unk_1822_6:1;
+    u8 related_shown:1;   /* the menu has "Related Cards" */
+    u8 button_copy:1;     /* LoadListButton loads into the one of the two places not shown */
+    u8 deck:4;            /* the deck being edited */
+    u8 deck_list_shown:1; /* the names of the decks instead of the first list */
     u16 unk_1822_7:4;
     u16 unk_1822_11:5;
     u8 unk_1824[0x94];

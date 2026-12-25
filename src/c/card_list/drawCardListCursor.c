@@ -6,7 +6,7 @@
 
 u32 GetCardListCard(u32 list, u32 index);
 void DrawDeckListTabs(void);
-void F_080AC14C(u32);
+void DrawDeckCursor(u32);
 void CopyCardListMaps(void);
 
 #define ROWS    10
@@ -43,7 +43,7 @@ void DrawCardListCursor(void) {
     switch (CardListScreen.mode) {
         case LIST_MODE_DECKS:
         case LIST_MODE_NAME_DECK:
-            F_080AC14C(1);
+            DrawDeckCursor(1);
             return;
         default:
             for (row = 0; row < ROWS; row++) {

@@ -34,7 +34,7 @@ void DrawCardListBase(void) {
         case LIST_MODE_MENU:
         case LIST_MODE_SORT_BOX:
         case LIST_MODE_DECK_PARTS:
-            if (CardListScreen.unk_1822_6) {
+            if (CardListScreen.deck_list_shown) {
                 F_080AC0F4(CardListScreen.deck);
                 break;
             }

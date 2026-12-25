@@ -50,7 +50,7 @@ F_080AEE08:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     mov	ip, r0
-    ldr	r0, =CardListData_unk_E188_0
+    ldr	r0, =CardListData_tutorial
     add	r0, r8
     ldr	r1, [r0, #0]
     lsl	r1, r1, #13
@@ -110,7 +110,7 @@ F_080AEE08:
     mov	r2, ip
     cmp	r2, #3
     bhi	.L_skip_9
-    ldr	r0, =CardListData_unk_E188_0
+    ldr	r0, =CardListData_tutorial
     add	r0, r8
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
@@ -143,7 +143,7 @@ F_080AEE08:
     b	.L_skip_13
     .ltorg
 .L_skip_9:
-    ldr	r0, =CardListData_unk_E188_0
+    ldr	r0, =CardListData_tutorial
     add	r0, r8
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
@@ -180,7 +180,7 @@ F_080AEE08:
     and	r0, r1
     orr	r0, r2
     str	r0, [r3, #0]
-    ldr	r0, =CardListData_unk_E188_0
+    ldr	r0, =CardListData_tutorial
     add	r0, r8
     ldr	r0, [r0, #0]
     movs	r1, #240
@@ -252,7 +252,7 @@ F_080AEE08:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     add	r5, r0, #0
-    ldr	r4, =CardListData_unk_E188_0
+    ldr	r4, =CardListData_tutorial
     add	r4, r8
     ldr	r0, [r4, #0]
     lsl	r0, r0, #13
@@ -302,7 +302,7 @@ F_080AEE08:
     bl	DrawFirstListPictures
     b	.L_skip_29
 .L_skip_21:
-    ldr	r0, =CardListData_unk_E188_0
+    ldr	r0, =CardListData_tutorial
     add	r0, r8
     ldr	r2, [r0, #0]
     lsl	r2, r2, #13

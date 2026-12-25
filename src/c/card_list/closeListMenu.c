@@ -17,7 +17,7 @@ s32 CloseListMenu(void) {
             break;
         case 1:
             if (CardListScreen.box_frame > 8) {
-                if (CardListScreen.unk_1822_6) CardListScreen.mode = LIST_MODE_DECKS;
+                if (CardListScreen.deck_list_shown) CardListScreen.mode = LIST_MODE_DECKS;
                 else if (CardListData.lists[CardListData.active_list]
                              .group_counts[CardListData.lists[CardListData.active_list].group] == 0)
                     CardListScreen.mode = LIST_MODE_EMPTY;

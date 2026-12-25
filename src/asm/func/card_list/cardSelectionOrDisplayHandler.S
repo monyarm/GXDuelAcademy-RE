@@ -34,13 +34,13 @@ CardSelectionOrDisplayHandler:
     beq	.L_skip
     movs	r0, #1
     add	r1, r4, #0
-    bl	F_080BB140
+    bl	FillListWithTutorialCards
     b	.L_skip_2
     .ltorg
 .L_skip:
     movs	r0, #1
     add	r1, r4, #0
-    bl	F_080AB268
+    bl	FillListWithEditedDeck
     ldr	r2, =SaveData
     movs	r0, #31
     add	r1, r4, #0
@@ -115,7 +115,7 @@ CardSelectionOrDisplayHandler:
 .L_skip_7:
     bl	ShowSecondListNames
 .L_skip_8:
-    bl	F_080B8244
+    bl	DrawListTitles
     movs	r0, #0
     bl	DrawChosenCardInfo
     ldr	r4, =CardListScreen + 0x1000

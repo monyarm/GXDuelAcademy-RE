@@ -14,10 +14,10 @@ typedef struct
 extern CardListParamsT CardListParams_ asm("CardListParams");
 
 s32 HandBackListEntries(void);
-s32 F_08088AB4(void);
+s32 HandBackEntryCounts(void);
 s32 ConfirmListChoice(void);
 
-u16 F_08087BA8(void) {
+u16 FinishListChoice(void) {
     s32 type = CardListParams_.type;
     s32 v;
 
@@ -27,7 +27,7 @@ u16 F_08087BA8(void) {
             break;
         case 8:
         case 9:
-            v = F_08088AB4();
+            v = HandBackEntryCounts();
             break;
         default:
             v = ConfirmListChoice();

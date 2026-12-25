@@ -1,6 +1,6 @@
-.file "_F_08088AB4.S"
+.file "handBackEntryCounts.S"
 .thumb
-F_08088AB4:
+HandBackEntryCounts:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}

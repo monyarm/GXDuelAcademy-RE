@@ -30,7 +30,7 @@ void LoadDuelCardList(void) {
     LoadDataInWordChuncks((u8 *)&PLTT + 0x1C0, ui_card_list_frame_parts_pal, 32);
     LoadDataInWordChuncks((u8 *)&VRAM + 0xDBC0, ui_card_list_frame_parts, 8 * 32);
     LoadCardInfoSprites();
-    CardListParams.unk_0_0 = 1;
+    CardListParams.marks_changed = 1;
     REG_BG1CNT = 0x309;
     REG_DISPCNT |= DISPCNT_BG1;
 }

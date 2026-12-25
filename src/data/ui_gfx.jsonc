@@ -12,7 +12,7 @@
   "dp_digits": {"run": "dp_digits", "dir": "ui/pda", "tiles": "0x14F3524", "size": "0x380", "width": 14,
     "palettes": ["0x14F38A4", "0x14F34C4", "0x14F34E4", "0x14F3504"], "names": ["normal", "slifer", "ra", "obelisk"]},
   // Deck sort-key icons, 16x16: top halves then bottom halves, 2x1 tiles per
-  // key (_F_080B7634, _F_080B84CC; palette _F_080D47C8)
+  // key (_F_080B7634, DrawSortIcon; palette _F_080D47C8)
   "sort_icons": {"run": "card_type_frames", "dir": "ui/deck", "tiles": "0x145C338", "size": "0x600", "width": 24, "palettes": "0x145C938"},
   // PDA deck menu: three 3x3 icons in a 12-tile-wide sheet (CopySheetDigit from
   // _F_080C0B88; palette shown from lr_buttons) and the menu button strips
@@ -194,8 +194,8 @@
   "card_light": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x127D420", "size": "0x180", "width": 3, "palettes_from": "number_glyphs/normal"},
   "shadow": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x1283DA0", "size": "0x800", "width": 8, "palettes_from": "number_glyphs/normal"},
   "card_icon": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x129BCA0", "size": "0x200", "width": 4, "palettes_from": "number_glyphs/normal"},
-  "card_type_frames": {"run": "card_type_frames", "dir": "ui/deck", "tiles": "0x1458138", "size": "0x300", "width": 8, "palettes": "0x1458438"},   // F_080AD6D4, BG bank 10
-  "stat_glyphs": {"run": "card_type_frames", "dir": "ui/deck", "tiles": "0x14586D8", "size": "0x280", "width": 10, "palettes": "0x1458958"},   // F_080AD6D4, BG bank 9
+  "card_type_frames": {"run": "card_type_frames", "dir": "ui/deck", "tiles": "0x1458138", "size": "0x300", "width": 8, "palettes": "0x1458438"},   // LoadCardStatIcons, BG bank 10
+  "stat_glyphs": {"run": "card_type_frames", "dir": "ui/deck", "tiles": "0x14586D8", "size": "0x280", "width": 10, "palettes": "0x1458958"},   // LoadCardStatIcons, BG bank 9
   "count_digits": {"run": "card_type_frames", "dir": "ui/deck", "tiles": "0x1458458", "size": "0x280", "width": 10, "palettes": "0x14592F8"},
   "info_frame": {"run": "card_type_frames", "dir": "ui/deck", "tiles": "0x1458978", "size": "0x980", "width": 19, "palettes_from": "count_digits"},
   "slots": {"run": "card_type_frames", "dir": "ui/deck", "tiles": "0x145C958", "size": "0x780", "width": 12, "palettes": "0x145D0D8", "names": ["slifer", "ra", "obelisk"]},   // palette by dorm (LoadDuelUiGraphics080ad728)

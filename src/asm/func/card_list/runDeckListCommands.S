@@ -359,7 +359,7 @@ RunDeckListCommands:
     ldr	r0, =0x00007FFF
     and	r0, r4
     lsr	r1, r4, #15
-    bl	F_080B7C4C
+    bl	SortShownList
     b	.L_skip_7
     .ltorg
 .L_case_5:
@@ -547,15 +547,15 @@ RunDeckListCommands:
     .ltorg
 .L_case_9:
     .hword 0x2000
-    bl	F_080B9E4C
+    bl	ChangeListView
     b	.L_skip_7
 .L_case_10:
     movs	r0, #1
-    bl	F_080B9E4C
+    bl	ChangeListView
     b	.L_skip_7
 .L_case_11:
     movs	r0, #2
-    bl	F_080B9E4C
+    bl	ChangeListView
     b	.L_skip_7
 .L_case_12:
     ldr	r3, =0x00001818
@@ -568,7 +568,7 @@ RunDeckListCommands:
     orr	r0, r1
     strb	r0, [r2, #0]
     add	r0, r4, #0
-    bl	F_080ACBE0
+    bl	ShowDeckList
     b	.L_skip_10
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

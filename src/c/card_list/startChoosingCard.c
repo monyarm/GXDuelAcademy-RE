@@ -7,7 +7,7 @@ void SetCardMotion(u32 motion);
 void ShowCardAtCursor(void);
 
 void StartChoosingCard(void) {
-    if (CardListScreen.unk_1822_6) {
+    if (CardListScreen.deck_list_shown) {
         CardListScreen.mode = LIST_MODE_DECKS;
     } else if (CardListData.lists[CardListData.active_list]
                    .group_counts[CardListData.lists[CardListData.active_list].group] == 0) {

@@ -60,7 +60,7 @@ F_080D55B8:
     add	r0, r2, #0
     strh	r0, [r1, #0]
     movs	r0, #1
-    bl	F_080AD53C
+    bl	LoadListCornerTiles
     bl	LoadDeckScreenBackground
     ldr	r1, =CardListScreen
     ldr	r0, =CardListScreen_scroll
@@ -100,7 +100,7 @@ F_080D55B8:
     bl	RenderCardPackTiles
     movs	r0, #1
     bl	MapPackCardPicture
-    bl	F_080B84CC
+    bl	DrawSortIcon
     ldr	r2, =0x000017A4
     add	r4, r4, r2
     ldr	r0, [r4, #0]

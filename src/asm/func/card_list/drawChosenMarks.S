@@ -1,6 +1,6 @@
-.file "_F_08088B58.S"
+.file "drawChosenMarks.S"
 .thumb
-F_08088B58:
+DrawChosenMarks:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -36,7 +36,7 @@ F_08088B58:
     add	r0, r4, #0
     bl	FastClearMemory
     ldr	r1, =CardListScreen
-    ldr	r2, =CardListData_unk_E188_0
+    ldr	r2, =CardListData_tutorial
     add	r2, r8
     ldr	r0, [r2, #0]
     lsl	r0, r0, #13

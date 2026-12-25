@@ -1,6 +1,6 @@
-.file "_F_08088760.S"
+.file "drawEntryNumbers.S"
 .thumb
-F_08088760:
+DrawEntryNumbers:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -33,7 +33,7 @@ F_08088760:
     add	r5, r0, #0
     ldr	r6, =VRAM + 0x1940
 .L_loop:
-    ldr	r0, =CardListData_unk_E188_0
+    ldr	r0, =CardListData_tutorial
     add	r0, r9
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13

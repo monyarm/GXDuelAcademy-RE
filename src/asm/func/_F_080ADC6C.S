@@ -46,7 +46,7 @@ F_080ADC6C:
     movs	r2, #112
     mov	r8, r2
 .L_skip:
-    ldr	r0, =CardListData_unk_E188_0
+    ldr	r0, =CardListData_tutorial
     add	r0, sl
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
@@ -174,7 +174,7 @@ F_080ADC6C:
     movs	r7, #8
 .L_skip_18:
     sub	r1, r6, r7
-    ldr	r0, =CardListData_unk_E188_0
+    ldr	r0, =CardListData_tutorial
     add	r0, sl
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13

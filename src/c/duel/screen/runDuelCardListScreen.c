@@ -26,9 +26,9 @@ u16 RunDuelCardListScreen(void) {
     RunListNameDrawing();
     F_080B002C();
     DrawDuelCardListSprites();
-    if (CardListParams.unk_0_0) {
-        CardListParams.unk_0_0 = 0;
-        F_080861A8();
+    if (CardListParams.marks_changed) {
+        CardListParams.marks_changed = 0;
+        DrawEntryMarks();
     }
     return result;
 }
