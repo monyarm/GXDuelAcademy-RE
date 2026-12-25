@@ -117,7 +117,7 @@
 .equ UnkRam_02020BD4, 0x02020BD4
 .equ BattleState, 0x02020C20
 .equ LinkMatch, 0x02020C88
-.equ UnkRam_02020C90, 0x02020C90
+.equ DuelLinkQueue, 0x02020C90   @ struct LinkQueue
 .equ ActionQueue, 0x020214E0
 .equ UnkRam_020278A6, 0x020278A6
 .equ UnkRam_020278D1, 0x020278D1

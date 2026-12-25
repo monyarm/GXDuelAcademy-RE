@@ -2591,11 +2591,7 @@ DispatchDuelCommands:
     b	.L_F_080293C8
     .ltorg
 .L_F_080293B4:
-.ifdef REGION_JP
-    ldr	r1, [pc, #32]
-.else
     ldr	r1, =DuelEngine
-.endif
     movs	r2, #211
     lsl	r2, r2, #2
     add	r1, r1, r2
@@ -2610,7 +2606,6 @@ DispatchDuelCommands:
 .L_F_080293C8:
     add	sp, #48
     pop	{r3, r4, r5}
-.ifndef REGION_JP
     mov	r8, r3
     mov	r9, r4
     mov	sl, r5
@@ -2618,4 +2613,3 @@ DispatchDuelCommands:
     pop	{r1}
     bx	r1
     .ltorg
-.endif

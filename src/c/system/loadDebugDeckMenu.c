@@ -6,7 +6,6 @@
 #include "game/gfx.h"
 #include "game/text.h"
 
-extern u8 CurrentDeckScreen[4];
 extern const u8 ui_deck_stat_glyphs[];
 extern const u16 ui_deck_stat_glyphs_pal[];
 void FadeScreenToBlack(void);
@@ -18,7 +17,7 @@ s32 LoadDebugDeckMenu(void) {
     u16 tile;
     s32 i;
 
-    FastClearMemory(CurrentDeckScreen, sizeof CurrentDeckScreen);
+    FastClearMemory(&CurrentDeckScreen, sizeof(CurrentDeckScreen));
     FadeScreenToBlack();
     map = (u16 *)&VRAM;
     FastClearMemory(map, 0x10000);
