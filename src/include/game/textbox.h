@@ -4,6 +4,8 @@
 #include "structs/TextBox.h"
 
 #define TEXT_BOX_SIZE(width, height) ((width) | (height) << 16)
+#define TEXT_BOX_WIDTH(size)         ((u16)(size))
+#define TEXT_BOX_HEIGHT(size)        ((u16)((size) >> 16))
 
 /* the extra space between two lines */
 static inline u32 TextBoxLineGap(const struct TextBox *box) {
@@ -20,6 +22,9 @@ void ShowTextBox(u32 size, u32 style, const void *text);
 void ShowTextBoxFitted(u32 max_size, u32 style, const void *text); /* as large as the text needs */
 /* runs the box for one frame; returns 1 once it has slid out again */
 u16 RunTextBox(u16 close);
+
+/* [style]: a frame's nine tiles, row by row; [style + 1]: its palette */
+extern const u8 *const blue_box_set[];
 
 /* its parts */
 void LoadTextBoxPalette(u16 *palette, u16 style);
