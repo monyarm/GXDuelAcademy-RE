@@ -1,6 +1,6 @@
 """Music: the game's samples as a SoundFont and its songs as MIDI.
 
-Formats and engine behaviour are documented in RE/research/sound_engine.md
+Formats and engine behaviour are documented in docs/RE/research/sound_engine.md
 (read from the game code: SoundNoteInit, _F_080EFA64, _F_080F0BEC).  The
 export is one-way (for listening/editing in a DAW); the ROM bytes are not
 rebuilt from it.

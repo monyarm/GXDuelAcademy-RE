@@ -7,7 +7,7 @@
 //            output uses the decomp's names instead of FUN_/DAT_ ones
 //   FUNCS    lines "<hex address>": every Thumb function start (the src/asm and src/c sources)
 // lift.py imports roms/us.gba as a raw binary at 0x08000000 into tmp/ghidra/ with no
-// auto-analysis (RE/GX.gpr maps the ROM at 0x80000000); this script adds the RAM/IO blocks,
+// auto-analysis (docs/RE/GX.gpr maps the ROM at 0x80000000); this script adds the RAM/IO blocks,
 // makes the ROM read-only, marks the code Thumb and defines the functions, so a rerun on the saved project only names
 // and decompiles.
 import ghidra.app.script.GhidraScript;

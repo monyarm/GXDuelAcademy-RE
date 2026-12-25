@@ -1,5 +1,5 @@
 {
-  "//": "SJIS user-defined glyphs (lead bytes F0-F2) used by EN text pools. Keys are the byte pair as uppercase hex. 'unicode' is the equivalent character for conversion/rendering (null while unidentified). 'name' is the stable {{token}} used in data files. Evidence: RE/research/sjis_extensions.md.",
+  "//": "SJIS user-defined glyphs (lead bytes F0-F2) used by EN text pools. Keys are the byte pair as uppercase hex. 'unicode' is the equivalent character for conversion/rendering (null while unidentified). 'name' is the stable {{token}} used in data files. Evidence: docs/RE/research/sjis_extensions.md.",
   "F0AE": {"name": "effect_separator", "unicode": null, "desc": "separator between alternative effect sentences; rendering unconfirmed", "status": "unidentified"},
   "F080": {"name": "separator_2", "unicode": null, "desc": "sentence-separator context like F0AE; glyph unknown", "status": "unidentified"},
   "F09D": {"name": "plus", "unicode": "＋", "desc": "between fusion material names", "status": "guessed"},

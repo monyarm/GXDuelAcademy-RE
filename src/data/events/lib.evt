@@ -1,4 +1,4 @@
-# Scenes for all events (RE/research/event_format.md, "Scenes").  A line that fits a head stands for
+# Scenes for all events (docs/RE/research/event_format.md, "Scenes").  A line that fits a head stands for
 # the block below it.  The exporter uses them too: it writes the first, longest one that fits.
 # <who> is a character, [ ] may be left out, <mood=neutral> is what counts then.
 

@@ -158,7 +158,7 @@ When a region of the ROM becomes understood:
    default build prerequisite), and wire ROM-derived files behind a stamp
    rule like the other generators so missing files are extracted.
 3. Add a self-check if a generator re-derives extracted data.
-4. Record offsets/evidence in an `RE/research/*.md` note.
+4. Record offsets/evidence in a `docs/RE/research/*.md` note.
 
 ## Legal notice
 

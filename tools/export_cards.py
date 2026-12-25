@@ -9,7 +9,7 @@ freely (reset to vanilla with `make export-cards`, which passes --force).
 This explicit reset tool refuses to overwrite existing card.json/cut_cards.json
 unless --force is passed.
 
-ROM layout (bus addresses; see RE/tables.txt and RE/research/*.md):
+ROM layout (bus addresses; see docs/RE/tables.txt and docs/RE/research/*.md):
   0x08F243CC  packed stat words   (1201 u32, dummy [0])
   0x08F25690  name strings        (null-terminated ASCII + raw-byte codes)
   0x08F2A690  name offset table   (1200 u32, cards 1..1200)

@@ -23,7 +23,7 @@ Subcommands:
                           existing files are kept unless --force
   preview [DIR]           the older playback-style MIDI rendering (vibrato as
                           pitch bends, mixed volumes; default tmp/music_preview)
-The sample/song formats are in RE/research/sound_engine.md (tools/gxda/music.py).
+The sample/song formats are in docs/RE/research/sound_engine.md (tools/gxda/music.py).
 """
 
 import os

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Export the event scripts (gitignored, ROM-derived; format: gxda/eventfile.py and
-RE/research/event_format.md): src/data/events/<event>.evt from the US or EU ROM.  JP has the same
+docs/RE/research/event_format.md): src/data/events/<event>.evt from the US or EU ROM.  JP has the same
 scripts: next to another base region only its texts are written, src/data/events/jp/<event>.txt; a
 checkout with only the JP ROM gets src/data/events/jp/<event>.evt.  Never overwrites unless
 --force; checks that the files build back to the ROM's scripts and texts.

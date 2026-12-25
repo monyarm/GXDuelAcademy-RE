@@ -1,5 +1,5 @@
 """Songs as lossless MIDI files (the source the build rebuilds the song data
-from).  Command format: RE/research/sound_engine.md; playback: gxda/music.py.
+from).  Command format: docs/RE/research/sound_engine.md; playback: gxda/music.py.
 
 ROM (file offsets): the song table at 0x191970 (one 36-byte record per
 song: u32 data base, 16 u16 track offsets from it), then each song's data

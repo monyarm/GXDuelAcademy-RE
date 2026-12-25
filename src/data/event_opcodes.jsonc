@@ -3,7 +3,7 @@
 // the header) + u16 params.  Step commands run one at a time through the
 // handler table at 0x17D6FAC (= 0x17D6F98 + 5 entries); immediate commands
 // (a "stage:" block of an .evt file) use 0x17D6F98 itself and run as a
-// block.  How the .evt files write them: RE/research/event_format.md; a
+// block.  How the .evt files write them: docs/RE/research/event_format.md; a
 // command without a form of its own there is its name and its params.
 // "params": types of the params in order; "rest": type of any further ones.
 // "script" = event index, "text" = text id, "len" = number of params after

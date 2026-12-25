@@ -5,7 +5,7 @@ time-of-day variant (its palette bit 15s travel in a gXPh PNG chunk,
 replayed by tools/pngtobin after a PNG round-trip).  All outputs are
 ROM-derived; nothing is authored.
 
-ROM layout (see RE/research/location_thumbnails.md; bus addresses are
+ROM layout (see docs/RE/research/location_thumbnails.md; bus addresses are
 +0x08000000):
   0x09772E14  root table, 6 words -> 6 x 26-entry pointer tables
               (bitmaps morning/afternoon/night, then palettes)

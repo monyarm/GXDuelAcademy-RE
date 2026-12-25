@@ -7,7 +7,7 @@ check):
   P x4, P {u16 src, u16 dst} screen-map pairs
 src encodes the screen cell (low 6 bits column, minus 32 if > 31; high
 byte row group); dst = tile index (bits 0-9), hflip (10), vflip (11),
-palette bank (12-15).  See RE/research/card_pile_backgrounds.md.
+palette bank (12-15).  See docs/RE/research/card_pile_backgrounds.md.
 
 Editable form: the composed screen as an 8-bit palette PNG (index =
 bank * 16 + pixel; every bank's color 0 transparent) plus JSON with the

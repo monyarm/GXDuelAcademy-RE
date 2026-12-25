@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate sound_tables.S, the sound engine's lookup tables (file
-0x5E66C0..0x5EF650, see RE/research/sound_engine.md).  Tables that follow
+0x5E66C0..0x5EF650, see docs/RE/research/sound_engine.md).  Tables that follow
 a formula are computed here (verified exactly against the ROM by the
 build); the rest stay labeled roms/us.gba slices:
 

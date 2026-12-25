@@ -16,7 +16,7 @@
 - Code references: 8 loads clustered at `0x08085E3C..0x08085EFC`.
 
 Decoder exists in the reference toolchain
-(`RE/PreviousGames/repos/yugiohgx-da/src/ygogxda/rom.py`,
+(`docs/RE/PreviousGames/repos/yugiohgx-da/src/ygogxda/rom.py`,
 `_decode_card_pile`); it crops the used screen area and renders with
 palette banks.
 

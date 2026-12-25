@@ -1,7 +1,7 @@
 #ifndef SPRITE_LAYOUT_H
 #define SPRITE_LAYOUT_H
 
-/* The ROM data of an ObjAnime (RE/research/sprite_layouts.md). Offsets count from the start of
+/* The ROM data of an ObjAnime (docs/RE/research/sprite_layouts.md). Offsets count from the start of
    the structure that holds them. */
 struct SpriteLayout
 {

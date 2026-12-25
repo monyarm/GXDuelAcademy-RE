@@ -58,7 +58,7 @@ def strings_cdata(packs: list, slugs: list, region: str) -> cdata.CData:
 
 
 # ---------------------------------------------------------------------------
-# Booster-pack binary data (see RE/research/shop_pack_data.md)
+# Booster-pack binary data (see docs/RE/research/shop_pack_data.md)
 #
 # Layout at file offset 0x17F0DCC (all u16 LE; record offsets are relative to
 # the blob base 0x097F0000):
@@ -195,7 +195,7 @@ def main():
     packs = shop_db.packs()
     if len(packs) > shop_db.ROM_PACKS:
         print(f'warning: {len(packs)} packs, but the game\'s RAM and save hold {shop_db.ROM_PACKS}: the stock of the '
-              'rest overwrites the player name (RE/research/shop_pack_data.md, section 2)', file=sys.stderr)
+              'rest overwrites the player name (docs/RE/research/shop_pack_data.md, section 2)', file=sys.stderr)
 
     slugs = _make_slugs(packs)
     os.makedirs(GENERATED_DIR, exist_ok=True)

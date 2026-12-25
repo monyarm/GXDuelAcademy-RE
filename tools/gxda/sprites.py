@@ -12,7 +12,7 @@ Layout (all offsets relative to the structure they sit in):
   anims    u16 count, u16 0, u32 offset per animation (from the anim table)
   anim     u8 n, 3 bytes, n steps of {u16 frame, u16 duration}
 F_080E487C draws a frame's objects last to first.  See
-RE/research/sprite_layouts.md.
+docs/RE/research/sprite_layouts.md.
 
 Editable form: JSON (frames as object lists, anims as step lists); pack()
 rebuilds the exact bytes.

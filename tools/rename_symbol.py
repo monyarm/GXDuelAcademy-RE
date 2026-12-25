@@ -5,7 +5,7 @@ Each rename gives the function its new label (PascalCase) and file name (camelCa
 `src/asm/func/<dir>/<name>.S` and/or `src/c/<dir>/<name>.c`), optionally in a new
 folder, and rewrites every mention: labels and calls in src/, the `.file` line, the
 src/ld object lines (a function in a SORT_BY_NAME run is split out of it), the
-research notes (RE/, AGENTS.md) and the lift drafts in tmp/lift/best/.
+research notes (docs/RE/, AGENTS.md) and the lift drafts in tmp/lift/best/.
 
   python3 tools/rename_symbol.py OLD NEW [DIR]
   python3 tools/rename_symbol.py --map FILE      (lines `OLD NEW [DIR]`, # comments)
@@ -27,7 +27,7 @@ from gxda import ldlayout, paths  # noqa: E402
 C_DIR = os.path.join(paths.SRC_DIR, 'c')
 ANON = re.compile(r'F_[0-9A-F]{8}$')
 TEXT_GLOBS = ['src/**/*.S', 'src/**/*.s', 'src/**/*.inc', 'src/**/*.c', 'src/**/*.h', 'src/**/*.ld',
-              'src/**/*.jsonc', 'src/linker.ld', 'RE/**/*.md', 'AGENTS.md', 'tmp/lift/best/*.c']
+              'src/**/*.jsonc', 'src/linker.ld', 'docs/RE/**/*.md', 'AGENTS.md', 'tmp/lift/best/*.c']
 
 
 def camel(name: str) -> str:

@@ -3,7 +3,7 @@
 Extracts CPU deck data from roms/us.gba into src/data/decks/ (YDK files
 with extra #-comments carrying everything the YDK format cannot encode).
 
-Two systems are exported (see RE/research/decks.md); the decks of story/ are
+Two systems are exported (see docs/RE/research/decks.md); the decks of story/ are
 source files (tools/gxda/story_decks.py) and have no exporter:
 
 Characters  - table at 0x17EC508, 61 entries x {u32 struct_ptr, u32 script_ptr}.

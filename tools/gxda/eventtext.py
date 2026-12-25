@@ -1,4 +1,4 @@
-"""Speech and other texts of the .evt files <-> the game's text codes (RE/research/event_format.md).
+"""Speech and other texts of the .evt files <-> the game's text codes (docs/RE/research/event_format.md).
 
 A text is a list of lines: (expression, text, mark), where mark is '', 'pause' (#k),
 'break' (#r, the box is cleared) or 'close' (#r#e); #n follows a line without one."""

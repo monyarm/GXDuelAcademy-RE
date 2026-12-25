@@ -6,7 +6,7 @@ Target: Yu-Gi-Oh! GX Duel Academy (`original.gba`, md5 `f62c47cbe08e1e3bcfcf9f1b
 All addresses are **file offsets** unless marked as bus addresses (bus = file +
 `0x08000000`). Ground truth for verification: Yugipedia booster-pack pages
 (`Yu-Gi-Oh!_GX_Duel_Academy/Booster_Pack_List`, per-pack `(GX1-BP)` pages),
-harvested via their MediaWiki API into `RE/PreviousGames/yugipedia_packs.json`.
+harvested via their MediaWiki API into `docs/RE/PreviousGames/yugipedia_packs.json`.
 
 ───────────────────────────────────────────────────────────
 0. TL;DR ADDRESS MAP
@@ -210,8 +210,8 @@ via the LUT and adds the rarity-section directory + central header table.
 - Yugipedia (yugipedia.com): Booster Pack List + per-pack (GX1-BP)/(SDD) pages
   (prices, cards/pack, rarity tiers, unlock text, full card lists). Fetched
   read-only via MediaWiki API; harvested copy at
-  `RE/PreviousGames/yugipedia_packs.json`.
+  `docs/RE/PreviousGames/yugipedia_packs.json`.
 - Data Crystal Worldwide Edition ROM Map (saved under
-  `RE/PreviousGames/datacrystal/Worldwide_Edition/`): initial WE pack offsets.
+  `docs/RE/PreviousGames/datacrystal/Worldwide_Edition/`): initial WE pack offsets.
 - yugiohgx-da repo (pinned): CARD_NUMBER_TO_ID LUT address + CARD_SHOP_INFO
   string range.

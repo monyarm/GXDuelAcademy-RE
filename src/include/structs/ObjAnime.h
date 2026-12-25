@@ -4,7 +4,7 @@
 #include "structs/SpriteLayout.h"
 
 /* An animated sprite of the ObjAnime functions (the original's system/s_opdobj.c; wait and frame
-   are cAnmWait and cAnmCrntFrm in its asserts). Layout format: RE/research/sprite_layouts.md. */
+   are cAnmWait and cAnmCrntFrm in its asserts). Layout format: docs/RE/research/sprite_layouts.md. */
 struct ObjAnime
 {
     const struct SpriteLayout *layout;

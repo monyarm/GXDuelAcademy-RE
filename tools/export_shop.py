@@ -9,7 +9,7 @@ src/data/shop.json, keeping its other keys.  Edit freely (reset to vanilla with
 `make export-shop`, which passes --force); without --force existing files are
 never overwritten.
 
-ROM layout (see RE/research/shop_pack_data.md and format_shop.py):
+ROM layout (see docs/RE/research/shop_pack_data.md and format_shop.py):
   0x14EDD78            shop strings region (name, dorothy, sadie per pack,
                        null-terminated Shift-JIS, 2-byte aligned)
   0x17F0000 (base)     pack blob base; record offsets are relative to it

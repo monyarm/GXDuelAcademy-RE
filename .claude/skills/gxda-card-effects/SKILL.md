@@ -14,14 +14,14 @@ Use this skill when a task improves a card-effect function or the structs, field
 1. Map the function to its card(s):
    - Card-effect sources live under `src/asm/func/card_effects/<slot>/` and `src/c/card_effects/<slot>/`, with slots `handler`, `condition`, `can_target`, `cost`, `select_target`.
    - `tmp/generated/card_effects.S` (generated from `src/data/card.json` / `cut_cards.json`) gives the slot pointers per effect index.
-   - `RE/research/effect_function_names.md` records the established names and which cards share an implementation. Update it only for real findings; don't invent meaning for unconfirmed names.
+   - `docs/RE/research/effect_function_names.md` records the established names and which cards share an implementation. Update it only for real findings; don't invent meaning for unconfirmed names.
    - `cut_cards.json` holds cards the code references that `card.json` lacks.
 2. Read the card's actual text in `src/data/card.json` (`name`, `text`/effect text) and check whether several cards share the implementation. The code must make sense for all of them.
 3. Trace the function before renaming:
    - Identify every argument and return value.
    - Follow every callee in the function, including call sites in other files with `rg`.
    - Check the table entries that call it and the event/condition data passed by the dispatcher.
-   - Use `RE/research/` notes for already-decoded systems instead of re-deriving them.
+   - Use `docs/RE/research/` notes for already-decoded systems instead of re-deriving them.
 
 ## 2. Give Code Real Domain Types and Names
 
@@ -46,7 +46,7 @@ New names for functions, struct fields, RAM, and parameters are reviewed by the 
 
 - Gather the readers/writers, offsets/widths, and what the callers do.
 - Ask via the `question` tool (OpenCode) with one clear name proposal per item and the evidence. Apply only approved names.
-- Existing names may already be settled in `RE/research` or headers; don't reopen them without new evidence.
+- Existing names may already be settled in `docs/RE/research` or headers; don't reopen them without new evidence.
 - Use `python3 tools/rename_symbol.py` for mechanical renames when appropriate, then verify.
 
 ## 3. Struct and Field Work
@@ -105,6 +105,6 @@ For each function: map to the card text/data, trace behavior, propose naming/str
 
 - `python3 tools/coverage.py` reports decoded ROM coverage and name coverage; use it before/after naming passes.
 - `python3 tools/name_literals.py` rewrites raw address literals; review naming changes through the batch workflow.
-- `python3 tools/rom_inventory.py` / `RE/research/ram_map.md` help for RAM blocks and relative findings.
+- `python3 tools/rom_inventory.py` / `docs/RE/research/ram_map.md` help for RAM blocks and relative findings.
 - One heavy job at a time; cap make at `-j4`; do not use `pgrep` polling loops.
 - Use the repo's existing `tools/gxda/` modules and JSON registries; no new hardcoded counts or entity names.

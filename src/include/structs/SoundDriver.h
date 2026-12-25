@@ -3,7 +3,7 @@
 
 #include "structs/SfxSlot.h"
 
-/* a track of the song that plays (RE/research/sound_engine.md) */
+/* a track of the song that plays (docs/RE/research/sound_engine.md) */
 struct SongTrack
 {
     u8 unk_0[4];

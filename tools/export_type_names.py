@@ -36,7 +36,7 @@ RUNS = {
     # Second type list after the character bios: attributes copy + ST +
     # a 22-slot race block using obsolete/alternate names (Spirit, Ocean,
     # Ancient, Vehicle, Flash) and omitting Zombie/Pyro/Beast. Consumer
-    # unknown; see RE/research/type_lists.md.
+    # unknown; see docs/RE/research/type_lists.md.
     'races2':     {'off': 0x146E0CE, 'count': 22},
 }
 

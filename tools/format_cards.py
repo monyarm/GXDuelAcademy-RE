@@ -91,7 +91,7 @@ def write_card_ordinals(cards: list, path: str) -> None:
 
     Maps each dense card number (1..1200, same order as this JSON) to a
     non-dense "ordinal" in the range 4007..6467. The ordinal space is what
-    the booster-pack card lists use (see RE/research/shop_pack_data.md).
+    the booster-pack card lists use (see docs/RE/research/shop_pack_data.md).
 
     NOTE: we have not been able to determine what the ordinals actually mean.
     They are strictly ascending with irregular gaps (723 gaps of 1, 228 of 2,

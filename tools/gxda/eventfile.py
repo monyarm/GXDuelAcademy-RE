@@ -1,4 +1,4 @@
-"""The .evt files (RE/research/event_format.md): one per event, src/data/events/<name>.evt
+"""The .evt files (docs/RE/research/event_format.md): one per event, src/data/events/<name>.evt
 (named in src/data/event_names.jsonc, <number>.evt without a name there), with
 the scripts it branches to as indented blocks or labels.
 

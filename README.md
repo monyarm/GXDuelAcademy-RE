@@ -46,7 +46,7 @@ the data files, and `REGION_<REGION>` conditionals in the asm/C sources; the bui
 that differ by itself.
 `make progressUS`, `make progressEU` and `make progressJP` print per-object masked progress against
 a region ROM. See `AGENTS.md` for the full toolchain and region-build notes and
-`RE/research/data_policy.md` for the committed-vs-ROM-derived policy.
+`docs/RE/research/data_policy.md` for the committed-vs-ROM-derived policy.
 
 ## Editable formats
 
@@ -54,7 +54,7 @@ Committed source data can be edited directly and is tracked in git. ROM-derived 
 on the first `make` into gitignored files at their natural `src/` paths; `make` never overwrites an
 existing extracted file, so edit it in place. Delete it (or run its exporter with `--force`) to get
 the vanilla version back. Committed datasets have explicit reset targets (`make export-data` and
-per-kind targets in `RE/research/data_policy.md`), which overwrite local edits with vanilla ROM
+per-kind targets in `docs/RE/research/data_policy.md`), which overwrite local edits with vanilla ROM
 values. `make verify` remains the acceptance check for byte identity.
 
 Images are indexed PNGs. The top bit of every GBA palette color (a bit PNG palettes cannot store)
@@ -91,8 +91,8 @@ animation's frames to `tmp/review/sprites/` and animated PNGs of every animation
 
 ## Sources
 
-- [Data Crystal](https://datacrystal.tcrf.net/) ROM maps, RAM maps, Notes, TBL, and related pages. Saved under `RE/PreviousGames/datacrystal/`.
-- [PokéCommunity: Yu-Gi-Oh! Game Boy ROM Hacking](https://www.pokecommunity.com/threads/yu-gi-oh-game-boy-rom-hacking.527990/). Saved under `RE/PreviousGames/forums/`.
+- [Data Crystal](https://datacrystal.tcrf.net/) ROM maps, RAM maps, Notes, TBL, and related pages. Saved under `docs/RE/PreviousGames/datacrystal/`.
+- [PokéCommunity: Yu-Gi-Oh! Game Boy ROM Hacking](https://www.pokecommunity.com/threads/yu-gi-oh-game-boy-rom-hacking.527990/). Saved under `docs/RE/PreviousGames/forums/`.
 - [testyourmine/ygowct06](https://github.com/testyourmine/ygowct06), pinned commit `5d6ef0c60639fc20cdbb158c3db6da5b2364b42f`.
 - [papielguapo/ygodm8](https://github.com/papielguapo/ygodm8), pinned commit `62b6d706ea04e225e308fc098be78269633249a0` (the repository is gone; checked 2026-12-18).
 - [coolstuffinc/yugiohgx-da](https://github.com/coolstuffinc/yugiohgx-da) (MIT), pinned commit `8f34b7d2584559b960ed1a571d43ae45b2d74e79`. Findings will be consulted and credited, not copied or redundantly re-derived.
@@ -104,7 +104,7 @@ animation's frames to `tmp/review/sprites/` and animated PNGs of every animation
 - [GBATEK](https://problemkaputt.de/gbatek.htm): hardware register names, BIOS function names and their behaviour (facts only, no text copied).
 - [YGOPRODeck card database API](https://db.ygoprodeck.com/api-guide/), downloaded card statistics keyed by official passcode; GX `src/data/card.json` remains authoritative for order.
 
-Reference ROMs used locally for comparison are not linked or redistributed here; obtain them yourself and verify against the SHA-1 hashes in `RE/PreviousGames/SOURCES.md`.
+Reference ROMs used locally for comparison are not linked or redistributed here; obtain them yourself and verify against the SHA-1 hashes in `docs/RE/PreviousGames/SOURCES.md`.
 
 ## Legal notice
 

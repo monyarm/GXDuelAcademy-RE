@@ -2,7 +2,7 @@
 
 Both banks hold PCM samples {u32 rate, u32 length, s32 loop} + signed
 8-bit data (rate 4096 = 21024 Hz; loop < 0 = none); songs are separate
-(see tools/gxda/music.py and RE/research/sound_engine.md).  The archive
+(see tools/gxda/music.py and docs/RE/research/sound_engine.md).  The archive
 (bus 0x081EE230: pointer table, then 172 samples up to 0x085E66C0) was
 first ported from yugiohgx-da, whose song/SFX/instrument block types were
 really sample rates.

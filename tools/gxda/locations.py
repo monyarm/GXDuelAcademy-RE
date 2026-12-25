@@ -1,6 +1,6 @@
 """locations.jsonc access + ROM layout of the map location thumbnails.
 
-Layout (see RE/research/location_thumbnails.md; file offsets):
+Layout (see docs/RE/research/location_thumbnails.md; file offsets):
   0x1772E14  root table, 6 words -> 6 x 26-entry pointer tables
              (bitmaps morning/afternoon/night, then palettes)
   bitmap ptr -> 4-byte size header (0x1800) + 6144 bytes 96x64 8bpp
