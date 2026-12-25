@@ -7,13 +7,13 @@ DrawNameAtListBottom:
     push	{r6, r7}
     ldr	r0, =CardListData
     mov	ip, r0
-    ldr	r0, =2 * CARD_LIST_HALF_SIZE
+    ldr	r0, =2 * CardListHalf_SIZE
     add	r0, ip
     ldr	r6, [r0, #0]
     lsl	r1, r6, #13
     mov	r9, r1
     lsr	r0, r1, #28
-    ldr	r4, =CARD_LIST_HALF_SIZE
+    ldr	r4, =CardListHalf_SIZE
     mov	r8, r4
     mov	r7, r8
     mul	r7, r0
@@ -82,7 +82,7 @@ DrawNameAtListBottom:
     bl	DrawFirstListName
 .L_skip_3:
     ldr	r0, =CardListData
-    ldr	r1, =2 * CARD_LIST_HALF_SIZE
+    ldr	r1, =2 * CardListHalf_SIZE
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     movs	r1, #240

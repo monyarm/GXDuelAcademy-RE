@@ -12,11 +12,11 @@ s32 ShowCardLeaveLayout0(u8 animation) {
     u32 player = DuelState.screen_from.player;
     u32 zone = DuelState.screen_from.zone;
     u32 index = DuelState.screen_from.index;
-    s32 sprite = 26;
+    s32 sprite = FIELD_CARDS_B_VANISH;
     s32 kind;
     u16 x, y;
 
-    if (animation == CARD_ANIMATION_BREAK) sprite = 23;
+    if (animation == CARD_ANIMATION_BREAK) sprite = FIELD_CARDS_B_BREAK;
     kind = sprite;
     x = field_positions_3[player][zone + index].x;
     y = field_positions_3[player][zone + index].y;
@@ -38,21 +38,21 @@ s32 ShowCardLeaveLayout0(u8 animation) {
             y = Minus(y, player * 2 + 12);
             break;
     }
-    if (kind == 26) x += 8;
+    if (kind == FIELD_CARDS_B_VANISH) x += 8;
     switch (DuelFieldState.step) {
         case 0:
             LOAD_CARD_OBJECT(b, kind, 4,
                              OBJ_TILE_PALETTE(CARD_TILES, FRAME_OBJ_PALETTE(DuelFieldState.scratch)));
             SET_CARD_OBJECT_SPEED();
             ObjAnimeSetAnim(CARD_OBJECT, 0, 0);
-            PLAY_CARD_LEAVE_SOUND(kind, 23, 26)
+            PLAY_CARD_LEAVE_SOUND(kind, FIELD_CARDS_B_BREAK, FIELD_CARDS_B_VANISH)
             DuelFieldState.frames = 0;
             DuelFieldState.step++;
             break;
         case 1: {
             u8 frames = DuelFieldState.frames++ / (4 - SAVE_ANIMATION_SPEED);
 
-            if (kind == 26) y = Minus(y, frames * 3 - 12);
+            if (kind == FIELD_CARDS_B_VANISH) y = Minus(y, frames * 3 - 12);
             ObjAnimeDraw(CARD_OBJECT, POSITION(x, y), 0, 0);
             if (!(u16)ObjAnimeUpdate(CARD_OBJECT)) return 1;
             break;

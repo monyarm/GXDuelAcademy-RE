@@ -22,7 +22,8 @@ s32 ShowCardPutDownLayout1(void) {
         case 0: {
             u8 frame = GetCardFrame(GetCardAtPlace(PLACE(player, zone, index)));
 
-            LOAD_CARD_OBJECT(a, 5, 4, OBJ_TILE_PALETTE(CARD_TILES, FRAME_OBJ_PALETTE(frame)));
+            LOAD_CARD_OBJECT(a, FIELD_CARDS_A_VANISH, 4,
+                             OBJ_TILE_PALETTE(CARD_TILES, FRAME_OBJ_PALETTE(frame)));
             CARD_OBJECT->reverse = 1;
             SET_CARD_OBJECT_SPEED();
             ObjAnimeSetAnim(CARD_OBJECT, 0, 0);

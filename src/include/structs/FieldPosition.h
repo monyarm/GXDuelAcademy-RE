@@ -25,12 +25,12 @@ extern const struct FieldPosition field_positions_9[4][9];
     u32 name(s32 player, s32 zone, s32 index) {     \
         u16 x, y;                                   \
                                                     \
-        if (zone == 15) {                           \
+        if (zone == ZONE_HAND) {                    \
             u32 position = hand(player, index);     \
             x = position;                           \
-            y = position >> 16;                     \
+            y = SCREEN_Y(position);                 \
         } else {                                    \
-            if (zone > 10) index = 0;               \
+            if (zone > ZONE_FIELD) index = 0;       \
             x = positions[player][zone + index].x;  \
             y = positions[player][zone + index].y;  \
         }                                           \

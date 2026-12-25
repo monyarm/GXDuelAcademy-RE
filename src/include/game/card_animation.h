@@ -5,6 +5,7 @@
    is written once here. */
 
 #include "audio_ids.h"
+#include "sheets.h"
 #include "game/duel.h"
 #include "game/gfx.h"
 #include "game/objanime.h"

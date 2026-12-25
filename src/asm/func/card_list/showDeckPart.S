@@ -34,7 +34,7 @@ ShowDeckPart:
     ldr	r0, =0xFFF00FFF
     and	r1, r0
     str	r1, [r2, #0]
-    ldr	r0, =CARD_LIST_HALF_SIZE
+    ldr	r0, =CardListHalf_SIZE
     add	r3, r7, r0
     ldr	r0, [r3, #0]
     lsl	r0, r0, #13
@@ -135,7 +135,7 @@ ShowDeckPart:
     orr	r0, r2
     strh	r0, [r3, #0]
     ldr	r0, =CardListData
-    ldr	r3, =2 * CARD_LIST_HALF_SIZE
+    ldr	r3, =2 * CardListHalf_SIZE
     add	r0, r0, r3
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13

@@ -27,7 +27,8 @@ s32 ShowCardTurnLayout1(void) {
             DuelFieldState.scratch_2 = field_positions_0[player][zone + index].y;
             location = GetCardAtPlace(PLACE(player, zone, index));
             RETURN_UNLESS_ON_FIELD(zone)
-            LOAD_CARD_OBJECT(a, 1, 10, OBJ_TILE_PALETTE(CARD_TILES, TURNING_CARD_PALETTE(location)));
+            LOAD_CARD_OBJECT(a, FIELD_CARDS_A_TURN, 10,
+                             OBJ_TILE_PALETTE(CARD_TILES, TURNING_CARD_PALETTE(location)));
             SET_CARD_OBJECT_SPEED();
             START_CARD_TURN(CARD_OBJECT, from, to);
             DRAW_TURNING_CARD(flips);

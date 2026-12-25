@@ -37,7 +37,7 @@ s32 ShowCardPutDownLayout2(void) {
 
             if (view) FieldView.view = view;
             frame = GetCardFrame(GetCardAtPlace(place));
-            LOAD_CARD_OBJECT(c, 5, 4, OBJ_TILE_PALETTE(0x1F0, FRAME_OBJ_PALETTE(frame)));
+            LOAD_CARD_OBJECT(c, FIELD_CARDS_C_VANISH, 4, OBJ_TILE_PALETTE(0x1F0, FRAME_OBJ_PALETTE(frame)));
             CARD_OBJECT->reverse = 1;
             SET_CARD_OBJECT_SPEED();
             ObjAnimeSetAnim(CARD_OBJECT, 0, 0);

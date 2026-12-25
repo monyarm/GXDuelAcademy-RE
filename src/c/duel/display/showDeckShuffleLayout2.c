@@ -17,7 +17,7 @@ s32 ShowDeckShuffleLayout2(s32 player) {
         case 1:
             if (!FieldView.moving) DuelState.screen_step++;
             return 0;
-            DECK_SHUFFLE_STEPS(2, c, 3, 4, 1, 192 - player * 152, 72 - player * 32)
+            DECK_SHUFFLE_STEPS(2, c, FIELD_CARDS_C_SHUFFLE, 4, 1, 192 - player * 152, 72 - player * 32)
     }
     return 1;
 }

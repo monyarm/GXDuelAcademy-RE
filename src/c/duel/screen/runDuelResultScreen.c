@@ -28,21 +28,22 @@ u16 RunDuelResultScreen(u16 succeeded) {
         case 0:
             LoadDataInWordChuncks(OBJ_PALETTE(BANNER_PALETTE), result_banner_palettes[succeeded],
                                   COLORS * 32);
-            LoadTiles2D(OBJ_TILE_ADDRESS(BANNER_TILE), result_banner_images[succeeded][english], 16, 8);
+            LoadTiles2D(OBJ_TILE_ADDRESS(BANNER_TILE), result_banner_images[succeeded][english], 2 * 8, 8);
             DuelState.screen_step++;
             return 0;
         case 1:
             if (succeeded) {
                 for (i = 0; i < 2; i++) {
                     AddScaledOamEntry(HALF_POSITION(i, TOP), OBJ_64x64, HALF_TILE(i),
-                                      OBJ_SCALE(256, 1280 - DuelFieldState.frames * 34));
+                                      OBJ_SCALE(SCALE_ONE, 5 * SCALE_ONE - DuelFieldState.frames * 34));
                 }
             } else {
                 for (i = 0; i < 2; i++) {
-                    AddScaledOamEntry(HALF_POSITION(i, DuelFieldState.frames * 4 + 424), OBJ_64x64,
-                                      HALF_TILE(i),
-                                      DuelFieldState.frames / 4 == STEP_FRAMES / 4 ? OBJ_SCALE(256, 288)
-                                                                                   : OBJ_SCALE(256, 256));
+                    AddScaledOamEntry(
+                        HALF_POSITION(i, DuelFieldState.frames * 4 + 512 + TOP + 8 - STEP_FRAMES * 4),
+                        OBJ_64x64, HALF_TILE(i),
+                        DuelFieldState.frames / 4 == STEP_FRAMES / 4 ? OBJ_SCALE(SCALE_ONE, SCALE_ONE + 32)
+                                                                     : OBJ_SCALE(SCALE_ONE, SCALE_ONE));
                 }
             }
             if (succeeded) {
@@ -58,15 +59,17 @@ u16 RunDuelResultScreen(u16 succeeded) {
         case 2:
             if (succeeded) {
                 for (i = 0; i < 2; i++) {
-                    AddScaledOamEntry(HALF_POSITION(i, TOP), OBJ_64x64, HALF_TILE(i),
-                                      DuelFieldState.frames / 4 <= 4u
-                                          ? OBJ_SCALE(256, DuelFieldState.frames * 4 + 192)
-                                          : OBJ_SCALE(256, 256));
+                    AddScaledOamEntry(
+                        HALF_POSITION(i, TOP), OBJ_64x64, HALF_TILE(i),
+                        DuelFieldState.frames / 4 <= 4u
+                            ? OBJ_SCALE(SCALE_ONE, DuelFieldState.frames * 4 + SCALE_ONE * 3 / 4)
+                            : OBJ_SCALE(SCALE_ONE, SCALE_ONE));
                 }
             } else {
                 for (i = 0; i < 2; i++) {
-                    AddScaledOamEntry(HALF_POSITION(i, 40 - DuelFieldState.frames / 4), OBJ_64x64,
-                                      HALF_TILE(i), OBJ_SCALE(256, 272 - DuelFieldState.frames));
+                    AddScaledOamEntry(HALF_POSITION(i, TOP + 8 - DuelFieldState.frames / 4), OBJ_64x64,
+                                      HALF_TILE(i),
+                                      OBJ_SCALE(SCALE_ONE, SCALE_ONE + 16 - DuelFieldState.frames));
                 }
             }
             if (++DuelFieldState.frames > (u32)STEP_FRAMES) {
@@ -81,7 +84,7 @@ u16 RunDuelResultScreen(u16 succeeded) {
             if (++DuelFieldState.frames >= (u32)STEP_FRAMES) {
                 DuelFieldState.frames = 0;
                 REG_BLDCNT = BLDCNT_STD | BLDCNT_BOT(BLDCNT_ALL | BLDCNT_BACKDROP);
-                REG_BLDALPHA = BLDALPHA_BUILD(16, 0);
+                REG_BLDALPHA = BLDALPHA_BUILD(BLEND_FULL, 0);
                 DuelState.screen_step++;
             }
             return 0;
@@ -89,15 +92,15 @@ u16 RunDuelResultScreen(u16 succeeded) {
             if (succeeded) {
                 for (i = 0; i < 2; i++) {
                     AddScaledOamEntry(i * 64 + 24, OBJ_64x64 | OBJ_BLENDED, HALF_TILE(i),
-                                      OBJ_SCALE(256, 256 - DuelFieldState.frames * 10 / 4));
+                                      OBJ_SCALE(SCALE_ONE, SCALE_ONE - DuelFieldState.frames * 10 / 4));
                 }
             } else {
                 for (i = 0; i < 2; i++) {
                     AddScaledOamEntry(i * 64 + 24, OBJ_64x64 | OBJ_BLENDED, HALF_TILE(i),
-                                      OBJ_SCALE(256, DuelFieldState.frames * 4 + 256));
+                                      OBJ_SCALE(SCALE_ONE, DuelFieldState.frames * 4 + SCALE_ONE));
                 }
             }
-            REG_BLDALPHA = BLEND_WEIGHTS(16 - DuelFieldState.frames / 2, DuelFieldState.frames / 2);
+            REG_BLDALPHA = BLEND_WEIGHTS(BLEND_FULL - DuelFieldState.frames / 2, DuelFieldState.frames / 2);
             if (++DuelFieldState.frames > (u32)STEP_FRAMES) {
                 DuelFieldState.frames = 0;
                 DuelState.screen_step++;

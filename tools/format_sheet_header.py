@@ -61,6 +61,17 @@ def sheets() -> list:
     return out
 
 
+def animations() -> list:
+    """The numbers of the animations of the groups that name them, from 1 on."""
+    lines = []
+    for name, d in jsonc.load_jsonc(os.path.join(paths.DATA_DIR, 'ui_gfx.jsonc')).items():
+        if 'animations' in d:
+            group = f'{d["dir"].split("/")[-1]}_{name}'
+            lines += ['', f'enum {"".join(w.capitalize() for w in group.split("_"))}', '{']
+            lines += [f'    {group}_{n} = {i},'.upper() for i, n in enumerate(d['animations'], 1)] + ['};']
+    return lines
+
+
 def render() -> str:
     lines = []
     for label, size, width in sheets():
@@ -69,6 +80,7 @@ def render() -> str:
             lines += [f'#define {label}_WIDTH  {width}', f'#define {label}_HEIGHT {-(-size // (32 * width))}']
         if size:
             lines.append(f'#define {label}_SIZE   0x{size:X}')
+    lines += animations()
     return HEAD + '\n'.join(lines) + '\n\n#endif\n'
 
 

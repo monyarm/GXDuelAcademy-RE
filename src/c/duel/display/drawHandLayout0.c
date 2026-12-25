@@ -17,19 +17,19 @@ void DrawHandLayout0(u8 player) {
     ClampFirstHandCard(player);
     if (count > HAND_CARDS_SHOWN) count = HAND_CARDS_SHOWN;
     if (player == 0) {
-        x = 56;
-        SET_HAND_CARD_STEP(104, 27);
+        x = HAND_X_0;
+        SET_HAND_CARD_STEP(HAND_WIDTH_0, HAND_APART_0);
     } else {
-        x = 144;
-        y = 0;
-        SET_HAND_CARD_STEP(64, 16);
+        x = OPPONENT_HAND_X_0;
+        y = OPPONENT_HAND_Y_0;
+        SET_HAND_CARD_STEP(OPPONENT_HAND_WIDTH_0, OPPONENT_HAND_APART_0);
     }
 
     for (i = 0; i < count; i++) {
         u8 frame = HAND_CARD_FRAME(player, i);
 
         if (player == 0) {
-            y = IS_CURSOR_ON_HAND_CARD(i) ? 113 : 122;
+            y = IS_CURSOR_ON_HAND_CARD(i) ? HAND_Y_0 - 9 : HAND_Y_0;
             AddOamEntry(POSITION(x, y), OBJ_16x32, HAND_CARD_TILE(57, frame));
             AddOamEntry(POSITION(x + 16, y), OBJ_8x32, HAND_CARD_TILE(59, frame));
             x += step;

@@ -55,7 +55,8 @@ s32 ShowCardTurnLayout2(void) {
                 }
             }
             RETURN_UNLESS_ON_FIELD(zone)
-            LOAD_CARD_OBJECT(c, 1, 14, OBJ_TILE_PALETTE(CARD_TILES, TURNING_CARD_PALETTE(location)));
+            LOAD_CARD_OBJECT(c, FIELD_CARDS_C_TURN, 14,
+                             OBJ_TILE_PALETTE(CARD_TILES, TURNING_CARD_PALETTE(location)));
             SET_CARD_OBJECT_SPEED();
             START_CARD_TURN(CARD_OBJECT, from, to);
             DRAW_TURNING_CARD(flips);

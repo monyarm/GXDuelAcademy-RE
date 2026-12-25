@@ -30,11 +30,11 @@ s32 ShowCardTurnLayout0(void) {
                 case ZONE_SPELL_TRAP:
                     switch (player) {
                         case 0:
-                            sprite = index + 16;
+                            sprite = FIELD_CARDS_B_TURN_SPELL_TRAP_0 + index;
                             rows = 4;
                             break;
                         case 1:
-                            sprite = 5 - index;
+                            sprite = FIELD_CARDS_B_TURN_OPPONENT_SPELL_TRAP_0 - index;
                             rows = 2;
                             break;
                     }
@@ -42,12 +42,12 @@ s32 ShowCardTurnLayout0(void) {
                 case ZONE_MONSTER:
                     switch (player) {
                         case 0:
-                            sprite = index + 11;
+                            sprite = FIELD_CARDS_B_TURN_MONSTER_0 + index;
                             rows = 11;
                             if (index > 2) rows = 12;
                             break;
                         case 1:
-                            sprite = 10 - index;
+                            sprite = FIELD_CARDS_B_TURN_OPPONENT_MONSTER_0 - index;
                             rows = 10;
                             if (index == 2 || index == 3) rows = 9;
                             break;
@@ -56,11 +56,11 @@ s32 ShowCardTurnLayout0(void) {
                 case ZONE_FIELD:
                     switch (player) {
                         case 0:
-                            sprite = 25;
+                            sprite = FIELD_CARDS_B_TURN_FIELD;
                             rows = 4;
                             break;
                         case 1:
-                            sprite = 24;
+                            sprite = FIELD_CARDS_B_TURN_OPPONENT_FIELD;
                             rows = 2;
                             break;
                     }

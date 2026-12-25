@@ -19,18 +19,18 @@ void DrawHandLayout2(u8 player) {
     ClampFirstHandCard(player);
     if (count > HAND_CARDS_SHOWN) count = HAND_CARDS_SHOWN;
     if (player == 0) {
-        x = 56;
-        SET_HAND_CARD_STEP(128, 32);
+        x = HAND_X_2;
+        SET_HAND_CARD_STEP(HAND_WIDTH_2, HAND_APART_2);
     } else {
-        x = 180;
-        SET_HAND_CARD_STEP(128, 32);
+        x = OPPONENT_HAND_X_2 + 8;
+        SET_HAND_CARD_STEP(OPPONENT_HAND_WIDTH_2, OPPONENT_HAND_APART_2);
     }
 
     for (i = 0; i < count; i++) {
         u8 frame = HAND_CARD_FRAME(player, i);
 
         if (player == 0) {
-            u16 y = IS_CURSOR_ON_HAND_CARD(i) ? 115 : 122;
+            u16 y = IS_CURSOR_ON_HAND_CARD(i) ? HAND_Y_2 - 7 : HAND_Y_2;
 
             if (FieldView.scroll > 48) y += FieldView.frames * speed;
             AddOamEntry(POSITION(x - 4, y), OBJ_32x32, HAND_CARD_TILE(56, frame));
@@ -53,8 +53,8 @@ void DrawHandLayout2(u8 player) {
                             break;
                     }
                 }
-                y = y * speed + 495;
-            } else y = 495;
+                y = y * speed + 512 + OPPONENT_HAND_Y_2;
+            } else y = 512 + OPPONENT_HAND_Y_2;
             if (!revealed)
                 AddFlippedOamEntry(POSITION(x - 4, y), OBJ_32x32, HAND_CARD_TILE(52, frame), OBJ_ATTR1_VFLIP);
             else

@@ -30,8 +30,9 @@ s32 OpenPdaSettings(u16 *step) {
             LOAD_PALETTES(OBJ_PALETTE(2), ui_pda_red_arrows_pal, 1);
             LOAD_SHEET(OBJ_TILE_ADDRESS(0x30C), ui_pda_red_arrows);
             LOAD_PALETTES(OBJ_PALETTE(3), ui_duel_number_glyphs_pal_normal, 1);
-            LoadTiles2D(OBJ_TILE_ADDRESS(0x40), sprites_field_cards_b_tiles_table[22], 16, 4);
-            ObjAnimeInit(&PdaSettings.cursor, sprites_field_cards_b_layouts_table[22],
+            LoadTiles2D(OBJ_TILE_ADDRESS(0x40), sprites_field_cards_b_tiles_table[FIELD_CARDS_B_SHUFFLE], 16,
+                        4);
+            ObjAnimeInit(&PdaSettings.cursor, sprites_field_cards_b_layouts_table[FIELD_CARDS_B_SHUFFLE],
                          OBJ_TILE_PALETTE(64, 3), 1);
             ObjAnimeSetAnim(&PdaSettings.cursor, 0, 1);
             (*step)++;

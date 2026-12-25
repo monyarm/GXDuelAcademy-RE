@@ -22,6 +22,11 @@ void DrawCursorCardInfo(u32 location);
 void FixCursorInfo(u32 location, u32 on);
 void DrawLifePoints(u32 player, u32 number);
 
+/* the sheets ui_duel_timer and ui_duel_arrow_parts, which the original reaches through the ones in front of them */
+#define TIMER_ROW(row)   (ui_duel_counters + ui_duel_counters_SIZE + (row) * ui_duel_timer_WIDTH * 32)
+#define TIMER_TILE(tile) (ui_duel_counters + ui_duel_counters_SIZE + (tile) * 32)
+#define ARROW_PARTS      (ui_duel_counter_boxes + ui_duel_counter_boxes_SIZE)
+
 /* everything the duel field shows besides the cards */
 s32 LoadDuelField(void) {
     u16 *map;
@@ -51,15 +56,15 @@ s32 LoadDuelField(void) {
     DRAW_SCREEN_MAP((u16 *)&VRAM, bg_duel_hud_map_0, 20, +1)
     DRAW_SCREEN_MAP((u16 *)BG_MAP(3), bg_duel_hud_map_1, 20, )
     LOAD_SHEET(OBJ_TILE_ADDRESS(DUEL_TILE_SMALL_DIGITS), ui_duel_small_digits);
-    LOAD_SHEET(OBJ_TILE_ADDRESS(DUEL_TILE_COUNTERS), ui_duel_counters);
-    LOAD_SHEET_ROWS(OBJ_TILE_ADDRESS(0x10C), ui_duel_counters, 10, 2);
-    LOAD_SHEET_ROWS(OBJ_TILE_ADDRESS(0x110), ui_duel_counters, 12, 2);
-    LOAD_SHEET_ROWS(OBJ_TILE_ADDRESS(0x114), ui_duel_counters, 14, 2);
-    CopyTilesToObjColumns(OBJ_TILE_ADDRESS(0x32), ui_duel_counters + 64 * 32, 1, 2, 4);
+    LOAD_SHEET(OBJ_TILE_ADDRESS(DUEL_TILE_PHASE_BOARD), ui_duel_counters);
+    LoadTiles2D(OBJ_TILE_ADDRESS(DUEL_TILE_TIME), TIMER_ROW(0), ui_duel_timer_WIDTH, 2);
+    LoadTiles2D(OBJ_TILE_ADDRESS(DUEL_TILE_TIME_RIGHT), TIMER_ROW(2), ui_duel_timer_WIDTH, 2);
+    LoadTiles2D(OBJ_TILE_ADDRESS(DUEL_TILE_HAND_COUNT), TIMER_ROW(4), ui_duel_timer_WIDTH, 2);
+    CopyTilesToObjColumns(OBJ_TILE_ADDRESS(DUEL_TILE_TURN_POINTER), TIMER_ROW(6), 1, 2, 4);
     LOAD_SHEET(OBJ_TILE_ADDRESS(DUEL_TILE_COUNTER_BOXES), ui_duel_counter_boxes);
-    LoadTiles2D(OBJ_TILE_ADDRESS(0x13B), ui_duel_counter_boxes + 16 * 32, 1, 1);
-    LoadDataInWordChuncks(OBJ_TILE_ADDRESS(0x138), ui_duel_counters + 65 * 32, 32);
-    LoadDataInWordChuncks(OBJ_TILE_ADDRESS(0x139), ui_duel_counters + 69 * 32, 32);
+    LoadTiles2D(OBJ_TILE_ADDRESS(DUEL_TILE_BUBBLE_TAIL), ARROW_PARTS, 1, 1);
+    LoadDataInWordChuncks(OBJ_TILE_ADDRESS(DUEL_TILE_SCROLL_ARROW), TIMER_TILE(25), 32);
+    LoadDataInWordChuncks(OBJ_TILE_ADDRESS(DUEL_TILE_SCROLL_ARROW + 1), TIMER_TILE(29), 32);
     LoadFieldLayout();
     DuelFieldState.shown = 1;
     DuelFieldState.flags &= FIELD_TIME_WARNING | FIELD_TIME_WARNING_OPPONENT;

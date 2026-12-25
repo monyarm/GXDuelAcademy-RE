@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/duel_tiles.h"
 #include "structs/Duelist.h"
 #include "game/duel.h"
 #include "game/gfx.h"
@@ -13,7 +14,7 @@ s32 IsTimeWarningOn(s32 player, u32 time);
 void DrawHandCount(u8 player);
 void MoveFirstSpritesToBack(void);
 
-#define DIGIT(number) OBJ_TILE((number) % 10 + 18, 0, palette)
+#define DIGIT(number) OBJ_TILE((number) % 10 + DUEL_TILE_SMALL_DIGITS, 0, palette)
 
 /* what lies around the field: the turn's number, the phase, whose turn it is, the timers and the numbers of cards in
    the hands */
@@ -26,18 +27,21 @@ void DrawFieldStatus(void) {
         DrawFieldNumber(SCREEN_POSITION(13, 36), turn, 3, 3, 0, 1);
         if (DuelProgress.phase_step > DUEL_STEP_OPENING && DUEL_FIELD->select.phase <= (u32)PHASE_END) {
             AddOamEntry((DUEL_FIELD->select.phase << 19) + (48 << 16), OBJ_16x8,
-                        (DUEL_FIELD->select.phase * 32 + 94) |
+                        (DUEL_FIELD->select.phase * 32 + DUEL_TILE_PHASE_LIT) |
                             (DUEL_FIELD->select.turn_player ? OBJ_TILE(0, 1, 6) : OBJ_TILE(0, 1, 4)));
         }
         for (i = 0; i < 2; i++)
-            AddOamEntry((i * 32 + 32) << 16, OBJ_16x32, (i * 128 + 28) | OBJ_TILE(0, 1, 0));
-        AddOamEntry(SCREEN_POSITION(16, 32), OBJ_8x16, OBJ_TILE(30, 1, 0));
+            AddOamEntry((i * 32 + 32) << 16, OBJ_16x32,
+                        (i * 128 + DUEL_TILE_PHASE_BOARD) | OBJ_TILE(0, 1, 0));
+        AddOamEntry(SCREEN_POSITION(16, 32), OBJ_8x16, OBJ_TILE(DUEL_TILE_PHASE_BOARD + 2, 1, 0));
         /* the arrows to the two players */
         AddFlippedOamEntry(SCREEN_POSITION(11, 72), OBJ_8x16,
-                           DUEL_FIELD->select.turn_player ? OBJ_TILE(50, 1, 2) : OBJ_TILE(50, 1, 0),
+                           DUEL_FIELD->select.turn_player ? OBJ_TILE(DUEL_TILE_TURN_POINTER, 1, 2)
+                                                          : OBJ_TILE(DUEL_TILE_TURN_POINTER, 1, 0),
                            OBJ_ATTR1_VFLIP);
         AddOamEntry(SCREEN_POSITION(11, 55), OBJ_8x16,
-                    DUEL_FIELD->select.turn_player ? OBJ_TILE(50, 1, 1) : OBJ_TILE(50, 1, 2));
+                    DUEL_FIELD->select.turn_player ? OBJ_TILE(DUEL_TILE_TURN_POINTER, 1, 1)
+                                                   : OBJ_TILE(DUEL_TILE_TURN_POINTER, 1, 2));
         for (i = 0; i < 2; i++) {
             u16 warning = IsTimeWarningOn(i, Duelist[i].timer);
 
@@ -53,7 +57,7 @@ void DrawFieldStatus(void) {
                 for (j = 0; j < 2; j++) {
                     if (j == 0) {
                         AddOamEntry(i == 1 ? SCREEN_POSITION(15, 20) : SCREEN_POSITION(15, 108), OBJ_8x8,
-                                    OBJ_TILE(hours + 18, 0, palette));
+                                    OBJ_TILE(hours + DUEL_TILE_SMALL_DIGITS, 0, palette));
                     }
                     AddOamEntry(POSITION(27 - j * 5, i == 1 ? 20 : 108), OBJ_8x8, DIGIT(minutes));
                     AddOamEntry(POSITION(39 - j * 5, i == 1 ? 20 : 108), OBJ_8x8, DIGIT(seconds));
@@ -61,12 +65,12 @@ void DrawFieldStatus(void) {
                     seconds /= 10;
                 }
                 AddOamEntry(i == 1 ? SCREEN_POSITION(0, 16) : SCREEN_POSITION(0, 104), OBJ_32x16,
-                            OBJ_TILE(268, 1, 0));
+                            OBJ_TILE(DUEL_TILE_TIME, 1, 0));
                 AddOamEntry(i == 1 ? SCREEN_POSITION(32, 16) : SCREEN_POSITION(32, 104), OBJ_32x16,
-                            OBJ_TILE(272, 1, 0));
+                            OBJ_TILE(DUEL_TILE_TIME_RIGHT, 1, 0));
             } else {
                 AddOamEntry(i == 1 ? SCREEN_POSITION(0, 16) : SCREEN_POSITION(0, 104), OBJ_32x16,
-                            OBJ_TILE(284, 1, 0));
+                            OBJ_TILE(DUEL_TILE_TIME_BUTTON, 1, 0));
             }
         }
         for (i = 0; i < 2; i++) {
@@ -76,7 +80,7 @@ void DrawFieldStatus(void) {
                 x = 208;
                 DrawHandCount(i);
             }
-            AddOamEntry(POSITION(x, i == 1 ? 8 : 112), OBJ_32x16, OBJ_TILE(276, 1, 0));
+            AddOamEntry(POSITION(x, i == 1 ? 8 : 112), OBJ_32x16, OBJ_TILE(DUEL_TILE_HAND_COUNT, 1, 0));
         }
         if (DuelFieldState.flags & FIELD_CARD_AT_BACK) MoveFirstSpritesToBack();
     }

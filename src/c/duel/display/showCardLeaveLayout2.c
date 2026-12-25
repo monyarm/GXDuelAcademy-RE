@@ -10,11 +10,11 @@ s32 ShowCardLeaveLayout2(u8 animation) {
     u32 player = DuelState.screen_from.player;
     u32 zone = DuelState.screen_from.zone;
     u32 index = DuelState.screen_from.index;
-    s32 sprite = 5;
+    s32 sprite = FIELD_CARDS_C_VANISH;
     s32 kind;
     u16 x, y;
 
-    if (animation == CARD_ANIMATION_BREAK) sprite = 4;
+    if (animation == CARD_ANIMATION_BREAK) sprite = FIELD_CARDS_C_BREAK;
     /* in its own block, which the register allocation of the original needs */
     do {
         kind = sprite;
@@ -48,13 +48,13 @@ s32 ShowCardLeaveLayout2(u8 animation) {
             if (FieldView.moving) DuelFieldState.step = 1;
             else {
                 DuelFieldState.step = 2;
-                PLAY_CARD_LEAVE_SOUND(kind, 4, 5)
+                PLAY_CARD_LEAVE_SOUND(kind, FIELD_CARDS_C_BREAK, FIELD_CARDS_C_VANISH)
             }
             return 0;
         }
         case 1:
             if (!FieldView.moving) {
-                PLAY_CARD_LEAVE_SOUND(kind, 4, 5)
+                PLAY_CARD_LEAVE_SOUND(kind, FIELD_CARDS_C_BREAK, FIELD_CARDS_C_VANISH)
                 DuelFieldState.step++;
             }
             return 0;

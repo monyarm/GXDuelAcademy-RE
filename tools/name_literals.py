@@ -674,6 +674,7 @@ def fields(dry_run: bool) -> int:
     offsets = structs.offsets()
     structs.write()
     values = dict(cv)
+    values.update({f'{s}_SIZE': d['size'] for s, d in structs.layout().items()})
     for names in offsets.values():
         values.update({n: off for off, n in names.items()})
     # blocks declared as arrays (`extern struct T Block[k];`): offsets into element 1.. too

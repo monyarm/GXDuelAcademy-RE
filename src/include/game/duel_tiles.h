@@ -6,11 +6,21 @@ enum DuelObjTile
 {
     DUEL_TILE_KIND_ICON = 0x0C, /* a monster's type, a Spell's or Trap's subtype */
     DUEL_TILE_SMALL_DIGITS = 0x12,
-    DUEL_TILE_COUNTERS = 0x1C,
+    DUEL_TILE_PHASE_BOARD =
+        0x1C, /* 32 pixels wide: the turn, then a phase in each row, last the button for the time */
+    DUEL_TILE_TURN_POINTER = 0x32,
     DUEL_TILE_BATTLE_LP_DIGITS = 0x20, /* in the battle picture */
     DUEL_TILE_ATTRIBUTE_ICON = 0x4C,
+    DUEL_TILE_PHASE_LIT = 0x5E, /* the phases once more, lit */
     DUEL_TILE_COUNTER_BOXES = 0xB8,
-    DUEL_TILE_CARD_NAME = 0x140, /* the bar at the bottom: name, or values of a monster */
+    DUEL_TILE_TIME = 0x10C, /* its left and its right half */
+    DUEL_TILE_TIME_RIGHT = 0x110,
+    DUEL_TILE_HAND_COUNT = 0x114,
+    DUEL_TILE_TIME_BUTTON = 0x11C,
+    DUEL_TILE_SCROLL_ARROW = 0x138, /* then the same while its key is pressed */
+    DUEL_TILE_BUBBLE_ARC = 0x13A,
+    DUEL_TILE_BUBBLE_TAIL = 0x13B, /* of the counters of a card */
+    DUEL_TILE_CARD_NAME = 0x140,   /* the bar at the bottom: name, or values of a monster */
     DUEL_TILE_LP_DIGITS = 0x1C0,
     DUEL_TILE_COMMAND_ICONS = 0x1C0,
     DUEL_TILE_WIN_LETTERS = 0x200, /* also the banner of a duel with a task */

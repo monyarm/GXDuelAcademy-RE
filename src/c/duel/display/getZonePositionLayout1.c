@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/duel.h"
 #include "structs/FieldPosition.h"
 
 u32 GetHandPositionLayout1(u32 player, u32 index);

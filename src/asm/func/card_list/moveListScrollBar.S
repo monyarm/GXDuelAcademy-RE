@@ -5,12 +5,12 @@ MoveListScrollBar:
     lsl	r0, r0, #16
     lsr	r3, r0, #16
     ldr	r2, =CardListData
-    ldr	r1, =2 * CARD_LIST_HALF_SIZE
+    ldr	r1, =2 * CardListHalf_SIZE
     add	r0, r2, r1
     ldr	r0, [r0, #0]
     lsl	r5, r0, #13
     lsr	r1, r5, #28
-    ldr	r0, =CARD_LIST_HALF_SIZE
+    ldr	r0, =CardListHalf_SIZE
     mul	r0, r1
     add	r4, r0, r2
     ldr	r6, =0x000070C0

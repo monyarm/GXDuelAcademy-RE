@@ -8,12 +8,12 @@ F_080B86A8:
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     ldr	r2, =CardListData
-    ldr	r1, =2 * CARD_LIST_HALF_SIZE
+    ldr	r1, =2 * CardListHalf_SIZE
     add	r0, r2, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
     lsr	r0, r0, #28
-    ldr	r1, =CARD_LIST_HALF_SIZE
+    ldr	r1, =CardListHalf_SIZE
     mul	r0, r1
     add	r0, r0, r2
     sub	r1, #4

@@ -46,7 +46,7 @@ enum CardListGroup
     CARD_GROUP_DUEL_MONSTERS = 6,
 };
 
-/* One of the two lists (CARD_LIST_HALF_SIZE) */
+/* One of the two lists */
 struct CardListHalf
 {
     struct CardListEntry entries[CARD_COUNT];

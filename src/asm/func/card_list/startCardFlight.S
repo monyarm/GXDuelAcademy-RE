@@ -17,7 +17,7 @@ StartCardFlight:
     add	r7, #1
     movs	r0, #1
     and	r7, r0
-    ldr	r2, =CARD_LIST_HALF_SIZE
+    ldr	r2, =CardListHalf_SIZE
     mov	r0, r8
     mul	r0, r2
     ldr	r1, =CardListData
@@ -131,7 +131,7 @@ StartCardFlight:
     mov	r9, r1
     ldr	r1, =CardListScreen
     ldr	r0, =CardListData
-    ldr	r2, =2 * CARD_LIST_HALF_SIZE
+    ldr	r2, =2 * CardListHalf_SIZE
     add	r0, r0, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13

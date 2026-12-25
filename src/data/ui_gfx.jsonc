@@ -120,10 +120,15 @@
   // one shared tile block; edited as <dir>/<asset>.png + <asset>/<n>.sprites
   // + .anim.  Drawn in OBJ bank card type + 1 (GetCardFrame), i.e. the
   // number_glyphs palettes the duel screen loads (LoadDuelField); shown with
-  // the Normal-monster one.  Group meanings not known yet.
-  "a": {"run": "big_digits", "dir": "sprites/field_cards", "layouts_table": "0x12765B0", "tiles_table": "0x1276C28", "width": 16, "palettes_from": "number_glyphs/normal"},
-  "b": {"run": "big_digits", "dir": "sprites/field_cards", "layouts_table": "0x12845A0", "tiles_table": "0x1287374", "width": 16, "palettes_from": "number_glyphs/normal"},
-  "c": {"run": "big_digits", "dir": "sprites/field_cards", "layouts_table": "0x12A02A0", "tiles_table": "0x12A09B0", "width": 16, "palettes_from": "number_glyphs/normal"},
+  // the Normal-monster one.  One group per layout of the duel field; "animations"
+  // names its pictures 1, 2, ... for the code (enum FieldCardsA, ... in sheets.h);
+  // "vanish" played backwards is a card being put down.
+  "a": {"run": "big_digits", "dir": "sprites/field_cards", "layouts_table": "0x12765B0", "tiles_table": "0x1276C28", "width": 16, "palettes_from": "number_glyphs/normal",
+    "animations": ["turn", "shuffle_opponent", "shuffle", "break", "vanish"]},
+  "b": {"run": "big_digits", "dir": "sprites/field_cards", "layouts_table": "0x12845A0", "tiles_table": "0x1287374", "width": 16, "palettes_from": "number_glyphs/normal",
+    "animations": ["turn_opponent_spell_trap_4", "turn_opponent_spell_trap_3", "turn_opponent_spell_trap_2", "turn_opponent_spell_trap_1", "turn_opponent_spell_trap_0", "turn_opponent_monster_4", "turn_opponent_monster_3", "turn_opponent_monster_2", "turn_opponent_monster_1", "turn_opponent_monster_0", "turn_monster_0", "turn_monster_1", "turn_monster_2", "turn_monster_3", "turn_monster_4", "turn_spell_trap_0", "turn_spell_trap_1", "turn_spell_trap_2", "turn_spell_trap_3", "turn_spell_trap_4", "shuffle_opponent", "shuffle", "break", "turn_opponent_field", "turn_field", "vanish"]},
+  "c": {"run": "big_digits", "dir": "sprites/field_cards", "layouts_table": "0x12A02A0", "tiles_table": "0x12A09B0", "width": 16, "palettes_from": "number_glyphs/normal",
+    "animations": ["turn", "shuffle_opponent", "shuffle", "break", "vanish"]},
   // Destiny Board (LoadDestinyBoardWin): letters F I N A L and ghost effects, each
   // two sheets loaded side by side into OBJ VRAM; both draw with OBJ
   // palette 10 (0x11D7CB4).

@@ -340,7 +340,7 @@ F_080BFB2C:
     beq	.L_skip_14
     ldr	r5, =CardListScreen
     ldr	r0, =CardListData
-    ldr	r3, =2 * CARD_LIST_HALF_SIZE
+    ldr	r3, =2 * CardListHalf_SIZE
     add	r0, r0, r3
     ldr	r0, [r0, #0]
     lsl	r4, r0, #13
@@ -432,7 +432,7 @@ F_080BFB2C:
     beq	.L_skip_17
     ldr	r5, =CardListScreen
     ldr	r2, =CardListData
-    ldr	r1, =2 * CARD_LIST_HALF_SIZE
+    ldr	r1, =2 * CardListHalf_SIZE
     add	r0, r2, r1
     ldr	r0, [r0, #0]
     lsl	r4, r0, #13
@@ -532,7 +532,7 @@ F_080BFB2C:
     beq	.L_skip_20
     ldr	r3, =CardListScreen
     ldr	r6, =CardListData
-    ldr	r1, =2 * CARD_LIST_HALF_SIZE
+    ldr	r1, =2 * CardListHalf_SIZE
     add	r0, r6, r1
     ldr	r1, [r0, #0]
     lsl	r1, r1, #13

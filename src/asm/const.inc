@@ -28,8 +28,6 @@
 .equ DUEL_STATE_SIZE, 0x650
 .equ DUEL_FIELD_STATE_SIZE, 0x98
 .equ CARD_LIST_SCREEN_SIZE, 0x1908
-.equ CARD_LIST_DATA_SIZE, 0xE19C
-.equ CARD_LIST_HALF_SIZE, 0x70C4   @ CardListData holds two such halves (index * size), then 0x14 bytes
 
 .equ WinCount, 0x02004cf0
 .equ LossCount, 0x02004cf2

@@ -12,12 +12,12 @@ DrawListPrompt:
     mov	r9, r0
     movs	r6, #0
     ldr	r2, =CardListData
-    ldr	r1, =2 * CARD_LIST_HALF_SIZE
+    ldr	r1, =2 * CardListHalf_SIZE
     add	r0, r2, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
     lsr	r0, r0, #28
-    ldr	r1, =CARD_LIST_HALF_SIZE
+    ldr	r1, =CardListHalf_SIZE
     mul	r0, r1
     add	r2, r0, r2
     ldr	r4, =0x000070C0

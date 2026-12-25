@@ -3,12 +3,12 @@
 F_080D50C4:
     push	{r4, r5, r6, lr}
     ldr	r6, =CardListData
-    ldr	r1, =2 * CARD_LIST_HALF_SIZE
+    ldr	r1, =2 * CardListHalf_SIZE
     add	r0, r6, r1
     ldr	r1, [r0, #0]
     lsl	r1, r1, #13
     lsr	r2, r1, #28
-    ldr	r0, =CARD_LIST_HALF_SIZE
+    ldr	r0, =CardListHalf_SIZE
     add	r3, r2, #0
     mul	r3, r0
     add	r3, r3, r6

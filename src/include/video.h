@@ -24,7 +24,8 @@
 #define WINDOW_RANGE(from, to)       ((from) << 8 | (to))
 #define WINDOW_RANGE_BYTES(from, to) ((u8)(to) | (u8)(from) << 8)
 
-/* REG_BLDALPHA with computed weights, 16 = all of it: of the layers of BLDCNT_TOP and of BLDCNT_BOT */
+#define BLEND_FULL 16
+/* REG_BLDALPHA with computed weights, BLEND_FULL = all of it: of the layers of BLDCNT_TOP and of BLDCNT_BOT */
 #define BLEND_WEIGHTS(top, bottom) ((u8)(top) | (u8)(bottom) << 8)
 
 #define SCREEN_WIDTH  240
@@ -61,7 +62,8 @@ enum ObjShape
 #define SCREEN_X(position)                ((u16)(position))
 #define SCREEN_Y(position)                ((position) >> 16)
 #define OBJ_TILE(tile, priority, palette) ((palette) << 12 | (priority) << 10 | (tile))
-/* AddScaledOamEntry; 256 = 1 */
+#define SCALE_ONE                         256
+/* AddScaledOamEntry */
 #define OBJ_SCALE(x, y)                 ((u16)(y) << 16 | (x))
 #define SCALE_ROTATION(scale, rotation) ((scale) << 16 | (rotation))
 #define OBJ_TILE_PALETTE(tile, palette) ((tile) << 16 | (palette)) /* ObjAnimeInit */

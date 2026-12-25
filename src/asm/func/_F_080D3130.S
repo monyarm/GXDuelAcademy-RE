@@ -261,7 +261,7 @@ F_080D3130:
     b	.L_skip_11
 .L_skip_10:
     ldr	r0, =CardListData
-    ldr	r1, =2 * CARD_LIST_HALF_SIZE
+    ldr	r1, =2 * CardListHalf_SIZE
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     lsl	r4, r0, #13
@@ -392,7 +392,7 @@ F_080D3130:
     beq	.L_skip_15
     ldr	r5, =CardListScreen
     ldr	r2, =CardListData
-    ldr	r1, =2 * CARD_LIST_HALF_SIZE
+    ldr	r1, =2 * CardListHalf_SIZE
     add	r0, r2, r1
     ldr	r0, [r0, #0]
     lsl	r4, r0, #13

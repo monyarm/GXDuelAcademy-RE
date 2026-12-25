@@ -4,6 +4,7 @@
 #include "game/bg.h"
 #include "game/duel.h"
 #include "game/gfx.h"
+#include "game/hand_places.h"
 #include "structs/DuelFieldState.h"
 #include "structs/Duelist.h"
 #include "structs/FieldGridCell.h"
@@ -30,33 +31,33 @@ static inline void DrawZone(u32 player, u32 zone, u16 shown, u16 frame, u16 heig
 
 void CopyTilesToObjColumns(void *dst, const void *tiles, u16 width, u16 height, u16 stride);
 
-/* where card n of a player's hand is drawn: the player's own from the left, the opponent's from the right;
-   `step` apart, or squeezed into `width` when there are more than 5 */
-#define DEFINE_HAND_POSITION(name, x0, y0, step0, width0, x1, y1, step1, width1) \
-    u32 name(s32 player, s32 n) {                                                \
-        u16 x, y;                                                                \
-        s32 count = Duelist[player].hand_count;                                  \
-        s32 column = n;                                                          \
-        u8 step;                                                                 \
-                                                                                 \
-        if (count > 10) count = 10;                                              \
-        if (column > 9) column = 9;                                              \
-        switch (player) {                                                        \
-            case 0:                                                              \
-                y = y0;                                                          \
-                step = step0;                                                    \
-                if (count > 5) step = width0 / (count - 1);                      \
-                x = column * step + x0;                                          \
-                break;                                                           \
-            case 1:                                                              \
-                x = x1;                                                          \
-                y = y1;                                                          \
-                step = step1;                                                    \
-                if (count > 5) step = width1 / (count - 1);                      \
-                x = x - column * step;                                           \
-                break;                                                           \
-        }                                                                        \
-        return POSITION(x, y);                                                   \
+/* where card n of a player's hand is drawn in a layout: the player's own from the left, the opponent's from the right
+   (game/hand_places.h), squeezed together when there are more than 5 */
+#define DEFINE_HAND_POSITION(layout)                                              \
+    u32 GetHandPositionLayout##layout(s32 player, s32 n) {                        \
+        u16 x, y;                                                                 \
+        s32 count = Duelist[player].hand_count;                                   \
+        s32 column = n;                                                           \
+        u8 step;                                                                  \
+                                                                                  \
+        if (count > HAND_CARDS_SHOWN) count = HAND_CARDS_SHOWN;                   \
+        if (column > HAND_CARDS_SHOWN - 1) column = HAND_CARDS_SHOWN - 1;         \
+        switch (player) {                                                         \
+            case 0:                                                               \
+                y = HAND_Y_##layout;                                              \
+                step = HAND_APART_##layout;                                       \
+                if (count > 5) step = HAND_WIDTH_##layout / (count - 1);          \
+                x = column * step + HAND_X_##layout;                              \
+                break;                                                            \
+            case 1:                                                               \
+                x = OPPONENT_HAND_X_##layout;                                     \
+                y = OPPONENT_HAND_Y_##layout;                                     \
+                step = OPPONENT_HAND_APART_##layout;                              \
+                if (count > 5) step = OPPONENT_HAND_WIDTH_##layout / (count - 1); \
+                x = x - column * step;                                            \
+                break;                                                            \
+        }                                                                         \
+        return POSITION(x, y);                                                    \
     }
 
 extern const u16 *const duel_field_maps[]; /* by layout, 30 cells wide */

@@ -65,7 +65,7 @@ F_080C0D10:
     orr	r0, r1
     strb	r0, [r7, #1]
     ldr	r3, =CardListData
-    ldr	r1, =2 * CARD_LIST_HALF_SIZE
+    ldr	r1, =2 * CardListHalf_SIZE
     add	r0, r3, r1
     ldr	r3, [r0, #0]
     lsl	r3, r3, #13
@@ -160,7 +160,7 @@ F_080C0D10:
     mov	r1, r8
     str	r0, [r1, #0]
     ldr	r2, =CardListData
-    ldr	r3, =2 * CARD_LIST_HALF_SIZE
+    ldr	r3, =2 * CardListHalf_SIZE
     add	r4, r2, r3
     ldr	r1, [r4, #0]
     lsl	r1, r1, #13
