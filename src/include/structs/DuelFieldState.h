@@ -11,6 +11,7 @@ enum DuelFieldFlag
     FIELD_COVERED = 0x40,      /* by a card's text, the cards of a battle or a chain's banner */
     FIELD_ATTACKER_MARK_LOADED = 0x80,
     FIELD_CURSOR_SHOWN = 0x100,
+    FIELD_TEXT_SLIDING = 0x400, /* a text over the full screen or a cut-in is shown */
 };
 
 struct DuelFieldState
@@ -18,15 +19,15 @@ struct DuelFieldState
     u8 unk_0_0:1;
     u16 unk_0_1:8 __attribute__((packed));
     u16 step:8 __attribute__((packed));
-    u32 unk_0_17:8;
-    u8 layout:2; /* of the duel field, 0..2 (duel_field_maps) */
+    u16 show_step:8; /* of what the screen shows, once `step` has loaded it (battles, cut-ins) */
+    u8 layout:2;     /* of the duel field, 0..2 (duel_field_maps) */
     u32 unk_0_27:5;
     u16 flags;
     u16 frames;  /* of the transition being shown */
     u16 mat;     /* the field mat shown, or to change to (FIELD_MAT_CASES) */
     u16 scratch; /* what a screen needs besides its step: a step of its own, a count, a row */
-    u16 unk_C;
-    u16 unk_E;
+    u16 scratch_2;
+    u16 scratch_3;
     u16 unk_10[2];
     u8 unk_14;
     u8 unk_15[1];
@@ -59,10 +60,9 @@ struct DuelFieldState
     s8 text_scroll;
     u8 unk_32[2];
     s32 text_lines;
-    struct ObjAnime unk_38;
-    struct ObjAnime screen_object; /* of the current duel screen state */
-    u8 unk_60;
-    u8 unk_61;
+    struct ObjAnime objects[2]; /* of the current duel screen state: most have only the second */
+    u16 text_step:8;            /* of the text that slides through a cut-in */
+    u16 text_wait:8;
     u8 place_count;
     u8 unk_63[1];
     u16 places[16];

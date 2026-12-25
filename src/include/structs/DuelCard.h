@@ -58,7 +58,7 @@ struct DuelCard
     s32 def;
     enum Type race:5;
     enum Attribute attribute:3;
-    u32 level:4;
+    u8 level:4;
     /* bit 7 owner, bits 0..6 zone (0 monster, 5 spell/trap, 10 field, 11 fusion deck, 12 deck,
        13 graveyard, 14 removed, 15 hand). A u16 field across a halfword: old_agbcc computes in the
        declared type's mode, and the original masks this in 16 bits; packed for the modern gcc that writes the offsets */

@@ -15,7 +15,7 @@ void LoadArrivingCardAnimation(u16 a0) {
     struct ObjAnime *sparkle;
 
     LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, fx_sparkle, 16, 4);
-    sparkle = &DuelFieldState.screen_object;
+    sparkle = &DuelFieldState.objects[1];
     ObjAnimeInit(sparkle, &fx_sparkle_layout, OBJ_TILE_PALETTE(0x200, 1), 1);
     sparkle->tiles_2d = 1;
     sparkle->fixed_wait = 1;

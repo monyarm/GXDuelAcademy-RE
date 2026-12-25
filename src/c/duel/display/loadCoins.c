@@ -25,9 +25,9 @@ void LoadCoins(void) {
     colors[15] = 0x1CE7;
     LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, ui_duel_coin, 16, 10);
     LoadDataInWordChuncks((u16 *)&OBJ_PLTT + 0x70, ui_duel_coin_pal, 32);
-    heads = &DuelFieldState.screen_object;
+    heads = &DuelFieldState.objects[1];
     ObjAnimeInit(heads, ui_duel_coin_layout, OBJ_TILE_PALETTE(0x200, 7), 1);
-    tails = &DuelFieldState.unk_38;
+    tails = &DuelFieldState.objects[0];
     ObjAnimeInit(tails, ui_duel_coin_layout, OBJ_TILE_PALETTE(0x200, 7), 1);
     heads->tiles_2d = 1;
     tails->tiles_2d = 1;

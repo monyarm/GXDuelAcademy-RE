@@ -25,8 +25,8 @@ s32 ShowCardArriveLayout1(u16 card) {
             u32 x = left + 4;
             u32 y = (position >> 16) + 4;
 
-            ObjAnimeDraw(&DuelFieldState.screen_object, x | y << 16, 0, 0);
-            if (!ObjAnimeUpdate(&DuelFieldState.screen_object)) DuelState.screen_step++;
+            ObjAnimeDraw(&DuelFieldState.objects[1], x | y << 16, 0, 0);
+            if (!ObjAnimeUpdate(&DuelFieldState.objects[1])) DuelState.screen_step++;
             break;
         }
         default:

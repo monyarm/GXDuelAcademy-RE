@@ -13,7 +13,7 @@ extern const void *const sprites_field_cards_b_tiles_table[];
 extern const struct SpriteLayout *const sprites_field_cards_b_layouts_table[];
 void DrawPile(u32 player, u32 zone, u16 shown, u32 a3);
 
-#define OBJECT (&DuelFieldState.screen_object)
+#define OBJECT (&DuelFieldState.objects[1])
 
 /* five times over; 1 at the end */
 s32 ShowDeckShuffleLayout0(s32 player) {

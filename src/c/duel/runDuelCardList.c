@@ -16,7 +16,7 @@ u32 RunDuelCardList(const u16 *a0, const u16 *a1, u32 a2, u16 a3) {
     if (duel_card_list_steps[DuelFieldState.step] != NULL) {
         if (duel_card_list_steps[DuelFieldState.step]()) {
             DuelFieldState.step++;
-            DuelFieldState.unk_0_17 = 0;
+            DuelFieldState.show_step = 0;
         }
         return 0;
     }

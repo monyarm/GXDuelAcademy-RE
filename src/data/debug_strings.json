@@ -88,19 +88,21 @@
    "balign": 4
   },
   {
+   "label": "str_times_2",
    "text": "×２"
   },
   {
    "balign": 4
   },
   {
+   "label": "str_divided_by_2",
    "text": "÷２"
   },
   {
    "balign": 4
   },
   {
-   "label": "table_17D6F60",
+   "label": "battle_shake",
    "u8": [
     253,
     2,
@@ -115,15 +117,10 @@
    ]
   },
   {
-   "label": "table_17D6F6A",
    "u8": [
     0,
     255,
-    4
-   ]
-  },
-  {
-   "u8": [
+    4,
     255,
     2,
     0,
@@ -134,7 +131,7 @@
    ]
   },
   {
-   "label": "table_17D6F74",
+   "label": "cutin_shake",
    "u8": [
     253,
     2,
@@ -144,12 +141,12 @@
     5,
     0,
     2,
-    252
+    252,
+    2
    ]
   },
   {
    "u8": [
-    2,
     0,
     255,
     4,

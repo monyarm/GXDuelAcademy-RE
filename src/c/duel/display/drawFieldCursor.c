@@ -22,8 +22,8 @@ void DrawFieldCursor(void) {
         player = 0;
         zone = 0;
     }
-    if (DuelFieldState.flags & 0x8400) {
-        if (DuelFieldState.flags & 0x400) ClearCursorInfo();
+    if (DuelFieldState.flags & (0x8000 | FIELD_TEXT_SLIDING)) {
+        if (DuelFieldState.flags & FIELD_TEXT_SLIDING) ClearCursorInfo();
         return;
     }
     switch (zone) {

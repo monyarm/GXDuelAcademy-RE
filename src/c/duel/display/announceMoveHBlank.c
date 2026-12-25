@@ -5,7 +5,7 @@
 void AnnounceMoveHBlank(void) {
     if ((u16)(REG_VCOUNT - 23) <= 80) {
         REG_BG0CNT |= 3;
-        REG_BG0HOFS = DuelFieldState.unk_E;
+        REG_BG0HOFS = DuelFieldState.scratch_3;
     } else {
         REG_BG0CNT &= ~3;
         REG_BG0HOFS = 0;

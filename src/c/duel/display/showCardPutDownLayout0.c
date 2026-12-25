@@ -14,7 +14,7 @@ u16 GetCardFrame(s32 location);
 extern const void *const sprites_field_cards_b_tiles_table[];
 extern const struct SpriteLayout *const sprites_field_cards_b_layouts_table[];
 
-#define OBJECT (&DuelFieldState.screen_object)
+#define OBJECT (&DuelFieldState.objects[1])
 
 /* the field seen from the side; 1 at the end */
 s32 ShowCardPutDownLayout0(void) {

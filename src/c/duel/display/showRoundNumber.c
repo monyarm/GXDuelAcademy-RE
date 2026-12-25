@@ -19,7 +19,7 @@ u32 ShowRoundNumber(u32 round) {
 
                 LoadDataInWordChuncks((u16 *)&OBJ_PLTT + 0xA0, ui_duel_text_round_pal_0, 192);
                 LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, ui_duel_text_round, 16, 12);
-                object = &DuelFieldState.screen_object;
+                object = &DuelFieldState.objects[1];
                 ObjAnimeInit(object, ui_duel_text_round_layout, OBJ_TILE_PALETTE(0x200, 10), 1);
                 object->tiles_2d = 1;
                 object->speed = 2;
@@ -36,7 +36,7 @@ u32 ShowRoundNumber(u32 round) {
                 if (DuelFieldState.scratch >= 8) DuelState.screen_step++;
                 return 0;
             case 2: {
-                struct ObjAnime *object = &DuelFieldState.screen_object;
+                struct ObjAnime *object = &DuelFieldState.objects[1];
 
                 ObjAnimeDraw(object, SCREEN_POSITION(60, 42), 0, 0);
                 if (!ObjAnimeUpdate(object)) DuelState.screen_step++;

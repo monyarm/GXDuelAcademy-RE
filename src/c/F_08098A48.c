@@ -13,5 +13,5 @@ void F_08098A48(void) {
     DuelFieldState.text_width = 0;
     DuelFieldState.unk_22_0 = 15;
     DuelFieldState.scratch = 0;
-    DuelFieldState.unk_C = 0;
+    DuelFieldState.scratch_2 = 0;
 }

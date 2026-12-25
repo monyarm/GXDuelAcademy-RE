@@ -25,7 +25,7 @@ s32 ShowPhaseName(u16 phase) {
             DuelState.screen_step++;
             break;
         case 1: {
-            s32 frame = DuelFieldState.screen_object.frame;
+            s32 frame = DuelFieldState.objects[1].frame;
 
             switch (frame) {
                 case 0 ... 3:
@@ -35,8 +35,8 @@ s32 ShowPhaseName(u16 phase) {
                     REG_BLDY = 8 - (frame - 6) * 2;
                     break;
             }
-            ObjAnimeDraw(&DuelFieldState.screen_object, SCREEN_POSITION(40, 52), 0, 0);
-            if (ObjAnimeUpdate(&DuelFieldState.screen_object) == 0) DuelState.screen_step++;
+            ObjAnimeDraw(&DuelFieldState.objects[1], SCREEN_POSITION(40, 52), 0, 0);
+            if (ObjAnimeUpdate(&DuelFieldState.objects[1]) == 0) DuelState.screen_step++;
             break;
         }
         case 2:

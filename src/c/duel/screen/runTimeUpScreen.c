@@ -22,7 +22,7 @@ s32 RunTimeUpScreen(void) {
 
             LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x140, ui_duel_text_time_is_up_pal_0, 192);
             LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, duel_text_time_is_up_tiles[language], 16, 16);
-            object = &DuelFieldState.screen_object;
+            object = &DuelFieldState.objects[1];
             ObjAnimeInit(object, duel_text_time_is_up_layouts[language], OBJ_TILE_PALETTE(0x200, 10), 1);
             object->tiles_2d = 1;
             object->obj_mode = 1;
@@ -33,7 +33,7 @@ s32 RunTimeUpScreen(void) {
             return 0;
         }
         case 1: {
-            struct ObjAnime *object = &DuelFieldState.screen_object;
+            struct ObjAnime *object = &DuelFieldState.objects[1];
 
             object->palette = color + 10;
             ObjAnimeDraw(object, SCREEN_POSITION(68, 52), 0, 0);
@@ -46,7 +46,7 @@ s32 RunTimeUpScreen(void) {
             return 0;
         }
         case 2: {
-            struct ObjAnime *object = &DuelFieldState.screen_object;
+            struct ObjAnime *object = &DuelFieldState.objects[1];
 
             object->obj_mode = 0;
             object->palette = color + 10;
@@ -59,7 +59,7 @@ s32 RunTimeUpScreen(void) {
             return 0;
         }
         case 3: {
-            struct ObjAnime *object = &DuelFieldState.screen_object;
+            struct ObjAnime *object = &DuelFieldState.objects[1];
 
             object->palette = color + 10;
             ObjAnimeDraw(object, SCREEN_POSITION(68, 52), 0, 0);

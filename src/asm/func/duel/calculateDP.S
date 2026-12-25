@@ -796,7 +796,7 @@ CalculateDP:
 .L_pool_40:
     .word str_mid_duel_progress - 0xA
 .L_pool_41:
-    .word table_17D6F60 - 0x10
+    .word str_times_2
 .L_pool_42:
     .word 0x00002007
 .endif
@@ -871,7 +871,7 @@ CalculateDP:
     pop	{r1}
     bx	r1
 .L_pool_43:
-    .word table_17D6F60 - 0x8
+    .word str_divided_by_2
 .L_pool_44:
     .word 0x00002001
 .L_pool_45:

@@ -13,7 +13,7 @@ void DrawCardArtWithDescription(u8 location);
 s32 ShowCardText(u8 location) {
     if (DuelState.screen_running || PromptState.unk_0_0) {
         DuelFieldState.frames = 0;
-        DuelFieldState.unk_0_17 = 0;
+        DuelFieldState.show_step = 0;
         DuelFieldState.step = 0;
         REG_DISPCNT &= ~(DISPCNT_WIN0 | DISPCNT_WIN1);
         DuelFieldState.flags &= ~FIELD_COVERED;
@@ -58,7 +58,7 @@ s32 ShowCardText(u8 location) {
             return 0;
         case 4:
             if (ScrollCardTextKeys()) {
-                DuelFieldState.unk_0_17 = 0;
+                DuelFieldState.show_step = 0;
                 DuelFieldState.step++;
             }
             return 0;

@@ -15,7 +15,7 @@ void StartPhaseNameAnimation(u16 phase) {
 
     LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x140, ui_duel_text_phases_pal_0, 128);
     LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, duel_text_phases_tiles[english], 16, english ? 13 : 15);
-    text = &DuelFieldState.screen_object;
+    text = &DuelFieldState.objects[1];
     ObjAnimeInit(text, duel_text_phases_layouts[english], 10 | (512 << 16), 1);
     text->tiles_2d = 1;
     text->speed = 2;

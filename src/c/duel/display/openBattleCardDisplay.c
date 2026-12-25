@@ -13,7 +13,7 @@ void OpenBattleCardDisplay(u8 mine, u8 theirs) {
     LoadTiles2D(&OBJ_VRAM[0x3800], ui_duel_lp_digits, 26, 2);
     if (!(ActionQueue.current.id & 0x8000) || !BattleState.unk_0_0) LoadDuelParticipantCardDisplay(0, mine);
     if ((ActionQueue.current.id & 0x8000) || !BattleState.unk_0_0) LoadDuelParticipantCardDisplay(1, theirs);
-    DuelFieldState.unk_0_17 = 0;
+    DuelFieldState.show_step = 0;
     DuelFieldState.scratch = 0;
     REG_WIN0H = 240;
     REG_WIN0V = 0x2060;

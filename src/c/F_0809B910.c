@@ -22,7 +22,7 @@ void F_0809B910(void) {
                      ui_duel_number_glyphs_pal_token + palette * 16 + 11, 4, 0x600140);
     }
     {
-        struct ObjAnime *object = &DuelFieldState.unk_38;
+        struct ObjAnime *object = &DuelFieldState.objects[0];
 
         object->palette = palette;
     }

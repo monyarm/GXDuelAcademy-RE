@@ -301,7 +301,7 @@ RunBattlePicture:
     bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r2, =table_17D6F60
+    ldr	r2, =battle_shake
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #24
@@ -313,7 +313,7 @@ RunBattlePicture:
     bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r1, =table_17D6F6A
+    ldr	r1, =battle_shake + 10
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #24

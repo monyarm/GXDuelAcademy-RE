@@ -7,13 +7,13 @@
 void DrawSimpleBattle(u16 step, u16 shown);
 
 #define VALUES      (BattleState.sides[1])
-#define NEXT_STEP() DuelFieldState.unk_0_17++
+#define NEXT_STEP() DuelFieldState.show_step++
 
 /* the battle without its picture: shows the values of both monsters and the damage; 1 at the end */
 s32 RunSimpleBattle(u16 value, u16 value2, u16 shown) {
-    switch (DuelFieldState.unk_0_17) {
+    switch (DuelFieldState.show_step) {
         case 0:
-            DrawSimpleBattle(DuelFieldState.unk_0_17, shown);
+            DrawSimpleBattle(DuelFieldState.show_step, shown);
             DuelFieldState.scratch += SAVE_ANIMATION_SPEED + 1;
             if (DuelFieldState.scratch > 24) {
                 VALUES.values[0] = value;
@@ -28,7 +28,7 @@ s32 RunSimpleBattle(u16 value, u16 value2, u16 shown) {
                 if (!(shown & 0x100) || !(shown & 1)) PlaySfx(9);
                 else PlaySfx(8);
             }
-            DrawSimpleBattle(DuelFieldState.unk_0_17, shown);
+            DrawSimpleBattle(DuelFieldState.show_step, shown);
             DuelFieldState.scratch += SAVE_ANIMATION_SPEED + 1;
             if (DuelFieldState.scratch > 24) {
                 DuelFieldState.scratch = 0;
@@ -36,7 +36,7 @@ s32 RunSimpleBattle(u16 value, u16 value2, u16 shown) {
             }
             return 0;
         case 3:
-            DrawSimpleBattle(DuelFieldState.unk_0_17, shown);
+            DrawSimpleBattle(DuelFieldState.show_step, shown);
             DuelFieldState.scratch += SAVE_ANIMATION_SPEED + 1;
             if (DuelFieldState.scratch > 24) {
                 DuelFieldState.scratch = 0;
@@ -45,7 +45,7 @@ s32 RunSimpleBattle(u16 value, u16 value2, u16 shown) {
             return 0;
         case 1:
         case 4:
-            DrawSimpleBattle(DuelFieldState.unk_0_17, shown);
+            DrawSimpleBattle(DuelFieldState.show_step, shown);
             NEXT_STEP();
             return 0;
         case 5:
@@ -55,6 +55,6 @@ s32 RunSimpleBattle(u16 value, u16 value2, u16 shown) {
             NEXT_STEP();
             return 0;
     }
-    DuelFieldState.unk_0_17 = 0;
+    DuelFieldState.show_step = 0;
     return 1;
 }

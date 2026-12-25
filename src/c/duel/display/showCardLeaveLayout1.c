@@ -12,7 +12,7 @@
 extern const void *const sprites_field_cards_a_tiles_table[];
 extern const struct SpriteLayout *const sprites_field_cards_a_layouts_table[];
 
-#define OBJECT (&DuelFieldState.screen_object)
+#define OBJECT (&DuelFieldState.objects[1])
 
 /* for duel screens 1 and 2; 1 at the end */
 s32 ShowCardLeaveLayout1(u8 screen) {

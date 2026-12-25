@@ -5,7 +5,7 @@
 
 void OpenFullScreenText(const void *text) {
     DuelFieldState.scratch = 0;
-    DuelFieldState.unk_C = 0;
+    DuelFieldState.scratch_2 = 0;
     ((u16 *)&DuelFieldState)[15] = 0;
     InitTextCanvasWrap(32, 2, 1, 2);
     TextState.ascii = USES_ASCII_FONT();
@@ -17,5 +17,5 @@ void OpenFullScreenText(const void *text) {
     } else {
         FastClearMemory((u8 *)&OBJ_VRAM + 0x7800, 0x800);
     }
-    DuelFieldState.flags |= 0x400;
+    DuelFieldState.flags |= FIELD_TEXT_SLIDING;
 }

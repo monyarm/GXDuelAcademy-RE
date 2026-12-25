@@ -29,14 +29,14 @@ void DrawTurnOrderChoice(void) {
     }
     if (DuelSettings.step == 1) chosen = DuelSettings.timer >> 2 & 1 ? 4 : 0;
     else chosen = color;
-    ObjAnimeSetPalette(&DuelFieldState.unk_38, color);
+    ObjAnimeSetPalette(&DuelFieldState.objects[0], color);
     DrawQuestionTitleBar(out);
-    ObjAnimeSetPalette(&DuelFieldState.unk_38, DuelSettings.choice ? 0 : chosen);
+    ObjAnimeSetPalette(&DuelFieldState.objects[0], DuelSettings.choice ? 0 : chosen);
     F_0809AAB4(choices_out, 48, 0x290);
-    ObjAnimeSetPalette(&DuelFieldState.unk_38, DuelSettings.choice ? chosen : 0);
+    ObjAnimeSetPalette(&DuelFieldState.objects[0], DuelSettings.choice ? chosen : 0);
     F_0809AB18(choices_out, 112, 0x2D0);
     if (DuelSettings.step == 0) {
-        struct ObjAnime *cursor = &DuelFieldState.screen_object;
+        struct ObjAnime *cursor = &DuelFieldState.objects[1];
 
         ObjAnimeSetPalette(cursor, 0);
         ObjAnimeDraw(cursor, !DuelSettings.choice ? SCREEN_POSITION(48, 48) : SCREEN_POSITION(48, 112), 0, 1);

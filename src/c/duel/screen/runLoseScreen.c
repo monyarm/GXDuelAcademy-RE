@@ -16,7 +16,7 @@ s32 RunLoseScreen(void) {
         case 0:
             LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x140, ui_duel_text_lose_pal_0, 192);
             LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, ui_duel_text_lose, 16, 16);
-            object = &DuelFieldState.screen_object;
+            object = &DuelFieldState.objects[1];
             ObjAnimeInit(object, ui_duel_text_lose_layout, OBJ_TILE_PALETTE(0x200, 10), 1);
             object->tiles_2d = 1;
             object->speed = 2;
@@ -25,7 +25,7 @@ s32 RunLoseScreen(void) {
             PlaySfx(SOUND_DUEL_LOSE);
             break;
         case 1:
-            object = &DuelFieldState.screen_object;
+            object = &DuelFieldState.objects[1];
             object->palette = color + 10;
             ObjAnimeDraw(object, SCREEN_POSITION(56, 46), 0, 0);
             if (!ObjAnimeUpdate(object)) DuelState.screen_step++;

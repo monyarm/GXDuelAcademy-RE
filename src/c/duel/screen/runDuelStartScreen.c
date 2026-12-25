@@ -15,7 +15,7 @@ s32 RunDuelStartScreen(void) {
 
             LoadDataInWordChuncks((u8 *)&OBJ_PLTT + 0x140, ui_duel_text_duel_pal_0, 96);
             LoadTiles2D((u8 *)&OBJ_VRAM + 0x4000, ui_duel_text_duel, 16, 10);
-            object = &DuelFieldState.screen_object;
+            object = &DuelFieldState.objects[1];
             ObjAnimeInit(object, ui_duel_text_duel_layout, OBJ_TILE_PALETTE(0x200, 10), 1);
             object->tiles_2d = 1;
             object->speed = 2;
@@ -28,20 +28,20 @@ s32 RunDuelStartScreen(void) {
             REG_WINOUT = 0x3F;
             REG_DISPCNT |= DISPCNT_WIN0;
             DuelFieldState.scratch = 68;
-            DuelFieldState.unk_C = 120;
-            DuelFieldState.unk_E = 0;
+            DuelFieldState.scratch_2 = 120;
+            DuelFieldState.scratch_3 = 0;
             DuelState.screen_step++;
             return 0;
         }
         case 1: {
             struct ObjAnime *object;
 
-            switch (DuelFieldState.screen_object.frame) {
+            switch (DuelFieldState.objects[1].frame) {
                 case 0:
                 case 1:
                 case 2:
                 case 3:
-                    REG_BLDY = (DuelFieldState.screen_object.frame + 1) * 2;
+                    REG_BLDY = (DuelFieldState.objects[1].frame + 1) * 2;
                     break;
                 case 4:
                     REG_WIN0V = (u8)(DuelFieldState.scratch + 3) | (u8)(DuelFieldState.scratch - 3) << 8;
@@ -56,19 +56,19 @@ s32 RunDuelStartScreen(void) {
                     REG_WIN0V = (u8)(DuelFieldState.scratch + 16) | (u8)(DuelFieldState.scratch - 16) << 8;
                     break;
                 case 8:
-                    if (DuelFieldState.unk_E == 0) {
+                    if (DuelFieldState.scratch_3 == 0) {
                         PlaySfx(SOUND_DUEL_START);
-                        DuelFieldState.unk_E++;
+                        DuelFieldState.scratch_3++;
                     }
                     break;
                 case 11:
                 case 12:
                 case 13:
                 case 14:
-                    REG_BLDY = 8 - (DuelFieldState.screen_object.frame - 10) * 2;
+                    REG_BLDY = 8 - (DuelFieldState.objects[1].frame - 10) * 2;
                     break;
             }
-            object = &DuelFieldState.screen_object;
+            object = &DuelFieldState.objects[1];
             ObjAnimeDraw(object, SCREEN_POSITION(0, 52), 0, 0);
             if (!ObjAnimeUpdate(object)) DuelState.screen_step++;
             return 0;
