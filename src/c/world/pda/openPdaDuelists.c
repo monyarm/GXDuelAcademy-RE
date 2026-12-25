@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sheets.h"
 #include "structs/TextState.h"
 #include "game/bg.h"
 #include "game/gfx.h"
@@ -7,7 +8,6 @@
 void F_080C29F4(void);
 void DrawDuelistBio(u32 duelist);
 extern const u16 ui_pda_schedule_panels_pal[];
-extern const u8 ui_pda_schedule_panels[];
 
 s32 OpenPdaDuelists(void) {
     switch (PdaScreen.substep) {
@@ -24,8 +24,8 @@ s32 OpenPdaDuelists(void) {
             PdaScreen.substep++;
             break;
         case 2:
-            LoadDataInWordChuncks(OBJ_PALETTE(10), ui_pda_schedule_panels_pal, 32);
-            LoadTiles2D(OBJ_TILE_ADDRESS(0x200), ui_pda_schedule_panels, 22, 12);
+            LOAD_PALETTES(OBJ_PALETTE(10), ui_pda_schedule_panels_pal, 1);
+            LOAD_SHEET(OBJ_TILE_ADDRESS(0x200), ui_pda_schedule_panels);
             PdaScreen.substep = 0;
             return 1;
     }

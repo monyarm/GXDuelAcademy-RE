@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sheets.h"
 #include "structs/TextState.h"
 #include "structs/Tutorial.h"
 #include "game/bg.h"
@@ -16,7 +17,7 @@ void InitTutorialTextScreen(void) {
     TextState.ascii = USES_ASCII_FONT();
     TextState.large = 0;
     SELECT_FONT_GLYPHS();
-    LoadDataInWordChuncks(BG_PALETTE(15), ui_duel_number_glyphs_pal_token, 32);
+    LOAD_PALETTES(BG_PALETTE(15), ui_duel_number_glyphs_pal_token, 1);
     Tutorial.text_over = 0;
     Tutorial.page_over = 0;
     Tutorial.clear_page = 0;

@@ -29,14 +29,14 @@ s32 RunFinalCountdownWin(void) {
                 return 0;
             }
             case 2:
-                ObjAnimeDraw(GetWinEffect(0), SCREEN_POSITION(504, 0), 0, 0);
+                ObjAnimeDraw(GetWinEffect(0), SCREEN_POSITION(OBJ_X(-8), 0), 0, 0);
                 if (!ObjAnimeUpdate(GetWinEffect(0))) {
                     ObjAnimeSetAnim(GetWinEffect(0), 1, 1);
                     NEXT_PICTURE();
                 }
                 return 0;
             case 3:
-                ObjAnimeDraw(GetWinEffect(0), SCREEN_POSITION(504, 0), 0, 0);
+                ObjAnimeDraw(GetWinEffect(0), SCREEN_POSITION(OBJ_X(-8), 0), 0, 0);
                 ObjAnimeUpdate(GetWinEffect(0));
                 if (SpecialWinScreen.substep % 8 == 0) {
                     LoadDataInWordChuncks(BG_PALETTE(3),
@@ -51,7 +51,7 @@ s32 RunFinalCountdownWin(void) {
                 }
                 return 0;
             case 4:
-                ObjAnimeDraw(GetWinEffect(0), SCREEN_POSITION(504, 0), 0, 0);
+                ObjAnimeDraw(GetWinEffect(0), SCREEN_POSITION(OBJ_X(-8), 0), 0, 0);
                 ObjAnimeUpdate(GetWinEffect(0));
                 if (SpecialWinScreen.substep / 8 & 1) REG_BG1HOFS = 8;
                 else REG_BG1HOFS = 264;
@@ -60,11 +60,11 @@ s32 RunFinalCountdownWin(void) {
                 if (SpecialWinScreen.substep > 63) NEXT_PICTURE();
                 return 0;
             case 5:
-                ObjAnimeDraw(GetWinEffect(0), SCREEN_POSITION(504, 0), 0, 0);
+                ObjAnimeDraw(GetWinEffect(0), SCREEN_POSITION(OBJ_X(-8), 0), 0, 0);
                 ObjAnimeUpdate(GetWinEffect(0));
                 if (SpecialWinScreen.substep++ > 32) {
-                    REG_WIN0H = WINDOW_RANGE(0, 240);
-                    REG_WIN0V = WINDOW_RANGE(136, 160);
+                    REG_WIN0H = FULL_WIDTH;
+                    REG_WIN0V = WINDOW_RANGE(136, SCREEN_HEIGHT);
                     REG_WININ = WINCNT_BG0 | WINCNT_BG1 | WINCNT_BG2 | WINCNT_BG3 | WINCNT_BLD;
                     REG_WINOUT = WINCNT_ALL | WINCNT_BLD;
                     REG_DISPCNT |= DISPCNT_WIN0;
@@ -74,7 +74,8 @@ s32 RunFinalCountdownWin(void) {
             case 6: {
                 s32 i;
 
-                ObjAnimeDraw(GetWinEffect(0), SCREEN_POSITION(504, -SpecialWinScreen.substep + 512), 0, 0);
+                ObjAnimeDraw(GetWinEffect(0), SCREEN_POSITION(OBJ_X(-8), -SpecialWinScreen.substep + 512), 0,
+                             0);
                 ObjAnimeUpdate(GetWinEffect(0));
                 for (i = 0; i < 3; i++) (&REG_BG1VOFS)[i * 2] = SpecialWinScreen.substep;
                 if (SpecialWinScreen.substep++ > 135) NEXT_PICTURE();
@@ -82,8 +83,8 @@ s32 RunFinalCountdownWin(void) {
             }
             case 7:
                 if (SpecialWinScreen.substep++ > 32) {
-                    REG_WIN0H = WINDOW_RANGE(0, 240);
-                    REG_WIN0V = WINDOW_RANGE(0, 80);
+                    REG_WIN0H = FULL_WIDTH;
+                    REG_WIN0V = WINDOW_RANGE(0, SCREEN_HEIGHT / 2);
                     REG_BLDCNT = BLDCNT_STD | BLDCNT_BOT(BLDCNT_ALL | BLDCNT_BACKDROP);
                     REG_BLDALPHA = BLDALPHA_BUILD(0, 16);
                     NEXT_PICTURE();
@@ -97,11 +98,11 @@ s32 RunFinalCountdownWin(void) {
                 s32 level = SpecialWinScreen.substep * 16 / 128;
                 s32 y = SpecialWinScreen.substep * 2 / 3;
 
-                ObjAnimeDraw(GetWinEffect(1), SCREEN_POSITION(504, 608 - y), 0, 0);
+                ObjAnimeDraw(GetWinEffect(1), SCREEN_POSITION(OBJ_X(-8), 608 - y), 0, 0);
                 ObjAnimeUpdate(GetWinEffect(1));
                 ShakeBg2(264, 136);
                 REG_WIN0V = (u8)(80 - SpecialWinScreen.substep < 0 ? 0 : 80 - SpecialWinScreen.substep);
-                REG_BLDALPHA = level | (u8)(16 - level) << 8;
+                REG_BLDALPHA = BLEND_WEIGHTS(level, 16 - level);
                 SpecialWinScreen.substep++;
                 if (SpecialWinScreen.substep > 95) {
                     GetWinEffect(1)->obj_mode = 0;
@@ -111,7 +112,7 @@ s32 RunFinalCountdownWin(void) {
                 return 0;
             }
             case 10:
-                ObjAnimeDraw(&SpecialWinScreen.effects[1], SCREEN_POSITION(504, 32), 0, 0);
+                ObjAnimeDraw(&SpecialWinScreen.effects[1], SCREEN_POSITION(OBJ_X(-8), 32), 0, 0);
                 ObjAnimeUpdate(&SpecialWinScreen.effects[1]);
                 ShakeBg2(264, 136);
                 REG_DISPCNT &= ~DISPCNT_WIN0;
@@ -123,13 +124,13 @@ s32 RunFinalCountdownWin(void) {
                 s32 brightness = SpecialWinScreen.substep / 4;
 
                 if (brightness > 31) brightness = 31;
-                ObjAnimeDraw(GetWinEffect(1), SCREEN_POSITION(504, 32), 0, 0);
+                ObjAnimeDraw(GetWinEffect(1), SCREEN_POSITION(OBJ_X(-8), 32), 0, 0);
                 ObjAnimeUpdate(GetWinEffect(1));
                 ShakeBg2(264, 136 - SpecialWinScreen.substep / 2);
                 REG_BLDY = brightness;
                 if (SpecialWinScreen.substep++ > 63) {
                     REG_DISPCNT = 0;
-                    *(vu16 *)&PLTT = 0;
+                    *(vu16 *)BG_COLOR(0) = 0;
                     SetScreenWhite();
                     NEXT_PICTURE();
                 }

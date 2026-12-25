@@ -35,6 +35,9 @@ static inline u16 OtherPlayer(u16 player) {
 #define PLACE_PLAYER(place)        ((u8)((place) & LOCATION_PLAYER_BIT) >> 7)
 #define PLACE_ZONE(place)          ((place) & 0x7F)
 #define PLACE_INDEX(place)         ((place) >> 8)
+/* a longer hand scrolls */
+#define HAND_CARDS_SHOWN 10
+
 /* what PlaceToCursor returns */
 #define CURSOR_ROW(cursor)    ((cursor) >> 8)
 #define CURSOR_COLUMN(cursor) ((u8)(cursor))
@@ -177,6 +180,7 @@ enum Action
     ACTION_ROLL_DIE = 11,         /* parameter: the number it shows */
     ACTION_BEGIN_TURN = 12,
     ACTION_FINISH_TURN = 13,
+    ACTION_SHOW_TURN_PASS = 14,
     ACTION_END_DUEL = 15,
     ACTION_SHOW_MATCH_RESULT = 16,
     ACTION_SHOW_EXODIA = 17,

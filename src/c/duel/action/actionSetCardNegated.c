@@ -21,7 +21,7 @@ void ActionSetCardNegated(void) {
                 position.index = index;
                 position.defense_position = defense;
                 position.face_up = face_up;
-                F_0800A3E0(&position, 3);
+                StartCardAnimation(&position, CARD_ANIMATION_NEGATED);
                 ActionQueue.step++;
                 return;
             }

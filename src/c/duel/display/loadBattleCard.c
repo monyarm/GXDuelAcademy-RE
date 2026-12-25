@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sheets.h"
 #include "game/bg.h"
 #include "game/card.h"
 #include "game/duel.h"
@@ -17,7 +18,7 @@ void F_08002B14(u8 location);
 void DrawIconOn8bpp(u32 position, u32 canvas, u32 color, const void *tiles, const void *palette);
 void DrawTile4bppOn8bpp(u32 position, u16 color, const void *tile, u32 canvas);
 extern const u8 scene_card_info_monster_card_frame[], card_frame_palettes_token[];
-extern const u8 icon_attribute_small_light[], icon_attribute_small_light_pal[], ui_system_debug_font[];
+extern const u8 icon_attribute_small_light[], icon_attribute_small_light_pal[];
 
 #define FRAME_TILE   (side * 296 + 2)
 #define FRAME_CANVAS ((u16)FRAME_TILE | 14 << 16 | 0x4000000)
@@ -37,7 +38,7 @@ void LoadBattleCard(s32 side, u8 location) {
     LoadPicture4bppAs8bpp(side * 14 + 1 + (side * 64 + 1) * 32, (right + 1) << 4, FRAME_TILE,
                           scene_card_info_monster_card_frame);
     if (IS_TOKEN_SLOT(LOCATION_SLOT(location)))
-        LoadDataInWordChuncks(BG_PALETTE(right + 1), card_frame_palettes_token, 32);
+        LOAD_PALETTES(BG_PALETTE(right + 1), card_frame_palettes_token, 1);
     else LoadDataInWordChuncks(BG_PALETTE(right + 1), F_080DD7C4(card), 32);
 
     InitTextCanvas8bpp(14, 2);

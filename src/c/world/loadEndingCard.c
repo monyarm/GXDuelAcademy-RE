@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sheets.h"
 #include "structs/ObjAnime.h"
 #include "game/bg.h"
 #include "game/gfx.h"
@@ -9,7 +10,7 @@
 
 extern u8 SpecialWinScreen[];
 extern const void *const scene_card_rotation_hero_signal[];
-extern const u8 ui_system_debug_font_pal[], sprites_winged_kuriboh[], sprites_winged_kuriboh_pal[];
+extern const u8 ui_system_debug_font_pal[], sprites_winged_kuriboh_pal[];
 extern const u8 sprites_winged_kuriboh_layout[];
 void SetTextCanvas(void *canvas);
 void ClearSprites(void *sprites);
@@ -33,13 +34,13 @@ s32 LoadEndingCard(void) {
     REG_BG0CNT = BGCNT_PRIO(0) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(31);
     REG_BG2CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(29);
     REG_BG3CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(30);
-    LoadDataInWordChuncks(&PLTT, ui_system_debug_font_pal, 32);
+    LOAD_PALETTES(&PLTT, ui_system_debug_font_pal, 1);
     REG_DISPCNT = DISPCNT_BG0 | DISPCNT_BG3;
     ShuffleEndingCards(EndingScreen.order);
     DrawPictureOnScreen(71, 16, 1, scene_card_rotation_hero_signal[0], 0x1E00);
-    LoadDataInWordChuncks(&OBJ_PLTT, sprites_winged_kuriboh_pal, 64);
-    LoadTiles2D(OBJ_TILE_ADDRESS(0x20), sprites_winged_kuriboh, 16, 16);
-    LoadTiles2D(OBJ_TILE_ADDRESS(0x30), sprites_winged_kuriboh + 0x2000, 16, 16);
+    LOAD_PALETTES(&OBJ_PLTT, sprites_winged_kuriboh_pal, 2);
+    LOAD_SHEET_ROWS(OBJ_TILE_ADDRESS(0x20), sprites_winged_kuriboh, 0, 16);
+    LOAD_SHEET_ROWS(OBJ_TILE_ADDRESS(0x30), sprites_winged_kuriboh, 16, 16);
     {
         struct ObjAnime *kuriboh = &EndingScreen.objects[0];
 

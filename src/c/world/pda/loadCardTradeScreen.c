@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sheets.h"
 #include "structs/ObjAnime.h"
 #include "game/gfx.h"
 #include "game/objanime.h"
@@ -12,9 +13,9 @@
 #include "structs/TextState.h"
 
 extern u8 UnkRam_0203B0C0[];
-extern const u8 ui_system_debug_font_pal[], bg_gray_panels_pal_0[], bg_gray_panels[];
+extern const u8 ui_system_debug_font_pal[], bg_gray_panels_pal_0[];
 extern const u16 bg_gray_panels_map_0[], bg_gray_panels_map_1[];
-extern const u8 ui_cursor_arrows_pal[], ui_cursor_arrows[], ui_cursor_arrows_layout[];
+extern const u8 ui_cursor_arrows_pal[], ui_cursor_arrows_layout[];
 void ClearSprites(void *sprites);
 void FadeScreenToBlack(void);
 void BgResetOffsets(void);
@@ -54,22 +55,22 @@ void LoadCardTradeScreen(u16 traded) {
     REG_BG1CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(1);
     REG_BG2CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(2);
     REG_BG3CNT = BGCNT_PRIO(3) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(3);
-    LoadDataInWordChuncks(BG_PALETTE(2), ui_system_debug_font_pal, 32);
+    LOAD_PALETTES(BG_PALETTE(2), ui_system_debug_font_pal, 1);
     map = BG_COLOR(40);
     *map = 0;
-    LoadDataInWordChuncks(&PLTT, bg_gray_panels_pal_0, 32);
+    LOAD_PALETTES(&PLTT, bg_gray_panels_pal_0, 1);
     LoadDataInWordChuncks(BG_PALETTE(1), bg_gray_panels_pal_0 + (SaveData.player.dorm + 1) * 32, 32);
-    LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 2), bg_gray_panels, 168 * 32);
+    LOAD_TILES(BG_TILE_ADDRESS(1, 2), bg_gray_panels);
     map = (u16 *)BG_MAP(3);
     src = bg_gray_panels_map_0;
     COPY_PANELS();
-    LoadDataInWordChuncks(OBJ_PALETTE(1), ui_system_debug_font_pal, 32);
+    LOAD_PALETTES(OBJ_PALETTE(1), ui_system_debug_font_pal, 1);
     map = OBJ_COLOR(24);
     *map = 0;
     map -= 17;
     *map = 0x1CE7;
-    LoadDataInWordChuncks(OBJ_PALETTE(2), ui_cursor_arrows_pal, 32);
-    LoadTiles2D(OBJ_TILE_ADDRESS(0x20), ui_cursor_arrows, 16, 2);
+    LOAD_PALETTES(OBJ_PALETTE(2), ui_cursor_arrows_pal, 1);
+    LOAD_SHEET(OBJ_TILE_ADDRESS(0x20), ui_cursor_arrows);
     sprite = &CardTrade.cursor;
     ObjAnimeInit(sprite, ui_cursor_arrows_layout, OBJ_TILE_PALETTE(0x20, 2), 1);
     sprite->tiles_2d = 1;

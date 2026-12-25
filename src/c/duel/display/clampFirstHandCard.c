@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/duel.h"
 #include "structs/Duelist.h"
 #include "structs/DuelField.h"
 #include "structs/DuelFieldState.h"
@@ -8,7 +9,7 @@ void ClampFirstHandCard(s32 player) {
     s32 count = Duelist[player].hand_count;
 
     if (count > 10) {
-        if (DuelFieldState.first_hand_card[player] > count - 10)
-            DuelFieldState.first_hand_card[player] = count - 10;
+        if (DuelFieldState.first_hand_card[player] > count - HAND_CARDS_SHOWN)
+            DuelFieldState.first_hand_card[player] = count - HAND_CARDS_SHOWN;
     } else DuelFieldState.first_hand_card[player] = 0;
 }

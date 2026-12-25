@@ -12,13 +12,7 @@ u16 PlaceToCursor(u32 place);
 u8 ScrollViewToRow(u8 row);
 u32 ScrollFieldView(void);
 
-#define DRAW_CARD(frame, scale_rotation)                                                               \
-    AddRotatedOamEntry(POSITION(x - 4, y + 512), OBJ_32x32, FRAME_TILE(face_up == 1 ? 56 : 52, frame), \
-                       scale_rotation);
-
-#define SHOW_CARD(visible, frame, scale_rotation) \
-    if (visible) DRAW_CARD(frame, scale_rotation) \
-    DuelFieldState.flags |= FIELD_CARD_AT_BACK;
+#define DRAW_CARD(frame, scale_rotation) DRAW_TURNED_CARD(OBJ_32x32, 4, 56, 52, frame, scale_rotation)
 
 /* a place on the duel field, as FIELD_PLACE */
 static inline u16 Place(u8 player, u8 zone, u8 index) {
@@ -40,7 +34,7 @@ s32 ShowCardTravelLayout2(void) {
     s32 done = 0;
     u32 position;
     u16 x, y;
-    s32 rotation; /* 128 is a full turn */
+    s32 rotation;
 
     switch (DuelState.screen_substep) {
         case 0: {
@@ -73,8 +67,8 @@ s32 ShowCardTravelLayout2(void) {
             DuelFieldState.scratch_3 -= y;
             rotation = 0;
             if (from_defense) {
-                rotation = 32;
-                if (from_player) rotation = 96;
+                rotation = QUARTER_TURN;
+                if (from_player) rotation = HALF_TURN + QUARTER_TURN;
             }
             START_CARD_TRAVEL(zone, 3, 4, SHOW_CARD(HAS_CARD, frame, SCALE_ROTATION(256, rotation)),
                               SHOW_CARD(HAS_CARD, frame, SCALE_ROTATION(256, rotation)))
@@ -86,24 +80,11 @@ s32 ShowCardTravelLayout2(void) {
             break;
         }
         case 3:
-            if (ShowCardLeaveLayout2(ActionQueue.current.params[1] & 3)) {
+            if (ShowCardLeaveLayout2(CARD_LEAVE_ANIMATION())) {
                 u8 view;
                 s32 speed;
 
-                DuelFieldState.step = 0;
-                DuelFieldState.show_step = 0;
-                switch (ActionQueue.current.params[1] & 3) {
-                    case 1:
-                        DuelFieldState.frames = 0;
-                        return 1;
-                    case 2:
-                        if (DuelFieldState.scratch == CARD_FRAME_TOKEN) {
-                            DuelFieldState.frames = 0;
-                            return 1;
-                        }
-                        DuelState.screen_substep++;
-                        break;
-                }
+                END_CARD_LEAVE()
                 view = ScrollViewToRow(CURSOR_ROW(PlaceToCursor(Place(player, zone, index))));
                 speed = GetScrollSpeed();
                 if (FieldView.moving) {
@@ -116,10 +97,7 @@ s32 ShowCardTravelLayout2(void) {
             s32 speed, turns, dx, dy, scale;
             u16 frames;
 
-            if (DuelFieldState.scratch == CARD_FRAME_TOKEN && zone > ZONE_FIELD && zone <= ZONE_HAND) {
-                DuelFieldState.frames = 0;
-                return 1;
-            }
+            END_TOKEN_TRAVEL(zone)
             GET_POSITION(GetZonePositionLayout2(from_player, from_zone, from_index, FieldView.view));
             x = position;
             y = position >> 16;
@@ -132,15 +110,16 @@ s32 ShowCardTravelLayout2(void) {
             /* smaller half way */
             scale = frames * 170 / 6;
             scale = 256 - scale;
-            rotation = player ? 64 : 0;
+            rotation = player ? HALF_TURN : 0;
             if (from_defense != defense) {
-                if (from_defense) rotation += 32;
+                if (from_defense) rotation += QUARTER_TURN;
                 turns = 1;
             }
             x += dx;
             y += dy;
             DRAW_CARD(DuelFieldState.scratch,
-                      SCALE_ROTATION(scale, turns ? rotation + DuelFieldState.frames * 32 / 12 : rotation))
+                      SCALE_ROTATION(scale,
+                                     turns ? rotation + DuelFieldState.frames * QUARTER_TURN / 12 : rotation))
             DuelFieldState.flags |= FIELD_CARD_AT_BACK;
             if (FieldView.far && speed == 4) speed = 8;
             if (FieldView.left) {
@@ -161,8 +140,8 @@ s32 ShowCardTravelLayout2(void) {
             u8 view = ScrollViewToRow(CURSOR_ROW(PlaceToCursor(Place(player, zone, index))));
 
             if (view) FieldView.view = view;
-            rotation = player ? 64 : 0;
-            if (defense) rotation += 32;
+            rotation = player ? HALF_TURN : 0;
+            if (defense) rotation += QUARTER_TURN;
             position = GetZonePositionLayout2(player, zone, index, FieldView.view);
             x = position;
             y = position >> 16;

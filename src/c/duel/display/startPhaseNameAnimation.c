@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sheets.h"
 #include "structs/ObjAnime.h"
 #include "structs/TextState.h"
 #include "game/gfx.h"
@@ -13,7 +14,7 @@ void StartPhaseNameAnimation(u16 phase) {
     u32 english = !IS_JAPANESE_ROM();
     struct ObjAnime *text;
 
-    LoadDataInWordChuncks(OBJ_PALETTE(10), ui_duel_text_phases_pal_0, 128);
+    LOAD_PALETTES(OBJ_PALETTE(10), ui_duel_text_phases_pal_0, 4);
     LoadTiles2D(OBJ_TILE_ADDRESS(0x200), duel_text_phases_tiles[english], 16, english ? 13 : 15);
     text = &DuelFieldState.objects[1];
     ObjAnimeInit(text, duel_text_phases_layouts[english], 10 | (512 << 16), 1);

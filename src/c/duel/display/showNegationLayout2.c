@@ -6,13 +6,13 @@
 #include "structs/DuelState.h"
 #include "structs/FieldView.h"
 
-void LoadArrivingCardAnimation(u16 card);
+void LoadNegationSparkle(u16 card);
 u32 GetPlacePositionLayout2(u32 cursor);
 u32 PlaceToCursor(u32 place);
 u8 ScrollViewToRow(u32 row);
 
 /* first brings the place into view; 1 at the end */
-s32 ShowCardArriveLayout2(u16 card) {
+s32 ShowNegationLayout2(u16 card) {
     u32 player = DuelState.screen_from.player;
     u32 zone = DuelState.screen_from.zone;
     u32 index = DuelState.screen_from.index;
@@ -21,7 +21,7 @@ s32 ShowCardArriveLayout2(u16 card) {
         case 0: {
             u8 view;
 
-            LoadArrivingCardAnimation(card);
+            LoadNegationSparkle(card);
             view =
                 ScrollViewToRow((u16)PlaceToCursor(PLAYER_ZONE(player, PLACE_ZONE(zone)) | index << 8) >> 8);
             if (view) FieldView.view = view;

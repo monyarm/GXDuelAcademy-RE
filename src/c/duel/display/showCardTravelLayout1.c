@@ -7,13 +7,7 @@
 u32 GetZonePositionLayout1(s32 player, s32 zone, s32 index);
 u16 ShowCardLeaveLayout1(u8 screen);
 
-#define DRAW_CARD(frame, scale_rotation)                                                           \
-    AddRotatedOamEntry(POSITION(x, y + 512), OBJ_16x32, FRAME_TILE(face_up == 1 ? 58 : 56, frame), \
-                       scale_rotation);
-
-#define SHOW_CARD(visible, frame, scale_rotation) \
-    if (visible) DRAW_CARD(frame, scale_rotation) \
-    DuelFieldState.flags |= FIELD_CARD_AT_BACK;
+#define DRAW_CARD(frame, scale_rotation) DRAW_TURNED_CARD(OBJ_16x32, 0, 58, 56, frame, scale_rotation)
 
 /* 1 at the end */
 s32 ShowCardTravelLayout1(void) {
@@ -30,7 +24,7 @@ s32 ShowCardTravelLayout1(void) {
     s32 done = 0;
     u32 position;
     u16 x, y;
-    s32 rotation; /* 128 is a full turn */
+    s32 rotation;
 
     switch (DuelState.screen_substep) {
         case 0: {
@@ -48,8 +42,8 @@ s32 ShowCardTravelLayout1(void) {
             DuelFieldState.scratch_3 -= y;
             rotation = 0;
             if (from_defense) {
-                rotation = 32;
-                if (from_player) rotation = 96;
+                rotation = QUARTER_TURN;
+                if (from_player) rotation = HALF_TURN + QUARTER_TURN;
             }
             START_CARD_TRAVEL(zone, 1, 2, SHOW_CARD(HAS_CARD, frame, SCALE_ROTATION(256, rotation)),
                               SHOW_CARD(HAS_CARD || zone == ZONE_HAND, frame, SCALE_ROTATION(256, rotation)))
@@ -57,31 +51,15 @@ s32 ShowCardTravelLayout1(void) {
             break;
         }
         case 1:
-            if (ShowCardLeaveLayout1(ActionQueue.current.params[1] & 3)) {
-                DuelFieldState.step = 0;
-                DuelFieldState.show_step = 0;
-                switch (ActionQueue.current.params[1] & 3) {
-                    case 1:
-                        DuelFieldState.frames = 0;
-                        return 1;
-                    case 2:
-                        if (DuelFieldState.scratch == CARD_FRAME_TOKEN) {
-                            DuelFieldState.frames = 0;
-                            return 1;
-                        }
-                        DuelState.screen_substep++;
-                        break;
-                }
+            if (ShowCardLeaveLayout1(CARD_LEAVE_ANIMATION())) {
+                END_CARD_LEAVE()
             }
             break;
         case 2: {
             s32 dx, dy, scale, turns;
             u16 frames;
 
-            if (DuelFieldState.scratch == CARD_FRAME_TOKEN && zone > ZONE_FIELD && zone <= ZONE_HAND) {
-                DuelFieldState.frames = 0;
-                return 1;
-            }
+            END_TOKEN_TRAVEL(zone)
             position = GetZonePositionLayout1(from_player, from_zone, from_index);
             x = position;
             y = position >> 16;
@@ -90,9 +68,9 @@ s32 ShowCardTravelLayout1(void) {
             frames = DuelFieldState.frames;
             turns = 0;
             if (frames > 5) frames = 11 - frames;
-            rotation = player ? 64 : 0;
+            rotation = player ? HALF_TURN : 0;
             if (from_defense != defense) {
-                if (from_defense) rotation += 32;
+                if (from_defense) rotation += QUARTER_TURN;
                 turns = 1;
             }
             /* smaller half way */
@@ -101,7 +79,8 @@ s32 ShowCardTravelLayout1(void) {
             x += dx;
             y += dy;
             DRAW_CARD(DuelFieldState.scratch,
-                      SCALE_ROTATION(scale, turns ? rotation + DuelFieldState.frames * 32 / 12 : rotation))
+                      SCALE_ROTATION(scale,
+                                     turns ? rotation + DuelFieldState.frames * QUARTER_TURN / 12 : rotation))
             DuelFieldState.flags |= FIELD_CARD_AT_BACK;
             NEXT_TRAVEL_FRAME()
             break;
@@ -110,8 +89,8 @@ s32 ShowCardTravelLayout1(void) {
             GET_POSITION(GetZonePositionLayout1(player, zone, index));
             x = position;
             y = position >> 16;
-            rotation = player ? 64 : 0;
-            if (defense) rotation += 32;
+            rotation = player ? HALF_TURN : 0;
+            if (defense) rotation += QUARTER_TURN;
             DRAW_CARD(DuelFieldState.scratch, SCALE_ROTATION(256, rotation))
             DuelFieldState.flags |= FIELD_CARD_AT_BACK;
             DuelState.screen_substep++;

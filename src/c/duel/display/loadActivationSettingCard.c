@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sheets.h"
 #include "structs/ScreenWork.h"
 #include "game/activation_settings.h"
 #include "game/card.h"
@@ -10,7 +11,6 @@
 extern const u16 card_total_number;
 extern const u16 ui_card_info_frame_small_pal_normal[][16], card_thumb_palettes[][32],
     card_thumb_bitmaps[][512];
-extern const u8 ui_card_info_frame_small[];
 void FastClearMemory(void *dst, u32 size);
 u32 GetCardLimit(u16 card);
 void DrawNumberOnObj(u16 tile, u16 number, u16 digits);
@@ -75,7 +75,7 @@ void LoadActivationSettingCard(u16 in_duel) {
             break;
     }
     LoadDataInWordChuncks(OBJ_PALETTE(11), ui_card_info_frame_small_pal_normal[frame], 32);
-    LoadTiles2D(OBJ_TILE_ADDRESS(704), ui_card_info_frame_small, 8, 8);
+    LOAD_SHEET(OBJ_TILE_ADDRESS(704), ui_card_info_frame_small);
     LoadDataInWordChuncks(OBJ_PALETTE(12), card_thumb_palettes[SCREEN->card], 64);
     pixels = card_thumb_bitmaps[SCREEN->card];
     map = (u16 *)OBJ_TILE_ADDRESS(712);

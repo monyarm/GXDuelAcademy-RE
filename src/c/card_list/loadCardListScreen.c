@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sheets.h"
 #include "game/bg.h"
 #include "game/gfx.h"
 #include "game/screen.h"
@@ -8,7 +9,6 @@
 #include "structs/SysState.h"
 
 extern u8 UnkRam_0203B0C0[];
-extern const u8 bg_deck_edit[];
 extern const u16 bg_deck_edit_palettes[][48]; /* by dorm */
 void FadeScreenToBlack(void);
 void BgResetOffsets(void);
@@ -51,7 +51,7 @@ void LoadCardListScreen(void) {
     REG_BG2CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(1);
     REG_BG0CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(2);
     LoadListCornerTiles(11);
-    LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 0), bg_deck_edit, 0x2000);
+    LOAD_TILES(BG_TILE_ADDRESS(1, 0), bg_deck_edit);
     LoadDataInWordChuncks(BG_PALETTE(1), bg_deck_edit_palettes[CardListScreen.unk_1903_0], 96);
     LoadDeckEditBackground();
     DrawListTitles();

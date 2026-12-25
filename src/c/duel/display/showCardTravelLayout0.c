@@ -64,21 +64,8 @@ s32 ShowCardTravelLayout0(void) {
             break;
         }
         case 1:
-            if (ShowCardLeaveLayout0(ActionQueue.current.params[1] & 3)) {
-                DuelFieldState.step = 0;
-                DuelFieldState.show_step = 0;
-                switch (ActionQueue.current.params[1] & 3) {
-                    case 1:
-                        DuelFieldState.frames = 0;
-                        return 1;
-                    case 2:
-                        if (DuelFieldState.scratch == CARD_FRAME_TOKEN) {
-                            DuelFieldState.frames = 0;
-                            return 1;
-                        }
-                        DuelState.screen_substep++;
-                        break;
-                }
+            if (ShowCardLeaveLayout0(CARD_LEAVE_ANIMATION())) {
+                END_CARD_LEAVE()
                 DuelFieldState.frames = 0;
             }
             break;
@@ -86,10 +73,7 @@ s32 ShowCardTravelLayout0(void) {
             u16 angle, step;
             s32 height;
 
-            if (DuelFieldState.scratch == CARD_FRAME_TOKEN && zone > ZONE_FIELD && zone <= ZONE_HAND) {
-                DuelFieldState.frames = 0;
-                return 1;
-            }
+            END_TOKEN_TRAVEL(zone)
             if (SAVE_ANIMATION_SPEED) angle = 0; /* has no effect */
             position = GetZonePositionLayout0(from_player, from_zone, from_index);
             x = position;

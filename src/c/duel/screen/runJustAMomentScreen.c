@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sheets.h"
 #include "game/gfx.h"
 #include "game/objanime.h"
 #include "structs/DuelFieldState.h"
@@ -16,7 +17,7 @@ s32 RunJustAMomentScreen(void) {
         case 0: {
             struct ObjAnime *object;
 
-            LoadDataInWordChuncks(OBJ_PALETTE(10), ui_duel_text_just_a_moment_pal_0, 192);
+            LOAD_PALETTES(OBJ_PALETTE(10), ui_duel_text_just_a_moment_pal_0, 6);
             LoadTiles2D(OBJ_TILE_ADDRESS(0x200), duel_text_just_a_moment_tiles[language], 16,
                         language ? 16 : 14);
             object = &DuelFieldState.objects[1];

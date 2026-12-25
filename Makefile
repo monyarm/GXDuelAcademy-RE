@@ -177,9 +177,9 @@ define COMPILE_C
 	  | sed -e '/^\.gcc2_compiled\./d' $(call RODATA_FILTER,$<) -e 's/\.L\([0-9A-Za-z_]\+\)/.L_c_$(subst /,_,$*)_\1/g' \
 	    $(if $(findstring agbcc_arm,$(call AGBCC_FOR,$<)),-e '1i .arm') > $@
 endef
-$(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS) $(STAMP_DIR)/format_card_traits.stamp $(STAMP_DIR)/format_location_titles.stamp $(STAMP_DIR)/format_character_pda_icons.stamp
+$(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(SHEETS_H) $(STRING_HEADERS) $(STAMP_DIR)/format_card_traits.stamp $(STAMP_DIR)/format_location_titles.stamp $(STAMP_DIR)/format_character_pda_icons.stamp
 	$(call COMPILE_C,,$(@:.s=.d))
-$(GENERATED_ASM_DIR)/c/%.s: $(GENERATED_ASM_DIR)/c_src/%.c | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS)
+$(GENERATED_ASM_DIR)/c/%.s: $(GENERATED_ASM_DIR)/c_src/%.c | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(SHEETS_H) $(STRING_HEADERS)
 	$(call COMPILE_C,,$(@:.s=.d))
 
 $(GENERATED_ASM_DIR)/c_src/%.c: $(STAMP_DIR)/format_%.stamp
@@ -771,6 +771,12 @@ $(STAMP_DIR)/format_pda_mails.stamp: $(STAMP_DIR)/format_text_pool.stamp
 # tools/format_enums.py, from the registries gxda.events.enums() reads; each header is
 # rewritten only when it changes. card_ids.h (enum CardId) comes with the card tables.
 ENUM_HEADERS := $(addprefix $(GENERATED_ASM_DIR)/include/,rooms.h characters.h event_ids.h packs.h schedule.h flags.h counters.h duels.h audio_ids.h tokens.h) $(PACKS_INC)
+CARD_IDS_H := $(GENERATED_ASM_DIR)/include/card_ids.h
+# the tile sheets with their sizes (LOAD_SHEET, LOAD_TILES)
+SHEETS_H := $(GENERATED_ASM_DIR)/include/sheets.h
+$(SHEETS_H): tools/format_sheet_header.py $(DATA_DIR)/ui_gfx.jsonc $(DATA_DIR)/bg_screens.jsonc $(DATA_DIR)/regions.jsonc
+	python3 tools/format_sheet_header.py
+	@touch $@
 # extern declarations of the str_ text labels with each string's text, one header per source
 # (include/strings/<source>.h; tools/format_string_header.py)
 STRING_SOURCES := $(shell grep -rlE '^str_' $(ASM_DIR)/data 2>/dev/null)
@@ -815,10 +821,9 @@ $(STAMP_DIR)/format_duelist_names.stamp: tools/format_duelist_names.py tools/for
 $(DUELIST_NAMES_C): $(STAMP_DIR)/format_duelist_names.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 	@test -f $@ || { rm -f $<; $(MAKE) $<; }
-CARD_IDS_H := $(GENERATED_ASM_DIR)/include/card_ids.h
 # Pattern-rule prerequisites expand at parse time, before these header lists
 # are defined, so attach them explicitly here (fresh-clone C builds).
-$(C_S_FILES): | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS) $(TEXT_POOL_H)
+$(C_S_FILES): | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(SHEETS_H) $(STRING_HEADERS) $(TEXT_POOL_H)
 # the struct headers include them for their enum-typed fields
 $(STAMP_DIR)/struct_offsets.stamp: | $(ENUM_HEADERS) $(CARD_IDS_H)
 $(STAMP_DIR)/format_enums.stamp: tools/format_enums.py tools/gxda/events.py tools/gxda/duels.py tools/gxda/story_decks.py tools/gxda/tokens.py $(DATA_DIR)/tokens.json $(DATA_DIR)/duels.json $(STORY_DECKS_YDK) $(CHARACTERS_JSON) $(SHOP_PACKS) $(CARD_JSON) \

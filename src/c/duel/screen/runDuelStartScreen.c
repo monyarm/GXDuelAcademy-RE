@@ -1,11 +1,12 @@
 #include "global.h"
 #include "audio_ids.h"
+#include "sheets.h"
 #include "game/gfx.h"
 #include "game/objanime.h"
 #include "structs/DuelFieldState.h"
 #include "structs/DuelState.h"
 
-extern const u8 ui_duel_text_duel[], ui_duel_text_duel_pal_0[], ui_duel_text_duel_layout[];
+extern const u8 ui_duel_text_duel_pal_0[], ui_duel_text_duel_layout[];
 
 /* "Duel!": a flash and a band of light behind the text open and close */
 s32 RunDuelStartScreen(void) {
@@ -13,8 +14,8 @@ s32 RunDuelStartScreen(void) {
         case 0: {
             struct ObjAnime *object;
 
-            LoadDataInWordChuncks(OBJ_PALETTE(10), ui_duel_text_duel_pal_0, 96);
-            LoadTiles2D(OBJ_TILE_ADDRESS(0x200), ui_duel_text_duel, 16, 10);
+            LOAD_PALETTES(OBJ_PALETTE(10), ui_duel_text_duel_pal_0, 3);
+            LOAD_SHEET(OBJ_TILE_ADDRESS(0x200), ui_duel_text_duel);
             object = &DuelFieldState.objects[1];
             ObjAnimeInit(object, ui_duel_text_duel_layout, OBJ_TILE_PALETTE(0x200, 10), 1);
             object->tiles_2d = 1;

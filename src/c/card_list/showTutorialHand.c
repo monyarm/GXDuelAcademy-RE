@@ -1,8 +1,7 @@
 #include "global.h"
+#include "sheets.h"
 #include "structs/TextState.h"
 #include "structs/Tutorial.h"
-
-extern const u8 ui_hand_cursor[];
 
 void DrawTutorialHand(u32 position, u32 mode);
 
@@ -10,7 +9,7 @@ void DrawTutorialHand(u32 position, u32 mode);
 u32 ShowTutorialHand(u16 index, u16 frames) {
     switch (Tutorial.state) {
         case 0:
-            LoadTiles2D(OBJ_TILE_ADDRESS(0x15A), ui_hand_cursor, 4, 8);
+            LOAD_SHEET(OBJ_TILE_ADDRESS(0x15A), ui_hand_cursor);
             Tutorial.state++;
             Tutorial.frames = 0;
             break;

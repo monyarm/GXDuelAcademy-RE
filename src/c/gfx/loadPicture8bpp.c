@@ -18,13 +18,13 @@ u32 LoadPicture8bpp(u16 place, u16 color, u16 tile, const u8 *picture, u8 char_b
     for (i = 0; i < *cell_count; i++) {
         u16 at = *cells++;
         u16 entry = *cells++;
-        u16 x = at & 63;
+        u16 x = CELL_COLUMN(at);
         u8 *map;
         u16 y, cell;
 
-        at &= 0xFF00;
+        at = CELL_ROW(at);
         map = map_out;
-        y = at >> 3;
+        y = CELL_ROW_OFFSET(at);
         cell = x | y;
 
         /* a map 64 wide is two of 32 */
@@ -34,7 +34,7 @@ u32 LoadPicture8bpp(u16 place, u16 color, u16 tile, const u8 *picture, u8 char_b
             cell = y;
         }
         cell += place;
-        ((u16 *)map)[cell] = (entry & 0xFFF) + tile / 2;
+        ((u16 *)map)[cell] = CELL_TILE(entry) + tile / 2;
     }
     return *tile_count;
 }

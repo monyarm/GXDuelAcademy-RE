@@ -1,9 +1,10 @@
 #include "global.h"
+#include "sheets.h"
 #include "game/card.h"
 #include "game/gfx.h"
 #include "structs/CardStats.h"
 
-extern const u8 ui_duel_subtype_marks[], ui_duel_subtype_marks_pal_main[], ui_system_debug_font[];
+extern const u8 ui_duel_subtype_marks_pal_main[];
 void DrawTile4bppOn8bpp(u32 position, u16 palette, const void *tile, void *canvas);
 
 /* under the picture of a card: the mark of a Spell's or Trap's subtype, or a star for each level */
@@ -21,7 +22,7 @@ void DrawCardLevelOrSubtype(u16 card) {
             palette = ui_duel_subtype_marks_pal_main;
             tiles = ui_duel_subtype_marks;
             tiles += (level - 1) * 32;
-            LoadDataInWordChuncks(BG_PALETTE(6), palette, 32);
+            LOAD_PALETTES(BG_PALETTE(6), palette, 1);
             DrawTile4bppOn8bpp(SCREEN_POSITION(88, 21), 96, tiles, (void *)0x40E0002);
             break;
         }

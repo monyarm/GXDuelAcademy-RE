@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sheets.h"
 #include "game/gfx.h"
 #include "game/text.h"
 #include "structs/TextState.h"
@@ -31,7 +32,7 @@ u32 CreateDateSprites(u32 day, u32 tile, u32 palette, struct Sprite **sprites) {
         SHOW_SPRITE(sprites[i]);
     }
     sprites[0]->scale_x = shown;
-    LoadDataInWordChuncks(OBJ_PALETTE(palette), ui_system_debug_font_pal, 32);
+    LOAD_PALETTES(OBJ_PALETTE(palette), ui_system_debug_font_pal, 1);
     *(u16 *)&PLTT = 0;
     FadeScreenToBlack();
     return count;

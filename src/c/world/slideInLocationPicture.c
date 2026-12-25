@@ -6,6 +6,9 @@
 void CopyData(void *dst, const void *src, u32 size);
 extern const void *const *const location_thumb_palettes[];
 
+#define SLIDE_FRAMES 10
+#define END_X        136
+
 /* the one LoadLocationPicture loaded, from the right; 1 once it is there */
 s32 SlideInLocationPicture(void) {
     struct MapLocationPicture *picture = &MapLocationPicture;
@@ -13,7 +16,7 @@ s32 SlideInLocationPicture(void) {
 
     switch (picture->step) {
         case 0:
-            picture->x = 240;
+            picture->x = SCREEN_WIDTH;
             picture->sprites[0]->x = picture->x;
             picture->sprites[1]->x = picture->x + 64;
             picture->step++;
@@ -31,13 +34,13 @@ s32 SlideInLocationPicture(void) {
                 right += 0x400;
             }
             CopyData(OBJ_PALETTE(8), location_thumb_palettes[SaveData.period][picture->location], 128);
-            picture->frames_left = 10;
+            picture->frames_left = SLIDE_FRAMES;
             picture->step++;
             break;
         }
         case 2:
             picture->frames_left--;
-            picture->x = Div(picture->frames_left * 104, 10) + 136;
+            picture->x = Div(picture->frames_left * (SCREEN_WIDTH - END_X), SLIDE_FRAMES) + END_X;
             if (picture->frames_left == 0) picture->step++;
             break;
         case 3:

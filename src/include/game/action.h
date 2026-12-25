@@ -13,8 +13,8 @@ void SetDuelScreenState(u16 state, u32 param); /* enum DuelScreenState */
 
 /* the states whose parameters are not one word */
 void ShowCardMove(u32 card, struct CardPosition *from, struct CardPosition *to);
-void F_0800A3E0(struct CardPosition *position, u32 param);      /* DUEL_SCREEN_UNK_5 */
-void ShowTokenPutDown(u32 card, struct CardPosition *position); /* DUEL_SCREEN_PUT_TOKEN */
+void StartCardAnimation(struct CardPosition *position, u32 animation); /* DUEL_SCREEN_CARD_ANIMATION */
+void ShowTokenPutDown(u32 card, struct CardPosition *position);        /* DUEL_SCREEN_PUT_TOKEN */
 
 void SetCardFlag(u32 player, u32 zone, u32 flag);
 void ClearCardFlag(u32 player, u32 zone, u32 flag);

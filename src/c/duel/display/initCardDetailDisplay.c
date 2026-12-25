@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sheets.h"
 #include "structs/TextState.h"
 #include "game/bg.h"
 #include "game/gfx.h"
@@ -21,6 +22,6 @@ void InitCardDetailDisplay(void) {
     REG_BG2CNT = BGCNT_PRIO(3) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(4);
     REG_BG3CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(3);
     BgResetOffsets();
-    LoadDataInWordChuncks(&PLTT, ui_system_debug_font_pal, 32);
-    LoadDataInWordChuncks(&OBJ_PLTT, ui_system_debug_font_pal, 32);
+    LOAD_PALETTES(&PLTT, ui_system_debug_font_pal, 1);
+    LOAD_PALETTES(&OBJ_PLTT, ui_system_debug_font_pal, 1);
 }

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sheets.h"
 #include "structs/ObjAnime.h"
 #include "audio_ids.h"
 #include "game/bg.h"
@@ -16,7 +17,7 @@
 #include "structs/SysState.h"
 
 extern const s8 battle_shake[2][10];
-extern const u8 fx_shatter[], fx_shatter_part2[], fx_shatter_layout[];
+extern const u8 fx_shatter_layout[];
 s32 FadeIn(s32 speed);
 s32 FadeOut(s32 speed);
 s32 ReloadDuelField(void);
@@ -121,8 +122,8 @@ s32 RunBattlePicture(u16 value, u16 value2, u16 shown) {
                 REG_BG1VOFS = 0;
                 REG_BG0HOFS = 4;
                 REG_BG1HOFS = -4;
-                LoadTiles2D(OBJ_TILE_ADDRESS(0x200), fx_shatter, 16, 16);
-                LoadTiles2D(OBJ_TILE_ADDRESS(0x210), fx_shatter_part2, 16, 15);
+                LOAD_SHEET(OBJ_TILE_ADDRESS(0x200), fx_shatter);
+                LOAD_SHEET(OBJ_TILE_ADDRESS(0x210), fx_shatter_part2);
                 object = &DuelFieldState.objects[1];
                 ObjAnimeInit(object, fx_shatter_layout, OBJ_TILE_PALETTE(0x200, 3), 1);
                 other = &DuelFieldState.objects[0];

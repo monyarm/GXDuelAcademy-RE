@@ -12,10 +12,18 @@ u32 SwapInPicture8bpp(u16 place, u32 color, u16 tile, const u8 *picture, u8 char
 /* one taller than the screen: the rows from the 19th on go on the map at 0xF000 */
 u32 SwapInTallPicture8bpp(u16 place, u32 color, u16 tile, const u8 *picture, u8 char_block, u8 screen_block);
 
+/* a cell's place holds the column in the low byte and the row in the high one; its map entry a tile and flips */
+#define CELL_COLUMN(at)      ((at) & 63)
+#define CELL_ROW(at)         ((at) & 0xFF00)
+#define CELL_ROW_OFFSET(row) ((row) >> 3) /* 32 map entries each */
+#define CELL_TILE(entry)     ((entry) & 0xFFF)
+/* the count of CpuSet and CpuFastSet */
+#define CPU_SET_COUNT(count) ((count) & 0x1FFFFF)
+
 /* the bodies share their locals */
 #define PICTURE_8BPP_LOCALS(tile_type, out_type)                                   \
-    u8 *tile_block = (u8 *)&VRAM + (char_block & 3) * 0x4000;                      \
-    u8 *map_out = (u8 *)&VRAM + (screen_block & 31) * 0x800;                       \
+    u8 *tile_block = BG_TILE_ADDRESS(char_block & 3, 0);                           \
+    u8 *map_out = BG_MAP(screen_block & 31);                                       \
     const u16 *scene = (const u16 *)picture;                                       \
     const u16 *tile_count = (const u16 *)((const u8 *)scene + (8 + scene[0] * 2)); \
     tile_type *tiles = (tile_type *)((const u8 *)scene + (16 + scene[0] * 2));     \
@@ -24,16 +32,16 @@ u32 SwapInTallPicture8bpp(u16 place, u32 color, u16 tile, const u8 *picture, u8 
     const u16 *cells = cell_count + 4
 
 /* the first `count` cells on a map in RAM */
-#define DRAW_PICTURE_CELLS(count)                   \
-    for (i = 0; i < count; i++) {                   \
-        u16 at = *cells++;                          \
-        u16 entry = *cells++;                       \
-        u16 cell = at & 63;                         \
-                                                    \
-        at &= 0xFF00;                               \
-        cell |= at >> 3;                            \
-        cell += place;                              \
-        *(map + cell) = (entry & 0xFFF) + tile / 2; \
+#define DRAW_PICTURE_CELLS(count)                    \
+    for (i = 0; i < count; i++) {                    \
+        u16 at = *cells++;                           \
+        u16 entry = *cells++;                        \
+        u16 cell = CELL_COLUMN(at);                  \
+                                                     \
+        at = CELL_ROW(at);                           \
+        cell |= CELL_ROW_OFFSET(at);                 \
+        cell += place;                               \
+        *(map + cell) = CELL_TILE(entry) + tile / 2; \
     }
 
 #endif

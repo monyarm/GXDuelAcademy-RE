@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sheets.h"
 #include "game/card.h"
 #include "game/card_icons.h"
 #include "game/duel.h"
@@ -9,7 +10,7 @@
 #include "structs/TextState.h"
 
 extern const u8 dragon_icon[], icon_palettes[], icon_deck_marks_effect[], icon_deck_marks_effect_pal[];
-extern const u8 ui_deck_stat_glyphs[], ui_deck_stat_glyphs_pal[], ui_card_info_frame_small[];
+extern const u8 ui_deck_stat_glyphs_pal[];
 extern const u16 ui_card_info_frame_small_pal_normal[][16], card_thumb_palettes[][32],
     card_thumb_bitmaps[][512];
 u16 HasVariableAtkDef(u32 card);
@@ -36,7 +37,7 @@ void ShowTradeCard(u16 card) {
     const u16 *pixels;
     u8 frame;
 
-    LoadDataInWordChuncks(BG_PALETTE(3), ui_deck_stat_glyphs_pal, 32);
+    LOAD_PALETTES(BG_PALETTE(3), ui_deck_stat_glyphs_pal, 1);
     LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 0xAA), ui_deck_stat_glyphs, 14 * 32);
     WriteNumberToBgMap(MAP(0x1D2), card, 4, 1);
     if (CARD_STATS_RACE(card_stats[card]) <= 20) {
@@ -136,7 +137,7 @@ void ShowTradeCard(u16 card) {
         }
         if (CARD_STATS_SUBTYPE(card_stats[card])) {
             LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 0xBC), SPELL_TRAP_ICON(card_stats[card]), 128);
-            LoadDataInWordChuncks(BG_PALETTE(5), icon_spell_trap_pal, 32);
+            LOAD_PALETTES(BG_PALETTE(5), icon_spell_trap_pal, 1);
         }
         map = MAP(0x298);
         tile = 188;
@@ -195,5 +196,5 @@ void ShowTradeCard(u16 card) {
             break;
     }
     LoadDataInWordChuncks(OBJ_PALETTE(3), ui_card_info_frame_small_pal_normal[frame], 32);
-    LoadTiles2D(OBJ_TILE_ADDRESS(0xE0), ui_card_info_frame_small, 8, 8);
+    LOAD_SHEET(OBJ_TILE_ADDRESS(0xE0), ui_card_info_frame_small);
 }

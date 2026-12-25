@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sheets.h"
 #include "game/card.h"
 #include "game/card_text.h"
 #include "game/duel.h"
@@ -48,6 +49,6 @@ void LoadCardTextWindow(u8 location) {
     rows = DuelFieldState.text_lines / 8;
     if (DuelFieldState.text_lines % 8) rows++;
     BlitTilesToVram(CARD_TEXT_ROW(1), 0, rows > 13 ? 13 : rows);
-    LoadDataInWordChuncks(OBJ_PALETTE(7), ui_system_debug_font_pal, 32);
+    LOAD_PALETTES(OBJ_PALETTE(7), ui_system_debug_font_pal, 1);
     DuelFieldState.text_lines = rows + 1;
 }

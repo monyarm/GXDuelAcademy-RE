@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sheets.h"
 #include "game/card.h"
 #include "game/duel.h"
 #include "game/gfx.h"
@@ -30,7 +31,7 @@ void LoadSmallBattleCard(u32 player, u8 location) {
 
     if (IS_TOKEN_SLOT(slot)) {
         LOAD_PICTURE(token_thumb_palettes, token_thumbs);
-        LoadDataInWordChuncks(OBJ_PALETTE((player & 1) + 10), ui_card_info_frame_small_pal_token, 32);
+        LOAD_PALETTES(OBJ_PALETTE((player & 1) + 10), ui_card_info_frame_small_pal_token, 1);
     } else {
         LOAD_PICTURE(card_thumb_palettes, card_thumb_bitmaps);
         switch ((s32)CARD_KIND(card_stats[card])) {

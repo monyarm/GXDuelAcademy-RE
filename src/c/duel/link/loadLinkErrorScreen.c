@@ -1,5 +1,6 @@
 #include "global.h"
 #include "strings/system_string.h"
+#include "sheets.h"
 #include "structs/DuelFieldState.h"
 #include "structs/SysState.h"
 #include "structs/TextState.h"
@@ -11,7 +12,6 @@
 #include "structs/SpecialWin.h"
 extern const u16 ui_system_debug_font_pal[];
 extern const u16 bg_menu_d_pal_0[];
-extern const u8 bg_menu_d[];
 extern const u16 bg_menu_d_map_0[];
 void FadeScreenToBlack(void);
 void CopyScreenMap(void *cells, const void *map, u32 size, u32 bank, u32 first_tile);
@@ -31,9 +31,9 @@ s32 LoadLinkErrorScreen(void) {
     SysState.unk_174 = 1;
     REG_BG0CNT = BGCNT_PRIO(0) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(0);
     REG_BG1CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(1);
-    LoadDataInWordChuncks(&PLTT, ui_system_debug_font_pal, 32);
-    LoadDataInWordChuncks(BG_PALETTE(10), bg_menu_d_pal_0, 32);
-    LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 1), bg_menu_d, 0x920);
+    LOAD_PALETTES(&PLTT, ui_system_debug_font_pal, 1);
+    LOAD_PALETTES(BG_PALETTE(10), bg_menu_d_pal_0, 1);
+    LOAD_TILES(BG_TILE_ADDRESS(1, 1), bg_menu_d);
     CopyScreenMap(BG_MAP(1), bg_menu_d_map_0, 0x141E, 0, 0);
     REG_DISPCNT |= DISPCNT_BG0 | DISPCNT_BG1;
     tile = 74;

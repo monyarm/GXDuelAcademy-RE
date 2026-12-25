@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sheets.h"
 #include "structs/TextState.h"
 #include "game/gfx.h"
 #include "game/text.h"
@@ -20,7 +21,7 @@ void F_080955A8(s32 a0) {
         type++;
         text = names[type];
     }
-    LoadDataInWordChuncks(OBJ_PALETTE(12), ui_duel_cursor_pal, 32);
+    LOAD_PALETTES(OBJ_PALETTE(12), ui_duel_cursor_pal, 1);
     if (PromptState.unk_812 == PromptState.unk_814 + 1) color = 3;
     InitTextCanvas(26, 2);
     TextState.ascii = USES_ASCII_FONT();

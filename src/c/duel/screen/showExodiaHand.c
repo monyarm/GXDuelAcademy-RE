@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sheets.h"
 #include "game/gfx.h"
 #include "game/picture_8bpp.h"
 #include "structs/SpecialWin.h"
@@ -15,13 +16,13 @@ u16 ShowExodiaHand(void) {
             u16 *to = BG_MAP_CELL(29, 29, 0);
             s32 row, column;
 
-            for (row = 0; row < 20; row++) {
+            for (row = 0; row < SCREEN_HEIGHT / 8; row++) {
                 u16 *next_from = from + 32;
                 u16 *next_to = to + 32;
                 u16 *cell = from;
                 u16 *mirrored = to;
 
-                for (column = 0; column < 30; column++) *mirrored-- = *cell++ ^ SCREEN_HFLIP;
+                for (column = 0; column < SCREEN_WIDTH / 8; column++) *mirrored-- = *cell++ ^ SCREEN_HFLIP;
                 from = next_from;
                 to = next_to;
             }
@@ -30,7 +31,7 @@ u16 ShowExodiaHand(void) {
             return 0;
         }
         case 1:
-            LoadDataInWordChuncks(&OBJ_PLTT, fx_exodia_sprites_pal, 448);
+            LOAD_PALETTES(&OBJ_PLTT, fx_exodia_sprites_pal, 14);
             LoadDataInWordChuncks(&OBJ_VRAM, fx_exodia_sprites, 0x8000);
             SpecialWinScreen.substep++;
             return 0;
@@ -46,8 +47,8 @@ u16 ShowExodiaHand(void) {
             u16 *right = BG_MAP_CELL(28, 29, 0);
             s32 row, column;
 
-            for (row = 0; row < 20; row++) {
-                for (column = 0; column < 15; column++) {
+            for (row = 0; row < SCREEN_HEIGHT / 8; row++) {
+                for (column = 0; column < SCREEN_WIDTH / 8 / 2; column++) {
                     u16 cell = right[-column];
 
                     right[-column] = left[column] ^ SCREEN_HFLIP;

@@ -1,10 +1,10 @@
 #include "global.h"
+#include "sheets.h"
 #include "game/gfx.h"
 #include "structs/PdaScreen.h"
 #include "structs/SaveData.h"
 
 extern const u16 card_total_number;
-extern const u8 ui_pda_record_digits[];
 extern const u16 ui_pda_record_digits_pal[];
 
 s32 GetCardCollectionCount(u32 character);
@@ -20,8 +20,8 @@ s32 OpenPdaDuelRecord(void) {
     PdaScreen.losses = GetDuelStatByType(0, DUEL_STAT_LOSSES);
     PdaScreen.draws = GetDuelStatByType(0, DUEL_STAT_DRAWS);
     FastClearMemory(&OAM, sizeof(OAM));
-    LoadTiles2D(OBJ_TILE_ADDRESS(0x30E), ui_pda_record_digits, 11, 2);
-    LoadDataInWordChuncks(OBJ_PALETTE(8), ui_pda_record_digits_pal, 32);
+    LOAD_SHEET(OBJ_TILE_ADDRESS(0x30E), ui_pda_record_digits);
+    LOAD_PALETTES(OBJ_PALETTE(8), ui_pda_record_digits_pal, 1);
     DrawPdaDuelRecordLabels();
     DrawPdaDuelRecord();
     return 1;

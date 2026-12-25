@@ -42,7 +42,8 @@ void DrawHandLayout0(u8 player) {
             x -= step;
         }
     }
-    if (Duelist[player].hand_count > 10u && cursor_zone == ZONE_HAND && cursor_player == player) {
+    if (Duelist[player].hand_count > (u32)HAND_CARDS_SHOWN && cursor_zone == ZONE_HAND &&
+        cursor_player == player) {
         DRAW_HAND_ARROWS(x, player ? 76 : 56, player ? 156 : 172, player ? 4 : 128)
     }
 }

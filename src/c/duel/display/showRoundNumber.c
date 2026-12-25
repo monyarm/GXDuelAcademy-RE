@@ -1,11 +1,12 @@
 #include "global.h"
+#include "sheets.h"
 #include "game/gfx.h"
 #include "game/objanime.h"
 #include "structs/DuelFieldState.h"
 #include "structs/DuelState.h"
 #include "structs/ObjAnime.h"
 
-extern const u8 ui_duel_text_round[], ui_duel_text_round_layout[];
+extern const u8 ui_duel_text_round_layout[];
 extern const u16 ui_duel_text_round_pal_0[];
 u16 ObjAnimeUpdate(struct ObjAnime *obj);
 
@@ -17,8 +18,8 @@ u32 ShowRoundNumber(u32 round) {
             case 0: {
                 struct ObjAnime *object;
 
-                LoadDataInWordChuncks(OBJ_PALETTE(10), ui_duel_text_round_pal_0, 192);
-                LoadTiles2D(OBJ_TILE_ADDRESS(0x200), ui_duel_text_round, 16, 12);
+                LOAD_PALETTES(OBJ_PALETTE(10), ui_duel_text_round_pal_0, 6);
+                LOAD_SHEET(OBJ_TILE_ADDRESS(0x200), ui_duel_text_round);
                 object = &DuelFieldState.objects[1];
                 ObjAnimeInit(object, ui_duel_text_round_layout, OBJ_TILE_PALETTE(0x200, 10), 1);
                 object->tiles_2d = 1;

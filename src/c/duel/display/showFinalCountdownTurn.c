@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sheets.h"
 #include "structs/SpriteLayout.h"
 #include "audio_ids.h"
 #include "game/gfx.h"
@@ -6,7 +7,6 @@
 #include "structs/SpecialWin.h"
 
 extern const u8 fx_fire_pal[];
-extern const u8 fx_fire[];
 extern const struct SpriteLayout fx_fire_layout[];
 void PlayMusic(u32 song);
 u32 GetFlamePosition(u32 index);
@@ -21,8 +21,8 @@ u16 ShowFinalCountdownTurn(u16 turn) {
 
     switch (SpecialWinScreen.step) {
         case 0:
-            LoadDataInWordChuncks(OBJ_PALETTE(10), fx_fire_pal, 32);
-            LoadTiles2D(OBJ_TILE_ADDRESS(0x200), fx_fire, 16, 4);
+            LOAD_PALETTES(OBJ_PALETTE(10), fx_fire_pal, 1);
+            LOAD_SHEET(OBJ_TILE_ADDRESS(0x200), fx_fire);
             for (i = 0; i < 2; i++) {
                 ObjAnimeInit(GetWinEffect(i), fx_fire_layout, OBJ_TILE_PALETTE(0x200, 10), 1);
                 GetWinEffect(i)->tiles_2d = 1;

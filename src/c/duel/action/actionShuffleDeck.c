@@ -22,7 +22,7 @@ void ActionShuffleDeck(void) {
                 ActionQueue.unk_90F_5 = 0;
                 ActionQueue.step++;
                 ShuffleZone(player, ZONE_DECK);
-                F_0800A3E0(NULL, player + 4);
+                StartCardAnimation(NULL, CARD_ANIMATION_SHUFFLE + player);
             }
             break;
         case 1:

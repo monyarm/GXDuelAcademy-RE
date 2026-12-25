@@ -1,22 +1,10 @@
 #include "global.h"
-#include "structs/ObjAnime.h"
+#include "game/card_animation.h"
 #include "game/card_turn.h"
-#include "structs/SpriteLayout.h"
-#include "game/duel.h"
-#include "game/gfx.h"
-#include "game/save.h"
-#include "structs/DuelFieldState.h"
-#include "structs/DuelState.h"
 #include "structs/FieldPosition.h"
-#include "structs/SaveData.h"
 
 u32 GetCardAtPlace(u16 place);
 s32 GetCardFrame(s32 location);
-
-#define OBJECT (&DuelFieldState.objects[1])
-
-extern const void *const sprites_field_cards_a_tiles_table[];
-extern const struct SpriteLayout *const sprites_field_cards_a_layouts_table[];
 
 /* 1 at the end */
 s32 ShowCardTurnLayout1(void) {
@@ -46,25 +34,23 @@ s32 ShowCardTurnLayout1(void) {
                 default:
                     return 1;
             }
-            LoadTiles2D(OBJ_TILE_ADDRESS(0x200), sprites_field_cards_a_tiles_table[1], 16, 10);
-            ObjAnimeInit(
-                OBJECT, sprites_field_cards_a_layouts_table[1],
-                0x2000000 |
-                    (GetCardFrame(location) == CARD_FRAME_TOKEN ? 0 : ((u16)GetCardFrame(location) & 15) + 1),
-                1);
-            OBJECT->tiles_2d = 1;
-            OBJECT->fixed_wait = 1;
-            OBJECT->speed = 4 - SAVE_ANIMATION_SPEED;
-            START_CARD_TURN(OBJECT, from, to);
-            ObjAnimeDrawFlipped(OBJECT, POSITION(DuelFieldState.scratch, DuelFieldState.scratch_2), flips, 0);
+            LOAD_CARD_OBJECT(a, 1, 10,
+                             OBJ_TILE_PALETTE(CARD_TILES, GetCardFrame(location) == CARD_FRAME_TOKEN
+                                                              ? 0
+                                                              : ((u16)GetCardFrame(location) & 15) + 1));
+            SET_CARD_OBJECT_SPEED();
+            START_CARD_TURN(CARD_OBJECT, from, to);
+            ObjAnimeDrawFlipped(CARD_OBJECT, POSITION(DuelFieldState.scratch, DuelFieldState.scratch_2),
+                                flips, 0);
             DuelFieldState.frames = 0;
             PLAY_CARD_TURN_SOUND(from_face_up, to_face_up);
             DuelState.screen_substep++;
             break;
         }
         case 1:
-            ObjAnimeDrawFlipped(OBJECT, POSITION(DuelFieldState.scratch, DuelFieldState.scratch_2), flips, 0);
-            if (!(u16)ObjAnimeUpdate(OBJECT)) {
+            ObjAnimeDrawFlipped(CARD_OBJECT, POSITION(DuelFieldState.scratch, DuelFieldState.scratch_2),
+                                flips, 0);
+            if (!(u16)ObjAnimeUpdate(CARD_OBJECT)) {
                 DuelFieldState.frames = 0;
                 DuelState.screen_substep++;
             }

@@ -1,6 +1,8 @@
 #include "global.h"
+#include "sheets.h"
 #include "game/bg.h"
 #include "game/gfx.h"
+#include "game/duel_tiles.h"
 #include "structs/DuelFieldState.h"
 #include "structs/DuelState.h"
 #include "structs/Duelist.h"
@@ -8,8 +10,7 @@
 #include "structs/SpecialWin.h"
 #include "structs/SysState.h"
 
-extern const u8 ui_duel_number_glyphs_pal_token[], ui_duel_number_glyphs[], ui_duel_small_digits[],
-    ui_duel_counters[], ui_duel_counter_boxes[];
+extern const u8 ui_duel_number_glyphs_pal_token[];
 extern const u8 *const duel_field_palettes[], *const room_frame_tiles_table[],
                                                   *const room_frame_palette_table[];
 extern const u16 bg_duel_hud_map_0[], bg_duel_hud_map_1[];
@@ -39,23 +40,23 @@ s32 LoadDuelField(void) {
     REG_BG1CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(1);
     REG_BG2CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(2);
     REG_BG3CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(3);
-    LoadDataInWordChuncks(&PLTT, ui_duel_number_glyphs_pal_token, 7 * 32);
-    LoadDataInWordChuncks(&OBJ_PLTT, ui_duel_number_glyphs_pal_token, 7 * 32);
+    LOAD_PALETTES(&PLTT, ui_duel_number_glyphs_pal_token, 7);
+    LOAD_PALETTES(&OBJ_PLTT, ui_duel_number_glyphs_pal_token, 7);
     LoadDataInWordChuncks(BG_PALETTE(8), duel_field_palettes[DuelFieldState.mat], 32);
     FastClearMemory(BG_TILE_ADDRESS(3, 0), 64);
-    LoadDataInWordChuncks(BG_TILE_ADDRESS(3, 2), ui_duel_number_glyphs, 0x7C0);
+    LOAD_TILES(BG_TILE_ADDRESS(3, 2), ui_duel_number_glyphs);
     frame = GetRoomFrameTiles();
     LoadDataInWordChuncks(BG_TILE_ADDRESS(3, 0x40), room_frame_tiles_table[frame], 0x1000);
     LoadDataInWordChuncks(BG_PALETTE(9), room_frame_palette_table[frame], 32);
     DRAW_SCREEN_MAP((u16 *)&VRAM, bg_duel_hud_map_0, 20, +1)
     DRAW_SCREEN_MAP((u16 *)BG_MAP(3), bg_duel_hud_map_1, 20, )
-    LoadTiles2D(OBJ_TILE_ADDRESS(0x12), ui_duel_small_digits, 10, 1);
-    LoadTiles2D(OBJ_TILE_ADDRESS(0x1C), ui_duel_counters, 4, 10);
-    LoadTiles2D(OBJ_TILE_ADDRESS(0x10C), ui_duel_counters + 40 * 32, 4, 2);
-    LoadTiles2D(OBJ_TILE_ADDRESS(0x110), ui_duel_counters + 48 * 32, 4, 2);
-    LoadTiles2D(OBJ_TILE_ADDRESS(0x114), ui_duel_counters + 56 * 32, 4, 2);
+    LOAD_SHEET(OBJ_TILE_ADDRESS(DUEL_TILE_SMALL_DIGITS), ui_duel_small_digits);
+    LOAD_SHEET(OBJ_TILE_ADDRESS(DUEL_TILE_COUNTERS), ui_duel_counters);
+    LOAD_SHEET_ROWS(OBJ_TILE_ADDRESS(0x10C), ui_duel_counters, 10, 2);
+    LOAD_SHEET_ROWS(OBJ_TILE_ADDRESS(0x110), ui_duel_counters, 12, 2);
+    LOAD_SHEET_ROWS(OBJ_TILE_ADDRESS(0x114), ui_duel_counters, 14, 2);
     CopyTilesToObjColumns(OBJ_TILE_ADDRESS(0x32), ui_duel_counters + 64 * 32, 1, 2, 4);
-    LoadTiles2D(OBJ_TILE_ADDRESS(0xB8), ui_duel_counter_boxes, 4, 4);
+    LOAD_SHEET(OBJ_TILE_ADDRESS(DUEL_TILE_COUNTER_BOXES), ui_duel_counter_boxes);
     LoadTiles2D(OBJ_TILE_ADDRESS(0x13B), ui_duel_counter_boxes + 16 * 32, 1, 1);
     LoadDataInWordChuncks(OBJ_TILE_ADDRESS(0x138), ui_duel_counters + 65 * 32, 32);
     LoadDataInWordChuncks(OBJ_TILE_ADDRESS(0x139), ui_duel_counters + 69 * 32, 32);

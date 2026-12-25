@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sheets.h"
 #include "structs/ObjAnime.h"
 #include "audio_ids.h"
 #include "game/bg.h"
@@ -13,8 +14,8 @@
 #include "structs/SysState.h"
 #include "structs/TextState.h"
 
-extern const u8 bg_puzzle[], bg_puzzle_pal_0[], ui_system_debug_font_pal[], ui_puzzle_selector_arrows[],
-    ui_puzzle_selector_arrows_pal[], ui_puzzle_selector_arrows_layout[];
+extern const u8 bg_puzzle_pal_0[], ui_system_debug_font_pal[], ui_puzzle_selector_arrows_pal[],
+    ui_puzzle_selector_arrows_layout[];
 extern const u16 bg_puzzle_map_0[], bg_puzzle_map_1[];
 void BgResetOffsets(void);
 void FadeScreenToBlack(void);
@@ -45,12 +46,12 @@ s32 LoadStudentRanking(void) {
     REG_BG1CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(22) | BGCNT_REG_64x64;
     REG_BG2CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(26) | BGCNT_REG_64x64;
     REG_BG3CNT = BGCNT_PRIO(3) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(30);
-    LoadDataInWordChuncks(BG_TILE_ADDRESS(0, 1), bg_puzzle, 48 * 32);
-    LoadDataInWordChuncks(&PLTT, ui_system_debug_font_pal, 32);
-    LoadDataInWordChuncks(BG_PALETTE(1), bg_puzzle_pal_0, 32);
-    LoadTiles2D(OBJ_TILE_ADDRESS(1), ui_puzzle_selector_arrows, 16, 2);
-    LoadDataInWordChuncks(&OBJ_PLTT, ui_system_debug_font_pal, 32);
-    LoadDataInWordChuncks(OBJ_PALETTE(1), ui_puzzle_selector_arrows_pal, 32);
+    LOAD_TILES(BG_TILE_ADDRESS(0, 1), bg_puzzle);
+    LOAD_PALETTES(&PLTT, ui_system_debug_font_pal, 1);
+    LOAD_PALETTES(BG_PALETTE(1), bg_puzzle_pal_0, 1);
+    LOAD_SHEET(OBJ_TILE_ADDRESS(1), ui_puzzle_selector_arrows);
+    LOAD_PALETTES(&OBJ_PLTT, ui_system_debug_font_pal, 1);
+    LOAD_PALETTES(OBJ_PALETTE(1), ui_puzzle_selector_arrows_pal, 1);
     CopyScreenMap(BG_MAP(31), bg_puzzle_map_0, 0x141E, 1, 0);
     CopyScreenMap(BG_MAP(30), bg_puzzle_map_1, 0x141E, 1, 0);
     {

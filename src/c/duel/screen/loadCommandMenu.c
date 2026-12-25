@@ -1,5 +1,7 @@
 #include "global.h"
+#include "sheets.h"
 #include "game/gfx.h"
+#include "game/duel_tiles.h"
 #include "game/text.h"
 #include "structs/CommandMenu.h"
 #include "structs/DuelFieldState.h"
@@ -7,7 +9,6 @@
 #include "structs/TextState.h"
 #include "strings/system_string.h"
 
-extern const u8 ui_duel_slash[], ui_duel_command_icons[];
 void CopyTextToObj(void *dst, u16 background);
 
 /* the texts and icons of the commands in the mask */
@@ -89,7 +90,7 @@ void LoadCommandMenu(u16 commands) {
             CommandMenu.count++;
         }
     }
-    LoadTiles2D(OBJ_TILE_ADDRESS(1), ui_duel_slash, 4, 2);
+    LOAD_SHEET(OBJ_TILE_ADDRESS(1), ui_duel_slash);
     LoadTiles2D(OBJ_TILE_ADDRESS(2), ui_duel_slash - 0x100, 4, 2);
-    LoadTiles2D(OBJ_TILE_ADDRESS(0x1C0), ui_duel_command_icons, 26, 2);
+    LOAD_SHEET(OBJ_TILE_ADDRESS(DUEL_TILE_COMMAND_ICONS), ui_duel_command_icons);
 }

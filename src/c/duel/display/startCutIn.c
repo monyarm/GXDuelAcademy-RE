@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sheets.h"
 #include "game/cutin.h"
 #include "game/gfx.h"
 #include "game/objanime.h"
@@ -8,7 +9,7 @@
 extern const u8 *const cutin_palettes_table[];
 extern const u8 *const *const cutin_tiles_table[];
 extern const u8 *const *const cutin_layouts_table[];
-extern const u8 fx_cutin_backdrop[], fx_cutin_backdrop_pal_blue[];
+extern const u8 fx_cutin_backdrop_pal_blue[];
 void CopyTilesToPaletteBank(void *dst, const void *tiles, u16 width, u16 height, u16 bank);
 void AnnounceMoveHBlank(void);
 s32 Random(void);
@@ -54,7 +55,7 @@ s32 StartCutIn(u8 character, u8 picture, const char *text) {
                 ObjAnimeSetAnim(GetFieldObject(1), 3, 1);
             }
             LoadDataInWordChuncks(BG_PALETTE(10), fx_cutin_backdrop_pal_blue + Random() % 5 * 32, 32);
-            LoadDataInWordChuncks(BG_TILE_ADDRESS(3, 0xC0), fx_cutin_backdrop, 0x800);
+            LOAD_TILES(BG_TILE_ADDRESS(3, 0xC0), fx_cutin_backdrop);
             break;
         default:
             REG_IME = 0;

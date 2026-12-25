@@ -122,11 +122,11 @@ listening. "?" marks a guess.
 | 3 | `error` | an invalid choice |
 | 4 | `card_flip` | ? a card turns in its zone |
 | 5 | `card_slide` | ? a card moves to another zone |
-| 6 | `sfx_06` | an animation of a card on the field |
-| 7 | `sfx_07` | the same, and showing a card |
-| 8 | `sfx_08` | an attack destroys a card |
+| 6 | `card_vanish` | a card disappears in a light |
+| 7 | `card_break` | a card breaks to pieces, and showing a card |
+| 8 | `card_clash` | two monsters battle |
 | 9 | `impact` | ? the same; "Timber!!!", "Crack!" |
-| 10 | `sfx_10` | the opening hand |
+| 10 | `turn_pass` | the hand that passes the turn |
 | 11 | `chain` | the Chain banner |
 | 12 | `effect_trigger` | ? the screen of an effect that triggers |
 | 13 | `card_activate` | ? the screen of an activated card |

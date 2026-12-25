@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sheets.h"
 #include "structs/DeckScreenRecord.h"
 #include "structs/SysState.h"
 #include "structs/TextState.h"
@@ -6,7 +7,6 @@
 #include "game/gfx.h"
 #include "game/text.h"
 
-extern const u8 ui_deck_stat_glyphs[];
 extern const u16 ui_deck_stat_glyphs_pal[];
 void FadeScreenToBlack(void);
 void LoadDebugFont(void);
@@ -39,7 +39,7 @@ s32 LoadDebugDeckMenu(void) {
         DrawStringOnMap(2, x2 | (u8)(i * 16 + 3) << 8, 7, deck_screen_records[i].name);
     }
     LoadDataInWordChuncks(OBJ_TILE_ADDRESS(0x2CC), ui_deck_stat_glyphs, 320);
-    LoadDataInWordChuncks(OBJ_PALETTE(3), ui_deck_stat_glyphs_pal, 32);
+    LOAD_PALETTES(OBJ_PALETTE(3), ui_deck_stat_glyphs_pal, 1);
     REG_DISPCNT = DISPCNT_BG0 | DISPCNT_OBJ;
     return 1;
 }

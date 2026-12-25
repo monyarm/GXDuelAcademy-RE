@@ -49,18 +49,58 @@ s32 GetCardFrame(s32 location);
 /* the tile of a card's sprite in the colors of its frame */
 #define FRAME_TILE(tile, frame) OBJ_TILE(tile, 1, FRAME_OBJ_PALETTE(frame))
 
+/* a travelling card seen from above, turned: the sprite of `shape`, `left` pixels before x */
+#define DRAW_TURNED_CARD(shape, left, face_up_tile, face_down_tile, frame, scale_rotation) \
+    AddRotatedOamEntry(POSITION(x - (left), y + 512), shape,                               \
+                       FRAME_TILE(face_up == 1 ? (face_up_tile) : (face_down_tile), frame), scale_rotation);
+/* the file's DRAW_CARD, unless there is nothing to see */
+#define SHOW_CARD(visible, frame, scale_rotation) \
+    if (visible) DRAW_CARD(frame, scale_rotation) \
+    DuelFieldState.flags |= FIELD_CARD_AT_BACK;
+
+/* when the card has left the field: one that broke, or a Token, does not travel on */
+#define END_CARD_LEAVE()                                      \
+    DuelFieldState.step = 0;                                  \
+    DuelFieldState.show_step = 0;                             \
+    switch (CARD_LEAVE_ANIMATION()) {                         \
+        case CARD_ANIMATION_BREAK:                            \
+            DuelFieldState.frames = 0;                        \
+            return 1;                                         \
+        case CARD_ANIMATION_VANISH:                           \
+            if (DuelFieldState.scratch == CARD_FRAME_TOKEN) { \
+                DuelFieldState.frames = 0;                    \
+                return 1;                                     \
+            }                                                 \
+            DuelState.screen_substep++;                       \
+            break;                                            \
+    }
+
+/* a Token goes to no pile */
+#define END_TOKEN_TRAVEL(zone)                                                                      \
+    if (DuelFieldState.scratch == CARD_FRAME_TOKEN && (zone) > ZONE_FIELD && (zone) <= ZONE_HAND) { \
+        DuelFieldState.frames = 0;                                                                  \
+        return 1;                                                                                   \
+    }
+
+/* turns are counted in 128ths */
+#define QUARTER_TURN 32
+#define HALF_TURN    64
+
 /* in its own block, which the register allocation of the original needs */
 #define GET_POSITION(call) \
     do {                   \
         position = call;   \
     } while (0)
 
+/* how a card leaves the field on its way to the Graveyard or out of play (enum CardAnimation), or neither */
+#define CARD_LEAVE_ANIMATION() (ActionQueue.current.params[1] & 3)
+
 /* on its way to the Graveyard or out of play the card leaves the field first, unless the action says otherwise */
 #define START_CARD_TRAVEL(zone, leave_step, travel_step, SHOW, SHOW_ELSEWHERE) \
     if ((zone) > ZONE_FUSION_DECK && (zone) != ZONE_HAND) {                    \
-        switch (ActionQueue.current.params[1] & 3) {                           \
-            case 1:                                                            \
-            case 2:                                                            \
+        switch (CARD_LEAVE_ANIMATION()) {                                      \
+            case CARD_ANIMATION_BREAK:                                         \
+            case CARD_ANIMATION_VANISH:                                        \
                 DuelState.screen_substep = leave_step;                         \
                 break;                                                         \
             default: {                                                         \

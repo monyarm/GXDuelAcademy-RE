@@ -31,27 +31,24 @@ struct SpellTrapStats
 };
 ASSERT_SIZE(SpellTrapStats, 0x4);
 
-static inline s32 CARD_STATS_DEF(s32 w) {
-    return w & 511;
-}
-static inline u32 CARD_STATS_ATK(s32 w) {
-    return (u32)(w << 14) >> 23;
-}
-static inline enum CardCategory CARD_STATS_CATEGORY(s32 w) {
-    return (u32)(w & 192 << 12) >> 18;
-}
-static inline enum SpellTrapSubtype CARD_STATS_SUBTYPE(s32 w) {
-    return (u32)(w & 224 << 12) >> 17;
-}
-static inline u32 CARD_STATS_RACE(s32 w) {
-    return (u32)(w & 248 << 17) >> 20;
-}
-static inline u32 CARD_STATS_LEVEL(s32 w) {
-    return (u32)(w & 240 << 21) >> 25;
-}
-static inline enum Attribute CARD_STATS_ATTRIBUTE(s32 w) {
-    return (u32)w >> 29;
-}
+/* CARD_STATS_<FIELD>(stats): the `bits` bits of the word from bit `first` on. Two fields are shifted out instead of
+   masked, which the original's code shows. */
+#define DEFINE_CARD_STATS_FIELD(type, FIELD, first, bits)                \
+    static inline type CARD_STATS_##FIELD(s32 stats) {                   \
+        return (u32)(stats & ((1 << (bits)) - 1) << (first)) >> (first); \
+    }
+#define DEFINE_SHIFTED_CARD_STATS_FIELD(type, FIELD, first, bits)        \
+    static inline type CARD_STATS_##FIELD(s32 stats) {                   \
+        return (u32)(stats << (32 - (first) - (bits))) >> (32 - (bits)); \
+    }
+DEFINE_CARD_STATS_FIELD(s32, DEF, 0, 9)
+DEFINE_SHIFTED_CARD_STATS_FIELD(u32, ATK, 9, 9)
+DEFINE_CARD_STATS_FIELD(enum CardCategory, CATEGORY, 18, 2)
+DEFINE_CARD_STATS_FIELD(enum SpellTrapSubtype, SUBTYPE, 17, 3)
+DEFINE_CARD_STATS_FIELD(u32, RACE, 20, 5)
+DEFINE_CARD_STATS_FIELD(u32, LEVEL, 25, 4)
+DEFINE_SHIFTED_CARD_STATS_FIELD(enum Attribute, ATTRIBUTE, 29, 3)
+
 /* monster races run 1..TYPE_REPTILE; TYPE_TRAP and TYPE_SPELL follow */
 /* a macro, not an inline function: as a function, agbcc materializes the 0/1 result before a branch */
 #define CARD_STATS_IS_MONSTER(w) (CARD_STATS_RACE(w) <= TYPE_REPTILE)

@@ -1,8 +1,10 @@
 #include "global.h"
+#include "sheets.h"
 #include "structs/ObjAnime.h"
 #include "game/bg.h"
 #include "game/duel.h"
 #include "game/gfx.h"
+#include "game/duel_tiles.h"
 #include "game/objanime.h"
 #include "structs/DuelFieldState.h"
 #include "structs/SaveData.h"
@@ -11,8 +13,7 @@
 #include "structs/SysState.h"
 
 extern const u16 ui_system_debug_font_pal[], bg_menu_c_pal_0[], bg_menu_c_map_0[], bg_menu_c_map_1[];
-extern const u8 bg_menu_c[], ui_duel_number_glyphs_pal_spell[], ui_duel_lp_digits[], fx_burst_ring[],
-    fx_burst_ring_layout[];
+extern const u8 ui_duel_number_glyphs_pal_spell[], fx_burst_ring_layout[];
 void FadeScreenToBlack(void);
 void CopyScreenMap(void *cells, const void *map, u32 size, u32 bank, u32 first_tile);
 void LoadBattleCard(s32 side, u8 location);
@@ -33,22 +34,22 @@ void OpenBattlePicture(u8 mine, u8 theirs) {
     REG_BG1CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(2) | BGCNT_8BPP | BGCNT_REG_32x64;
     REG_BG2CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(4);
     REG_BG3CNT = BGCNT_PRIO(3) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(5);
-    LoadDataInWordChuncks(&PLTT, ui_system_debug_font_pal, 32);
+    LOAD_PALETTES(&PLTT, ui_system_debug_font_pal, 1);
     if (mine != LOCATION_NONE) LoadBattleCard(0, mine);
     if (theirs != LOCATION_NONE) LoadBattleCard(1, theirs);
     FastClearMemory(BG_TILE_ADDRESS(3, 0), 64);
-    LoadDataInWordChuncks(BG_PALETTE(13), bg_menu_c_pal_0, 32);
-    LoadDataInWordChuncks(BG_TILE_ADDRESS(3, 2), bg_menu_c, 0x1220);
+    LOAD_PALETTES(BG_PALETTE(13), bg_menu_c_pal_0, 1);
+    LOAD_TILES(BG_TILE_ADDRESS(3, 2), bg_menu_c);
     CopyScreenMap(BG_MAP(4), bg_menu_c_map_0, 0x141E, 0, 1);
     CopyScreenMap(BG_MAP(5), bg_menu_c_map_1, 0x141E, 0, 1);
-    LoadDataInWordChuncks(OBJ_PALETTE(1), ui_duel_number_glyphs_pal_spell, 64);
+    LOAD_PALETTES(OBJ_PALETTE(1), ui_duel_number_glyphs_pal_spell, 2);
     LoadDataInWordChuncks(OBJ_PALETTE(3), ui_duel_number_glyphs_pal_spell - 128, 32);
-    LoadTiles2D(OBJ_TILE_ADDRESS(0x20), ui_duel_lp_digits, 26, 2);
-    LoadTiles2D(OBJ_TILE_ADDRESS(0x220), fx_burst_ring, 16, 15);
+    LOAD_SHEET(OBJ_TILE_ADDRESS(DUEL_TILE_BATTLE_LP_DIGITS), ui_duel_lp_digits);
+    LOAD_SHEET(OBJ_TILE_ADDRESS(DUEL_TILE_BURST_RING), fx_burst_ring);
     other_ring = &DuelFieldState.objects[1];
-    ObjAnimeInit(other_ring, fx_burst_ring_layout, OBJ_TILE_PALETTE(0x220, 3), 1);
+    ObjAnimeInit(other_ring, fx_burst_ring_layout, OBJ_TILE_PALETTE(DUEL_TILE_BURST_RING, 3), 1);
     ring = &DuelFieldState.objects[0];
-    ObjAnimeInit(ring, fx_burst_ring_layout, OBJ_TILE_PALETTE(0x220, 3), 1);
+    ObjAnimeInit(ring, fx_burst_ring_layout, OBJ_TILE_PALETTE(DUEL_TILE_BURST_RING, 3), 1);
     other_ring->tiles_2d = 1;
     ring->tiles_2d = 1;
     other_ring->speed = SAVE_ANIMATION_SPEED + 1;

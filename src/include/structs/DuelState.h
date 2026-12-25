@@ -12,7 +12,7 @@ enum DuelScreenState
     DUEL_SCREEN_UNK_2 = 2,
     DUEL_SCREEN_HIGHLIGHT = 3, /* parameter: a bit per field zone, 11 for each player */
     DUEL_SCREEN_CARD_MOVE = 4,
-    DUEL_SCREEN_UNK_5 = 5, /* parameter 3: at a card's position; player + 4 without one: a deck is shuffled */
+    DUEL_SCREEN_CARD_ANIMATION = 5, /* parameter: enum CardAnimation */
     DUEL_SCREEN_UNK_6 = 6,
     DUEL_SCREEN_PUT_TOKEN = 7,
     DUEL_SCREEN_BLOCK_ZONE = 8, /* parameter: the zone, 1 to block or 0 to free it in the high halfword */
@@ -65,6 +65,16 @@ enum CardCommand
     COMMAND_FUSION = 11,
     COMMAND_SPECIAL_SUMMON = 12,
     COMMAND_ACTIVATION_SETTING = 13,
+};
+
+/* the parameter of DUEL_SCREEN_CARD_ANIMATION; the first two are also how a card leaves the field before it travels on */
+enum CardAnimation
+{
+    CARD_ANIMATION_BREAK = 1,
+    CARD_ANIMATION_VANISH = 2,
+    CARD_ANIMATION_NEGATED = 3,
+    CARD_ANIMATION_SHUFFLE = 4,   /* + the player */
+    CARD_ANIMATION_TURN_PASS = 6, /* + the player */
 };
 
 /* what covers the field (RunDuelOverlay); each has its own step below */

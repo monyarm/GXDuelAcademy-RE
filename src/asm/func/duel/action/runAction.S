@@ -312,7 +312,7 @@ RunAction:
     movs	r4, #1
     b	.L_skip_2
 .L_case_14:
-    bl	F_0801EDCC
+    bl	ActionShowTurnPass
     b	.L_skip_2
 .L_case_15:
     bl	ActionEndDuel

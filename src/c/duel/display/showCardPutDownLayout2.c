@@ -1,24 +1,11 @@
 #include "global.h"
-#include "audio_ids.h"
-#include "structs/SpriteLayout.h"
-#include "game/duel.h"
-#include "game/gfx.h"
-#include "game/objanime.h"
-#include "game/save.h"
-#include "structs/DuelFieldState.h"
-#include "structs/DuelState.h"
+#include "game/card_animation.h"
 #include "structs/FieldPosition.h"
-#include "structs/FieldView.h"
-#include "structs/SaveData.h"
 
 u32 GetCardAtPlace(u16 place);
 u16 GetCardFrame(s32 location);
 u16 PlaceToCursor(u16 place);
 u8 ScrollViewToRow(u32 row);
-extern const void *const sprites_field_cards_c_tiles_table[];
-extern const struct SpriteLayout *const sprites_field_cards_c_layouts_table[];
-
-#define OBJECT (&DuelFieldState.objects[1])
 
 /* first brings the zone into view; 1 at the end */
 s32 ShowCardPutDownLayout2(void) {
@@ -50,14 +37,10 @@ s32 ShowCardPutDownLayout2(void) {
 
             if (view) FieldView.view = view;
             frame = GetCardFrame(GetCardAtPlace(place));
-            LoadTiles2D(OBJ_TILE_ADDRESS(0x200), sprites_field_cards_c_tiles_table[5], 16, 4);
-            ObjAnimeInit(OBJECT, sprites_field_cards_c_layouts_table[5],
-                         OBJ_TILE_PALETTE(0x1F0, FRAME_OBJ_PALETTE(frame)), 1);
-            OBJECT->tiles_2d = 1;
-            OBJECT->fixed_wait = 1;
-            OBJECT->reverse = 1;
-            OBJECT->speed = 4 - SAVE_ANIMATION_SPEED;
-            ObjAnimeSetAnim(OBJECT, 0, 0);
+            LOAD_CARD_OBJECT(c, 5, 4, OBJ_TILE_PALETTE(0x1F0, FRAME_OBJ_PALETTE(frame)));
+            CARD_OBJECT->reverse = 1;
+            SET_CARD_OBJECT_SPEED();
+            ObjAnimeSetAnim(CARD_OBJECT, 0, 0);
             DuelFieldState.frames = 0;
             if (FieldView.moving) DuelState.screen_substep = 1;
             else {
@@ -73,8 +56,8 @@ s32 ShowCardPutDownLayout2(void) {
             }
             break;
         case 2:
-            ObjAnimeDraw(OBJECT, POSITION(x, y), 0, 0);
-            if (!(u16)ObjAnimeUpdate(OBJECT)) return 1;
+            ObjAnimeDraw(CARD_OBJECT, POSITION(x, y), 0, 0);
+            if (!(u16)ObjAnimeUpdate(CARD_OBJECT)) return 1;
             break;
     }
     return 0;

@@ -1,19 +1,19 @@
 #include "global.h"
+#include "sheets.h"
 #include "game/gfx.h"
 #include "game/objanime.h"
 #include "structs/DuelFieldState.h"
 #include "structs/DuelState.h"
 
-extern const u8 ui_duel_text_direct_attack[], ui_duel_text_direct_attack_pal_0[],
-    ui_duel_text_direct_attack_layout[];
-extern const u8 ui_duel_text_direct_attack_2[], ui_duel_text_direct_attack_2_layout[];
+extern const u8 ui_duel_text_direct_attack_pal_0[], ui_duel_text_direct_attack_layout[];
+extern const u8 ui_duel_text_direct_attack_2_layout[];
 
 s32 RunAttackScreen(u16 player) {
     struct ObjAnime *object;
 
     switch (DuelState.screen_step) {
         case 0:
-            LoadDataInWordChuncks(OBJ_PALETTE(10), ui_duel_text_direct_attack_pal_0, 192);
+            LOAD_PALETTES(OBJ_PALETTE(10), ui_duel_text_direct_attack_pal_0, 6);
             LoadTiles2D(OBJ_TILE_ADDRESS(0x200),
                         player ? ui_duel_text_direct_attack_2 : ui_duel_text_direct_attack, 16, 16);
             object = &DuelFieldState.objects[1];

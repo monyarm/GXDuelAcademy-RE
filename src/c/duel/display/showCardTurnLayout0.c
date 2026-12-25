@@ -1,21 +1,10 @@
 #include "global.h"
+#include "game/card_animation.h"
 #include "game/card_turn.h"
-#include "structs/SpriteLayout.h"
-#include "game/duel.h"
-#include "game/gfx.h"
-#include "game/save.h"
-#include "structs/DuelFieldState.h"
-#include "structs/DuelState.h"
 #include "structs/FieldPosition.h"
-#include "structs/SaveData.h"
 
 u32 GetCardAtPlace(u16 place);
 s32 GetCardFrame(s32 location);
-
-#define OBJECT (&DuelFieldState.objects[1])
-
-extern const void *const sprites_field_cards_b_tiles_table[];
-extern const struct SpriteLayout *const sprites_field_cards_b_layouts_table[];
 
 /* 1 at the end */
 s32 ShowCardTurnLayout0(void) {
@@ -80,22 +69,18 @@ s32 ShowCardTurnLayout0(void) {
                     return 1;
             }
             frame = GetCardFrame(GetCardAtPlace(PLACE(player, zone, index)));
-            LoadTiles2D(OBJ_TILE_ADDRESS(0x200), sprites_field_cards_b_tiles_table[sprite], 16, rows);
-            ObjAnimeInit(OBJECT, sprites_field_cards_b_layouts_table[sprite],
-                         OBJ_TILE_PALETTE(0x200, FRAME_OBJ_PALETTE(frame)), 1);
-            OBJECT->tiles_2d = 1;
-            OBJECT->fixed_wait = 1;
-            OBJECT->speed = 4 - SAVE_ANIMATION_SPEED;
-            START_CARD_TURN(OBJECT, from, to);
-            ObjAnimeDraw(OBJECT, POSITION(DuelFieldState.scratch, DuelFieldState.scratch_2), 0, 0);
+            LOAD_CARD_OBJECT(b, sprite, rows, OBJ_TILE_PALETTE(CARD_TILES, FRAME_OBJ_PALETTE(frame)));
+            SET_CARD_OBJECT_SPEED();
+            START_CARD_TURN(CARD_OBJECT, from, to);
+            ObjAnimeDraw(CARD_OBJECT, POSITION(DuelFieldState.scratch, DuelFieldState.scratch_2), 0, 0);
             DuelFieldState.frames = 0;
             PLAY_CARD_TURN_SOUND(from_face_up, to_face_up);
             DuelState.screen_substep++;
             break;
         }
         case 1:
-            ObjAnimeDraw(OBJECT, POSITION(DuelFieldState.scratch, DuelFieldState.scratch_2), 0, 0);
-            if (!(u16)ObjAnimeUpdate(OBJECT)) {
+            ObjAnimeDraw(CARD_OBJECT, POSITION(DuelFieldState.scratch, DuelFieldState.scratch_2), 0, 0);
+            if (!(u16)ObjAnimeUpdate(CARD_OBJECT)) {
                 DuelFieldState.frames = 0;
                 DuelState.screen_substep++;
             }

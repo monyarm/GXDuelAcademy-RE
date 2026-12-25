@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sheets.h"
 #include "structs/CardListData.h"
 #include "game/bg.h"
 #include "game/gfx.h"
@@ -8,7 +9,6 @@
 #include "structs/SysState.h"
 
 extern u8 UnkRam_0203B0C0[];
-extern const u8 bg_pda[];
 extern const u16 bg_pda_pal_0[];
 void FadeScreenToBlack(void);
 void BgResetOffsets(void);
@@ -48,8 +48,8 @@ void LoadBanlistScreen(void) {
     REG_BG2CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(1);
     REG_BG0CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(2);
     LoadListCornerTiles(11);
-    LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 0), bg_pda, 0x2000);
-    LoadDataInWordChuncks(BG_PALETTE(1), bg_pda_pal_0, 128);
+    LOAD_TILES(BG_TILE_ADDRESS(1, 0), bg_pda);
+    LOAD_PALETTES(BG_PALETTE(1), bg_pda_pal_0, 4);
     CopyPdaMap(CardListData.lists[0].group);
     if (CardListScreen.scroll[0].as_pictures) DrawFirstListPictures();
     else ShowFirstListNames();

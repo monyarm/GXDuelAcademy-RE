@@ -67,7 +67,7 @@ s32 FinishTurn(void) {
         }
         case 1:
             QueueAction(PLAYER_ACTION(DUEL_FIELD->select.turn_player, ACTION_FINISH_TURN));
-            QueueAction(PLAYER_ACTION(DUEL_FIELD->select.turn_player, 14));
+            QueueAction(PLAYER_ACTION(DUEL_FIELD->select.turn_player, ACTION_SHOW_TURN_PASS));
             for (player = 0; player <= 1; player++) {
                 if (Duelist[player].countdown_active)
                     QueueActionParam(ACTION_SHOW_FINAL_COUNTDOWN, Duelist[player].countdown_turns + 1);

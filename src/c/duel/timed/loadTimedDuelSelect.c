@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sheets.h"
 #include "structs/ObjAnime.h"
 #include "game/bg.h"
 #include "game/gfx.h"
@@ -7,9 +8,8 @@
 #include "structs/TimedDuelScreen.h"
 
 extern u8 UnkRam_0202B440[], UnkRam_0203B440[], UnkRam_0202B2A0[];
-extern const u8 scene_backgrounds_duel_puzzle[], ui_puzzle_numbers[], ui_puzzle_numbers_pal_0[],
-    ui_puzzle_numbers_pal_1[], ui_puzzle_puzzle_bars[], ui_puzzle_puzzle_bars_pal_0[],
-    ui_puzzle_puzzle_digits[], ui_puzzle_puzzle_digits_pal[], ui_puzzle_puzzle_bars_layout[],
+extern const u8 scene_backgrounds_duel_puzzle[], ui_puzzle_numbers_pal_0[], ui_puzzle_numbers_pal_1[],
+    ui_puzzle_puzzle_bars_pal_0[], ui_puzzle_puzzle_digits_pal[], ui_puzzle_puzzle_bars_layout[],
     ui_puzzle_puzzle_digits_layout[], ui_system_debug_font_pal[];
 void *SetTextCanvas(void *pixels);
 void BgResetOffsets(void);
@@ -38,12 +38,12 @@ void LoadTimedDuelSelect(void) {
     F_080BD394(UnkRam_0202B2A0, UnkRam_0202B440, 3, 66, 2, 5);
     CardPileBackgroundLoad(&VRAM, 0, 0, 1, 18, scene_backgrounds_duel_puzzle);
     LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 2), ui_puzzle_numbers, 16 * 32);
-    LoadDataInWordChuncks(BG_PALETTE(3), ui_puzzle_numbers_pal_0, 32);
-    LoadDataInWordChuncks(BG_PALETTE(4), ui_puzzle_numbers_pal_1, 32);
-    LoadTiles2D(OBJ_TILE_ADDRESS(0x200), ui_puzzle_puzzle_bars, 16, 16);
-    LoadDataInWordChuncks(&OBJ_PLTT, ui_puzzle_puzzle_bars_pal_0, 5 * 32);
-    LoadTiles2D(OBJ_TILE_ADDRESS(0x210), ui_puzzle_puzzle_digits, 16, 16);
-    LoadDataInWordChuncks(OBJ_PALETTE(5), ui_puzzle_puzzle_digits_pal, 32);
+    LOAD_PALETTES(BG_PALETTE(3), ui_puzzle_numbers_pal_0, 1);
+    LOAD_PALETTES(BG_PALETTE(4), ui_puzzle_numbers_pal_1, 1);
+    LOAD_SHEET(OBJ_TILE_ADDRESS(0x200), ui_puzzle_puzzle_bars);
+    LOAD_PALETTES(&OBJ_PLTT, ui_puzzle_puzzle_bars_pal_0, 5);
+    LOAD_SHEET(OBJ_TILE_ADDRESS(0x210), ui_puzzle_puzzle_digits);
+    LOAD_PALETTES(OBJ_PALETTE(5), ui_puzzle_puzzle_digits_pal, 1);
     object = &TIMED_DUEL_SELECT->objects[0];
     ObjAnimeInit(object, ui_puzzle_puzzle_bars_layout, 0x200 << 16, 1);
     object->tiles_2d = 1;
@@ -54,7 +54,7 @@ void LoadTimedDuelSelect(void) {
     object->tiles_2d = 1;
     object->color_256 = 0;
     *BG_COLOR(1) = 0;
-    LoadDataInWordChuncks(OBJ_PALETTE(15), ui_system_debug_font_pal, 32);
+    LOAD_PALETTES(OBJ_PALETTE(15), ui_system_debug_font_pal, 1);
     *OBJ_COLOR(241) = 0;
     DrawTimedDuelTierTitles();
     REG_DISPCNT = DISPCNT_BG0 | DISPCNT_BG1 | DISPCNT_OBJ;

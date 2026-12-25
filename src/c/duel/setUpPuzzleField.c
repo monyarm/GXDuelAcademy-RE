@@ -1,5 +1,6 @@
 #include "global.h"
 #include "duels.h"
+#include "sheets.h"
 #include "game/gfx.h"
 #include "structs/Duelist.h"
 #include "structs/LaterScreen.h"
@@ -39,7 +40,7 @@ void SetUpPuzzleField(void) {
     BgResetOffsets();
     ClearScreenFade();
     REG_BG0CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(0);
-    LoadDataInWordChuncks((void *)&PLTT, ui_system_debug_font_pal, 32);
+    LOAD_PALETTES((void *)&PLTT, ui_system_debug_font_pal, 1);
     *(u16 *)&PLTT = 0;
     LaterScreen.step = 0;
 }

@@ -1,6 +1,7 @@
 #ifndef SAVE_DATA_H
 #define SAVE_DATA_H
 
+#include "card_ids.h"
 #include "rooms.h"
 
 enum Dorm
@@ -184,7 +185,7 @@ struct SavePlayer
 
 struct SaveData
 {
-    struct SaveCard cards[1200]; /* by card number - 1 */
+    struct SaveCard cards[CARD_COUNT]; /* by card number - 1 */
     u8 unk_3840[4];
     u32 today;
     u32 duel_points;

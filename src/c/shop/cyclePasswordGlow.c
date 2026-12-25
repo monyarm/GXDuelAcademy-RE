@@ -1,8 +1,8 @@
 #include "global.h"
+#include "sheets.h"
 #include "structs/SysState.h"
 
 extern const u8 ui_password_ui_password_digits_pal_glow_0[];
-void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
 
 void CyclePasswordGlow(u16 frames) {
     u16 time = SysState.vblank_count;
@@ -14,6 +14,6 @@ void CyclePasswordGlow(u16 frames) {
         step %= 8;
         src = ui_password_ui_password_digits_pal_glow_0;
         src += step * 32;
-        LoadDataInWordChuncks(OBJ_PALETTE(4), src, 32);
+        LOAD_PALETTES(OBJ_PALETTE(4), src, 1);
     }
 }

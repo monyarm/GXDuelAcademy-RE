@@ -1,11 +1,12 @@
 #include "global.h"
+#include "sheets.h"
 #include "structs/ObjAnime.h"
 #include "game/gfx.h"
 #include "structs/DuelFieldState.h"
 #include "structs/SaveData.h"
 #include "structs/SysState.h"
 
-extern const u8 ui_duel_arrow_parts[], ui_duel_coin[], ui_duel_coin_layout[];
+extern const u8 ui_duel_coin_layout[];
 extern const u16 ui_duel_coin_pal[];
 void BgResetOffsets(void);
 void CopyTilesToObjColumns(void *dst, const void *tiles, u16 width, u16 height, u16 stride);
@@ -23,8 +24,8 @@ void LoadCoins(void) {
     colors = (u16 *)OBJ_PALETTE(10);
     colors[1] = 0;
     colors[15] = 0x1CE7;
-    LoadTiles2D(OBJ_TILE_ADDRESS(0x200), ui_duel_coin, 16, 10);
-    LoadDataInWordChuncks(OBJ_PALETTE(7), ui_duel_coin_pal, 32);
+    LOAD_SHEET(OBJ_TILE_ADDRESS(0x200), ui_duel_coin);
+    LOAD_PALETTES(OBJ_PALETTE(7), ui_duel_coin_pal, 1);
     heads = &DuelFieldState.objects[1];
     ObjAnimeInit(heads, ui_duel_coin_layout, OBJ_TILE_PALETTE(0x200, 7), 1);
     tails = &DuelFieldState.objects[0];

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sheets.h"
 #include "structs/ObjAnime.h"
 #include "game/gfx.h"
 #include "game/objanime.h"
@@ -8,8 +9,8 @@
 #include "structs/SpecialWin.h"
 #include "structs/SysState.h"
 
-extern const u8 bg_menu_b_pal_0[], ui_system_debug_font_pal[], ui_duel_number_glyphs_pal_token[], bg_menu_b[],
-    ui_scroll_arrows[], ui_scroll_arrows_layout[];
+extern const u8 bg_menu_b_pal_0[], ui_system_debug_font_pal[], ui_duel_number_glyphs_pal_token[],
+    ui_scroll_arrows_layout[];
 extern const u16 bg_menu_b_map_0[], bg_menu_b_map_1[], bg_menu_b_map_2[];
 void FastClearMemory(void *dst, u32 size);
 void BgResetOffsets(void);
@@ -41,12 +42,12 @@ s32 LoadDuelResults(u16 final) {
     REG_BG1CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(1);
     REG_BG2CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(2) | BGCNT_REG_32x64;
     REG_BG3CNT = BGCNT_PRIO(3) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(4);
-    LoadDataInWordChuncks(BG_PALETTE(1), bg_menu_b_pal_0, 32);
-    LoadDataInWordChuncks(&PLTT, ui_system_debug_font_pal, 32);
+    LOAD_PALETTES(BG_PALETTE(1), bg_menu_b_pal_0, 1);
+    LOAD_PALETTES(&PLTT, ui_system_debug_font_pal, 1);
     *BG_COLOR(4) = 0;
-    LoadDataInWordChuncks(OBJ_PALETTE(1), ui_duel_number_glyphs_pal_token, 32);
-    LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 1), bg_menu_b, 0x9E0);
-    LoadTiles2D(OBJ_TILE_ADDRESS(2), ui_scroll_arrows, 2, 1);
+    LOAD_PALETTES(OBJ_PALETTE(1), ui_duel_number_glyphs_pal_token, 1);
+    LOAD_TILES(BG_TILE_ADDRESS(1, 1), bg_menu_b);
+    LOAD_SHEET(OBJ_TILE_ADDRESS(2), ui_scroll_arrows);
     FastClearMemory(BG_TILE_ADDRESS(2, 0), 32);
     CopyScreenMap((u16 *)BG_MAP(4), bg_menu_b_map_1, 0x141E, 1, 0);
     CopyScreenMap((u16 *)BG_MAP(1), final ? bg_menu_b_map_2 : bg_menu_b_map_0, 0x141E, 1, 0);

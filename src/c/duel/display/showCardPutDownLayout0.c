@@ -1,20 +1,9 @@
 #include "global.h"
-#include "structs/SpriteLayout.h"
-#include "game/duel.h"
-#include "game/gfx.h"
-#include "game/objanime.h"
-#include "game/save.h"
-#include "structs/DuelFieldState.h"
-#include "structs/DuelState.h"
+#include "game/card_animation.h"
 #include "structs/FieldPosition.h"
-#include "structs/SaveData.h"
 
 u32 GetCardAtPlace(u16 place);
 u16 GetCardFrame(s32 location);
-extern const void *const sprites_field_cards_b_tiles_table[];
-extern const struct SpriteLayout *const sprites_field_cards_b_layouts_table[];
-
-#define OBJECT (&DuelFieldState.objects[1])
 
 /* the field seen from the side; 1 at the end */
 s32 ShowCardPutDownLayout0(void) {
@@ -30,17 +19,13 @@ s32 ShowCardPutDownLayout0(void) {
         case 0: {
             u8 frame = GetCardFrame(GetCardAtPlace(PLACE(player, zone, index)));
 
-            LoadTiles2D(OBJ_TILE_ADDRESS(0x200), sprites_field_cards_b_tiles_table[26], 16, 4);
-            ObjAnimeInit(OBJECT, sprites_field_cards_b_layouts_table[26],
-                         OBJ_TILE_PALETTE(0x200, FRAME_OBJ_PALETTE(frame)), 1);
-            OBJECT->tiles_2d = 1;
-            OBJECT->fixed_wait = 1;
-            OBJECT->reverse = 1;
-            OBJECT->speed = 4 - SAVE_ANIMATION_SPEED;
-            ObjAnimeSetAnim(OBJECT, 0, 0);
+            LOAD_CARD_OBJECT(b, 26, 4, OBJ_TILE_PALETTE(CARD_TILES, FRAME_OBJ_PALETTE(frame)));
+            CARD_OBJECT->reverse = 1;
+            SET_CARD_OBJECT_SPEED();
+            ObjAnimeSetAnim(CARD_OBJECT, 0, 0);
             DuelFieldState.frames = 0;
             DuelState.screen_substep++;
-            PlaySfx(13);
+            PlaySfx(SOUND_CARD_ACTIVATE);
             break;
         }
         case 1: {
@@ -49,8 +34,8 @@ s32 ShowCardPutDownLayout0(void) {
             s32 top = y;
 
             top += bounce;
-            ObjAnimeDraw(OBJECT, POSITION(x, top), 0, 0);
-            if (!ObjAnimeUpdate(OBJECT)) return 1;
+            ObjAnimeDraw(CARD_OBJECT, POSITION(x, top), 0, 0);
+            if (!ObjAnimeUpdate(CARD_OBJECT)) return 1;
             break;
         }
     }

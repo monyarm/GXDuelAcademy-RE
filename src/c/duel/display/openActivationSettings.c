@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sheets.h"
 #include "structs/ScreenWork.h"
 #include "game/activation_settings.h"
 #include "game/bg.h"
@@ -11,8 +12,8 @@
 #include "structs/TextState.h"
 
 extern u8 ActivationSettingSprites[], ScreenTextCanvas[];
-extern const u8 ui_duel_number_glyphs_pal_token[], ui_duel_small_digits[], ui_duel_timer[],
-    ui_duel_checkbox_pal[], ui_duel_checkbox[], ui_system_debug_font_pal[], bg_menu_a_pal_0[], bg_menu_a[];
+extern const u8 ui_duel_number_glyphs_pal_token[], ui_duel_checkbox_pal[], ui_system_debug_font_pal[],
+    bg_menu_a_pal_0[];
 extern const u16 bg_menu_a_map_0[], bg_menu_a_map_1[];
 void InitActivationSettings(u16 card, u32 settings);
 void UpdateActivationSettings(void);
@@ -58,9 +59,9 @@ void OpenActivationSettings(u16 card, u32 settings, u16 in_duel) {
     REG_BG2CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(2);
     REG_BG3CNT = BGCNT_PRIO(3) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(3);
     if (in_duel) {
-        LoadDataInWordChuncks(&OBJ_PLTT, ui_duel_number_glyphs_pal_token, 64);
-        LoadDataInWordChuncks(OBJ_PALETTE(2), ui_duel_number_glyphs_pal_token + 128, 32);
-        LoadTiles2D(OBJ_TILE_ADDRESS(908), ui_duel_small_digits, 10, 1);
+        LOAD_PALETTES(&OBJ_PLTT, ui_duel_number_glyphs_pal_token, 2);
+        LOAD_PALETTES(OBJ_PALETTE(2), ui_duel_number_glyphs_pal_token + 128, 1);
+        LOAD_SHEET(OBJ_TILE_ADDRESS(908), ui_duel_small_digits);
         CopyTilesToObjColumns(OBJ_TILE_ADDRESS(846), ui_duel_timer, 4, 2, 4);
         CopyTilesToObjColumns(OBJ_TILE_ADDRESS(850), ui_duel_timer + 256, 2, 2, 4);
         map = (u16 *)OBJ_TILE_ADDRESS(845);
@@ -76,12 +77,12 @@ void OpenActivationSettings(u16 card, u32 settings, u16 in_duel) {
             map = (u16 *)OBJ_TILE_ADDRESS(877);
         }
     }
-    LoadDataInWordChuncks(&PLTT, ui_system_debug_font_pal, 32);
+    LOAD_PALETTES(&PLTT, ui_system_debug_font_pal, 1);
     map = BG_COLOR(8);
     *map = 0;
-    LoadDataInWordChuncks(BG_PALETTE(10), bg_menu_a_pal_0, 128);
-    LoadDataInWordChuncks(OBJ_PALETTE(10), ui_duel_checkbox_pal, 32);
-    LoadDataInWordChuncks(OBJ_PALETTE(7), ui_system_debug_font_pal, 32);
+    LOAD_PALETTES(BG_PALETTE(10), bg_menu_a_pal_0, 4);
+    LOAD_PALETTES(OBJ_PALETTE(10), ui_duel_checkbox_pal, 1);
+    LOAD_PALETTES(OBJ_PALETTE(7), ui_system_debug_font_pal, 1);
     map = OBJ_COLOR(120);
     *map = 0;
     map = OBJ_COLOR(113);
@@ -89,11 +90,11 @@ void OpenActivationSettings(u16 card, u32 settings, u16 in_duel) {
     map = OBJ_COLOR(126);
     *map = 0x7BDE;
     LoadDataInWordChuncks(OBJ_PALETTE(14), ATTRIBUTE_ICON_PALETTE(STATS), 32);
-    LoadDataInWordChuncks(BG_MAP_CELL(8, 0, 1), bg_menu_a, 0xDA0);
+    LOAD_TILES(BG_MAP_CELL(8, 0, 1), bg_menu_a);
     LoadTiles2D(OBJ_TILE_ADDRESS(840), ATTRIBUTE_ICON(STATS), 2, 2);
-    LoadTiles2D(OBJ_TILE_ADDRESS(512), ui_duel_checkbox, 2, 2);
+    LOAD_SHEET(OBJ_TILE_ADDRESS(512), ui_duel_checkbox);
     if (CARD_STATS_SUBTYPE(STATS)) {
-        LoadDataInWordChuncks(OBJ_PALETTE(15), icon_spell_trap_pal, 32);
+        LOAD_PALETTES(OBJ_PALETTE(15), icon_spell_trap_pal, 1);
         LoadTiles2D(OBJ_TILE_ADDRESS(842), SPELL_TRAP_ICON(STATS), 2, 2);
     } else {
         FastClearMemory(OBJ_TILE_ADDRESS(842), 64);

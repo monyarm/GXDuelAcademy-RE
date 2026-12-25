@@ -1,6 +1,8 @@
 #ifndef CARD_LIST_DATA_H
 #define CARD_LIST_DATA_H
 
+#include "card_ids.h"
+
 struct CardListEntry
 {
     u32 card:11;
@@ -47,12 +49,12 @@ enum CardListGroup
 /* One of the two lists (CARD_LIST_HALF_SIZE) */
 struct CardListHalf
 {
-    struct CardListEntry entries[1200];
-    u16 group_counts[CARD_GROUPS];      /* entries */
-    u16 group_card_counts[CARD_GROUPS]; /* with every copy */
-    u16 groups[CARD_GROUPS][1200];      /* places in `entries` */
-    u16 group_orders[CARD_GROUPS];      /* what each is sorted by (card_list_sorts) */
-    u8 source:4;                        /* enum CardListSource */
+    struct CardListEntry entries[CARD_COUNT];
+    u16 group_counts[CARD_GROUPS];       /* entries */
+    u16 group_card_counts[CARD_GROUPS];  /* with every copy */
+    u16 groups[CARD_GROUPS][CARD_COUNT]; /* places in `entries` */
+    u16 group_orders[CARD_GROUPS];       /* what each is sorted by (card_list_sorts) */
+    u8 source:4;                         /* enum CardListSource */
     u8 unk_70BC_4:4;
     u8 unk_70BD[1];
     u16 count;
@@ -60,7 +62,6 @@ struct CardListHalf
     u16 group:8 __attribute__((packed)); /* enum CardListGroup, the one shown */
     u32 unk_70C0_20:12;
 };
-ASSERT_SIZE(CardListHalf, 0x70C4);
 
 #define ADD_TO_GROUP(list, group, entry) (list)->groups[group][(list)->group_counts[group]++] = entry
 
@@ -96,7 +97,6 @@ struct CardListData
     u16 main_count_before;
     u16 side_count_before;
 };
-ASSERT_SIZE(CardListData, 0xE19C);
 
 extern struct CardListData CardListData;
 

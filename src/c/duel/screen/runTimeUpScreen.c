@@ -1,5 +1,6 @@
 #include "global.h"
 #include "audio_ids.h"
+#include "sheets.h"
 #include "game/gfx.h"
 #include "game/objanime.h"
 #include "structs/DuelFieldState.h"
@@ -20,7 +21,7 @@ s32 RunTimeUpScreen(void) {
         case 0: {
             struct ObjAnime *object;
 
-            LoadDataInWordChuncks(OBJ_PALETTE(10), ui_duel_text_time_is_up_pal_0, 192);
+            LOAD_PALETTES(OBJ_PALETTE(10), ui_duel_text_time_is_up_pal_0, 6);
             LoadTiles2D(OBJ_TILE_ADDRESS(0x200), duel_text_time_is_up_tiles[language], 16, 16);
             object = &DuelFieldState.objects[1];
             ObjAnimeInit(object, duel_text_time_is_up_layouts[language], OBJ_TILE_PALETTE(0x200, 10), 1);

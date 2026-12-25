@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sheets.h"
 #include "structs/ObjAnime.h"
 #include "audio_ids.h"
 #include "game/gfx.h"
@@ -8,9 +9,7 @@
 
 extern const u16 scene_destiny_board[], scene_explosion[];
 extern const u8 destiny_board_palette_steps[], sprites_destiny_board_letters_pal[],
-    sprites_destiny_board_letters[], sprites_destiny_board_letters_part2[], sprites_destiny_board_effects[],
-    sprites_destiny_board_effects_part2[], sprites_destiny_board_letters_layout[],
-    sprites_destiny_board_effects_layout[];
+    sprites_destiny_board_letters_layout[], sprites_destiny_board_effects_layout[];
 void FadeScreenToBlack(void);
 u16 DrawPicture(u16 map, u16 color, u16 tile, const u16 *picture);
 void PlayMusic(u32 music);
@@ -29,12 +28,12 @@ void LoadDestinyBoardWin(void) {
     tile = DrawPicture(0, 16, 1, scene_destiny_board) + 1;
     DrawPicture(0x400, 32, tile, scene_explosion);
     /* a mistake of the original: this is the color at that place, not its address */
-    LoadDataInWordChuncks((void *)*(u16 *)BG_PALETTE(2), destiny_board_palette_steps, 256);
-    LoadDataInWordChuncks(OBJ_PALETTE(10), sprites_destiny_board_letters_pal, 32);
-    LoadTiles2D(&OBJ_VRAM, sprites_destiny_board_letters, 16, 16);
-    LoadTiles2D(OBJ_TILE_ADDRESS(0x10), sprites_destiny_board_letters_part2, 16, 16);
-    LoadTiles2D(OBJ_TILE_ADDRESS(0x200), sprites_destiny_board_effects, 16, 16);
-    LoadTiles2D(OBJ_TILE_ADDRESS(0x210), sprites_destiny_board_effects_part2, 16, 16);
+    LOAD_PALETTES((void *)*(u16 *)BG_PALETTE(2), destiny_board_palette_steps, 8);
+    LOAD_PALETTES(OBJ_PALETTE(10), sprites_destiny_board_letters_pal, 1);
+    LOAD_SHEET(&OBJ_VRAM, sprites_destiny_board_letters);
+    LOAD_SHEET(OBJ_TILE_ADDRESS(0x10), sprites_destiny_board_letters_part2);
+    LOAD_SHEET(OBJ_TILE_ADDRESS(0x200), sprites_destiny_board_effects);
+    LOAD_SHEET(OBJ_TILE_ADDRESS(0x210), sprites_destiny_board_effects_part2);
     for (i = 0; i <= 4; i++) {
         ObjAnimeInit(GetWinLetter(i), sprites_destiny_board_letters_layout, OBJ_TILE_PALETTE(0, 10), 1);
         GetWinLetter(i)->tiles_2d = 1;

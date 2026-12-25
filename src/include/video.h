@@ -24,6 +24,14 @@
 /* REG_BLDALPHA with computed weights, 16 = all of it: of the layers of BLDCNT_TOP and of BLDCNT_BOT */
 #define BLEND_WEIGHTS(top, bottom) ((u8)(top) | (u8)(bottom) << 8)
 
+#define SCREEN_WIDTH  240
+#define SCREEN_HEIGHT 160
+#define FULL_WIDTH    WINDOW_RANGE(0, SCREEN_WIDTH) /* REG_WINnH */
+
+/* a sprite's x or y counts up to 512 or 256: for places left of or above the screen */
+#define OBJ_X(x) ((x) & 511)
+#define OBJ_Y(y) ((y) & 255)
+
 /* a sprite's size in pixels: OAM attribute 0's shape | attribute 1's size >> 8 */
 enum ObjShape
 {

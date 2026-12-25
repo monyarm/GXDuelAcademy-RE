@@ -1,5 +1,6 @@
 #include "global.h"
 #include "game/gfx.h"
+#include "game/duel_tiles.h"
 #include "structs/DuelFieldState.h"
 
 /* what is still to come of a change of life points, beside the player's own */
@@ -11,7 +12,8 @@ void DrawLifePointsChange(u32 player, u32 amount, u16 gain) {
     if (player == 0) y = 120;
     changed = amount != 0;
     do {
-        AddOamEntry(POSITION(x, y), OBJ_16x16, (0x1C0 + amount % 10 * 2) | (gain ? 5 << 12 : 6 << 12));
+        AddOamEntry(POSITION(x, y), OBJ_16x16,
+                    (DUEL_TILE_LP_DIGITS + amount % 10 * 2) | (gain ? 5 << 12 : 6 << 12));
         x -= 12;
         amount /= 10;
     } while (amount != 0);

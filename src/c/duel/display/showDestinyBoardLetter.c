@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sheets.h"
 #include "structs/SpriteLayout.h"
 #include "audio_ids.h"
 #include "game/gfx.h"
@@ -6,8 +7,6 @@
 #include "structs/SpecialWin.h"
 
 extern const u8 sprites_destiny_board_letters_pal[];
-extern const u8 sprites_destiny_board_letters[];
-extern const u8 sprites_destiny_board_letters_part2[];
 extern const struct SpriteLayout sprites_destiny_board_letters_layout[];
 void PlayMusic(u32 song);
 
@@ -15,9 +14,9 @@ void PlayMusic(u32 song);
 u16 ShowDestinyBoardLetter(u16 letter) {
     switch (SpecialWinScreen.step) {
         case 0:
-            LoadDataInWordChuncks(OBJ_PALETTE(10), sprites_destiny_board_letters_pal, 32);
-            LoadTiles2D(OBJ_TILE_ADDRESS(0x200), sprites_destiny_board_letters, 16, 16);
-            LoadTiles2D(OBJ_TILE_ADDRESS(0x210), sprites_destiny_board_letters_part2, 16, 16);
+            LOAD_PALETTES(OBJ_PALETTE(10), sprites_destiny_board_letters_pal, 1);
+            LOAD_SHEET(OBJ_TILE_ADDRESS(0x200), sprites_destiny_board_letters);
+            LOAD_SHEET(OBJ_TILE_ADDRESS(0x210), sprites_destiny_board_letters_part2);
             ObjAnimeInit(&SpecialWinScreen.effects[0], sprites_destiny_board_letters_layout,
                          OBJ_TILE_PALETTE(0x200, 10), 1);
             GetWinEffect(0)->tiles_2d = 1;

@@ -1,20 +1,25 @@
 #include "global.h"
 #include "audio_ids.h"
+#include "sheets.h"
 #include "game/gfx.h"
 #include "structs/DuelFieldState.h"
 #include "structs/DuelState.h"
 
 extern const u8 ui_duel_text_win_pal_0[];
-extern const u8 ui_duel_text_win[];
 
+#define ARRIVE_FRAMES 18
+#define STAND_FRAMES  48
+#define LEAVE_FRAMES  24
+
+/* each: the tile, the shape and the place */
 #define LETTER_W 0x200, OBJ_64x64, SCREEN_POSITION(56, 34)
 #define LETTER_I 0x300, OBJ_32x64, SCREEN_POSITION(112, 34)
 #define LETTER_N 0x208, OBJ_64x64, SCREEN_POSITION(128, 34)
 
-/* a letter that changes its size for 18 frames, and its colors with it */
+/* a letter that changes its size for ARRIVE_FRAMES, and its colors with it */
 #define DRAW_ARRIVING(letter, frames) DRAW_ARRIVING_(letter, frames)
 #define DRAW_ARRIVING_(tile, shape, position, frames) \
-    progress = (frames) * 128 / 18;                   \
+    progress = (frames) * 128 / ARRIVE_FRAMES;        \
     AddScaledOamEntry(position, shape, OBJ_TILE(tile, 0, 15 - (frames) / 3), EvenScale(progress + 128))
 
 #define DRAW_STANDING(letter)                 DRAW_STANDING_(letter)
@@ -24,6 +29,9 @@ extern const u8 ui_duel_text_win[];
     AddScaledOamEntry(SCREEN_POSITION(512 + (x), 512 + 2), (shape) | OBJ_BLENDED, \
                       OBJ_TILE(tile, 0, DuelState.screen_substep / 4 + 10),       \
                       EvenScale((u16)(256 - progress)))
+
+/* before the one that arrives stands */
+#define NEXT_LETTER_COMES() (DuelState.screen_substep / 3 >= 5)
 
 static inline u32 EvenScale(u32 scale) {
     return (u16)scale | scale << 16;
@@ -35,32 +43,32 @@ u16 RunWinScreen(void) {
 
     switch (DuelState.screen_step) {
         case 0:
-            LoadDataInWordChuncks(OBJ_PALETTE(10), ui_duel_text_win_pal_0, 192);
-            LoadTiles2D(OBJ_TILE_ADDRESS(0x200), ui_duel_text_win, 16, 16);
+            LOAD_PALETTES(OBJ_PALETTE(10), ui_duel_text_win_pal_0, 6);
+            LOAD_SHEET(OBJ_TILE_ADDRESS(0x200), ui_duel_text_win);
             DuelFieldState.scratch = 0;
             DuelState.screen_step++;
             PlaySfx(SOUND_DUEL_WIN);
             return 0;
         case 1:
-            if (DuelState.screen_substep / 3 > 4u) {
+            if (NEXT_LETTER_COMES()) {
                 DRAW_ARRIVING(LETTER_I, DuelFieldState.scratch);
                 DuelFieldState.scratch++;
             }
             DRAW_ARRIVING(LETTER_W, DuelState.screen_substep);
-            if (++DuelState.screen_substep > 17u) {
+            if (++DuelState.screen_substep >= ARRIVE_FRAMES) {
                 DuelState.screen_substep = DuelFieldState.scratch;
                 DuelFieldState.scratch = 0;
                 DuelState.screen_step++;
             }
             return 0;
         case 2:
-            if (DuelState.screen_substep / 3 > 4u) {
+            if (NEXT_LETTER_COMES()) {
                 DRAW_ARRIVING(LETTER_N, DuelFieldState.scratch);
                 DuelFieldState.scratch++;
             }
             DRAW_ARRIVING(LETTER_I, DuelState.screen_substep);
             DRAW_STANDING(LETTER_W);
-            if (++DuelState.screen_substep > 17u) {
+            if (++DuelState.screen_substep >= ARRIVE_FRAMES) {
                 DuelState.screen_substep = DuelFieldState.scratch;
                 DuelFieldState.scratch = 0;
                 DuelState.screen_step++;
@@ -70,7 +78,7 @@ u16 RunWinScreen(void) {
             DRAW_ARRIVING(LETTER_N, DuelState.screen_substep);
             DRAW_STANDING(LETTER_W);
             DRAW_STANDING(LETTER_I);
-            if (++DuelState.screen_substep > 17u) {
+            if (++DuelState.screen_substep >= ARRIVE_FRAMES) {
                 DuelState.screen_substep = 0;
                 DuelState.screen_step++;
             }
@@ -79,7 +87,7 @@ u16 RunWinScreen(void) {
             DRAW_STANDING(LETTER_W);
             DRAW_STANDING(LETTER_I);
             DRAW_STANDING(LETTER_N);
-            if (++DuelState.screen_substep > 48u) {
+            if (++DuelState.screen_substep > STAND_FRAMES) {
                 REG_BLDCNT = BLDCNT_STD | BLDCNT_BOT(BLDCNT_ALL | BLDCNT_BACKDROP);
                 REG_BLDALPHA = BLDALPHA_BUILD(16, 0);
                 DuelState.screen_substep = 0;
@@ -89,15 +97,15 @@ u16 RunWinScreen(void) {
         case 5: {
             u16 parted;
 
-            REG_BLDALPHA =
-                (u8)(16 - DuelState.screen_substep * 16 / 24) | (u8)(DuelState.screen_substep * 16 / 24) << 8;
+            REG_BLDALPHA = BLEND_WEIGHTS(16 - DuelState.screen_substep * 16 / LEAVE_FRAMES,
+                                         DuelState.screen_substep * 16 / LEAVE_FRAMES);
             progress = DuelState.screen_substep * 4;
-            parted = DuelState.screen_substep * 32 / 24;
+            parted = DuelState.screen_substep * 32 / LEAVE_FRAMES;
             DRAW_LEAVING(0x200, OBJ_64x64, 24 - parted);
             DRAW_LEAVING(0x300, OBJ_32x64, 96);
             DRAW_LEAVING(0x208, OBJ_64x64, 96 + parted);
             DuelState.screen_substep += 2;
-            if (DuelState.screen_substep > 24u) DuelState.screen_step++;
+            if (DuelState.screen_substep > LEAVE_FRAMES) DuelState.screen_step++;
             return 0;
         }
         case 6:

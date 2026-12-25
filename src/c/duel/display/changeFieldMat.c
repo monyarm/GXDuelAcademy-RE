@@ -1,10 +1,10 @@
 #include "global.h"
+#include "sheets.h"
 #include "game/gfx.h"
 #include "structs/DuelFieldState.h"
 #include "structs/FieldView.h"
 #include "structs/SaveData.h"
 
-extern const u8 sprites_field_shadow[];
 extern const u8 *const *const duel_field_designs[];
 extern const u8 *const duel_field_palettes[];
 void F_080992FC(void);
@@ -52,7 +52,7 @@ s32 ChangeFieldMat(u32 mat) {
             break;
         case 1:
             if (DuelFieldState.layout == 0) {
-                LoadTiles2D(OBJ_TILE_ADDRESS(0x200), sprites_field_shadow, 8, 8);
+                LOAD_SHEET(OBJ_TILE_ADDRESS(0x200), sprites_field_shadow);
                 F_080992FC();
                 REG_DISPCNT |= DISPCNT_WINOBJ;
             }
