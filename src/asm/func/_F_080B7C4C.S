@@ -159,7 +159,7 @@ F_080B7C4C:
     bl	LoadChosenCardPicture
     movs	r0, #2
     bl	SetCardMotion
-    bl	F_080B986C
+    bl	DrawCardListCursor
     add	sp, #4
     pop	{r3, r4, r5}
     mov	r8, r3

@@ -18,8 +18,8 @@ void ToggleCardListChoice(struct CardListEntry *entry) {
         default:
             if (CardListParams.required_count == 1) return;
     }
-    if (entry->unk_0_19) {
-        entry->unk_0_19 = 0;
+    if (entry->mark) {
+        entry->mark = 0;
         if (CardListParams.chosen_count >= count) CardListParams.chosen_count -= count;
         else CardListParams.chosen_count = 0;
         PlaySfx(2);
@@ -28,7 +28,7 @@ void ToggleCardListChoice(struct CardListEntry *entry) {
             PlaySfx(3);
             return;
         }
-        entry->unk_0_19 = 1;
+        entry->mark = 1;
         {
             u32 chosen = CardListParams.chosen_count;
             CardListParams.chosen_count = count + chosen;

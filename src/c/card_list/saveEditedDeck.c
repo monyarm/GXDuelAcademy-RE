@@ -1,5 +1,6 @@
 #include "global.h"
 #include "structs/CardListData.h"
+#include "structs/CardListScreen.h"
 
 /* the second list's half and what follows it, seen from there */
 struct SecondHalf
@@ -20,14 +21,14 @@ void SaveEditedDeck(void) {
     struct CardListHalf *list = &CardListData.lists[1];
     s32 i, copy;
 
-    GroupCardListEntries(1, 0);
+    GroupCardListEntries(1, DECK_PART_ALL);
     SortCardListByKey(1, CARD_GROUP_ALL, 0, 0);
     ClearSavedDeck(((struct SecondHalf *)list)->deck);
     for (i = 0; i < list->group_counts[0]; i++) {
         struct CardListEntry *entry = &list->entries[list->groups[CARD_GROUP_ALL][i]];
 
         for (copy = 0; copy < entry->location; copy++) {
-            if (entry->unk_0_19 > copy) AddCardToSideDeck(CardListData.deck, entry->card);
+            if (entry->mark > copy) AddCardToSideDeck(CardListData.deck, entry->card);
             else AddCardToMainDeck(CardListData.deck, entry->card);
         }
     }

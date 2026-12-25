@@ -26,7 +26,7 @@ s32 CheckChosenMaterials(void) {
     for (i = 0; i < list->count; i++) {
         struct CardListEntry entry = list->entries[i];
 
-        if (entry.unk_0_19 != 0) message[count++] = entry.location;
+        if (entry.mark != 0) message[count++] = entry.location;
     }
     CardListScreen.text_box_shown = 0;
     switch ((s32)F_0805A25C(EffectContext.unk_808, (u8 *)message, count)) {

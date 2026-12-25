@@ -73,7 +73,7 @@ ShowDeckPart:
     lsr	r1, r1, #28
     movs	r0, #1
     bl	GroupCardListEntries
-    bl	F_080ABE58
+    bl	CountListedCards
     ldr	r0, =0x00001808
     add	r6, r5, r0
     ldr	r0, [r6, #0]
@@ -206,7 +206,7 @@ ShowDeckPart:
     bl	SetCardMotion
 .L_skip_7:
     bl	LoadDeckEditBackground
-    bl	F_080B986C
+    bl	DrawCardListCursor
 .L_return:
     pop	{r4, r5, r6, r7}
     pop	{r0}

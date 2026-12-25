@@ -58,7 +58,7 @@ F_080BB444:
     movs	r1, #2
     orr	r0, r1
     strb	r0, [r2, #0]
-    bl	F_080ABE58
+    bl	CountListedCards
     bl	LoadCardListScreen
     movs	r0, #1
     pop	{r4, r5}

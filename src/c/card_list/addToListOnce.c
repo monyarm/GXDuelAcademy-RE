@@ -17,6 +17,6 @@ void AddToListOnce(u8 location) {
     }
     list->entries[list->count].card = LOCATION_CARD(location).card;
     list->entries[list->count].location = location;
-    list->entries[list->count].unk_0_19 = 0;
+    list->entries[list->count].mark = 0;
     list->count++;
 }

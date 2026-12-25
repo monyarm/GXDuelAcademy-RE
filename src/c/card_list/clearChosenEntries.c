@@ -18,6 +18,6 @@ void ClearChosenEntries(void) {
 
         entry->location = LOCATION_NONE;
         entry->card = 0;
-        entry->unk_0_19 = 0;
+        entry->mark = 0;
     }
 }

@@ -21,7 +21,7 @@ void LoadUnusedTrunkIntoList(u16 list) {
         if (count > 0) {
             entry->location = count;
             entry->card = card;
-            entry->unk_0_19 = 0;
+            entry->mark = 0;
             AddToCardGroups(&CardListData.lists[list], card, row);
             row++;
         }

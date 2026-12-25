@@ -2,7 +2,7 @@
 
 extern s32 card_list_sorts[];
 
-s32 F_080B72D4(u32 a0, u32 a1) {
+s32 GetCardListOrder(u32 a0, u32 a1) {
     if (a1 == 0) {
         if (a0 <= 11) {
             if (card_list_sorts[a0] == 0) {

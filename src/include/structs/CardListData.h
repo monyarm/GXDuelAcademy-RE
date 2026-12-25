@@ -5,7 +5,7 @@ struct CardListEntry
 {
     u32 card:11;
     u32 location:8;
-    u32 unk_0_19:2;
+    u32 mark:2;   /* of a deck: the copies in the side deck; of a duel: chosen; of the ban list: its row */
     u32 count:11; /* CostRemoveSpellCounters: the counters to take from this card */
 };
 ASSERT_SIZE(CardListEntry, 0x4);
@@ -15,6 +15,7 @@ enum CardListSource
 {
     CARD_LIST_TRUNK = 0,
     CARD_LIST_DECK = 1,
+    CARD_LIST_SAVED_DECK = 2,
     CARD_LIST_SIDE_DECK = 3,
     CARD_LIST_DUEL = 4,
     CARD_LIST_OTHER = 5,
@@ -86,13 +87,14 @@ struct CardListData
     u32 unk_E188_23:9;
     u16 unk_E18C;
     u8 unk_E18E[2];
-    u32 unk_E190;
-    u8 unk_E194;
-    u8 unk_E195;
-    u8 unk_E196;
+    u32 compare;
+    u8 main_count; /* of the edited deck (CountListedCards) */
+    u8 side_count;
+    u8 fusion_count;
     u8 unk_E197[1];
-    u16 unk_E198;
-    u16 unk_E19A;
+    /* when the side deck editor was opened */
+    u16 main_count_before;
+    u16 side_count_before;
 };
 ASSERT_SIZE(CardListData, 0xE19C);
 

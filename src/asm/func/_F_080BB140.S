@@ -68,7 +68,7 @@ F_080BB140:
     movs	r1, #0
     movs	r2, #1
     add	r3, r5, #0
-    bl	F_080AAD88
+    bl	AddCardToList
     b	.L_skip_3
 .L_skip_5:
     str	r1, [sp, #0]
@@ -76,13 +76,13 @@ F_080BB140:
     movs	r1, #0
     movs	r2, #0
     add	r3, r5, #0
-    bl	F_080AAD88
+    bl	AddCardToList
 .L_skip_3:
     add	r6, #1
     cmp	r6, r9
     blt	.L_loop
     add	r0, r5, #0
-    bl	F_080AAA5C
+    bl	RegroupCardList
     ldr	r2, =0x000070C0
     add	r0, r7, r2
     ldr	r0, [r0, #0]

@@ -15,13 +15,13 @@ void RemoveMissingCopiesFromDeck(void) {
     for (i = 0; i < half->count; i++) {
         struct CardListEntry *entry = &half->entries[i];
 
-        if ((s32)entry->location > (s32)entry->unk_0_19) {
-            over = entry->location - entry->unk_0_19;
+        if ((s32)entry->location > (s32)entry->mark) {
+            over = entry->location - entry->mark;
             for (; over > 0; over--)
                 if (!RemoveCardFromSideDeck(SAVE_DECK, entry->card)) break;
             for (; over > 0; over--)
                 if (!RemoveCardFromMainDeck(SAVE_DECK, entry->card)) break;
-            entry->location = entry->unk_0_19;
+            entry->location = entry->mark;
         }
     }
     DrawCopiesOfRow(CardListData.lists[0].chosen);

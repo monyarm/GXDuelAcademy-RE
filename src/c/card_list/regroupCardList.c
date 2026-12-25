@@ -5,7 +5,7 @@
 void GroupCardListEntries(u16 half, u16);
 void AddToCardGroups(struct CardListHalf *list, u16 card, u16 index);
 
-void F_080AAA5C(u16 half) {
+void RegroupCardList(u16 half) {
     struct CardListHalf *list = &CardListData.lists[half];
     s32 i;
 

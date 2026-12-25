@@ -5,7 +5,7 @@
 
 void SetPopupBlend(u32 frame);
 void SetPopupDarkness(u16 level);
-void F_080B986C(void);
+void DrawCardListCursor(void);
 void LoadDuelUiGraphics080ad728(void);
 void LoadCardInfoSprites(void);
 void LoadChosenCardPicture(struct CardListEntry *entry);
@@ -47,7 +47,7 @@ s32 CloseCardDescriptionPopup(void) {
         case 3:
             SetCardMotion(CARD_MOTION_ENTER);
             CardListScreen.mode = LIST_MODE_CARDS;
-            F_080B986C();
+            DrawCardListCursor();
             CardListScreen.rows_blended = 1;
             REG_DISPCNT &= ~DISPCNT_WIN0;
             CardListQueue.box_moving = 0;

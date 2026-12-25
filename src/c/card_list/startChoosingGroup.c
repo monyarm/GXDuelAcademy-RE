@@ -4,7 +4,7 @@
 u16 HasFusionGroups(void);
 void SetCardMotion(u32);
 void DrawChosenCardInfo(u32);
-void F_080B986C(void);
+void DrawCardListCursor(void);
 void LoadListButton(u32, u32 sort);
 
 void StartChoosingGroup(void) {
@@ -22,7 +22,7 @@ void StartChoosingGroup(void) {
         SetCardMotion(CARD_MOTION_LEAVE);
         DrawChosenCardInfo(0);
         CardListScreen.mode = LIST_MODE_GROUPS;
-        F_080B986C();
+        DrawCardListCursor();
         LoadListButton(0, sort);
     }
 }

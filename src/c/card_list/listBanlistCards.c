@@ -31,7 +31,7 @@ void ListBanlistCards(void) {
             u16 in_deck;
 
             listed->card = number;
-            listed->unk_0_19 = row;
+            listed->mark = row;
             list->groups[row][list->group_counts[row]++] = count;
             in_deck = CountCardInMainDeck(SAVE_DECK, number);
             in_deck += CountCardInSideDeck(SAVE_DECK, number);

@@ -52,7 +52,7 @@ s32 ConfirmListChoice(void) {
         for (i = 0; i < list->count; i++) {
             struct CardListEntry *entry = &list->entries[i];
 
-            if (entry->unk_0_19) LoadDataInWordChuncks(&CardListParams.chosen_entries[count++], entry, 4);
+            if (entry->mark) LoadDataInWordChuncks(&CardListParams.chosen_entries[count++], entry, 4);
         }
         CardListParams.chosen_count = count;
     }

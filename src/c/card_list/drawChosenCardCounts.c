@@ -37,7 +37,7 @@ void DrawChosenCardCounts(u16 list, u16 index) {
                     other = GetCardLocationInList((list + 1) & 1, card);
                     break;
                 case CARD_LIST_DECK:
-                    other = entry->unk_0_19;
+                    other = entry->mark;
                     count = entry->location - other;
                     DrawHeaderMarks(count, other);
                     return;

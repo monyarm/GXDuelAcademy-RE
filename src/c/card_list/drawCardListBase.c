@@ -7,7 +7,7 @@ void F_080AE0F8(u16 on);
 void PulsePaletteColor(u32, u32, u32);
 void F_080B86A8(u32);
 void DrawColumnCounts(void);
-void F_080B8634(void);
+void DrawDeckCounts(void);
 void F_080B8548(void);
 void AnimateChosenCard(void);
 void F_080ADC6C(void);
@@ -24,7 +24,7 @@ void DrawCardListBase(void) {
     PulsePaletteColor(1, 10, SysState.vblank_count >> 2);
     if (!CardListScreen.no_groups) F_080B86A8(CardListScreen.mode == LIST_MODE_GROUPS ? 1 : 0);
     DrawColumnCounts();
-    F_080B8634();
+    DrawDeckCounts();
     F_080B8548();
     AnimateChosenCard();
     F_080ADC6C();

@@ -106,7 +106,7 @@ RunDuelListMenuEntry:
     orr	r0, r2
     strb	r0, [r1, #0]
     movs	r0, #0
-    bl	F_080AAA5C
+    bl	RegroupCardList
     ldr	r4, =CardListScreen
     ldr	r3, =CardListData
     ldr	r0, =2 * CARD_LIST_HALF_SIZE

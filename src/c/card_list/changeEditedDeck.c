@@ -9,7 +9,7 @@ void PlaySfx(u32 id);
 void F_080AC288(void);
 void F_080BB140(u32 list, u32 deck);
 void F_080AB268(u32 list, u32 deck);
-void F_080ABE58(void);
+void CountListedCards(void);
 void DrawSecondListPictures(void);
 void ShowSecondListNames(void);
 
@@ -30,7 +30,7 @@ s32 ChangeEditedDeck(u16 deck) {
             F_080AC288();
             if (CardListData.unk_E188_0) F_080BB140(1, deck);
             else F_080AB268(1, deck);
-            F_080ABE58();
+            CountListedCards();
             if (CardListScreen.scroll[1].as_pictures) DrawSecondListPictures();
             else ShowSecondListNames();
             CardListQueue.box_moving = 0;

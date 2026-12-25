@@ -59,7 +59,7 @@ F_080AB268:
     movs	r1, #0
     movs	r2, #0
     add	r3, r7, #0
-    bl	F_080AAD88
+    bl	AddCardToList
     add	r5, #2
     add	r4, #1
     mov	r1, r8
@@ -100,7 +100,7 @@ F_080AB268:
     movs	r1, #0
     movs	r2, #1
     add	r3, r7, #0
-    bl	F_080AAD88
+    bl	AddCardToList
     add	r5, #2
     add	r4, #1
     mov	r1, r8
@@ -139,7 +139,7 @@ F_080AB268:
     movs	r1, #0
     movs	r2, #0
     add	r3, r7, #0
-    bl	F_080AAD88
+    bl	AddCardToList
     add	r5, #2
     add	r4, #1
     ldr	r0, [r6, #0]

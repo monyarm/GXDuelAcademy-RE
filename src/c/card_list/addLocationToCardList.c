@@ -12,6 +12,6 @@ void AddLocationToCardList(u8 location) {
         if (list->entries[i].location == location) return;
     list->entries[list->count].card = LOCATION_CARD(location).card;
     list->entries[list->count].location = location;
-    list->entries[list->count].unk_0_19 = 0;
+    list->entries[list->count].mark = 0;
     list->count++;
 }

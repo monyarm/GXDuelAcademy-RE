@@ -633,7 +633,7 @@ RunDeckListCommands:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_53:
-    ldr	r5, =CardListData_unk_E194
+    ldr	r5, =CardListData_main_count
     add	r0, r2, r5
     ldrb	r0, [r0, #0]
     cmp	r0, #39
@@ -653,9 +653,9 @@ RunDeckListCommands:
     movs	r0, #5
     b	.L_skip_56
 .L_skip_54:
-    ldr	r0, =CardListData_unk_E198
+    ldr	r0, =CardListData_main_count_before
     add	r1, r2, r0
-    ldr	r3, =CardListData_unk_E194
+    ldr	r3, =CardListData_main_count
     add	r0, r2, r3
     ldrh	r1, [r1, #0]
     ldrb	r0, [r0, #0]

@@ -4,16 +4,16 @@
 
 void DrawSmallNumber(u32 x, u32 y, u32 value);
 
-void F_080B8634(void) {
+void DrawDeckCounts(void) {
     struct CardListData *data = &CardListData;
 
     if (CardListScreen.no_groups) return;
     switch (data->screen) {
         case LIST_SCREEN_DECK_EDITOR:
         case LIST_SCREEN_SIDE_DECK_EDITOR:
-            DrawSmallNumber(108, 3, data->unk_E194);
-            DrawSmallNumber(132, 3, data->unk_E196);
-            DrawSmallNumber(156, 3, data->unk_E195);
+            DrawSmallNumber(108, 3, data->main_count);
+            DrawSmallNumber(132, 3, data->fusion_count);
+            DrawSmallNumber(156, 3, data->side_count);
             break;
     }
 }

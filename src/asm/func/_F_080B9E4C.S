@@ -216,7 +216,7 @@ F_080B9E4C:
     add	r0, r0, r1
     bl	ScrollToListEntry
 .L_skip_6:
-    bl	F_080B986C
+    bl	DrawCardListCursor
     cmp	r7, #0
     beq	.L_skip_15
     ldr	r1, =CardListData

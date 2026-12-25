@@ -11,10 +11,10 @@ u16 AddOpenedCardToList(u16 pack, u16 rarity, u16 card, u16 unk) {
     entry->card = card;
     if (rarity != 0) {
         entry->location = unk + 128;
-        entry->unk_0_19 = rarity - 1;
+        entry->mark = rarity - 1;
     } else {
         entry->location = unk;
-        entry->unk_0_19 = 0;
+        entry->mark = 0;
     }
     entry->count = pack;
     AddToCardGroups(list, card, list->count - 1);

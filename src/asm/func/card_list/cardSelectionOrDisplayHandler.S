@@ -53,7 +53,7 @@ CardSelectionOrDisplayHandler:
     orr	r0, r1
     strb	r0, [r2, #1]
 .L_skip_2:
-    bl	F_080ABE58
+    bl	CountListedCards
     ldr	r1, =CardListScreen
     ldr	r6, =CardListScreen_scroll + 0x4
     add	r1, r1, r6
@@ -222,7 +222,7 @@ CardSelectionOrDisplayHandler:
     orr	r1, r2
     strh	r1, [r0, #0]
 .L_skip_10:
-    bl	F_080B986C
+    bl	DrawCardListCursor
     ldr	r1, =CardListQueue
     movs	r0, #2
     neg	r0, r0

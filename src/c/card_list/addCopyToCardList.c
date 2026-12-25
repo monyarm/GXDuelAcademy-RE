@@ -15,7 +15,7 @@ u16 AddCopyToCardList(u16 card) {
         }
     }
     entry = &list->entries[list->count++];
-    entry->unk_0_19 = 0;
+    entry->mark = 0;
     entry->card = card;
     entry->location = 1;
     return list->count - 1;

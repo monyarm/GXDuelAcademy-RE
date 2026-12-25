@@ -14,7 +14,7 @@ s32 RunActivationSettings(void);
 s32 CloseActivationSettings(s32 a);
 void SetListRowHBlank(u16 on, u16 kind);
 void LoadCardListScreen(void);
-void F_080B986C(void);
+void DrawCardListCursor(void);
 void DrawCardListSprites(void);
 
 /* then comes back to the list */
@@ -57,7 +57,7 @@ void ShowListCardSettings(void) {
                 CardListScreen.box_step = 0;
                 CardListScreen.mode = LIST_MODE_CARDS;
                 SetCardMotion(CARD_MOTION_ENTER);
-                F_080B986C();
+                DrawCardListCursor();
                 CardListQueue.menu_open = 0;
                 CardListQueue.end = 0;
                 CardListQueue.first = 0;

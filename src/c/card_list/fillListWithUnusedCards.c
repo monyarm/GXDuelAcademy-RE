@@ -20,7 +20,7 @@ void FillListWithUnusedCards(u16 list, u16 a1, u16 a2, u16 a3, u16 a4) {
         if (count > 0) {
             entry->location = count;
             entry->card = card;
-            entry->unk_0_19 = 0;
+            entry->mark = 0;
             AddToCardGroups(&CardListData.lists[list], card, row);
             row++;
         }

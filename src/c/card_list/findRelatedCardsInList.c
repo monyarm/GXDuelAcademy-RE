@@ -11,7 +11,7 @@ struct RelatedCards2
     u8 count:4;
     u8 c;
 };
-s32 F_080AB6EC(u16 list, u16 sort, u32 a2, struct CardListEntry *entry);
+s32 CanMoveRelatedCards(u16 list, u16 sort, u32 a2, struct CardListEntry *entry);
 
 /* looks which records of a card's related cards have a card in the list; shows the only one or opens a menu of them;
    returns 0 if there is none */
@@ -26,7 +26,7 @@ s32 FindRelatedCardsInList(struct RelatedCards *related, u16 sort, u16 list, u16
     for (i = 0; i < ((struct RelatedCards2 *)related)->count; i++) {
         entries[1].card = CardIdToNumber(related->cards[i]);
         entries[1].location = 1;
-        if (F_080AB6EC(list, sort, 2, entries)) found[count++] = i;
+        if (CanMoveRelatedCards(list, sort, 2, entries)) found[count++] = i;
     }
     if (count == 0) return 0;
     if (count == 1) CardListScreen.related_index = found[0];

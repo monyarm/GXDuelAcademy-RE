@@ -14,7 +14,7 @@ void InitDeckMenuEntries(void) {
     for (i = 0; i < list->count; i++) {
         struct CardListEntry *entry = &list->entries[i];
 
-        if (entry->location > entry->unk_0_19) {
+        if (entry->location > entry->mark) {
             CardListScreen.menu_entries |= 2;
             break;
         }

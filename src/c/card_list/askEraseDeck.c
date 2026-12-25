@@ -19,7 +19,7 @@ void EnablePdaWindow(void);
 void ClearSavedDeck(s32 deck);
 void ClearSavedDeckName(u32 deck);
 void F_080AB268(u32 list, u32 deck);
-void F_080ABE58(void);
+void CountListedCards(void);
 void DrawSecondListPictures(void);
 void ShowSecondListNames(void);
 
@@ -43,7 +43,7 @@ void AskEraseDeck(void) {
                     ClearSavedDeck(CardListScreen.deck);
                     ClearSavedDeckName(CardListScreen.deck);
                     F_080AB268(1, CardListScreen.deck);
-                    F_080ABE58();
+                    CountListedCards();
                     if (CardListScreen.scroll[1].as_pictures) DrawSecondListPictures();
                     else ShowSecondListNames();
                 }

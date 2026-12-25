@@ -294,7 +294,7 @@ F_08088494:
     bl	LoadDataInWordChuncks
     bl	PlaceFirstListNames
 .L_skip_14:
-    bl	F_080B986C
+    bl	DrawCardListCursor
     movs	r0, #1
 .L_skip_7:
     movs	r3, #233

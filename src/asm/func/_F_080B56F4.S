@@ -160,7 +160,7 @@ F_080B56F4:
     strb	r0, [r1, #0]
     movs	r0, #5
     bl	SetCardMotion
-    bl	F_080B986C
+    bl	DrawCardListCursor
     ldr	r2, =CardListQueue
     movs	r0, #3
     neg	r0, r0

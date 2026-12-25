@@ -6,7 +6,7 @@
 void ClearCardList(void);
 void LoadTrunkIntoList(u16 list);
 void F_080AB268(u16 list, u16 deck);
-void F_080ABE58(void);
+void CountListedCards(void);
 void LoadCardListScreen(void);
 
 s32 OpenDeckEditor(u16 a) {
@@ -19,7 +19,7 @@ s32 OpenDeckEditor(u16 a) {
     CardListScreen.unk_1903_0 = SaveData.player.dorm;
     CardListData.active_list = 0;
     CardListScreen.view = LIST_VIEW_BOTH;
-    F_080ABE58();
+    CountListedCards();
     LoadCardListScreen();
     return 1;
 }

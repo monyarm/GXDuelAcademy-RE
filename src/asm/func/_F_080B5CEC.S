@@ -119,7 +119,7 @@ F_080B5CEC:
     ldr	r1, [sp, #28]
     mov	r2, sl
     mov	r3, sp
-    bl	F_080AB6EC
+    bl	CanMoveRelatedCards
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     add	sp, #36

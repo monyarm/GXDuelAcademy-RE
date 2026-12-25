@@ -5,7 +5,7 @@
 void DrawChosenCardInfo(struct CardListEntry *entry);
 void DrawChosenCardCounts(u32 list, u32 entry);
 void LoadChosenCardPicture(struct CardListEntry *entry);
-void F_080B986C(void);
+void DrawCardListCursor(void);
 
 /* chooses the entry the cursor is on and shows its card */
 void ShowCardAtCursor(void) {
@@ -20,5 +20,5 @@ void ShowCardAtCursor(void) {
     DrawChosenCardInfo(entry);
     DrawChosenCardCounts(CardListData.active_list, half->chosen);
     LoadChosenCardPicture(entry);
-    F_080B986C();
+    DrawCardListCursor();
 }

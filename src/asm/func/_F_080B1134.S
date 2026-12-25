@@ -381,7 +381,7 @@ F_080B1134:
 .L_skip_21:
     bl	ShowFirstListNames
 .L_skip_20:
-    bl	F_080B986C
+    bl	DrawCardListCursor
     pop	{r3, r4, r5}
     mov	r8, r3
     mov	r9, r4
