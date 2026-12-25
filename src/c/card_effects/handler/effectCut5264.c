@@ -1,0 +1,19 @@
+#include "global.h"
+#include "game/duel.h"
+#include "structs/CardEffectArgs.h"
+
+// used only by cut card 5264 (Skull Lair); names from the Konami card id (YGOPRODeck)
+
+void F_08015A24(s32 player, s32 slot);
+
+s32 EffectCut5264(struct CardEffectArgs *args) {
+    if (!args->negated && args->target_count == 2) {
+        u8 target = args->targets[0]; /* a location, taken for a slot << 8 | player: the slot is always 0 */
+        u8 player = LOW_BYTE(target);
+        u8 slot = HIGH_BYTE(target);
+        u16 card = GetMonsterCardNumber(player, slot);
+
+        if (IsMonsterFaceUp(player, slot) && card) F_08015A24(player, slot);
+    }
+    return 0;
+}

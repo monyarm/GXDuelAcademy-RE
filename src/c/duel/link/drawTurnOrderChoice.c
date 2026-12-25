@@ -8,8 +8,8 @@
 #include "game/save.h"
 
 void DrawQuestionTitleBar(s32 x);
-void F_0809AAB4(s32 x, s32 y, u32 tile);
-void F_0809AB18(s32 x, s32 y, u32 tile);
+void DrawChoiceFromLeft(s32 x, s32 y, u32 tile);
+void DrawChoiceFromRight(s32 x, s32 y, u32 tile);
 
 /* DuelSettings.chooses_order in the sign bit, as this function tests it */
 #define CHOOSES_ORDER ((s32)(*(u32 *)&DuelSettings << 13))
@@ -32,9 +32,9 @@ void DrawTurnOrderChoice(void) {
     ObjAnimeSetPalette(&DuelFieldState.objects[0], color);
     DrawQuestionTitleBar(out);
     ObjAnimeSetPalette(&DuelFieldState.objects[0], DuelSettings.choice ? 0 : chosen);
-    F_0809AAB4(choices_out, 48, 0x290);
+    DrawChoiceFromLeft(choices_out, 48, 0x290);
     ObjAnimeSetPalette(&DuelFieldState.objects[0], DuelSettings.choice ? chosen : 0);
-    F_0809AB18(choices_out, 112, 0x2D0);
+    DrawChoiceFromRight(choices_out, 112, 0x2D0);
     if (DuelSettings.step == 0) {
         struct ObjAnime *cursor = &DuelFieldState.objects[1];
 

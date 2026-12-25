@@ -93,7 +93,7 @@ F_0809B800:
     lsl	r2, r2, #2
     add	r0, r7, #0
     movs	r1, #48
-    bl	F_0809AAB4
+    bl	DrawChoiceFromLeft
     ldr	r3, =DuelFieldState + 0x38
     ldr	r2, =DuelSettings
     movs	r0, #1
@@ -123,7 +123,7 @@ F_0809B800:
     lsl	r2, r2, #2
     add	r0, r7, #0
     movs	r1, #112
-    bl	F_0809AB18
+    bl	DrawChoiceFromRight
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0

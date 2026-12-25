@@ -69,6 +69,18 @@ static inline u16 OtherPlayer(u16 player) {
 /* the same where the code does not narrow the slot to its type before the test */
 #define IS_TOKEN_SLOT_U32(slot) ((slot) - TOKEN_SLOT_FIRST <= TOKEN_SLOT_COUNT - 1u)
 
+/* in a CanTarget function: no Token can be the target */
+#define REFUSE_TOKEN(location)                                \
+    do {                                                      \
+        if (IS_TOKEN_SLOT(LOCATION_SLOT(location))) return 0; \
+    } while (0)
+
+/* a step of a handler that summons EffectContext.handler_counter Tokens one by one: to the label next after each */
+#define SUMMON_NEXT_TOKEN(summon)                               \
+    do {                                                        \
+        if (EffectContext.handler_counter && summon) goto next; \
+    } while (0)
+
 /* players as a bit mask (bit = player): FindCardInZones and friends */
 #define PLAYER_MASK(player) MASK_BIT(player)
 #define PLAYER_MASK_BOTH    3

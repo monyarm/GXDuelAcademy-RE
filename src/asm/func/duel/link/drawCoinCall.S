@@ -81,7 +81,7 @@ DrawCoinCall:
     lsl	r2, r2, #2
     add	r0, r7, #0
     movs	r1, #48
-    bl	F_0809AAB4
+    bl	DrawChoiceFromLeft
     ldr	r3, =DuelFieldState + 0x38
     ldr	r2, =DuelSettings
     movs	r0, #1
@@ -112,7 +112,7 @@ DrawCoinCall:
     lsl	r2, r2, #2
     add	r0, r7, #0
     movs	r1, #112
-    bl	F_0809AB18
+    bl	DrawChoiceFromRight
     ldr	r1, =DuelSettings
     ldrb	r3, [r1, #0]
     cmp	r3, #3

@@ -91,7 +91,7 @@ F_0809B590:
     lsl	r2, r2, #2
     mov	r0, sl
     movs	r1, #48
-    bl	F_0809AAB4
+    bl	DrawChoiceFromLeft
     mov	r0, r8
     ldrb	r1, [r6, #2]
     and	r0, r1
@@ -111,7 +111,7 @@ F_0809B590:
     lsl	r2, r2, #2
     mov	r0, sl
     movs	r1, #112
-    bl	F_0809AB18
+    bl	DrawChoiceFromRight
     ldrb	r0, [r6, #0]
     cmp	r0, #2
     bhi	.L_return

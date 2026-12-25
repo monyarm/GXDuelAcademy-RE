@@ -171,7 +171,7 @@ F_0809B1E4:
     lsl	r2, r2, #2
     mov	r0, sl
     add	r1, r3, #0
-    bl	F_0809AAB4
+    bl	DrawChoiceFromLeft
     ldr	r3, =DuelFieldState + 0x38
     ldr	r1, =DuelSettings
     movs	r2, #0
@@ -197,7 +197,7 @@ F_0809B1E4:
     lsl	r2, r2, #2
     mov	r0, sl
     add	r1, r4, #0
-    bl	F_0809AB18
+    bl	DrawChoiceFromRight
     b	.L_skip_12
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -231,7 +231,7 @@ F_0809B1E4:
     lsl	r2, r2, #2
     mov	r0, sl
     movs	r1, #48
-    bl	F_0809AAB4
+    bl	DrawChoiceFromLeft
     mov	r0, r9
     ldrb	r1, [r5, #2]
     and	r0, r1
@@ -251,7 +251,7 @@ F_0809B1E4:
     lsl	r2, r2, #2
     mov	r0, sl
     movs	r1, #80
-    bl	F_0809AB18
+    bl	DrawChoiceFromRight
     mov	r0, r9
     ldrb	r5, [r5, #2]
     and	r0, r5
@@ -271,7 +271,7 @@ F_0809B1E4:
     lsl	r2, r2, #2
     mov	r0, sl
     movs	r1, #112
-    bl	F_0809AAB4
+    bl	DrawChoiceFromLeft
     b	.L_skip_12
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -300,7 +300,7 @@ F_0809B1E4:
     lsl	r2, r2, #2
     mov	r0, sl
     movs	r1, #48
-    bl	F_0809AAB4
+    bl	DrawChoiceFromLeft
     mov	r0, r8
     ldrb	r5, [r5, #2]
     and	r0, r5
@@ -320,7 +320,7 @@ F_0809B1E4:
     lsl	r2, r2, #2
     mov	r0, sl
     movs	r1, #112
-    bl	F_0809AB18
+    bl	DrawChoiceFromRight
 .L_skip_12:
     add	sp, #4
     pop	{r3, r4, r5}

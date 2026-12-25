@@ -125,7 +125,7 @@ F_0809AFB0:
     lsl	r2, r2, #2
     ldr	r0, [sp, #0]
     movs	r1, #48
-    bl	F_0809AAB4
+    bl	DrawChoiceFromLeft
     mov	r0, r8
     ldrb	r3, [r7, #2]
     and	r0, r3
@@ -144,7 +144,7 @@ F_0809AFB0:
     lsl	r2, r2, #2
     ldr	r0, [sp, #0]
     movs	r1, #80
-    bl	F_0809AB18
+    bl	DrawChoiceFromRight
     mov	r0, r8
     ldrb	r7, [r7, #2]
     and	r0, r7
@@ -164,7 +164,7 @@ F_0809AFB0:
     lsl	r2, r2, #2
     ldr	r0, [sp, #0]
     movs	r1, #112
-    bl	F_0809AAB4
+    bl	DrawChoiceFromLeft
     b	.L_skip_14
     .ltorg
 .L_skip_10:
@@ -211,7 +211,7 @@ F_0809AFB0:
     lsl	r2, r2, #2
     ldr	r0, [sp, #0]
     add	r1, r3, #0
-    bl	F_0809AAB4
+    bl	DrawChoiceFromLeft
     mov	r0, r8
     ldrb	r7, [r7, #2]
     and	r0, r7
@@ -231,7 +231,7 @@ F_0809AFB0:
     lsl	r2, r2, #2
     ldr	r0, [sp, #0]
     ldr	r1, [sp, #4]
-    bl	F_0809AB18
+    bl	DrawChoiceFromRight
 .L_skip_14:
     ldr	r2, =DuelSettings
     ldrb	r0, [r2, #0]

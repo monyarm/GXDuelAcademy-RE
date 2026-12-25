@@ -107,4 +107,8 @@ ASSERT_SIZE(Duelist, 0x2B08);
 
 extern struct Duelist Duelist[2];
 
+static inline u32 GetHandCard(u32 player, s32 i) {
+    return Duelist[player].hand[i];
+}
+
 #endif

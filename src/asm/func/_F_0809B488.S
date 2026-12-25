@@ -106,7 +106,7 @@ F_0809B488:
     lsl	r2, r2, #2
     mov	r0, sl
     movs	r1, #48
-    bl	F_0809AAB4
+    bl	DrawChoiceFromLeft
     mov	r0, r8
     ldrb	r7, [r7, #2]
     and	r0, r7
@@ -126,7 +126,7 @@ F_0809B488:
     lsl	r2, r2, #2
     mov	r0, sl
     movs	r1, #112
-    bl	F_0809AB18
+    bl	DrawChoiceFromRight
     pop	{r3, r4, r5}
     mov	r8, r3
     mov	r9, r4

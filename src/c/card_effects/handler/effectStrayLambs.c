@@ -13,8 +13,7 @@ s32 EffectStrayLambs(struct CardEffectArgs *args, u32 target) {
                 EffectContext.handler_counter = 2;
                 EffectContext.handler_step--;
             case EFFECT_HANDLER_STEP_127:
-                if (EffectContext.handler_counter == 0) return 0;
-                if (SummonTokenInPosition(args->player, args->player, TOKEN_LAMB, 1)) goto next;
+                SUMMON_NEXT_TOKEN(SummonTokenInPosition(args->player, args->player, TOKEN_LAMB, 1));
                 return 0;
             case EFFECT_HANDLER_STEP_126:
                 if (EffectContext.handler_counter) return EFFECT_HANDLER_STEP_127;
