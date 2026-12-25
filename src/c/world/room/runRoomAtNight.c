@@ -10,7 +10,7 @@
 
 extern const StepFunc night_room_steps[];
 
-void F_0809E094(void);
+void CountRoomFrame(void);
 void F_0809E0A4(void);
 
 s32 RunRoomAtNight(void) {
@@ -19,11 +19,11 @@ s32 RunRoomAtNight(void) {
     if (night_room_steps[step = SysState.step_1] != NULL) {
         s32 current;
 
-        if (HAS_FRAME_WORK(step)) F_0809E094();
+        if (HAS_FRAME_WORK(step)) CountRoomFrame();
         if (night_room_steps[SysState.step_1]()) {
             SysState.step_1++;
             RESET_STEPS_FROM_2();
-            RoomState.unk_154_0 = 0;
+            RoomState.step_started = 0;
         }
         current = SysState.step_1;
         if (HAS_FRAME_WORK(current)) F_0809E0A4();

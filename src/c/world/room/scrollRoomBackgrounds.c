@@ -13,8 +13,8 @@ void UploadLayers(void);
 
 void ScrollRoomBackgrounds(void) {
     UploadLayers();
-    if (RoomState.unk_150) RoomState.unk_150();
-    if (!RoomState.unk_154_4) {
+    if (RoomState.frame_callback) RoomState.frame_callback();
+    if (!RoomState.background_off) {
         REG_BG0HOFS = RoomState.scroll_x;
         REG_BG0VOFS = RoomState.scroll_y;
         REG_BG2HOFS = RoomDialog.x + RoomState.scroll_x;

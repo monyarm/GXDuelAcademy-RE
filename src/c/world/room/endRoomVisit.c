@@ -14,7 +14,7 @@ void FadeOutMusic(void);
 s32 EndRoomVisit(void) {
     u16 args[2];
 
-    args[0] = RoomState.unk_146;
+    args[0] = RoomState.message;
     args[1] = 0;
     if (RunEventCommand(5, args) == 1) {
         ResetRoomWindows2();

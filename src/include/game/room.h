@@ -3,7 +3,6 @@
 
 #include "structs/SysState.h"
 
-/* The steps of night_room_steps (SysState.step_1), the visit of the player's own room that ends the day. */
 /* what the menu of one's room offers (room_menu_options) */
 enum RoomOption
 {
@@ -14,6 +13,17 @@ enum RoomOption
     ROOM_OPTION_CANCEL = 5,
 };
 
+/* what the player thinks at the end of a visit, or before going to bed (RoomState.message): texts of the pool */
+enum RoomMessage
+{
+    MESSAGE_TOMORROW_IS_SATURDAY = 50,
+    MESSAGE_TOMORROW_IS_SUNDAY = 51,
+    MESSAGE_TIRED = 52,
+    MESSAGE_PLANS_TODAY = 90,
+    MESSAGE_TOO_NERVOUS = 91,
+};
+
+/* The steps of night_room_steps (SysState.step_1), the visit of the player's own room that ends the day. */
 enum NightRoomStep
 {
     NIGHT_ROOM_INIT,

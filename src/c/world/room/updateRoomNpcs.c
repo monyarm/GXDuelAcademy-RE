@@ -9,7 +9,7 @@ void UpdateLayers(void);
 void UpdateRoomNpcs(void) {
     u32 i;
 
-    if (!RoomState.unk_154_5) {
+    if (!RoomState.npcs_off) {
         for (i = 0; i < 2; i++) {
             if (RoomNpcs.slides[i].moving && SlideRoomNpc(i) == 1) RoomNpcs.slides[i].moving = 0;
             F_08002024(i, (u16)(RoomNpcs.slides[i].x - RoomState.scroll_x) |

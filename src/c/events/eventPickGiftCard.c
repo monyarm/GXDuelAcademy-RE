@@ -40,11 +40,11 @@ s32 EventPickGiftCard(void) {
     u16 count[8]; /* only the first is used */
     u32 i;
 
-    if (!RoomState.unk_154_7) {
+    if (!RoomState.work_cleared) {
         CommandWork.step = 0;
         CommandWork.wait_frames = 0;
         for (i = 0; i < 8; i++) CommandWork.counters[i] = 0;
-        RoomState.unk_154_7 = 1;
+        RoomState.work_cleared = 1;
     }
     switch (CommandWork.step) {
         case 0:

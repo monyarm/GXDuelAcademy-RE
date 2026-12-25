@@ -144,10 +144,11 @@ struct SysState
     u16 event; /* the script the room screen starts with */
     u16 unk_214;
     u16 unk_216[4];
-    u16 days_passed;   /* since the date was last shown (AdvanceTime) */
-    u16 map_area;      /* the map cursor starts there; 0xFFFF: where the player is */
-    u8 date_shown:1;   /* today's, on a black screen (ShowDate) */
-    u8 room_visited:2; /* in this part of the day; nothing sets 2 or 3, which LoadRoomScreen tests */
+    u16 days_passed; /* since the date was last shown (AdvanceTime) */
+    u16 map_area;    /* the map cursor starts there; 0xFFFF: where the player is */
+    u8 date_shown:1; /* today's, on a black screen (ShowDate) */
+    u8 room_visited
+        :2; /* in this part of the day; 2 and 3 after a mail on the last night of the week (LeaveRoomForWeekend) */
     u8 unk_222_3:1;
     u8 unk_222_4:1;
     u8 rooms_set_up:1; /* for this part of the day (SetUpPartOfDay) */

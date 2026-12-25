@@ -4,7 +4,7 @@
 
 void AnimateRoomCorner(void) {
     u16 *map = BG_MAP_CELL(28, 27, 0);
-    u16 frame = Mod(Div(RoomState.unk_8, 20), 6);
+    u16 frame = Mod(Div(RoomState.frame_count, 20), 6);
     u16 tile;
     u32 x, y;
 

@@ -12,15 +12,15 @@ u16 LeaveRoomForNextDay(void);
 u16 LoadRoomScreen(void);
 u16 ShowBedtimeThought(void);
 u16 EndRoomVisit(void);
-u16 F_0809EA88(void);
-u16 RenderRoomMenu(void);
-u16 F_0809F0F4(void);
+u16 ShowYouHaveMail(void);
+u16 OpenRoomMenu(void);
+u16 ChooseRoomMenuOption(void);
 u16 CloseLetterbox(void);
-u16 RoomMenuInputHandler(void);
+u16 RunRoomMenuOption(void);
 u16 LeaveRoomForPda(void);
 u16 RunPuzzleMenu(void);
 u16 RunRoomTimedDuelSelect(void);
-u16 F_0809F68C(void);
+u16 LeaveRoomForWeekend(void);
 u16 RunRoomStartAgain(void);
 u16 AdvanceTimeInRoom(void);
 u16 F_0809E468(void);
@@ -73,15 +73,15 @@ const StepFunc night_room_steps[] = {
     FadeInRoom,
     ShowBedtimeThought,
     EndRoomVisit,
-    F_0809EA88,
-    RenderRoomMenu,
-    F_0809F0F4,
+    ShowYouHaveMail,
+    OpenRoomMenu,
+    ChooseRoomMenuOption,
     CloseLetterbox,
-    RoomMenuInputHandler,
+    RunRoomMenuOption,
     LeaveRoomForPda,
     RunPuzzleMenu,
     RunRoomTimedDuelSelect,
-    F_0809F68C,
+    LeaveRoomForWeekend,
     RunRoomStartAgain,
     AdvanceTimeInRoom,
     ShowBedtimeThought,

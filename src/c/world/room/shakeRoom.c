@@ -12,8 +12,8 @@ s32 ShakeRoom(s32 shake) {
 
     if (frames <= 0) frames = 40;
     if (distance <= 0) distance = 16;
-    if (!RoomState.unk_154_6) {
-        RoomState.unk_154_6 = 1;
+    if (!RoomState.called_before) {
+        RoomState.called_before = 1;
         RoomDialog.shake_frames = frames;
     } else {
         s32 now;
@@ -33,7 +33,7 @@ s32 ShakeRoom(s32 shake) {
         }
         RoomState.scroll_y = offset;
         if (RoomDialog.shake_frames == 0) {
-            RoomState.unk_154_6 = 0;
+            RoomState.called_before = 0;
             return 1;
         }
     }

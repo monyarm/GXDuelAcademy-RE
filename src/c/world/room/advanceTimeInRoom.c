@@ -7,6 +7,6 @@ u32 AdvanceTimeInRoom(void) {
     AdvanceTime();
     RoomState.wait_frames = 30;
     RoomState.command_started = 0;
-    RoomState.unk_154_7 = 0;
+    RoomState.work_cleared = 0;
     return 1;
 }

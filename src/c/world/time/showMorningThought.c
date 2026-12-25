@@ -15,12 +15,12 @@ s32 ShowMorningThought(void) {
     u16 args[2];
     u32 day;
 
-    if (!RoomState.unk_154_0) {
+    if (!RoomState.step_started) {
         day = WEEKDAY(SaveData.today);
         if (day == 6 || day == 0) PlayMusic(MUSIC_WEEKEND);
         else PlayMusic(MUSIC_WEEKDAY);
         F_0809E2D8();
-        RoomState.unk_154_0 = 1;
+        RoomState.step_started = 1;
     }
     day = WEEKDAY(SaveData.today);
     if (day == 0 || day == 6) args[0] = 53;

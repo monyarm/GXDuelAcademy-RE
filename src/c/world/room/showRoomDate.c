@@ -9,7 +9,7 @@ u16 ShowDate(struct Sprite **sprites, s32 count, u32 *step, s32 *timer);
 u16 ShowRoomDate(void) {
     u32 step = SysState.step_2;
     s32 timer = RoomState.wait_frames;
-    u16 done = ShowDate((struct Sprite **)&RoomState.unk_24, (s16)RoomState.counters[0], &step, &timer);
+    u16 done = ShowDate(RoomState.sprites, RoomState.counters[0], &step, &timer);
 
     SysState.step_2 = step;
     RoomState.wait_frames = timer;

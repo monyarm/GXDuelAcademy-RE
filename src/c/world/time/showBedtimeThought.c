@@ -1,5 +1,6 @@
 #include "global.h"
 #include "game/calendar.h"
+#include "game/room.h"
 #include "structs/RoomState.h"
 #include "structs/SaveData.h"
 
@@ -8,14 +9,14 @@ s32 ShowBedtimeThought(void) {
     if (RoomState.wait_frames <= 0) {
         RoomState.wait_frames = 0;
         switch (WEEKDAY(SaveData.today)) {
-            case 5:
-                RoomState.unk_146 = 50;
+            case FRIDAY:
+                RoomState.message = MESSAGE_TOMORROW_IS_SATURDAY;
                 break;
-            case 6:
-                RoomState.unk_146 = 51;
+            case SATURDAY:
+                RoomState.message = MESSAGE_TOMORROW_IS_SUNDAY;
                 break;
             default:
-                RoomState.unk_146 = 52;
+                RoomState.message = MESSAGE_TIRED;
                 break;
         }
         return 1;

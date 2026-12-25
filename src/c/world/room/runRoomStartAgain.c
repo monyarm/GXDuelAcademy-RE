@@ -13,12 +13,12 @@ void F_080A1814(void);
 s32 RunRoomStartAgain(void) {
     u32 i;
 
-    if (!RoomState.unk_154_0) {
+    if (!RoomState.step_started) {
         SysState.step_2 = 1;
         RoomState.command_started = 0;
-        RoomState.unk_154_7 = 0;
+        RoomState.work_cleared = 0;
         for (i = 0; i < 8; i++) RoomState.counters[i] = 0;
-        RoomState.unk_154_0 = 1;
+        RoomState.step_started = 1;
     }
     if (room_steps[SysState.step_2]()) {
         SysState.step_2++;

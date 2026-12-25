@@ -29,7 +29,7 @@ s32 EventWrittenExam(const u16 *args) {
         for (i = 0; i < 8; i++) RoomState.counters[i] = 0;
         RoomState.wait_frames = 0;
         InitExamScreen(&ExamScreen, &RoomNpcs, MessageText, 10);
-        RoomState.unk_150 = ExamVBlank;
+        RoomState.frame_callback = ExamVBlank;
         ExamScreen.owns_vblank = 0;
         ClearScreenFade();
         RoomState.step = 0;
@@ -62,7 +62,7 @@ s32 EventWrittenExam(const u16 *args) {
             break;
         case 2:
             if (RoomMenuTransitionUpdate(event, 1) == 1) {
-                RoomState.unk_150 = NULL;
+                RoomState.frame_callback = NULL;
                 FadeScreenToBlack();
                 RoomState.step++;
             }
