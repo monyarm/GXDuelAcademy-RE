@@ -2,7 +2,7 @@
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 
-void F_080AF904(struct CardListEntry *entry);
+void DrawChosenCardInfo(struct CardListEntry *entry);
 void F_080B986C(void);
 void SetCardMotion(u32 motion);
 
@@ -13,7 +13,7 @@ void ShowEmptyCardList(void) {
     CardListScreen.scroll[CardListData.active_list].top = 0;
     CardListScreen.scroll[CardListData.active_list].cursor = 2;
     list->chosen = 0xFFF;
-    F_080AF904(NULL);
+    DrawChosenCardInfo(NULL);
     F_080B986C();
-    SetCardMotion(4);
+    SetCardMotion(CARD_MOTION_LEAVE);
 }

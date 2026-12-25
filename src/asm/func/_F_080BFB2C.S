@@ -583,13 +583,13 @@ F_080BFB2C:
     lsr	r4, r4, #18
     add	r4, r4, r6
     add	r0, r4, #0
-    bl	F_080AF904
+    bl	DrawChosenCardInfo
     ldrh	r5, [r5, #0]
     lsl	r0, r5, #20
     lsr	r0, r0, #20
     bl	DrawCopiesOfRow
     add	r0, r4, #0
-    bl	CardDisplayRenderer
+    bl	LoadChosenCardPicture
     movs	r0, #0
     bl	PlaySfx
 .L_skip_20:

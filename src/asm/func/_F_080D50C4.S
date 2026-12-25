@@ -59,13 +59,13 @@ F_080D50C4:
     lsr	r4, r4, #18
     add	r4, r4, r6
     add	r0, r4, #0
-    bl	F_080AF904
+    bl	DrawChosenCardInfo
     ldrh	r5, [r5, #0]
     lsl	r0, r5, #20
     lsr	r0, r0, #20
     bl	DrawCountOfRow
     add	r0, r4, #0
-    bl	CardDisplayRenderer
+    bl	LoadChosenCardPicture
     bl	DarkenOtherRows
     pop	{r4, r5, r6}
     pop	{r0}

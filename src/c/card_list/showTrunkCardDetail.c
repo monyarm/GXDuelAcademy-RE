@@ -21,14 +21,14 @@ void ShowTrunkCardDetail(void) {
 
     switch (TrunkScreen.box_step) {
         case 0:
-            if (CardListScreen.card_motion > 1) return;
+            if (CardListScreen.card_motion > CARD_MOTION_SHOWN) return;
             CardListScreen.rows_blended = 0;
             if (!FadeOutDuelCardList()) return;
             REG_IME = 0;
             REG_IE &= ~2;
             REG_IME = 1;
             OpenCardDetailScreen(GetCardListCard(0, data->lists[0].chosen), 0, UnkRam_0203B0C0, &ScreenWork);
-            SetCardMotion(0);
+            SetCardMotion(CARD_MOTION_HIDDEN);
             TrunkScreen.detail_shown = 1;
             TrunkScreen.box_step = 2;
             break;
@@ -36,13 +36,13 @@ void ShowTrunkCardDetail(void) {
             if (RunCardDetailScreen()) {
                 if (CardListScreen.unk_18D8_0) SetListRowHBlank(1, CardListScreen.unk_18DA);
                 LoadBanlistScreen();
-                SetCardMotion(0);
+                SetCardMotion(CARD_MOTION_HIDDEN);
                 TrunkScreen.box_step = 3;
             }
             break;
         case 3:
             if (FadeInDuelCardList()) {
-                SetCardMotion(5);
+                SetCardMotion(CARD_MOTION_ENTER);
                 TrunkScreen.box_step = 0;
                 TrunkScreen.detail_shown = 0;
                 TrunkScreen.step = 0;

@@ -14,7 +14,7 @@ void StartChoosingCard(void) {
         ShowEmptyCardList();
     } else {
         CardListScreen.mode = LIST_MODE_CARDS;
-        SetCardMotion(5);
+        SetCardMotion(CARD_MOTION_ENTER);
         ShowCardAtCursor();
     }
 }

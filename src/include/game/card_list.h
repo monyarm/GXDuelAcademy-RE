@@ -158,14 +158,7 @@ enum CardListMessage
         return CARD_STATS_##STAT(card_stats[card]) * 10;                  \
     }
 
-/* unk_18DE_0 is 0 or 1 while the box DrawPasswordCard draws stands still and 2..5 while it slides (F_080B8BA8);
-   the code tests the whole halfword */
-struct CardListBoxState
-{
-    u8 unk_0[0x18DE];
-    u16 state;
-};
-#define CARD_LIST_BOX_MOVING (((struct CardListBoxState *)&CardListScreen)->state > 1)
+#define CHOSEN_CARD_MOVES (CardListScreen.card_motion > CARD_MOTION_SHOWN)
 
 /* calls the handler of a key; one that returns non-zero took the key press, and the function is done */
 #define TAKE_KEY(keys, key, handler) \
@@ -185,7 +178,7 @@ struct CardListBoxState
         if (CardListScreen.text_box_shown) return;                                                   \
         if (CardListQueue.menu_open) return;                                                         \
         idle();                                                                                      \
-        if (CARD_LIST_BOX_MOVING) return;                                                            \
+        if (CHOSEN_CARD_MOVES) return;                                                               \
         TAKE_KEY(keys_pressed, KEY_L, on_l);                                                         \
         TAKE_KEY(keys_released, KEY_R, on_r_released);                                               \
         TAKE_KEY(keys_pressed, KEY_R, on_r);                                                         \

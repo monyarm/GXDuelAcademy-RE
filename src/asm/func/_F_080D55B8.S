@@ -150,14 +150,14 @@ F_080D55B8:
     add	r0, r0, r4
     add	r5, r5, r0
     add	r0, r5, #0
-    bl	F_080AF904
+    bl	DrawChosenCardInfo
     add	r4, r4, r6
     ldrh	r4, [r4, #0]
     lsl	r0, r4, #20
     lsr	r0, r0, #20
     bl	DrawCountOfRow
     add	r0, r5, #0
-    bl	CardDisplayRenderer
+    bl	LoadChosenCardPicture
 .L_skip_4:
     ldr	r0, =SysState
     movs	r2, #242

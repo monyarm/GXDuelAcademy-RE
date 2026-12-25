@@ -41,7 +41,7 @@ s32 ShowCardListGroup(u16 group) {
     }
     if (CardListScreen.mode == LIST_MODE_CARDS) {
         ShowCardAtCursor();
-        SetCardMotion(2);
+        SetCardMotion(CARD_MOTION_COVER);
     }
     PlaySfx(SOUND_CURSOR);
 }

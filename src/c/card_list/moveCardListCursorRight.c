@@ -30,7 +30,7 @@ s32 MoveCardListCursorRight(void) {
     }
 move:
     CardListScreen.scroll[CardListData.active_list].cursor = cursor + 1;
-    SetCardMotion(3);
+    SetCardMotion(CARD_MOTION_UNCOVER);
     ShowCardAtCursor();
     PlaySfx(0);
     return 1;

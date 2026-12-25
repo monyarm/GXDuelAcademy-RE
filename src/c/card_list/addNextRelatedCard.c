@@ -7,9 +7,9 @@
 u16 CardIdToNumber(u16 id);
 u16 FindCardInList(u32 list, u32 card);
 s32 CanMoveCardToOtherList(u32 list, u32 part, u32 card);
-void F_080AF904(struct CardListEntry *entry);
-void F_080AFE70(u32 list, u32 entry);
-void CardDisplayRenderer(struct CardListEntry *entry);
+void DrawChosenCardInfo(struct CardListEntry *entry);
+void DrawChosenCardCounts(u32 list, u32 entry);
+void LoadChosenCardPicture(struct CardListEntry *entry);
 void SetCardMotion(u32 motion);
 void MoveCardToOtherList(u32 part, u32 list, u32 card);
 void PlaySfx(u32 sound);
@@ -32,10 +32,10 @@ s32 AddNextRelatedCard(void) {
 
         if (related->kind == RELATED_CARDS_ANY_OF) CardListScreen.related_index = related->count;
         if (CanMoveCardToOtherList(list, part, card)) {
-            F_080AF904(entry);
-            F_080AFE70(CardListData.active_list, place);
-            CardDisplayRenderer(entry);
-            SetCardMotion(3);
+            DrawChosenCardInfo(entry);
+            DrawChosenCardCounts(CardListData.active_list, place);
+            LoadChosenCardPicture(entry);
+            SetCardMotion(CARD_MOTION_UNCOVER);
             MoveCardToOtherList(part, list, card);
             PlaySfx(SOUND_CARD_SLIDE);
             return 1;

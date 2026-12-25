@@ -32,10 +32,10 @@ s32 RunOpenedCardListStep(void) {
             F_080D36AC();
             break;
         case 2:
-            if (!CARD_LIST_BOX_MOVING) return F_080D3D58();
+            if (!CHOSEN_CARD_MOVES) return F_080D3D58();
             break;
         case 8:
-            if (!CARD_LIST_BOX_MOVING) OpenedCardsScrollBarKeys();
+            if (!CHOSEN_CARD_MOVES) OpenedCardsScrollBarKeys();
             break;
         case 10:
             RunOpenedCardSettings();

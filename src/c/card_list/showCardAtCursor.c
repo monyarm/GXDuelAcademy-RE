@@ -2,9 +2,9 @@
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 
-void F_080AF904(struct CardListEntry *entry);
-void F_080AFE70(u32 list, u32 entry);
-void CardDisplayRenderer(struct CardListEntry *entry);
+void DrawChosenCardInfo(struct CardListEntry *entry);
+void DrawChosenCardCounts(u32 list, u32 entry);
+void LoadChosenCardPicture(struct CardListEntry *entry);
 void F_080B986C(void);
 
 /* chooses the entry the cursor is on and shows its card */
@@ -17,8 +17,8 @@ void ShowCardAtCursor(void) {
                    0xFFF;
     entry = &CardListData.lists[CardListData.active_list]
                  .entries[CardListData.lists[CardListData.active_list].chosen];
-    F_080AF904(entry);
-    F_080AFE70(CardListData.active_list, half->chosen);
-    CardDisplayRenderer(entry);
+    DrawChosenCardInfo(entry);
+    DrawChosenCardCounts(CardListData.active_list, half->chosen);
+    LoadChosenCardPicture(entry);
     F_080B986C();
 }

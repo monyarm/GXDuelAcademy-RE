@@ -47,7 +47,7 @@ F_080BB4F4:
 .L_skip_3:
     bl	RunListNameDrawing
     bl	F_080B002C
-    bl	DuelUiWithCardDisplay
+    bl	MoveFlyingCard
     bl	DrawCardListSprites
     add	r0, r5, #0
 .L_return:

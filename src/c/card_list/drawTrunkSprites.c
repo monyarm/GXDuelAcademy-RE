@@ -7,7 +7,7 @@
 void PulsePaletteColor(u32, u32, u32);
 void DrawListScrollPointer(u32 entry, u32 count);
 void DrawPopupSprites(void);
-void F_080B8BA8(void);
+void AnimateChosenCard(void);
 void F_080ADC6C(void);
 void F_080C1734(void);
 void F_080C1788(void);
@@ -31,7 +31,7 @@ void DrawTrunkSprites(void) {
             if (CardListScreen.popup_shown) DrawPopupSprites();
             break;
     }
-    F_080B8BA8();
+    AnimateChosenCard();
     F_080ADC6C();
     F_080C1734();
     F_080C1788();

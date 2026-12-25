@@ -1,6 +1,6 @@
-.file "_F_080B8D90.S"
+.file "startCardFlight.S"
 .thumb
-F_080B8D90:
+StartCardFlight:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -254,7 +254,7 @@ F_080B8D90:
     add	r1, r2, #0
     orr	r0, r1
 .L_skip_18:
-    ldr	r1, =CardListScreen_unk_18E2_0
+    ldr	r1, =CardListScreen_flight_speed_y
     add	r1, sl
     strh	r0, [r1, #0]
     ldr	r1, =CardListScreen_no_groups
@@ -381,7 +381,7 @@ F_080B8D90:
     blt	.L_skip_30
     sub	r0, r5, r6
     lsl	r0, r0, #4
-    ldr	r1, =CardListScreen_unk_18E2_0
+    ldr	r1, =CardListScreen_flight_speed_y
     add	r1, sl
     strh	r0, [r1, #0]
     b	.L_skip_31
@@ -391,7 +391,7 @@ F_080B8D90:
     lsl	r0, r0, #4
     ldr	r2, =0xFFFF8000
     add	r1, r2, #0
-    ldr	r2, =CardListScreen_unk_18E2_0
+    ldr	r2, =CardListScreen_flight_speed_y
     add	r2, sl
     orr	r0, r1
     strh	r0, [r2, #0]

@@ -54,7 +54,7 @@ F_080ACBE0:
     and	r1, r3
     strb	r1, [r0, #0]
     movs	r0, #0
-    bl	F_080AF904
+    bl	DrawChosenCardInfo
     movs	r1, #144
     lsl	r1, r1, #4
     add	r0, r5, r1

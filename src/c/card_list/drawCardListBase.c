@@ -9,7 +9,7 @@ void F_080B86A8(u32);
 void DrawColumnCounts(void);
 void F_080B8634(void);
 void F_080B8548(void);
-void F_080B8BA8(void);
+void AnimateChosenCard(void);
 void F_080ADC6C(void);
 void F_080AC0F4(u16 row);
 void DrawCursorBar(u16 rows);
@@ -26,7 +26,7 @@ void DrawCardListBase(void) {
     DrawColumnCounts();
     F_080B8634();
     F_080B8548();
-    F_080B8BA8();
+    AnimateChosenCard();
     F_080ADC6C();
     cursor_shown = 0;
     switch (CardListScreen.mode) {

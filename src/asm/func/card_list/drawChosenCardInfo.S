@@ -1,6 +1,6 @@
-.file "_F_080AF904.S"
+.file "drawChosenCardInfo.S"
 .thumb
-F_080AF904:
+DrawChosenCardInfo:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9

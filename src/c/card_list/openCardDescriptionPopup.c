@@ -13,7 +13,7 @@ void DrawCardDescriptionPopup(struct CardListEntry *entry);
 s32 OpenCardDescriptionPopup(void) {
     switch (CardListScreen.box_step) {
         case 0:
-            SetCardMotion(4);
+            SetCardMotion(CARD_MOTION_LEAVE);
             CardListScreen.mode = LIST_MODE_DESCRIPTION;
             CardListQueue.box_moving = 1;
             CardListScreen.box_step++;

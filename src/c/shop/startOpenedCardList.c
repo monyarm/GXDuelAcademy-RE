@@ -3,7 +3,7 @@
 #include "structs/CardListScreen.h"
 #include "structs/PackOpening.h"
 
-void F_080AF904(u32);
+void DrawChosenCardInfo(u32);
 void SetCardMotion(u32);
 void DarkenOtherRows(void);
 
@@ -14,7 +14,7 @@ void StartOpenedCardList(void) {
     CardListScreen.scroll[list->active_list].top = 0;
     CardListScreen.scroll[list->active_list].cursor = 2;
     list->lists[0].chosen = 0xFFF;
-    F_080AF904(0);
-    SetCardMotion(4);
+    DrawChosenCardInfo(0);
+    SetCardMotion(CARD_MOTION_LEAVE);
     DarkenOtherRows();
 }

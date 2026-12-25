@@ -117,7 +117,7 @@ CardSelectionOrDisplayHandler:
 .L_skip_8:
     bl	F_080B8244
     movs	r0, #0
-    bl	F_080AF904
+    bl	DrawChosenCardInfo
     ldr	r4, =CardListScreen + 0x1000
     movs	r1, #128
     lsl	r1, r1, #1
@@ -173,16 +173,16 @@ CardSelectionOrDisplayHandler:
     add	r0, r0, r3
     add	r4, r4, r0
     add	r0, r4, #0
-    bl	F_080AF904
+    bl	DrawChosenCardInfo
     ldr	r0, [r6, #0]
     lsl	r0, r0, #13
     lsr	r0, r0, #28
     ldrh	r5, [r5, #0]
     lsl	r1, r5, #20
     lsr	r1, r1, #20
-    bl	F_080AFE70
+    bl	DrawChosenCardCounts
     add	r0, r4, #0
-    bl	CardDisplayRenderer
+    bl	LoadChosenCardPicture
     movs	r0, #5
     bl	SetCardMotion
     b	.L_skip_10

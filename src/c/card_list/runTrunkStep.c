@@ -21,10 +21,10 @@ u32 RunTrunkStep(void) {
             ScrollTrunkBox();
             break;
         case 2:
-            if (CardListScreen.card_motion <= 1) return F_080C10B0();
+            if (CardListScreen.card_motion <= CARD_MOTION_SHOWN) return F_080C10B0();
             break;
         case 8:
-            if (CardListScreen.card_motion <= 1) TrunkScrollBarKeys();
+            if (CardListScreen.card_motion <= CARD_MOTION_SHOWN) TrunkScrollBarKeys();
             break;
         case 12:
             F_080C0D10();

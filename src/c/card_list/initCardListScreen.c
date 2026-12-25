@@ -36,11 +36,11 @@ void InitCardListScreen(u16 screen, u16 required, struct CardListEntry *chosen, 
     CardListScreen.draw_entry = (void *)DrawListEntryName;
     CardListScreen.draw_empty_text = DrawNoCardsMessage;
     if (CardListParams.unk_8_0 == 7) {
-        SetCardMotion(5);
+        SetCardMotion(CARD_MOTION_ENTER);
         CardListScreen.no_groups = 1;
         CardListScreen.mode = LIST_MODE_CARDS;
     } else {
-        SetCardMotion(4);
+        SetCardMotion(CARD_MOTION_LEAVE);
         CardListScreen.mode = LIST_MODE_GROUPS;
     }
 }

@@ -23,9 +23,9 @@ void CopyPdaMap(u16 screen);
 void DrawFirstListPictures(void);
 void ShowFirstListNames(void);
 void F_080C1508(u16 all);
-void F_080AF904(struct CardListEntry *entry);
+void DrawChosenCardInfo(struct CardListEntry *entry);
 void DrawCopiesOfRow(u16 row);
-void CardDisplayRenderer(struct CardListEntry *entry);
+void LoadChosenCardPicture(struct CardListEntry *entry);
 void SetCardMotion(u32);
 void CopyCardListMaps(void);
 
@@ -57,10 +57,10 @@ void LoadBanlistScreen(void) {
     if (CardListData.lists[0].group_counts[CardListData.lists[0].group]) {
         struct CardListEntry *entry = &CardListData.lists[0].entries[CardListData.lists[0].chosen];
 
-        F_080AF904(entry);
+        DrawChosenCardInfo(entry);
         DrawCopiesOfRow(CardListData.lists[0].chosen);
-        CardDisplayRenderer(entry);
-        SetCardMotion(5);
+        LoadChosenCardPicture(entry);
+        SetCardMotion(CARD_MOTION_ENTER);
     }
     if (SysState.vblank_callback == NULL) SysState.vblank_callback = CopyCardListMaps;
     REG_DISPCNT = 0x1D00;

@@ -162,7 +162,7 @@ ShowDeckPart:
     bl	ShowSecondListNames
 .L_skip_6:
     movs	r0, #0
-    bl	F_080AF904
+    bl	DrawChosenCardInfo
     movs	r0, #4
     bl	SetCardMotion
     b	.L_skip_7
@@ -192,16 +192,16 @@ ShowDeckPart:
     bl	ShowSecondListNames
 .L_skip_9:
     add	r0, r4, #0
-    bl	F_080AF904
+    bl	DrawChosenCardInfo
     ldr	r3, =0x000070C0
     add	r0, r7, r3
     ldrh	r0, [r0, #0]
     lsl	r1, r0, #20
     lsr	r1, r1, #20
     movs	r0, #1
-    bl	F_080AFE70
+    bl	DrawChosenCardCounts
     add	r0, r4, #0
-    bl	CardDisplayRenderer
+    bl	LoadChosenCardPicture
     movs	r0, #2
     bl	SetCardMotion
 .L_skip_7:

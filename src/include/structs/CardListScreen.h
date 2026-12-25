@@ -51,6 +51,22 @@ enum DeckPart
     DECK_PART_FUSION = 3,
 };
 
+/* what the picture of the chosen card does: SetCardMotion starts it, AnimateChosenCard runs it */
+enum CardMotion
+{
+    CARD_MOTION_HIDDEN = 0,
+    CARD_MOTION_SHOWN = 1,
+    CARD_MOTION_COVER = 2,   /* the new picture slides over the old one */
+    CARD_MOTION_UNCOVER = 3, /* the old one slides off the new one */
+    CARD_MOTION_LEAVE = 4,
+    CARD_MOTION_ENTER = 5,
+};
+#define CARD_MOTION_MASK  15
+#define CARD_FLYING       0x10 /* a card moves over to the other list (StartCardFlight) */
+#define CARD_FLYING_MASK  0xF0
+#define CARD_FLIGHT_BACK  0x8000 /* to the left, or up */
+#define CARD_FLIGHT_SPEED 0x7FFF
+
 struct CardListScreen
 {
     u16 bg_maps[3][32][32];        /* three 32x32 BG screen maps (u16 cells); the code writes single cells */
@@ -90,14 +106,13 @@ struct CardListScreen
     u16 unk_18D8_7:9;
     u8 unk_18DA;
     u16 card:12 __attribute__((packed)); /* the one whose picture is shown */
-    u16 unk_18DC_4:8;
-    s8 unk_18DC_12:1;
+    u16 motion_frame:8;
+    s8 picture_place:1; /* in VRAM, one is for the card before */
     u8 unk_18DC_13:3;
-    u16 card_motion; /* how the picture moves, in the low 4 bits: SetCardMotion */
-    u16 unk_18E0_0:15;
-    u16 unk_18E0_15:1;
-    u16 unk_18E2_0:15;
-    u16 unk_18E2_15:1;
+    u16 card_motion; /* enum CardMotion, and CARD_FLYING */
+    /* of the card that flies: eighths of a pixel in each frame (CARD_FLIGHT_SPEED), and CARD_FLIGHT_BACK */
+    u16 flight_speed_x;
+    u16 flight_speed_y;
     u8 unk_18E4_0:1;
     u8 popup_shown:1;
     u8 unk_18E4_2:6;

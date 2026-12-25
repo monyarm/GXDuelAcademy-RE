@@ -88,7 +88,7 @@ MoveCardToOtherList:
     mov	r9, r3
     mov	r0, r9
     add	r1, r6, #0
-    bl	F_080B8D90
+    bl	StartCardFlight
     ldr	r0, =CARD_LIST_HALF_SIZE
     mov	r7, r9
     mul	r7, r0

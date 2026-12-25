@@ -48,5 +48,5 @@ void CloseListScrollBar(u16 entry) {
         else ShowFirstListNames();
     }
     ShowCardAtCursor();
-    SetCardMotion(5);
+    SetCardMotion(CARD_MOTION_ENTER);
 }

@@ -23,7 +23,7 @@ void RunOpenedCardSettings(void) {
 
     switch (PackOpening.unk_17AC) {
         case 0:
-            if (CardListScreen.card_motion > 1) return;
+            if (CardListScreen.card_motion > CARD_MOTION_SHOWN) return;
             CardListScreen.rows_blended = 0;
             if (!F_080D1958()) return;
             REG_IME = 0;
@@ -31,7 +31,7 @@ void RunOpenedCardSettings(void) {
             REG_IME = 1;
             card = GetCardListCard(0, data->lists[0].chosen);
             OpenActivationSettings(card, SaveData.cards[card - 1].effect_flags);
-            SetCardMotion(0);
+            SetCardMotion(CARD_MOTION_HIDDEN);
             PackOpening.unk_17A4_8 = 1;
             PackOpening.unk_17AC = 1;
             break;
@@ -45,7 +45,7 @@ void RunOpenedCardSettings(void) {
             if (CloseActivationSettings(0)) {
                 if (CardListScreen.unk_18D8_0) SetListRowHBlank(1, CardListScreen.unk_18DA);
                 F_080D55B8();
-                SetCardMotion(0);
+                SetCardMotion(CARD_MOTION_HIDDEN);
                 PackOpening.unk_17AC = 4;
             }
             break;
@@ -53,7 +53,7 @@ void RunOpenedCardSettings(void) {
             if (FadeInOpenedPack()) {
                 DarkenOtherRows();
                 CardListScreen.rows_blended = 1;
-                SetCardMotion(5);
+                SetCardMotion(CARD_MOTION_ENTER);
                 PackOpening.unk_17AC = 0;
                 PackOpening.unk_17A4_8 = 0;
                 PackOpening.unk_17A4_9 = 0;

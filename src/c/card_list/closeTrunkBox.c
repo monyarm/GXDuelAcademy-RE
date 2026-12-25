@@ -7,7 +7,7 @@
 void SetPopupDarkness(s32 level);
 void SetPopupBlend(s32 level);
 void LoadDeckInfoSprites(void);
-void CardDisplayRenderer(struct CardListEntry *entry);
+void LoadChosenCardPicture(struct CardListEntry *entry);
 void SetCardMotion(u32);
 void F_080C195C(void);
 
@@ -37,12 +37,12 @@ u16 CloseTrunkBox(void) {
             REG_BLDALPHA = 0;
             REG_BLDY = 0;
             LoadDeckInfoSprites();
-            CardDisplayRenderer(&CardListData.lists[0].entries[CardListData.lists[0].chosen]);
+            LoadChosenCardPicture(&CardListData.lists[0].entries[CardListData.lists[0].chosen]);
             CardListScreen.box_frame = 0;
             CardListScreen.box_step++;
             break;
         case 3:
-            SetCardMotion(5);
+            SetCardMotion(CARD_MOTION_ENTER);
             TrunkScreen.step = 0;
             F_080C195C();
             CardListScreen.rows_blended = 1;

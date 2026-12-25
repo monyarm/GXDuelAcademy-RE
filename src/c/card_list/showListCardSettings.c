@@ -24,7 +24,7 @@ void ShowListCardSettings(void) {
 
     switch (CardListScreen.box_step) {
         case 0:
-            if (CardListScreen.card_motion > 1) {
+            if (CardListScreen.card_motion > CARD_MOTION_SHOWN) {
                 DrawCardListSprites();
                 return;
             }
@@ -35,7 +35,7 @@ void ShowListCardSettings(void) {
             REG_IME = 1;
             card = GetCardListCard(CardListData.active_list, half->chosen);
             OpenActivationSettings(card, SaveData.cards[card - 1].effect_flags, 0);
-            SetCardMotion(0);
+            SetCardMotion(CARD_MOTION_HIDDEN);
             CardListScreen.box_step = 1;
             break;
         case 1:
@@ -48,7 +48,7 @@ void ShowListCardSettings(void) {
             if (CloseActivationSettings(0)) {
                 if (CardListScreen.unk_18D8_0) SetListRowHBlank(1, CardListScreen.unk_18DA);
                 LoadCardListScreen();
-                SetCardMotion(0);
+                SetCardMotion(CARD_MOTION_HIDDEN);
                 CardListScreen.box_step = 4;
             }
             break;
@@ -56,7 +56,7 @@ void ShowListCardSettings(void) {
             if (FadeInCardList()) {
                 CardListScreen.box_step = 0;
                 CardListScreen.mode = LIST_MODE_CARDS;
-                SetCardMotion(5);
+                SetCardMotion(CARD_MOTION_ENTER);
                 F_080B986C();
                 CardListQueue.menu_open = 0;
                 CardListQueue.end = 0;

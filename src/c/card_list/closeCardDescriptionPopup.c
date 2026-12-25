@@ -8,7 +8,7 @@ void SetPopupDarkness(u16 level);
 void F_080B986C(void);
 void LoadDuelUiGraphics080ad728(void);
 void LoadCardInfoSprites(void);
-void CardDisplayRenderer(struct CardListEntry *entry);
+void LoadChosenCardPicture(struct CardListEntry *entry);
 void SetCardMotion(u32 motion);
 
 /* 1 when it is gone */
@@ -39,13 +39,13 @@ s32 CloseCardDescriptionPopup(void) {
             REG_BLDY = 0;
             LoadDuelUiGraphics080ad728();
             if (CardListData.screen == LIST_SCREEN_DUEL) LoadCardInfoSprites();
-            CardDisplayRenderer(&CardListData.lists[CardListData.active_list]
-                                     .entries[CardListData.lists[CardListData.active_list].chosen]);
+            LoadChosenCardPicture(&CardListData.lists[CardListData.active_list]
+                                       .entries[CardListData.lists[CardListData.active_list].chosen]);
             CardListScreen.box_frame = 0;
             CardListScreen.box_step++;
             break;
         case 3:
-            SetCardMotion(5);
+            SetCardMotion(CARD_MOTION_ENTER);
             CardListScreen.mode = LIST_MODE_CARDS;
             F_080B986C();
             CardListScreen.rows_blended = 1;

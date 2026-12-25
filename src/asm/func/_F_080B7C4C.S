@@ -142,7 +142,7 @@ F_080B7C4C:
     bl	ShowFirstListNames
 .L_skip_3:
     add	r0, r4, #0
-    bl	F_080AF904
+    bl	DrawChosenCardInfo
     ldr	r0, =CardListData
     ldr	r1, =2 * CARD_LIST_HALF_SIZE
     add	r0, r0, r1
@@ -154,9 +154,9 @@ F_080B7C4C:
     ldrh	r1, [r1, #0]
     lsl	r1, r1, #20
     lsr	r1, r1, #20
-    bl	F_080AFE70
+    bl	DrawChosenCardCounts
     add	r0, r4, #0
-    bl	CardDisplayRenderer
+    bl	LoadChosenCardPicture
     movs	r0, #2
     bl	SetCardMotion
     bl	F_080B986C

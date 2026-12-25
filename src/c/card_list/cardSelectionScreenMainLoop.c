@@ -8,7 +8,7 @@ void HandleDeckListKeys(void);
 u16 RunDeckListCommands(void);
 void RunListNameDrawing(void);
 void F_080B002C(void);
-void DuelUiWithCardDisplay(void);
+void MoveFlyingCard(void);
 void DrawCardListSprites(void);
 void SaveEditedDeck(void);
 void SaveSideDecking(void);
@@ -26,7 +26,7 @@ s32 CardSelectionScreenMainLoop(void) {
     done = RunDeckListCommands();
     RunListNameDrawing();
     F_080B002C();
-    DuelUiWithCardDisplay();
+    MoveFlyingCard();
     DrawCardListSprites();
     if (done) {
         CardListScreen.rows_blended = 0;

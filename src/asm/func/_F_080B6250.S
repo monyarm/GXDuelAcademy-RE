@@ -157,16 +157,16 @@ F_080B6250:
     add	r0, r0, r4
     add	r5, r1, r0
     add	r0, r5, #0
-    bl	F_080AF904
+    bl	DrawChosenCardInfo
     ldr	r0, .L_pool_16
     add	r4, r4, r0
     ldr	r0, [r4, #0]
     lsl	r0, r0, #13
     lsr	r0, r0, #28
     add	r1, r6, #0
-    bl	F_080AFE70
+    bl	DrawChosenCardCounts
     add	r0, r5, #0
-    bl	CardDisplayRenderer
+    bl	LoadChosenCardPicture
     movs	r0, #2
     bl	SetCardMotion
     ldr	r0, [sp, #8]
@@ -253,16 +253,16 @@ F_080B6250:
     add	r0, r0, r4
     add	r5, r1, r0
     add	r0, r5, #0
-    bl	F_080AF904
+    bl	DrawChosenCardInfo
     ldr	r1, .L_pool_26
     add	r4, r4, r1
     ldr	r0, [r4, #0]
     lsl	r0, r0, #13
     lsr	r0, r0, #28
     add	r1, r6, #0
-    bl	F_080AFE70
+    bl	DrawChosenCardCounts
     add	r0, r5, #0
-    bl	CardDisplayRenderer
+    bl	LoadChosenCardPicture
     ldr	r2, .L_pool_21
     ldrb	r1, [r2, #7]
     add	r1, #1

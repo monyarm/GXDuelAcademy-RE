@@ -23,7 +23,7 @@ s32 MoveCardListCursorDown(void) {
         CardListScreen.scroll[CardListData.active_list].top++;
         DrawNameAtListBottom();
     }
-    SetCardMotion(3);
+    SetCardMotion(CARD_MOTION_UNCOVER);
     ShowCardAtCursor();
     PlaySfx(0);
     return 1;

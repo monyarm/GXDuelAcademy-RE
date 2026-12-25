@@ -20,7 +20,7 @@ void RunPopupOpening(void) {
                 CopyPopupPictureRow(CardListScreen.box_frame++,
                                     &CardListData.lists[CardListData.active_list]
                                          .entries[CardListData.lists[CardListData.active_list].chosen]);
-            } else if (CardListScreen.card_motion <= 1) {
+            } else if (CardListScreen.card_motion <= CARD_MOTION_SHOWN) {
                 const void *palette;
 
                 if (CardListData.screen == LIST_SCREEN_DUEL)

@@ -173,7 +173,7 @@ LoadCardListScreen:
     add	r0, r0, r5
     add	r6, r6, r0
     add	r0, r6, #0
-    bl	F_080AF904
+    bl	DrawChosenCardInfo
     mov	r2, r9
     ldr	r1, [r2, #0]
     lsl	r1, r1, #13
@@ -185,9 +185,9 @@ LoadCardListScreen:
     ldrh	r1, [r1, #0]
     lsl	r1, r1, #20
     lsr	r1, r1, #20
-    bl	F_080AFE70
+    bl	DrawChosenCardCounts
     add	r0, r6, #0
-    bl	CardDisplayRenderer
+    bl	LoadChosenCardPicture
 .L_skip_7:
     movs	r0, #128
     lsl	r0, r0, #19
