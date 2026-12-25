@@ -273,7 +273,7 @@ F_080A85C8:
     orr	r0, r1
     strb	r0, [r3, #2]
 .L_skip_3:
-    bl	F_080AA048
+    bl	UpdateNameEntryLetterPlace
     bl	DrawEnteredName
     movs	r0, #1
     bl	PlaySfx

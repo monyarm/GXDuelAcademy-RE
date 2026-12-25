@@ -164,7 +164,7 @@ F_080AA280:
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip_3
-    bl	F_080AA048
+    bl	UpdateNameEntryLetterPlace
     b	.L_skip_4
     .ltorg
 .L_skip_3:

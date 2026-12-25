@@ -2,7 +2,7 @@
 .arm
 @ Reset entry (the header branches here): set the IRQ and system stacks,
 @ install IrqHandler in the BIOS IRQ vector, call the game's main loop
-@ (F_080E1B9C, Thumb) and restart if it ever returns.
+@ (AgbMain, Thumb) and restart if it ever returns.
 Crt0Start:
     mov	r0, #0x12                @ IRQ mode
     msr	cpsr_fc, r0
@@ -107,6 +107,6 @@ IrqHandler:
 .L_irq_vector:
     .word INTR_VECTOR
 .L_main:
-    .word F_080E1B9C+1
+    .word AgbMain+1
 .L_irq_table:
     .word IrqHandlerTable

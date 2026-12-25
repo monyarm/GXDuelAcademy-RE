@@ -165,7 +165,7 @@ F_080D7E50:
     add	r5, r4, #0
     add	r5, #226
     ldrb	r0, [r5, #0]
-    bl	F_080D92B4
+    bl	StartShopSubstep
     add	r2, r0, #0
     cmp	r2, #0
     beq	.L_skip_7

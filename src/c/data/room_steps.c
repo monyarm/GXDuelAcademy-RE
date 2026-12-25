@@ -47,9 +47,9 @@ u16 CloseExamQuestion(void);
 u16 NextExamQuestion(void);
 u16 FadeOutExam(void);
 u16 GradeExam(void);
-u16 F_080A88AC(void);
+u16 OpenNameEntry(void);
 u16 FadeInNameEntry(void);
-u16 F_080A9458(void);
+u16 UpdateNameEntry(void);
 u16 FadeOutNameEntry(void);
 u16 CloseNameEntry(void);
 
@@ -142,7 +142,6 @@ const u32 D_097EDB44[] = {
 #endif
 };
 
-/* RunNameEntry */
 const StepFunc name_entry_steps[] = {
-    F_080A88AC, FadeInNameEntry, F_080A9458, FadeOutNameEntry, CloseNameEntry, NULL,
+    OpenNameEntry, FadeInNameEntry, UpdateNameEntry, FadeOutNameEntry, CloseNameEntry, NULL,
 };

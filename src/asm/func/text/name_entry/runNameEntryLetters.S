@@ -1,6 +1,6 @@
-.file "_F_080A9048.S"
+.file "runNameEntryLetters.S"
 .thumb
-F_080A9048:
+RunNameEntryLetters:
     push	{r4, r5, r6, r7, lr}
     ldr	r0, =ScreenWork
     ldrh	r0, [r0, #0]
@@ -44,7 +44,7 @@ F_080A9048:
     and	r0, r3
     cmp	r0, #0
     beq	.L_skip_4
-    bl	F_080A89F8
+    bl	PreviousNameEntryPage
     movs	r1, #1
 .L_skip_4:
     movs	r0, #128
@@ -53,7 +53,7 @@ F_080A9048:
     and	r0, r2
     cmp	r0, #0
     beq	.L_skip_5
-    bl	F_080A8A44
+    bl	NextNameEntryPage
     movs	r1, #1
 .L_skip_5:
     cmp	r1, #0

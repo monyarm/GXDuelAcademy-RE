@@ -7,13 +7,13 @@ void ObjAnimeDraw(struct ObjAnime *obj, u32 position, u32 flip, u32 priority);
 void DrawKeyboardCursor(void) {
     u16 x, y;
 
-    switch (NAME_ENTRY_SCREEN->unk_2_0) {
-        case 0:
+    switch (NAME_ENTRY_SCREEN->cursor) {
+        case NAME_CURSOR_LETTER:
             x = NAME_ENTRY_SCREEN->column * 8 + 16;
             y = NAME_ENTRY_SCREEN->row * 16 + 48;
             break;
-        case 3:
-            x = (NAME_ENTRY_SCREEN->unk_0_2 - 1) * 32 + 160;
+        case NAME_CURSOR_BUTTON:
+            x = (NAME_ENTRY_SCREEN->button - 1) * 32 + 160;
             y = 121;
             break;
     }

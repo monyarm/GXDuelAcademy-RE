@@ -14,8 +14,7 @@ void ClearScreenFade(void);
 void PlaySfx(u32 sound);
 
 /* the last character of the cartridge's game code is the region: 'J', 'E' or 'P' */
-extern const u8 rom_game_code[];
-#define IS_JAPANESE_ROM() ((*(const u16 *)(rom_game_code + 2) >> 8) == 'J')
+#define IS_JAPANESE_ROM() (CARTRIDGE_GAME_CODE[1] >> 8 == 'J')
 
 /* loads a picture {u16 colors, u16 pad[3], colors, u16 tiles, u16 pad[3], tiles}; returns its number of tiles */
 #define DEFINE_LOAD_PICTURE(name, palettes, vram)                             \

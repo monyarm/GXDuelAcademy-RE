@@ -57,18 +57,29 @@ struct CalendarScreen
 };
 #define CALENDAR_SCREEN ((struct CalendarScreen *)&ScreenWork)
 
+/* what the name entry's cursor is on */
+enum NameEntryCursor
+{
+    NAME_CURSOR_LETTER,
+    NAME_CURSOR_WIDE_LETTER,
+    NAME_CURSOR_WORD,
+    NAME_CURSOR_BUTTON,
+    NAME_CURSOR_PAGE_WHEEL,
+    NAME_CURSOR_TURNING_WHEEL
+} __attribute__((packed));
+
 /* the name entry's use of it */
 struct NameEntryScreen
 {
-    u8 unk_0_0:1;
-    u8 unk_0_1:1;
-    u8 unk_0_2:2;
-    u8 unk_0_4:1;
-    u8 unk_0_5:2;
-    u16 unk_0_7:4; /* wraps after 15 */
-    u16 unk_0_11:4;
+    u8 may_cancel:1;
+    u8 cancelled:1;
+    u8 button:2; /* the chosen one, 0 for none */
+    u8 on_page_wheel:1;
+    u8 wheel_turn:2;   /* 1 to the previous page, 2 to the next */
+    u16 page:4;        /* 0 to 5 are keyboards, the others lists of words */
+    u16 button_page:4; /* the page when a button was chosen */
     u8 text_box_shown:1;
-    u8 unk_2_0:4;
+    enum NameEntryCursor cursor:4;
     u8 length:4;
     u8 unk_3;
     u8 name[8];
@@ -78,7 +89,9 @@ struct NameEntryScreen
     u16 unk_14_10:6;
     u8 unk_16[0x3E];
 };
-#define NAME_ENTRY_SCREEN ((struct NameEntryScreen *)&ScreenWork)
+#define NAME_ENTRY_SCREEN         ((struct NameEntryScreen *)&ScreenWork)
+#define IS_WORD_PAGE(page)        ((u32)(page) > 5)
+#define IS_WIDE_LETTER_PAGE(page) (1 << (page) & 0xFFFF & ~(1 << 3)) /* all keyboards but the fourth */
 
 /* that of the title screen */
 struct TitleScreen

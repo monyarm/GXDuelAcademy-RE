@@ -1,14 +1,15 @@
 #include "global.h"
+#include "game/gfx.h"
 #include "structs/SaveData.h"
 
-extern u32 rom_game_code;
+s32 DrawAsciiGlyph(u8 character, u32 x, u32 y, u16 color);
+s32 DrawSjisGlyph(u16 character, u32 x, u32 y, u16 color);
 
-s32 DrawCharacter(u16 a0, u32 a1, u32 a2, u16 a3) {
-    s32 v0;
-    if (REGION_JP ? (((u8 *)&SaveData)[0] & 7) != 0 : (u32)((u16 *)&rom_game_code)[1] >> 8 != 74) {
-        v0 = DrawAsciiGlyph((u8)a0, a1, a2, a3);
-    } else {
-        v0 = DrawSjisGlyph(a0, a1, a2, a3);
-    }
-    return v0;
+s32 DrawCharacter(u16 character, u32 x, u32 y, u16 color) {
+    s32 width;
+
+    if (REGION_JP ? SaveData.cards[0].language != 0 : !IS_JAPANESE_ROM())
+        width = DrawAsciiGlyph(character, x, y, color);
+    else width = DrawSjisGlyph(character, x, y, color);
+    return width;
 }

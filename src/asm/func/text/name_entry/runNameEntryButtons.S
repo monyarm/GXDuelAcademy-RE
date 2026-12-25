@@ -1,6 +1,6 @@
-.file "_F_080A8B7C.S"
+.file "runNameEntryButtons.S"
 .thumb
-F_080A8B7C:
+RunNameEntryButtons:
     push	{r4, r5, r6, r7, lr}
     ldr	r4, =ScreenWork
     ldrh	r0, [r4, #0]
@@ -32,7 +32,7 @@ F_080A8B7C:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_2
-    bl	F_080A89F8
+    bl	PreviousNameEntryPage
     b	.L_skip_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -42,7 +42,7 @@ F_080A8B7C:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_4
-    bl	F_080A8A44
+    bl	NextNameEntryPage
     b	.L_skip_3
 .L_skip_4:
     movs	r0, #48

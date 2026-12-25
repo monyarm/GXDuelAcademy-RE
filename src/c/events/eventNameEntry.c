@@ -8,11 +8,11 @@ void ClearScreenFade(void);
 s32 FadeOut(s32 speed);
 s32 FadeIn(s32 speed);
 void RoomCleanupForMenu(u32);
-u16 F_080A88AC(void);
+u16 OpenNameEntry(void);
 s32 F_080A8810(void);
 void SetEnteredName(u8 *name);
 u16 FadeInNameEntry(void);
-u16 F_080A9458(void);
+u16 UpdateNameEntry(void);
 u16 FadeOutNameEntry(void);
 u16 CloseNameEntry(void);
 s32 CopyEnteredName(u8 *name);
@@ -41,7 +41,7 @@ s32 EventNameEntry(const u16 *args) {
             RoomState.step++;
             break;
         case 1:
-            if (F_080A88AC() != 1) break;
+            if (OpenNameEntry() != 1) break;
             F_080A8810();
             SetEnteredName((u8 *)SaveData.player.name);
             RoomState.step++;
@@ -51,7 +51,7 @@ s32 EventNameEntry(const u16 *args) {
             RoomState.step++;
             break;
         case 3:
-            if (F_080A9458() != 1) break;
+            if (UpdateNameEntry() != 1) break;
             RoomState.step++;
             break;
         case 4:

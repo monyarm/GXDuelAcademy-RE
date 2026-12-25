@@ -3,11 +3,11 @@
 #include "structs/CardListScreen.h"
 
 s32 FadeIn(s32 speed);
-void F_080C195C(void);
+void DrawTrunkCursor(void);
 
 s32 FadeInDuelCardList(void) {
     if (FadeIn(SAVE_ANIMATION_SPEED + 1)) {
-        F_080C195C();
+        DrawTrunkCursor();
         CardListScreen.rows_blended = 1;
         return 1;
     }

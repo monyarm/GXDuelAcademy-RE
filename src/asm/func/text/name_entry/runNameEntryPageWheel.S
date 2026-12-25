@@ -1,6 +1,6 @@
-.file "_F_080A8DC4.S"
+.file "runNameEntryPageWheel.S"
 .thumb
-F_080A8DC4:
+RunNameEntryPageWheel:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -68,7 +68,7 @@ F_080A8DC4:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_5
-    bl	F_080A89F8
+    bl	PreviousNameEntryPage
     ldr	r2, =ScreenWork
     ldrb	r1, [r2, #0]
     movs	r0, #96
@@ -106,7 +106,7 @@ F_080A8DC4:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_7
-    bl	F_080A8A44
+    bl	NextNameEntryPage
     ldr	r4, =ScreenWork
     ldrb	r1, [r4, #0]
     movs	r0, #96
@@ -159,7 +159,7 @@ F_080A8DC4:
     mov	r8, r0
     cmp	r7, sl
     beq	.L_skip_9
-    bl	F_080AA048
+    bl	UpdateNameEntryLetterPlace
 .L_skip_9:
     ldr	r1, =SysState
     movs	r0, #164

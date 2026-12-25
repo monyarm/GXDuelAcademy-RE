@@ -110,5 +110,9 @@ extern struct Duelist Duelist[2];
 static inline u32 GetHandCard(u32 player, s32 i) {
     return Duelist[player].hand[i];
 }
+/* the same as a u8, which some loops need to match */
+static inline u8 GetHandCardU8(u32 player, s32 i) {
+    return Duelist[player].hand[i];
+}
 
 #endif

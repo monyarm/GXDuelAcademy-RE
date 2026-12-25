@@ -1,19 +1,7 @@
 #include "global.h"
-#include "strings/text_pool.h"
-#include "structs/ShopState.h"
+#include "game/shop_lines.h"
 
 s32 CountPacksOnSale(void);
-void ShopDialogueShow(const char *text, u32 expression, u32 a2);
-
-/* Sadie's line is `sadie` bytes behind Dorothy's */
-static inline void SayLine(const char *dorothy, u32 sadie, u32 expression) {
-    struct ShopState *shop = &ShopState;
-    const char *text;
-
-    if (shop->sadie) text = dorothy + sadie;
-    else text = dorothy;
-    ShopDialogueShow(text, expression, 0);
-}
 
 void ShopService(void) {
     if (CountPacksOnSale() == 0) {

@@ -1,8 +1,8 @@
-.file "_F_080A9B74.S"
+.file "updateLatinNameEntry.S"
 .thumb
-F_080A9B74:
+UpdateLatinNameEntry:
     push	{r4, r5, r6, lr}
-    bl	F_080A97E8
+    bl	DrawLatinNameEntrySprites
     ldr	r4, =ScreenWork
     movs	r0, #128
     ldrb	r1, [r4, #1]

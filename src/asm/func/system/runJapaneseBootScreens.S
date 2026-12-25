@@ -1,6 +1,6 @@
-.file "_F_08000E88.S"
+.file "runJapaneseBootScreens.S"
 .thumb
-F_08000E88:
+RunJapaneseBootScreens:
     push	{r4, r5, r6, lr}
     ldr	r3, =SysState
     ldr	r1, =0x000001F3

@@ -3,11 +3,11 @@
 #include "structs/CardListScreen.h"
 #include "structs/SaveData.h"
 
-s32 F_080A88AC(void);
+s32 OpenNameEntry(void);
 s32 F_080A8810(void);
 void SetEnteredName(u8 *name);
 s32 FadeInNameEntry(void);
-s32 F_080A9458(void);
+s32 UpdateNameEntry(void);
 s32 FadeOutNameEntry(void);
 s32 CloseNameEntry(void);
 s32 CopyEnteredName(u8 *name);
@@ -24,7 +24,7 @@ s32 RunDeckNaming(void) {
             REG_IME = 0;
             REG_IE &= ~IE_HBLANK;
             REG_IME = 1;
-            F_080A88AC();
+            OpenNameEntry();
             F_080A8810();
             SetEnteredName((u8 *)SaveData.decks[CardListScreen.deck].name);
             CardListScreen.box_step = 1;
@@ -33,7 +33,7 @@ s32 RunDeckNaming(void) {
             if (FadeInNameEntry()) CardListScreen.box_step = 2;
             return 1;
         case 2:
-            if (F_080A9458()) CardListScreen.box_step = 3;
+            if (UpdateNameEntry()) CardListScreen.box_step = 3;
             return 1;
         case 3:
             if (FadeOutNameEntry()) {

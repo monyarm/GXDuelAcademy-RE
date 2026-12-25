@@ -391,7 +391,7 @@ F_080BFB2C:
     and	r0, r4
     orr	r0, r1
     strh	r0, [r2, #0]
-    bl	F_080C195C
+    bl	DrawTrunkCursor
     b	.L_skip_16
     .ltorg
 .L_skip_15:
@@ -496,7 +496,7 @@ F_080BFB2C:
     and	r0, r3
     orr	r0, r1
     strh	r0, [r2, #0]
-    bl	F_080C195C
+    bl	DrawTrunkCursor
     b	.L_skip_19
     .ltorg
 .L_skip_18:

@@ -6,7 +6,7 @@
 s32 CopyEnteredName(u8 *name) {
     s32 i;
 
-    if (!NAME_ENTRY_SCREEN->unk_0_1) {
+    if (!NAME_ENTRY_SCREEN->cancelled) {
         FastClearMemory(name, 9);
         for (i = 0; i < 8; i++) *name++ = NAME_ENTRY_SCREEN->name[i];
         return 1;

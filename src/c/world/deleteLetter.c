@@ -3,7 +3,7 @@
 #include "structs/ScreenWork.h"
 
 u16 F_080A8574(u16 place);
-void F_080AA048(void);
+void UpdateNameEntryLetterPlace(void);
 void DrawEnteredName(void);
 void PlaySfx(u32 id);
 
@@ -40,7 +40,7 @@ s32 DeleteLetter(void) {
                 break;
         }
     }
-    F_080AA048();
+    UpdateNameEntryLetterPlace();
     DrawEnteredName();
     PlaySfx(SOUND_CANCEL);
     return 1;

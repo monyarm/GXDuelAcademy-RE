@@ -151,7 +151,7 @@ struct SaveDay
     u16 event:15;
 };
 
-/* The save data, at the EWRAM base: F_080E1B9C reads it from SRAM at boot, the game plays in
+/* The save data, at the EWRAM base: AgbMain reads it from SRAM at boot, the game plays in
    it, WriteSaveData writes it back whole. head_checksum covers +0..+0x3856 (with the
    signature, IsSaveHeadValid), checksum the whole block before it (IsSaveChecksumValid). */
 /* what the player has done in duels against characters (RunCharacterDuel): SaveData.player.duel_feats */

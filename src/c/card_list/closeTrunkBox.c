@@ -9,7 +9,7 @@ void SetPopupBlend(s32 level);
 void LoadDeckInfoSprites(void);
 void LoadChosenCardPicture(struct CardListEntry *entry);
 void SetCardMotion(u32);
-void F_080C195C(void);
+void DrawTrunkCursor(void);
 
 /* 1 when the list is back */
 u16 CloseTrunkBox(void) {
@@ -44,7 +44,7 @@ u16 CloseTrunkBox(void) {
         case 3:
             SetCardMotion(CARD_MOTION_ENTER);
             TrunkScreen.step = 0;
-            F_080C195C();
+            DrawTrunkCursor();
             CardListScreen.rows_blended = 1;
             REG_DISPCNT &= ~DISPCNT_WIN0;
             CardListScreen.box_frame = 0;

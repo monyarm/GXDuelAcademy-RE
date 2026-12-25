@@ -1,6 +1,6 @@
-.file "_F_080C3CF4.S"
+.file "drawChosenSetting.S"
 .thumb
-F_080C3CF4:
+DrawChosenSetting:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
