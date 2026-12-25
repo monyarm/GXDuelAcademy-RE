@@ -6,15 +6,15 @@ u16 GetCardLocationInList(u32 list, u32 card);
 u16 CountSameNameCards(u32 card);
 u16 GetNthSameNameCard(u32 card, u32 n);
 
-/* one more copy of a card of the list `from`; a deck holds 99 cards with the Fusion Monsters, the side deck 15 */
-s32 CanMoveCardToOtherList(u16 from, u16 side, u16 card) {
+/* one more copy of a card, to the list `to`; a deck holds 99 cards with the Fusion Monsters, the side deck 15 */
+s32 CanMoveCardToOtherList(u16 to, u16 side, u16 card) {
     u16 copies, total, names;
     s32 i;
 
-    if (!GetCardLocationInList((from + 1) & 1, card)) return 0;
+    if (!GetCardLocationInList((to + 1) & 1, card)) return 0;
     switch (CardListData.screen) {
         case LIST_SCREEN_DECK_EDITOR:
-            if (from != 1) break;
+            if (to != 1) break;
             copies = GetCardLocationInList(1, card);
             total = GetCardLocationInList(0, card);
             names = CountSameNameCards(card);

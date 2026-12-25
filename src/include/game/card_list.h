@@ -3,6 +3,7 @@
 
 #include "global.h"
 #include "game/card.h"
+#include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 #include "structs/CardStatText.h"
 
@@ -10,6 +11,12 @@
 typedef s32 (*CompareCardListEntries)(u16 list, s32 a, s32 b);
 
 extern const CompareCardListEntries card_list_sorts[];
+
+/* the one of the two lists the keys act on, and where it is scrolled to */
+#define ACTIVE_LIST        CardListData.lists[CardListData.active_list]
+#define ACTIVE_SCROLL      CardListScreen.scroll[CardListData.active_list]
+#define ACTIVE_ENTRY       (ACTIVE_SCROLL.top + ACTIVE_SCROLL.cursor)
+#define ACTIVE_GROUP_COUNT ACTIVE_LIST.group_counts[ACTIVE_LIST.group]
 
 enum CardListCommand
 {
@@ -24,7 +31,8 @@ enum CardListCommand
     LIST_COMMAND_VIEW_FIRST = 8,
     LIST_COMMAND_VIEW_BOTH = 9,
     LIST_COMMAND_VIEW_SECOND = 10,
-    LIST_COMMAND_SHOW_CARD = 12,
+    LIST_COMMAND_SHOW_DECKS = 11,
+    LIST_COMMAND_SHOW_DETAILS = 12,
     LIST_COMMAND_OPEN_DESCRIPTION = 13,
     LIST_COMMAND_SCROLL_DESCRIPTION = 14,
     LIST_COMMAND_CLOSE_DESCRIPTION = 15,
@@ -82,11 +90,27 @@ enum ListMenuEntry
     LIST_MENU_RESTORE_ORDER = 15,
 };
 
+#define SHOW_MENU_ENTRY(entry) CardListScreen.menu_entries |= MASK_BIT(entry)
+#define HIDE_MENU_ENTRY(entry) CardListScreen.menu_entries &= ~MASK_BIT(entry)
+
+/* while the menu's chosen entry is not shown, the first one that is */
+static inline void ChooseShownMenuEntry(void) {
+    s32 i;
+
+    if (CardListScreen.menu_entries >> CardListScreen.menu_entry & 1) return;
+    for (i = 0; i < 16; i++) {
+        if (CardListScreen.menu_entries >> i & 1) {
+            CardListScreen.menu_entry = i;
+            break;
+        }
+    }
+}
+
 /* what the card list is asked to do, one command after the other (RunDuelListCommands runs them) */
 struct CardListQueue
 {
     u8 box_moving:1;
-    u8 menu_open:1;
+    u8 dialog_open:1; /* RunListDialog instead of commands and keys */
     u8 unk_0_2:1;
     u16 first:8 __attribute__((packed));
     u16 end:8 __attribute__((packed));
@@ -102,6 +126,18 @@ struct CardListQueue
 };
 
 extern struct CardListQueue CardListQueue;
+
+/* opens or closes the dialog of CardListScreen.mode; the commands that wait are forgotten */
+#define SET_LIST_DIALOG_OPEN(open)    \
+    CardListQueue.dialog_open = open; \
+    CardListQueue.end = 0;            \
+    CardListQueue.first = 0
+
+/* the one that is running */
+#define LIST_COMMAND CardListQueue.commands[CardListQueue.first]
+#define END_LIST_COMMAND()                                \
+    CardListQueue.first = (CardListQueue.first + 1) % 32; \
+    CardListQueue.step = 0
 
 /* the messages in the middle of the list */
 enum CardListMessage
@@ -121,6 +157,10 @@ enum CardListMessage
     (CardListScreen.view == LIST_VIEW_BOTH             ? both less  \
      : CardListScreen.view == LIST_VIEW_SMALL_PICTURES ? small less \
                                                        : single less)
+
+/* the same number, for dividing by it: old_agbcc puts the division into each arm, in the order they are written */
+#define CARDS_PER_ROW \
+    (CardListScreen.view != LIST_VIEW_BOTH ? CardListScreen.view == LIST_VIEW_SMALL_PICTURES ? 9 : 14 : 7)
 
 #define FORGET_HELD_BUTTONS()         \
     CardListScreen.r_pressed = 0;     \
@@ -201,7 +241,7 @@ enum CardListMessage
     void name(void) {                                                                                \
         if (CardListQueue.box_moving) return;                                                        \
         if (CardListScreen.text_box_shown) return;                                                   \
-        if (CardListQueue.menu_open) return;                                                         \
+        if (CardListQueue.dialog_open) return;                                                       \
         idle();                                                                                      \
         if (CHOSEN_CARD_MOVES) return;                                                               \
         TAKE_KEY(keys_pressed, KEY_L, on_l);                                                         \

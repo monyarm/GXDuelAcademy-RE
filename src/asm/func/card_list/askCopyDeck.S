@@ -1,6 +1,6 @@
-.file "_F_080AC5E8.S"
+.file "askCopyDeck.S"
 .thumb
-F_080AC5E8:
+AskCopyDeck:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}

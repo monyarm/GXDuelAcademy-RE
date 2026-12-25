@@ -8,7 +8,7 @@
 
 const char *GetTokenName(u16);
 const char *GetTokenNameKana(u16);
-u8 F_08085404(u16 location);
+u8 GetCardPileColor(u16 location);
 
 /* further right where a number stands before it */
 void DrawListEntryName(u16 x, u16 y, struct CardListEntry *entry) {
@@ -18,17 +18,17 @@ void DrawListEntryName(u16 x, u16 y, struct CardListEntry *entry) {
     u32 color;
 
     if (x > 3) {
-        switch (CardListParams.unk_8_0) {
-            case 0:
-            case 8:
-            case 9:
+        switch (CardListParams.purpose) {
+            case LIST_SHOWN:
+            case LIST_ADD_COUNTERS:
+            case LIST_REMOVE_COUNTERS:
                 break;
-            case 7:
+            case LIST_PUT_IN_ORDER:
                 x += 16;
                 break;
             default:
                 if (CardListParams.required_count <= 1u) break;
-            case 5:
+            case LIST_CHOOSE_TRIBUTES:
                 x += 8;
                 break;
         }
@@ -39,7 +39,7 @@ void DrawListEntryName(u16 x, u16 y, struct CardListEntry *entry) {
     } else {
         name = CardName(card);
     }
-    color = F_08085404(location);
+    color = GetCardPileColor(location);
     DrawText(x, y, color | 0x2000, name);
     DrawText(x, y, 10, name);
 }

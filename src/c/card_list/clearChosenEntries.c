@@ -7,10 +7,10 @@ void ClearChosenEntries(void) {
     s32 count = CardListParams.required_count;
     s32 i;
 
-    switch ((s32)CardListParams.unk_8_0) {
-        case 7:
-        case 8:
-        case 9:
+    switch ((s32)CardListParams.purpose) {
+        case LIST_PUT_IN_ORDER:
+        case LIST_ADD_COUNTERS:
+        case LIST_REMOVE_COUNTERS:
             count = CardListData.lists[0].count;
     }
     for (i = 0; i < count; i++) {

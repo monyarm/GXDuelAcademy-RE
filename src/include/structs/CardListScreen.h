@@ -31,6 +31,7 @@ enum CardListMode
     LIST_MODE_CARDS = 0,
     LIST_MODE_GROUPS = 1,
     LIST_MODE_MENU = 2,
+    LIST_MODE_CARD_DETAILS = 3,
     LIST_MODE_SORT_BOX = 4,
     LIST_MODE_DECK_PARTS = 5,
     LIST_MODE_DESCRIPTION = 7,
@@ -39,6 +40,7 @@ enum CardListMode
     LIST_MODE_CARD_SETTINGS = 10,
     LIST_MODE_DECKS = 11,
     LIST_MODE_ERASE_DECK = 13,
+    LIST_MODE_COPY_DECK = 14,
     LIST_MODE_NAME_DECK = 15,
     LIST_MODE_RELATED_CARDS = 16,
 };
@@ -88,7 +90,7 @@ struct CardListScreen
     u8 unk_1819[3];
     u32 menu_entries; /* a bit per entry the menu shows, by its number */
     u8 menu_entry:5;
-    u16 unk_1820_5:5 __attribute__((packed));
+    u16 menu_entry_count:5 __attribute__((packed));
     u16 box_choice:4;
     u16 has_menu_halves:1;
     u8 lower_menu_half:1;
@@ -127,7 +129,7 @@ struct CardListScreen
     u16 option_picker_shown:1;
     u16 unk_18EE_2:1;
     u16 adding_related:1; /* one a frame (AddNextRelatedCard) */
-    /* whose related cards are listed: bits 0..11 the card, 12 which copy, 13 the player */
+    /* the card whose related cards are added: bits 0..11 the card, 12 the list they go to, 13 to the side deck */
     u32 related_card:14 __attribute__((packed));
     u8 unk_18F0_2:6;
     u8 unk_18F1[3];

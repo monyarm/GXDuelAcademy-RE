@@ -4,6 +4,7 @@
 #include "game/duel.h"
 #include "strings/system_string.h"
 #include "structs/CardListParams.h"
+#include "structs/CardListParams.h"
 #include "structs/DuelState.h"
 #include "structs/Duelist.h"
 #include "structs/EffectContext.h"
@@ -21,7 +22,7 @@ s32 EffectSupply(struct CardEffectArgs *args) {
                 break;
             case EFFECT_HANDLER_STEP_127:
                 CountEffectCandidates(args->player, card_number_to_id[LOCATION_CARD(args->location).card], 0);
-                InitCardListScreen(0, 2, DuelState.chosen, 1);
+                InitCardListScreen(0, 2, DuelState.chosen, LIST_CHOOSE);
                 DuelState.list_step = 0;
                 DuelState.overlay = OVERLAY_CARD_LIST;
                 return EFFECT_HANDLER_STEP_126;

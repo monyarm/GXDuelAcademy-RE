@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/card_list.h"
 #include "game/gfx.h"
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
@@ -10,7 +11,6 @@ void DrawChosenCardInfo();
 void DrawChosenCardCounts(u32 list, u32 entry);
 void LoadChosenCardPicture(struct CardListEntry *entry);
 void SetCardMotion(u32 motion);
-#define ACTIVE_LIST CardListData.lists[CardListData.active_list]
 
 /* the card that moves over to the other list; at the end the chosen card is shown again */
 void MoveFlyingCard(void) {

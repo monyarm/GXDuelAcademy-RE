@@ -50,9 +50,7 @@ s32 RunDeckNaming(void) {
                 CardListScreen.box_step = 0;
                 CardListScreen.box_frame = 0;
                 CardListScreen.mode = LIST_MODE_DECKS;
-                CardListQueue.menu_open = 0;
-                CardListQueue.end = 0;
-                CardListQueue.first = 0;
+                SET_LIST_DIALOG_OPEN(0);
             }
             return 1;
     }

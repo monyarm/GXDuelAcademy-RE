@@ -1,6 +1,6 @@
-.file "_F_080B6250.S"
+.file "chooseRelatedCard.S"
 .thumb
-F_080B6250:
+ChooseRelatedCard:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9

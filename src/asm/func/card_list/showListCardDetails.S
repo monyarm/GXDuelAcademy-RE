@@ -1,6 +1,6 @@
-.file "_F_080B56F4.S"
+.file "showListCardDetails.S"
 .thumb
-F_080B56F4:
+ShowListCardDetails:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r9
     mov	r6, r8

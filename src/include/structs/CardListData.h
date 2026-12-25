@@ -77,9 +77,9 @@ enum CardListScreenKind
 struct CardListData
 {
     struct CardListHalf lists[2];
-    u8 tutorial:1; /* the lists of the deck edit tutorial */
-    u16 unk_E188_1:1;
-    u16 unk_E188_2:1;
+    u8 tutorial:1;        /* the lists of the deck edit tutorial */
+    u16 limits_checked:1; /* the deck editor is not left while the deck breaks the ban list */
+    u16 must_choose:1;    /* a card, before leaving */
     u16 step:8;
     u8 screen:4; /* enum CardListScreenKind */
     u16 active_list:4 __attribute__((packed));

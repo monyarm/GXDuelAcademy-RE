@@ -6,7 +6,7 @@
 
 extern char MessageText[];
 
-void F_080E2048(char *dst, const char *template, u32 number, u32, u32);
+void PutNumberInText(char *dst, const char *template, u32 number, u32, u32);
 void StartMessage(const char *text, u32 size);
 u32 RunMessage(void);
 void DecrementDP(u32 points);
@@ -22,7 +22,7 @@ s32 EventLoseDp(const u16 *args) {
         if (points == 0) return 1;
     }
     if (!RoomState.command_started) {
-        F_080E2048(text, str_lost_2_6_d_7_7, points, 0, 0);
+        PutNumberInText(text, str_lost_2_6_d_7_7, points, 0, 0);
         StartMessage(text, 12);
         RoomState.command_started = 1;
     }

@@ -1,0 +1,31 @@
+#include "global.h"
+#include "structs/CardListData.h"
+#include "structs/CardListScreen.h"
+#include "structs/SysState.h"
+
+void FastClearMemory(void *dst, s32 size);
+void CopyCardListMaps(void);
+
+/* the places 1, 2, ... beside the names of a list that is put in order */
+void DrawEntryNumbers(void) {
+    u16 *map = (u16 *)((u8 *)&VRAM + 0x1900);
+    s32 i;
+
+    FastClearMemory(map, 1024);
+    if (!CardListScreen.scroll[CardListData.active_list].as_pictures) {
+        for (i = 0; i < 5; i++) {
+            s32 at = CardListScreen.scroll[CardListData.active_list].top + i;
+            s32 digit = at % 10;
+
+            map[1] = (digit + 0x2E6) | 0xF000;
+            map[33] = (digit + 0x2F0) | 0xF000;
+            if (at > 8) {
+                digit = (at + 1) / 10;
+                map[0] = (digit + 0x2E5) | 0xF000;
+                map[32] = (digit + 0x2EF) | 0xF000;
+            }
+            map += 64;
+        }
+    }
+    if (SysState.vblank_callback == NULL) SysState.vblank_callback = CopyCardListMaps;
+}

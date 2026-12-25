@@ -9,7 +9,7 @@ u16 GetNthSameNameCard(u32 card, u32 n);
 void ShowCardListMessage(u32 message);
 
 /* all of them, or the reason is shown */
-s32 CanMoveRelatedCards(u16 from, u16 side, u16 count, struct CardListEntry *entries) {
+s32 CanMoveRelatedCards(u16 to, u16 side, u16 count, struct CardListEntry *entries) {
     u16 others, fusions;
     u16 there, copies, card, names;
     s32 i, j;
@@ -23,7 +23,7 @@ s32 CanMoveRelatedCards(u16 from, u16 side, u16 count, struct CardListEntry *ent
     for (i = 0; i < count; i++) {
         copies = entries[i].location;
         card = entries[i].card;
-        there = GetCardLocationInList((from + 1) & 1, card);
+        there = GetCardLocationInList((to + 1) & 1, card);
         if (there < copies) {
             ShowCardListMessage(LIST_MESSAGE_TOO_FEW_RELATED_CARDS);
             return 0;
@@ -31,7 +31,7 @@ s32 CanMoveRelatedCards(u16 from, u16 side, u16 count, struct CardListEntry *ent
     }
     switch (CardListData.screen) {
         case LIST_SCREEN_DECK_EDITOR:
-            if (from != 1) break;
+            if (to != 1) break;
             for (i = 0; i < count; i++) {
                 card = entries[i].card;
                 copies = GetCardLocationInList(1, card);

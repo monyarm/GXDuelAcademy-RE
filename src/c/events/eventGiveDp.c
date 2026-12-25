@@ -5,7 +5,7 @@
 
 extern char MessageText[];
 
-void F_080E2048(char *dst, const char *template, u32 number, u32, u32);
+void PutNumberInText(char *dst, const char *template, u32 number, u32, u32);
 void StartMessage(const char *text, u32 size);
 u32 RunMessage(void);
 void IncrementDP(u32 points);
@@ -17,7 +17,7 @@ s32 EventGiveDp(const u16 *args) {
     char *text = MessageText;
 
     if (!RoomState.command_started) {
-        F_080E2048(text, str_gained_2_6_d_7_7, points, 0, done);
+        PutNumberInText(text, str_gained_2_6_d_7_7, points, 0, done);
         StartMessage(text, 12);
         RoomState.command_started = 1;
     }

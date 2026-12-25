@@ -15,9 +15,8 @@ void InitTextBox(void *box, void *canvas, u32 size, u32 a3, u32 a4);
 void ShowTextBoxFitted(u32 place, u32 a1, const char *text);
 extern u8 CardListTextBox[];
 
-/* checks the materials marked in the list for the Fusion or Ritual Monster to summon; returns 1 if they are right, else
-   shows what is wrong */
-s32 CheckChosenMaterials(void) {
+/* 1 if the chosen entries are right for the Ritual Monster to summon, else shows what is wrong */
+s32 CheckChosenTributes(void) {
     char message[512];
     struct CardListHalf *list = CardListData.lists;
     s32 count = 0;

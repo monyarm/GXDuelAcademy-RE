@@ -8,8 +8,8 @@ u16 RunDuelListCommands(void);
 u16 RunDuelCardListScreen(void) {
     u32 result;
 
-    if (CardListQueue.menu_open) {
-        F_080B5AA0();
+    if (CardListQueue.dialog_open) {
+        RunListDialog();
         return 0;
     }
     if (CardListScreen.text_box_shown && RunTextBox(0)) {

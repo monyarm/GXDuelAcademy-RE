@@ -3,6 +3,23 @@
 
 #include "structs/CardListData.h"
 
+/* what a list in a duel is opened for */
+enum CardListPurpose
+{
+    LIST_SHOWN = 0,
+    LIST_CHOOSE = 1,          /* exactly the required number */
+    LIST_CHOOSE_2 = 2,        /* the same; no list is opened with it, nor with LIST_CHOOSE_ANY */
+    LIST_CHOOSE_SOME = 3,     /* one up to the required number */
+    LIST_CHOOSE_ANY = 4,      /* or none */
+    LIST_CHOOSE_TRIBUTES = 5, /* of a Ritual Summon: the required number is of their stars */
+    LIST_CHOOSE_MATERIALS = 6,
+    LIST_PUT_IN_ORDER = 7,
+    LIST_ADD_COUNTERS = 8,
+    LIST_REMOVE_COUNTERS = 9,
+};
+/* the purpose LIST_SHOWN with the pile that is shown (enum EffectListSource) and whose it is */
+#define LIST_SHOWN_PILE(pile, player) (((player) & 1) << 15 | ((pile) & 15) << 11)
+
 /* what the card list screen is opened for (InitCardListScreen) */
 struct CardListParams
 {
@@ -11,16 +28,22 @@ struct CardListParams
     u16 required_count:10 __attribute__((packed));
     u32 unk_0_21:11;
     struct CardListEntry *chosen_entries;
-    u16 unk_8_0:12;
-    u16 unk_8_12:5 __attribute__((packed));
+    u16 purpose:12;                     /* enum CardListPurpose */
+    u16 pile:5 __attribute__((packed)); /* LIST_SHOWN_PILE; the player in bit 4 */
     u32 unk_8_17:15;
-    u16 unk_C[16];
-    u8 unk_2C_0:1;
+    u16 counters[16];  /* by entry: to add or to remove */
+    u8 prompt_shown:1; /* what to do is written above the list, not the name of the pile */
     u8 unk_2C_1:7;
     u8 unk_2D[3];
 };
 ASSERT_SIZE(CardListParams, 0x30);
 
 extern struct CardListParams CardListParams;
+
+/* how many (or how many stars) are still to be chosen */
+#define CARDS_LEFT                                                     \
+    (CardListParams.required_count >= CardListParams.chosen_count      \
+         ? CardListParams.required_count - CardListParams.chosen_count \
+         : 0)
 
 #endif

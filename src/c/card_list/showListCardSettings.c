@@ -58,9 +58,7 @@ void ShowListCardSettings(void) {
                 CardListScreen.mode = LIST_MODE_CARDS;
                 SetCardMotion(CARD_MOTION_ENTER);
                 DrawCardListCursor();
-                CardListQueue.menu_open = 0;
-                CardListQueue.end = 0;
-                CardListQueue.first = 0;
+                SET_LIST_DIALOG_OPEN(0);
             }
             break;
     }

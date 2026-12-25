@@ -49,9 +49,7 @@ void AskEraseDeck(void) {
                 }
                 CardListScreen.box_step = 0;
                 CardListScreen.mode = LIST_MODE_DECKS;
-                CardListQueue.menu_open = 0;
-                CardListQueue.end = 0;
-                CardListQueue.first = 0;
+                SET_LIST_DIALOG_OPEN(0);
             }
             if (step != SysState.text_box->step) {
                 switch (step) {

@@ -11,8 +11,8 @@ void DrawChoicesLeft(void);
 void ToggleCardListChoice(struct CardListEntry *entry) {
     u32 count = 1;
 
-    switch (CardListParams.unk_8_0) {
-        case 5:
+    switch (CardListParams.purpose) {
+        case LIST_CHOOSE_TRIBUTES:
             count = LOCATION_CARD(entry->location).level;
             break;
         default:

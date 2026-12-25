@@ -4,7 +4,7 @@
 #include "structs/Tutorial.h"
 
 u32 InitCardListScreen(u32 type, u32 a1, void *a2, u32 a3);
-void F_080B5AA0(void);
+void RunListDialog(void);
 s32 F_080BACC0(void);
 void F_080BB228(void);
 u16 RunDuelListCommands(void);
@@ -23,8 +23,8 @@ u32 OpenCardListScreen(u16 type, u16 a1, void *a2, u16 a3) {
 s32 RunDeckEditorFrame(void) {
     u16 result = 0;
 
-    if (CardListQueue.menu_open) {
-        F_080B5AA0();
+    if (CardListQueue.dialog_open) {
+        RunListDialog();
         return 0;
     }
     if (Tutorial.running) {

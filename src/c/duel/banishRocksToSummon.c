@@ -5,6 +5,7 @@
 #include "strings/system_string.h"
 #include "structs/CardListParams.h"
 #include "structs/DuelField.h"
+#include "structs/CardListParams.h"
 #include "structs/DuelState.h"
 
 s32 CanSummonMegarockDragon(u32 player);
@@ -32,7 +33,8 @@ s32 BanishRocksToSummon(u32 player) {
                 DUEL_FIELD->select.command_running = 0;
                 return 0;
             }
-            InitCardListScreen(0, CountEffectCandidates(0, CARD_MEGAROCK_DRAGON, 0), DuelState.chosen, 3);
+            InitCardListScreen(0, CountEffectCandidates(0, CARD_MEGAROCK_DRAGON, 0), DuelState.chosen,
+                               LIST_CHOOSE_SOME);
             DuelState.list_step = 0;
             DuelState.overlay = OVERLAY_CARD_LIST;
             DUEL_FIELD->select.summon_cost_step++;

@@ -2,6 +2,7 @@
 #include "structs/TargetSelect.h"
 #include "game/duel.h"
 #include "strings/system_string.h"
+#include "structs/CardListParams.h"
 #include "structs/DuelState.h"
 #include "structs/EffectContext.h"
 
@@ -16,7 +17,7 @@ s32 EffectPainfulChoice(struct CardEffectArgs *args, u32 target) {
                 return EFFECT_HANDLER_STEP_127;
             case EFFECT_HANDLER_STEP_127:
                 StartEffectCardList(EFFECT_LIST_DECK, 0);
-                InitCardListScreen(0, 5, DuelState.chosen, 1);
+                InitCardListScreen(0, 5, DuelState.chosen, LIST_CHOOSE);
                 DuelState.list_step = 0;
                 DuelState.overlay = OVERLAY_CARD_LIST;
                 return EFFECT_HANDLER_STEP_126;

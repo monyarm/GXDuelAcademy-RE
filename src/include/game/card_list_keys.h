@@ -25,10 +25,6 @@ u16 GetNextDeckPart(void);
 
 /* clang-format does not understand a case inside IF()() */
 /* clang-format off */
-#define ACTIVE_LIST        CardListData.lists[CardListData.active_list]
-#define ACTIVE_SCROLL      CardListScreen.scroll[CardListData.active_list]
-#define ACTIVE_ENTRY       (ACTIVE_SCROLL.top + ACTIVE_SCROLL.cursor)
-#define ACTIVE_GROUP_COUNT ACTIVE_LIST.group_counts[ACTIVE_LIST.group]
 /* the commands sent before are not all done */
 #define LIST_IS_BUSY       (CardListQueue.first != CardListQueue.end)
 /* the number of steps from one end of the scroll bar to the other */
@@ -164,7 +160,7 @@ u16 GetNextDeckPart(void);
     s32 name(void) {                                                  \
         switch (CardListScreen.mode) {                                \
             case LIST_MODE_CARDS:                                     \
-                PushCardListCommand(LIST_COMMAND_SHOW_CARD, 0, 0, 0); \
+                PushCardListCommand(LIST_COMMAND_SHOW_DETAILS, 0, 0, 0); \
                 return 1;                                             \
         }                                                             \
         return 0;                                                     \

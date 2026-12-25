@@ -2,7 +2,7 @@
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 #include "game/card_list.h"
-void F_080B5AA0(void);
+void RunListDialog(void);
 void F_080B05BC(void);
 void HandleDeckListKeys(void);
 u16 RunDeckListCommands(void);
@@ -17,8 +17,8 @@ void SaveSideDecking(void);
 s32 CardSelectionScreenMainLoop(void) {
     u16 done;
 
-    if (CardListQueue.menu_open) {
-        F_080B5AA0();
+    if (CardListQueue.dialog_open) {
+        RunListDialog();
         return 0;
     }
     if (CardListScreen.text_box_shown) F_080B05BC();

@@ -23,8 +23,8 @@ void InitCardListScreen(u16 screen, u16 required, struct CardListEntry *chosen, 
         CardListParams.chosen_entries = chosen;
         if (chosen == NULL) CardListParams.required_count = 0;
         ClearChosenEntries();
-        CardListParams.unk_8_0 = kind & 0x7FF;
-        CardListParams.unk_8_12 = kind >> 11;
+        CardListParams.purpose = kind & 0x7FF;
+        CardListParams.pile = kind >> 11;
         SortCardList(0);
         for (i = 0; i < 10; i++) CardListData.lists[0].group_orders[i] = 10;
     }
@@ -35,7 +35,7 @@ void InitCardListScreen(u16 screen, u16 required, struct CardListEntry *chosen, 
     CardListData.lists[1].source = CARD_LIST_OTHER;
     CardListScreen.draw_entry = (void *)DrawListEntryName;
     CardListScreen.draw_empty_text = DrawNoCardsMessage;
-    if (CardListParams.unk_8_0 == 7) {
+    if (CardListParams.purpose == LIST_PUT_IN_ORDER) {
         SetCardMotion(CARD_MOTION_ENTER);
         CardListScreen.no_groups = 1;
         CardListScreen.mode = LIST_MODE_CARDS;

@@ -63,7 +63,7 @@ DrawListPrompt:
 .L_skip_4:
     ldr	r0, =CardListParams
     ldrh	r7, [r0, #8]
-    ldr	r2, =CardListParams_unk_8_0_MASK
+    ldr	r2, =CardListParams_purpose_MASK
     and	r2, r7
     add	r3, r0, #0
     cmp	r2, #0
@@ -164,7 +164,7 @@ DrawListPrompt:
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r3, #1
-    bl	F_080E2048
+    bl	PutNumberInText
     add	r5, sp, #132
     ldr	r6, =str_6_d_7_more_fusion_material_required
 .L_loop_2:
@@ -204,7 +204,7 @@ DrawListPrompt:
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r3, #1
-    bl	F_080E2048
+    bl	PutNumberInText
     add	r5, sp, #132
     ldr	r6, =str_6_d_7_more_stars_required
     b	.L_loop_2
@@ -232,7 +232,7 @@ DrawListPrompt:
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r3, #1
-    bl	F_080E2048
+    bl	PutNumberInText
     add	r5, sp, #132
     ldr	r6, =str_remove_6_d_7_more
     b	.L_loop_2
@@ -260,7 +260,7 @@ DrawListPrompt:
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r3, #1
-    bl	F_080E2048
+    bl	PutNumberInText
     add	r5, sp, #132
     ldr	r6, =str_add_6_d_7_more
     b	.L_loop_2
@@ -296,7 +296,7 @@ DrawListPrompt:
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r3, #1
-    bl	F_080E2048
+    bl	PutNumberInText
     add	r5, sp, #132
     ldr	r6, =str_you_can_still_select_6_d_7_cards
 .L_loop_4:
@@ -346,7 +346,7 @@ DrawListPrompt:
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r3, #1
-    bl	F_080E2048
+    bl	PutNumberInText
     add	r5, sp, #132
     ldr	r6, =str_select_remaining_6_d_7_cards
 .L_skip_32:
@@ -372,11 +372,11 @@ DrawListPrompt:
     add	r0, r5, #0
     add	r1, r6, #0
     movs	r3, #0
-    bl	F_080E2048
+    bl	PutNumberInText
     b	.L_skip_34
 .L_skip_6:
     add	r0, r6, #0
-    bl	F_080852A4
+    bl	GetCardPileName
     add	r5, r0, #0
     cmp	r5, #0
     beq	.L_skip_38
@@ -388,7 +388,7 @@ DrawListPrompt:
     add	r1, r5, #0
     bl	StrCopy
     add	r0, r6, #0
-    bl	F_08085404
+    bl	GetCardPileColor
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     mov	r8, r0

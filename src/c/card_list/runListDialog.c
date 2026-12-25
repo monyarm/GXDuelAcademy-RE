@@ -1,19 +1,19 @@
 #include "global.h"
 #include "game/card_list.h"
 
-void F_080B56F4(void);
+void ShowListCardDetails(void);
 void RunDeckNaming(void);
 void ShowListCardSettings(void);
-void F_080AC5E8(void);
+void AskCopyDeck(void);
 void DrawCardListSprites(void);
 void AskEraseDeck(void);
-void F_080B6250(void);
+void ChooseRelatedCard(void);
 void F_080B002C(void);
 
-void F_080B5AA0(void) {
+void RunListDialog(void) {
     switch (CardListScreen.mode) {
-        case 3:
-            F_080B56F4();
+        case LIST_MODE_CARD_DETAILS:
+            ShowListCardDetails();
             break;
         case LIST_MODE_NAME_DECK:
             RunDeckNaming();
@@ -21,8 +21,8 @@ void F_080B5AA0(void) {
         case LIST_MODE_CARD_SETTINGS:
             ShowListCardSettings();
             break;
-        case 14:
-            F_080AC5E8();
+        case LIST_MODE_COPY_DECK:
+            AskCopyDeck();
             DrawCardListSprites();
             break;
         case LIST_MODE_ERASE_DECK:
@@ -30,14 +30,12 @@ void F_080B5AA0(void) {
             DrawCardListSprites();
             break;
         case LIST_MODE_RELATED_CARDS:
-            F_080B6250();
+            ChooseRelatedCard();
             DrawCardListSprites();
             F_080B002C();
             break;
         default:
-            CardListQueue.menu_open = 0;
-            CardListQueue.end = 0;
-            CardListQueue.first = 0;
+            SET_LIST_DIALOG_OPEN(0);
             break;
     }
 }

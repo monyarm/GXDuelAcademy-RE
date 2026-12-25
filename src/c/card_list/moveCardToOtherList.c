@@ -3,7 +3,7 @@
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 
-s32 CanMoveCardToOtherList(u32 from, u32 side, u32 card);
+s32 CanMoveCardToOtherList(u32 to, u32 side, u32 card);
 void AddCardToList(u32, u32, u32 side, u32 list, u32 card);
 u32 FindRowOfCard(u32 list, u32 group, u32 card);
 void StartCardFlight(u32 list, u32 card);
@@ -16,42 +16,42 @@ void RemoveListRow(u32 list, u32 row, u32 top);
 void DrawCardListCursor(void);
 void CountListedCards(void);
 
-#define OTHER ((from + 1) & 1)
+#define FROM ((to + 1) & 1)
 
-/* moves one copy of a card out of the list `from`; the other list closes the gap when it was the last one */
-s32 MoveCardToOtherList(u16 side, u16 from, u16 card) {
+/* one copy of a card moves to the list `to`; the list it leaves closes the gap when it was the last one */
+s32 MoveCardToOtherList(u16 side, u16 to, u16 card) {
     s32 mode = 0;
     struct CardListScreen *screen = &CardListScreen;
     struct CardListHalf *half;
-    s32 from_row = -1;
     s32 to_row = -1;
+    s32 from_row = -1;
     s32 row, count, at;
     u16 top, cursor;
 
-    if (!CanMoveCardToOtherList(from, side, card)) return 0;
-    half = &CardListData.lists[from];
+    if (!CanMoveCardToOtherList(to, side, card)) return 0;
+    half = &CardListData.lists[to];
     row = half->group_counts[0];
-    AddCardToList(1, 0, side, from, card);
-    if (!screen->scroll[from].as_pictures && row != half->group_counts[0]) {
-        row = FindRowOfCard(from, half->group, card);
-        row -= screen->scroll[from].top;
-        if ((u32)row <= 4) from_row = row + screen->scroll[from].top;
+    AddCardToList(1, 0, side, to, card);
+    if (!screen->scroll[to].as_pictures && row != half->group_counts[0]) {
+        row = FindRowOfCard(to, half->group, card);
+        row -= screen->scroll[to].top;
+        if ((u32)row <= 4) to_row = row + screen->scroll[to].top;
     }
 
-    StartCardFlight(OTHER, card);
-    half = &CardListData.lists[OTHER];
-    at = FindCardInList(OTHER, card);
-    row = FindRowOfCard(OTHER, half->group, card);
-    if (RemoveCardFromList(CardListScreen.deck_part == DECK_PART_MAIN, OTHER, at)) {
+    StartCardFlight(FROM, card);
+    half = &CardListData.lists[FROM];
+    at = FindCardInList(FROM, card);
+    row = FindRowOfCard(FROM, half->group, card);
+    if (RemoveCardFromList(CardListScreen.deck_part == DECK_PART_MAIN, FROM, at)) {
         count = half->group_counts[half->group];
-        top = CardListScreen.scroll[OTHER].top;
-        cursor = CardListScreen.scroll[OTHER].cursor;
+        top = CardListScreen.scroll[FROM].top;
+        cursor = CardListScreen.scroll[FROM].cursor;
         at = top + cursor;
         if (count == 0) {
             cursor = 2;
             top = 0;
-            if (OTHER == CardListData.active_list) mode = LIST_MODE_EMPTY;
-            to_row = 0;
+            if (FROM == CardListData.active_list) mode = LIST_MODE_EMPTY;
+            from_row = 0;
         } else if (CardListScreen.scroll[CardListData.active_list].as_pictures) {
             if (at >= count - 1) {
                 at = count - 1;
@@ -91,19 +91,19 @@ s32 MoveCardToOtherList(u16 side, u16 from, u16 card) {
                     cursor = at;
                 } else top = count - 5;
             }
-            row -= CardListScreen.scroll[OTHER].top;
-            if ((u32)row <= 4) to_row = row + CardListScreen.scroll[OTHER].top;
+            row -= CardListScreen.scroll[FROM].top;
+            if ((u32)row <= 4) from_row = row + CardListScreen.scroll[FROM].top;
         }
-        row = CardListScreen.scroll[OTHER].top;
-        CardListScreen.scroll[OTHER].cursor = cursor;
-        CardListScreen.scroll[OTHER].top = top;
+        row = CardListScreen.scroll[FROM].top;
+        CardListScreen.scroll[FROM].cursor = cursor;
+        CardListScreen.scroll[FROM].top = top;
         if (count == 0) half->chosen = 0xFFF;
         else half->chosen = half->groups[half->group][top + cursor];
     }
     if (CardListScreen.scroll[0].as_pictures) DrawFirstListPictures();
     if (CardListScreen.scroll[1].as_pictures) DrawSecondListPictures();
-    if (from_row >= 0) DrawListRow(from, from_row);
-    if (to_row >= 0) RemoveListRow(OTHER, to_row, row);
+    if (to_row >= 0) DrawListRow(to, to_row);
+    if (from_row >= 0) RemoveListRow(FROM, from_row, row);
     DrawCardListCursor();
     CountListedCards();
     CardListScreen.mode = mode;

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/duel.h"
 #include "structs/CardListParams.h"
 #include "structs/CardListScreen.h"
 #include "structs/SysState.h"
@@ -13,16 +14,16 @@ void CopyCardListMaps(void);
 void RenderDuelFieldBackground(void) {
     const u8 *scene;
 
-    switch (CardListParams.unk_8_0) {
-        case 0:
-            switch (CardListParams.unk_8_12 & 15) {
-                case 3:
+    switch (CardListParams.purpose) {
+        case LIST_SHOWN:
+            switch (CardListParams.pile & 15) {
+                case EFFECT_LIST_GRAVEYARD:
                     scene = card_pile_backgrounds[2];
                     break;
-                case 4:
+                case EFFECT_LIST_REMOVED:
                     scene = card_pile_backgrounds[5];
                     break;
-                case 1:
+                case EFFECT_LIST_FUSION_DECK:
                     scene = card_pile_backgrounds[1];
                     break;
                 default:
@@ -30,17 +31,17 @@ void RenderDuelFieldBackground(void) {
                     break;
             }
             break;
-        case 5:
+        case LIST_CHOOSE_TRIBUTES:
             scene = card_pile_backgrounds[4];
             break;
-        case 6:
+        case LIST_CHOOSE_MATERIALS:
             scene = card_pile_backgrounds[3];
             break;
-        case 7:
+        case LIST_PUT_IN_ORDER:
             scene = card_pile_backgrounds[6];
             break;
-        case 8:
-        case 9:
+        case LIST_ADD_COUNTERS:
+        case LIST_REMOVE_COUNTERS:
             scene = card_pile_backgrounds[7];
             break;
         default:
@@ -48,9 +49,10 @@ void RenderDuelFieldBackground(void) {
             break;
     }
     CardPileBackgroundLoad(&CardListScreen, 3, 0, 1, 0, scene);
-    FastClearMemory((u8 *)&CardListScreen + 0x880, 128);
+    FastClearMemory(CardListScreen.bg_maps[1][2], 128);
     scene = scene_card_list_filters_types;
-    if (CardListParams.unk_8_0 == 0 && (CardListParams.unk_8_12 & 15) == 1) scene = scene_card_list_filters;
-    if (!CardListScreen.no_groups) CardPileBackgroundLoad((u8 *)&CardListScreen + 0x800, 2, 64, 5, 78, scene);
+    if (CardListParams.purpose == LIST_SHOWN && (CardListParams.pile & 15) == EFFECT_LIST_FUSION_DECK)
+        scene = scene_card_list_filters;
+    if (!CardListScreen.no_groups) CardPileBackgroundLoad(CardListScreen.bg_maps[1], 2, 64, 5, 78, scene);
     if (SysState.vblank_callback == NULL) SysState.vblank_callback = CopyCardListMaps;
 }

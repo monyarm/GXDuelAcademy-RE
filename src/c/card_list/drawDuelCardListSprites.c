@@ -36,7 +36,7 @@ void DrawDuelCardListSprites(void) {
             break;
     }
     /* asked twice: once, old_agbcc shifts the field out instead of masking it */
-    if (CardListParams.unk_8_0 == 7 && CardListParams.unk_8_0 == 7) {
+    if (CardListParams.purpose == LIST_PUT_IN_ORDER && CardListParams.purpose == LIST_PUT_IN_ORDER) {
         switch (CardListScreen.mode) {
             case LIST_MODE_CARDS:
             case LIST_MODE_MENU:

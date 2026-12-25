@@ -18,7 +18,7 @@ struct CommandWork
 };
 extern struct CommandWork CommandWork asm("NextScreen");
 
-s32 OpenFilteredTrunkList(u16 kind, u16 categories, u16 stat, u16 op, u16 value);
+s32 OpenFilteredTrunkList(u16 must_choose, u16 categories, u16 stat, u16 op, u16 value);
 s32 RunTrunkListSteps(void);
 s32 GetPickedListCard(void);
 void RemoveCardFromTrunk(s16 card, s32 count);

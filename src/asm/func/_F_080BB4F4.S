@@ -9,7 +9,7 @@ F_080BB4F4:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    bl	F_080B5AA0
+    bl	RunListDialog
     movs	r0, #0
     b	.L_return
     .ltorg

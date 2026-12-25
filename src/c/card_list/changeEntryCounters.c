@@ -21,12 +21,12 @@ s32 ChangeEntryCounters(u16 index, u16 more) {
 
     if (!more) step = -1;
     counters = LOCATION_CARD(entry->location).spell_counters;
-    if (CardListParams.unk_8_0 == 9) {
+    if (CardListParams.purpose == LIST_REMOVE_COUNTERS) {
         step = -step;
-        moved = CardListParams.unk_C[index] + step;
+        moved = CardListParams.counters[index] + step;
         counters -= moved;
-    } else if (CardListParams.unk_8_0 == 8) {
-        moved = CardListParams.unk_C[index] + step;
+    } else if (CardListParams.purpose == LIST_ADD_COUNTERS) {
+        moved = CardListParams.counters[index] + step;
         counters += moved;
     } else {
         return 0;
@@ -49,7 +49,7 @@ s32 ChangeEntryCounters(u16 index, u16 more) {
         PlaySfx(3);
         return 0;
     }
-    CardListParams.unk_C[index] += step;
+    CardListParams.counters[index] += step;
     if (step >= 0) CardListParams.chosen_count++;
     else CardListParams.chosen_count--;
     F_080888C0(index);

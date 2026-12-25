@@ -15,8 +15,8 @@ s32 GoToNextListEntry(u16 next) {
     u16 entry;
 
     CardListScreen.mode = LIST_MODE_CARDS;
-    switch (CardListParams.unk_8_0) {
-        case 7:
+    switch (CardListParams.purpose) {
+        case LIST_PUT_IN_ORDER:
             entry = position;
             if (next) {
                 if (entry < data->lists[0].count - 1) entry++;
@@ -27,10 +27,10 @@ s32 GoToNextListEntry(u16 next) {
             }
             PushCardListCommand(LIST_COMMAND_MOVE_CARD, entry, 0, 0);
             break;
-        case 0:
+        case LIST_SHOWN:
             return 0;
-        case 8:
-        case 9:
+        case LIST_ADD_COUNTERS:
+        case LIST_REMOVE_COUNTERS:
             if (next) PushCardListCommand(LIST_COMMAND_ADD_COUNTER, data->lists[0].chosen, 0, 0);
             else PushCardListCommand(LIST_COMMAND_REMOVE_COUNTER, data->lists[0].chosen, 0, 0);
             break;

@@ -3,9 +3,9 @@
 #include "structs/RelatedCards.h"
 
 u16 CardIdToNumber(u16 card);
-u16 CanMoveRelatedCards(u32 from, u32 side, u32 count, struct CardListEntry *entries);
+u16 CanMoveRelatedCards(u32 to, u32 side, u32 count, struct CardListEntry *entries);
 
-u16 CanMoveWithRelatedCards(struct RelatedCards *related, u16 player, u16 copy, u16 card) {
+u16 CanMoveWithRelatedCards(struct RelatedCards *related, u16 side, u16 to, u16 card) {
     struct CardListEntry entries[7];
     u16 count = 1;
     s32 i, j;
@@ -27,5 +27,5 @@ u16 CanMoveWithRelatedCards(struct RelatedCards *related, u16 player, u16 copy, 
             count++;
         }
     }
-    return CanMoveRelatedCards(copy, player, count, entries);
+    return CanMoveRelatedCards(to, side, count, entries);
 }

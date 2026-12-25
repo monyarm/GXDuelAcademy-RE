@@ -17,5 +17,5 @@ void LoadDeckMenuIcons(void) {
             count++;
         }
     }
-    CardListScreen.unk_1820_5 = count;
+    CardListScreen.menu_entry_count = count;
 }
