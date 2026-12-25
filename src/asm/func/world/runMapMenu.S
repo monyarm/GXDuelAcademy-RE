@@ -1,6 +1,6 @@
-.file "_F_080ED890.S"
+.file "runMapMenu.S"
 .thumb
-F_080ED890:
+RunMapMenu:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -393,7 +393,7 @@ F_080ED890:
     and	r0, r6
     cmp	r0, #0
     beq	.L_skip_18
-    bl	ChangeLocationPicture
+    bl	SlideInLocationPicture
     cmp	r0, #1
     bne	.L_skip_17
     movs	r0, #2
@@ -657,7 +657,7 @@ F_080ED890:
     bne	.L_skip_30
     b	.L_F_080EE230
 .L_skip_30:
-    bl	ChangeLocationPicture
+    bl	SlideInLocationPicture
     cmp	r0, #1
     beq	.L_skip_31
     b	.L_F_080EE230
@@ -773,7 +773,7 @@ F_080ED890:
     and	r0, r6
     cmp	r0, #0
     beq	.L_skip_38
-    bl	ChangeLocationPicture
+    bl	SlideInLocationPicture
     cmp	r0, #1
     bne	.L_skip_37
     movs	r0, #2
@@ -819,7 +819,7 @@ F_080ED890:
     and	r0, r6
     cmp	r0, #0
     beq	.L_skip_40
-    bl	ChangeLocationPicture
+    bl	SlideInLocationPicture
     b	.L_skip_54
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -1061,7 +1061,7 @@ F_080ED890:
     and	r0, r6
     cmp	r0, #0
     beq	.L_F_080EE230
-    bl	SlideInLocationPicture
+    bl	SlideOutLocationPicture
 .L_skip_54:
     cmp	r0, #1
     bne	.L_F_080EE230
@@ -1081,7 +1081,7 @@ F_080ED890:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_55
-    bl	SlideInLocationPicture
+    bl	SlideOutLocationPicture
     cmp	r0, #1
     bne	.L_F_080EE230
     movs	r0, #2

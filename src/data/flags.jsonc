@@ -89,7 +89,7 @@
   "new_packs_april_planned",
   "new_packs_may_planned",
   "new_packs_june_planned",
-  "home_for_the_night",   // _F_080EE254, until the next day
+  "home_for_the_night",   // EnterMapPlace, until the next day
   // 80
   "more_tutorials",   // 9 of the 11 tutorial chapters are open (CountPuzzleLevels)
   "all_tutorials",

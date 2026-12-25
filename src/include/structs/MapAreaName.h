@@ -9,7 +9,7 @@ struct MapAreaName
     struct Sprite *sprites[6];
     s16 x;
     s16 y;
-    u16 unk_1C;
+    s16 frames_left;
     u16 step;
     u16 area; /* 0xFFFF for none */
     u8 unk_22[2];

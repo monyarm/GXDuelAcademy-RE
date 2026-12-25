@@ -17,7 +17,7 @@ void CreateMapAreaNameSprites(void) {
     }
     MapAreaName.x = -192;
     MapAreaName.y = 0;
-    MapAreaName.unk_1C = 0;
+    MapAreaName.frames_left = 0;
     MapAreaName.step = 0;
     MapAreaName.area = 0xFFFF;
 }

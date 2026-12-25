@@ -22,7 +22,7 @@ void MoveMapMenu(void) {
             }
         }
         for (j = 0; j < 4; j++) entry->sprites[j]->y = y;
-        if (IS_MAP_MENU_EDGE(entry)) y += 8;
+        if (IS_MAP_MENU_EDGE(entry->choice)) y += 8;
         else y += 16;
     }
 }

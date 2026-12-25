@@ -8,7 +8,7 @@
 struct MapMenuEntry
 {
     struct Sprite *sprites[4];
-    s16 choice; /* in the menu of the area, or MAP_MENU_TOP_EDGE, MAP_MENU_BOTTOM_EDGE */
+    u16 choice; /* in the menu of the area, or MAP_MENU_TOP_EDGE, MAP_MENU_BOTTOM_EDGE */
     u16 width;  /* in tiles; 0 until it is loaded */
     s16 from_x; /* it moves from here to target_x */
     s16 target_x;
@@ -18,9 +18,9 @@ struct MapMenuEntry
 extern struct MapMenuEntry MapMenu[7];
 
 /* pictures as high as half an entry around the choices */
-#define MAP_MENU_TOP_EDGE       -2
-#define MAP_MENU_BOTTOM_EDGE    -1
-#define IS_MAP_MENU_EDGE(entry) ((u16)((entry)->choice - MAP_MENU_TOP_EDGE) <= 1)
+#define MAP_MENU_TOP_EDGE        0xFFFE
+#define MAP_MENU_BOTTOM_EDGE     0xFFFF
+#define IS_MAP_MENU_EDGE(choice) ((choice) == MAP_MENU_TOP_EDGE || (choice) == MAP_MENU_BOTTOM_EDGE)
 
 #define MAP_MENU_LAST 6
 

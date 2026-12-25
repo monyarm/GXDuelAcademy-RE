@@ -11,15 +11,16 @@ struct MapScreen
     s32 y;
     s16 drawn_x; /* the map is drawn for this place, in pixels */
     s16 drawn_y;
-    s32 menu_frame; /* while the menu slides in, an entry every 4 frames */
-    u16 pins[8];    /* bit 0: the area can be entered */
-    u16 menu_count; /* entries of MapMenu in use */
-    u16 unk_22;
-    u16 menu_choice; /* the chosen one of them */
+    s32 menu_frame;  /* while the menu slides in, an entry every 4 frames */
+    u16 pins[8];     /* bit 0: the area can be entered */
+    u16 menu_count;  /* entries of MapMenu in use */
+    u16 menu_first;  /* the first of the places it shows (MapMenuEntry.choice) */
+    u16 menu_choice; /* the chosen entry */
     u16 mail_event;
     struct NewMail new_mail;
-    u8 picture_changes:1; /* the picture of the location slides in */
-    u8 unk_2C_1:7;
+    u8 picture_moves:1;  /* the picture of the location slides in or out */
+    u8 menu_cancelled:1; /* B was pressed while the menu moved */
+    u8 unk_2C_2:6;
     u8 unk_2D[3];
     struct SpriteList sprites;
     ScreenFunc next_screen; /* NULL: the room */
