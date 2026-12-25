@@ -33,7 +33,7 @@ struct Dialogue
     u16 function_args[10];
     u16 function; /* the entry of functions to run, from 1; 0 for none */
     u16 function_arg;
-    u8 unk_194[4];
+    void *canvas; /* the letters are drawn on */
     u8 unk_198_0:1;
     u8 unk_198_1:1;
     u8 unk_198_2:1;
@@ -43,5 +43,13 @@ struct Dialogue
     u8 unk_198_6:2;
     u8 unk_199[3];
 };
+ASSERT_SIZE(Dialogue, 0x19C);
+
+/* the picture of the window, for InitDialogue */
+extern const u32 *const dialogue_window_tiles; /* after their size in bytes */
+extern const u16 *const dialogue_window_palette;
+
+void InitDialogue(struct Dialogue *dialogue, void *canvas, u32 bg, u32 first_tile, u32 window_tile,
+                  u32 palette);
 
 #endif

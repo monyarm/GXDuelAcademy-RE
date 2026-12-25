@@ -17,6 +17,9 @@
   // 37x20 map (ShowExodiaPicture) with the charge scene's palette
   "fx/exodia/attack_1": {"run": "fx_exodia_attack_1", "tiles": "0x11BD5A8", "count": 740, "width": 37, "bpp": 8, "view_palette": "0x11AE708", "colors": 256},
   "fx/exodia/attack_2": {"run": "fx_exodia_attack_1", "tiles": "0x11C8EA8", "count": 740, "width": 37, "bpp": 8, "view_palette": "0x11AE708", "colors": 256},
+  // The dialogue window (InitDialogue, through dialogue_window_tiles): its frame, the digits 1 to 3 and the arrow
+  // that waits for a key
+  "ui/dialogue/window": {"run": {"tiles": "ui_dialogue_window", "palette": "ui_dialogue_window_palette"}, "tiles": "0x1467354", "count": 64, "width": 16, "bpp": 4, "palette": "0x1467B60", "colors": 16, "sized": true},
   // Clock icons drawn into the BG at the top of the room screen (bank 13,
   // the location banner's palette): the weekday (_F_0809CBF4, 7 pointers at
   // 0x13E9F30, picked by the day counter mod 7) and the period

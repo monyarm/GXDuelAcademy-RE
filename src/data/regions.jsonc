@@ -28,15 +28,15 @@
     "game_code": "BYGJ",
     "maker": "A4",
     "revision": 0,
-    "gap_overrides": {
-      "0x1A8": "0x1AC"
-    },
     "align_overrides": {
       "data_09400000.ld": 4,
       "data_09600000.ld": 4
     },
     "align_before": {
-      "c/decks": 4
+      "c/decks": 4,
+      "c/data/dialogue_window": 16,
+      "c/ui/dialogue/window": 16,
+      "c/ui/dialogue/window_palette": 16
     },
     "pad_before": {
       "c/credits_tables": 4

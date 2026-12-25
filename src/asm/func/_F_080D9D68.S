@@ -144,7 +144,7 @@ F_080D9D68:
     movs	r2, #0
     str	r2, [sp, #4]
     movs	r2, #3
-    bl	F_080BD394
+    bl	InitDialogue
     bl	LoadShopPackSprites
     cmp	r7, #1
     beq	.L_skip

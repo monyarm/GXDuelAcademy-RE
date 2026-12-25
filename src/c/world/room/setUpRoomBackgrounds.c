@@ -12,7 +12,7 @@ extern u8 UnkRam_030019B0[];
 
 void CallsFastClearMemory(void *dst, u32 size);
 void ScrollRoomBackgrounds(void);
-void F_080A17A8(void);
+void InitRoomDialogue(void);
 void SetDialogueFunction(s32 index, s32, u32);
 
 void SetUpRoomBackgrounds(void) {
@@ -25,6 +25,6 @@ void SetUpRoomBackgrounds(void) {
     CallsFastClearMemory((void *)&VRAM, sizeof(VRAM));
     SysState.vblank_callback = ScrollRoomBackgrounds;
     InitSprites(UnkRam_030019B0);
-    F_080A17A8();
+    InitRoomDialogue();
     for (i = 0; i < 3; i++) SetDialogueFunction(i, table_17D70A4[i].unk_4, table_17D70A4[i].unk_0);
 }
