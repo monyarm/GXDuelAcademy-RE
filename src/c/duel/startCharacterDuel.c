@@ -70,7 +70,7 @@ s32 StartCharacterDuel(void) {
     switch (SysState.duel) { PRESET_DECK_CASES }
     SetDuelTimers(0);
     DuelState.setup_step = 0;
-    DuelState.setup_prompt = 2;
+    DuelState.setup_prompt = SETUP_COIN_CALL;
     DuelState.overlay = OVERLAY_SETUP;
     return 1;
 }

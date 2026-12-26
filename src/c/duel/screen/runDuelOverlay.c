@@ -226,7 +226,7 @@ void RunDuelOverlay(void) {
                     return;
                 case 2:
                     if (ChooseDuelSettings()) {
-                        if (DuelState.setup_prompt == 5) DuelState.setup_step++;
+                        if (DuelState.setup_prompt == SETUP_DUEL_TYPE) DuelState.setup_step++;
                         DuelState.setup_step++;
                     }
                     return;

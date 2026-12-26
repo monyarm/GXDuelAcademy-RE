@@ -1,17 +1,14 @@
 #include "global.h"
-#include "structs/ObjAnime.h"
-#include "structs/DuelFieldState.h"
-#include "structs/DuelSettings.h"
 #include "structs/LinkState.h"
-#include "structs/SaveData.h"
+#include "game/duel_setup.h"
 
 extern const u16 ui_duel_number_glyphs_pal_token[];
 void PulsePalette(u16 *dst, const u16 *src, u8 count, u32 pulse);
-void DrawQuestionTitleBar(s32 x);
 
-void F_0809B910(void) {
+/* the bar with "Transmitting", whose color pulses */
+void DrawTransmitting(void) {
     s32 x = 0;
-    u32 palette = LinkState.sio.multi.is_child == 0 ? 4 : 6;
+    u32 palette = LinkState.sio.multi.is_child == 0 ? FIRST_COLOR : SECOND_COLOR;
 
     if (DuelSettings.step > 1) {
         x = DuelSettings.timer << (SAVE_ANIMATION_SPEED + 1);
@@ -21,10 +18,6 @@ void F_0809B910(void) {
         PulsePalette(OBJ_COLOR(0xB + palette * 16), ui_duel_number_glyphs_pal_token + palette * 16 + 11, 4,
                      0x600140);
     }
-    {
-        struct ObjAnime *object = &DuelFieldState.objects[0];
-
-        object->palette = palette;
-    }
+    ObjAnimeSetPalette(SETUP_BOX, palette);
     DrawQuestionTitleBar(x - 64);
 }

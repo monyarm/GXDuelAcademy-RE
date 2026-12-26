@@ -80,6 +80,7 @@ struct LinkState
     union
     {
         u32 word;
+        u8 control; /* the low byte of REG_SIOCNT, for its SIOCNT_ flags */
         struct SioMulti multi;
     } sio;       /* as it was read last */
     u16 scratch; /* had_new_packets in ReceiveLinkPackets, the player in ReceiveLinkRecord */

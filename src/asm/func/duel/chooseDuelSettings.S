@@ -158,7 +158,7 @@ ChooseDuelSettings:
     add	r0, r1, #0
     movs	r1, #0
     movs	r2, #0
-    bl	F_0809BBD4
+    bl	LoadSetupTexts
     ldrb	r0, [r4, #0]
     add	r0, #1
     strb	r0, [r4, #0]
@@ -396,7 +396,7 @@ ChooseDuelSettings:
 .endif
     add	r2, r0, #0
     sub	r2, #30
-    bl	F_0809BBD4
+    bl	LoadSetupTexts
     b	.L_skip_24
     .ltorg
 .L_skip_23:
@@ -411,7 +411,7 @@ ChooseDuelSettings:
     add	r2, r0, #0
     add	r2, #40
 .endif
-    bl	F_0809BBD4
+    bl	LoadSetupTexts
 .L_skip_24:
     ldr	r0, =DuelFieldState + 0x4C
     movs	r1, #5
@@ -595,7 +595,7 @@ ChooseDuelSettings:
     add	r0, r1, #0
     movs	r1, #0
     movs	r2, #0
-    bl	F_0809BBD4
+    bl	LoadSetupTexts
     ldrb	r0, [r4, #0]
     add	r0, #1
     strb	r0, [r4, #0]
@@ -870,7 +870,7 @@ ChooseDuelSettings:
     sub	r1, r4, #6
     mov	r2, sp
     add	r3, r5, #0
-    bl	F_0809BCD4
+    bl	LoadThreeAnswerTexts
     ldrb	r0, [r6, #0]
     add	r0, #1
     strb	r0, [r6, #0]
@@ -1218,7 +1218,7 @@ ChooseDuelSettings:
 .else
     add	r2, #8
 .endif
-    bl	F_0809BBD4
+    bl	LoadSetupTexts
     b	.L_skip_76
     .ltorg
 .L_skip_69:
@@ -1278,7 +1278,7 @@ ChooseDuelSettings:
     add	r1, r3, r6
 .L_skip_73:
     add	r0, r3, #0
-    bl	F_0809BBD4
+    bl	LoadSetupTexts
     bl	LoadYesNoSprites
     b	.L_skip_76
     .ltorg
@@ -1304,7 +1304,7 @@ ChooseDuelSettings:
     add	r1, r3, r6
 .L_skip_75:
     add	r0, r3, #0
-    bl	F_0809BBD4
+    bl	LoadSetupTexts
 .L_skip_76:
     ldr	r1, =DuelSettings
     ldrb	r0, [r1, #0]
@@ -1777,7 +1777,7 @@ ChooseDuelSettings:
     ldr	r0, =str_start_duel
     movs	r1, #0
     movs	r2, #0
-    bl	F_0809BBD4
+    bl	LoadSetupTexts
     b	.L_F_0800D766
     .ltorg
 .L_case_35:
@@ -1863,7 +1863,7 @@ ChooseDuelSettings:
     sub	r1, r4, #6
     mov	r2, sp
     add	r3, r5, #0
-    bl	F_0809BCD4
+    bl	LoadThreeAnswerTexts
     b	.L_skip_108
     .ltorg
 .L_skip_106:
@@ -1886,7 +1886,7 @@ ChooseDuelSettings:
     ldr	r3, =0xFFFFE9AE
 .endif
     add	r2, r0, r3
-    bl	F_0809BBD4
+    bl	LoadSetupTexts
     b	.L_skip_108
     .ltorg
 .L_skip_107:
@@ -1901,7 +1901,7 @@ ChooseDuelSettings:
     ldr	r6, =0x000028A2
 .endif
     add	r2, r0, r6
-    bl	F_0809BBD4
+    bl	LoadSetupTexts
 .L_skip_108:
     ldr	r1, =DuelSettings
     ldrb	r0, [r1, #0]
@@ -2196,7 +2196,7 @@ ChooseDuelSettings:
     add	r2, r0, #0
     add	r2, #40
 .endif
-    bl	F_0809BBD4
+    bl	LoadSetupTexts
     b	.L_skip_127
     .ltorg
 .L_skip_126:
@@ -2209,7 +2209,7 @@ ChooseDuelSettings:
 .endif
     add	r2, r0, #0
     sub	r2, #30
-    bl	F_0809BBD4
+    bl	LoadSetupTexts
 .L_skip_127:
     ldr	r0, =DuelFieldState + 0x4C
     movs	r1, #5
@@ -2447,7 +2447,7 @@ ChooseDuelSettings:
 .endif
     add	r2, r0, #0
     sub	r2, #30
-    bl	F_0809BBD4
+    bl	LoadSetupTexts
     b	.L_skip_142
     .ltorg
 .L_skip_141:
@@ -2462,7 +2462,7 @@ ChooseDuelSettings:
     add	r2, r0, #0
     add	r2, #40
 .endif
-    bl	F_0809BBD4
+    bl	LoadSetupTexts
 .L_skip_142:
     ldr	r4, =DuelSettings
     movs	r0, #2
@@ -2652,7 +2652,7 @@ ChooseDuelSettings:
     add	r0, r1, #0
     movs	r1, #0
     movs	r2, #0
-    bl	F_0809BBD4
+    bl	LoadSetupTexts
     ldrb	r0, [r4, #0]
     add	r0, #1
     strb	r0, [r4, #0]
@@ -2837,7 +2837,7 @@ ChooseDuelSettings:
     add	r0, r1, #0
     movs	r1, #0
     movs	r2, #0
-    bl	F_0809BBD4
+    bl	LoadSetupTexts
     ldrb	r0, [r4, #0]
     add	r0, #1
     strb	r0, [r4, #0]

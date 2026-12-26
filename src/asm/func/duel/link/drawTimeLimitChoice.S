@@ -1,6 +1,6 @@
-.file "_F_0809AFB0.S"
+.file "drawTimeLimitChoice.S"
 .thumb
-F_0809AFB0:
+DrawTimeLimitChoice:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -179,7 +179,7 @@ F_0809AFB0:
     cmp	r0, #0
     bne	.L_skip_15
     mov	r0, sl
-    bl	DrawTurnOrderBox
+    bl	DrawYesNoBox
     movs	r3, #40
     movs	r2, #88
     str	r2, [sp, #4]

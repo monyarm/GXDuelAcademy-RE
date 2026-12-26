@@ -93,6 +93,24 @@ enum DuelOverlay
     OVERLAY_LATER = 9, /* "After a few turns..." of the puzzle demos */
 } __attribute__((packed));
 
+/* what is asked before a duel (game/duel_setup.h) */
+enum SetupPrompt
+{
+    SETUP_TRANSMITTING = 1,
+    SETUP_COIN_CALL,
+    SETUP_TURN_ORDER,
+    SETUP_OPPONENT_TURN_ORDER,
+    /* a link duel: the parent decides on the settings, then the coin says who chooses the turn order */
+    SETUP_DUEL_TYPE,
+    SETUP_TIME_LIMIT,
+    SETUP_CONFIRMATION,
+    SETUP_LINK_OPPONENT_COIN_CALL,
+    SETUP_LINK_COIN_CALL,
+    SETUP_LINK_TURN_ORDER,
+    SETUP_LINK_OPPONENT_TURN_ORDER,
+    SETUP_TRANSMITTING_ALL,
+} __attribute__((packed));
+
 struct DuelState
 {
     enum DuelOverlay overlay:4;
@@ -143,7 +161,7 @@ struct DuelState
     u32 unk_434_12:8;
     u32 options_step:4;
     u8 setup_step:4;
-    u8 setup_prompt:4;
+    enum SetupPrompt setup_prompt:4;
     u8 unk_438_0:2;
     u8 results_step:4;
     u16 link_error_step:4;

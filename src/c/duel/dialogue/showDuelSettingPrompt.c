@@ -2,10 +2,10 @@
 #include "structs/DuelState.h"
 #include "structs/LinkState.h"
 #include "structs/DuelSettings.h"
+#include "game/duel_setup.h"
 #include "strings/system_string.h"
 
 void DrawDuelSetup(void);
-void F_0809BBD4(const char *a, const char *b, const char *c);
 u32 FadeInDuelSetup(void);
 
 /* a link duel's messages while it decides who goes first */
@@ -13,27 +13,27 @@ u16 ShowDuelSettingPrompt(void) {
     DrawDuelSetup();
     if (DuelSettings.step == 0) {
         switch (DuelState.setup_prompt) {
-            case 1:
-            case 12:
-                F_0809BBD4(str_transmitting, NULL, NULL);
+            case SETUP_TRANSMITTING:
+            case SETUP_TRANSMITTING_ALL:
+                LoadSetupTexts(str_transmitting, NULL, NULL);
                 break;
-            case 5:
-                F_0809BBD4(!LinkState.sio.multi.is_child ? str_duel_type : str_opponent_is_processing,
-                           str_single, str_match);
+            case SETUP_DUEL_TYPE:
+                LoadSetupTexts(!LinkState.sio.multi.is_child ? str_duel_type : str_opponent_is_processing,
+                               str_single, str_match);
                 break;
-            case 8:
-                F_0809BBD4(str_opponent_is_processing, str_heads, str_tails);
+            case SETUP_LINK_OPPONENT_COIN_CALL:
+                LoadSetupTexts(str_opponent_is_processing, str_heads, str_tails);
                 break;
-            case 2:
-            case 9:
-                F_0809BBD4(str_select_heads_or_tails, str_heads, str_tails);
+            case SETUP_COIN_CALL:
+            case SETUP_LINK_COIN_CALL:
+                LoadSetupTexts(str_select_heads_or_tails, str_heads, str_tails);
                 break;
-            case 3:
-            case 10:
-                F_0809BBD4(str_select_to_go_first_or_second, ui_go_first, ui_go_second);
+            case SETUP_TURN_ORDER:
+            case SETUP_LINK_TURN_ORDER:
+                LoadSetupTexts(str_select_to_go_first_or_second, ui_go_first, ui_go_second);
                 break;
-            case 11:
-                F_0809BBD4(str_opponent_is_processing, ui_go_first, ui_go_second);
+            case SETUP_LINK_OPPONENT_TURN_ORDER:
+                LoadSetupTexts(str_opponent_is_processing, ui_go_first, ui_go_second);
                 break;
         }
         DuelSettings.step++;

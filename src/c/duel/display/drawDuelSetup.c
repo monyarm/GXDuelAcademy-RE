@@ -2,50 +2,50 @@
 #include "structs/DuelSettings.h"
 #include "structs/DuelState.h"
 
-void DrawTurnOrderChoice(void);
 void DrawCoinCall(void);
-void F_0809B488(void);
-void F_0809B590(void);
-void F_0809B6B4(void);
-void F_0809B800(void);
-void F_0809ADCC(void);
-void F_0809AFB0(void);
-void F_0809B1E4(void);
-void F_0809B910(void);
+void DrawTurnOrderChoice(void);
+void DrawOpponentCoinCall(void);
+void DrawLinkCoinCall(void);
+void DrawLinkTurnOrderChoice(void);
+void DrawOpponentTurnOrderChoice(void);
+void DrawDuelTypeChoice(void);
+void DrawTimeLimitChoice(void);
+void DrawSettingsConfirmation(void);
+void DrawTransmitting(void);
 
 void DrawDuelSetup(void) {
     switch (DuelState.setup_prompt) {
-        case 2:
-            if (DuelSettings.step != 3) DrawTurnOrderChoice();
+        case SETUP_COIN_CALL:
+            if (DuelSettings.step != 3) DrawCoinCall();
             break;
-        case 3:
-        case 4:
-            DrawCoinCall();
+        case SETUP_TURN_ORDER:
+        case SETUP_OPPONENT_TURN_ORDER:
+            DrawTurnOrderChoice();
             break;
-        case 8:
-            if (DuelSettings.step != 3) F_0809B488();
+        case SETUP_LINK_OPPONENT_COIN_CALL:
+            if (DuelSettings.step != 3) DrawOpponentCoinCall();
             break;
-        case 9:
-            F_0809B590();
+        case SETUP_LINK_COIN_CALL:
+            DrawLinkCoinCall();
             break;
-        case 10:
-            F_0809B6B4();
+        case SETUP_LINK_TURN_ORDER:
+            DrawLinkTurnOrderChoice();
             break;
-        case 11:
-            F_0809B800();
+        case SETUP_LINK_OPPONENT_TURN_ORDER:
+            DrawOpponentTurnOrderChoice();
             break;
-        case 5:
-            F_0809ADCC();
+        case SETUP_DUEL_TYPE:
+            DrawDuelTypeChoice();
             break;
-        case 6:
-            F_0809AFB0();
+        case SETUP_TIME_LIMIT:
+            DrawTimeLimitChoice();
             break;
-        case 7:
-            F_0809B1E4();
+        case SETUP_CONFIRMATION:
+            DrawSettingsConfirmation();
             break;
-        case 1:
-        case 12:
-            F_0809B910();
+        case SETUP_TRANSMITTING:
+        case SETUP_TRANSMITTING_ALL:
+            DrawTransmitting();
             break;
     }
 }

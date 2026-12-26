@@ -24,7 +24,7 @@ u16 StartExamDuel(void) {
     ShuffleDeck(1, 8);
     SetDuelTimers(0);
     DuelState.setup_step = 0;
-    DuelState.setup_prompt = 2;
+    DuelState.setup_prompt = SETUP_COIN_CALL;
     DuelState.overlay = OVERLAY_SETUP;
     return 1;
 }

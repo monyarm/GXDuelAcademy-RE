@@ -13,7 +13,7 @@ void ObjAnimeDrawFlipped(struct ObjAnime *obj, u32 position, u8 flips, u8 priori
 u16 ObjAnimeUpdate(struct ObjAnime *obj); /* 0 when the animation has ended */
 void ObjAnimeGetPattern(struct ObjAnime *obj, u16 pattern);
 
-static inline void ObjAnimeSetPalette(struct ObjAnime *object, u32 palette) {
+static inline void ObjAnimeSetPalette(struct ObjAnime *object, u16 palette) {
     object->palette = palette;
 }
 

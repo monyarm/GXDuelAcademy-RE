@@ -1,6 +1,6 @@
-.file "_F_0809B1E4.S"
+.file "drawSettingsConfirmation.S"
 .thumb
-F_0809B1E4:
+DrawSettingsConfirmation:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -143,7 +143,7 @@ F_0809B1E4:
     cmp	r2, #4
     bne	.L_skip_9
     ldr	r0, [sp, #0]
-    bl	DrawTurnOrderBox
+    bl	DrawYesNoBox
     movs	r3, #40
     movs	r4, #88
 .L_skip_9:
