@@ -151,7 +151,6 @@ RunAiSummon:
     strb	r1, [r0, #2]
     strb	r2, [r0, #3]
     b	.L_skip_20
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_21:
     ldr	r0, =AiState
@@ -163,7 +162,6 @@ RunAiSummon:
     strb	r2, [r0, #4]
     strb	r2, [r0, #5]
     b	.L_skip_20
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     ldr	r1, =AiWork
@@ -275,7 +273,6 @@ RunAiSummon:
 .L_loop_4:
     movs	r0, #1
     b	.L_skip_24
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_7:
     bl	CleanupCardActions
@@ -308,7 +305,6 @@ RunAiSummon:
     ldr	r1, =0x00008002
     bl	SendCardToGraveyard
     b	.L_skip_27
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_26:
     ldrb	r2, [r5, #0]
@@ -328,7 +324,6 @@ RunAiSummon:
     add	r0, #1
     strb	r0, [r1, #3]
     b	.L_skip_20
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_8:
     bl	CleanupCardActions
@@ -390,7 +385,6 @@ RunAiSummon:
     ldr	r1, =0x00008081
     bl	SendCardToGraveyard
     b	.L_skip_31
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_30:
     cmp	r5, #13
@@ -423,7 +417,6 @@ RunAiSummon:
     add	r0, #1
     strb	r0, [r1, #3]
     b	.L_skip_20
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
     movs	r0, #10
@@ -469,7 +462,6 @@ RunAiSummon:
     movs	r0, #100
     strb	r0, [r1, #3]
     b	.L_skip_20
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
     ldr	r3, =Duelist
@@ -564,7 +556,6 @@ RunAiSummon:
     movs	r0, #100
     strb	r0, [r1, #3]
     b	.L_skip_20
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
     ldr	r3, =Duelist
@@ -600,7 +591,6 @@ RunAiSummon:
     cmp	r1, #5
     beq	.L_skip_38
     b	.L_skip_39
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_37:
     cmp	r1, #15
@@ -634,7 +624,6 @@ RunAiSummon:
     movs	r0, #1
     bl	PayForChainEnergy
     b	.L_skip_40
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_38:
     ldr	r0, =0x0000803A
@@ -674,7 +663,6 @@ RunAiSummon:
     movs	r0, #100
     strb	r0, [r1, #3]
     b	.L_skip_20
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_14:
     movs	r0, #0

@@ -19,7 +19,6 @@ F_08073C64:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case
@@ -208,7 +207,6 @@ F_08073C64:
     add	r0, #1
     strb	r0, [r1, #3]
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
     movs	r7, #0
@@ -309,7 +307,6 @@ F_08073C64:
     movs	r0, #5
     strb	r0, [r1, #3]
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_9:
     ldr	r0, =0x0000270F
@@ -351,7 +348,6 @@ F_08073C64:
     movs	r0, #5
     strb	r0, [r1, #3]
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
     ldr	r4, =0x0000270F
@@ -408,7 +404,6 @@ F_08073C64:
     add	r0, #1
     strb	r0, [r1, #3]
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
     ldr	r3, =Duelist
@@ -461,7 +456,6 @@ F_08073C64:
     movs	r0, #10
     strb	r0, [r4, #3]
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_16:
     ldr	r1, =AiState
@@ -469,7 +463,6 @@ F_08073C64:
     add	r0, #1
     strb	r0, [r1, #3]
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
     movs	r0, #1
@@ -486,7 +479,6 @@ F_08073C64:
     movs	r0, #10
     strb	r0, [r1, #3]
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     movs	r0, #1
@@ -514,7 +506,6 @@ F_08073C64:
     movs	r0, #10
     strb	r0, [r1, #3]
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_14:
     lsl	r2, r5, #24
@@ -533,7 +524,6 @@ F_08073C64:
     movs	r0, #5
     strb	r0, [r1, #3]
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
     ldrb	r0, [r4, #2]

@@ -89,7 +89,6 @@ ValidateTargetList:
     cmp	r1, #0
     beq	.L_skip_5
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     cmp	r1, #15
@@ -153,7 +152,6 @@ ValidateTargetList:
 .L_skip_2:
     movs	r0, #0
     b	.L_skip_10
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     ldr	r0, [sp, #12]
@@ -193,7 +191,6 @@ ValidateTargetList:
     cmp	r0, #4
     bgt	.L_skip_12
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
     cmp	r7, #7
@@ -214,7 +211,6 @@ ValidateTargetList:
     cmp	r9, r0
     bgt	.L_skip_2
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
     ldr	r0, =card_type_category_lut
@@ -236,5 +232,4 @@ ValidateTargetList:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

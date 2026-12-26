@@ -42,7 +42,6 @@ ActionDrawCards:
     b	.L_skip_6
 .L_skip_5:
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
     ldr	r1, =DuelState
@@ -84,7 +83,6 @@ ActionDrawCards:
     mov	r1, sl
     strb	r0, [r1, #0]
     b	.L_skip_9
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
     movs	r1, #2
@@ -114,7 +112,6 @@ ActionDrawCards:
     movs	r0, #128
     neg	r0, r0
     b	.L_skip_13
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
     cmp	r2, #0
@@ -124,14 +121,14 @@ ActionDrawCards:
     b	.L_skip_16
 .L_skip_14:
     ldr	r0, =EffectContext
-    ldr	r3, =0x000007CE
+    ldr	r3, =EffectContext_players_who_drew
     add	r0, r0, r3
     movs	r1, #1
     b	.L_skip_17
     .ltorg
 .L_skip_15:
     ldr	r0, =EffectContext
-    ldr	r3, =0x000007CE
+    ldr	r3, =EffectContext_players_who_drew
     add	r0, r0, r3
     movs	r1, #2
 .L_skip_17:
@@ -143,7 +140,6 @@ ActionDrawCards:
     lsl	r3, r3, #4
     add	r1, r4, r3
     b	.L_skip_18
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     ldr	r0, =DUELIST_SIZE
@@ -273,5 +269,4 @@ ActionDrawCards:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

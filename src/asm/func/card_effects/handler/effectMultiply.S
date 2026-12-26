@@ -23,7 +23,6 @@ EffectMultiply:
     cmp	r0, #126
     beq	.L_skip_4
     b	.L_skip
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     cmp	r0, #128
@@ -64,7 +63,6 @@ EffectMultiply:
     beq	.L_skip
     movs	r0, #127
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     ldrb	r0, [r5, #0]
@@ -277,7 +275,6 @@ EffectMultiply:
     cmp	r5, r0
     blt	.L_loop
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case:
     ldr	r0, =PromptState
@@ -308,7 +305,6 @@ EffectMultiply:
     bl	AskYesOrNoQuestion
     movs	r0, #124
     b	.L_skip_16
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     movs	r0, #0

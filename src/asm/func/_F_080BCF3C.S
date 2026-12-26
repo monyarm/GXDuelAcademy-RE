@@ -192,7 +192,6 @@ F_080BCF3C:
     bne	.L_skip_17
     ldr	r2, =table_17D738C
     b	.L_skip_18
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
     ldr	r2, =table_17D7380

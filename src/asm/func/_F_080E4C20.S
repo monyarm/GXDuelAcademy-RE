@@ -339,7 +339,6 @@ F_080E4C20:
     add	r0, #8
     str	r0, [sp, #108]
     b	.L_skip_37
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_36:
     mov	r1, r8
@@ -410,7 +409,6 @@ F_080E4C20:
     add	r3, r5, #0
     add	r1, r4, #0
     b	.L_skip_39
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_38:
     ldr	r0, [sp, #48]
@@ -767,7 +765,6 @@ F_080E4C20:
     lsl	r0, r2, #3
     sub	r1, r1, r0
     b	.L_skip_74
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_73:
     sub	r4, r4, r5

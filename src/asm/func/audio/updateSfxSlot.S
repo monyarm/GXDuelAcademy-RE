@@ -318,7 +318,6 @@ UpdateSfxSlot:
     orr	r1, r2
     strh	r1, [r0, #0]
     b	.L_skip_29
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_loop_6:
     ldrb	r2, [r6, #0]
@@ -354,7 +353,6 @@ UpdateSfxSlot:
     strb	r1, [r0, #0]
     str	r6, [r5, #0]
     b	.L_skip_29
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_loop_8:
     ldrb	r0, [r5, #31]
@@ -648,7 +646,6 @@ UpdateSfxSlot:
     ldrb	r1, [r5, #11]
     add	r0, r3, r1
     b	.L_skip_62
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_57:
     cmp	r3, #175
@@ -767,9 +764,9 @@ UpdateSfxSlot:
     .ltorg
 .L_skip_56:
     cmp	r3, #127
-    .hword 0xDD15   @ ble.n	0x80ef8b8	@ unpredictable <IT:<und>>
-    .hword 0x210F   @ mov<und>	r1, #15
-    .hword 0x1C18   @ add<und>	r0, r3, #0
+    ble	.L_to_1
+    movs	r1, #15
+    add	r0, r3, #0
     and	r0, r1
     strb	r0, [r7, #3]
     strb	r0, [r5, #11]
@@ -789,9 +786,9 @@ UpdateSfxSlot:
     strb	r0, [r7, #5]
     strb	r0, [r7, #4]
     b	.L_skip_29
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-    .hword 0x2B6F
+.L_to_1:
+    cmp	r3, #111
     ble	.L_skip_73
     b	.L_loop_7
 .L_skip_73:
@@ -907,7 +904,6 @@ UpdateSfxSlot:
     strh	r0, [r7, #0]
     movs	r0, #2
     b	.L_skip_30
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_83:
     cmp	r3, #15
@@ -1025,5 +1021,4 @@ UpdateSfxSlot:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

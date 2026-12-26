@@ -52,7 +52,6 @@ DrawChosenCardInfo:
     movs	r1, #0
     bl	SetListRowHBlank
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     add	r0, r2, #0
@@ -219,7 +218,6 @@ DrawChosenCardInfo:
     movs	r2, #128
     bl	LoadDataInWordChuncks
     b	.L_skip_17
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_16:
     ldr	r0, =VRAM + 0x9240
@@ -237,7 +235,6 @@ DrawChosenCardInfo:
     ldr	r0, =0xFFFFFEF8
     add	r6, r6, r0
     b	.L_skip_18
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
     ldr	r6, =icon_attribute_large_spell_pal
@@ -267,7 +264,6 @@ DrawChosenCardInfo:
     movs	r2, #128
     bl	LoadDataInWordChuncks
     b	.L_skip_20
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_19:
     ldr	r0, =VRAM + 0x9240
@@ -289,7 +285,6 @@ DrawChosenCardInfo:
     movs	r1, #32
     bl	FastClearMemory
     b	.L_skip_21
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
     ldr	r5, =0x0000FFFF
@@ -418,7 +413,6 @@ DrawChosenCardInfo:
     movs	r1, #8
     bl	FastClearMemory
     b	.L_skip_28
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_27:
     ldr	r0, =CardListScreen + 0xBCC

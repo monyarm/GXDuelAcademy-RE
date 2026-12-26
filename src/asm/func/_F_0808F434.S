@@ -41,7 +41,6 @@ F_0808F434:
     bl	LoadDataInWordChuncks
     movs	r7, #0
     b	.L_skip
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_loop_5:
     mov	r1, r9
@@ -75,7 +74,6 @@ F_0808F434:
     beq	.L_skip_4
     add	r6, r7, #1
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     cmp	r3, #2

@@ -11,7 +11,7 @@ s32 AddAiSummon(u16 *list, s32 count, s32 location, s32 kind) {
     s32 i;
 
     for (i = 0; i < count; i++)
-        if (*(u8 *)&list[i] == location) return count;
+        if (LOW_BYTE(list[i]) == location) return count;
     switch (kind) {
         case 1:
             switch ((s32)LOCATION_CARD(location).level) {

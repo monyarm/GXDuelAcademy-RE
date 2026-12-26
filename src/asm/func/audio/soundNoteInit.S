@@ -26,7 +26,6 @@ SoundNoteInit:
     bne	.L_skip_3
     ldr	r1, =sound_direct_table
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     ldr	r0, =SoundDriver
@@ -50,7 +49,7 @@ SoundNoteInit:
     ldr	r1, =sound_rate_tune
     mov	r0, sp
     movs	r2, #10
-    .hword 0xF001, 0xF8B8   @ bl	0x80f26ac
+    bl	memcpy
     ldr	r0, =SoundDriver
     ldr	r1, =SoundDriver_mixer_rate
     add	r0, r0, r1

@@ -40,7 +40,6 @@ ActionCardEffect:
     b	.L_skip_13
 .L_skip_12:
     b	.L_skip_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     ldr	r0, =CARD_HINO_KAGU_TSUCHI
@@ -56,7 +55,6 @@ ActionCardEffect:
     b	.L_skip_18
 .L_skip_17:
     b	.L_skip_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_16:
     ldr	r0, =CARD_ORD_5404
@@ -70,7 +68,6 @@ ActionCardEffect:
     b	.L_skip_22
 .L_skip_21:
     b	.L_skip_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     ldr	r0, =CARD_THREATENING_ROAR
@@ -93,7 +90,6 @@ ActionCardEffect:
     b	.L_skip_30
 .L_skip_29:
     b	.L_skip_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_28:
     ldr	r0, =CARD_MOKEY_MOKEY_SMACKDOWN
@@ -102,7 +98,6 @@ ActionCardEffect:
     b	.L_skip_32
 .L_skip_31:
     b	.L_skip_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_25:
     ldr	r0, =CARD_WINGED_KURIBOH
@@ -118,7 +113,6 @@ ActionCardEffect:
     b	.L_skip_37
 .L_skip_36:
     b	.L_skip_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_35:
     ldr	r0, =CARD_KAMINOTE_BLOW
@@ -132,7 +126,6 @@ ActionCardEffect:
     b	.L_skip_41
 .L_skip_40:
     b	.L_skip_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
     ldr	r1, =Duelist
@@ -208,7 +201,6 @@ ActionCardEffect:
     add	r0, r0, r2
     strh	r1, [r0, #0]
     b	.L_skip_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
     ldr	r1, =Duelist
@@ -224,7 +216,6 @@ ActionCardEffect:
     movs	r0, #2
     neg	r0, r0
     b	.L_skip_42
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_20:
     ldr	r1, =Duelist
@@ -338,7 +329,6 @@ ActionCardEffect:
     orr	r0, r2
     strb	r0, [r1, #0]
     b	.L_skip_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_37:
     ldr	r1, =Duelist
@@ -354,7 +344,6 @@ ActionCardEffect:
     movs	r0, #8
     neg	r0, r0
     b	.L_skip_42
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_34:
     ldr	r1, =Duelist

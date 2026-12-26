@@ -72,7 +72,6 @@ F_080D55B8:
     beq	.L_skip
     bl	DrawFirstListPictures
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
     bl	ShowFirstListNames
@@ -87,7 +86,7 @@ F_080D55B8:
     movs	r0, #217
     strh	r0, [r1, #0]
     ldr	r2, =REG_BG1HOFS
-    ldr	r1, =0x000017A6
+    ldr	r1, =PackOpening_unk_17A4_25
     add	r0, r4, r1
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #1
@@ -101,7 +100,7 @@ F_080D55B8:
     movs	r0, #1
     bl	MapPackCardPicture
     bl	DrawSortIcon
-    ldr	r2, =0x000017A4
+    ldr	r2, =PackOpening_unk_17A4_0
     add	r4, r4, r2
     ldr	r0, [r4, #0]
     movs	r1, #255
@@ -178,5 +177,4 @@ F_080D55B8:
     pop	{r4, r5, r6}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

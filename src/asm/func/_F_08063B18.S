@@ -99,7 +99,6 @@ F_08063B18:
     add	r1, r3, #0
     bl	QueueHighlightCard
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     add	r5, #1
@@ -154,7 +153,6 @@ F_08063B18:
     cmp	r1, r0
     beq	.L_skip_5
     b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     ldr	r0, =CARD_GOBLIN_ELITE_ATTACK_FORCE

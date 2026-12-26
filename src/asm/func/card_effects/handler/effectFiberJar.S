@@ -35,7 +35,6 @@ EffectFiberJar:
     movs	r4, #1
     sub	r0, r4, r0
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     ldrb	r1, [r7, #0]
@@ -194,7 +193,6 @@ EffectFiberJar:
 .L_skip_13:
     movs	r0, #127
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     movs	r5, #0

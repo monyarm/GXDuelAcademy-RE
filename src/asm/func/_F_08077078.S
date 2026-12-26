@@ -126,7 +126,6 @@ F_08077078:
     ldrh	r2, [r6, #6]
     lsl	r1, r2, #16
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     add	r4, #1
@@ -214,7 +213,6 @@ F_08077078:
     bl	TriggerCardEffectEventAtLocation
     movs	r0, #1
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     add	r4, #1

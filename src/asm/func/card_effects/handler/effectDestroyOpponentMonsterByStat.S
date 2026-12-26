@@ -69,7 +69,6 @@ EffectDestroyOpponentMonsterByStat:
     ldr	r2, =0x0001869F
     str	r2, [sp, #256]
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     movs	r3, #0
@@ -206,7 +205,6 @@ EffectDestroyOpponentMonsterByStat:
     cmp	r1, r0
     beq	.L_skip_18
     b	.L_skip_10
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
     ldr	r2, [sp, #256]
@@ -272,7 +270,6 @@ EffectDestroyOpponentMonsterByStat:
     cmp	r1, r0
     beq	.L_skip_23
     b	.L_skip_24
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_21:
     mov	r2, r8
@@ -311,7 +308,6 @@ EffectDestroyOpponentMonsterByStat:
 .L_loop_2:
     movs	r0, #120
     b	.L_skip_25
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     mov	r3, r8
@@ -371,7 +367,6 @@ EffectDestroyOpponentMonsterByStat:
     cmp	r1, r0
     beq	.L_skip_28
     b	.L_skip_29
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_27:
     add	r0, r5, #0

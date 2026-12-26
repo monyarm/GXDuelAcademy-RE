@@ -65,7 +65,6 @@ ChangeNegatedCardEffect:
     b	.L_skip_2
 .L_skip_9:
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
     ldr	r0, =CARD_RED_GADGET_STRONGHOLD
@@ -74,7 +73,6 @@ ChangeNegatedCardEffect:
     b	.L_skip_11
 .L_skip_10:
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     add	r1, r5, #0
@@ -214,7 +212,6 @@ ChangeNegatedCardEffect:
     cmp	r6, r0
     blt	.L_loop
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     movs	r3, #127

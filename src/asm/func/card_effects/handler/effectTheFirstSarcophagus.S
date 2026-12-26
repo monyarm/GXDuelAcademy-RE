@@ -52,7 +52,6 @@ EffectTheFirstSarcophagus:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case
@@ -209,7 +208,6 @@ EffectTheFirstSarcophagus:
     bl	FusionSummonDialogue
     movs	r0, #126
     b	.L_skip_10
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
     ldr	r5, =DuelState
@@ -395,7 +393,6 @@ EffectTheFirstSarcophagus:
     bl	AskQuestion
     movs	r0, #119
     b	.L_skip_10
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
     ldrb	r6, [r6, #0]
@@ -428,7 +425,6 @@ EffectTheFirstSarcophagus:
     bl	FusionSummonDialogue
     movs	r0, #118
     b	.L_skip_10
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case:
     ldrb	r1, [r6, #0]

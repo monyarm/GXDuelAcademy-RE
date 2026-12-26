@@ -17,7 +17,6 @@ CopyPopupPictureRow:
     bl	GetCardFieldSpritePtr
     add	r1, r0, #0
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
     ldr	r0, [r2, #0]
@@ -55,5 +54,4 @@ CopyPopupPictureRow:
     pop	{r4, r5}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

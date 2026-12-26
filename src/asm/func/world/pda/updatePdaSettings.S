@@ -54,7 +54,6 @@ UpdatePdaSettings:
     cmp	r3, #3
     ble	.L_skip_4
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     cmp	r3, #2
@@ -161,7 +160,6 @@ UpdatePdaSettings:
     cmp	r0, #1
     beq	.L_skip_12
     b	.L_skip_9
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
     cmp	r0, #3

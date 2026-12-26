@@ -19,7 +19,6 @@ F_08007A08:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case
@@ -54,7 +53,6 @@ F_08007A08:
     ldr	r3, =0x00005634
     add	r2, r2, r3
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
     bl	FadeInDuelDisplay
@@ -66,7 +64,6 @@ F_08007A08:
     ldr	r4, =0x00005634
     add	r2, r2, r4
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
     ldr	r0, =0x0000562E
@@ -122,7 +119,6 @@ F_08007A08:
     ldr	r3, =0x00005634
     add	r2, r2, r3
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_7:
     ldr	r4, =0x0000562E
@@ -271,7 +267,6 @@ F_08007A08:
     ldr	r0, =0x00005634
     add	r2, r2, r0
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_15:
     ldr	r1, =0x00005636
@@ -306,7 +301,7 @@ F_08007A08:
     b	.L_skip_10
     .ltorg
 .L_skip_9:
-    ldr	r4, .L_pool_1
+    ldr	r4, =0x00005630
     add	r1, r5, r4
     ldr	r0, [r1, #0]
     ldr	r2, =0xFF807FFF
@@ -331,9 +326,6 @@ F_08007A08:
     orr	r2, r0
     str	r2, [r4, #0]
     b	.L_skip_4
-    .hword 0x0000
-.L_pool_1:
-    .word 0x00005630
     .ltorg
 .L_case_16:
     movs	r0, #0
@@ -368,10 +360,9 @@ F_08007A08:
     orr	r0, r1
     str	r0, [r3, #0]
     b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_17:
-    .hword 0x480E
+    ldr	r0, =demo_cyber_end_lines_10
     bl	AnnounceMove
     ldr	r2, =BattleState
     movs	r0, #1
@@ -379,7 +370,7 @@ F_08007A08:
     orr	r0, r1
     strb	r0, [r2, #0]
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFE01FFF
+    ldr	r1, =~BattleState_attacker_MASK
     and	r0, r1
     movs	r1, #160
     lsl	r1, r1, #9
@@ -397,8 +388,6 @@ F_08007A08:
     ldr	r3, =0x00005634
     add	r2, r2, r3
     b	.L_skip_5
-    .hword 0x0000
-    .word demo_cyber_end_lines_10
     .ltorg
 .L_case_18:
     ldr	r0, =demo_cyber_end_lines   @ + 136: line 11 text
@@ -464,7 +453,7 @@ F_08007A08:
     b	.L_skip_4
     .ltorg
 .L_case_21:
-    .hword 0x4A09
+    ldr	r2, =0x0000562E
     add	r1, r5, r2
     movs	r0, #2
     neg	r0, r0
@@ -481,9 +470,6 @@ F_08007A08:
     ldr	r4, =0x00005634
     add	r3, r5, r4
     b	.L_skip_7
-    .hword 0x0000
-    ldrsb	r6, [r5, r0]
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_22:
     ldr	r0, =0x00005634

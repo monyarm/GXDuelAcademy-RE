@@ -244,7 +244,6 @@ EffectUnion:
     lsl	r1, r1, #3
     bl	GainLifePoints
     b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     movs	r0, #8
@@ -284,7 +283,6 @@ EffectUnion:
     bl	QueueActionParam
     movs	r0, #127
     b	.L_skip_13
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_20:
     ldrb	r1, [r5, #0]

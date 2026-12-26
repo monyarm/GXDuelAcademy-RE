@@ -19,7 +19,6 @@ F_08098FA4:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case
@@ -84,7 +83,6 @@ F_08098FA4:
 .L_loop:
     movs	r0, #0
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
     bl	OpenQuestion
@@ -95,7 +93,6 @@ F_08098FA4:
     add	r0, #1
     strh	r0, [r1, #10]
     b	.L_loop
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
     add	r0, r4, #0
@@ -145,7 +142,6 @@ F_08098FA4:
     cmp	r1, #0
     beq	.L_skip_9
     b	.L_skip_10
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
     cmp	r1, #2
@@ -201,7 +197,6 @@ F_08098FA4:
     orr	r0, r1
     strh	r0, [r2, #0]
     b	.L_skip_17
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
     add	r5, #8
@@ -233,7 +228,6 @@ F_08098FA4:
     orr	r1, r0
     strh	r1, [r2, #32]
     b	.L_loop
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_14:
     movs	r0, #1
@@ -345,7 +339,6 @@ F_08098FA4:
     add	r0, #40
     lsl	r3, r0, #16
     b	.L_skip_24
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_23:
     lsl	r3, r5, #16
@@ -385,7 +378,6 @@ F_08098FA4:
     add	r0, #1
     strh	r0, [r1, #10]
     b	.L_loop
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     movs	r2, #128
@@ -403,5 +395,4 @@ F_08098FA4:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

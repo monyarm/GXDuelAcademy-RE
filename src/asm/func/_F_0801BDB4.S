@@ -97,7 +97,6 @@ F_0801BDB4:
     b	.L_skip_3
 .L_skip_2:
     b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
     ldr	r1, =card_number_to_id
@@ -115,7 +114,6 @@ F_0801BDB4:
     cmp	r1, r0
     beq	.L_skip_5
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     ldr	r0, =CARD_ORD_5935

@@ -20,7 +20,6 @@ F_080674DC:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case
@@ -117,7 +116,6 @@ F_080674DC:
     cmp	r1, r0
     beq	.L_skip_20
     b	.L_skip_36
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     ldr	r0, =CARD_GOBLIN_ATTACK_FORCE
@@ -143,7 +141,6 @@ F_080674DC:
     cmp	r1, r0
     beq	.L_skip_26
     b	.L_skip_36
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
     ldr	r0, =CARD_GOBLIN_ELITE_ATTACK_FORCE
@@ -166,7 +163,6 @@ F_080674DC:
     b	.L_skip_32
 .L_skip_15:
     b	.L_skip_36
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_16:
     movs	r0, #1
@@ -196,7 +192,6 @@ F_080674DC:
     lsr	r1, r1, #24
     movs	r2, #14
     b	.L_skip_30
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_20:
     movs	r0, #1
@@ -246,7 +241,6 @@ F_080674DC:
 .L_skip_25:
     lsr	r1, r6, #24
     b	.L_skip_34
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_26:
     movs	r0, #1
@@ -272,7 +266,6 @@ F_080674DC:
     lsr	r1, r1, #24
     movs	r2, #14
     b	.L_skip_30
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_28:
     movs	r0, #1
@@ -299,7 +292,6 @@ F_080674DC:
     lsr	r1, r1, #24
     bl	QueueActionParam
     b	.L_skip_36
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_32:
     movs	r2, #59
@@ -316,7 +308,6 @@ F_080674DC:
     movs	r2, #14
     bl	QueueActionParams
     b	.L_skip_36
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_35:
     lsl	r0, r7, #31
@@ -393,7 +384,6 @@ F_080674DC:
     cmp	r1, r0
     beq	.L_skip_45
     b	.L_skip_56
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_39:
     ldr	r0, =CARD_SASUKE_SAMURAI_4
@@ -405,7 +395,6 @@ F_080674DC:
     cmp	r1, r0
     beq	.L_skip_48
     b	.L_skip_56
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_40:
     ldr	r0, =CARD_STEAMROID
@@ -414,7 +403,6 @@ F_080674DC:
     b	.L_skip_53
 .L_skip_41:
     b	.L_skip_56
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_42:
     ldr	r0, [r5, #0]
@@ -435,7 +423,6 @@ F_080674DC:
     ldrh	r3, [r5, #2]
     lsl	r1, r3, #19
     b	.L_skip_50
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_45:
     sub	r0, r6, r7
@@ -491,7 +478,6 @@ F_080674DC:
     lsr	r1, r1, #24
     bl	QueueActionParam
     b	.L_skip_56
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_52:
     lsr	r1, r4, #24
@@ -532,7 +518,6 @@ F_080674DC:
     ldrb	r0, [r5, #11]
     add	r0, #1
     b	.L_skip_86
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_53:
     movs	r0, #59
@@ -588,7 +573,6 @@ F_080674DC:
     strb	r0, [r1, #10]
     strb	r0, [r1, #11]
     b	.L_F_08067E1A
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_58:
     add	r0, r7, #0
@@ -663,7 +647,6 @@ F_080674DC:
 .L_skip_59:
     strb	r0, [r4, #11]
     b	.L_F_08067586
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_60:
     ldr	r1, =BattleState
@@ -679,7 +662,6 @@ F_080674DC:
     ldrh	r1, [r5, #2]
     lsr	r0, r1, #5
     b	.L_skip_62
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_61:
     ldr	r0, [r5, #0]
@@ -832,7 +814,6 @@ F_080674DC:
     cmp	r1, r0
     beq	.L_skip_75
     b	.L_skip_78
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_74:
     ldr	r0, =CARD_SATELLITE_CANNON
@@ -857,7 +838,6 @@ F_080674DC:
     orr	r1, r2
     bl	TriggerCardEffectEventAtLocation
     b	.L_skip_78
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_76:
     movs	r0, #66
@@ -872,7 +852,6 @@ F_080674DC:
     ldrb	r0, [r1, #11]
     add	r0, #1
     b	.L_skip_87
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
     cmp	r7, #0
@@ -893,7 +872,6 @@ F_080674DC:
     add	r0, #1
     strb	r0, [r4, #11]
     b	.L_skip_81
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_79:
     ldr	r1, =SysState
@@ -915,7 +893,6 @@ F_080674DC:
     add	r0, #1
     strb	r0, [r1, #11]
     b	.L_skip_81
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_80:
     ldr	r0, =0x0000F057
@@ -969,7 +946,7 @@ F_080674DC:
     b	.L_F_08067586
 .L_skip_82:
     ldr	r0, =PromptState
-    ldr	r4, =0x000005A2
+    ldr	r4, =DuelEngine_question_answer
     add	r1, r1, r4
     ldrh	r1, [r1, #0]
     ldr	r2, =PromptState_answer
@@ -978,7 +955,6 @@ F_080674DC:
     ldrb	r0, [r5, #11]
     add	r0, #1
     b	.L_skip_86
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_8:
     ldr	r0, =PromptState
@@ -1027,7 +1003,6 @@ F_080674DC:
 .L_skip_87:
     strb	r0, [r1, #11]
     bl	.L_F_08067586
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08067DAC:
     bl	HandleWinCondition
@@ -1052,7 +1027,7 @@ F_080674DC:
     ldrb	r4, [r3, #0]
     and	r0, r4
     strb	r0, [r3, #0]
-    ldr	r3, =0x000007CC
+    ldr	r3, =EffectContext_unk_7CC_0
     add	r0, r2, r3
     ldrb	r4, [r0, #0]
     and	r1, r4
@@ -1094,5 +1069,4 @@ F_080674DC:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

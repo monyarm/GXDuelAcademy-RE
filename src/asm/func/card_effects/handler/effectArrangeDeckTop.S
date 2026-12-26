@@ -81,7 +81,6 @@ EffectArrangeDeckTop:
     b	.L_skip_10
 .L_skip_9:
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
     cmp	r0, #127
@@ -104,7 +103,6 @@ EffectArrangeDeckTop:
     bl	AskQuestion
     movs	r0, #127
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
     movs	r0, #6
@@ -203,7 +201,7 @@ EffectArrangeDeckTop:
     .ltorg
 .L_skip_10:
     ldr	r0, =DuelEngine
-    ldr	r4, =0x0000034D
+    ldr	r4, =DuelEngine_unk_34D_0
     add	r0, r0, r4
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #25
@@ -212,7 +210,6 @@ EffectArrangeDeckTop:
 .L_skip_17:
     movs	r0, #10
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     movs	r0, #0

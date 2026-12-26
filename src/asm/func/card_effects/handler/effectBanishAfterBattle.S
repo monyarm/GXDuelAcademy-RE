@@ -74,7 +74,6 @@ EffectBanishAfterBattle:
     cmp	r1, r0
     beq	.L_skip_7
     b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
     ldr	r0, =CARD_D_D_WARRIOR_LADY
@@ -129,7 +128,6 @@ EffectBanishAfterBattle:
     ldr	r1, [r0, #0]
     ldr	r0, =card_names_jp
     b	.L_skip_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
     ldr	r4, =card_name_offsets_lookup
@@ -203,7 +201,6 @@ EffectBanishAfterBattle:
     ldr	r1, [r0, #0]
     ldr	r0, =card_names_jp
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
     ldr	r4, =card_name_offsets_lookup
@@ -271,7 +268,6 @@ EffectBanishAfterBattle:
     ldr	r1, [r0, #0]
     ldr	r0, =card_names_jp
     b	.L_skip_17
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_16:
     ldr	r4, =card_name_offsets_lookup
@@ -433,7 +429,6 @@ EffectBanishAfterBattle:
     bl	ProcessCardActions
     movs	r0, #10
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     movs	r0, #0

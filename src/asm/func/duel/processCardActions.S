@@ -169,18 +169,18 @@ ProcessCardActions:
     blt	.L_F_08016C36
     bl	.L_F_08017ED2
 .L_F_08016C36:
-    ldr	r5, =0x00000964
+    ldr	r5, =ActionQueue_moved_cards
     add	r0, r2, r5
     add	r0, sl
     ldrb	r6, [r0, #0]
     mov	r7, sl
     lsl	r0, r7, #1
-    ldr	r3, =0x00000B64
+    ldr	r3, =ActionQueue_move_flags
     add	r1, r2, r3
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     str	r0, [sp, #80]
-    ldr	r4, =0x00000A64
+    ldr	r4, =ActionQueue_moved_by
     add	r0, r2, r4
     add	r0, sl
     ldrb	r0, [r0, #0]
@@ -407,7 +407,6 @@ ProcessCardActions:
     cmp	r1, r0
     blt	.L_skip_8
     b	.L_skip_10
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_18:
     ldr	r0, =CARD_SOITSU
@@ -419,7 +418,6 @@ ProcessCardActions:
     cmp	r1, r0
     beq	.L_skip_20
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_19:
     ldr	r0, =0x00001915
@@ -485,7 +483,6 @@ ProcessCardActions:
     add	r1, r1, r0
     str	r1, [r2, #0]
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
     add	r0, r6, #0
@@ -544,7 +541,6 @@ ProcessCardActions:
     cmp	r4, #13
     beq	.L_skip_25
     b	.L_skip_26
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_24:
     ldr	r5, [sp, #100]
@@ -818,7 +814,6 @@ ProcessCardActions:
     add	r0, #1
     strb	r0, [r1, #0]
     b	.L_skip_37
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_40:
     add	r0, r6, #0
@@ -1054,7 +1049,6 @@ ProcessCardActions:
     lsl	r1, r1, #1
     bl	InflictDamage
     b	.L_skip_55
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_53:
     ldr	r0, [r5, #52]
@@ -1316,7 +1310,6 @@ ProcessCardActions:
     cmp	r2, r0
     beq	.L_skip_63
     b	.L_skip_64
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_62:
     ldr	r0, [r1, #48]
@@ -1446,7 +1439,6 @@ ProcessCardActions:
 .L_skip_72:
     add	r0, #40
     b	.L_skip_73
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_71:
     ldr	r0, =CARD_GIANT_GERM
@@ -1495,7 +1487,6 @@ ProcessCardActions:
     bgt	.L_skip_80
     sub	r0, #10
     b	.L_skip_73
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_80:
     ldr	r0, =CARD_AGIDO
@@ -1503,7 +1494,6 @@ ProcessCardActions:
     beq	.L_skip_67
     add	r0, #57
     b	.L_skip_73
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_65:
     ldr	r0, =CARD_MASKED_DRAGON
@@ -1568,7 +1558,6 @@ ProcessCardActions:
     cmp	r1, r0
     beq	.L_skip_67
     b	.L_skip_59
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_86:
     ldr	r0, =CARD_T_A_D_P_O_L_E
@@ -1876,7 +1865,6 @@ ProcessCardActions:
     orr	r1, r2
     bl	TryTriggerCardEffect
     b	.L_skip_100
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_102:
     ldr	r5, [sp, #92]
@@ -1970,7 +1958,6 @@ ProcessCardActions:
     cmp	r0, #0
     beq	.L_skip_112
     b	.L_skip_90
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_113:
     ldr	r1, [sp, #92]
@@ -2126,7 +2113,6 @@ ProcessCardActions:
     cmp	r1, r0
     beq	.L_skip_124
     b	.L_skip_125
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_122:
     ldr	r0, =CARD_KOZAKYS_SELF_DESTRUCT_BUTTON
@@ -2138,7 +2124,6 @@ ProcessCardActions:
     cmp	r1, r0
     beq	.L_skip_128
     b	.L_skip_125
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_127:
     ldr	r0, =CARD_GIANT_KOZAKY
@@ -2147,7 +2132,6 @@ ProcessCardActions:
     b	.L_skip_130
 .L_skip_129:
     b	.L_skip_125
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_123:
     ldr	r3, [sp, #92]
@@ -2581,7 +2565,6 @@ ProcessCardActions:
     cmp	r1, r0
     beq	.L_skip_151
     b	.L_skip_140
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_150:
     ldr	r0, =CARD_BACKFIRE
@@ -2590,7 +2573,6 @@ ProcessCardActions:
     b	.L_skip_153
 .L_skip_152:
     b	.L_skip_140
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_147:
     movs	r0, #1
@@ -2985,7 +2967,7 @@ ProcessCardActions:
     add	r2, r0, r4
     movs	r1, #0
     strb	r1, [r2, #0]
-    ldr	r5, =0x00000964
+    ldr	r5, =ActionQueue_moved_cards
     add	r0, r0, r5
     movs	r1, #128
     lsl	r1, r1, #1
@@ -3170,5 +3152,4 @@ ProcessCardActions:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

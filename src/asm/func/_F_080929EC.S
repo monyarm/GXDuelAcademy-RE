@@ -60,7 +60,6 @@ F_080929EC:
     ldr	r0, [sp, #0]
     bl	F_0809269C
     bl	.L_F_0809364E
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_loop:
     movs	r3, #1
@@ -119,14 +118,12 @@ F_080929EC:
     str	r7, [sp, #32]
     ldr	r6, =DuelFieldState
     bl	.L_F_08093548
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08092AE4:
     movs	r0, #1
     str	r0, [sp, #32]
     ldr	r6, =DuelFieldState
     bl	.L_F_08093548
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     movs	r0, #64
@@ -163,7 +160,6 @@ F_080929EC:
     movs	r4, #0
     mov	r8, r4
     b	.L_skip_10
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
     movs	r5, #0
@@ -222,7 +218,6 @@ F_080929EC:
     blt	.L_loop_2
     ldr	r6, =DuelFieldState
     b	.L_skip_12
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
     movs	r4, #0
@@ -471,7 +466,6 @@ F_080929EC:
     blt	.L_loop_9
     ldr	r6, =DuelFieldState
     b	.L_skip_30
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_27:
     movs	r4, #0
@@ -657,7 +651,6 @@ F_080929EC:
     b	.L_skip_49
 .L_skip_48:
     b	.L_skip_50
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_43:
     add	r0, r6, #0
@@ -724,7 +717,6 @@ F_080929EC:
     movs	r0, #9
     strb	r0, [r4, #0]
     b	.L_skip_53
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_54:
     strb	r1, [r4, #0]
@@ -919,7 +911,6 @@ F_080929EC:
     ldrb	r7, [r7, #0]
     strb	r7, [r0, #0]
     b	.L_skip_57
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_50:
     add	r1, r6, #0
@@ -1086,7 +1077,6 @@ F_080929EC:
     b	.L_skip_82
 .L_skip_81:
     b	.L_skip_83
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_76:
     add	r0, r6, #0
@@ -1157,7 +1147,6 @@ F_080929EC:
     mov	r1, ip
     strb	r0, [r1, #0]
     b	.L_skip_86
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_87:
     mov	r2, ip
@@ -1216,7 +1205,6 @@ F_080929EC:
     strb	r1, [r0, #0]
     add	r0, #1
     b	.L_skip_90
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_78:
     mov	r0, r9
@@ -1287,7 +1275,6 @@ F_080929EC:
     movs	r0, #9
     strb	r0, [r4, #0]
     b	.L_skip_93
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_94:
     strb	r1, [r4, #0]
@@ -1497,7 +1484,6 @@ F_080929EC:
     cmp	r0, r2
     bne	.L_skip_110
     b	.L_skip_111
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_107:
     ldr	r3, [sp, #32]
@@ -1534,7 +1520,6 @@ F_080929EC:
     ldrb	r3, [r1, #0]
     and	r0, r3
     b	.L_skip_113
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_108:
     ldr	r4, [sp, #32]
@@ -1571,7 +1556,6 @@ F_080929EC:
     ldrb	r4, [r1, #0]
     and	r0, r4
     b	.L_skip_113
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_111:
     add	r0, r1, #0
@@ -1622,5 +1606,4 @@ F_080929EC:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

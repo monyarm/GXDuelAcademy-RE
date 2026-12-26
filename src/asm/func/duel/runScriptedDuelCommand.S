@@ -9,7 +9,6 @@ RunScriptedDuelCommand:
 .L_loop:
     movs	r0, #0
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
     ldrh	r1, [r0, #0]
@@ -29,7 +28,6 @@ RunScriptedDuelCommand:
     cmp	r1, #0
     beq	.L_loop
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     cmp	r1, #34
@@ -50,7 +48,6 @@ RunScriptedDuelCommand:
     cmp	r1, r0
     beq	.L_skip_11
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
     ldr	r0, =0x0000020A
@@ -60,7 +57,6 @@ RunScriptedDuelCommand:
     cmp	r1, r0
     beq	.L_skip_13
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     add	r0, r6, #0
@@ -130,7 +126,6 @@ RunScriptedDuelCommand:
     movs	r1, #128
     lsl	r1, r1, #14
     b	.L_skip_17
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_16:
     movs	r1, #128
@@ -177,7 +172,6 @@ RunScriptedDuelCommand:
     orr	r0, r2
     strb	r0, [r1, #0]
     b	.L_skip_15
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     add	r0, r1, #0

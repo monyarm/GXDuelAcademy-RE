@@ -28,7 +28,6 @@ F_080E06F8:
     and	r0, r2
     strh	r0, [r1, #14]
     b	.L_skip
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_loop_2:
     ldrb	r0, [r4, #0]
@@ -40,7 +39,6 @@ F_080E06F8:
     cmp	r0, #9
     beq	.L_skip_4
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     ldr	r2, =TextState
@@ -188,5 +186,4 @@ F_080E06F8:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

@@ -20,7 +20,7 @@ EffectPowerBond:
     movs	r1, #127
     and	r0, r1
     lsl	r0, r0, #5
-    ldr	r1, =0xFFFFF01F
+    ldr	r1, =~Duelist_fusion_summons_MASK
     and	r1, r2
     orr	r1, r0
     strh	r1, [r3, #22]
@@ -107,7 +107,7 @@ EffectPowerBond:
     lsr	r0, r0, #31
     mul	r0, r6
     add	r3, r3, r0
-    ldr	r1, =0x00002AF3
+    ldr	r1, =Duelist_power_bond_monsters
     add	r5, r5, r1
     add	r3, r3, r5
     mov	r2, r8

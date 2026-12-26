@@ -105,7 +105,6 @@ F_0806692C:
     b	.L_return
 .L_skip_11:
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     ldr	r0, =CARD_MASTER_MONK
@@ -121,7 +120,6 @@ F_0806692C:
     cmp	r1, r0
     beq	.L_skip_13
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
     ldr	r0, =CARD_ELEMENTAL_HERO_FLAME_WINGMAN
@@ -164,7 +162,6 @@ F_0806692C:
     orr	r1, r2
     bl	TriggerCardEffectEventAtLocation
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
     ldr	r7, =0x000018D0

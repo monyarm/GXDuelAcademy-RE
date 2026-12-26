@@ -8,7 +8,7 @@ TriggerCardEffectEvent:
     lsl	r1, r1, #16
     lsr	r6, r1, #16
     ldr	r3, =EffectContext
-    ldr	r1, =0x000007BF
+    ldr	r1, =EffectContext_prompt_in_chain
     add	r0, r3, r1
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #2
@@ -66,7 +66,7 @@ TriggerCardEffectEvent:
     lsr	r0, r5, #16
     strh	r0, [r1, #6]
     ldr	r3, =DuelEngine
-    ldr	r2, =0x00000351
+    ldr	r2, =DuelEngine_unk_351_0
     add	r0, r3, r2
     ldrb	r2, [r0, #0]
     lsl	r0, r2, #28
@@ -86,7 +86,6 @@ TriggerCardEffectEvent:
     movs	r2, #10
     bl	QueueDuelCommand
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     mov	r0, sp
@@ -145,5 +144,4 @@ TriggerCardEffectEvent:
     pop	{r4, r5, r6}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

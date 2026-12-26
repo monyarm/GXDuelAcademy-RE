@@ -62,7 +62,6 @@ F_08095730:
     ldr	r3, =0x000080C0
     mov	r8, r3
     b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     ldr	r0, =0x000040C0
@@ -92,7 +91,6 @@ F_08095730:
     cmp	r6, #3
     ble	.L_loop
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     movs	r6, #0

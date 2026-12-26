@@ -65,7 +65,6 @@ F_08019884:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case
@@ -218,7 +217,6 @@ F_08019884:
     cmp	r2, r0
     beq	.L_skip_10
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
     ldr	r0, =CARD_ORD_4746
@@ -241,7 +239,6 @@ F_08019884:
     add	r1, r6, #0
     bl	F_0801985C
     b	.L_case_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
     ldr	r4, =card_number_to_id
@@ -277,7 +274,6 @@ F_08019884:
     bge	.L_skip_12
     sub	r0, #33
     b	.L_skip_15
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_14:
     ldr	r0, =0x0000132A
@@ -288,7 +284,6 @@ F_08019884:
     cmp	r1, r0
     blt	.L_case_5
     b	.L_skip_12
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
     ldr	r0, =CARD_DEAL_OF_PHANTOM
@@ -313,7 +308,6 @@ F_08019884:
     cmp	r1, r0
     beq	.L_skip_12
     b	.L_case_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_18:
     ldr	r0, =CARD_RISING_ENERGY
@@ -389,5 +383,4 @@ F_08019884:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

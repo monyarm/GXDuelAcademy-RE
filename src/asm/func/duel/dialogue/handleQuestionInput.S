@@ -48,7 +48,6 @@ HandleQuestionInput:
     b	.L_skip_2
 .L_skip_4:
     b	.L_skip_3
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
     ldr	r0, =SysState
@@ -77,7 +76,6 @@ HandleQuestionInput:
     movs	r0, #1
     bl	PlaySfx
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     ldr	r2, =0x00000814
@@ -215,7 +213,6 @@ HandleQuestionInput:
     movs	r0, #2
     strh	r0, [r1, #0]
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
     ldr	r0, =SysState
@@ -269,7 +266,6 @@ HandleQuestionInput:
     cmp	r0, #0
     beq	.L_skip_26
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_25:
     cmp	r0, #2
@@ -392,7 +388,6 @@ HandleQuestionInput:
     movs	r0, #1
     strh	r0, [r1, #0]
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_24:
     movs	r0, #0
@@ -413,7 +408,6 @@ HandleQuestionInput:
     movs	r0, #0
     strh	r0, [r7, #0]
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_7:
     add	r3, r4, #0
@@ -427,7 +421,6 @@ HandleQuestionInput:
     cmp	r0, #0
     beq	.L_skip_42
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_41:
     cmp	r0, #2
@@ -461,7 +454,6 @@ HandleQuestionInput:
     movs	r0, #1
     bl	PlaySfx
     b	.L_skip_3
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_31:
     movs	r0, #3
@@ -486,7 +478,6 @@ HandleQuestionInput:
     movs	r0, #5
     strh	r0, [r1, #0]
     b	.L_skip_46
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_45:
     movs	r0, #16
@@ -533,5 +524,4 @@ HandleQuestionInput:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

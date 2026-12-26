@@ -59,7 +59,6 @@ F_0801CE1C:
     ldrb	r4, [r1, #0]
     and	r0, r4
     b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
     ldr	r6, =Duelist

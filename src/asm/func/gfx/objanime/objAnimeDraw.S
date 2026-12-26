@@ -267,7 +267,6 @@ ObjAnimeDraw:
     sub	r2, #8
     str	r2, [sp, #64]
     b	.L_skip_30
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_29:
     mov	r3, r9
@@ -357,7 +356,6 @@ ObjAnimeDraw:
     bne	.L_skip_31
     ldr	r0, [sp, #48]
     b	.L_skip_32
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_31:
     ldr	r0, [sp, #52]
@@ -488,5 +486,4 @@ ObjAnimeDraw:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

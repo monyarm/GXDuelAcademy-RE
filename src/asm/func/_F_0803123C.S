@@ -85,7 +85,6 @@ F_0803123C:
 .L_skip_6:
     movs	r0, #0
     b	.L_skip_9
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     ldr	r0, =card_number_to_id
@@ -95,7 +94,6 @@ F_0803123C:
     lsl	r0, r0, #4
     ldrh	r1, [r1, #0]
     b	.L_skip_10
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     ldr	r1, =card_number_to_id
@@ -186,7 +184,6 @@ F_0803123C:
     cmp	r1, r0
     beq	.L_skip_17
     b	.L_skip_16
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_18:
     ldr	r0, =CARD_RECYCLE

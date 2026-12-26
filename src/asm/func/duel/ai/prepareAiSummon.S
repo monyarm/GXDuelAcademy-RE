@@ -37,7 +37,6 @@ PrepareAiSummon:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case
@@ -96,7 +95,6 @@ PrepareAiSummon:
     orr	r0, r1
     strh	r0, [r7, #4]
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
     ldr	r4, =0x0000270F
@@ -373,7 +371,6 @@ PrepareAiSummon:
     cmp	r1, r0
     beq	.L_skip_15
     b	.L_skip_17
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_16:
     ldr	r0, =CARD_POWER_BOND
@@ -535,7 +532,6 @@ PrepareAiSummon:
     cmp	r6, r0
     blt	.L_loop_4
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_8:
     ldr	r4, =card_number_to_id
@@ -571,7 +567,6 @@ PrepareAiSummon:
     cmp	r1, r0
     beq	.L_skip_29
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_28:
     ldr	r0, =CARD_XY_DRAGON_CANNON
@@ -592,7 +587,6 @@ PrepareAiSummon:
     cmp	r1, r0
     beq	.L_skip_31
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_29:
     add	r0, r5, #0
@@ -677,7 +671,6 @@ PrepareAiSummon:
     cmp	r0, #0
     beq	.L_loop_5
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_9:
     add	r0, sp, #24

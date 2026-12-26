@@ -141,7 +141,6 @@ F_0808F654:
     and	r0, r1
     lsr	r0, r0, #17
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     movs	r0, #0
@@ -159,7 +158,6 @@ F_0808F654:
     movs	r2, #10
     bl	RenderCardSpriteToVram
     b	.L_skip_10
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
     ldr	r1, =0x00000246
@@ -197,7 +195,6 @@ F_0808F654:
     movs	r2, #32
     bl	LoadDataInWordChuncks
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
     ldr	r4, =OBJ_PLTT + 0x1C0
@@ -255,7 +252,6 @@ F_0808F654:
     cmp	r4, sl
     bge	.L_skip_18
     b	.L_skip_19
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_16:
     cmp	r6, #22
@@ -276,7 +272,6 @@ F_0808F654:
     cmp	r0, #0
     beq	.L_skip_18
     b	.L_skip_21
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_20:
     ldr	r0, =OBJ_PLTT + 0x1E0
@@ -340,5 +335,4 @@ F_0808F654:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

@@ -89,7 +89,6 @@ StartCardFlight:
     cmp	r0, #0
     beq	.L_skip_4
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     cmp	r0, #2
@@ -159,7 +158,6 @@ StartCardFlight:
     bne	.L_skip_11
     movs	r1, #9
     b	.L_skip_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
     movs	r1, #7
@@ -245,7 +243,6 @@ StartCardFlight:
     sub	r0, r0, r4
     lsl	r0, r0, #4
     b	.L_skip_18
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
     sub	r0, r4, r0

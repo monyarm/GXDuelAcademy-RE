@@ -156,7 +156,7 @@ RunResponseStep:
 .ifdef REGION_JP
     ldr	r4, =EffectContext + EffectContext_respond_to
 .else
-    ldr	r4, [pc, #40]
+    ldr	r4, =0x0202048C
 .endif
     ldrb	r2, [r4, #0]
     lsl	r1, r2, #31
@@ -179,8 +179,7 @@ RunResponseStep:
     str	r0, [r4, #48]
     b	.L_skip_34
 .ifndef REGION_JP
-    lsl	r4, r1, #18
-    lsl	r2, r0, #8
+    .ltorg
 .endif
     .ltorg
 .L_skip_37:
@@ -231,19 +230,13 @@ RunResponseStep:
     b	.L_skip_41
     .ltorg
 .L_skip_39:
-.ifdef REGION_JP
     ldr	r1, =0x0000078C
-.else
-    ldr	r1, [pc, #4]
-.endif
     add	r0, r6, r1
     b	.L_skip_42
 .ifdef REGION_JP
     .ltorg
 .else
-    .hword 0x0000
-    lsl	r4, r1, #30
-    .hword 0x0000
+    .ltorg
 .endif
 .L_skip_7:
     ldr	r2, =0x0000078C
@@ -408,20 +401,14 @@ RunResponseStep:
     b	.L_skip_41
     .ltorg
 .L_skip_51:
-.ifdef REGION_JP
     ldr	r0, =str_select_spell_trap_card_to_activate
-.else
-    ldr	r0, [pc, #12]
-.endif
     bl	AskQuestion
     ldr	r2, =EffectContext
     ldr	r3, =EffectContext_unk_7BC_0
     add	r2, r2, r3
     b	.L_skip_50
 .ifndef REGION_JP
-    .hword 0x0000
-    ldr	r6, [sp, #640]
-    lsr	r6, r0, #5
+    .ltorg
 .endif
     .ltorg
 .L_skip_13:
@@ -519,11 +506,7 @@ RunResponseStep:
     b	.L_skip_34
     .ltorg
 .L_skip_4:
-.ifdef REGION_JP
     ldr	r1, =Duelist
-.else
-    ldr	r1, [pc, #20]
-.endif
     ldr	r2, =0x00005669
     add	r1, r1, r2
     movs	r0, #1
@@ -534,9 +517,7 @@ RunResponseStep:
     bl	RunCardCommand
     b	.L_skip_34
 .ifndef REGION_JP
-    .hword 0x0000
-    movs	r2, #80
-    lsl	r2, r0, #8
+    .ltorg
 .endif
     .ltorg
 .L_skip_61:
@@ -549,7 +530,7 @@ RunResponseStep:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #10
-    ldr	r0, =0xFFFC03FF
+    ldr	r0, =~EffectContext_respond_step_MASK
     and	r0, r2
 .L_skip_35:
     orr	r0, r1
@@ -557,19 +538,13 @@ RunResponseStep:
     b	.L_skip_34
     .ltorg
 .L_skip_18:
-.ifdef REGION_JP
     ldr	r1, =0x0000078C
-.else
-    ldr	r1, [pc, #4]
-.endif
     add	r0, r6, r1
     b	.L_skip_42
 .ifdef REGION_JP
     .ltorg
 .else
-    .hword 0x0000
-    lsl	r4, r1, #30
-    .hword 0x0000
+    .ltorg
 .endif
 .L_skip_15:
     cmp	r5, #0
@@ -613,11 +588,7 @@ RunResponseStep:
     b	.L_skip_34
     .ltorg
 .L_skip_20:
-.ifdef REGION_JP
     ldr	r0, =DuelEngine
-.else
-    ldr	r0, [pc, #52]
-.endif
     movs	r1, #212
     lsl	r1, r1, #2
     add	r0, r0, r1
@@ -637,7 +608,7 @@ RunResponseStep:
     lsl	r1, r1, #6
     cmp	r0, r1
     bne	.L_skip_65
-    ldr	r0, =0xFFFC03FF
+    ldr	r0, =~EffectContext_respond_step_MASK
     and	r0, r2
     movs	r1, #202
     lsl	r1, r1, #9
@@ -647,8 +618,7 @@ RunResponseStep:
     add	r3, r6, r0
     b	.L_skip_41
 .ifndef REGION_JP
-    lsl	r0, r6, #24
-    lsl	r2, r0, #8
+    .ltorg
 .endif
     .ltorg
 .L_skip_65:
@@ -682,12 +652,8 @@ RunResponseStep:
     b	.L_skip_68
     .ltorg
 .L_skip_67:
-.ifdef REGION_JP
     ldr	r3, =EffectContext
-.else
-    ldr	r3, [pc, #60]
-.endif
-    ldr	r2, =0x000007BC
+    ldr	r2, =EffectContext_unk_7BC_0
     add	r4, r3, r2
     ldr	r2, [r4, #0]
     movs	r0, #255
@@ -697,13 +663,13 @@ RunResponseStep:
     lsl	r1, r1, #7
     cmp	r0, r1
     bne	.L_skip_69
-    ldr	r0, =0xFFFC03FF
+    ldr	r0, =~EffectContext_respond_step_MASK
     and	r0, r2
     movs	r1, #202
     lsl	r1, r1, #9
     orr	r0, r1
     str	r0, [r4, #0]
-    ldr	r0, =0x0000078C
+    ldr	r0, =EffectContext_respond_to
     add	r3, r3, r0
 .L_skip_41:
     ldrb	r2, [r3, #0]
@@ -720,7 +686,7 @@ RunResponseStep:
     strb	r0, [r3, #0]
     b	.L_skip_34
 .ifndef REGION_JP
-    .hword 0xFD00, 0x0201   @ stc2	2, cr0, [r0, #-4]
+    .ltorg
 .endif
     .ltorg
 .L_skip_69:

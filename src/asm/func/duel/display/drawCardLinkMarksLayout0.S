@@ -62,7 +62,6 @@ DrawCardLinkMarksLayout0:
     add	r2, r5, #0
     bl	AddOamEntry
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
     mov	r0, sl
@@ -242,7 +241,6 @@ DrawCardLinkMarksLayout0:
     add	r2, r5, #0
     bl	AddOamEntry
     b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     ldr	r3, =Duelist
@@ -355,7 +353,6 @@ DrawCardLinkMarksLayout0:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case
@@ -573,7 +570,6 @@ DrawCardLinkMarksLayout0:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable_2:
     .word .L_case_4

@@ -284,7 +284,6 @@ CanMonsterAttack:
     bgt	.L_skip_16
     ldr	r0, =0x00001103
     b	.L_skip_17
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_16:
     movs	r0, #148
@@ -306,7 +305,6 @@ CanMonsterAttack:
     cmp	r1, r0
     beq	.L_skip_19
     b	.L_skip_12
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_18:
     ldr	r0, =CARD_NIGHTMARE_WHEEL
@@ -316,7 +314,6 @@ CanMonsterAttack:
     cmp	r1, r0
     beq	.L_skip_20
     b	.L_skip_12
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
     cmp	r6, #2
@@ -434,7 +431,6 @@ CanMonsterAttack:
     cmp	r1, r0
     beq	.L_skip_29
     b	.L_skip_22
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_28:
     movs	r0, #151
@@ -464,7 +460,6 @@ CanMonsterAttack:
     cmp	r1, r0
     beq	.L_skip_36
     b	.L_skip_22
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_29:
     cmp	r7, r2
@@ -516,7 +511,6 @@ CanMonsterAttack:
     cmp	r1, r0
     bls	.L_skip_22
     b	.L_skip
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_32:
     add	r0, r5, #0
@@ -618,7 +612,6 @@ CanMonsterAttack:
     add	r5, r5, r6
     str	r5, [sp, #28]
     b	.L_skip_46
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_45:
     ldr	r0, [sp, #28]
@@ -661,5 +654,4 @@ CanMonsterAttack:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

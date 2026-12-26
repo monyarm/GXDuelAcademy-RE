@@ -189,7 +189,6 @@ DrawCardLinkMarksLayout2:
     cmp	r0, #1
     beq	.L_skip_15
     b	.L_skip_16
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_14:
     cmp	r0, #3
@@ -438,7 +437,6 @@ DrawCardLinkMarksLayout2:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case
@@ -493,7 +491,6 @@ DrawCardLinkMarksLayout2:
     cmp	r0, #1
     beq	.L_skip_36
     b	.L_skip_29
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_35:
     cmp	r0, #3
@@ -740,7 +737,6 @@ DrawCardLinkMarksLayout2:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable_2:
     .word .L_case_4
@@ -921,7 +917,6 @@ DrawCardLinkMarksLayout2:
     cmp	r0, #1
     beq	.L_skip_63
     b	.L_skip_61
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_62:
     cmp	r0, #3

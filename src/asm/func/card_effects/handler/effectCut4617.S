@@ -80,7 +80,6 @@ EffectCut4617:
     add	r1, r4, #0
     bl	MoveCardToGraveyard
     b	.L_skip
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     lsr	r0, r2, #31

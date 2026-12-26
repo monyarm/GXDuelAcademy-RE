@@ -69,8 +69,8 @@ AnimateQuestionOpening:
     b	.L_skip_2
     .ltorg
 .L_case_2:
-    .hword 0x4804
-    ldr	r1, =0x00000805
+    ldr	r0, =PromptState
+    ldr	r1, =PromptState_unk_805
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #3
@@ -79,8 +79,6 @@ AnimateQuestionOpening:
     ble	.L_skip_4
     movs	r0, #4
     b	.L_skip_5
-    ldrb	r0, [r2, #3]
-    lsl	r2, r0, #8
     .ltorg
 .L_skip_4:
     sub	r0, r1, #2
@@ -106,10 +104,9 @@ AnimateQuestionOpening:
     orr	r0, r1
     str	r0, [r4, #0]
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
-    .hword 0x4E22
+    ldr	r6, =DuelFieldState
     movs	r0, #112
     ldrh	r2, [r6, #6]
     sub	r0, r0, r2
@@ -171,13 +168,11 @@ AnimateQuestionOpening:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #9
-    ldr	r0, =0xFFFE01FF
+    ldr	r0, =~DuelFieldState_step_MASK
     and	r0, r2
     orr	r0, r1
     str	r0, [r6, #0]
     b	.L_skip_2
-    strh	r0, [r4, #10]
-    lsl	r2, r0, #8
     .ltorg
 .L_skip_6:
     add	r0, r0, r7
@@ -284,7 +279,6 @@ AnimateQuestionOpening:
     movs	r0, #7
     str	r0, [sp, #0]
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
     ldr	r2, =DuelFieldState
@@ -419,7 +413,6 @@ AnimateQuestionOpening:
     str	r6, [sp, #0]
     movs	r2, #4
     b	.L_skip_9
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_8:
     ldr	r2, =DuelFieldState
@@ -697,13 +690,12 @@ AnimateQuestionOpening:
     strh	r0, [r3, #6]
     and	r2, r5
     str	r2, [r3, #0]
-    ldr	r0, =0xFFFFFE01
+    ldr	r0, =~DuelFieldState_show_step_MASK
     ldrh	r2, [r3, #2]
     and	r0, r2
     strh	r0, [r3, #2]
     movs	r0, #1
     b	.L_skip_12
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
     add	r0, r0, r7

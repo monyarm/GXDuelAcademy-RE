@@ -20,7 +20,6 @@ F_08067E60:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case
@@ -87,7 +86,6 @@ F_08067E60:
     cmp	r1, r0
     beq	.L_skip_7
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     ldr	r0, =CARD_AMAZONESS_FIGHTER
@@ -97,7 +95,6 @@ F_08067E60:
     cmp	r1, r0
     beq	.L_skip_9
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     lsr	r0, r4, #24
@@ -283,7 +280,6 @@ F_08067E60:
     beq	.L_skip_14
     add	r0, #246
     b	.L_skip_18
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_16:
     ldr	r0, =CARD_YATA_GARASU
@@ -608,7 +604,6 @@ F_08067E60:
     ldrb	r0, [r1, #11]
     add	r0, #1
     bl	.L_F_0806928C
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
     movs	r4, #1
@@ -678,7 +673,6 @@ F_08067E60:
     cmp	r1, r0
     beq	.L_skip_38
     b	.L_skip_37
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_34:
     lsr	r1, r4, #24
@@ -819,7 +813,6 @@ F_08067E60:
     movs	r0, #5
     strb	r0, [r6, #10]
     bl	.L_F_0806931E
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_33:
     ldr	r2, [r6, #0]
@@ -1055,7 +1048,6 @@ F_08067E60:
     b	.L_skip_56
 .L_skip_64:
     b	.L_skip_62
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_58:
     ldr	r0, =CARD_ORD_5042
@@ -1108,7 +1100,6 @@ F_08067E60:
     b	.L_skip_62
 .L_skip_73:
     b	.L_skip_56
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_68:
     ldr	r0, =CARD_ASWAN_APPARITION
@@ -1123,7 +1114,6 @@ F_08067E60:
     beq	.L_skip_56
     add	r0, #50
     b	.L_loop_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_75:
     ldr	r0, =CARD_NUBIAN_GUARD
@@ -1133,7 +1123,6 @@ F_08067E60:
     cmp	r1, r0
     bne	.L_skip_62
     b	.L_skip_56
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_61:
     movs	r4, #1
@@ -1270,7 +1259,6 @@ F_08067E60:
     orr	r1, r3
     bl	TryTriggerCardEffect
     b	.L_skip_31
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_77:
     movs	r0, #1
@@ -1299,7 +1287,6 @@ F_08067E60:
     ldrb	r0, [r1, #11]
     add	r0, #1
     bl	.L_F_0806928C
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
     bl	CleanupCardActions
@@ -1487,7 +1474,6 @@ F_08067E60:
     add	r0, r4, #0
     bl	AskYesOrNoQuestion
     b	.L_skip_81
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_80:
     ldr	r1, =SysState
@@ -1510,7 +1496,6 @@ F_08067E60:
     add	r0, #1
     strb	r0, [r1, #11]
     b	.L_skip_83
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_82:
     ldr	r4, =0x0000F057
@@ -1549,7 +1534,7 @@ F_08067E60:
     .hword 0xE371   @ b.n	0x806928e
 .L_skip_84:
     ldr	r0, =PromptState
-    ldr	r2, =0x000005A2
+    ldr	r2, =DuelEngine_question_answer
     add	r1, r1, r2
     ldrh	r1, [r1, #0]
     ldr	r3, =PromptState_answer
@@ -1691,7 +1676,6 @@ F_08067E60:
     cmp	r1, r0
     beq	.L_8c8c_skip_6
     b	.L_8c8c_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_8c8c_skip_5:
     ldr	r0, =CARD_SLATE_WARRIOR
@@ -1701,7 +1685,6 @@ F_08067E60:
     cmp	r1, r0
     beq	.L_8c8c_skip_8
     b	.L_8c8c_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_8c8c_skip_3:
     ldr	r0, =CARD_D_D_WARRIOR_LADY
@@ -1718,7 +1701,6 @@ F_08067E60:
     cmp	r1, r0
     beq	.L_8c8c_skip_4
     b	.L_8c8c_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_8c8c_skip_9:
     ldr	r0, =CARD_HARPIE_LADY_3
@@ -1779,7 +1761,6 @@ F_08067E60:
     movs	r2, #14
     bl	QueueActionParams
     b	.L_8c8c_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_8c8c_skip_8:
     ldr	r3, =BattleState
@@ -1857,7 +1838,6 @@ F_08067E60:
     orr	r1, r4
     bl	TriggerCardEffectEventAtLocation
     b	.L_8c8c_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_8c8c_skip_2:
     lsl	r0, r7, #1
@@ -1932,7 +1912,6 @@ F_08067E60:
     lsr	r1, r1, #24
     bl	QueueActionParam
     b	.L_8c8c_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_8c8c_skip_13:
     movs	r0, #1
@@ -2067,7 +2046,6 @@ F_08067E60:
     b	.L_8c8c_skip_38
 .L_8c8c_skip_37:
     b	.L_8c8c_skip_15
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_8c8c_skip_34:
     ldr	r0, =CARD_HARPIE_LADY_3
@@ -2079,7 +2057,6 @@ F_08067E60:
     cmp	r1, r0
     beq	.L_8c8c_skip_29
     b	.L_8c8c_skip_15
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_8c8c_skip_39:
     ldr	r0, =CARD_KANGAROO_CHAMP
@@ -2088,7 +2065,6 @@ F_08067E60:
     b	.L_8c8c_skip_41
 .L_8c8c_skip_40:
     b	.L_8c8c_skip_15
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_8c8c_skip_31:
     lsr	r0, r5, #24
@@ -2200,7 +2176,6 @@ F_08067E60:
     add	r2, r0, #0
     bl	SendCardToGraveyard
     b	.L_8c8c_skip_15
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_8c8c_skip_27:
     movs	r1, #1
@@ -2295,7 +2270,6 @@ F_08067E60:
     orr	r1, r3
     bl	TriggerCardEffectEventAtLocation
     b	.L_8c8c_skip_15
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_8c8c_skip_36:
     movs	r0, #1
@@ -2342,7 +2316,6 @@ F_08067E60:
     ldrh	r2, [r2, #2]
     lsl	r1, r2, #19
     b	.L_8c8c_skip_51
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_8c8c_skip_38:
     movs	r3, #1
@@ -2396,7 +2369,6 @@ F_08067E60:
 .L_8c8c_loop:
     movs	r0, #0
     b	.L_8c8c_skip_53
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
     add	r0, r5, #0
     add	r1, r4, #0

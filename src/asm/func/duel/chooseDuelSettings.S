@@ -7,7 +7,7 @@ ChooseDuelSettings:
     sub	sp, #32
     bl	DrawDuelSetup
     ldr	r0, =DuelState
-    ldr	r1, =0x00000437
+    ldr	r1, =DuelState_setup_step
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsr	r0, r0, #4
@@ -442,7 +442,7 @@ ChooseDuelSettings:
     b	.L_skip_29
 .L_skip_26:
     ldr	r0, =DuelState
-    ldr	r4, =0x00000437
+    ldr	r4, =DuelState_setup_step
     add	r0, r0, r4
     movs	r1, #15
     ldrb	r2, [r0, #0]
@@ -452,7 +452,7 @@ ChooseDuelSettings:
     .ltorg
 .L_skip_27:
     ldr	r0, =DuelState
-    ldr	r3, =0x00000437
+    ldr	r3, =DuelState_setup_step
     add	r0, r0, r3
     movs	r1, #15
     ldrb	r4, [r0, #0]
@@ -686,7 +686,7 @@ ChooseDuelSettings:
     .word .L_case_24
 .L_case_20:
     ldr	r1, =LinkState
-    ldr	r4, =0x0000042C
+    ldr	r4, =LinkState_sio
     add	r1, r1, r4
     movs	r0, #4
     ldrb	r1, [r1, #0]
@@ -847,7 +847,7 @@ ChooseDuelSettings:
     movs	r2, #30
     bl	ReplaceIntegerInTemplate
     ldr	r0, =LinkState
-    ldr	r2, =0x0000042C
+    ldr	r2, =LinkState_sio
     add	r0, r0, r2
     movs	r1, #4
     ldrb	r0, [r0, #0]
@@ -896,7 +896,7 @@ ChooseDuelSettings:
     bl	.L_F_0800D766
 .L_case_24:
     ldr	r1, =LinkState
-    ldr	r6, =0x0000042C
+    ldr	r6, =LinkState_sio
     add	r1, r1, r6
     movs	r0, #4
     ldrb	r1, [r1, #0]
@@ -919,7 +919,7 @@ ChooseDuelSettings:
     ldr	r0, =0x0000EC07
     bl	ClearDuelOptionResult
     ldr	r2, =DuelState
-    ldr	r0, =0x00000437
+    ldr	r0, =DuelState_setup_step
     add	r2, r2, r0
     movs	r0, #15
     ldrb	r1, [r2, #0]
@@ -939,7 +939,7 @@ ChooseDuelSettings:
     ldr	r0, =0x0000EC07
     bl	ClearDuelOptionResult
     ldr	r2, =DuelState
-    ldr	r3, =0x00000437
+    ldr	r3, =DuelState_setup_step
     add	r2, r2, r3
     movs	r0, #15
     ldrb	r4, [r2, #0]
@@ -974,7 +974,7 @@ ChooseDuelSettings:
     .word .L_case_30
 .L_case_26:
     ldr	r1, =LinkState
-    ldr	r0, =0x0000042C
+    ldr	r0, =LinkState_sio
     add	r1, r1, r0
     movs	r0, #4
     ldrb	r1, [r1, #0]
@@ -1195,7 +1195,7 @@ ChooseDuelSettings:
     cmp	r0, #0
     beq	.L_skip_69
     ldr	r0, =LinkState
-    ldr	r3, =0x0000042C
+    ldr	r3, =LinkState_sio
     add	r0, r0, r3
     movs	r1, #4
     ldrb	r0, [r0, #0]
@@ -1249,7 +1249,7 @@ ChooseDuelSettings:
     mov	r2, sp
 .L_skip_72:
     ldr	r1, =LinkState
-    ldr	r6, =0x0000042C
+    ldr	r6, =LinkState_sio
     add	r1, r1, r6
     movs	r0, #4
     ldrb	r1, [r1, #0]
@@ -1327,7 +1327,7 @@ ChooseDuelSettings:
     bl	.L_F_0800D766
 .L_case_30:
     ldr	r1, =LinkState
-    ldr	r0, =0x0000042C
+    ldr	r0, =LinkState_sio
     add	r1, r1, r0
     movs	r0, #4
     ldrb	r1, [r1, #0]
@@ -1362,7 +1362,7 @@ ChooseDuelSettings:
     orr	r0, r1
     strb	r0, [r3, #2]
     ldr	r2, =DuelState
-    ldr	r1, =0x00000437
+    ldr	r1, =DuelState_setup_step
     add	r2, r2, r1
     movs	r0, #15
     ldrb	r3, [r2, #0]
@@ -1371,7 +1371,7 @@ ChooseDuelSettings:
     .ltorg
 .L_skip_79:
     ldr	r2, =DuelState
-    ldr	r4, =0x00000437
+    ldr	r4, =DuelState_setup_step
     add	r2, r2, r4
     movs	r0, #15
     ldrb	r6, [r2, #0]
@@ -1400,7 +1400,7 @@ ChooseDuelSettings:
     orr	r0, r1
     strb	r0, [r3, #2]
     ldr	r2, =DuelState
-    ldr	r0, =0x00000437
+    ldr	r0, =DuelState_setup_step
     add	r2, r2, r0
     movs	r0, #15
     ldrb	r1, [r2, #0]
@@ -1415,7 +1415,7 @@ ChooseDuelSettings:
     .ltorg
 .L_skip_82:
     ldr	r2, =DuelState
-    ldr	r3, =0x00000437
+    ldr	r3, =DuelState_setup_step
     add	r2, r2, r3
     movs	r0, #15
     ldrb	r4, [r2, #0]
@@ -1458,7 +1458,7 @@ ChooseDuelSettings:
     .word .L_case_38
 .L_case_32:
     ldr	r1, =LinkState
-    ldr	r0, =0x0000042C
+    ldr	r0, =LinkState_sio
     add	r1, r1, r0
     movs	r2, #4
     mov	r8, r2
@@ -1840,7 +1840,7 @@ ChooseDuelSettings:
     movs	r2, #30
     bl	ReplaceIntegerInTemplate
     ldr	r0, =LinkState
-    ldr	r3, =0x0000042C
+    ldr	r3, =LinkState_sio
     add	r0, r0, r3
     movs	r1, #4
     ldrb	r0, [r0, #0]
@@ -1868,7 +1868,7 @@ ChooseDuelSettings:
     .ltorg
 .L_skip_106:
     ldr	r1, =LinkState
-    ldr	r0, =0x0000042C
+    ldr	r0, =LinkState_sio
     add	r1, r1, r0
     movs	r0, #4
     ldrb	r1, [r1, #0]
@@ -1924,7 +1924,7 @@ ChooseDuelSettings:
     b	.L_F_0800D766
 .L_case_38:
     ldr	r1, =LinkState
-    ldr	r0, =0x0000042C
+    ldr	r0, =LinkState_sio
     add	r1, r1, r0
     movs	r0, #4
     ldrb	r1, [r1, #0]
@@ -1951,7 +1951,7 @@ ChooseDuelSettings:
     and	r0, r1
     strb	r0, [r2, #2]
     ldr	r2, =DuelState
-    ldr	r1, =0x00000437
+    ldr	r1, =DuelState_setup_step
     add	r2, r2, r1
     movs	r0, #15
     ldrb	r3, [r2, #0]
@@ -1960,7 +1960,7 @@ ChooseDuelSettings:
     .ltorg
 .L_skip_111:
     ldr	r0, =DuelState
-    ldr	r4, =0x00000437
+    ldr	r4, =DuelState_setup_step
     add	r0, r0, r4
     movs	r1, #15
     ldrb	r6, [r0, #0]
@@ -1982,7 +1982,7 @@ ChooseDuelSettings:
     and	r0, r1
     strb	r0, [r2, #2]
     ldr	r2, =DuelState
-    ldr	r0, =0x00000437
+    ldr	r0, =DuelState_setup_step
     add	r2, r2, r0
     movs	r0, #15
     ldrb	r1, [r2, #0]
@@ -1999,7 +1999,7 @@ ChooseDuelSettings:
     .ltorg
 .L_skip_114:
     ldr	r0, =DuelState
-    ldr	r2, =0x00000437
+    ldr	r2, =DuelState_setup_step
     add	r0, r0, r2
     movs	r1, #15
     ldrb	r3, [r0, #0]
@@ -2240,7 +2240,7 @@ ChooseDuelSettings:
     b	.L_skip_132
 .L_skip_129:
     ldr	r0, =DuelState
-    ldr	r2, =0x00000437
+    ldr	r2, =DuelState_setup_step
     add	r0, r0, r2
     movs	r1, #15
     ldrb	r3, [r0, #0]
@@ -2250,7 +2250,7 @@ ChooseDuelSettings:
     .ltorg
 .L_skip_130:
     ldr	r0, =DuelState
-    ldr	r4, =0x00000437
+    ldr	r4, =DuelState_setup_step
     add	r0, r0, r4
     movs	r1, #15
     ldrb	r2, [r0, #0]
@@ -2498,7 +2498,7 @@ ChooseDuelSettings:
     b	.L_skip_147
 .L_skip_144:
     ldr	r0, =DuelState
-    ldr	r2, =0x00000437
+    ldr	r2, =DuelState_setup_step
     add	r0, r0, r2
     movs	r1, #15
     ldrb	r3, [r0, #0]
@@ -2508,7 +2508,7 @@ ChooseDuelSettings:
     .ltorg
 .L_skip_145:
     ldr	r0, =DuelState
-    ldr	r4, =0x00000437
+    ldr	r4, =DuelState_setup_step
     add	r0, r0, r4
     movs	r1, #15
     ldrb	r2, [r0, #0]
@@ -2939,7 +2939,7 @@ ChooseDuelSettings:
     b	.L_F_0800DAFE
 .L_skip_167:
     ldr	r1, =LinkState
-    ldr	r3, =0x0000042C
+    ldr	r3, =LinkState_sio
     add	r1, r1, r3
     movs	r0, #4
     ldrb	r1, [r1, #0]
@@ -2947,7 +2947,7 @@ ChooseDuelSettings:
     cmp	r0, #0
     bne	.L_skip_168
     ldr	r0, =DuelEngine
-    ldr	r4, =0x0000034E
+    ldr	r4, =DuelEngine_send_fusion_deck
     add	r0, r0, r4
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #29
@@ -2955,7 +2955,7 @@ ChooseDuelSettings:
     .ltorg
 .L_skip_168:
     ldr	r0, =DuelEngine
-    ldr	r1, =0x0000034D
+    ldr	r1, =DuelEngine_unk_34D_0
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -2995,7 +2995,7 @@ ChooseDuelSettings:
     .ltorg
 .L_skip_175:
     ldr	r1, =LinkState
-    ldr	r2, =0x0000042C
+    ldr	r2, =LinkState_sio
     add	r1, r1, r2
     movs	r0, #4
     ldrb	r1, [r1, #0]

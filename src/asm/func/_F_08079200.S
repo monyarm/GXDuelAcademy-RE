@@ -96,7 +96,6 @@ F_08079200:
     b	.L_skip_11
 .L_skip_18:
     b	.L_skip_19
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
     ldr	r0, =CARD_BLAST_JUGGLER
@@ -125,7 +124,6 @@ F_08079200:
     bgt	.L_skip_24
     sub	r0, #219
     b	.L_skip_15
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_24:
     ldr	r0, =0x00001284
@@ -271,7 +269,6 @@ F_08079200:
 .L_skip_51:
     add	r0, #4
     b	.L_skip_15
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_49:
     ldr	r0, =CARD_TRIBE_INFECTING_VIRUS
@@ -293,7 +290,6 @@ F_08079200:
     b	.L_skip_19
 .L_skip_55:
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_53:
     movs	r0, #177
@@ -316,7 +312,6 @@ F_08079200:
     bgt	.L_skip_59
     sub	r0, #2
     b	.L_skip_15
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_59:
     ldr	r0, =0x000016E4
@@ -367,7 +362,6 @@ F_08079200:
     bgt	.L_skip_68
     sub	r0, #66
     b	.L_skip_15
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_68:
     ldr	r0, =0x000017E1
@@ -430,7 +424,6 @@ F_08079200:
     b	.L_skip_2
 .L_skip_78:
     b	.L_skip_19
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_77:
     ldr	r0, =CARD_B_E_S_CRYSTAL_CORE
@@ -444,7 +437,6 @@ F_08079200:
     b	.L_skip_19
 .L_skip_80:
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
     movs	r7, #0
@@ -472,7 +464,6 @@ F_08079200:
     ldr	r7, =0x00001117
     ldr	r4, =0x00001232
     b	.L_skip_84
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_83:
     ldr	r7, =0x0000128C

@@ -57,10 +57,9 @@ F_08006F44:
     orr	r0, r1
     strh	r0, [r3, #0]
     b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
-    .hword 0x4F15
+    ldr	r7, =0x00005636
     add	r5, r4, r7
     ldrh	r0, [r5, #0]
     lsl	r1, r0, #17
@@ -104,14 +103,11 @@ F_08006F44:
 .L_loop:
     movs	r0, #0
     b	.L_return
-    ldrsb	r6, [r6, r0]
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r7, .L_pool_1
+    ldr	r7, =0x00005634
     b	.L_skip_7
-.L_pool_1:
-    .word 0x00005634
+    .ltorg
 .L_case_4:
     ldr	r0, =0x00008016
     bl	QueueAction
@@ -123,7 +119,6 @@ F_08006F44:
     ldr	r0, =0x00005634
     add	r2, r2, r0
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
     ldr	r0, =demo_power_bond_lines_9
@@ -132,7 +127,6 @@ F_08006F44:
     ldr	r1, =0x00005634
     add	r2, r2, r1
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
     movs	r0, #1
@@ -225,7 +219,6 @@ F_08006F44:
     ldr	r1, =0x00005634
     add	r2, r2, r1
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_11:
     movs	r0, #2
@@ -267,7 +260,7 @@ F_08006F44:
     b	.L_loop
     .ltorg
 .L_case_13:
-    .hword 0x2015
+    movs	r0, #21
     bl	QueueAction
     movs	r0, #0
     movs	r1, #1
@@ -334,10 +327,9 @@ F_08006F44:
     orr	r0, r1
     str	r0, [r4, #0]
     b	.L_loop
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_14:
-    .hword 0x4A04
+    ldr	r2, =0x00005669
     add	r5, r4, r2
     movs	r0, #1
     ldrb	r3, [r5, #0]
@@ -346,8 +338,7 @@ F_08006F44:
     beq	.L_skip_11
     bl	RunCardCommand
     b	.L_loop
-    ldrsb	r1, [r5, r1]
-    .hword 0x0000
+    .ltorg
 .L_skip_11:
     movs	r0, #3
     movs	r1, #0
@@ -382,7 +373,6 @@ F_08006F44:
     and	r0, r7
     strh	r0, [r1, #0]
     b	.L_loop
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
     movs	r1, #224
@@ -418,7 +408,6 @@ F_08006F44:
     movs	r0, #4
     bl	ActionMoveCard
     b	.L_skip_16
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
     movs	r0, #58
@@ -473,7 +462,6 @@ F_08006F44:
     orr	r2, r0
     str	r2, [r4, #0]
     b	.L_loop
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_15:
     movs	r0, #94
@@ -499,7 +487,7 @@ F_08006F44:
     orr	r0, r1
     strb	r0, [r2, #0]
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFE01FFF
+    ldr	r1, =~BattleState_attacker_MASK
     and	r0, r1
     movs	r1, #160
     lsl	r1, r1, #8
@@ -528,7 +516,7 @@ F_08006F44:
     b	.L_loop
     .ltorg
 .L_case_16:
-    .hword 0x4F06
+    ldr	r7, =0x0000562E
     add	r0, r4, r7
     movs	r1, #2
     neg	r1, r1
@@ -540,9 +528,7 @@ F_08006F44:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     b	.L_return
-    .hword 0x0000
-    ldrsb	r6, [r5, r0]
-    .hword 0x0000
+    .ltorg
 .L_skip_2:
     movs	r0, #1
 .L_return:

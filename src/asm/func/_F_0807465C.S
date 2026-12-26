@@ -16,7 +16,6 @@ F_0807465C:
     cmp	r0, #0
     beq	.L_skip_3
     b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     cmp	r0, #2
@@ -128,7 +127,6 @@ F_0807465C:
     b	.L_skip_21
 .L_skip_23:
     b	.L_skip_18
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_22:
     movs	r0, #155
@@ -150,7 +148,6 @@ F_0807465C:
     movs	r0, #0
     ldr	r1, =0x000010F7
     b	.L_skip_26
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_19:
     movs	r0, #0
@@ -292,7 +289,6 @@ F_0807465C:
     cmp	r4, r3
     blt	.L_loop_3
     b	.L_skip_28
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_21:
     movs	r4, #0
@@ -414,7 +410,6 @@ F_0807465C:
     bl	TriggerCardEffectEvent
     movs	r0, #0
     b	.L_skip_37
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_25:
     ldr	r0, =AiState

@@ -102,7 +102,6 @@ DrawStampB:
     mov	r2, ip
     orr	r0, r2
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     lsl	r1, r1, #1

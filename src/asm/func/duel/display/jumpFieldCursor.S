@@ -53,7 +53,6 @@ JumpFieldCursor:
     cmp	r0, #1
     beq	.L_skip_3
     b	.L_case_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     ldrb	r0, [r4, #27]

@@ -50,7 +50,6 @@ OnAttackNegated:
     beq	.L_skip
     lsl	r7, r5, #16
     b	.L_skip_3
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     ldr	r0, =CARD_MASTER_MONK
@@ -261,7 +260,6 @@ OnAttackNegated:
     lsr	r1, r7, #16
     bl	QueueActionParam
     b	.L_skip_15
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
     movs	r0, #60

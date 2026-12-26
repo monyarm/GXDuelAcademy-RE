@@ -8,7 +8,7 @@ F_08023D6C:
     push	{r5, r6, r7}
     sub	sp, #308
     ldr	r6, =EffectContext
-    ldr	r0, =0x000007CC
+    ldr	r0, =EffectContext_unk_7CC_0
     add	r4, r6, r0
     ldrb	r3, [r4, #0]
     lsl	r2, r3, #24
@@ -29,7 +29,6 @@ F_08023D6C:
     cmp	r1, #1
     beq	.L_skip_11
     bl	.L_F_08024F4C
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     cmp	r1, #3
@@ -72,7 +71,6 @@ F_08023D6C:
     orr	r1, r0
     strb	r1, [r4, #0]
     b	.L_skip_18
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
     ldr	r1, =SysState
@@ -126,7 +124,7 @@ F_08023D6C:
     lsr	r1, r1, #1
     bl	QueueDuelCommandOneArg
     ldr	r1, =DuelEngine
-    ldr	r3, =0x00000352
+    ldr	r3, =DuelEngine_chain_shown
     add	r1, r1, r3
     movs	r0, #2
     neg	r0, r0
@@ -135,7 +133,7 @@ F_08023D6C:
     strb	r0, [r1, #0]
 .L_skip_14:
     ldr	r2, =EffectContext
-    ldr	r5, =0x000007CC
+    ldr	r5, =EffectContext_unk_7CC_0
     add	r2, r2, r5
     ldrb	r3, [r2, #0]
     lsr	r1, r3, #1
@@ -182,7 +180,7 @@ F_08023D6C:
     cmp	r0, #0
     beq	.L_skip_19
     ldr	r0, =DuelEngine
-    ldr	r3, =0x00000352
+    ldr	r3, =DuelEngine_chain_shown
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #31
@@ -206,7 +204,6 @@ F_08023D6C:
     orr	r0, r1
     strb	r0, [r3, #0]
     b	.L_F_08023F06
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_20:
     bl	HandleWinCondition
@@ -539,7 +536,6 @@ F_08023D6C:
     movs	r0, #1
     mov	sl, r0
     b	.L_skip_27
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_26:
     movs	r1, #1
@@ -627,7 +623,6 @@ F_08023D6C:
     orr	r0, r5
     strb	r0, [r1, #0]
     b	.L_skip_30
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_29:
     lsr	r0, r3, #25
@@ -671,7 +666,7 @@ F_08023D6C:
     add	r0, r2, r1
     movs	r1, #0
     strb	r3, [r0, #0]
-    ldr	r4, =0x000007CE
+    ldr	r4, =EffectContext_players_who_drew
     add	r0, r2, r4
     strb	r1, [r0, #0]
     lsr	r1, r5, #25
@@ -726,7 +721,6 @@ F_08023D6C:
     cmp	r3, #0
     beq	.L_skip_32
     b	.L_skip_33
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_31:
     cmp	r3, #10
@@ -756,7 +750,7 @@ F_08023D6C:
     bl	DestroyCard
 .L_skip_33:
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007CC
+    ldr	r1, =EffectContext_unk_7CC_0
     add	r0, r0, r1
     movs	r1, #1
     ldrb	r2, [r0, #0]
@@ -836,7 +830,6 @@ F_08023D6C:
     cmp	r5, #0
     beq	.L_skip_36
     b	.L_F_08023F06
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_35:
     cmp	r5, #10
@@ -921,7 +914,6 @@ F_08023D6C:
     movs	r2, #24
     bl	LoadDataInWordChuncks
     b	.L_skip_40
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_39:
     add	r0, sp, #260
@@ -940,7 +932,7 @@ F_08023D6C:
     movs	r2, #52
     bl	QueueDuelCommand
     ldr	r1, =DuelEngine
-    ldr	r2, =0x00000351
+    ldr	r2, =DuelEngine_unk_351_0
     add	r1, r1, r2
     movs	r0, #65
     neg	r0, r0
@@ -948,7 +940,7 @@ F_08023D6C:
     and	r0, r3
     strb	r0, [r1, #0]
     ldr	r2, =EffectContext
-    ldr	r4, =0x000007CC
+    ldr	r4, =EffectContext_unk_7CC_0
     add	r2, r2, r4
     ldrb	r3, [r2, #0]
     lsr	r1, r3, #1
@@ -1009,13 +1001,13 @@ F_08023D6C:
     b	.L_F_08023F06
 .L_skip_44:
     ldr	r1, =DuelEngine
-    ldr	r4, =0x00000351
+    ldr	r4, =DuelEngine_unk_351_0
     add	r1, r1, r4
     movs	r0, #64
     ldrb	r5, [r1, #0]
     orr	r0, r5
     strb	r0, [r1, #0]
-    ldr	r0, =0x000007CC
+    ldr	r0, =EffectContext_unk_7CC_0
     add	r2, r2, r0
     movs	r0, #1
     ldrb	r1, [r2, #0]
@@ -1025,7 +1017,6 @@ F_08023D6C:
     orr	r0, r1
     strb	r0, [r2, #0]
     b	.L_F_08023F06
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08024628:
     bl	HandleWinCondition
@@ -1066,7 +1057,7 @@ F_08023D6C:
     .ltorg
 .L_skip_46:
     ldr	r0, =DuelEngine
-    ldr	r2, =0x00000351
+    ldr	r2, =DuelEngine_unk_351_0
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #25
@@ -1081,7 +1072,6 @@ F_08023D6C:
     orr	r0, r1
     strb	r0, [r4, #0]
     b	.L_F_08023F06
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_080246B0:
     movs	r5, #251
@@ -1179,7 +1169,6 @@ F_08023D6C:
     and	r0, r1
     strh	r0, [r2, #0]
     bl	.L_F_08023F06
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_51:
     ldr	r2, =EffectContext_chain + CardChain_unk_240_0
@@ -1327,7 +1316,6 @@ F_08023D6C:
     cmp	r1, r0
     beq	.L_skip_60
     b	.L_skip_62
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_59:
     ldr	r0, =CARD_BLAST_MAGICIAN
@@ -1337,7 +1325,6 @@ F_08023D6C:
     add	r0, r4, #0
     bl	QueueAddSpellCounter
     b	.L_skip_62
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_61:
     add	r0, r4, #0
@@ -1521,7 +1508,6 @@ F_08023D6C:
     orr	r0, r5
     strb	r0, [r1, #25]
     b	.L_skip_69
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
     ldr	r1, =0x00000544
@@ -1547,7 +1533,6 @@ F_08023D6C:
     orr	r0, r3
     strb	r0, [r1, #26]
     b	.L_skip_69
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
     ldr	r5, =0x00000544
@@ -1596,7 +1581,6 @@ F_08023D6C:
     orr	r0, r2
     strb	r0, [r1, #26]
     b	.L_skip_69
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
     ldr	r3, =0x00000544
@@ -1622,7 +1606,6 @@ F_08023D6C:
     orr	r0, r2
     strb	r0, [r1, #25]
     b	.L_skip_69
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_68:
     mov	r5, r9
@@ -1719,7 +1702,6 @@ F_08023D6C:
     cmp	r1, r0
     beq	.L_skip_73
     b	.L_skip_81
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_70:
     ldr	r0, =CARD_POWER_BOND
@@ -2058,7 +2040,7 @@ F_08023D6C:
     strb	r0, [r2, #20]
 .L_skip_81:
     ldr	r5, =EffectContext
-    ldr	r0, =0x000007CE
+    ldr	r0, =EffectContext_players_who_drew
     add	r4, r5, r0
     movs	r0, #1
     ldrb	r1, [r4, #0]
@@ -2076,7 +2058,7 @@ F_08023D6C:
     movs	r0, #1
     bl	GainFromSolemnWishes
 .L_skip_83:
-    ldr	r2, =0x000007CC
+    ldr	r2, =EffectContext_unk_7CC_0
     add	r0, r5, r2
     movs	r1, #1
     ldrb	r3, [r0, #0]
@@ -2115,7 +2097,7 @@ F_08023D6C:
     .ltorg
 .L_F_08024F4C:
     ldr	r4, =EffectContext
-    ldr	r2, =0x000007CC
+    ldr	r2, =EffectContext_unk_7CC_0
     add	r1, r4, r2
     movs	r0, #1
     ldrb	r3, [r1, #0]
@@ -2181,7 +2163,6 @@ F_08023D6C:
     cmp	r1, #0
     beq	.L_skip_86
     b	.L_skip_87
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_85:
     cmp	r1, #10
@@ -2220,5 +2201,4 @@ F_08023D6C:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

@@ -60,7 +60,6 @@ SelectTargetDragonCannon:
     beq	.L_skip_8
     add	r0, #3
     b	.L_skip_10
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
     ldr	r0, =CARD_YZ_TANK_DRAGON
@@ -71,7 +70,6 @@ SelectTargetDragonCannon:
     cmp	r1, r0
     beq	.L_skip_12
     b	.L_skip_13
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
     movs	r5, #5
@@ -132,7 +130,6 @@ SelectTargetDragonCannon:
     cmp	r5, #10
     ble	.L_loop_2
     b	.L_skip_13
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
     movs	r5, #0
@@ -209,7 +206,6 @@ SelectTargetDragonCannon:
     cmp	r1, r0
     beq	.L_skip_21
     b	.L_skip_13
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
     ldr	r0, =str_select_opponents_spell_trap_card_to_des
@@ -239,10 +235,9 @@ SelectTargetDragonCannon:
     orr	r0, r1
     str	r0, [r2, #0]
     b	.L_skip_23
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r1, .L_pool_1
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -255,12 +250,9 @@ SelectTargetDragonCannon:
     and	r2, r0
     str	r2, [r3, #0]
     b	.L_skip_23
-    .hword 0x0000
-.L_pool_1:
-    .word SysState
     .ltorg
 .L_skip_24:
-    ldr	r4, [pc, #64]
+    ldr	r4, =card_number_to_id
     ldr	r3, =Duelist
     ldrh	r1, [r6, #0]
     lsl	r2, r1, #23
@@ -294,12 +286,6 @@ SelectTargetDragonCannon:
     beq	.L_skip_27
     add	r0, #3
     b	.L_skip_28
-    .ifdef REGION_JP
-    strh	r4, [r4, #4]
-    .else
-    strh	r4, [r4, #48]
-    .endif
-    lsr	r2, r7, #1
     .ltorg
 .L_skip_26:
     ldr	r0, =CARD_YZ_TANK_DRAGON
@@ -310,7 +296,6 @@ SelectTargetDragonCannon:
     cmp	r1, r0
     beq	.L_skip_30
     b	.L_skip_31
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_27:
     movs	r5, #12

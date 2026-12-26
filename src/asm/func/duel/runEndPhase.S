@@ -172,7 +172,6 @@ RunEndPhase:
     b	.L_skip_25
 .L_skip_24:
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_23:
     movs	r0, #149
@@ -201,7 +200,6 @@ RunEndPhase:
     b	.L_skip_34
 .L_skip_33:
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_32:
     ldr	r0, =CARD_DESTINY_BOARD
@@ -215,7 +213,6 @@ RunEndPhase:
     b	.L_skip_38
 .L_skip_37:
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
     ldr	r0, =CARD_MIRAGE_KNIGHT
@@ -237,7 +234,6 @@ RunEndPhase:
     beq	.L_skip_17
     add	r0, #26
     b	.L_skip_44
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_43:
     movs	r0, #173
@@ -266,7 +262,6 @@ RunEndPhase:
     b	.L_skip_36
 .L_skip_51:
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_50:
     ldr	r0, =CARD_GOBLIN_ELITE_ATTACK_FORCE
@@ -281,7 +276,6 @@ RunEndPhase:
     b	.L_skip_31
 .L_skip_53:
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
     cmp	r2, #0
@@ -315,7 +309,6 @@ RunEndPhase:
     lsl	r1, r3, #8
     movs	r0, #4
     b	.L_skip_56
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_25:
     cmp	r4, r8
@@ -530,7 +523,6 @@ RunEndPhase:
     add	r2, r4, #0
     bl	SendCardToGraveyard
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_38:
     cmp	r2, #0
@@ -749,7 +741,6 @@ RunEndPhase:
     movs	r2, #0
     bl	TriggerCardEffectEvent
     b	.L_skip_99
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_loop_4:
     ldrb	r5, [r5, #0]
@@ -893,7 +884,6 @@ RunEndPhase:
     str	r0, [r2, #0]
     movs	r0, #0
     b	.L_skip_103
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
     lsr	r0, r3, #24
@@ -907,7 +897,6 @@ RunEndPhase:
     str	r1, [r6, #0]
     movs	r0, #0
     b	.L_skip_103
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     movs	r6, #6

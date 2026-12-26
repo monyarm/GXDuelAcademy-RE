@@ -32,7 +32,6 @@ F_080E84C0:
     cmp	r0, #3
     beq	.L_skip_3
     b	.L_case_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     cmp	r0, #5
@@ -113,7 +112,6 @@ F_080E84C0:
     add	r0, r0, r3
     strh	r0, [r1, #0]
     b	.L_case_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
     ldr	r4, =ScreenWork + 0x1C
@@ -195,7 +193,6 @@ F_080E84C0:
     movs	r2, #88
     orr	r1, r2
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
     ldr	r0, =ScreenWork + 0x44
@@ -205,7 +202,6 @@ F_080E84C0:
     movs	r3, #0
     bl	ObjAnimeDraw
     b	.L_case_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
     ldr	r1, =REG_BG3VOFS
@@ -330,7 +326,6 @@ F_080E84C0:
     movs	r0, #0
     strh	r0, [r6, #18]
     b	.L_case_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
     ldrh	r0, [r5, #18]

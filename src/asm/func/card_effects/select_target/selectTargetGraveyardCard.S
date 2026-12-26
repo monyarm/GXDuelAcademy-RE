@@ -253,7 +253,6 @@ SelectTargetGraveyardCard:
     b	.L_skip_22
 .L_skip_35:
     b	.L_skip_36
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_34:
     ldr	r0, =CARD_HIDDEN_SOLDIER
@@ -262,7 +261,6 @@ SelectTargetGraveyardCard:
     b	.L_skip_38
 .L_skip_37:
     b	.L_skip_36
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_31:
     ldr	r0, =CARD_MIRACLE_RESTORING
@@ -302,7 +300,6 @@ SelectTargetGraveyardCard:
     cmp	r1, r0
     beq	.L_skip_46
     b	.L_skip_36
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_45:
     ldr	r0, =0x00001713
@@ -316,7 +313,6 @@ SelectTargetGraveyardCard:
     bgt	.L_skip_47
     sub	r0, #34
     b	.L_skip_26
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_47:
     ldr	r0, =0x000017D5
@@ -338,7 +334,6 @@ SelectTargetGraveyardCard:
     cmp	r1, r0
     beq	.L_skip_50
     b	.L_skip_36
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_49:
     ldr	r0, =0x0000187E
@@ -355,7 +350,6 @@ SelectTargetGraveyardCard:
     cmp	r1, r0
     beq	.L_skip_17
     b	.L_skip_36
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_51:
     ldr	r0, =0x00001927
@@ -409,7 +403,6 @@ SelectTargetGraveyardCard:
     ldr	r0, =0x00003976
 .endif
     b	.L_skip_54
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_38:
     ldr	r1, =str_select_5_s_7_monster_to_special_summon_f
@@ -481,7 +474,6 @@ SelectTargetGraveyardCard:
     movs	r3, #0
     bl	FusionSummonDialogue
     b	.L_skip_56
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
     ldr	r0, =DuelState
@@ -508,7 +500,7 @@ SelectTargetGraveyardCard:
     b	.L_skip_55
     .ltorg
 .L_skip_8:
-    ldr	r0, .L_pool_1
+    ldr	r0, =DuelState
     ldr	r1, [r0, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -525,5 +517,4 @@ SelectTargetGraveyardCard:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
-.L_pool_1:
-    .word DuelState
+    .ltorg

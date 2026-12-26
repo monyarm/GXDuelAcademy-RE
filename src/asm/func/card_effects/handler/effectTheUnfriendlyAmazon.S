@@ -85,7 +85,6 @@ EffectTheUnfriendlyAmazon:
     bl	AskYesOrNoQuestion
     movs	r0, #127
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     add	r5, #1
@@ -119,7 +118,6 @@ EffectTheUnfriendlyAmazon:
     bl	RequestTribute
     movs	r0, #126
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     ldr	r0, =PromptState

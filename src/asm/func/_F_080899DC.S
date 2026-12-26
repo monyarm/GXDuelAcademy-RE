@@ -155,7 +155,7 @@ F_080899DC:
     add	r0, r0, r5
     str	r0, [sp, #0]
     ldr	r1, =Duelist
-    ldr	r2, =0x00002B1A
+    ldr	r2, =DUELIST_SIZE + Duelist_monsters_destroyed_in_battle
     add	r0, r1, r2
     ldrh	r0, [r0, #0]
     mov	r8, r0
@@ -294,7 +294,6 @@ F_080899DC:
     add	r2, r2, r5
     str	r2, [sp, #0]
     b	.L_F_0808A40A
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
     ldr	r3, =0x00002007
@@ -413,7 +412,6 @@ F_080899DC:
     movs	r2, #8
     movs	r3, #30
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
     ldr	r4, =0x00002007
@@ -532,7 +530,6 @@ F_080899DC:
     movs	r2, #8
     movs	r3, #30
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
     ldr	r4, =0x00002007

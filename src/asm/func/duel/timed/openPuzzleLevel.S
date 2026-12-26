@@ -30,7 +30,6 @@ OpenPuzzleLevel:
     cmp	r5, #0
     beq	.L_skip_3
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     cmp	r5, #2
@@ -217,7 +216,6 @@ OpenPuzzleLevel:
     add	r0, r4, #0
     bl	DrawPuzzleLevelTitle
     b	.L_skip_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
     ldrh	r0, [r6, #30]
@@ -302,7 +300,6 @@ OpenPuzzleLevel:
     add	r0, #216
     strh	r0, [r1, #0]
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
     ldr	r1, =REG_BG2VOFS
@@ -366,5 +363,4 @@ OpenPuzzleLevel:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

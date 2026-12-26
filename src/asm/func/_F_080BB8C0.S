@@ -114,7 +114,6 @@ F_080BB8C0:
     movs	r3, #0
     bl	AgbAssert
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     mov	r2, r9
@@ -171,7 +170,6 @@ F_080BB8C0:
     cmp	r4, r9
     bcc	.L_loop_2
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
     ldrh	r0, [r6, #12]

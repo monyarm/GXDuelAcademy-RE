@@ -23,8 +23,8 @@ s32 EffectDestroyAndDamage(struct CardEffectArgs *args) {
             case EFFECT_HANDLER_STEP_127:
                 switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
                     case CARD_RING_OF_DESTRUCTION:
-                        InflictDamage(OPPONENT(args->player), ((u8 *)args)[12] << 8 | ((u8 *)args)[11]);
-                        InflictDamage(args->player, ((u8 *)args)[12] << 8 | ((u8 *)args)[11]);
+                        InflictDamage(OPPONENT(args->player), TARGETS_AS_NUMBER(args, 2));
+                        InflictDamage(args->player, TARGETS_AS_NUMBER(args, 2));
                         break;
                     case CARD_OFFERINGS_TO_THE_DOOMED:
                         QueueActionParams(PLAYER_ACTION(args->player, ACTION_SKIP_DRAW), 1,

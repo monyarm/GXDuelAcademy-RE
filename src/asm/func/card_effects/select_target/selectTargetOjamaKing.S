@@ -20,7 +20,6 @@ SelectTargetOjamaKing:
     cmp	r0, #0
     beq	.L_skip_3
     b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     cmp	r0, #2
@@ -57,7 +56,7 @@ SelectTargetOjamaKing:
     lsr	r0, r0, #31
     sub	r0, r5, r0
     bl	CountEmptyFieldSlots
-    ldr	r4, =0x000007C2
+    ldr	r4, =EffectContext_unk_7C0_18
     add	r2, r6, r4
     movs	r1, #255
     and	r0, r1
@@ -78,7 +77,7 @@ SelectTargetOjamaKing:
     strh	r1, [r2, #0]
 .L_skip:
     ldr	r1, =EffectContext
-    ldr	r0, =0x000007C2
+    ldr	r0, =EffectContext_unk_7C0_18
     add	r1, r1, r0
     movs	r0, #255
     lsl	r0, r0, #2
@@ -115,11 +114,10 @@ SelectTargetOjamaKing:
     ldr	r0, =0xFFFC03FF
     and	r0, r3
     b	.L_skip_12
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r0, .L_pool_1
-    ldr	r2, =0x00000816
+    ldr	r0, =PromptState
+    ldr	r2, =PromptState_answer
     add	r0, r0, r2
     ldrh	r0, [r0, #0]
     cmp	r0, #0
@@ -142,9 +140,6 @@ SelectTargetOjamaKing:
 .L_loop:
     movs	r0, #0
     b	.L_return
-    .hword 0x0000
-.L_pool_1:
-    .word PromptState
     .ltorg
 .L_skip_7:
     bl	PickFieldPlace
@@ -259,7 +254,7 @@ SelectTargetOjamaKing:
     add	r0, r2, #0
     bl	QueueActionParam
     ldr	r2, =EffectContext
-    ldr	r1, =0x000007C2
+    ldr	r1, =EffectContext_unk_7C0_18
     add	r4, r2, r1
     ldrh	r3, [r4, #0]
     lsl	r1, r3, #22
@@ -268,7 +263,7 @@ SelectTargetOjamaKing:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #2
-    ldr	r0, =0xFFFFFC03
+    ldr	r0, =~EffectContext_unk_7C0_18_MASK
     and	r0, r3
     orr	r0, r1
     strh	r0, [r4, #0]
@@ -284,7 +279,6 @@ SelectTargetOjamaKing:
     orr	r0, r1
     str	r0, [r2, #0]
     b	.L_loop
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
     movs	r0, #3

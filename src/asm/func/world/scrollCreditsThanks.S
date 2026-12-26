@@ -44,7 +44,6 @@ ScrollCreditsThanks:
     movs	r1, #4
     mov	r8, r1
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     ldrb	r0, [r4, #10]
@@ -151,7 +150,6 @@ ScrollCreditsThanks:
     add	r0, #3
     strb	r0, [r6, #12]
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     ldrb	r0, [r4, #4]
@@ -192,7 +190,6 @@ ScrollCreditsThanks:
     strb	r0, [r4, #16]
     movs	r0, #1
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
     bl	ScrollInEmptyCreditsLine

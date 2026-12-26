@@ -11,7 +11,7 @@ F_0809B1E4:
     str	r0, [sp, #0]
     mov	sl, r0
     ldr	r1, =LinkState
-    ldr	r2, =0x0000042C
+    ldr	r2, =LinkState_sio
     add	r1, r1, r2
     movs	r0, #4
     ldrb	r1, [r1, #0]
@@ -199,7 +199,6 @@ F_0809B1E4:
     add	r1, r4, #0
     bl	DrawChoiceFromRight
     b	.L_skip_12
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
     ldrb	r1, [r5, #2]
@@ -273,7 +272,6 @@ F_0809B1E4:
     movs	r1, #112
     bl	DrawChoiceFromLeft
     b	.L_skip_12
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
     ldr	r4, =DuelFieldState + 0x38
@@ -330,5 +328,4 @@ F_0809B1E4:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

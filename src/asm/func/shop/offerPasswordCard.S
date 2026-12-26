@@ -122,7 +122,6 @@ OfferPasswordCard:
     movs	r1, #24
     bl	DrawPasswordBox
     b	.L_skip_10
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     ldrh	r1, [r4, #22]
@@ -174,7 +173,6 @@ OfferPasswordCard:
     sub	r0, r6, #1
     bl	DrawWideFrameEdge
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     bl	AskToBuyPasswordCard

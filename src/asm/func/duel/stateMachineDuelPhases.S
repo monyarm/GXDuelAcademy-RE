@@ -88,11 +88,7 @@ StateMachineDuelPhases:
     b	.L_skip_2
     .ltorg
 .L_case_2:
-.ifdef REGION_JP
     mov	r1, r8
-.else
-    .hword 0x4641
-.endif
     cmp	r1, #0
     beq	.L_skip_3
     b	.L_skip_4
@@ -208,13 +204,8 @@ StateMachineDuelPhases:
     b	.L_skip_11
     .ltorg
 .L_skip_4:
-.ifdef REGION_JP
     bl	SaveDuelistsForAi
     add	r0, sp, #8
-.else
-    .hword 0xF00F
-    .hword 0xFC5E, 0xA802   @ mrrc2	8, 0, sl, lr, cr2
-.endif
     bl	ChooseAttack
     lsl	r0, r0, #16
     lsr	r4, r0, #16
@@ -247,7 +238,7 @@ StateMachineDuelPhases:
     ldrb	r0, [r0, #0]
     lsl	r3, r0, #13
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFE01FFF
+    ldr	r1, =~BattleState_attacker_MASK
     and	r0, r1
     orr	r0, r3
     str	r0, [r2, #0]
@@ -255,7 +246,7 @@ StateMachineDuelPhases:
     ldrb	r1, [r0, #1]
     movs	r4, #255
     lsl	r1, r1, #5
-    ldr	r0, =0xFFFFE01F
+    ldr	r0, =~BattleState_target_MASK
     ldrh	r3, [r2, #2]
     and	r0, r3
     orr	r0, r1
@@ -286,11 +277,7 @@ StateMachineDuelPhases:
     b	.L_loop
     .ltorg
 .L_skip_13:
-.ifdef REGION_JP
     ldr	r2, =Duelist
-.else
-    ldr	r2, .L_pool_1
-.endif
     ldr	r1, =0x00005630
     add	r3, r2, r1
     ldr	r0, [r3, #0]
@@ -307,17 +294,12 @@ StateMachineDuelPhases:
     and	r0, r4
     b	.L_skip_14
 .ifndef REGION_JP
-.L_pool_1:
-    .word Duelist
+    .ltorg
 .endif
     .ltorg
 .L_case_4:
-.ifdef REGION_JP
     ldr	r0, =PromptState
-.else
-    .hword 0x4805
-.endif
-    ldr	r1, =0x00000816
+    ldr	r1, =PromptState_answer
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #1
@@ -328,9 +310,7 @@ StateMachineDuelPhases:
     beq	.L_skip_17
     b	.L_loop
 .ifndef REGION_JP
-    .hword 0x0000
-    ldrb	r0, [r2, #3]
-    lsl	r2, r0, #8
+    .ltorg
 .endif
     .ltorg
 .L_skip_16:
@@ -361,11 +341,7 @@ StateMachineDuelPhases:
     b	.L_skip_19
     .ltorg
 .L_skip_15:
-.ifdef REGION_JP
     ldr	r1, =SysState
-.else
-    ldr	r1, .L_pool_2
-.endif
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0
@@ -399,8 +375,7 @@ StateMachineDuelPhases:
     strb	r0, [r2, #0]
     b	.L_loop
 .ifndef REGION_JP
-.L_pool_2:
-    .word SysState
+    .ltorg
 .endif
     .ltorg
 .L_skip_20:
@@ -429,11 +404,7 @@ StateMachineDuelPhases:
     b	.L_loop
     .ltorg
 .L_skip_18:
-.ifdef REGION_JP
     ldr	r1, =0x00005632
-.else
-    ldr	r1, [pc, #16]
-.endif
     add	r0, r5, r1
     ldr	r1, =0xFFFF807F
     ldrh	r2, [r0, #0]
@@ -444,16 +415,11 @@ StateMachineDuelPhases:
     strh	r1, [r0, #0]
     b	.L_loop
 .ifndef REGION_JP
-    .hword 0x0000
-    ldrsb	r2, [r6, r0]
+    .ltorg
 .endif
     .ltorg
 .L_case_5:
-.ifdef REGION_JP
     ldr	r7, =BattleState
-.else
-    .hword 0x4F0F
-.endif
     ldr	r0, [r7, #0]
     lsl	r4, r0, #11
     lsr	r1, r4, #24
@@ -486,8 +452,7 @@ StateMachineDuelPhases:
     and	r0, r4
     b	.L_skip_7
 .ifndef REGION_JP
-    lsr	r0, r4, #16
-    lsl	r2, r0, #8
+    .ltorg
 .endif
     .ltorg
 .L_skip_21:
@@ -554,13 +519,13 @@ StateMachineDuelPhases:
     .ltorg
 .L_skip_27:
     lsl	r1, r0, #13
-    ldr	r0, =0xFFE01FFF
+    ldr	r0, =~BattleState_attacker_MASK
     and	r0, r2
     orr	r0, r1
     str	r0, [r7, #0]
     ldrb	r1, [r4, #1]
     lsl	r1, r1, #5
-    ldr	r0, =0xFFFFE01F
+    ldr	r0, =~BattleState_target_MASK
     ldrh	r2, [r7, #2]
     and	r0, r2
     orr	r0, r1
@@ -593,12 +558,8 @@ StateMachineDuelPhases:
     b	.L_loop
     .ltorg
 .L_case_6:
-.ifdef REGION_JP
     ldr	r0, =PromptState
-.else
-    .hword 0x4809
-.endif
-    ldr	r1, =0x00000816
+    ldr	r1, =PromptState_answer
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
@@ -616,17 +577,11 @@ StateMachineDuelPhases:
     and	r0, r3
     b	.L_skip_7
 .ifndef REGION_JP
-    .hword 0x0000
-    ldrb	r0, [r2, #3]
-    lsl	r2, r0, #8
+    .ltorg
 .endif
     .ltorg
 .L_skip_28:
-.ifdef REGION_JP
     ldr	r0, =BattleState
-.else
-    ldr	r0, .L_pool_3
-.endif
     movs	r1, #2
     neg	r1, r1
     ldrb	r4, [r0, #0]
@@ -636,12 +591,7 @@ StateMachineDuelPhases:
     and	r1, r2
     strb	r1, [r0, #0]
     b	.L_case_3
-.ifdef REGION_JP
     .ltorg
-.else
-.L_pool_3:
-    .word BattleState
-.endif
 .L_case_7:
     add	r6, r5, #0
     ldr	r7, =BattleState

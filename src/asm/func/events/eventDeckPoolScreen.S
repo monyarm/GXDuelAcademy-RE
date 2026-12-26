@@ -72,7 +72,7 @@ EventDeckPoolScreen:
     movs	r5, #0
     movs	r4, #0
     ldr	r0, =SaveData
-    ldr	r1, =0x00005E44
+    ldr	r1, =SaveData_timed_duels
     add	r6, r0, r1
 .L_loop_2:
     add	r0, r4, #0
@@ -96,7 +96,7 @@ EventDeckPoolScreen:
     bne	.L_skip_6
     movs	r4, #0
     ldr	r0, =SaveData
-    ldr	r2, =0x00005E44
+    ldr	r2, =SaveData_timed_duels
     add	r6, r0, r2
 .L_loop_3:
     add	r0, r4, #0

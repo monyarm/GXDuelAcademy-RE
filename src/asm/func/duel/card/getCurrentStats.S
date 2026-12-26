@@ -88,7 +88,6 @@ GetCurrentStats:
     str	r0, [r7, #4]
     ldrh	r0, [r2, #14]
     b	.L_skip_12
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
     ldr	r3, =card_stats
@@ -122,7 +121,6 @@ GetCurrentStats:
     and	r2, r0
     strb	r2, [r7, #2]
     bl	.L_F_08015980
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     movs	r0, #31
@@ -145,7 +143,6 @@ GetCurrentStats:
     cmp	r1, r0
     beq	.L_skip_5
     bl	.L_F_08015980
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     ldr	r0, =CARD_ORD_5935
@@ -395,7 +392,6 @@ GetCurrentStats:
     b	.L_skip_36
 .L_skip_23:
     b	.L_skip_55
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_24:
     ldr	r0, =CARD_MOKEY_MOKEY
@@ -411,7 +407,6 @@ GetCurrentStats:
     b	.L_skip_44
 .L_skip_26:
     b	.L_skip_55
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_27:
     ldr	r0, =CARD_RED_GADGET_STRONGHOLD
@@ -425,7 +420,6 @@ GetCurrentStats:
     b	.L_skip_46
 .L_skip_29:
     b	.L_skip_55
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_30:
     movs	r0, #0
@@ -520,7 +514,6 @@ GetCurrentStats:
     cmp	r5, r0
     blt	.L_skip_31
     b	.L_skip_55
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_33:
     movs	r0, #3
@@ -611,7 +604,6 @@ GetCurrentStats:
     str	r0, [r7, #4]
     str	r0, [r7, #8]
     b	.L_skip_55
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_41:
     mov	r1, r8
@@ -670,7 +662,6 @@ GetCurrentStats:
     cmp	r5, r0
     blt	.L_loop_2
     b	.L_skip_55
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_44:
     ldr	r2, [sp, #56]
@@ -881,7 +872,6 @@ GetCurrentStats:
     cmp	r1, r0
     beq	.L_skip_57
     b	.L_skip_59
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_56:
     movs	r0, #4
@@ -1003,7 +993,6 @@ GetCurrentStats:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case
@@ -1120,7 +1109,6 @@ GetCurrentStats:
     add	r0, r0, r1
     str	r0, [r7, #8]
     bl	.L_F_08013A0A
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_77:
     ldr	r0, =CARD_SILVER_BOW_AND_ARROW
@@ -1216,7 +1204,6 @@ GetCurrentStats:
     b	.L_skip_205
 .L_skip_93:
     bl	.L_F_08013B40
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_94:
     ldr	r0, =CARD_MACHINE_CONVERSION_FACTORY
@@ -1252,7 +1239,6 @@ GetCurrentStats:
     sub	r0, #200
     str	r0, [r7, #8]
     bl	.L_F_080137F2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_99:
     ldr	r0, =CARD_METALMORPH
@@ -1283,7 +1269,6 @@ GetCurrentStats:
     b	.L_skip_230
 .L_skip_104:
     b	.L_skip_159
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_105:
     ldr	r0, =CARD_ORD_4806
@@ -1350,7 +1335,6 @@ GetCurrentStats:
     b	.L_skip_250
 .L_skip_117:
     bl	.L_F_08013B40
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_118:
     ldr	r0, =CARD_ORD_4890
@@ -1364,7 +1348,6 @@ GetCurrentStats:
     add	r1, #1
     mov	r8, r1
     bl	.L_F_08013B40
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_120:
     ldr	r0, =CARD_MASK_OF_BRUTALITY
@@ -1393,7 +1376,6 @@ GetCurrentStats:
     add	r2, #1
     mov	r8, r2
     bl	.L_F_08013B40
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_125:
     ldr	r0, =CARD_CYCLON_LASER
@@ -1451,7 +1433,6 @@ GetCurrentStats:
     add	r3, #1
     mov	r8, r3
     bl	.L_F_08013B40
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_136:
     ldr	r0, =CARD_ORD_5725
@@ -1489,7 +1470,6 @@ GetCurrentStats:
     bl	.L_F_08013ADC
 .L_skip_142:
     bl	.L_F_08013B40
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_143:
     movs	r0, #177
@@ -1518,7 +1498,6 @@ GetCurrentStats:
     bl	.L_F_08013920
 .L_skip_148:
     bl	.L_F_08013B40
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_149:
     ldr	r0, =CARD_ORD_5729
@@ -1581,7 +1560,6 @@ GetCurrentStats:
     add	r6, #1
     mov	r8, r6
     bl	.L_F_08013B40
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_160:
     movs	r0, #3
@@ -2280,7 +2258,6 @@ GetCurrentStats:
     ldr	r0, [r7, #4]
     ldr	r1, =0xFFFFFE0C
     b	.L_F_08013AF6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_255:
     movs	r0, #1
@@ -2342,7 +2319,6 @@ GetCurrentStats:
     ldr	r4, =0xFFFFFE0C
     add	r0, r0, r4
     b	.L_F_08013B3E
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_262:
     movs	r0, #3
@@ -2548,7 +2524,6 @@ GetCurrentStats:
     add	r5, #1
     mov	r8, r5
     b	.L_F_08013B40
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08013804:
     movs	r0, #1
@@ -2572,7 +2547,6 @@ GetCurrentStats:
     lsl	r3, r3, #1
     add	r0, r0, r3
     b	.L_F_08013B3E
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08013830:
     movs	r0, #3
@@ -2739,7 +2713,6 @@ GetCurrentStats:
     ldr	r1, =0xFFFFFC18
     add	r0, r0, r1
     b	.L_F_08013B3E
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08013958:
     movs	r0, #1
@@ -2811,7 +2784,6 @@ GetCurrentStats:
     bge	.L_skip_298
     ldr	r0, =0x0000117B
     b	.L_skip_296
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_295:
     ldr	r0, =CARD_NINJA_GRANDMASTER_SASUKE
@@ -2824,7 +2796,6 @@ GetCurrentStats:
     cmp	r1, r0
     beq	.L_skip_298
     b	.L_F_08013B40
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_297:
     ldr	r0, =CARD_WHITE_NINJA
@@ -2845,7 +2816,6 @@ GetCurrentStats:
     add	r4, #1
     mov	r8, r4
     b	.L_F_08013B40
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08013A1C:
     movs	r0, #1
@@ -2871,7 +2841,6 @@ GetCurrentStats:
     ldr	r0, [r7, #4]
     ldr	r1, =0x000005DC
     b	.L_F_08013AF6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08013A4C:
     movs	r0, #1
@@ -2896,7 +2865,6 @@ GetCurrentStats:
     ldr	r0, [r7, #4]
     ldr	r1, =0x000005DC
     b	.L_F_08013AF6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08013A80:
     movs	r0, #1
@@ -2986,7 +2954,6 @@ GetCurrentStats:
     ldr	r2, =0x00000BB8
     add	r0, r0, r2
     b	.L_F_08013B3E
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08013B24:
     movs	r0, #1
@@ -3009,7 +2976,6 @@ GetCurrentStats:
     mov	r6, r8
     str	r6, [sp, #52]
     b	.L_F_08013FE4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
     ldr	r1, =card_number_to_id
@@ -3049,7 +3015,6 @@ GetCurrentStats:
     b	.L_skip_339
 .L_skip_309:
     b	.L_skip_324
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_310:
     ldr	r0, =CARD_RUSH_RECKLESSLY
@@ -3061,7 +3026,6 @@ GetCurrentStats:
     cmp	r1, r0
     beq	.L_skip_329
     b	.L_skip_324
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_311:
     ldr	r0, =CARD_THE_RELIABLE_GUARDIAN
@@ -3095,7 +3059,6 @@ GetCurrentStats:
     b	.L_skip_345
 .L_skip_316:
     b	.L_skip_324
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_317:
     ldr	r0, =CARD_DEAL_OF_PHANTOM
@@ -3104,7 +3067,6 @@ GetCurrentStats:
     b	.L_skip_348
 .L_skip_318:
     b	.L_skip_324
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_319:
     ldr	r0, =CARD_ORD_5859
@@ -3120,7 +3082,6 @@ GetCurrentStats:
     b	.L_skip_354
 .L_skip_321:
     b	.L_skip_324
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_322:
     ldr	r0, =CARD_THE_BIG_MARCH_OF_ANIMALS
@@ -3136,7 +3097,6 @@ GetCurrentStats:
     add	r5, #1
     mov	r9, r5
     b	.L_F_08013FE4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_325:
     movs	r0, #1
@@ -3223,7 +3183,6 @@ GetCurrentStats:
     ldr	r0, [r7, #8]
     ldr	r1, =0xFFFFFE0C
     b	.L_skip_370
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_337:
     movs	r0, #3
@@ -3375,7 +3334,6 @@ GetCurrentStats:
     cmp	r6, r0
     blt	.L_loop_8
     b	.L_F_08013FE4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_352:
     movs	r0, #3
@@ -3390,7 +3348,6 @@ GetCurrentStats:
     ldr	r0, [r7, #4]
     ldr	r1, =0xFFFFFE0C
     b	.L_skip_369
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_354:
     movs	r0, #1
@@ -3724,7 +3681,6 @@ GetCurrentStats:
     b	.L_skip_443
 .L_skip_378:
     bl	.L_F_080152B0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_379:
     ldr	r0, =CARD_HARPIES_PET_DRAGON
@@ -3831,7 +3787,6 @@ GetCurrentStats:
     bl	.L_F_08014A4A
 .L_skip_400:
     bl	.L_F_080152B0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_401:
     ldr	r0, =CARD_MUDORA
@@ -3879,7 +3834,6 @@ GetCurrentStats:
     b	.L_skip_447
 .L_skip_409:
     bl	.L_F_080152B0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_410:
     ldr	r0, =CARD_AMAZONESS_PALADIN
@@ -3913,7 +3867,6 @@ GetCurrentStats:
     bl	.L_F_08014DA4
 .L_skip_416:
     bl	.L_F_080152B0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_417:
     ldr	r0, =CARD_THEBAN_NIGHTMARE
@@ -3987,7 +3940,6 @@ GetCurrentStats:
     bl	.L_F_08015140
 .L_skip_431:
     bl	.L_F_080152B0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_432:
     ldr	r0, =CARD_CYBERNETIC_CYCLOPEAN
@@ -4212,7 +4164,6 @@ GetCurrentStats:
     add	r0, r0, r1
     str	r0, [r7, #4]
     b	.L_skip_460
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_447:
     movs	r0, #1
@@ -4366,7 +4317,6 @@ GetCurrentStats:
     add	r0, r0, r1
     str	r0, [r7, #8]
     bl	.L_F_080152B0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_461:
     movs	r0, #1
@@ -4432,7 +4382,6 @@ GetCurrentStats:
     cmp	r1, r0
     beq	.L_skip_464
     b	.L_skip_465
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_463:
     ldr	r0, =CARD_ORD_5165
@@ -4778,7 +4727,6 @@ GetCurrentStats:
     sub	r1, r1, r0
     str	r1, [r7, #8]
     bl	.L_F_080152B0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08014950:
     movs	r2, #1
@@ -4928,7 +4876,6 @@ GetCurrentStats:
     lsl	r3, r3, #1
     add	r0, r0, r3
     bl	.L_F_080152AE
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08014A90:
     movs	r0, #1
@@ -4959,7 +4906,6 @@ GetCurrentStats:
     movs	r1, #150
     lsl	r1, r1, #1
     bl	.L_F_080152AC
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08014AD4:
     movs	r0, #1
@@ -5030,7 +4976,6 @@ GetCurrentStats:
     cmp	r5, r0
     blt	.L_loop_18
     b	.L_F_080152B0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08014B68:
     movs	r0, #3
@@ -5116,7 +5061,6 @@ GetCurrentStats:
 .L_skip_506:
     str	r4, [r7, #8]
     bl	.L_F_08015980
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08014C10:
     movs	r0, #1
@@ -5145,7 +5089,6 @@ GetCurrentStats:
     ldrb	r1, [r1, #0]
     mul	r1, r0
     b	.L_F_080152AA
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08014C4C:
     movs	r0, #1
@@ -5225,7 +5168,6 @@ GetCurrentStats:
     cmp	r5, #0
     bge	.L_loop_19
     b	.L_F_080152B0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08014CF4:
     movs	r0, #1
@@ -5310,7 +5252,6 @@ GetCurrentStats:
     add	r0, r0, r1
     lsl	r0, r0, #2
     b	.L_F_0801517A
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08014DA4:
     movs	r1, #1
@@ -5410,7 +5351,6 @@ GetCurrentStats:
     ldr	r4, =0x000005DC
     add	r0, r0, r4
     b	.L_F_080152AE
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08014E6C:
     movs	r0, #1
@@ -5626,7 +5566,6 @@ GetCurrentStats:
     add	r1, r1, r0
     str	r1, [r7, #8]
     b	.L_F_080152B0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08015018:
     movs	r0, #1
@@ -5708,7 +5647,6 @@ GetCurrentStats:
     add	r0, r0, r1
     lsl	r0, r0, #2
     b	.L_F_0801517A
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_080150BC:
     movs	r0, #1
@@ -5774,7 +5712,6 @@ GetCurrentStats:
     cmp	r5, r0
     blt	.L_loop_25
     b	.L_F_080152B0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08015140:
     movs	r0, #3
@@ -5846,7 +5783,6 @@ GetCurrentStats:
     ldr	r6, =0xFFFFFE0C
     add	r0, r0, r6
     b	.L_F_080152AE
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_080151C4:
     movs	r0, #1
@@ -5874,7 +5810,6 @@ GetCurrentStats:
     lsl	r5, r5, #2
     add	r0, r0, r5
     b	.L_F_080152AE
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08015200:
     movs	r0, #1
@@ -5937,7 +5872,6 @@ GetCurrentStats:
     cmp	r1, r0
     blt	.L_skip_548
     b	.L_skip_547
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_546:
     ldr	r0, =CARD_ELEMENTAL_HERO_BUBBLEMAN
@@ -6428,7 +6362,6 @@ GetCurrentStats:
     ldr	r0, [r7, #8]
     add	r0, r0, r1
     b	.L_skip_587
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_568:
     ldr	r0, =CARD_GAIA_POWER
@@ -6438,7 +6371,6 @@ GetCurrentStats:
     cmp	r2, r0
     beq	.L_skip_579
     b	.L_skip_588
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_569:
     ldr	r0, =CARD_MYSTIC_PLASMA_ZONE
@@ -6470,7 +6402,6 @@ GetCurrentStats:
     b	.L_skip_586
 .L_skip_574:
     b	.L_skip_588
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_575:
     ldr	r3, =Duelist
@@ -6501,7 +6432,6 @@ GetCurrentStats:
     lsl	r3, r3, #1
     add	r0, r0, r3
     b	.L_skip_587
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_577:
     add	r0, r7, #0
@@ -6521,7 +6451,6 @@ GetCurrentStats:
     ldr	r5, =0xFFFFFE70
     add	r0, r0, r5
     b	.L_skip_587
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_579:
     add	r0, r7, #0
@@ -6541,7 +6470,6 @@ GetCurrentStats:
     ldr	r1, =0xFFFFFE70
     add	r0, r0, r1
     b	.L_skip_587
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_581:
     add	r0, r7, #0

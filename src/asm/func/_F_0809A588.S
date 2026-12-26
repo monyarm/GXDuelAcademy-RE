@@ -56,7 +56,6 @@ F_0809A588:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case
@@ -164,7 +163,6 @@ F_0809A588:
     beq	.L_skip_15
     ldr	r7, =DuelFieldState
     b	.L_skip_16
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_14:
     ldr	r7, =DuelFieldState
@@ -177,7 +175,6 @@ F_0809A588:
     and	r1, r2
     movs	r2, #10
     b	.L_skip_17
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
     ldr	r0, =DuelFieldState
@@ -193,7 +190,6 @@ F_0809A588:
     movs	r0, #0
     strh	r0, [r7, #10]
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
     add	r3, r5, #0
@@ -258,7 +254,6 @@ F_0809A588:
     orr	r0, r1
     strh	r0, [r7, #0]
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_22:
     movs	r4, #163
@@ -337,7 +332,6 @@ F_0809A588:
     ldrh	r4, [r0, #0]
     and	r1, r4
     b	.L_skip_34
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_28:
     movs	r1, #128
@@ -390,14 +384,13 @@ F_0809A588:
     orr	r1, r2
     strh	r1, [r0, #0]
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
     ldrh	r0, [r7, #46]
     bl	ShowCardText
     cmp	r0, #0
     beq	.L_return
-    ldr	r0, =0xFFFFFE01
+    ldr	r0, =~DuelFieldState_unk_0_1_MASK
     ldrh	r1, [r7, #0]
     and	r0, r1
     strh	r0, [r7, #0]
@@ -409,7 +402,7 @@ F_0809A588:
     cmp	r0, #0
     beq	.L_return
 .L_skip_19:
-    ldr	r0, =0xFFFFFE01
+    ldr	r0, =~DuelFieldState_unk_0_1_MASK
     ldrh	r2, [r7, #0]
     and	r0, r2
     strh	r0, [r7, #0]
@@ -423,7 +416,7 @@ F_0809A588:
     cmp	r0, #0
     beq	.L_return
     ldr	r1, =DuelFieldState
-    ldr	r0, =0xFFFFFE01
+    ldr	r0, =~DuelFieldState_unk_0_1_MASK
     ldrh	r2, [r1, #0]
     and	r0, r2
     b	.L_skip_39
@@ -435,7 +428,7 @@ F_0809A588:
     beq	.L_return
 .L_skip_27:
     ldr	r1, =DuelFieldState
-    ldr	r0, =0xFFFFFE01
+    ldr	r0, =~DuelFieldState_unk_0_1_MASK
     ldrh	r4, [r1, #0]
     and	r0, r4
 .L_skip_39:

@@ -58,7 +58,6 @@ F_0808FA20:
     ldr	r1, =REG_BLDALPHA
     movs	r0, #0
     b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_8:
     ldr	r1, =REG_BLDALPHA
@@ -106,7 +105,6 @@ F_0808FA20:
     strh	r0, [r1, #6]
     ldr	r1, =DuelState
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
     mov	r0, r9
@@ -119,7 +117,6 @@ F_0808FA20:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable_3:
     .word .L_case_10
@@ -264,7 +261,6 @@ F_0808FA20:
     strh	r4, [r7, #6]
     strh	r4, [r7, #10]
     b	.L_skip_9
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_12:
     ldr	r6, =DuelFieldState
@@ -375,7 +371,6 @@ F_0808FA20:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable_4:
     .word .L_case_13
@@ -399,7 +394,6 @@ F_0808FA20:
     cmp	r0, #0
     beq	.L_skip_12
     b	.L_skip_13
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_14:
     ldr	r3, =DuelFieldState
@@ -423,7 +417,6 @@ F_0808FA20:
     strh	r0, [r3, #6]
     mov	r1, r8
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
     mov	r2, r9
@@ -436,7 +429,6 @@ F_0808FA20:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable_5:
     .word .L_case_15
@@ -783,7 +775,6 @@ F_0808FA20:
     add	r0, #1
     strb	r0, [r2, #14]
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_7:
     bl	ClearScreenFade

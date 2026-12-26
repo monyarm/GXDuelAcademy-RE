@@ -129,7 +129,6 @@ F_080D1D14:
     add	r3, r4, #0
     bl	DrawPackCard
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     mov	r0, r8
@@ -170,7 +169,6 @@ F_080D1D14:
     add	r3, r4, #0
     bl	AddScaledOamEntry
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     sub	r0, r7, r0
@@ -210,5 +208,4 @@ F_080D1D14:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

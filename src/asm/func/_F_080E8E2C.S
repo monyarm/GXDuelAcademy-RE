@@ -27,7 +27,6 @@ F_080E8E2C:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     ldrh	r0, [r4, #8]
@@ -62,7 +61,6 @@ F_080E8E2C:
     cmp	r0, #192
     bls	.L_skip_6
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
     movs	r0, #2
@@ -86,7 +84,6 @@ F_080E8E2C:
     add	r0, #1
     strh	r0, [r1, #10]
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
     movs	r0, #1
@@ -128,7 +125,6 @@ F_080E8E2C:
 .L_skip_6:
     movs	r0, #0
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     movs	r2, #128
@@ -170,7 +166,6 @@ F_080E8E2C:
     movs	r2, #1
     bl	ObjAnimeSetAnim
     b	.L_skip_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
     add	r2, r4, #0
@@ -198,5 +193,4 @@ F_080E8E2C:
     pop	{r4, r5}
     pop	{r1}
     bx	r1
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

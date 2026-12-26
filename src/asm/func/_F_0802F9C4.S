@@ -40,7 +40,7 @@ F_0802F9C4:
     b	.L_skip_2
 .L_skip:
     ldr	r0, =EffectContext
-    ldr	r3, =0x000007CC
+    ldr	r3, =EffectContext_unk_7CC_0
     add	r0, r0, r3
     ldrb	r1, [r0, #0]
     movs	r0, #254
@@ -127,7 +127,6 @@ F_0802F9C4:
     cmp	r1, r0
     beq	.L_skip_11
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
     ldr	r0, =CARD_ORD_5269
@@ -137,7 +136,6 @@ F_0802F9C4:
     cmp	r1, r0
     beq	.L_skip_12
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
     ldr	r0, [r6, #48]
@@ -362,7 +360,6 @@ F_0802F9C4:
 .L_skip_23:
     str	r2, [sp, #76]
     b	.L_skip_24
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_22:
     movs	r1, #1
@@ -494,7 +491,6 @@ F_0802F9C4:
     cmp	r1, r0
     beq	.L_skip_29
     b	.L_skip_32
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_31:
     movs	r0, #2
@@ -862,7 +858,6 @@ F_0802F9C4:
 .L_skip_2:
     movs	r0, #0
     b	.L_skip_56
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_55:
     ldr	r0, =Duelist
@@ -948,7 +943,6 @@ F_0802F9C4:
     bgt	.L_skip_60
     sub	r0, #2
     b	.L_skip_60
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_63:
     ldr	r0, =0x000010DE
@@ -982,7 +976,6 @@ F_0802F9C4:
     bgt	.L_skip_66
     sub	r0, #132
     b	.L_skip_60
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_66:
     ldr	r0, =CARD_GUST_FAN
@@ -990,7 +983,6 @@ F_0802F9C4:
     bgt	.L_skip_60
     sub	r0, #1
     b	.L_skip_60
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_65:
     ldr	r0, =CARD_LIGHTNING_BLADE
@@ -1012,7 +1004,6 @@ F_0802F9C4:
     bgt	.L_skip_68
     sub	r0, #9
     b	.L_skip_60
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_68:
     ldr	r0, =0x000014ED

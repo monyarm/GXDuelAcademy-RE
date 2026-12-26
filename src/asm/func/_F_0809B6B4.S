@@ -7,7 +7,7 @@ F_0809B6B4:
     movs	r7, #0
     movs	r6, #4
     ldr	r2, =LinkState
-    ldr	r3, =0x0000042C
+    ldr	r3, =LinkState_sio
     add	r1, r2, r3
     add	r0, r6, #0
     ldrb	r1, [r1, #0]
@@ -76,7 +76,6 @@ F_0809B6B4:
     bls	.L_skip_6
     add	r0, r5, #0
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     add	r0, r6, #0

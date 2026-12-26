@@ -241,7 +241,6 @@ F_080731B8:
     cmp	r2, r7
     blt	.L_loop_3
     b	.L_skip_13
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
     add	r6, #1

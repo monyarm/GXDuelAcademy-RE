@@ -100,14 +100,13 @@ F_080C0D10:
     strb	r0, [r7, #3]
     movs	r0, #0
     bl	OpenDeckEditor
-    ldr	r0, =0xFFFFF00F
+    ldr	r0, =~TrunkScreen_box_step_MASK
     ldrh	r3, [r7, #4]
     and	r0, r3
     movs	r1, #32
     orr	r0, r1
     strh	r0, [r7, #4]
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
     bl	RunDeckEditorSteps
@@ -249,7 +248,6 @@ F_080C0D10:
     orr	r5, r0
     strh	r5, [r7, #4]
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     bl	FadeInDuelCardList
@@ -257,7 +255,7 @@ F_080C0D10:
     beq	.L_skip_8
     movs	r0, #5
     bl	SetCardMotion
-    ldr	r0, =0xFFFFF00F
+    ldr	r0, =~TrunkScreen_box_step_MASK
     ldrh	r1, [r7, #4]
     and	r0, r1
     strh	r0, [r7, #4]

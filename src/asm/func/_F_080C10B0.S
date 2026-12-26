@@ -52,7 +52,6 @@ F_080C10B0:
 .L_loop:
     bl	PlaceDeckMenuCursor
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     add	r0, #1
@@ -142,7 +141,6 @@ F_080C10B0:
     movs	r0, #3
     strb	r0, [r2, #0]
     b	.L_loop
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     movs	r0, #2
@@ -206,7 +204,6 @@ F_080C10B0:
     cmp	r0, #0
     beq	.L_skip_10
     b	.L_skip_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
     cmp	r0, #2

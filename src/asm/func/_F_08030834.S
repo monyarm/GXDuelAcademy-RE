@@ -256,7 +256,6 @@ F_08030834:
     bgt	.L_skip_13
     sub	r0, #8
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
     ldr	r0, =CARD_SEBEKS_BLESSING
@@ -264,7 +263,6 @@ F_08030834:
     beq	.L_skip_11
     ldr	r0, =0x000017CA
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
     add	r0, r6, #0
@@ -317,7 +315,6 @@ F_08030834:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case
@@ -407,7 +404,6 @@ F_08030834:
     movs	r0, #254
     lsl	r0, r0, #4
     b	.L_skip_22
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_21:
     ldr	r0, =0x000017C9
@@ -417,7 +413,6 @@ F_08030834:
     b	.L_skip_19
 .L_skip_23:
     b	.L_case_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
     movs	r6, #0
@@ -670,7 +665,6 @@ F_08030834:
     bgt	.L_skip_32
     sub	r0, #116
     b	.L_skip_33
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_32:
     ldr	r0, =CARD_CATHEDRAL_OF_NOBLES
@@ -694,7 +688,6 @@ F_08030834:
     cmp	r1, r0
     beq	.L_skip_28
     b	.L_skip_36
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_37:
     ldr	r0, =CARD_RECYCLE
@@ -806,7 +799,6 @@ F_08030834:
 .L_skip_39:
     movs	r6, #1
     b	.L_skip_36
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_35:
     ldr	r0, [r7, #0]
@@ -887,7 +879,6 @@ F_08030834:
     cmp	r6, #0
     bne	.L_skip_19
     b	.L_case_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case:
     ldr	r3, =card_stats
@@ -919,7 +910,6 @@ F_08030834:
     cmp	r0, #20
     bls	.L_skip_19
     b	.L_case_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
     ldr	r3, =card_number_to_id
@@ -945,7 +935,6 @@ F_08030834:
     add	r0, r0, r3
     ldr	r1, =0x00001775
     b	.L_skip_44
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
     ldr	r3, =card_number_to_id

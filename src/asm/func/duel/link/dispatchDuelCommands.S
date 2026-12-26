@@ -684,7 +684,7 @@ DispatchDuelCommands:
     .ltorg
 .L_skip_97:
     ldr	r0, =DuelEngine
-    ldr	r3, =0x0000034F
+    ldr	r3, =DuelEngine_unk_34F_0
     add	r2, r0, r3
     movs	r1, #4
     ldrb	r4, [r2, #0]
@@ -795,7 +795,7 @@ DispatchDuelCommands:
     .ltorg
 .L_skip_108:
     ldr	r1, =DuelEngine
-    ldr	r6, =0x0000034F
+    ldr	r6, =DuelEngine_unk_34F_0
     add	r2, r1, r6
     movs	r0, #64
     ldrb	r3, [r2, #0]
@@ -874,7 +874,7 @@ DispatchDuelCommands:
     and	r0, r4
     strb	r0, [r1, #0]
     ldr	r1, =DuelEngine
-    ldr	r6, =0x0000034F
+    ldr	r6, =DuelEngine_unk_34F_0
     add	r2, r1, r6
     movs	r0, #127
     ldrb	r3, [r2, #0]
@@ -927,7 +927,7 @@ DispatchDuelCommands:
     .ltorg
 .L_skip_116:
     ldr	r1, =DuelEngine
-    ldr	r0, =0x0000034D
+    ldr	r0, =DuelEngine_unk_34D_0
     add	r2, r1, r0
     movs	r0, #16
     ldrb	r3, [r2, #0]
@@ -960,7 +960,7 @@ DispatchDuelCommands:
     .ltorg
 .L_skip_118:
     ldr	r1, =DuelEngine
-    ldr	r6, =0x0000034D
+    ldr	r6, =DuelEngine_unk_34D_0
     add	r2, r1, r6
     movs	r0, #64
     ldrb	r3, [r2, #0]
@@ -993,7 +993,7 @@ DispatchDuelCommands:
     .ltorg
 .L_skip_120:
     ldr	r1, =DuelEngine
-    ldr	r6, =0x0000034E
+    ldr	r6, =DuelEngine_send_fusion_deck
     add	r2, r1, r6
     movs	r0, #1
     ldrb	r3, [r2, #0]
@@ -1010,7 +1010,7 @@ DispatchDuelCommands:
     .ltorg
 .L_skip_121:
     ldr	r1, =DuelEngine
-    ldr	r0, =0x0000034E
+    ldr	r0, =DuelEngine_send_fusion_deck
     add	r2, r1, r0
     movs	r0, #2
     ldrb	r3, [r2, #0]
@@ -1112,7 +1112,7 @@ DispatchDuelCommands:
     .ltorg
 .L_skip_127:
     ldr	r1, =DuelEngine
-    ldr	r3, =0x00000352
+    ldr	r3, =DuelEngine_chain_shown
     add	r2, r1, r3
     movs	r0, #1
     ldrb	r4, [r2, #0]
@@ -1195,7 +1195,7 @@ DispatchDuelCommands:
     ldrb	r3, [r2, #0]
     orr	r0, r3
     strb	r0, [r2, #0]
-    ldr	r4, =0x000005DC
+    ldr	r4, =DuelEngine_action_step
     add	r2, r1, r4
     movs	r0, #0
     strb	r0, [r2, #0]
@@ -1538,13 +1538,13 @@ DispatchDuelCommands:
     .ltorg
 .L_F_08028A6C:
     ldr	r4, =DuelEngine
-    ldr	r0, =0x00000351
+    ldr	r0, =DuelEngine_unk_351_0
     add	r1, r4, r0
     movs	r0, #16
     ldrb	r2, [r1, #0]
     orr	r0, r2
     strb	r0, [r1, #0]
-    ldr	r3, =0x0000034F
+    ldr	r3, =DuelEngine_unk_34F_0
     add	r1, r4, r3
     movs	r0, #127
     ldrb	r6, [r1, #0]
@@ -1952,7 +1952,7 @@ DispatchDuelCommands:
     ldr	r0, =0x0000F031
     bl	QueueDuelCommandNoArgs
     ldr	r1, =DuelEngine
-    ldr	r3, =0x0000034E
+    ldr	r3, =DuelEngine_send_fusion_deck
     add	r2, r1, r3
     movs	r0, #4
     ldrb	r4, [r2, #0]
@@ -2064,7 +2064,7 @@ DispatchDuelCommands:
     ldr	r0, =0x0000F032
     bl	QueueDuelCommandNoArgs
     ldr	r1, =DuelEngine
-    ldr	r3, =0x0000034E
+    ldr	r3, =DuelEngine_send_fusion_deck
     add	r2, r1, r3
     movs	r0, #8
     ldrb	r4, [r2, #0]
@@ -2167,7 +2167,7 @@ DispatchDuelCommands:
     ldr	r0, =0x0000F033
     bl	QueueDuelCommandNoArgs
     ldr	r1, =DuelEngine
-    ldr	r6, =0x0000034E
+    ldr	r6, =DuelEngine_send_fusion_deck
     add	r2, r1, r6
     movs	r0, #16
     ldrb	r3, [r2, #0]
@@ -2268,7 +2268,7 @@ DispatchDuelCommands:
     ldr	r0, =0x0000F034
     bl	QueueDuelCommandNoArgs
     ldr	r1, =DuelEngine
-    ldr	r4, =0x0000034E
+    ldr	r4, =DuelEngine_send_fusion_deck
     add	r2, r1, r4
     movs	r0, #32
     ldrb	r6, [r2, #0]
@@ -2371,7 +2371,7 @@ DispatchDuelCommands:
     ldr	r0, =0x0000F035
     bl	QueueDuelCommandNoArgs
     ldr	r1, =DuelEngine
-    ldr	r6, =0x0000034E
+    ldr	r6, =DuelEngine_send_fusion_deck
     add	r2, r1, r6
     movs	r0, #64
     ldrb	r3, [r2, #0]
@@ -2482,7 +2482,7 @@ DispatchDuelCommands:
     ldr	r0, =0x0000F036
     bl	QueueDuelCommandNoArgs
     ldr	r1, =DuelEngine
-    ldr	r0, =0x0000034E
+    ldr	r0, =DuelEngine_send_fusion_deck
     add	r2, r1, r0
     movs	r0, #64
     ldrb	r3, [r2, #0]
@@ -2515,7 +2515,7 @@ DispatchDuelCommands:
     .ltorg
 .L_F_08029314:
     ldr	r1, =DuelEngine
-    ldr	r6, =0x0000034F
+    ldr	r6, =DuelEngine_unk_34F_0
     add	r2, r1, r6
     movs	r0, #1
     ldrb	r3, [r2, #0]
@@ -2532,7 +2532,7 @@ DispatchDuelCommands:
     .ltorg
 .L_F_0802933C:
     ldr	r1, =DuelEngine
-    ldr	r0, =0x0000034F
+    ldr	r0, =DuelEngine_unk_34F_0
     add	r2, r1, r0
     movs	r0, #1
     ldrb	r3, [r2, #0]

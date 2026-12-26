@@ -22,7 +22,6 @@ F_08076CD0:
     cmp	r7, r0
     beq	.L_skip_2
     b	.L_skip_3
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
     ldr	r0, =CARD_LIMITER_REMOVAL
@@ -34,7 +33,6 @@ F_08076CD0:
     cmp	r7, r0
     beq	.L_skip_5
     b	.L_skip_3
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     ldr	r0, =CARD_THE_BIG_MARCH_OF_ANIMALS
@@ -92,7 +90,6 @@ F_08076CD0:
     cmp	r0, #0
     bge	.L_skip_5
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_loop:
     movs	r0, #5
@@ -312,7 +309,6 @@ F_08076CD0:
     cmp	r2, #5
     beq	.L_skip_20
     b	.L_skip_21
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_19:
     add	r0, r1, #0
@@ -376,7 +372,6 @@ F_08076CD0:
     movs	r3, #0
     bl	ShowEffectActivationDialogue
     b	.L_skip_24
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_23:
     add	r1, r5, #0
@@ -411,7 +406,6 @@ F_08076CD0:
     bl	TriggerCardEffectEventAtLocation
     movs	r0, #1
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
     add	r4, #1

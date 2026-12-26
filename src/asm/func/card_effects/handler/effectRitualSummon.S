@@ -106,7 +106,6 @@ EffectRitualSummon:
     str	r0, [r3, #36]
     movs	r0, #126
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     movs	r5, #0
@@ -128,7 +127,6 @@ EffectRitualSummon:
     bl	AskQuestion
     movs	r0, #127
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_8:
     ldr	r4, =DuelState + 0x24
@@ -192,14 +190,12 @@ EffectRitualSummon:
     beq	.L_skip_7
     movs	r0, #120
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     ldr	r0, =str_offer_monsters_to_meet_level_stars_requi
     bl	AskQuestion
     movs	r0, #125
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
     movs	r0, #6
@@ -360,7 +356,6 @@ EffectRitualSummon:
     cmp	r5, r0
     blt	.L_loop_4
     b	.L_skip_12
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
     ldrb	r6, [r6, #0]

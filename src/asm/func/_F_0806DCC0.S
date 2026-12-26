@@ -116,7 +116,6 @@ F_0806DCC0:
 .L_skip_13:
     sub	r0, #1
     b	.L_skip_15
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
     ldr	r0, =0x00000FE9
@@ -133,7 +132,6 @@ F_0806DCC0:
 .L_skip_18:
     ldr	r0, =0x0000111C
     b	.L_skip_16
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
     ldr	r0, =0x000012A5
@@ -165,7 +163,6 @@ F_0806DCC0:
     b	.L_skip_14
 .L_skip_26:
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_24:
     ldr	r0, =0x0000154A
@@ -187,7 +184,6 @@ F_0806DCC0:
 .L_skip_28:
     sub	r0, #1
     b	.L_skip_15
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_27:
     ldr	r0, =CARD_EXODIA_NECROSS
@@ -198,7 +194,6 @@ F_0806DCC0:
     cmp	r4, r0
     blt	.L_skip_14
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     ldr	r0, =CARD_GEARFRIED_THE_SWORDMASTER
@@ -218,7 +213,6 @@ F_0806DCC0:
     bgt	.L_skip_31
     sub	r0, #88
     b	.L_skip_16
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_31:
     ldr	r0, =CARD_ORD_5925
@@ -226,7 +220,6 @@ F_0806DCC0:
     beq	.L_skip_2
     add	r0, #4
     b	.L_skip_16
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_30:
     ldr	r0, =CARD_ORD_6100
@@ -236,7 +229,6 @@ F_0806DCC0:
     bgt	.L_skip_32
     sub	r0, #76
     b	.L_skip_16
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_32:
     ldr	r0, =CARD_ORD_6107
@@ -244,7 +236,6 @@ F_0806DCC0:
     beq	.L_skip_2
     add	r0, #59
     b	.L_skip_16
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_29:
     ldr	r0, =CARD_ELEMENTAL_HERO_THUNDER_GIANT

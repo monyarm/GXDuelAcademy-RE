@@ -20,7 +20,6 @@ F_08081E50:
     bl	LoadDataInWordChuncks
     ldr	r0, =OBJ_VRAM + 0x2B80
     ldr	r1, =sprites_field_card_icon
-.L_loop:
     movs	r2, #4
     movs	r3, #4
     bl	LoadTiles2D
@@ -62,7 +61,6 @@ F_08081E50:
     movs	r1, #2
     bl	DrawText
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
     ldr	r0, =OBJ_VRAM + 0x3800
@@ -175,11 +173,10 @@ F_08081E50:
     bl	DrawText
     add	r0, r4, #0
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    .hword 0x1C28   @ addvs	r0, r5, #0
-    .hword 0x2104   @ movvs	r1, #4
+    add	r0, r5, #0
+    movs	r1, #4
     movs	r2, #6
     ldr	r3, =ui_you
     bl	DrawText
@@ -258,7 +255,6 @@ F_08081E50:
     ldr	r1, [r0, #0]
     ldr	r0, =card_names_jp
     b	.L_skip_12
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
     ldrh	r6, [r6, #0]
@@ -312,7 +308,7 @@ F_08081E50:
     movs	r2, #0
     strb	r2, [r0, #0]
     ldr	r1, =DuelState
-    ldr	r3, =0x0000042A
+    ldr	r3, =DuelState_settings_location
     add	r1, r1, r3
     ldr	r0, =0xFFFFE01F
     ldrh	r3, [r1, #0]
@@ -332,5 +328,4 @@ F_08081E50:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

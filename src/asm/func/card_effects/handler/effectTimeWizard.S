@@ -358,7 +358,6 @@ EffectTimeWizard:
     bne	.L_skip_15
     movs	r0, #50
     b	.L_skip_3
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
     ldr	r4, =str_select_5_s_7_to_offer
@@ -434,7 +433,6 @@ EffectTimeWizard:
     bl	AskQuestion
     movs	r0, #96
     b	.L_skip_3
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
     ldrb	r2, [r6, #0]
@@ -469,7 +467,6 @@ EffectTimeWizard:
     bl	FusionSummonDialogue
     movs	r0, #95
     b	.L_skip_3
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
     ldrb	r6, [r6, #0]
@@ -485,7 +482,6 @@ EffectTimeWizard:
 .L_skip_7:
     movs	r0, #10
     b	.L_skip_3
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case:
     ldr	r2, =str_there_is_no_card_you_can_special_summon

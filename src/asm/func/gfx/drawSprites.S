@@ -92,7 +92,6 @@ DrawSprites:
     movs	r7, #0
     ldr	r0, [r1, #0]
     b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_loop_5:
     mov	r3, r8

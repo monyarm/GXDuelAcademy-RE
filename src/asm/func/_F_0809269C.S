@@ -115,7 +115,6 @@ F_0809269C:
     blt	.L_loop
     ldr	r2, =DuelFieldState
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     movs	r6, #0
@@ -301,7 +300,6 @@ F_0809269C:
     cmp	r0, r1
     beq	.L_skip_23
     b	.L_skip_26
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_18:
     movs	r2, #1
@@ -417,5 +415,4 @@ F_0809269C:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

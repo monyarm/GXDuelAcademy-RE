@@ -25,7 +25,6 @@ MoveFieldCursorTo:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case
@@ -68,7 +67,6 @@ MoveFieldCursorTo:
     add	r0, #42
     strb	r5, [r0, #0]
     b	.L_skip_3
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     cmp	r5, #9
@@ -82,7 +80,6 @@ MoveFieldCursorTo:
     mov	r1, ip
     strb	r1, [r0, #0]
     b	.L_skip_3
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     cmp	r5, #10
@@ -265,5 +262,4 @@ MoveFieldCursorTo:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

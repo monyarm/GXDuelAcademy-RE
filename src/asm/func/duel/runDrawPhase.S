@@ -7,8 +7,8 @@ RunDrawPhase:
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #16
-    ldr	r6, .L_pool
-    ldr	r1, .L_pool_2
+    ldr	r6, =Duelist
+    ldr	r1, =0x0000562E
     add	r0, r6, r1
     ldrb	r0, [r0, #0]
     lsl	r2, r0, #30
@@ -36,11 +36,7 @@ RunDrawPhase:
     cmp	r1, #0
     beq	.L_skip_7
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
-.L_pool:
-    .word Duelist
-.L_pool_2:
-    .word 0x0000562E
+    .ltorg
 .L_skip_6:
     cmp	r1, #2
     bne	.L_skip_9
@@ -60,7 +56,7 @@ RunDrawPhase:
 .L_skip_13:
     b	.L_skip_8
 .L_skip_11:
-    ldr	r0, .L_pool_3
+    ldr	r0, =str_skip_the_draw_phase
     bl	AskQuestion
     ldr	r2, [r4, #0]
     lsl	r1, r2, #9
@@ -69,15 +65,12 @@ RunDrawPhase:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #15
-    ldr	r0, .L_pool_4
+    ldr	r0, =0xFF807FFF
     and	r0, r2
     b	.L_skip_15
-.L_pool_3:
-    .word str_skip_the_draw_phase
-.L_pool_4:
-    .word 0xFF807FFF
+    .ltorg
 .L_skip_7:
-    ldr	r0, [pc, #108]
+    ldr	r0, =SysState
     movs	r2, #130
     lsl	r2, r2, #2
     add	r0, r0, r2
@@ -89,11 +82,11 @@ RunDrawPhase:
     b	.L_skip_8
 .L_skip_16:
     bl	FindStrongestAttackTarget
-    ldr	r2, .L_pool_5
+    ldr	r2, =0x00002B08
     mov	r0, r8
     mul	r0, r2
     add	r4, r0, r6
-    ldr	r3, .L_pool_6
+    ldr	r3, =0x00002AA6
     add	r0, r4, r3
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #28
@@ -104,11 +97,11 @@ RunDrawPhase:
     mov	r6, r8
     cmp	r6, #0
     beq	.L_skip_18
-    ldr	r0, .L_pool_7
+    ldr	r0, =0x0000802D
 .L_skip_18:
     movs	r1, #0
     bl	QueueActionParam
-    ldr	r1, .L_pool_8
+    ldr	r1, =0x00002AEE
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #31
@@ -118,49 +111,29 @@ RunDrawPhase:
     mov	r2, r8
     cmp	r2, #0
     beq	.L_skip_20
-    ldr	r0, .L_pool_9
+    ldr	r0, =0x00008036
 .L_skip_20:
-    ldr	r1, .L_pool_10
+    ldr	r1, =0x00001504
     movs	r2, #0
     bl	QueueActionParams
 .L_skip_19:
-    ldr	r2, .L_pool_11
-    ldr	r3, .L_pool_12
+    ldr	r2, =Duelist
+    ldr	r3, =0x00005634
     add	r2, r2, r3
     ldr	r0, [r2, #0]
-    ldr	r1, .L_pool_13
+    ldr	r1, =0xFF807FFF
     and	r0, r1
     movs	r1, #200
     lsl	r1, r1, #14
     b	.L_skip_21
-    .hword 0x0000
-    lsl	r0, r0, #1
-    lsl	r0, r0, #12
-.L_pool_5:
-    .word 0x00002B08
-.L_pool_6:
-    .word 0x00002AA6
-.L_pool_7:
-    .word 0x0000802D
-.L_pool_8:
-    .word 0x00002AEE
-.L_pool_9:
-    .word 0x00008036
-.L_pool_10:
-    .word 0x00001504
-.L_pool_11:
-    .word Duelist
-.L_pool_12:
-    .word 0x00005634
-.L_pool_13:
-    .word 0xFF807FFF
+    .ltorg
 .L_loop:
     mov	r0, r8
     add	r1, r2, #0
     bl	QueueHighlightCard
     b	.L_skip_22
 .L_skip_17:
-    ldr	r1, .L_pool_14
+    ldr	r1, =0x00002AEE
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #31
@@ -177,11 +150,11 @@ RunDrawPhase:
     ldr	r1, [sp, #4]
     cmp	r1, r0
     bge	.L_skip_22
-    ldr	r3, .L_pool_15
+    ldr	r3, =card_number_to_id
     mov	sl, r3
     mov	r9, r6
     add	r7, r2, #0
-    ldr	r6, .L_pool_16
+    ldr	r6, =0x00001504
 .L_loop_2:
     mov	r0, r8
     movs	r1, #15
@@ -224,15 +197,15 @@ RunDrawPhase:
     mov	r3, r8
     cmp	r3, #0
     beq	.L_skip_25
-    ldr	r0, .L_pool_17
+    ldr	r0, =0x00008036
 .L_skip_25:
-    ldr	r1, .L_pool_16
+    ldr	r1, =0x00001504
     movs	r2, #0
     bl	QueueActionParams
     bl	CleanupCardActions
     movs	r5, #0
-    ldr	r4, .L_pool_18
-    ldr	r0, .L_pool_19
+    ldr	r4, =Duelist
+    ldr	r0, =0x00002B08
     mov	r3, r8
     mul	r3, r0
     add	r2, r3, r4
@@ -250,7 +223,7 @@ RunDrawPhase:
     add	r4, r2, #0
 .L_loop_3:
     add	r0, r5, r6
-    ldr	r2, .L_pool_20
+    ldr	r2, =0x00002824
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -270,12 +243,12 @@ RunDrawPhase:
 .L_skip_26:
     bl	ProcessCardActions
 .L_skip_23:
-    ldr	r4, .L_pool_18
-    ldr	r0, .L_pool_19
+    ldr	r4, =Duelist
+    ldr	r0, =0x00002B08
     mov	r1, r8
     mul	r1, r0
     add	r1, r1, r4
-    ldr	r3, .L_pool_14
+    ldr	r3, =0x00002AEE
     add	r1, r1, r3
     movs	r0, #3
     neg	r0, r0
@@ -286,10 +259,10 @@ RunDrawPhase:
     mov	r1, r8
     cmp	r1, #0
     beq	.L_skip_27
-    ldr	r0, .L_pool_21
+    ldr	r0, =0x00008015
 .L_skip_27:
     bl	QueueAction
-    ldr	r2, .L_pool_22
+    ldr	r2, =0x00005634
     add	r3, r4, r2
     ldr	r2, [r3, #0]
     lsl	r1, r2, #9
@@ -298,35 +271,15 @@ RunDrawPhase:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #15
-    ldr	r0, .L_pool_23
+    ldr	r0, =0xFF807FFF
     and	r0, r2
     orr	r0, r1
     str	r0, [r3, #0]
     movs	r0, #0
     b	.L_skip_28
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
-.L_pool_14:
-    .word 0x00002AEE
-.L_pool_15:
-    .word card_number_to_id
-.L_pool_16:
-    .word 0x00001504
-.L_pool_17:
-    .word 0x00008036
-.L_pool_18:
-    .word Duelist
-.L_pool_19:
-    .word 0x00002B08
-.L_pool_20:
-    .word 0x00002824
-.L_pool_21:
-    .word 0x00008015
-.L_pool_22:
-    .word 0x00005634
-.L_pool_23:
-    .word 0xFF807FFF
+    .ltorg
 .L_skip_5:
-    ldr	r0, [pc, #128]
+    ldr	r0, =0x00002B08
     mov	r3, r8
     mul	r3, r0
     add	r0, r3, #0
@@ -336,25 +289,25 @@ RunDrawPhase:
     lsr	r0, r0, #25
     cmp	r0, #0
     bne	.L_skip_29
-    ldr	r3, .L_pool_24
+    ldr	r3, =0x00002AA4
     add	r1, r1, r3
     movs	r0, #1
     ldrb	r2, [r1, #0]
     orr	r0, r2
     strb	r0, [r1, #0]
     bl	HandleWinCondition
-    ldr	r0, .L_pool_25
-    ldr	r3, .L_pool_26
+    ldr	r0, =ActionQueue
+    ldr	r3, =ActionQueue_count
     add	r0, r0, r3
     mov	r1, sp
     ldrb	r1, [r1, #4]
     strb	r1, [r0, #0]
-    ldr	r2, .L_pool_27
+    ldr	r2, =0x0000563C
     add	r0, r6, r2
     mov	r3, sp
     ldrb	r3, [r3, #4]
     strb	r3, [r0, #0]
-    ldr	r0, .L_pool_28
+    ldr	r0, =0x00005628
     add	r2, r6, r0
     movs	r0, #3
     neg	r0, r0
@@ -364,71 +317,46 @@ RunDrawPhase:
     neg	r1, r1
     and	r0, r1
     strb	r0, [r2, #0]
-    ldr	r1, .L_pool_29
-    ldr	r2, .L_pool_30
+    ldr	r1, =DuelEngine
+    ldr	r2, =DuelEngine_unk_34F_0
     add	r1, r1, r2
     movs	r0, #33
     neg	r0, r0
     ldrb	r3, [r1, #0]
     and	r0, r3
     strb	r0, [r1, #0]
-    ldr	r2, .L_pool_31
-    ldr	r0, .L_pool_32
+    ldr	r2, =DuelProgress
+    ldr	r0, =0xFFFFFE01
     ldrh	r1, [r2, #0]
     and	r0, r1
     movs	r1, #18
     orr	r0, r1
     strh	r0, [r2, #0]
     ldr	r0, [r4, #0]
-    ldr	r1, .L_pool_33
+    ldr	r1, =0xFF807FFF
     and	r0, r1
     str	r0, [r4, #0]
-    ldr	r2, .L_pool_34
+    ldr	r2, =0x00005636
     add	r1, r6, r2
-    ldr	r0, .L_pool_35
+    ldr	r0, =0xFFFF807F
     ldrh	r3, [r1, #0]
     and	r0, r3
     strh	r0, [r1, #0]
     movs	r0, #0
     b	.L_skip_28
-    cmp	r3, #8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
-.L_pool_24:
-    .word 0x00002AA4
-.L_pool_25:
-    .word ActionQueue
-.L_pool_26:
-    .word 0x0000090C
-.L_pool_27:
-    .word 0x0000563C
-.L_pool_28:
-    .word 0x00005628
-.L_pool_29:
-    .word DuelEngine
-.L_pool_30:
-    .word 0x0000034F
-.L_pool_31:
-    .word DuelProgress
-.L_pool_32:
-    .word 0xFFFFFE01
-.L_pool_33:
-    .word 0xFF807FFF
-.L_pool_34:
-    .word 0x00005636
-.L_pool_35:
-    .word 0xFFFF807F
+    .ltorg
 .L_skip_29:
     mov	r0, r8
     cmp	r0, #0
     beq	.L_skip_30
-    ldr	r1, .L_pool_36
+    ldr	r1, =0x0000562C
     add	r0, r6, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #1
     bgt	.L_skip_30
     cmp	r0, #0
     blt	.L_skip_30
-    ldr	r0, .L_pool_37
+    ldr	r0, =SysState
     movs	r2, #130
     lsl	r2, r2, #2
     add	r0, r0, r2
@@ -438,7 +366,7 @@ RunDrawPhase:
     cmp	r0, #23
     bne	.L_skip_31
     add	r4, r0, #0
-    ldr	r0, .L_pool_38
+    ldr	r0, =CARD_INJECTION_FAIRY_LILY
     bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
@@ -449,12 +377,7 @@ RunDrawPhase:
     movs	r3, #0
     bl	ShowEffectActivationDialogue
     b	.L_skip_30
-.L_pool_36:
-    .word 0x0000562C
-.L_pool_37:
-    .word SysState
-.L_pool_38:
-    .word 0x000013A7
+    .ltorg
 .L_skip_31:
     lsr	r0, r4, #26
     movs	r1, #1
@@ -475,7 +398,7 @@ RunDrawPhase:
     str	r0, [sp, #4]
     movs	r1, #5
     mov	sl, r1
-    ldr	r2, .L_pool_39
+    ldr	r2, =Duelist
     mov	r9, r2
 .L_loop_4:
     movs	r0, #11
@@ -483,7 +406,7 @@ RunDrawPhase:
     mul	r3, r0
     add	r0, r3, #0
     add	r0, sl
-    ldr	r1, .L_pool_40
+    ldr	r1, =TargetSelect - Duelist
     add	r1, r9
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -501,7 +424,7 @@ RunDrawPhase:
     lsl	r0, r0, #4
     movs	r6, #128
     lsr	r1, r4, #7
-    ldr	r7, .L_pool_41
+    ldr	r7, =0x00002B08
     mul	r1, r7
     add	r0, r0, r1
     mov	r1, r9
@@ -520,12 +443,12 @@ RunDrawPhase:
     ldr	r2, [sp, #12]
     cmp	r0, #0
     bne	.L_skip_32
-    ldr	r0, .L_pool_42
+    ldr	r0, =card_number_to_id
     ldrh	r5, [r5, #36]
     lsl	r1, r5, #17
     lsr	r1, r1, #16
     add	r1, r1, r0
-    ldr	r0, .L_pool_43
+    ldr	r0, =CARD_HEART_OF_THE_UNDERDOG
     ldrh	r1, [r1, #0]
     cmp	r1, r0
     bne	.L_skip_32
@@ -540,11 +463,11 @@ RunDrawPhase:
     beq	.L_skip_32
     movs	r0, #1
     str	r0, [sp, #4]
-    ldr	r3, .L_pool_44
+    ldr	r3, =0x000028A4
     add	r0, r1, r3
     ldrb	r0, [r0, #0]
     str	r0, [sp, #8]
-    ldr	r3, .L_pool_45
+    ldr	r3, =card_stats
     and	r0, r2
     lsl	r1, r0, #2
     add	r1, r1, r0
@@ -591,20 +514,7 @@ RunDrawPhase:
     movs	r6, #1
     str	r6, [sp, #0]
     b	.L_skip_32
-.L_pool_39:
-    .word Duelist
-.L_pool_40:
-    .word 0x00005610
-.L_pool_41:
-    .word 0x00002B08
-.L_pool_42:
-    .word card_number_to_id
-.L_pool_43:
-    .word 0x000016CD
-.L_pool_44:
-    .word 0x000028A4
-.L_pool_45:
-    .word card_stats
+    .ltorg
 .L_skip_33:
     mov	r0, r8
     add	r1, r4, #0
@@ -620,8 +530,8 @@ RunDrawPhase:
     ldr	r2, [sp, #0]
     cmp	r2, #0
     bne	.L_skip_35
-    ldr	r2, .L_pool_46
-    ldr	r3, .L_pool_47
+    ldr	r2, =Duelist
+    ldr	r3, =0x0000562E
     add	r1, r2, r3
     movs	r0, #2
     ldrb	r1, [r1, #0]
@@ -631,25 +541,18 @@ RunDrawPhase:
     ldr	r6, [sp, #4]
     cmp	r6, #0
     beq	.L_skip_36
-    ldr	r0, .L_pool_48
+    ldr	r0, =0x00005634
     add	r2, r2, r0
     ldr	r0, [r2, #0]
-    ldr	r1, .L_pool_49
+    ldr	r1, =0xFF807FFF
     and	r0, r1
     movs	r1, #160
     lsl	r1, r1, #11
     b	.L_skip_21
-.L_pool_46:
-    .word Duelist
-.L_pool_47:
-    .word 0x0000562E
-.L_pool_48:
-    .word 0x00005634
-.L_pool_49:
-    .word 0xFF807FFF
+    .ltorg
 .L_skip_36:
-    ldr	r0, [pc, #60]
-    ldr	r1, .L_pool_51
+    ldr	r0, =Duelist
+    ldr	r1, =0x0000562E
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -664,8 +567,8 @@ RunDrawPhase:
     movs	r1, #1
     bl	TriggerCardEffectEvent
 .L_skip_35:
-    ldr	r2, .L_pool_50
-    ldr	r0, .L_pool_52
+    ldr	r2, =Duelist
+    ldr	r0, =0x00005634
     add	r2, r2, r0
     ldr	r3, [r2, #0]
     lsl	r1, r3, #9
@@ -674,38 +577,33 @@ RunDrawPhase:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #15
-    ldr	r0, .L_pool_53
+    ldr	r0, =0xFF807FFF
     and	r0, r3
 .L_skip_21:
     orr	r0, r1
     str	r0, [r2, #0]
     movs	r0, #0
     b	.L_skip_28
-.L_pool_50:
-    .word Duelist
-.L_pool_51:
-    .word 0x0000562E
-.L_pool_52:
-    .word 0x00005634
-.L_pool_53:
-    .word 0xFF807FFF
+    .ltorg
 .L_skip_10:
     lsr	r0, r0, #24
     add	r0, #1
     movs	r1, #255
     and	r0, r1
     lsl	r0, r0, #15
-    ldr	r1, .L_pool_54
+    ldr	r1, =0xFF807FFF
     and	r1, r3
     orr	r1, r0
     str	r1, [r4, #0]
     movs	r0, #0
     b	.L_skip_28
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
-.L_pool_54:
-    .word 0xFF807FFF
+    .ltorg
 .L_skip_2:
-    ldr	r0, [pc, #24]
+.ifdef REGION_JP
+    ldr	r0, =str_select_5_s_7_monster_to_offer + 0x32
+.else
+    ldr	r0, =str_select_5_s_7_monster_to_offer + 0x20
+.endif
     bl	AskQuestion
     ldr	r2, [r4, #0]
     lsl	r1, r2, #9
@@ -714,17 +612,10 @@ RunDrawPhase:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #15
-    ldr	r0, .L_pool_55
+    ldr	r0, =0xFF807FFF
     and	r0, r2
     b	.L_skip_15
-    .hword 0x0000
-.ifdef REGION_JP
-    .word str_select_5_s_7_monster_to_offer + 0x32
-.else
-    .word str_select_5_s_7_monster_to_offer + 0x20
-.endif
-.L_pool_55:
-    .word 0xFF807FFF
+    .ltorg
 .L_skip_14:
     lsr	r0, r2, #31
     ldr	r1, [sp, #8]
@@ -737,7 +628,7 @@ RunDrawPhase:
     movs	r1, #1
     bl	TriggerCardEffectEvent
     ldr	r0, [r4, #0]
-    ldr	r1, .L_pool_56
+    ldr	r1, =0xFF807FFF
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #9
@@ -746,8 +637,7 @@ RunDrawPhase:
     str	r0, [r4, #0]
     movs	r0, #0
     b	.L_skip_28
-.L_pool_56:
-    .word 0xFF807FFF
+    .ltorg
 .L_skip_8:
     movs	r0, #1
 .L_skip_28:

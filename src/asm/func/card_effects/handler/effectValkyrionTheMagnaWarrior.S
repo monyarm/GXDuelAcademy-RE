@@ -116,7 +116,6 @@ EffectValkyrionTheMagnaWarrior:
     bls	.L_skip_6
     movs	r0, #126
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     add	r7, #1

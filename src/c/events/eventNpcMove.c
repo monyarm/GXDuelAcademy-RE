@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/event.h"
 #include "structs/LayerManager.h"
 #include "structs/RoomState.h"
 
@@ -7,9 +8,9 @@ u16 SlideRoomNpc(s32 index);
 
 /* moves a character of the room to another place; the script goes on at once or when they are there */
 s32 EventNpcMove(const u16 *args) {
-    s32 wait = args[0] >> 15;
-    s32 place = HIGH_BYTE(args[0]) & 0x7F;
-    u32 character = args[0] & 0xFF;
+    s32 wait = NPC_WAIT(args[0]);
+    s32 place = NPC_NEW_PLACE(args[0]);
+    u32 character = NPC_CHARACTER(args[0]);
     u16 frames = args[1];
     u16 done = 0;
     u32 i;

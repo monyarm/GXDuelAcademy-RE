@@ -98,7 +98,6 @@ EffectWidespreadRuin:
     mov	r1, r9
     bl	DestroyCard
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
     ldr	r1, =str_there_are_several_face_up_attack_positio
@@ -119,7 +118,6 @@ EffectWidespreadRuin:
 .L_loop_2:
     movs	r0, #120
     b	.L_skip_10
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     mov	r2, r8
@@ -211,7 +209,6 @@ EffectWidespreadRuin:
     add	r1, r4, #0
     bl	DestroyCard
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
     movs	r0, #3

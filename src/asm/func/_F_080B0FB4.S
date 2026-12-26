@@ -40,7 +40,6 @@ F_080B0FB4:
     ldr	r4, =0x00008040
     movs	r7, #1
     b	.L_skip_3
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     cmp	r0, #3
@@ -48,7 +47,6 @@ F_080B0FB4:
     ldr	r4, =0x00008080
     movs	r7, #2
     b	.L_skip_3
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     cmp	r1, #7

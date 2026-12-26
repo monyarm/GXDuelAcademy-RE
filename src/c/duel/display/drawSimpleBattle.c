@@ -16,7 +16,7 @@ void DrawSimpleBattle(u16 step, u16 shown) {
     for (player = 0; player < 2; player++) {
         s32 x = player * 78 + 61;
         s32 y = 36;
-        s32 card = shown >> player * 8 & 1;
+        s32 card = HAS_BIT(shown, player * 8);
 
         switch (step) {
             case 0:

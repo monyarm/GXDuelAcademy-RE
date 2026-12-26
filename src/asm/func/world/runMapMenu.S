@@ -143,7 +143,6 @@ RunMapMenu:
     add	r0, #1
     strh	r0, [r7, #36]
     b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     cmp	r5, #6
@@ -189,7 +188,6 @@ RunMapMenu:
     ldrb	r7, [r1, #0]
     and	r0, r7
     bl	.L_F_080EE22E
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
     ldr	r6, =MapMenu
@@ -199,7 +197,6 @@ RunMapMenu:
     mov	r8, r0
     movs	r4, #0
     b	.L_skip_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_loop_3:
     ldrh	r2, [r6, #16]
@@ -226,7 +223,6 @@ RunMapMenu:
     lsr	r1, r1, #2
     add	r0, r4, #0
     b	.L_skip_10
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     add	r0, r4, #0
@@ -265,7 +261,6 @@ RunMapMenu:
     ldrb	r2, [r1, #0]
     and	r0, r2
     b	.L_F_080EE22E
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
     ldr	r4, =MapScreen
@@ -309,7 +304,6 @@ RunMapMenu:
     add	r0, #1
     str	r0, [r1, #12]
     b	.L_F_080EE230
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
     ldr	r2, =MapMenu
@@ -381,7 +375,6 @@ RunMapMenu:
     and	r0, r3
     orr	r0, r2
     b	.L_F_080EE22E
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
     movs	r5, #1
@@ -402,7 +395,6 @@ RunMapMenu:
     and	r0, r7
     strb	r0, [r4, #0]
     b	.L_skip_18
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
     movs	r5, #0
@@ -572,7 +564,6 @@ RunMapMenu:
     movs	r0, #2
     bl	PlaySfx
     b	.L_skip_29
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_25:
     movs	r0, #128
@@ -668,7 +659,6 @@ RunMapMenu:
     and	r0, r1
     strb	r0, [r4, #0]
     b	.L_F_080EE230
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_8:
     ldr	r4, =MapScreen
@@ -782,7 +772,6 @@ RunMapMenu:
     and	r0, r7
     strb	r0, [r4, #0]
     b	.L_skip_38
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_37:
     movs	r5, #0
@@ -821,7 +810,6 @@ RunMapMenu:
     beq	.L_skip_40
     bl	SlideInLocationPicture
     b	.L_skip_54
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_40:
     ldr	r0, =MapMenu
@@ -876,7 +864,6 @@ RunMapMenu:
     orr	r0, r1
     strb	r0, [r2, #0]
     b	.L_F_080EE230
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_loop_8:
     ldr	r0, =0x0000FFFE
@@ -954,7 +941,6 @@ RunMapMenu:
     ldr	r6, =MapScreen
     strh	r1, [r6, #34]
     b	.L_skip_48
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_47:
     mov	r7, ip
@@ -975,7 +961,6 @@ RunMapMenu:
     ldr	r0, =0x0000FFFF
     strh	r0, [r1, #0]
     b	.L_skip_51
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_49:
     ldr	r3, =island_areas
@@ -1142,5 +1127,4 @@ RunMapMenu:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

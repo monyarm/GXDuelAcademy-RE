@@ -134,7 +134,6 @@ F_080E8FD4:
     bne	.L_skip_12
     movs	r1, #3
     b	.L_skip_12
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
     ldr	r0, =rom_game_code + 0x2
@@ -151,7 +150,6 @@ F_080E8FD4:
     movs	r0, #0
     bl	PlaySfx
     b	.L_skip_3
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
     ldr	r1, =SysState
@@ -212,7 +210,6 @@ F_080E8FD4:
     bne	.L_skip_16
     movs	r1, #3
     b	.L_skip_16
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
     ldr	r0, =rom_game_code + 0x2

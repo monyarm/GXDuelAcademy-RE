@@ -11,9 +11,6 @@ void DrawQuestionTitleBar(s32 x);
 void DrawChoiceFromLeft(s32 x, s32 y, u32 tile);
 void DrawChoiceFromRight(s32 x, s32 y, u32 tile);
 
-/* DuelSettings.chooses_order in the sign bit, as this function tests it */
-#define CHOOSES_ORDER ((s32)(*(u32 *)&DuelSettings << 13))
-
 /* draws the choice between going first and second */
 void DrawTurnOrderChoice(void) {
     s32 out = 0, choices_out = 0;
@@ -25,7 +22,9 @@ void DrawTurnOrderChoice(void) {
         choices_out = DuelSettings.timer * (SAVE_ANIMATION_SPEED + 1) * 4;
     }
     if (DuelSettings.step == 4) {
-        if (CHOOSES_ORDER >= 0) color = 6;
+        u32 chooses_order = DuelSettings.chooses_order;
+
+        if (!chooses_order) color = 6;
     }
     if (DuelSettings.step == 1) chosen = HAS_BIT(DuelSettings.timer, 2) ? 4 : 0;
     else chosen = color;

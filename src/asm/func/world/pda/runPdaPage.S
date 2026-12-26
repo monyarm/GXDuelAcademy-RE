@@ -117,7 +117,7 @@ RunPdaPage:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #2
-    ldr	r0, =0xFFFFFC03
+    ldr	r0, =~PdaScreen_entry_MASK
     and	r0, r5
     orr	r0, r1
     strh	r0, [r6, #0]
@@ -148,7 +148,7 @@ RunPdaPage:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #2
-    ldr	r0, =0xFFFFFC03
+    ldr	r0, =~PdaScreen_entry_MASK
     and	r0, r5
     orr	r0, r1
     strh	r0, [r6, #0]
@@ -215,11 +215,10 @@ RunPdaPage:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #2
-    ldr	r0, =0xFFFFFC03
+    ldr	r0, =~PdaScreen_entry_MASK
     and	r0, r2
     orr	r0, r1
     b	.L_skip_15
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
     lsr	r4, r5, #24
@@ -309,7 +308,7 @@ RunPdaPage:
     movs	r0, #255
     and	r4, r0
     lsl	r4, r4, #2
-    ldr	r0, =0xFFFFFC03
+    ldr	r0, =~PdaScreen_entry_MASK
     and	r0, r7
     orr	r0, r4
 .L_skip_20:
@@ -328,7 +327,7 @@ RunPdaPage:
     mov	r0, r9
     cmp	r0, #6
     bne	.L_skip_23
-    ldr	r0, =0xFFFFFC03
+    ldr	r0, =~PdaScreen_entry_MASK
     and	r0, r1
     movs	r1, #20
     orr	r0, r1
@@ -337,7 +336,7 @@ RunPdaPage:
     mov	r1, r9
     cmp	r1, #5
     bne	.L_skip_24
-    ldr	r0, =0xFFFFFC03
+    ldr	r0, =~PdaScreen_entry_MASK
     ldrh	r3, [r2, #0]
     and	r0, r3
     movs	r1, #24
@@ -365,7 +364,6 @@ RunPdaPage:
     beq	.L_skip_25
     ldr	r2, =PdaScreen
     movs	r0, #97
-.L_loop:
     neg	r0, r0
     ldrb	r3, [r2, #1]
     and	r0, r3
@@ -426,10 +424,9 @@ RunPdaPage:
     bl	PlaySfx
     movs	r0, #1
     b	.L_skip_27
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_26:
-    ldr	r0, .L_pool_1
+    ldr	r0, =PdaTextBox
     ldr	r1, =PdaTextCanvas
     str	r4, [sp, #0]
     movs	r2, #128
@@ -456,6 +453,4 @@ RunPdaPage:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
-.L_pool_1:
-    .word 0x0202B0F0
     .ltorg

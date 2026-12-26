@@ -35,7 +35,7 @@ RunStandbyPhase:
     ldrb	r5, [r3, #0]
     and	r0, r5
     strb	r0, [r3, #0]
-    ldr	r3, =0x000007CC
+    ldr	r3, =EffectContext_unk_7CC_0
     add	r0, r2, r3
     ldrb	r5, [r0, #0]
     and	r1, r5
@@ -151,7 +151,6 @@ RunStandbyPhase:
     movs	r1, #200
     lsl	r1, r1, #15
     b	.L_skip_17
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
     movs	r0, #22
@@ -252,7 +251,6 @@ RunStandbyPhase:
     cmp	r1, r0
     beq	.L_skip_23
     b	.L_skip_24
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_22:
     ldr	r0, =CARD_ORD_5402
@@ -401,7 +399,6 @@ RunStandbyPhase:
     orr	r0, r1
     str	r0, [r3, #0]
     b	.L_F_08065342
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_30:
     ldr	r0, =Duelist
@@ -413,7 +410,6 @@ RunStandbyPhase:
     movs	r1, #220
     lsl	r1, r1, #14
     b	.L_skip_55
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_31:
     ldr	r1, =EffectContext
@@ -801,7 +797,6 @@ RunStandbyPhase:
     movs	r1, #160
     lsl	r1, r1, #11
     b	.L_skip_55
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_46:
     lsr	r0, r0, #24
@@ -912,7 +907,6 @@ RunStandbyPhase:
     movs	r1, #128
     lsl	r1, r1, #9
     b	.L_skip_55
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_51:
     ldr	r0, =0x00005637
@@ -1022,5 +1016,4 @@ RunStandbyPhase:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

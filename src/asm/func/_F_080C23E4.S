@@ -119,7 +119,6 @@ F_080C23E4:
     strh	r4, [r0, #0]
     ldr	r1, =PdaScreen
     b	.L_skip_9
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
     movs	r2, #128
@@ -132,7 +131,6 @@ F_080C23E4:
     movs	r1, #0
     bl	LoadLocationBackground
     b	.L_skip_10
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     ldr	r4, =VRAM + 0x1000

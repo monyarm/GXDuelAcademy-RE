@@ -16,5 +16,5 @@ void DrawOpenedPackCard(u16 x, u16 y, u16 index) {
     }
     AddOamEntry8bpp(POSITION(x + 4, y + 12), OBJ_32x32, tile >> 17 | 0x800);
     palette = index * 3 + 1;
-    AddOamEntry(POSITION(x, y), OBJ_64x64, palette << 12 >> 0 | 0x802);
+    AddOamEntry(POSITION(x, y), OBJ_64x64, OBJ_TILE(2, 2, palette));
 }

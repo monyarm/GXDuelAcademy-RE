@@ -91,7 +91,6 @@ JustReturns_080DF228:
     cmp	r5, #7
     ble	.L_loop
     b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
     movs	r5, #0

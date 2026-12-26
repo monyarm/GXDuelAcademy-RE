@@ -69,7 +69,6 @@ FindSaveDay:
     cmp	r5, #0
     bne	.L_skip_7
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_loop_2:
     add	r0, r3, #0
@@ -122,7 +121,6 @@ FindSaveDay:
     add	r1, r0, r1
     ldr	r5, =0x00004F04
     b	.L_skip_10
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_loop_4:
     cmp	r3, #0

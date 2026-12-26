@@ -15,13 +15,13 @@ F_08015E78:
     b	.L_skip
     .ltorg
 .L_loop_2:
-    ldr	r3, =0x00000964
+    ldr	r3, =ActionQueue_moved_cards
     add	r0, r1, r3
     add	r0, sl
     ldrb	r7, [r0, #0]
     mov	r4, sl
     lsl	r0, r4, #1
-    ldr	r2, =0x00000B64
+    ldr	r2, =ActionQueue_move_flags
     add	r1, r1, r2
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
@@ -107,7 +107,6 @@ F_08015E78:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case
@@ -169,7 +168,6 @@ F_08015E78:
     cmp	r1, r0
     beq	.L_skip_16
     b	.L_case_3
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
     ldr	r0, =CARD_NINJITSU_ART_OF_DECOY
@@ -184,7 +182,6 @@ F_08015E78:
     movs	r0, #1
     mov	sl, r0
     b	.L_case_3
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
     add	r0, r6, #0
@@ -347,7 +344,6 @@ F_08015E78:
     cmp	r1, r0
     beq	.L_skip_26
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_30:
     ldr	r0, =CARD_RE_FUSION
@@ -388,7 +384,6 @@ F_08015E78:
     add	r2, r7, #0
     add	r0, r4, #0
     b	.L_skip_31
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_26:
     movs	r0, #63
@@ -431,7 +426,6 @@ F_08015E78:
     movs	r1, #65
     bl	SendCardToGraveyard
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_24:
     movs	r0, #63
@@ -468,10 +462,9 @@ F_08015E78:
     ldr	r0, =ActionQueue_move_count
     add	r0, r9
     b	.L_skip_33
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_loop_14:
-    ldr	r7, =0x00000964
+    ldr	r7, =ActionQueue_moved_cards
     add	r0, r1, r7
     add	r0, sl
     ldrb	r0, [r0, #0]
@@ -520,7 +513,6 @@ F_08015E78:
     cmp	r1, #0
     beq	.L_skip_35
     b	.L_skip_34
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_36:
     cmp	r1, #10
@@ -528,7 +520,7 @@ F_08015E78:
     cmp	r1, #17
     bne	.L_skip_34
 .L_skip_35:
-    ldr	r0, =0x00000964
+    ldr	r0, =ActionQueue_moved_cards
     add	r0, r9
     add	r0, sl
     ldrb	r2, [r0, #0]
@@ -553,7 +545,7 @@ F_08015E78:
     bge	.L_skip_34
     mov	r4, sl
     lsl	r1, r4, #1
-    ldr	r0, =0x00000B64
+    ldr	r0, =ActionQueue_move_flags
     add	r0, r9
     add	r2, r1, r0
     ldrh	r1, [r2, #0]
@@ -655,7 +647,6 @@ F_08015E78:
     b	.L_skip_51
 .L_skip_50:
     b	.L_skip_39
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_44:
     mov	r0, r8
@@ -1012,7 +1003,6 @@ F_08015E78:
     cmp	r6, #4
     ble	.L_loop_7
     b	.L_skip_39
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_49:
     movs	r7, #1
@@ -1467,7 +1457,7 @@ F_08015E78:
     bge	.L_skip_76
     ldr	r6, =0x0000FFFE
     add	r5, r1, #0
-    ldr	r2, =0x00000B64
+    ldr	r2, =ActionQueue_move_flags
     add	r2, r9
     movs	r4, #1
     movs	r3, #2
@@ -1496,5 +1486,4 @@ F_08015E78:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

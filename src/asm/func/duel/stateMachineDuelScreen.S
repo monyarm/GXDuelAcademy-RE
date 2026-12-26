@@ -73,7 +73,6 @@ StateMachineDuelScreen:
     ldr	r0, =0x00005634
     add	r2, r2, r0
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
     movs	r0, #1
@@ -89,14 +88,12 @@ StateMachineDuelScreen:
     ldr	r1, =0x00005634
     add	r2, r2, r1
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
     ldr	r0, =0x80200082
     movs	r1, #0
     bl	TriggerCardEffectEventAtLocation
     b	.L_skip_3
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
     movs	r0, #131
@@ -110,7 +107,6 @@ StateMachineDuelScreen:
     ldr	r4, =0x00005634
     add	r2, r2, r4
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_7:
     ldr	r2, =0x00FFFFFF
@@ -134,7 +130,6 @@ StateMachineDuelScreen:
     ldr	r1, =0x00005634
     add	r2, r2, r1
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_9:
     movs	r0, #2
@@ -163,7 +158,7 @@ StateMachineDuelScreen:
     b	.L_return
     .ltorg
 .L_case_10:
-    .hword 0x4C08
+    ldr	r4, =0x0000562E
     add	r1, r5, r4
     movs	r0, #3
     neg	r0, r0
@@ -180,8 +175,6 @@ StateMachineDuelScreen:
     add	r4, #6
     add	r3, r5, r4
     b	.L_skip_7
-    ldrsb	r6, [r5, r0]
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_11:
     movs	r0, #21
@@ -249,10 +242,9 @@ StateMachineDuelScreen:
     orr	r0, r1
     str	r0, [r4, #0]
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_12:
-    .hword 0x4804
+    ldr	r0, =0x00005669
     add	r4, r5, r0
     movs	r0, #1
     ldrb	r1, [r4, #0]
@@ -261,8 +253,7 @@ StateMachineDuelScreen:
     beq	.L_skip_8
     bl	RunCardCommand
     b	.L_skip_5
-    ldrsb	r1, [r5, r1]
-    .hword 0x0000
+    .ltorg
 .L_skip_8:
     movs	r0, #3
     movs	r1, #0
@@ -284,7 +275,6 @@ StateMachineDuelScreen:
     movs	r0, #3
     bl	PlaySfx
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
     movs	r0, #1
@@ -342,7 +332,6 @@ StateMachineDuelScreen:
     movs	r0, #6
     bl	ActionMoveCard
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
     movs	r0, #58
@@ -353,7 +342,6 @@ StateMachineDuelScreen:
     movs	r1, #0
     bl	TriggerCardEffectEventAtLocation
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
     ldr	r2, =0x00005630
@@ -387,7 +375,6 @@ StateMachineDuelScreen:
     orr	r2, r0
     str	r2, [r4, #0]
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_13:
     movs	r0, #0
@@ -427,7 +414,7 @@ StateMachineDuelScreen:
     b	.L_skip_5
     .ltorg
 .L_case_14:
-    .hword 0x2000
+    movs	r0, #0
     bl	StateMachineDuelPhases
     lsl	r0, r0, #16
     cmp	r0, #0
@@ -492,7 +479,7 @@ StateMachineDuelScreen:
     b	.L_skip_5
     .ltorg
 .L_case_15:
-    .hword 0x4906
+    ldr	r1, =0x0000562E
     add	r0, r5, r1
     movs	r1, #2
     neg	r1, r1
@@ -504,9 +491,7 @@ StateMachineDuelScreen:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     b	.L_return
-    .hword 0x0000
-    ldrsb	r6, [r5, r0]
-    .hword 0x0000
+    .ltorg
 .L_skip_2:
     movs	r0, #1
 .L_return:

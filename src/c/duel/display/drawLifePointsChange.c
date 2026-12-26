@@ -13,9 +13,11 @@ void DrawLifePointsChange(u32 player, u32 amount, u16 gain) {
     changed = amount != 0;
     do {
         AddOamEntry(POSITION(x, y), OBJ_16x16,
-                    (DUEL_TILE_LP_DIGITS + amount % 10 * 2) | (gain ? 5 << 12 : 6 << 12));
+                    (DUEL_TILE_LP_DIGITS + amount % 10 * 2) | OBJ_TILE(0, 0, gain ? 5 : 6));
         x -= 12;
         amount /= 10;
     } while (amount != 0);
-    if (changed) AddOamEntry(POSITION(x, y), OBJ_16x16, (gain ? 5 << 12 : 6 << 12) | (gain ? 0x1D4 : 0x1D6));
+    if (changed)
+        AddOamEntry(POSITION(x, y), OBJ_16x16,
+                    (gain ? OBJ_TILE(0, 0, 5) : OBJ_TILE(0, 0, 6)) | (gain ? 0x1D4 : 0x1D6));
 }

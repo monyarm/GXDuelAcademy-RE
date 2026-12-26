@@ -10,7 +10,7 @@ F_080D2BE8:
     mov	ip, r0
     ldrb	r5, [r0, #0]
     lsr	r1, r5, #1
-    ldr	r3, =0x000017A8
+    ldr	r3, =PackOpening_unk_17A8_1
     add	r4, r2, r3
     movs	r7, #1
     add	r0, r7, #0
@@ -77,7 +77,6 @@ F_080D2BE8:
     add	r2, r1, #0
     add	r2, #48
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     ldr	r6, =0x000017AA
@@ -161,5 +160,4 @@ F_080D2BE8:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

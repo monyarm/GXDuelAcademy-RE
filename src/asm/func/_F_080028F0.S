@@ -95,7 +95,6 @@ F_080028F0:
     bl	DrawSjisGlyph
     mov	r9, r5
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     movs	r7, #0
@@ -199,7 +198,6 @@ F_080028F0:
     bl	DrawAsciiGlyph
     mov	r9, r4
     b	.L_skip_13
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
     movs	r0, #0

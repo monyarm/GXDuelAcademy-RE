@@ -89,7 +89,6 @@ F_080D688C:
     movs	r1, #10
     bl	__modsi3
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     movs	r0, #14

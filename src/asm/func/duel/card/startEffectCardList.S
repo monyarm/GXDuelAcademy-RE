@@ -34,7 +34,6 @@ StartEffectCardList:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case
@@ -74,7 +73,6 @@ StartEffectCardList:
     cmp	r4, r0
     blt	.L_loop
     b	.L_case_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
     movs	r4, #0
@@ -107,7 +105,6 @@ StartEffectCardList:
     cmp	r4, r0
     blt	.L_loop_2
     b	.L_case_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
     movs	r4, #0
@@ -236,5 +233,4 @@ StartEffectCardList:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

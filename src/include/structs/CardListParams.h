@@ -20,6 +20,11 @@ enum CardListPurpose
 } __attribute__((packed));
 /* the purpose LIST_SHOWN with the pile that is shown (enum EffectListSource) and whose it is */
 #define LIST_SHOWN_PILE(pile, player) (((player) & 1) << 15 | ((pile) & 15) << 11)
+/* the parts of what InitCardListScreen is given, and of CardListParams.pile */
+#define LIST_KIND_PURPOSE(kind) ((kind) & 0x7FF)
+#define LIST_KIND_PILE(kind)    ((kind) >> 11)
+#define LIST_PILE(pile)         ((pile) & 15)
+#define LIST_PILE_PLAYER(pile)  ((pile) / 16)
 
 /* what the card list screen is opened for (InitCardListScreen) */
 struct CardListParams

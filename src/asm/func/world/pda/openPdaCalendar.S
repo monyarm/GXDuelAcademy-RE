@@ -88,7 +88,6 @@ OpenPdaCalendar:
     movs	r0, #0
     bl	DaysToYearMonthDay
     b	.L_skip_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
     ldrb	r1, [r5, #4]
@@ -181,7 +180,6 @@ OpenPdaCalendar:
     add	r0, #1
     strh	r0, [r1, #18]
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     movs	r4, #128
@@ -239,7 +237,6 @@ OpenPdaCalendar:
     movs	r2, #15
     movs	r3, #9
     b	.L_skip_12
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     ldr	r0, =VRAM + 0x1000
@@ -285,7 +282,6 @@ OpenPdaCalendar:
     strh	r0, [r7, #18]
     movs	r0, #1
     b	.L_skip_13
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     movs	r0, #0

@@ -12,7 +12,7 @@ F_0809AFB0:
     movs	r1, #0
     str	r1, [sp, #0]
     ldr	r1, =LinkState
-    ldr	r2, =0x0000042C
+    ldr	r2, =LinkState_sio
     add	r1, r1, r2
     movs	r0, #4
     ldrb	r1, [r1, #0]
@@ -54,7 +54,6 @@ F_0809AFB0:
     cmp	r0, #0
     beq	.L_skip_5
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     cmp	r0, #2
@@ -238,7 +237,7 @@ F_0809AFB0:
     cmp	r0, #0
     bne	.L_skip_18
     ldr	r1, =LinkState
-    ldr	r5, =0x0000042C
+    ldr	r5, =LinkState_sio
     add	r1, r1, r5
     movs	r0, #4
     ldrb	r1, [r1, #0]
@@ -272,5 +271,4 @@ F_0809AFB0:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

@@ -45,7 +45,6 @@ EffectDestroySpellTrapTarget:
     beq	.L_skip_3
     add	r0, #140
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     ldr	r0, =CARD_DE_SPELL
@@ -90,7 +89,6 @@ EffectDestroySpellTrapTarget:
     cmp	r3, #0
     beq	.L_skip_7
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
     cmp	r3, #10
@@ -129,7 +127,6 @@ EffectDestroySpellTrapTarget:
     add	r1, r5, #0
     bl	DestroyCard
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
     movs	r7, #1
@@ -172,7 +169,6 @@ EffectDestroySpellTrapTarget:
     add	r1, r5, #0
     bl	DestroyCard
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
     movs	r0, #17

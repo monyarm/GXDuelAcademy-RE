@@ -178,7 +178,6 @@ SelectTargetDestroyAndDamage:
 .L_skip_5:
     movs	r0, #1
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     ldr	r0, =EffectContext
@@ -250,10 +249,9 @@ SelectTargetDestroyAndDamage:
     orr	r0, r1
     str	r0, [r2, #0]
     b	.L_skip_13
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
-    ldr	r1, .L_pool_1
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -275,8 +273,6 @@ SelectTargetDestroyAndDamage:
     cmp	r0, #0
     beq	.L_skip_13
     b	.L_skip_5
-.L_pool_1:
-    .word SysState
     .ltorg
 .L_skip_14:
     ldr	r0, =0xFFFC03FF

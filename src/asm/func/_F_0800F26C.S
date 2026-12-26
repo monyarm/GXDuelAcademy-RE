@@ -51,7 +51,6 @@ F_0800F26C:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case
@@ -168,7 +167,6 @@ F_0800F26C:
     bgt	.L_skip_8
     ldr	r0, =0x00001102
     b	.L_skip_9
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
     ldr	r0, =CARD_COPYCAT
@@ -213,7 +211,6 @@ F_0800F26C:
     beq	.L_skip_4
     add	r0, #10
     b	.L_skip_9
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
     ldr	r0, =CARD_MEGAROCK_DRAGON
@@ -223,7 +220,6 @@ F_0800F26C:
     bgt	.L_skip_15
     sub	r0, #6
     b	.L_skip_9
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
     ldr	r0, =CARD_UFOROID_FIGHTER
@@ -234,7 +230,6 @@ F_0800F26C:
     cmp	r2, r0
     beq	.L_skip_4
     b	.L_case_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     add	r0, r5, #0
@@ -314,7 +309,6 @@ F_0800F26C:
     ldrh	r2, [r1, #36]
     lsl	r0, r2, #17
     b	.L_skip_19
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
     add	r0, r7, #0
@@ -350,7 +344,6 @@ F_0800F26C:
     cmp	r1, r0
     beq	.L_skip_23
     b	.L_skip_24
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_20:
     add	r0, r5, #0
@@ -392,7 +385,6 @@ F_0800F26C:
     movs	r1, #16
     bl	ClearCardFlagAt
     b	.L_case_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
     add	r0, r7, #0
@@ -474,7 +466,6 @@ F_0800F26C:
     add	r0, r7, #0
     bl	RemoveLocationFromDeck
     b	.L_case_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
     add	r0, r7, #0

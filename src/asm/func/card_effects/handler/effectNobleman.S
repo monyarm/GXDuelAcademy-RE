@@ -27,7 +27,6 @@ EffectNobleman:
     b	.L_skip_7
 .L_skip_6:
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     cmp	r6, #127
@@ -74,7 +73,6 @@ EffectNobleman:
     cmp	r2, r0
     beq	.L_skip_13
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
     ldrb	r1, [r7, #9]
@@ -216,7 +214,6 @@ EffectNobleman:
 .L_skip_18:
     movs	r0, #127
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
     ldrb	r1, [r7, #0]
@@ -306,7 +303,6 @@ EffectNobleman:
     bl	SendSameNameCardsAway
     movs	r0, #125
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     ldr	r6, =Duelist

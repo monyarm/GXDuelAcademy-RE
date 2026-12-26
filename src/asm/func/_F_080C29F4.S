@@ -84,14 +84,13 @@ F_080C29F4:
     movs	r1, #255
     and	r0, r1
     lsl	r0, r0, #3
-    ldr	r3, =0xFFFFF807
+    ldr	r3, =~PdaDuelistsScreen_known_MASK
     and	r2, r3
     orr	r2, r0
     mov	r4, r8
     strh	r2, [r4, #2]
     add	r0, r5, #0
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
     lsl	r0, r5, #1
@@ -121,7 +120,7 @@ F_080C29F4:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #3
-    ldr	r0, =0xFFFFF807
+    ldr	r0, =~PdaDuelistsScreen_known_MASK
     and	r2, r0
     orr	r2, r1
     strh	r2, [r3, #2]
@@ -148,7 +147,7 @@ F_080C29F4:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #3
-    ldr	r0, =0xFFFFF807
+    ldr	r0, =~PdaDuelistsScreen_known_MASK
     and	r2, r0
     orr	r2, r1
     strh	r2, [r3, #2]
@@ -221,5 +220,4 @@ F_080C29F4:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

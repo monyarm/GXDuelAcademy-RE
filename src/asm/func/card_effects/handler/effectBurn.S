@@ -69,7 +69,6 @@ EffectBurn:
 .L_skip_12:
     add	r0, #1
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
     movs	r0, #136
@@ -102,7 +101,6 @@ EffectBurn:
     b	.L_skip_23
 .L_skip_22:
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_19:
     movs	r0, #163
@@ -147,7 +145,6 @@ EffectBurn:
     cmp	r1, r0
     beq	.L_skip_7
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_26:
     ldr	r0, =CARD_MINE_GOLEM
@@ -164,7 +161,6 @@ EffectBurn:
     b	.L_skip_35
 .L_skip_34:
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_33:
     ldr	r0, =CARD_GIANT_KOZAKY
@@ -186,7 +182,6 @@ EffectBurn:
     b	.L_skip_41
 .L_skip_40:
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
     ldrb	r5, [r5, #0]
@@ -260,7 +255,6 @@ EffectBurn:
     ldr	r1, =0x00000BB8
     bl	InflictDamage
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_18:
     ldrb	r3, [r5, #0]

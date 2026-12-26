@@ -30,7 +30,6 @@ F_080DFDC8:
     and	r0, r2
     strh	r0, [r3, #14]
     b	.L_skip
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_loop:
     ldrb	r0, [r7, #0]
@@ -192,5 +191,4 @@ F_080DFDC8:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

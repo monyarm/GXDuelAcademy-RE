@@ -46,7 +46,6 @@ ConditionMonsterSentToGraveyard:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case
@@ -148,7 +147,6 @@ ConditionMonsterSentToGraveyard:
     b	.L_case_4
 .L_skip_7:
     b	.L_case_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
     cmp	r7, #0
@@ -215,7 +213,6 @@ ConditionMonsterSentToGraveyard:
     b	.L_case_4
 .L_skip_10:
     b	.L_case_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_7:
     cmp	r7, #0
@@ -296,7 +293,6 @@ ConditionMonsterSentToGraveyard:
     cmp	r3, r0
     beq	.L_case_4
     b	.L_case_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_14:
     ldrb	r1, [r6, #0]
@@ -337,7 +333,6 @@ ConditionMonsterSentToGraveyard:
     cmp	r0, #0
     bgt	.L_case_11
     b	.L_case_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case:
     ldrb	r1, [r6, #4]
@@ -391,7 +386,6 @@ ConditionMonsterSentToGraveyard:
 .L_case_4:
     movs	r0, #1
     b	.L_return_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_11:
     movs	r0, #0

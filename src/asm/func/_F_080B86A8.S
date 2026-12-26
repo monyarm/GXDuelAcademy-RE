@@ -69,7 +69,6 @@ F_080B86A8:
     lsr	r0, r0, #16
     mov	r8, r0
     b	.L_skip_3
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     lsl	r0, r3, #2

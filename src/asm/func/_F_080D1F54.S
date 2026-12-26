@@ -83,7 +83,7 @@ F_080D1F54:
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #1
-    ldr	r0, =0x000017A8
+    ldr	r0, =PackOpening_unk_17A8_1
     add	r1, r4, r0
     add	r0, r3, #0
     ldrb	r1, [r1, #0]
@@ -108,7 +108,6 @@ F_080D1F54:
 .L_loop_7:
     movs	r0, #1
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     movs	r0, #PACK_COUNT - 1
@@ -137,7 +136,7 @@ F_080D1F54:
     ldrb	r3, [r1, #0]
     and	r0, r3
     strb	r0, [r1, #0]
-    ldr	r0, =0x000017AA
+    ldr	r0, =PackOpening_unk_17AA
     add	r1, r2, r0
     movs	r0, #0
     strh	r0, [r1, #0]
@@ -212,7 +211,6 @@ F_080D1F54:
     ldr	r0, =REG_BG1HOFS
     strh	r1, [r0, #0]
     b	.L_skip_9
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
     ldr	r1, =REG_BG2HOFS
@@ -238,7 +236,7 @@ F_080D1F54:
     cmp	r6, #0
     bge	.L_loop
     movs	r1, #0
-    ldr	r3, =0x000017AA
+    ldr	r3, =PackOpening_unk_17AA
     add	r0, r4, r3
     strh	r1, [r0, #0]
     ldr	r0, =0x000017A7
@@ -250,7 +248,7 @@ F_080D1F54:
 .L_loop_5:
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r2, =0x000017A8
+    ldr	r2, =PackOpening_unk_17A8_1
     add	r1, r4, r2
     movs	r0, #2
     neg	r0, r0
@@ -260,7 +258,7 @@ F_080D1F54:
     b	.L_skip_9
     .ltorg
 .L_case_3:
-    ldr	r0, =0x000017AA
+    ldr	r0, =PackOpening_unk_17AA
     add	r5, r4, r0
     ldrh	r2, [r5, #0]
     add	r3, r7, r2
@@ -282,7 +280,6 @@ F_080D1F54:
     sub	r0, r1, r0
     ldr	r1, =REG_BG2HOFS
     b	.L_skip_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
     ldr	r1, =REG_BG2HOFS
@@ -325,7 +322,7 @@ F_080D1F54:
     movs	r1, #6
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r2, =0x000017A8
+    ldr	r2, =PackOpening_unk_17A8_1
     add	r1, r4, r2
     movs	r0, #2
     neg	r0, r0
@@ -338,7 +335,7 @@ F_080D1F54:
     b	.L_skip_9
     .ltorg
 .L_case_4:
-    ldr	r0, =0x000017AA
+    ldr	r0, =PackOpening_unk_17AA
     add	r1, r4, r0
     ldrh	r2, [r1, #0]
     add	r0, r2, r7
@@ -354,7 +351,7 @@ F_080D1F54:
     ldrh	r5, [r0, #0]
     cmp	r5, #5
     bne	.L_skip_18
-    ldr	r1, =UnkRam_0203CD66 - PackOpening
+    ldr	r1, =PackOpening_unk_1736
     add	r0, r4, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #5
@@ -378,14 +375,14 @@ F_080D1F54:
     sub	r6, #1
     cmp	r6, #0
     bgt	.L_loop_2
-    ldr	r3, =0x000017AA
+    ldr	r3, =PackOpening_unk_17AA
     add	r0, r4, r3
     movs	r1, #0
     strh	r1, [r0, #0]
     ldr	r0, =UnkRam_0203CDD2 - PackOpening
     add	r1, r4, r0
     ldrh	r6, [r1, #0]
-    ldr	r2, =UnkRam_0203CD64 - PackOpening
+    ldr	r2, =PackOpening_card_count
     add	r0, r4, r2
     ldrh	r0, [r0, #0]
     cmp	r6, r0
@@ -428,7 +425,6 @@ F_080D1F54:
     orr	r0, r1
     strb	r0, [r7, #0]
     b	.L_skip_23
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_22:
     sub	r1, r4, #1
@@ -439,7 +435,7 @@ F_080D1F54:
     movs	r2, #1
     bl	ObjAnimeSetAnim
 .L_skip_23:
-    ldr	r0, =UnkRam_0203CD66 - PackOpening
+    ldr	r0, =PackOpening_unk_1736
     add	r0, r9
     strh	r5, [r0, #0]
     movs	r0, #1
@@ -450,7 +446,7 @@ F_080D1F54:
     orr	r0, r1
     mov	r3, sl
     strb	r0, [r3, #0]
-    ldr	r1, =0x000017A8
+    ldr	r1, =PackOpening_unk_17A8_1
     add	r1, r9
     movs	r2, #2
     neg	r2, r2
@@ -465,7 +461,6 @@ F_080D1F54:
     ldr	r0, =UnkRam_0203CDD2
     strh	r6, [r0, #0]
     b	.L_skip_9
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_21:
     add	r2, #4
@@ -483,7 +478,7 @@ F_080D1F54:
     ldr	r3, =UnkRam_0203CDD2 - PackOpening
     add	r0, r4, r3
     strh	r1, [r0, #0]
-    ldr	r0, =UnkRam_0203CD66 - PackOpening
+    ldr	r0, =PackOpening_unk_1736
     add	r5, r4, r0
     movs	r0, #5
     strh	r0, [r5, #0]
@@ -509,7 +504,6 @@ F_080D1F54:
     and	r0, r1
     movs	r1, #10
     b	.L_loop_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
     ldrh	r1, [r1, #0]
@@ -518,7 +512,7 @@ F_080D1F54:
     bl	F_080D1D14
     b	.L_skip_9
 .L_case_5:
-    ldr	r0, =0x000017AA
+    ldr	r0, =PackOpening_unk_17AA
     add	r5, r4, r0
     ldrh	r0, [r5, #0]
     cmp	r0, #24
@@ -538,7 +532,7 @@ F_080D1F54:
     movs	r1, #6
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r2, =0x000017A8
+    ldr	r2, =PackOpening_unk_17A8_1
     add	r1, r4, r2
     movs	r0, #2
     neg	r0, r0
@@ -550,7 +544,6 @@ F_080D1F54:
     movs	r2, #0
     bl	F_080D1D14
     b	.L_loop_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_25:
     add	r0, r7, r0
@@ -585,7 +578,7 @@ F_080D1F54:
     sub	r1, r1, r0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
-    ldr	r2, =UnkRam_0203CD66 - PackOpening
+    ldr	r2, =PackOpening_unk_1736
     add	r0, r4, r2
     ldrh	r2, [r0, #0]
     movs	r0, #14

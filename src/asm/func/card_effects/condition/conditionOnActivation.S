@@ -109,7 +109,6 @@ ConditionOnActivation:
     b	.L_skip_21
 .L_skip_20:
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
     ldr	r0, =CARD_SPELL_STOPPING_STATUTE
@@ -125,7 +124,6 @@ ConditionOnActivation:
     b	.L_skip_26
 .L_skip_25:
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_24:
     ldr	r0, =CARD_ROYAL_SURRENDER
@@ -134,7 +132,6 @@ ConditionOnActivation:
     b	.L_skip_28
 .L_skip_27:
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
     movs	r3, #0
@@ -246,7 +243,6 @@ ConditionOnActivation:
 .L_skip_30:
     add	r0, r3, #0
     b	.L_skip_31
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
     ldrh	r4, [r4, #0]
@@ -293,7 +289,6 @@ ConditionOnActivation:
 .L_skip_37:
     sub	r0, #8
     b	.L_skip_38
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_36:
     ldr	r0, =0x000012E9
@@ -309,7 +304,6 @@ ConditionOnActivation:
     b	.L_skip_2
 .L_skip_40:
     b	.L_skip_33
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_34:
     ldr	r0, =CARD_DELINQUENT_DUO
@@ -464,7 +458,6 @@ ConditionOnActivation:
     bgt	.L_skip_61
     sub	r0, #4
     b	.L_loop
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_61:
     ldr	r0, =0x0000130A
@@ -525,7 +518,6 @@ ConditionOnActivation:
 .L_skip_71:
     sub	r0, #8
     b	.L_loop
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_70:
     ldr	r0, =0x000013F6
@@ -745,7 +737,6 @@ ConditionOnActivation:
     cmp	r0, #3
     bne	.L_skip_2
     b	.L_skip_33
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_23:
     add	r1, r6, #0

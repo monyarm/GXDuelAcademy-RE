@@ -33,7 +33,6 @@ EffectSummonCopies:
     b	.L_skip_7
 .L_skip_6:
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     cmp	r5, #127
@@ -182,7 +181,6 @@ EffectSummonCopies:
     cmp	r1, r0
     beq	.L_skip_20
     b	.L_skip_21
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_19:
     ldr	r0, =CARD_BUBONIC_VERMIN
@@ -192,13 +190,11 @@ EffectSummonCopies:
     cmp	r1, r0
     beq	.L_skip_22
     b	.L_skip_21
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_20:
     ldr	r4, =str_will_you_special_summon_5_s_7_to_the_fie
     lsr	r0, r7, #24
     b	.L_skip_23
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_18:
     ldr	r4, =str_will_you_set_5_s_7_on_the_field
@@ -211,7 +207,6 @@ EffectSummonCopies:
     add	r1, r4, #0
     bl	ReplaceStringInTemplate2
     b	.L_skip_21
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_22:
     add	r0, r6, #0
@@ -227,7 +222,6 @@ EffectSummonCopies:
     strh	r4, [r0, #0]
     movs	r0, #126
     b	.L_skip_24
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_21:
     add	r0, sp, #4
@@ -243,7 +237,6 @@ EffectSummonCopies:
     beq	.L_skip_8
     movs	r0, #125
     b	.L_skip_24
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     ldr	r4, =card_number_to_id
@@ -279,7 +272,6 @@ EffectSummonCopies:
     cmp	r1, r0
     beq	.L_skip_27
     b	.L_skip_13
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_26:
     ldr	r0, =CARD_BUBONIC_VERMIN
@@ -289,7 +281,6 @@ EffectSummonCopies:
     cmp	r1, r0
     beq	.L_skip_29
     b	.L_skip_13
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_27:
     movs	r0, #0
@@ -366,5 +357,4 @@ EffectSummonCopies:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

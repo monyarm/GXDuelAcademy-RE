@@ -81,7 +81,6 @@ ShowMatchResult:
     cmp	r5, #1
     beq	.L_skip_4
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     ldr	r7, =str_you
@@ -127,7 +126,6 @@ ShowMatchResult:
     strh	r0, [r1, #0]
     ldr	r3, =DuelFieldState
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
     ldr	r3, =REG_BLDY
@@ -189,10 +187,9 @@ ShowMatchResult:
     orr	r0, r1
     str	r0, [r3, #0]
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    .hword 0x88E1
+    ldrh	r1, [r4, #6]
     lsl	r0, r1, #19
     asr	r0, r0, #16
     add	r1, r3, #0
@@ -241,7 +238,7 @@ ShowMatchResult:
     b	.L_return
     .ltorg
 .L_skip_2:
-    ldr	r0, .L_pool_1
+    ldr	r0, =0xFFFE01FF
     and	r1, r0
     str	r1, [r2, #0]
     movs	r0, #1
@@ -249,6 +246,4 @@ ShowMatchResult:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
-    .hword 0x0000
-.L_pool_1:
-    .word 0xFFFE01FF
+    .ltorg

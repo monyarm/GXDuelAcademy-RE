@@ -89,7 +89,6 @@ EffectRecruitOnDestroy:
     bl	AskQuestion
     movs	r0, #100
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     movs	r0, #1
@@ -129,7 +128,6 @@ EffectRecruitOnDestroy:
     bl	AskYesOrNoQuestion
     movs	r0, #127
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
     ldr	r0, =PromptState
@@ -178,7 +176,6 @@ EffectRecruitOnDestroy:
     bl	FusionSummonDialogue
     movs	r0, #125
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
     ldr	r4, =card_number_to_id
@@ -240,7 +237,6 @@ EffectRecruitOnDestroy:
     movs	r3, #0
     bl	RecordSpecialSummonAskPosition
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
     ldrb	r6, [r6, #0]

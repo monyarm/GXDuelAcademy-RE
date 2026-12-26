@@ -63,7 +63,6 @@ F_080202DC:
     cmp	r1, r0
     blt	.L_skip_7
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     ldr	r0, =CARD_MAD_SWORD_BEAST
@@ -107,7 +106,6 @@ F_080202DC:
     b	.L_skip_2
 .L_skip_16:
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
     ldr	r0, =CARD_CYBER_END_DRAGON
@@ -150,7 +148,6 @@ F_080202DC:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     b	.L_skip_17
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     movs	r0, #127
@@ -178,7 +175,6 @@ F_080202DC:
     cmp	r0, #1
     beq	.L_skip_20
     b	.L_skip_21
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_18:
     cmp	r0, #16
@@ -233,7 +229,6 @@ F_080202DC:
 .L_skip_2:
     movs	r0, #1
     b	.L_skip_17
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_21:
     movs	r0, #0

@@ -18,7 +18,6 @@ SelectTargetBlastMagician:
     cmp	r0, #0
     beq	.L_skip_3
     b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     cmp	r0, #2
@@ -45,10 +44,9 @@ SelectTargetBlastMagician:
     orr	r0, r1
     str	r0, [r6, #0]
     b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r1, .L_pool_1
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -61,12 +59,9 @@ SelectTargetBlastMagician:
     and	r2, r0
     str	r2, [r6, #0]
     b	.L_skip_4
-    .hword 0x0000
-.L_pool_1:
-    .word SysState
     .ltorg
 .L_skip_6:
-    ldr	r0, .L_pool_2
+    ldr	r0, =0x00FE00FE
     bl	PickFieldLocation
     cmp	r0, #0
     bne	.L_skip_7
@@ -105,9 +100,6 @@ SelectTargetBlastMagician:
     mov	r0, sp
     bl	AskYesOrNoQuestion
     b	.L_loop
-    .hword 0x0000
-.L_pool_2:
-    .word 0x00FE00FE
     .ltorg
 .L_skip_8:
     movs	r0, #3
@@ -160,7 +152,6 @@ SelectTargetBlastMagician:
     bl	SelectEffectTarget
     movs	r0, #1
     b	.L_skip_10
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
     ldr	r0, =EffectContext
@@ -178,5 +169,4 @@ SelectTargetBlastMagician:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

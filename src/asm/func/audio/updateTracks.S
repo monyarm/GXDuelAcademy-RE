@@ -50,7 +50,6 @@ UpdateTracks:
     orr	r0, r1
     strh	r0, [r3, #0]
     b	.L_skip_3
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     ldr	r0, =0x0000F3F7
@@ -179,7 +178,6 @@ UpdateTracks:
     cmp	r4, r5
     bge	.L_skip_12
     b	.L_skip_13
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
     add	r4, #8
@@ -325,8 +323,8 @@ UpdateTracks:
     .ltorg
 .L_skip_20:
     movs	r0, #192
-    .hword 0x4020   @ andvc	r0, r4
-    .hword 0x2800   @ cmpvc	r0, #0
+    and	r0, r4
+    cmp	r0, #0
     bne	.L_skip_21
     bl	.L_F_080F086C
 .L_skip_21:
@@ -709,7 +707,6 @@ UpdateTracks:
     ldrh	r0, [r6, #2]
     strh	r0, [r1, #2]
     b	.L_skip_39
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_51:
     strb	r5, [r6, #27]
@@ -1005,7 +1002,6 @@ UpdateTracks:
     ldr	r0, =0xFFFFEFFF
     and	r2, r0
     b	.L_skip_85
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_86:
     movs	r2, #128
@@ -1053,7 +1049,6 @@ UpdateTracks:
     mov	r5, r8
     strh	r4, [r5, #0]
     b	.L_skip_89
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_88:
     ldr	r7, [sp, #204]
@@ -1112,7 +1107,6 @@ UpdateTracks:
     and	r0, r4
     lsl	r4, r0, #6
     b	.L_skip_93
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_92:
     sub	r4, #4
@@ -1225,7 +1219,6 @@ UpdateTracks:
     strb	r2, [r6, #14]
     movs	r4, #0
     b	.L_skip_101
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_100:
     ldrb	r0, [r6, #14]
@@ -1295,7 +1288,6 @@ UpdateTracks:
     movs	r4, #1
     strb	r4, [r3, #4]
     b	.L_skip_102
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_103:
     ldrb	r4, [r6, #19]
@@ -1546,7 +1538,6 @@ UpdateTracks:
     ldrsh	r1, [r5, r7]
     lsl	r1, r1, #1
     add	r1, r1, r0
-.L_loop_12:
     ldrh	r5, [r1, #0]
     mov	r1, r8
     ldrb	r0, [r1, #4]
@@ -1588,12 +1579,10 @@ UpdateTracks:
     add	r0, r0, r1
     ldrh	r5, [r0, #0]
     b	.L_skip_122
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_121:
     ldr	r0, =0xFFFFBFFF
     and	r5, r0
-.L_loop_13:
     movs	r0, #128
     lsl	r0, r0, #8
     orr	r5, r0
@@ -1637,7 +1626,6 @@ UpdateTracks:
     ldr	r0, =REG_SOUND3CNT_H
     strh	r1, [r0, #0]
     b	.L_skip_126
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_125:
     mov	r7, r8
@@ -1680,7 +1668,6 @@ UpdateTracks:
     ldrh	r0, [r0, #0]
     strh	r0, [r2, #0]
     b	.L_skip_127
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_128:
     ldr	r0, =REG_SOUND4CNT_L

@@ -95,7 +95,6 @@ F_080903E0:
     ldr	r2, =0x00000382
     bl	AddOamEntry
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     add	r0, r4, #0
@@ -167,7 +166,6 @@ F_080903E0:
     orr	r4, r0
     ldr	r2, =0x00000382
     b	.L_skip_12
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     movs	r0, #11
@@ -194,7 +192,6 @@ F_080903E0:
     movs	r1, #64
     bl	AddOamEntry
     b	.L_skip_10
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
     movs	r0, #11
@@ -276,5 +273,4 @@ F_080903E0:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

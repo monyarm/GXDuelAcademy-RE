@@ -185,7 +185,6 @@ F_0807A564:
     add	r4, r4, r6
     strb	r7, [r4, #0]
     b	.L_case_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
     add	r0, r7, #0

@@ -147,7 +147,6 @@ EffectOnSummonedPair:
     add	r0, r0, r2
     strh	r1, [r0, #0]
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
     add	r0, r5, #0
@@ -164,7 +163,6 @@ EffectOnSummonedPair:
 .L_skip_14:
     movs	r0, #127
     b	.L_skip_15
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
     add	r6, #1
@@ -188,7 +186,6 @@ EffectOnSummonedPair:
     bl	AskQuestion
     movs	r0, #10
     b	.L_skip_15
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     ldr	r0, =PromptState
@@ -219,5 +216,4 @@ EffectOnSummonedPair:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

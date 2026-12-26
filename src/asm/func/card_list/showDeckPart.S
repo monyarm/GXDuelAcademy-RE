@@ -64,7 +64,7 @@ ShowDeckPart:
     movs	r0, #15
     and	r0, r4
     lsl	r0, r0, #5
-    ldr	r1, =0xFFFFFE1F
+    ldr	r1, =~CardListScreen_deck_part_MASK
     ldrh	r3, [r2, #0]
     and	r1, r3
     orr	r1, r0
@@ -186,7 +186,6 @@ ShowDeckPart:
     beq	.L_skip_8
     bl	DrawSecondListPictures
     b	.L_skip_9
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
     bl	ShowSecondListNames

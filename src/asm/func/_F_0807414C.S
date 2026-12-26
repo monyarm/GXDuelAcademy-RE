@@ -301,7 +301,6 @@ F_0807414C:
     add	r0, #1
     strb	r0, [r1, #3]
     b	.L_skip_13
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
     ldrb	r0, [r2, #3]
@@ -382,7 +381,6 @@ F_0807414C:
     add	r0, #1
     strb	r0, [r1, #3]
     b	.L_skip_13
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     ldr	r0, =AiWork

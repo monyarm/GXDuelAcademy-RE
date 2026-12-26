@@ -117,7 +117,6 @@ F_0800E38C:
     and	r0, r2
     strh	r0, [r1, #36]
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     cmp	r6, #17
@@ -170,7 +169,7 @@ F_0800E38C:
     b	.L_case_2
     .ltorg
 .L_case:
-    .hword 0x00A9
+    lsl	r1, r5, #2
     add	r1, r1, r5
     lsl	r1, r1, #4
     ldr	r0, =DUELIST_SIZE
@@ -271,7 +270,6 @@ F_0800E38C:
     add	r2, r4, #0
     bl	F_0800FBDC
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
     lsl	r1, r5, #2
@@ -302,7 +300,6 @@ F_0800E38C:
     movs	r1, #4
     bl	ClearCardFlagAt
     b	.L_case_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
     lsl	r1, r5, #2
@@ -327,7 +324,6 @@ F_0800E38C:
     add	r0, r4, #0
     bl	AddCardToGraveyard
     b	.L_case_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
     lsl	r1, r5, #2
@@ -363,5 +359,4 @@ F_0800E38C:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

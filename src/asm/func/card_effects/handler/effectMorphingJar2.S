@@ -90,7 +90,6 @@ EffectMorphingJar2:
     bl	SendCardToGraveyard
     ldr	r3, [sp, #8]
     b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     movs	r7, #1
@@ -276,7 +275,7 @@ EffectMorphingJar2:
     bl	SendCardToGraveyard
 .L_skip_13:
     ldr	r0, =EffectContext
-    ldr	r5, =0x000007C9
+    ldr	r5, =EffectContext_unk_7C8_8
     add	r0, r0, r5
     ldrb	r1, [r0, #0]
     add	r1, #1
@@ -407,7 +406,6 @@ EffectMorphingJar2:
     strb	r0, [r2, #0]
     movs	r0, #126
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_16:
     ldrb	r0, [r6, #0]

@@ -71,7 +71,6 @@ F_080C1508:
     cmp	r0, #0
     beq	.L_skip_4
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     cmp	r0, #2
@@ -80,7 +79,6 @@ F_080C1508:
 .L_skip_4:
     ldr	r4, =str_forbidden_cards
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     ldr	r4, =str_limited_cards

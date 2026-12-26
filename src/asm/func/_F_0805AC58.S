@@ -106,7 +106,6 @@ F_0805AC58:
     b	.L_skip_5
 .L_skip_22:
     b	.L_skip_23
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_20:
     ldr	r0, =0x000015FC
@@ -157,7 +156,6 @@ F_0805AC58:
     bgt	.L_skip_30
     sub	r0, #28
     b	.L_skip_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_30:
     ldr	r0, =CARD_ORD_6082
@@ -165,7 +163,6 @@ F_0805AC58:
     beq	.L_skip_2
     add	r0, #4
     b	.L_skip_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_29:
     ldr	r0, =CARD_ORD_6166
@@ -222,7 +219,6 @@ F_0805AC58:
     cmp	r1, r0
     beq	.L_skip_2
     b	.L_skip_23
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_34:
     ldr	r0, =CARD_WINGED_KURIBOH_LV10
@@ -232,7 +228,6 @@ F_0805AC58:
     cmp	r1, r0
     bne	.L_skip_23
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     movs	r3, #127
@@ -291,7 +286,6 @@ F_0805AC58:
     bne	.L_skip_35
     movs	r0, #1
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_35:
     add	r0, r4, #0

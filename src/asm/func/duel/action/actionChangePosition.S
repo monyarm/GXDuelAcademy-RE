@@ -113,7 +113,6 @@ ActionChangePosition:
     neg	r0, r0
     and	r0, r1
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     movs	r0, #16

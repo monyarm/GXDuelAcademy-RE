@@ -125,7 +125,6 @@ F_08076660:
     bcs	.L_skip
     lsl	r0, r5, #16
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     lsl	r0, r7, #2
@@ -158,5 +157,4 @@ F_08076660:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

@@ -170,8 +170,8 @@ F_08063358:
     b	.L_skip_7
     .ltorg
 .L_skip_3:
-    .hword 0xF7FE
-    .hword 0xFC22, 0x0400   @ stc2	4, cr0, [r2], #-0
+    bl	F_08061D10
+    lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_8
     ldr	r1, =0x00005630
@@ -190,10 +190,9 @@ F_08063358:
     lsl	r3, r3, #4
     add	r1, r3, #0
     b	.L_skip_9
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
-    ldr	r1, .L_pool_1
+    ldr	r1, =BattleState
     movs	r0, #16
     ldrb	r2, [r1, #1]
     and	r0, r2
@@ -228,6 +227,4 @@ F_08063358:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
-.L_pool_1:
-    .word BattleState
     .ltorg

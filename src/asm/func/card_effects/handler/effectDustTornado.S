@@ -28,7 +28,6 @@ EffectDustTornado:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case
@@ -230,7 +229,6 @@ EffectDustTornado:
     bl	FusionSummonDialogue
     movs	r0, #124
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case:
     ldr	r3, =card_stats
@@ -329,7 +327,6 @@ EffectDustTornado:
     bl	AskYesOrNoQuestion
     movs	r0, #126
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     movs	r0, #0

@@ -52,7 +52,6 @@ F_080D3D58:
 .L_loop:
     bl	F_080B0FB4
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     add	r0, #1
@@ -127,7 +126,7 @@ F_080D3D58:
     add	r0, r3, r4
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #27
-    ldr	r0, =0x000017A4
+    ldr	r0, =PackOpening_unk_17A4_0
     add	r2, r2, r0
     lsr	r1, r1, #25
     movs	r0, #125
@@ -152,7 +151,7 @@ F_080D3D58:
     cmp	r0, #0
     beq	.L_loop
     ldr	r2, =PackOpening
-    ldr	r4, =0x000017A4
+    ldr	r4, =PackOpening_unk_17A4_0
     add	r2, r2, r4
     movs	r0, #125
     neg	r0, r0
@@ -170,7 +169,6 @@ F_080D3D58:
     movs	r1, #3
     strb	r1, [r0, #0]
     b	.L_loop
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
     ldr	r0, =0x00001902
@@ -201,7 +199,7 @@ F_080D3D58:
     movs	r3, #0
     strb	r3, [r0, #0]
     ldr	r1, =PackOpening
-    ldr	r0, =0x000017A4
+    ldr	r0, =PackOpening_unk_17A4_0
     add	r4, r1, r0
     ldrb	r2, [r4, #0]
     lsl	r0, r2, #25
@@ -214,7 +212,6 @@ F_080D3D58:
     cmp	r0, #3
     beq	.L_skip_10
     b	.L_skip_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
     cmp	r0, #12
@@ -224,7 +221,7 @@ F_080D3D58:
     b	.L_skip_11
 .L_skip_8:
     ldr	r0, [r4, #0]
-    ldr	r1, =0xFFFE01FF
+    ldr	r1, =~PackOpening_unk_17A4_9_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #4
@@ -263,7 +260,6 @@ F_080D3D58:
     movs	r0, #1
     bl	PlaySfx
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
     movs	r0, #2
@@ -288,17 +284,16 @@ F_080D3D58:
     ldr	r0, =0x000017A4
     add	r2, r2, r0
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFFE01FF
+    ldr	r1, =~PackOpening_unk_17A4_9_MASK
     and	r0, r1
     movs	r1, #144
     lsl	r1, r1, #5
     orr	r0, r1
     str	r0, [r2, #0]
     b	.L_skip_16
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
-    ldr	r1, .L_pool_1
+    ldr	r1, =0x000017A4
     add	r0, r2, r1
     ldr	r1, [r0, #0]
     ldr	r2, =0xFFFE01FF
@@ -313,7 +308,4 @@ F_080D3D58:
     pop	{r4}
     pop	{r1}
     bx	r1
-    .hword 0x0000
-.L_pool_1:
-    .word 0x000017A4
     .ltorg

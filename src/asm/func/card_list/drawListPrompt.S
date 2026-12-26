@@ -131,7 +131,6 @@ DrawListPrompt:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case
@@ -208,7 +207,6 @@ DrawListPrompt:
     add	r5, sp, #132
     ldr	r6, =str_6_d_7_more_stars_required
     b	.L_loop_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
     add	r4, sp, #4
@@ -236,7 +234,6 @@ DrawListPrompt:
     add	r5, sp, #132
     ldr	r6, =str_remove_6_d_7_more
     b	.L_loop_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
     add	r4, sp, #4
@@ -264,7 +261,6 @@ DrawListPrompt:
     add	r5, sp, #132
     ldr	r6, =str_add_6_d_7_more
     b	.L_loop_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case:
     ldr	r2, [r3, #0]
@@ -301,7 +297,6 @@ DrawListPrompt:
     ldr	r6, =str_you_can_still_select_6_d_7_cards
 .L_loop_4:
     b	.L_loop_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
     ldr	r2, [r3, #0]
@@ -336,7 +331,6 @@ DrawListPrompt:
     sub	r2, r1, r0
 .L_skip_31:
     b	.L_skip_36
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_35:
     movs	r2, #0
@@ -457,5 +451,4 @@ DrawListPrompt:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

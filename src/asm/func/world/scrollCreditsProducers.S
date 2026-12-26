@@ -144,7 +144,6 @@ ScrollCreditsProducers:
 .L_loop:
     movs	r0, #0
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     ldrb	r1, [r6, #16]
@@ -181,5 +180,4 @@ ScrollCreditsProducers:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

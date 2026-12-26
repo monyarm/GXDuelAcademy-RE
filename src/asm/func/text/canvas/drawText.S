@@ -11,8 +11,8 @@ DrawText:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     mov	sl, r2
-    ldr	r3, .L_pool_1
-    ldr	r5, .L_pool_2
+    ldr	r3, =font_desc_height
+    ldr	r5, =TextState
     ldrb	r6, [r5, #8]
     lsl	r2, r6, #30
     lsr	r2, r2, #31
@@ -28,20 +28,12 @@ DrawText:
     ldrh	r1, [r5, #12]
     and	r0, r1
     strh	r0, [r5, #12]
-    ldr	r0, .L_pool_3
+    ldr	r0, =~TextState_bottom_MASK
     ldrh	r2, [r5, #14]
     and	r0, r2
     strh	r0, [r5, #14]
     b	.L_loop_test
-.L_poolA:
-.L_pool_1:
-    .word font_desc_height
-.L_poolA_2:
-.L_pool_2:
-    .word TextState
-.L_poolA_3:
-.L_pool_3:
-    .word 0xFFFFFC00
+    .ltorg
 .L_loop_body:
     lsl	r0, r0, #24
     cmp	r0, #0
@@ -105,7 +97,7 @@ DrawText:
 .L_spec:
     ldr	r6, [sp, #4]
     mov	r8, r6
-    ldr	r1, .L_pool_4
+    ldr	r1, =TextState
     ldrb	r1, [r1, #15]
     lsl	r0, r1, #25
     lsr	r0, r0, #27
@@ -113,15 +105,13 @@ DrawText:
     add	r0, r2, r0
     add	r9, r0
     b	.L_wrap
-.L_poolB:
-.L_pool_4:
-    .word TextState
+    .ltorg
 .L_digit:
     cmp	r6, #57	@ 0x39
     bgt	.L_wrap
     cmp	r6, #48	@ 0x30
     blt	.L_wrap
-    ldr	r3, .L_pool_5
+    ldr	r3, =0x0000FFF0
     add	r0, r3, #0
     mov	r5, sl
     and	r5, r0
@@ -133,33 +123,27 @@ DrawText:
 .L_wrap:
     add	r4, #1
     b	.L_loop_test
-    .hword 0x0000 @ pad to align pool
-.L_poolC:
-.L_pool_5:
-    .word 0x0000FFF0
+    .ltorg
 .L_ctl:
     lsl	r0, r1, #24
     cmp	r0, #0
     blt	.L_ctl_neg
-    ldr	r1, .L_pool_6
+    ldr	r1, =TextState
     ldrb	r1, [r1, #8]
     lsl	r0, r1, #30
     lsr	r0, r0, #31
     add	r0, #5
     b	.L_ctl_common
-    .hword 0x0000 @ pad to align pool
-.L_poolD:
-.L_pool_6:
-    .word TextState
+    .ltorg
 .L_ctl_neg:
     movs	r0, #2
-    ldr	r2, .L_pool_7
+    ldr	r2, =TextState
     ldrb	r2, [r2, #8]
     and	r0, r2
     add	r0, #10
 .L_ctl_common:
     str	r0, [sp, #16]
-    ldr	r5, .L_pool_7
+    ldr	r5, =TextState
     movs	r0, #1
     ldrb	r3, [r5, #16]
     and	r0, r3
@@ -182,10 +166,7 @@ DrawText:
     add	r0, #5
     mul	r1, r0
     b	.L_104
-    .hword 0x0000 @ pad to align pool
-.L_poolE:
-.L_pool_7:
-    .word TextState
+    .ltorg
 .L_100:
     movs	r0, #2
     ldrb	r5, [r5, #8]
@@ -193,7 +174,7 @@ DrawText:
     add	r1, r0, #0
     add	r1, #10
 .L_104:
-    ldr	r5, .L_pool_8
+    ldr	r5, =TextState
     ldrh	r2, [r5, #10]
     lsl	r0, r2, #20
     lsr	r0, r0, #22
@@ -239,9 +220,7 @@ DrawText:
 .L_124:
     add	r2, r4, r5
     b	.L_130
-.L_poolF:
-.L_pool_8:
-    .word TextState
+    .ltorg
 .L_128:
     add	r0, r4, r5
     movs	r1, #0
@@ -288,12 +267,12 @@ DrawText:
     cmp	r3, #128	@ 0x80
     bls	.L_150
     movs	r1, #2
-    ldr	r2, .L_pool_9
+    ldr	r2, =TextState
     ldrb	r2, [r2, #8]
     and	r1, r2
     add	r1, #10
     add	r1, r7, r1
-    ldr	r5, .L_pool_9
+    ldr	r5, =TextState
     ldrh	r5, [r5, #10]
     lsl	r0, r5, #20
     lsr	r0, r0, #22
@@ -312,7 +291,7 @@ DrawText:
     beq	.L_160
     ldr	r1, [sp, #4]
     mov	r8, r1
-    ldr	r2, .L_pool_9
+    ldr	r2, =TextState
     ldrb	r2, [r2, #15]
     lsl	r0, r2, #25
     lsr	r0, r0, #27
@@ -323,7 +302,6 @@ DrawText:
     ldr	r5, [sp, #4]
     cmp	r8, r5
     bne	.L_1c0
-.L_160b:
     movs	r1, #0
     ldrb	r6, [r4, #0]
     cmp	r6, #32
@@ -344,10 +322,7 @@ DrawText:
     cmp	r0, #9
     blt	.L_16e
     b	.L_168
-    .hword 0x0000 @ pad to align pool
-.L_poolG:
-.L_pool_9:
-    .word TextState
+    .ltorg
 .L_16c:
     cmp	r0, #64	@ 0x40
     bne	.L_16e
@@ -368,7 +343,7 @@ DrawText:
     and	r0, r2
     cmp	r0, #6
     bhi	.L_1d6
-    ldr	r3, .L_pool_10
+    ldr	r3, =0x0000FFF7
     add	r0, r3, #0
     mov	r3, sl
     and	r3, r0
@@ -385,9 +360,7 @@ DrawText:
     add	r2, #1
     bl	DrawAsciiGlyph
     b	.L_1d6
-.L_poolH:
-.L_pool_10:
-    .word 0x0000FFF7
+    .ltorg
 .L_1d4:
     mov	r1, r8
     add	r1, #1
@@ -415,7 +388,7 @@ DrawText:
     bl	DrawSjisGlyph
     add	r4, #2
 .L_1de:
-    ldr	r5, .L_pool_11
+    ldr	r5, =TextState
     ldrh	r2, [r5, #12]
     lsr	r0, r2, #6
     ldr	r3, [sp, #16]
@@ -435,10 +408,10 @@ DrawText:
     add	r1, r9
     cmp	r0, r1
     bge	.L_1e8
-    ldr	r6, .L_pool_12
+    ldr	r6, =0x000003FF
     add	r0, r6, #0
     and	r1, r0
-    ldr	r6, .L_pool_13
+    ldr	r6, =0xFFFFFC00
     add	r0, r6, #0
     and	r0, r2
     orr	r0, r1
@@ -461,12 +434,4 @@ DrawText:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
-.L_poolI:
-.L_pool_11:
-    .word TextState
-.L_poolI_2:
-.L_pool_12:
-    .word 0x000003FF
-.L_poolI_3:
-.L_pool_13:
-    .word 0xFFFFFC00
+    .ltorg

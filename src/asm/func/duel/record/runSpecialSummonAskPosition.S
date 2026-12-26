@@ -42,7 +42,6 @@ RunSpecialSummonAskPosition:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case
@@ -276,7 +275,6 @@ RunSpecialSummonAskPosition:
     add	r0, r4, #0
     bl	ActionMoveCard
     b	.L_skip_16
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
     ldr	r4, =MonsterRecord
@@ -332,10 +330,9 @@ RunSpecialSummonAskPosition:
     strh	r0, [r2, #0]
     movs	r0, #0
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    .hword 0x7961
+    ldrb	r1, [r4, #5]
     lsl	r0, r1, #30
     cmp	r0, #0
     bge	.L_skip_19
@@ -374,7 +371,7 @@ RunSpecialSummonAskPosition:
     b	.L_return
     .ltorg
 .L_case_6:
-    .hword 0x78E1
+    ldrb	r1, [r4, #3]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     ldrb	r1, [r4, #2]
@@ -399,7 +396,6 @@ RunSpecialSummonAskPosition:
     and	r0, r2
     strb	r0, [r1, #0]
     add	r1, #1
-.L_skip_18:
     movs	r0, #16
     neg	r0, r0
     ldrb	r3, [r1, #0]
@@ -418,7 +414,6 @@ RunSpecialSummonAskPosition:
     strh	r0, [r5, #0]
     movs	r0, #0
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     movs	r0, #1

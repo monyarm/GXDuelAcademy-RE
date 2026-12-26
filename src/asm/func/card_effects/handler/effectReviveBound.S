@@ -133,7 +133,6 @@ EffectReviveBound:
     bgt	.L_skip_15
     sub	r0, #23
     b	.L_skip_16
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
     ldr	r0, =CARD_CATHEDRAL_OF_NOBLES
@@ -144,7 +143,6 @@ EffectReviveBound:
     cmp	r2, r0
     beq	.L_skip_14
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
     ldr	r0, =CARD_RE_FUSION
@@ -166,7 +164,6 @@ EffectReviveBound:
     cmp	r2, r0
     beq	.L_skip_12
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_14:
     ldrb	r6, [r6, #0]
@@ -237,7 +234,6 @@ EffectReviveBound:
     cmp	r4, r0
     beq	.L_skip_21
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_22:
     ldr	r0, =CARD_RE_FUSION
@@ -255,7 +251,6 @@ EffectReviveBound:
     add	r2, r1, #0
     bl	DestroyCard
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     ldr	r5, =card_number_to_id

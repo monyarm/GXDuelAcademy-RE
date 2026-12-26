@@ -8,23 +8,19 @@ F_08066B24:
     push	{r5, r6, r7}
     sub	sp, #8
     add	r6, r0, #0
-    ldr	r0, .L_pool
+    ldr	r0, =BattleState
     ldrb	r4, [r0, #11]
     mov	sl, r0
     cmp	r4, #5
     bls	.L_skip
-    bl	F_080674CA
+    bl	.L_return_1
 .L_skip:
     lsl	r0, r4, #2
-    ldr	r1, .L_pool_2
+    ldr	r1, =.L_jumptable
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
-.L_pool:
-    .word BattleState
-.L_pool_2:
-    .word .L_jumptable
+    .ltorg
 .L_jumptable:
     .word .L_case
     .word .L_case_2
@@ -53,8 +49,8 @@ F_08066B24:
     movs	r0, #4
     bl	.L_F_0806744A
 .L_skip_2:
-    ldr	r4, .L_pool_3
-    ldr	r3, .L_pool_4
+    ldr	r4, =card_number_to_id
+    ldr	r3, =Duelist
     mov	r2, sl
     ldr	r0, [r2, #0]
     lsl	r5, r0, #11
@@ -71,7 +67,7 @@ F_08066B24:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, .L_pool_5
+    ldr	r2, =0x00002B08
     mov	ip, r2
     mov	r2, ip
     mul	r2, r0
@@ -99,14 +95,9 @@ F_08066B24:
     cmp	r1, r0
     beq	.L_skip_6
     b	.L_skip_7
-.L_pool_3:
-    .word card_number_to_id
-.L_pool_4:
-    .word Duelist
-.L_pool_5:
-    .word 0x00002B08
+    .ltorg
 .L_skip_5:
-    ldr	r0, .L_pool_6
+    ldr	r0, =CARD_NINJA_GRANDMASTER_SASUKE
     cmp	r1, r0
     bne	.L_skip_8
     b	.L_skip_9
@@ -115,16 +106,14 @@ F_08066B24:
     bgt	.L_skip_10
     sub	r0, #7
     b	.L_skip_11
-.L_pool_6:
-    .word 0x000017DF
+    .ltorg
 .L_skip_10:
-    ldr	r0, .L_pool_7
+    ldr	r0, =0x00001823
 .L_skip_11:
     cmp	r1, r0
     beq	.L_skip_4
     b	.L_skip_7
-.L_pool_7:
-    .word 0x00001823
+    .ltorg
 .L_skip_6:
     mov	r0, sl
     ldrh	r0, [r0, #2]
@@ -206,7 +195,7 @@ F_08066B24:
     movs	r0, #59
     cmp	r6, #0
     beq	.L_skip_15
-    ldr	r0, .L_pool_8
+    ldr	r0, =0x0000803B
 .L_skip_15:
     mov	r3, sl
     ldr	r1, [r3, #0]
@@ -215,9 +204,7 @@ F_08066B24:
     movs	r2, #14
     bl	QueueActionParams
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
-.L_pool_8:
-    .word 0x0000803B
+    .ltorg
 .L_skip_4:
     mov	r0, sl
     ldrh	r0, [r0, #2]
@@ -236,7 +223,7 @@ F_08066B24:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r7, .L_pool_9
+    ldr	r7, =0x00002B08
     mul	r0, r7
     add	r1, r1, r0
     add	r1, r9
@@ -291,17 +278,13 @@ F_08066B24:
     bne	.L_skip_7
     lsl	r0, r6, #31
     add	r1, r2, #0
-    ldr	r2, .L_pool_10
+    ldr	r2, =0x22600000
     orr	r1, r2
     orr	r0, r1
     lsr	r1, r3, #24
     lsr	r2, r5, #24
     b	.L_skip_17
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
-.L_pool_9:
-    .word 0x00002B08
-.L_pool_10:
-    .word 0x22600000
+    .ltorg
 .L_skip_9:
     mov	r2, sl
     ldrh	r2, [r2, #2]
@@ -376,15 +359,14 @@ F_08066B24:
     and	r0, r1
     lsl	r0, r0, #31
     lsr	r1, r5, #24
-    ldr	r2, .L_pool_11
+    ldr	r2, =0x22600000
     orr	r1, r2
     orr	r0, r1
     lsr	r1, r5, #24
     b	.L_skip_18
-.L_pool_11:
-    .word 0x22600000
+    .ltorg
 .L_skip_7:
-    ldr	r1, .L_pool_12
+    ldr	r1, =BattleState
     ldrb	r0, [r1, #11]
     add	r0, #1
     strb	r0, [r1, #11]
@@ -395,8 +377,8 @@ F_08066B24:
     beq	.L_skip_19
     b	.L_skip_20
 .L_skip_19:
-    ldr	r5, .L_pool_12
-    ldr	r2, .L_pool_13
+    ldr	r5, =BattleState
+    ldr	r2, =Duelist
     mov	sl, r2
     ldrh	r3, [r5, #2]
     lsl	r2, r3, #19
@@ -414,7 +396,7 @@ F_08066B24:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r7, .L_pool_14
+    ldr	r7, =0x00002B08
     mul	r0, r7
     add	r1, r1, r0
     add	r1, sl
@@ -469,14 +451,9 @@ F_08066B24:
     add	r0, r6, #0
     bl	QueueShowDeckTopCard
     b	.L_skip_22
-.L_pool_12:
-    .word BattleState
-.L_pool_13:
-    .word Duelist
-.L_pool_14:
-    .word 0x00002B08
+    .ltorg
 .L_skip_21:
-    ldr	r3, .L_pool_15
+    ldr	r3, =card_number_to_id
     ldr	r0, [r5, #0]
     lsl	r4, r0, #11
     lsr	r1, r4, #24
@@ -497,7 +474,7 @@ F_08066B24:
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r0, r3
-    ldr	r1, .L_pool_16
+    ldr	r1, =CARD_DRILLROID
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_23
@@ -524,22 +501,18 @@ F_08066B24:
     bge	.L_skip_23
     lsl	r0, r6, #31
     b	.L_skip_24
-.L_pool_15:
-    .word card_number_to_id
-.L_pool_16:
-    .word 0x000018F3
+    .ltorg
 .L_skip_23:
-    ldr	r1, .L_pool_17
+    ldr	r1, =BattleState
     ldrb	r0, [r1, #11]
     add	r0, #1
     strb	r0, [r1, #11]
 .L_skip_22:
-    ldr	r1, .L_pool_17
+    ldr	r1, =BattleState
     ldrb	r0, [r1, #11]
     add	r0, #1
     b	.L_skip_25
-.L_pool_17:
-    .word BattleState
+    .ltorg
 .L_case_3:
     bl	F_08066668
     lsl	r0, r0, #16
@@ -547,9 +520,9 @@ F_08066B24:
     beq	.L_skip_26
     b	.L_skip_20
 .L_skip_26:
-    ldr	r1, .L_pool_18
+    ldr	r1, =Duelist
     mov	sl, r1
-    ldr	r5, .L_pool_19
+    ldr	r5, =BattleState
     ldrh	r3, [r5, #2]
     lsl	r2, r3, #19
     lsr	r1, r2, #24
@@ -566,7 +539,7 @@ F_08066B24:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r7, .L_pool_20
+    ldr	r7, =0x00002B08
     mul	r0, r7
     add	r1, r1, r0
     add	r1, sl
@@ -584,7 +557,7 @@ F_08066B24:
     and	r1, r2
     orr	r1, r0
     strb	r1, [r5, #0]
-    ldr	r0, .L_pool_21
+    ldr	r0, =0x0000148E
     movs	r1, #135
     lsl	r1, r1, #1
     str	r1, [sp, #0]
@@ -601,7 +574,7 @@ F_08066B24:
     and	r0, r1
     strb	r0, [r5, #0]
 .L_skip_27:
-    ldr	r3, .L_pool_22
+    ldr	r3, =card_number_to_id
     ldr	r0, [r5, #0]
     lsl	r4, r0, #11
     lsr	r1, r4, #24
@@ -622,7 +595,7 @@ F_08066B24:
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r0, r3
-    ldr	r1, .L_pool_23
+    ldr	r1, =CARD_DRILLROID
     mov	ip, r3
     ldrh	r0, [r0, #0]
     cmp	r0, r1
@@ -654,7 +627,7 @@ F_08066B24:
     lsl	r0, r0, #31
 .L_skip_24:
     lsr	r1, r4, #24
-    ldr	r2, .L_pool_24
+    ldr	r2, =0x22600000
     orr	r1, r2
     orr	r0, r1
     lsr	r1, r4, #24
@@ -665,7 +638,7 @@ F_08066B24:
     movs	r0, #98
     cmp	r6, #0
     beq	.L_skip_29
-    ldr	r0, .L_pool_25
+    ldr	r0, =0x00008062
 .L_skip_29:
     ldr	r1, [r5, #0]
     lsl	r1, r1, #11
@@ -674,7 +647,7 @@ F_08066B24:
     movs	r0, #59
     cmp	r6, #0
     beq	.L_skip_30
-    ldr	r0, .L_pool_26
+    ldr	r0, =0x0000803B
 .L_skip_30:
     ldr	r1, [r5, #0]
     lsl	r1, r1, #11
@@ -684,29 +657,11 @@ F_08066B24:
     movs	r0, #5
     strb	r0, [r5, #11]
     movs	r0, #0
-    b	F_080674CC
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
-.L_pool_18:
-    .word Duelist
-.L_pool_19:
-    .word BattleState
-.L_pool_20:
-    .word 0x00002B08
-.L_pool_21:
-    .word 0x0000148E
-.L_pool_22:
-    .word card_number_to_id
-.L_pool_23:
-    .word 0x000018F3
-.L_pool_24:
-    .word 0x22600000
-.L_pool_25:
-    .word 0x00008062
-.L_pool_26:
-    .word 0x0000803B
+    b	.L_return
+    .ltorg
 .L_skip_28:
-    ldr	r4, .L_pool_27
-    ldr	r3, .L_pool_28
+    ldr	r4, =Duelist
+    ldr	r3, =BattleState
     ldrh	r0, [r3, #2]
     lsl	r2, r0, #19
     lsr	r1, r2, #24
@@ -720,7 +675,7 @@ F_08066B24:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, .L_pool_29
+    ldr	r2, =0x00002B08
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -729,14 +684,14 @@ F_08066B24:
     lsr	r0, r0, #16
     add	r0, ip
     ldrh	r1, [r0, #0]
-    ldr	r0, .L_pool_30
+    ldr	r0, =CARD_ORD_5379
     mov	sl, r3
     mov	r9, r4
     cmp	r1, r0
     beq	.L_skip_31
     cmp	r1, r0
     bgt	.L_skip_32
-    ldr	r0, .L_pool_31
+    ldr	r0, =CARD_KISEITAI
     cmp	r1, r0
     beq	.L_skip_33
     cmp	r1, r0
@@ -745,39 +700,25 @@ F_08066B24:
     cmp	r1, r0
     beq	.L_skip_33
     b	.L_skip_35
-.L_pool_27:
-    .word Duelist
-.L_pool_28:
-    .word BattleState
-.L_pool_29:
-    .word 0x00002B08
-.L_pool_30:
-    .word 0x00001503
-.L_pool_31:
-    .word 0x00001370
+    .ltorg
 .L_skip_34:
-    ldr	r0, .L_pool_32
+    ldr	r0, =0x000014FD
     b	.L_skip_36
-.L_pool_32:
-    .word 0x000014FD
+    .ltorg
 .L_skip_32:
-    ldr	r0, .L_pool_33
+    ldr	r0, =CARD_TSUKUYOMI
     cmp	r1, r0
     beq	.L_skip_31
     cmp	r1, r0
     bgt	.L_skip_37
-    ldr	r0, .L_pool_34
+    ldr	r0, =0x00001526
 .L_skip_36:
     cmp	r1, r0
     beq	.L_skip_31
     b	.L_skip_35
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
-.L_pool_33:
-    .word 0x00001694
-.L_pool_34:
-    .word 0x00001526
+    .ltorg
 .L_skip_37:
-    ldr	r0, .L_pool_35
+    ldr	r0, =CARD_MARSHMALLON
     cmp	r1, r0
     beq	.L_skip_31
     add	r0, #126
@@ -792,8 +733,7 @@ F_08066B24:
     mov	r2, sl
     strb	r0, [r2, #0]
     b	.L_skip_35
-.L_pool_35:
-    .word 0x00001770
+    .ltorg
 .L_skip_33:
     mov	r0, sl
     ldrh	r0, [r0, #2]
@@ -812,7 +752,7 @@ F_08066B24:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r7, .L_pool_36
+    ldr	r7, =0x00002B08
     mul	r0, r7
     add	r1, r1, r0
     add	r1, r9
@@ -907,11 +847,10 @@ F_08066B24:
     ldrb	r1, [r3, #0]
     and	r0, r1
     strb	r0, [r3, #0]
-    b	F_080674CA
-.L_pool_36:
-    .word 0x00002B08
+    b	.L_return_1
+    .ltorg
 .L_skip_38:
-    ldr	r1, .L_pool_37
+    ldr	r1, =BattleState
     movs	r0, #9
     neg	r0, r0
     ldrb	r2, [r1, #0]
@@ -924,27 +863,24 @@ F_08066B24:
     add	r0, #1
     strb	r0, [r3, #11]
     movs	r0, #0
-    b	F_080674CC
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
-.L_pool_37:
-    .word BattleState
+    b	.L_return
+    .ltorg
 .L_case_4:
     bl	F_08066668
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_39
 .L_skip_20:
-    ldr	r1, .L_pool_38
+    ldr	r1, =BattleState
     movs	r0, #0
     strb	r0, [r1, #10]
     strb	r0, [r1, #11]
-    b	F_080674CC
-.L_pool_38:
-    .word BattleState
+    b	.L_return
+    .ltorg
 .L_skip_39:
-    ldr	r3, .L_pool_39
-    ldr	r7, .L_pool_40
-    ldr	r0, .L_pool_41
+    ldr	r3, =card_number_to_id
+    ldr	r7, =Duelist
+    ldr	r0, =BattleState
     mov	sl, r0
     ldrh	r1, [r0, #2]
     lsl	r4, r1, #19
@@ -962,7 +898,7 @@ F_08066B24:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r5, .L_pool_42
+    ldr	r5, =0x00002B08
     mul	r0, r5
     add	r1, r1, r0
     add	r1, r1, r7
@@ -970,7 +906,7 @@ F_08066B24:
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r0, r3
-    ldr	r1, .L_pool_43
+    ldr	r1, =CARD_REFLECT_BOUNDER
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_40
@@ -1045,21 +981,12 @@ F_08066B24:
     movs	r0, #5
     mov	r1, sl
     strb	r0, [r1, #10]
-    b	F_080674CA
-.L_pool_39:
-    .word card_number_to_id
-.L_pool_40:
-    .word Duelist
-.L_pool_41:
-    .word BattleState
-.L_pool_42:
-    .word 0x00002B08
-.L_pool_43:
-    .word 0x0000129A
+    b	.L_return_1
+    .ltorg
 .L_skip_40:
     movs	r0, #1
     sub	r0, r0, r6
-    ldr	r4, .L_pool_44
+    ldr	r4, =BattleState
     ldr	r2, [r4, #0]
     lsl	r2, r2, #11
     lsr	r2, r2, #24
@@ -1074,13 +1001,11 @@ F_08066B24:
     add	r0, #1
     strb	r0, [r4, #11]
     movs	r0, #0
-    b	F_080674CC
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
-.L_pool_44:
-    .word BattleState
+    b	.L_return
+    .ltorg
 .L_case_5:
-    ldr	r3, .L_pool_45
-    ldr	r0, .L_pool_46
+    ldr	r3, =card_number_to_id
+    ldr	r0, =Duelist
     mov	r9, r0
     mov	r1, sl
     ldr	r0, [r1, #0]
@@ -1099,7 +1024,7 @@ F_08066B24:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r5, .L_pool_47
+    ldr	r5, =0x00002B08
     mul	r0, r5
     add	r1, r1, r0
     add	r1, r9
@@ -1107,11 +1032,11 @@ F_08066B24:
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r0, r3
-    ldr	r1, .L_pool_48
+    ldr	r1, =CARD_DISC_FIGHTER
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     beq	.L_skip_41
-    b	F_080674CA
+    b	.L_return_1
 .L_skip_41:
     mov	r0, sl
     ldrh	r0, [r0, #2]
@@ -1134,7 +1059,7 @@ F_08066B24:
     ldrb	r1, [r1, #0]
     lsl	r0, r1, #26
     cmp	r0, #0
-    .hword 0xDA73   @ bge.n	0x80674ca
+    bge	.L_return_1
     add	r1, r2, #0
     mov	r0, r8
     and	r0, r1
@@ -1151,12 +1076,12 @@ F_08066B24:
     add	r0, #44
     add	r1, r1, r0
     ldr	r1, [r1, #0]
-    ldr	r0, .L_pool_49
+    ldr	r0, =0x000007CF
     cmp	r1, r0
-    .hword 0xD960   @ bls.n	0x80674ca
+    bls	.L_return_1
     lsl	r0, r6, #31
     lsr	r1, r4, #24
-    ldr	r2, .L_pool_50
+    ldr	r2, =0x22600000
     orr	r1, r2
     orr	r0, r1
     lsr	r1, r4, #24
@@ -1169,7 +1094,7 @@ F_08066B24:
     movs	r0, #98
     cmp	r6, #0
     beq	.L_skip_42
-    ldr	r0, .L_pool_51
+    ldr	r0, =0x00008062
 .L_skip_42:
     mov	r2, sl
     ldr	r1, [r2, #0]
@@ -1179,7 +1104,7 @@ F_08066B24:
     movs	r0, #59
     cmp	r6, #0
     beq	.L_skip_43
-    ldr	r0, .L_pool_52
+    ldr	r0, =0x0000803B
 .L_skip_43:
     mov	r3, sl
     ldr	r1, [r3, #0]
@@ -1193,26 +1118,10 @@ F_08066B24:
 .L_skip_25:
     strb	r0, [r1, #11]
     movs	r0, #0
-    b	F_080674CC
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
-.L_pool_45:
-    .word card_number_to_id
-.L_pool_46:
-    .word Duelist
-.L_pool_47:
-    .word 0x00002B08
-.L_pool_48:
-    .word 0x00001752
-.L_pool_49:
-    .word 0x000007CF
-.L_pool_50:
-    .word 0x22600000
-.L_pool_51:
-    .word 0x00008062
-.L_pool_52:
-    .word 0x0000803B
+    b	.L_return
+    .ltorg
 .L_case_6:
-    ldr	r4, .L_pool_53
+    ldr	r4, =Duelist
     mov	r3, sl
     ldrh	r3, [r3, #2]
     lsl	r2, r3, #19
@@ -1228,7 +1137,7 @@ F_08066B24:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, .L_pool_54
+    ldr	r2, =0x00002B08
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -1245,14 +1154,22 @@ F_08066B24:
     mov	r0, sl
     strb	r2, [r0, #11]
     movs	r0, #0
-    b	F_080674CC
-.L_pool_53:
-    .word Duelist
-.L_pool_54:
-    .word 0x00002B08
+    b	.L_return
+    .ltorg
 .L_skip_44:
     movs	r1, #0
     movs	r0, #4
     mov	r2, sl
     strb	r0, [r2, #10]
     strb	r1, [r2, #11]
+.L_return_1:
+    movs	r0, #1
+.L_return:
+    add	sp, #8
+    pop	{r3, r4, r5}
+    mov	r8, r3
+    mov	r9, r4
+    mov	sl, r5
+    pop	{r4, r5, r6, r7}
+    pop	{r1}
+    bx	r1

@@ -11,7 +11,7 @@ void SetLayerPosition(u16 layer, u32 position);
 
 /* at a place */
 s32 EventNpcFadeIn(const u16 *args) {
-    u32 character = args[0] & 0xFF;
+    u32 character = LOW_BYTE(args[0]);
     s32 place = HIGH_BYTE(args[0]);
     u16 done = 0;
     u32 i;

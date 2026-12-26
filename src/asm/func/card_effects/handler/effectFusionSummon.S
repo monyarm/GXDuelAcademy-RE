@@ -96,16 +96,13 @@ EffectFusionSummon:
     str	r0, [r3, #36]
     movs	r0, #126
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r0, .L_pool_1
+    ldr	r0, =str_select_fusion_monster_in_the_list_to_spe
     bl	AskQuestion
     movs	r0, #127
     b	.L_skip_6
-    .hword 0x0000
-.L_pool_1:
-    .word str_select_fusion_monster_in_the_list_to_spe
+    .ltorg
 .L_case_7:
     ldrb	r3, [r7, #0]
     lsl	r0, r3, #31
@@ -139,7 +136,6 @@ EffectFusionSummon:
     bl	FusionSummonDialogue
     movs	r0, #126
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
     ldr	r0, =DuelState
@@ -219,7 +215,7 @@ EffectFusionSummon:
     b	.L_skip_10
     .ltorg
 .L_skip_9:
-    ldr	r1, .L_pool_2
+    ldr	r1, =str_select_6_d_7_monsters_in_the_list_to_use
     ldr	r2, =card_type_category_lut
     ldrb	r6, [r6, #0]
     lsl	r0, r6, #4
@@ -233,8 +229,6 @@ EffectFusionSummon:
     bl	AskQuestion
     movs	r0, #125
     b	.L_skip_6
-.L_pool_2:
-    .word str_select_6_d_7_monsters_in_the_list_to_use
     .ltorg
 .L_case_5:
     movs	r0, #6
@@ -296,7 +290,6 @@ EffectFusionSummon:
 .L_skip_10:
     movs	r0, #124
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
     ldr	r1, =card_type_category_lut
@@ -468,7 +461,6 @@ EffectFusionSummon:
 .L_skip_18:
     movs	r0, #99
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
     ldr	r1, =DuelProgress
@@ -489,7 +481,6 @@ EffectFusionSummon:
     movs	r3, #1
     bl	RecordSpecialSummon
     b	.L_skip_21
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_20:
     ldrb	r1, [r7, #0]
@@ -539,7 +530,7 @@ EffectFusionSummon:
     movs	r1, #127
     and	r0, r1
     lsl	r0, r0, #5
-    ldr	r1, =0xFFFFF01F
+    ldr	r1, =~Duelist_fusion_summons_MASK
     and	r1, r2
     orr	r1, r0
     strh	r1, [r3, #22]
@@ -575,7 +566,6 @@ EffectFusionSummon:
 .L_skip_24:
     movs	r0, #97
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
     movs	r0, #0

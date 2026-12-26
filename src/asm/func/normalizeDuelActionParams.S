@@ -381,7 +381,6 @@ NormalizeDuelActionParams:
     ldr	r0, =0x00007FFF
     and	r4, r0
     b	.L_case_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
     orr	r4, r1

@@ -260,7 +260,6 @@ F_080AE1D0:
     ldr	r2, [r7, #44]
     ldr	r3, [r7, #48]
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_loop_9:
     movs	r5, #0

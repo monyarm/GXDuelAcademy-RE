@@ -41,4 +41,18 @@ s32 CountUnusedCards(u32, u32, u32, u32, u32);
         return 1;               \
     }
 
+/* the first argument of the npc and npc_move events */
+#define NPC_CHARACTER(arg) ((arg) & 0xFF)
+#define NPC_PLACE(arg)     (HIGH_BYTE(arg) & 15)
+#define NPC_LAYER(arg)     ((arg) >> 14) /* counted from 1 */
+#define NPC_NEW_PLACE(arg) (HIGH_BYTE(arg) & 0x7F)
+#define NPC_WAIT(arg)      ((arg) >> 15) /* the script goes on when the character is there */
+
+/* the first argument of set_counter and of add_counter */
+#define COUNTER_TO_SET(arg)    ((arg) & 0x3FFF)
+#define COUNTER_KEEP(arg)      HAS_BIT(arg, 14) /* it goes on at 0 */
+#define COUNTER_DAILY(arg)     ((arg) >> 15)    /* it counts down by the day */
+#define COUNTER_TO_ADD_TO(arg) ((arg) & 0x7FFF)
+#define COUNTER_ADDS(arg)      ((arg) >> 15) /* or it is taken from it */
+
 #endif

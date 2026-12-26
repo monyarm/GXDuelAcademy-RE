@@ -60,7 +60,6 @@ MoveFieldCursor:
     movs	r4, #9
     str	r4, [sp, #4]
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     cmp	r1, #0
@@ -343,7 +342,6 @@ MoveFieldCursor:
     asr	r0, r4, #24
     sub	r1, r1, r0
     b	.L_skip_34
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_33:
     sub	r1, r4, #1
@@ -444,7 +442,6 @@ MoveFieldCursor:
     movs	r1, #5
     bl	__divsi3
     b	.L_skip_49
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_48:
     add	r0, r6, #0
@@ -489,7 +486,6 @@ MoveFieldCursor:
     add	r1, #42
     strb	r0, [r1, #0]
     b	.L_skip_37
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_51:
     add	r0, r6, #0
@@ -817,7 +813,6 @@ MoveFieldCursor:
     movs	r0, #9
     strb	r0, [r4, #0]
     b	.L_skip_62
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_79:
     strb	r3, [r4, #0]
@@ -855,7 +850,6 @@ MoveFieldCursor:
     orr	r0, r1
     sub	r0, #1
     b	.L_skip_70
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_76:
     ldr	r4, =Duelist
@@ -909,7 +903,6 @@ MoveFieldCursor:
     strb	r4, [r2, #0]
     strb	r4, [r5, #0]
     b	.L_skip_62
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_82:
     mov	r7, ip
@@ -1089,7 +1082,6 @@ MoveFieldCursor:
     bcc	.L_skip_84
     strb	r4, [r3, #0]
     b	.L_skip_84
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_95:
     ldr	r7, =Duelist
@@ -1137,7 +1129,6 @@ MoveFieldCursor:
     movs	r0, #9
     strb	r0, [r4, #0]
     b	.L_skip_84
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_100:
     strb	r5, [r4, #0]

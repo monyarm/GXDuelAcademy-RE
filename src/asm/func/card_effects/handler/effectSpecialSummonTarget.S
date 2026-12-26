@@ -140,7 +140,6 @@ EffectSpecialSummonTarget:
     bgt	.L_skip_26
     sub	r0, #2
     b	.L_skip_27
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_26:
     ldr	r0, =CARD_SPIRIT_CALLER
@@ -159,7 +158,6 @@ EffectSpecialSummonTarget:
     cmp	r1, r0
     beq	.L_skip_20
     b	.L_skip_18
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_28:
     ldr	r0, =CARD_D_D_M_DIFFERENT_DIMENSION_MASTER
@@ -212,7 +210,6 @@ EffectSpecialSummonTarget:
     movs	r2, #1
     movs	r3, #24
     b	.L_skip_32
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_16:
     movs	r3, #127
@@ -387,5 +384,4 @@ EffectSpecialSummonTarget:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

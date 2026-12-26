@@ -21,7 +21,7 @@ F_080D3130:
     mov	r8, r7
     cmp	r0, #0
     beq	.L_skip
-    ldr	r3, =0x0000180D
+    ldr	r3, =CardListScreen_b_pressed
     add	r3, r8
     movs	r0, #5
     neg	r0, r0
@@ -31,9 +31,9 @@ F_080D3130:
     neg	r1, r1
     and	r0, r1
     strb	r0, [r3, #0]
-    ldr	r1, =0x0000180E
+    ldr	r1, =CardListScreen_r_held_frames
     add	r1, r8
-    ldr	r0, =0xFFFFFE03
+    ldr	r0, =~CardListScreen_r_held_frames_MASK
     ldrh	r2, [r1, #0]
     and	r0, r2
     strh	r0, [r1, #0]
@@ -54,7 +54,7 @@ F_080D3130:
     and	r0, r5
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r3, =0x0000180D
+    ldr	r3, =CardListScreen_b_pressed
     add	r3, r8
     movs	r0, #5
     neg	r0, r0
@@ -64,9 +64,9 @@ F_080D3130:
     neg	r1, r1
     and	r0, r1
     strb	r0, [r3, #0]
-    ldr	r1, =0x0000180E
+    ldr	r1, =CardListScreen_r_held_frames
     add	r1, r8
-    ldr	r0, =0xFFFFFE03
+    ldr	r0, =~CardListScreen_r_held_frames_MASK
     ldrh	r2, [r1, #0]
     and	r0, r2
     strh	r0, [r1, #0]
@@ -81,7 +81,7 @@ F_080D3130:
     orr	r0, r7
     strb	r0, [r3, #0]
 .L_skip_2:
-    ldr	r5, =0x0000180D
+    ldr	r5, =CardListScreen_b_pressed
     add	r5, r8
     add	r0, r4, #0
     ldrb	r1, [r5, #0]
@@ -121,9 +121,9 @@ F_080D3130:
     neg	r1, r1
     and	r0, r1
     strb	r0, [r5, #0]
-    ldr	r1, =0x0000180E
+    ldr	r1, =CardListScreen_r_held_frames
     add	r1, r8
-    ldr	r0, =0xFFFFFE03
+    ldr	r0, =~CardListScreen_r_held_frames_MASK
     ldrh	r3, [r1, #0]
     and	r0, r3
     strh	r0, [r1, #0]
@@ -132,17 +132,17 @@ F_080D3130:
     str	r0, [r4, #0]
     bl	OpenListScrollBar
     ldr	r2, =PackOpening
-    ldr	r7, =0x000017A4
+    ldr	r7, =PackOpening_unk_17A4_0
     add	r2, r2, r7
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFFE01FF
+    ldr	r1, =~PackOpening_unk_17A4_9_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #5
     b	.L_skip_4
     .ltorg
 .L_skip_3:
-    ldr	r0, .L_pool_1
+    ldr	r0, =CardListScreen_b_pressed
     add	r0, r8
     mov	ip, r0
     ldrb	r7, [r0, #0]
@@ -159,7 +159,7 @@ F_080D3130:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r5, =0x0000180E
+    ldr	r5, =CardListScreen_r_held_frames
     add	r5, r8
     ldrh	r3, [r5, #0]
     lsl	r2, r3, #23
@@ -193,10 +193,10 @@ F_080D3130:
     and	r0, r1
     str	r0, [r2, #0]
     ldr	r2, =PackOpening
-    ldr	r3, =0x000017A4
+    ldr	r3, =PackOpening_unk_17A4_0
     add	r2, r2, r3
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFFE01FF
+    ldr	r1, =~PackOpening_unk_17A4_9_MASK
     and	r0, r1
     movs	r1, #224
     lsl	r1, r1, #4
@@ -204,9 +204,6 @@ F_080D3130:
     orr	r0, r1
     str	r0, [r2, #0]
     b	.L_return
-    .hword 0x0000
-.L_pool_1:
-    .word 0x0000180D
     .ltorg
 .L_skip_5:
     mov	r5, r8
@@ -222,7 +219,7 @@ F_080D3130:
     add	r0, r6, r1
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #1
-    ldr	r3, =0x000017A8
+    ldr	r3, =PackOpening_unk_17A8_1
     add	r1, r6, r3
     movs	r4, #1
     add	r0, r4, #0
@@ -292,9 +289,9 @@ F_080D3130:
     neg	r1, r1
     and	r0, r1
     strb	r0, [r2, #0]
-    ldr	r0, =0x0000180E
+    ldr	r0, =CardListScreen_r_held_frames
     add	r1, r5, r0
-    ldr	r0, =0xFFFFFE03
+    ldr	r0, =~CardListScreen_r_held_frames_MASK
     ldrh	r2, [r1, #0]
     and	r0, r2
     strh	r0, [r1, #0]
@@ -305,10 +302,10 @@ F_080D3130:
     and	r0, r1
     str	r0, [r2, #0]
     bl	StartChoosingGroup
-    ldr	r7, =0x000017A4
+    ldr	r7, =PackOpening_unk_17A4_0
     add	r2, r6, r7
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFFE01FF
+    ldr	r1, =~PackOpening_unk_17A4_9_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #2
@@ -318,7 +315,6 @@ F_080D3130:
     bl	PlaySfx
     movs	r0, #0
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
     lsr	r0, r4, #28
@@ -352,7 +348,6 @@ F_080D3130:
     orr	r0, r1
     strh	r0, [r2, #0]
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
     lsr	r3, r4, #28
@@ -503,16 +498,16 @@ F_080D3130:
     cmp	r0, #0
     beq	.L_skip_19
     ldr	r2, =PackOpening
-    ldr	r7, =0x000017A4
+    ldr	r7, =PackOpening_unk_17A4_0
     add	r3, r2, r7
     ldr	r0, [r3, #0]
-    ldr	r1, =0xFFFE01FF
+    ldr	r1, =~PackOpening_unk_17A4_9_MASK
     and	r0, r1
     movs	r1, #192
     lsl	r1, r1, #3
     orr	r0, r1
     str	r0, [r3, #0]
-    ldr	r0, =0x000017AC
+    ldr	r0, =PackOpening_unk_17AC
     add	r2, r2, r0
     movs	r0, #0
     strb	r0, [r2, #0]
@@ -526,10 +521,10 @@ F_080D3130:
     cmp	r0, #0
     beq	.L_skip_21
     ldr	r2, =PackOpening
-    ldr	r1, =0x000017A4
+    ldr	r1, =PackOpening_unk_17A4_0
     add	r2, r2, r1
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFFE01FF
+    ldr	r1, =~PackOpening_unk_17A4_9_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #3
@@ -551,7 +546,7 @@ F_080D3130:
     cmp	r0, #0
     beq	.L_return
     ldr	r2, =CardListScreen
-    ldr	r7, =0x0000180D
+    ldr	r7, =CardListScreen_b_pressed
     add	r4, r2, r7
     ldrb	r1, [r4, #0]
     add	r0, r3, #0
@@ -565,9 +560,9 @@ F_080D3130:
     neg	r1, r1
     and	r0, r1
     strb	r0, [r4, #0]
-    ldr	r0, =0x0000180E
+    ldr	r0, =CardListScreen_r_held_frames
     add	r1, r2, r0
-    ldr	r0, =0xFFFFFE03
+    ldr	r0, =~CardListScreen_r_held_frames_MASK
     ldrh	r3, [r1, #0]
     and	r0, r3
     strh	r0, [r1, #0]
@@ -579,10 +574,10 @@ F_080D3130:
     str	r0, [r2, #0]
     bl	StartChoosingGroup
     ldr	r2, =PackOpening
-    ldr	r0, =0x000017A4
+    ldr	r0, =PackOpening_unk_17A4_0
     add	r2, r2, r0
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFFE01FF
+    ldr	r1, =~PackOpening_unk_17A4_9_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #2

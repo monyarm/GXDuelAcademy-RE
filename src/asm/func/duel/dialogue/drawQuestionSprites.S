@@ -58,7 +58,6 @@ DrawQuestionSprites:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case
@@ -145,7 +144,6 @@ DrawQuestionSprites:
     movs	r2, #183
     bl	AddOamEntry
     b	.L_case_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
     ldr	r2, =PromptState
@@ -191,7 +189,6 @@ DrawQuestionSprites:
     lsl	r1, r1, #16
     lsr	r2, r1, #16
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     movs	r2, #68
@@ -221,7 +218,7 @@ DrawQuestionSprites:
     ldrh	r0, [r0, #0]
     cmp	r0, #1
     bne	.L_skip_7
-    ldr	r0, =0x00000811
+    ldr	r0, =PromptState_unk_811_7
     add	r1, r2, r0
     add	r0, r3, #0
     ldrb	r1, [r1, #0]
@@ -414,7 +411,6 @@ DrawQuestionSprites:
     movs	r0, #192
     lsl	r0, r0, #8
     b	.L_skip_18
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
     movs	r0, #176
@@ -463,5 +459,4 @@ DrawQuestionSprites:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

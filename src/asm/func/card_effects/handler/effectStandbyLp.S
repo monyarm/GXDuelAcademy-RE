@@ -69,7 +69,6 @@ EffectStandbyLp:
     b	.L_skip_20
 .L_skip_19:
     b	.L_skip_12
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
     ldr	r0, =CARD_BOWGANIAN
@@ -85,7 +84,6 @@ EffectStandbyLp:
     b	.L_skip_25
 .L_skip_24:
     b	.L_skip_12
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_23:
     ldr	r0, =CARD_WHITE_MAGICIAN_PIKERU
@@ -99,7 +97,6 @@ EffectStandbyLp:
     b	.L_skip_29
 .L_skip_28:
     b	.L_skip_12
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_18:
     movs	r0, #30
@@ -555,7 +552,6 @@ EffectStandbyLp:
     lsl	r1, r1, #4
     bl	GainLifePoints
     b	.L_skip_12
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_29:
     movs	r0, #30

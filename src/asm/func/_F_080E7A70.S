@@ -90,7 +90,7 @@ F_080E7A70:
     b	.L_skip_3
     .ltorg
 .L_case_2:
-    .hword 0x21A4
+    movs	r1, #164
     lsl	r1, r1, #1
     add	r0, r4, r1
     ldrh	r1, [r0, #0]
@@ -125,7 +125,6 @@ F_080E7A70:
 .L_loop:
     movs	r0, #0
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     movs	r0, #128
@@ -224,7 +223,6 @@ F_080E7A70:
     lsl	r1, r1, #1
     add	r3, r4, r1
     b	.L_skip_13
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
     ldr	r0, =SaveData
@@ -253,10 +251,9 @@ F_080E7A70:
     ldr	r0, =0xFFFFC03F
     and	r0, r3
     b	.L_skip_3
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
-    .hword 0x490E
+    ldr	r1, =debug_story_duels
     ldr	r4, =DebugMenu
     ldrh	r2, [r4, #4]
     lsl	r0, r2, #7
@@ -284,7 +281,6 @@ F_080E7A70:
     lsl	r0, r0, #1
     add	r3, r3, r0
     b	.L_skip_13
-    .word debug_story_duels
     .ltorg
 .L_case_5:
     movs	r1, #129
@@ -330,7 +326,7 @@ F_080E7A70:
     b	.L_loop
     .ltorg
 .L_skip_2:
-    ldr	r4, .L_pool_1
+    ldr	r4, =DebugMenu
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #29
     lsr	r0, r0, #9
@@ -356,8 +352,6 @@ F_080E7A70:
     cmp	r6, #2
     beq	.L_skip_19
     b	.L_skip_20
-.L_pool_1:
-    .word DebugMenu
     .ltorg
 .L_skip_18:
     cmp	r6, #5
@@ -379,7 +373,6 @@ F_080E7A70:
     lsl	r2, r2, #1
     bl	AddOamEntry
     b	.L_skip_22
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
     add	r2, r5, #1
@@ -497,7 +490,6 @@ F_080E7A70:
     b	.L_skip_31
 .L_skip_30:
     b	.L_skip_26
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_29:
     cmp	r0, #4
@@ -606,7 +598,6 @@ F_080E7A70:
     cmp	r0, #10
     bgt	.L_skip_40
     b	.L_skip_41
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_28:
     movs	r5, #99
@@ -713,7 +704,6 @@ F_080E7A70:
     sub	r1, #10
     strh	r1, [r0, #0]
     b	.L_skip_26
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_41:
     lsr	r0, r1, #28

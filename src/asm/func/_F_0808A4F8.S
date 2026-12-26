@@ -231,7 +231,7 @@ F_0808A4F8:
     bl	DrawText
     add	r7, #14
 .L_skip_10:
-    ldr	r0, =0x00002AF1
+    ldr	r0, =Duelist_unk_2AF1_0
     add	r4, r6, r0
     movs	r0, #7
     ldrb	r1, [r4, #0]
@@ -378,7 +378,7 @@ F_0808A4F8:
     bl	DrawSjisNumber
     add	r7, #16
 .L_skip_16:
-    ldr	r6, =0x00002B1A
+    ldr	r6, =DUELIST_SIZE + Duelist_monsters_destroyed_in_battle
     add	r6, r8
     ldrh	r0, [r6, #0]
     cmp	r0, #0

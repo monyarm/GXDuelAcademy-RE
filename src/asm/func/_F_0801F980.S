@@ -50,7 +50,6 @@ F_0801F980:
     b	.L_skip_3
 .L_skip_4:
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
     ldr	r0, =card_number_to_id
@@ -81,7 +80,6 @@ F_0801F980:
     blt	.L_skip_11
     add	r0, #11
     b	.L_skip_12
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
     ldr	r0, =CARD_QUEENS_DOUBLE
@@ -97,7 +95,6 @@ F_0801F980:
     b	.L_skip_5
 .L_skip_15:
     b	.L_skip_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_14:
     ldr	r0, =CARD_GEAR_GOLEM_THE_MOVING_FORTRESS
@@ -107,7 +104,6 @@ F_0801F980:
     cmp	r1, r0
     beq	.L_skip_17
     b	.L_skip_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     ldr	r0, =CARD_DRILLAGO
@@ -128,7 +124,6 @@ F_0801F980:
     cmp	r1, r0
     blt	.L_skip_11
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_19:
     ldr	r0, =CARD_AMPHIBIOUS_BUGROTH_MK_3
@@ -140,7 +135,6 @@ F_0801F980:
     cmp	r1, r0
     beq	.L_skip_22
     b	.L_skip_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_21:
     ldr	r0, =CARD_RAGING_FLAME_SPRITE
@@ -150,7 +144,6 @@ F_0801F980:
     cmp	r1, r0
     beq	.L_skip_23
     b	.L_skip_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_16:
     add	r0, r6, #0
@@ -204,7 +197,6 @@ F_0801F980:
     cmp	r0, #3
     beq	.L_skip_27
     b	.L_skip_25
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_26:
     movs	r0, #1
@@ -302,7 +294,6 @@ F_0801F980:
     cmp	r0, r1
     bne	.L_skip_32
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_31:
     add	r0, r2, #0

@@ -16,12 +16,12 @@ RunDebugDuel:
     bgt	.L_skip_2
     cmp	r4, #0
     beq	.L_skip_3
-    .hword 0xE085   @ b.n	0x80e82fc
+    b	.L_to_1
     .ltorg
 .L_skip_2:
     cmp	r4, #2
     beq	.L_skip_5
-    .hword 0xE080   @ b.n	0x80e82fc
+    b	.L_to_1
 .L_skip_3:
     ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
@@ -50,7 +50,7 @@ RunDebugDuel:
     b	.L_skip_7
     .ltorg
 .L_skip:
-    ldr	r6, [pc, #24]
+    ldr	r6, =DebugMenu
     ldrb	r2, [r6, #0]
     lsl	r1, r2, #29
     lsr	r0, r1, #29
@@ -63,9 +63,7 @@ RunDebugDuel:
     add	r1, r1, r2
     ldrh	r1, [r1, #0]
     b	.L_skip_10
-    .hword 0x0000
-    add	r2, pc, #0
-    lsl	r0, r0, #8
+    .ltorg
 .L_skip_8:
     lsr	r0, r1, #29
     lsr	r1, r1, #28
@@ -113,7 +111,6 @@ RunDebugDuel:
     ldr	r0, =0xFFFFC03F
     and	r0, r3
     b	.L_skip_12
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     movs	r1, #129
@@ -136,18 +133,18 @@ RunDebugDuel:
     ldr	r0, =0xFFFFC03F
     and	r0, r2
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
-    ldr	r0, [pc, #8]
+    ldr	r0, =0xFFFFC03F
     and	r0, r2
     movs	r1, #192
 .L_skip_14:
     orr	r0, r1
     strh	r0, [r6, #0]
     b	.L_skip_7
-    stmia	r0!, {r0, r1, r2, r3, r4, r5}
-    .hword 0xFFFF, 0x4A0B   @ vtbl.8	d20, {d15-d17}, d11
+    .ltorg
+.L_to_1:
+    ldr	r2, =0x000001F3
     add	r1, r5, r2
     movs	r0, #63
     ldrb	r3, [r1, #0]
@@ -173,6 +170,4 @@ RunDebugDuel:
     pop	{r4, r5, r6}
     pop	{r1}
     bx	r1
-    lsl	r3, r6, #7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

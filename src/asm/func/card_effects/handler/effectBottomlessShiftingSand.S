@@ -275,7 +275,6 @@ EffectBottomlessShiftingSand:
     bl	AskQuestion
     movs	r0, #127
     b	.L_skip_20
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
     ldrb	r1, [r5, #8]

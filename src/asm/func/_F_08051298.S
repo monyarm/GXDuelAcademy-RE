@@ -78,7 +78,6 @@ F_08051298:
     add	r1, r5, #0
     bl	DestroyCard
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
     ldr	r1, [r6, #48]
@@ -103,7 +102,6 @@ F_08051298:
     cmp	r0, #0
     beq	.L_skip_12
     b	.L_skip_13
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
     cmp	r0, #2
@@ -132,7 +130,6 @@ F_08051298:
     add	r5, sp, #256
     ldr	r4, =str_will_you_offer_a_monster_on_your_field_t_2
     b	.L_skip_16
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_14:
     add	r5, sp, #256
@@ -247,7 +244,6 @@ F_08051298:
     orr	r0, r1
     strb	r0, [r3, #0]
     b	.L_loop_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     ldr	r1, =DuelEngine
@@ -259,7 +255,7 @@ F_08051298:
     cmp	r0, #0
     bge	.L_loop_2
     ldr	r0, =PromptState
-    ldr	r3, =0x000005A2
+    ldr	r3, =DuelEngine_question_answer
     add	r1, r1, r3
     ldrh	r1, [r1, #0]
     ldr	r4, =PromptState_answer
@@ -277,7 +273,6 @@ F_08051298:
     mov	r2, r8
     strb	r0, [r2, #0]
     b	.L_loop_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     add	r0, r5, #0
@@ -306,7 +301,6 @@ F_08051298:
     lsl	r1, r1, #12
     lsr	r1, r1, #24
     b	.L_loop
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_19:
     ldr	r1, =upkeep_costs
@@ -322,7 +316,6 @@ F_08051298:
     cmp	r0, #0
     beq	.L_skip_22
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_21:
     cmp	r0, #2
@@ -377,7 +370,6 @@ F_08051298:
     add	r3, r5, #0
     bl	RequestTribute
     b	.L_skip_24
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_23:
     add	r0, r5, #0

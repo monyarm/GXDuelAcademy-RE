@@ -25,7 +25,7 @@ DrawCoinCall:
     lsl	r7, r0, #2
 .L_skip:
     ldr	r0, =DuelState
-    ldr	r2, =0x00000437
+    ldr	r2, =DuelState_setup_step
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     lsr	r0, r0, #4
@@ -64,7 +64,6 @@ DrawCoinCall:
     bls	.L_skip_6
     add	r0, r6, #0
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     add	r0, r5, #0

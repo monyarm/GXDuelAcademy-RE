@@ -56,7 +56,6 @@ F_080C52D4:
     cmp	r5, #1
     beq	.L_skip_5
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     cmp	r5, #3

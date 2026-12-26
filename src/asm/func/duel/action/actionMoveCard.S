@@ -596,7 +596,6 @@ ActionMoveCard:
     cmp	r4, #4
     ble	.L_loop_3
     b	.L_skip_25
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_30:
     mov	r2, r8
@@ -657,7 +656,6 @@ ActionMoveCard:
     movs	r2, #1
     str	r2, [sp, #36]
     b	.L_skip_25
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_27:
     ldr	r3, [sp, #28]
@@ -702,7 +700,6 @@ ActionMoveCard:
     cmp	r0, #0
     beq	.L_skip_25
     b	.L_skip_38
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_37:
     mov	r1, r8
@@ -863,7 +860,6 @@ ActionMoveCard:
     cmp	r7, #1
     ble	.L_loop_6
     b	.L_case
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
     ldr	r1, =card_number_to_id
@@ -898,7 +894,6 @@ ActionMoveCard:
     cmp	r1, r0
     beq	.L_skip_55
     b	.L_skip_56
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_54:
     ldr	r0, =CARD_BLACK_PENDANT
@@ -907,7 +902,6 @@ ActionMoveCard:
     b	.L_skip_58
 .L_skip_57:
     b	.L_skip_56
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_50:
     ldr	r0, =CARD_COCKROACH_KNIGHT
@@ -964,7 +958,6 @@ ActionMoveCard:
     b	.L_skip_73
 .L_skip_72:
     b	.L_skip_56
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_70:
     ldr	r0, =CARD_OUTSTANDING_DOG_MARRON
@@ -978,7 +971,6 @@ ActionMoveCard:
     b	.L_skip_76
 .L_skip_75:
     b	.L_skip_56
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_67:
     ldr	r0, =CARD_PETEN_THE_DARK_CLOWN
@@ -999,7 +991,6 @@ ActionMoveCard:
     b	.L_skip_83
 .L_skip_82:
     b	.L_skip_56
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_79:
     ldr	r0, =CARD_ROC_FROM_THE_VALLEY_OF_HAZE
@@ -1013,7 +1004,6 @@ ActionMoveCard:
     b	.L_skip_86
 .L_skip_85:
     b	.L_skip_56
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_55:
     cmp	r6, #5
@@ -1286,7 +1276,6 @@ ActionMoveCard:
     add	r2, r2, r1
     add	r2, r2, r4
     b	.L_skip_100
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_69:
     cmp	r6, #5
@@ -1409,7 +1398,6 @@ ActionMoveCard:
     add	r2, r2, r1
     add	r2, r2, r4
     b	.L_skip_100
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_86:
     cmp	r6, #0
@@ -1456,7 +1444,6 @@ ActionMoveCard:
     orr	r1, r2
     bl	TryTriggerCardEffect
     b	.L_case
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_60:
     cmp	r6, #14
@@ -1493,7 +1480,6 @@ ActionMoveCard:
     orr	r1, r2
     bl	TryTriggerCardEffect
     b	.L_skip_56
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_81:
     cmp	r6, #15

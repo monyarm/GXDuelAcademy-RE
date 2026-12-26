@@ -52,7 +52,6 @@ F_08019BDC:
     cmp	r2, r0
     beq	.L_skip_6
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     ldr	r0, =CARD_METAL_REFLECT_SLIME
@@ -70,7 +69,6 @@ F_08019BDC:
     cmp	r2, r0
     beq	.L_skip_9
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
     ldr	r0, =CARD_RED_GADGET_STRONGHOLD
@@ -128,7 +126,6 @@ F_08019BDC:
     lsl	r0, r0, #12
     lsr	r0, r0, #24
     b	.L_skip_13
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
     movs	r1, #128
@@ -433,7 +430,6 @@ F_08019BDC:
     lsr	r1, r1, #24
     add	r0, r5, #0
     b	.L_skip_25
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_24:
     ldr	r2, =card_number_to_id
@@ -484,7 +480,6 @@ F_08019BDC:
     cmp	r4, r0
     beq	.L_skip_28
     b	.L_skip_22
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_31:
     ldr	r0, =CARD_GIANT_KOZAKY
@@ -493,7 +488,6 @@ F_08019BDC:
     b	.L_skip_33
 .L_skip_32:
     b	.L_skip_22
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_28:
     movs	r0, #127
@@ -527,7 +521,6 @@ F_08019BDC:
     bl	TryTriggerCardEffect
     movs	r0, #1
     b	.L_skip_34
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_26:
     movs	r4, #0
@@ -663,7 +656,6 @@ F_08019BDC:
     add	r0, r7, #0
     bl	SendCardToGraveyard
     b	.L_skip_22
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_33:
     movs	r3, #1

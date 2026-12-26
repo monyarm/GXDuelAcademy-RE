@@ -135,7 +135,6 @@ CountEffectCandidates:
     bl	.L_F_0805CEA0
 .L_skip_28:
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_27:
     ldr	r0, =CARD_PINCH_HOPPER
@@ -267,7 +266,6 @@ CountEffectCandidates:
     bl	.L_F_0805C954
 .L_skip_53:
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_49:
     ldr	r0, =CARD_PREMATURE_BURIAL
@@ -284,7 +282,6 @@ CountEffectCandidates:
     bl	.L_F_0805CB14
 .L_skip_56:
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_54:
     ldr	r0, =CARD_BUBONIC_VERMIN
@@ -293,7 +290,6 @@ CountEffectCandidates:
     bl	.L_F_0805C8D4
 .L_skip_57:
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     ldr	r0, =CARD_FUSION_GATE
@@ -432,7 +428,6 @@ CountEffectCandidates:
     bl	.L_F_0805D568
 .L_skip_85:
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_60:
     ldr	r0, =CARD_DISAPPEAR
@@ -525,7 +520,6 @@ CountEffectCandidates:
     bl	.L_F_0805C758
 .L_skip_104:
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_103:
     ldr	r0, =CARD_TOON_TABLE_OF_CONTENTS
@@ -669,7 +663,6 @@ CountEffectCandidates:
     bl	.L_F_0805E878
 .L_skip_134:
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_133:
     ldr	r0, =CARD_MIRACLE_RESTORING
@@ -736,7 +729,6 @@ CountEffectCandidates:
     bgt	.L_skip_147
     sub	r0, #10
     b	.L_skip_148
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_147:
     ldr	r0, =CARD_PRIMAL_SEED
@@ -745,7 +737,6 @@ CountEffectCandidates:
     bl	.L_F_0805EFC0
 .L_skip_149:
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_145:
     ldr	r0, =CARD_THE_THING_IN_THE_CRATER
@@ -946,7 +937,6 @@ CountEffectCandidates:
     bl	.L_F_0805D2D8
 .L_skip_189:
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_184:
     ldr	r0, =CARD_A_FEATHER_OF_THE_PHOENIX
@@ -1100,7 +1090,6 @@ CountEffectCandidates:
     bl	.L_F_08061124
 .L_skip_219:
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_217:
     ldr	r0, =CARD_A_RIVAL_APPEARS
@@ -1203,7 +1192,6 @@ CountEffectCandidates:
     bgt	.L_F_0805B7D8_skip_6
     sub	r0, #54
     b	.L_F_0805B7D8_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_0805B7D8_skip_6:
     ldr	r0, =0x0000191B
@@ -1221,7 +1209,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805B7D8_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805B8CC:
@@ -1284,7 +1271,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805B8CC_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805B954:
@@ -1342,7 +1328,6 @@ CountEffectCandidates:
     bgt	.L_F_0805B954_skip_4
     sub	r0, #1
     b	.L_F_0805B954_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_0805B954_skip_3:
     ldr	r0, =CARD_HARPIE_LADY_3
@@ -1439,7 +1424,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805B954_loop_2
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805BAA8:
@@ -1560,7 +1544,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805BAA8_loop_2
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805BBA8:
@@ -1624,7 +1607,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805BBA8_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805BC34:
@@ -1904,7 +1886,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805BE08_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805BE90:
@@ -1976,7 +1957,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805BE90_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805BF28:
@@ -2242,7 +2222,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805C0E0_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805C178:
@@ -2308,7 +2287,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805C178_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805C204:
@@ -2451,7 +2429,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805C2A4_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805C334:
@@ -2580,7 +2557,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805C3BC_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805C448:
@@ -2786,7 +2762,6 @@ CountEffectCandidates:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_0805C564_jumptable:
     .word .L_F_0805C564_case
@@ -3021,7 +2996,6 @@ CountEffectCandidates:
     beq	.L_F_0805C758_skip_2
     ldr	r0, =0x000016CA
     b	.L_F_0805C758_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_0805C758_skip_3:
     ldr	r0, =CARD_MEGAROCK_DRAGON
@@ -3304,7 +3278,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805C9E4_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805CA7C:
@@ -3524,7 +3497,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805CBBC_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805CC60:
@@ -3587,7 +3559,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805CC60_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805CCE8:
@@ -3789,7 +3760,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805CE10_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805CEA0:
@@ -3912,7 +3882,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805CF24_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805CFB0:
@@ -4059,7 +4028,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805D014_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805D0F0:
@@ -4133,7 +4101,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805D0F0_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805D190:
@@ -4411,7 +4378,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805D364_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805D3F0:
@@ -4474,7 +4440,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805D3F0_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805D478:
@@ -4584,7 +4549,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805D50C_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805D568:
@@ -4647,7 +4611,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805D568_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805D5F0:
@@ -4766,7 +4729,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805D5F0_loop_2
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805D6E8:
@@ -4847,7 +4809,6 @@ CountEffectCandidates:
     cmp	r1, r0
     blt	.L_F_0805D6E8_skip_4
     b	.L_F_0805D6E8_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_0805D6E8_skip_3:
     ldr	r0, =CARD_TSUKUYOMI
@@ -5016,7 +4977,6 @@ CountEffectCandidates:
     cmp	r1, r0
     blt	.L_F_0805D6E8_skip_13
     b	.L_F_0805D6E8_skip_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_0805D6E8_skip_12:
     ldr	r0, =0x000015B4
@@ -5185,7 +5145,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805D9D8_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805DA78:
@@ -5282,7 +5241,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805DAF8_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805DB4C:
@@ -5318,7 +5276,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805DB4C_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805DB9C:
@@ -5518,7 +5475,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805DCB4_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805DD3C:
@@ -5580,7 +5536,6 @@ CountEffectCandidates:
     bgt	.L_F_0805DD3C_skip_4
     sub	r0, #2
     b	.L_F_0805DD3C_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_0805DD3C_skip_3:
     ldr	r0, =CARD_TOON_DARK_MAGICIAN_GIRL
@@ -5592,7 +5547,6 @@ CountEffectCandidates:
     cmp	r1, r0
     beq	.L_F_0805DD3C_skip_2
     b	.L_F_0805DD3C_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_0805DD3C_skip_6:
     ldr	r0, =CARD_TOON_GOBLIN_ATTACK_FORCE
@@ -5613,7 +5567,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805DD3C_loop
     bl	.L_F_08061486
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805DE10:
@@ -5957,7 +5910,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805E000_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805E0FC:
@@ -6321,7 +6273,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805E31C_loop_2
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805E414:
@@ -6453,7 +6404,6 @@ CountEffectCandidates:
     bgt	.L_F_0805E4B0_skip_4
     ldr	r0, =0x00000FC9
     b	.L_F_0805E4B0_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_0805E4B0_skip_4:
     ldr	r0, =0x0000142D
@@ -6469,7 +6419,6 @@ CountEffectCandidates:
     add	r0, r2, #0
     bl	AddLocationToCardList
     b	.L_F_0805E4B0_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_0805E4B0_skip_6:
     ldr	r0, =CARD_SKILLED_DARK_MAGICIAN
@@ -6557,7 +6506,6 @@ CountEffectCandidates:
     add	r0, r2, #0
     bl	AddLocationToCardList
     b	.L_F_0805E4B0_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_0805E4B0_skip_12:
     ldr	r0, =CARD_SKILLED_DARK_MAGICIAN
@@ -6627,7 +6575,6 @@ CountEffectCandidates:
     bgt	.L_F_0805E4B0_skip_16
     ldr	r0, =0x00000FC9
     b	.L_F_0805E4B0_skip_17
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_0805E4B0_skip_16:
     ldr	r0, =0x0000142D
@@ -6643,7 +6590,6 @@ CountEffectCandidates:
     add	r0, r2, #0
     bl	AddLocationToCardList
     b	.L_F_0805E4B0_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_0805E4B0_skip_18:
     ldr	r0, =CARD_SKILLED_DARK_MAGICIAN
@@ -6660,7 +6606,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805E4B0_loop_3
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805E700:
@@ -6804,7 +6749,6 @@ CountEffectCandidates:
     cmp	r1, r0
     blt	.L_F_0805E794_skip_5
     b	.L_F_0805E794_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_0805E794_skip_4:
     ldr	r0, =0x000015B4
@@ -7004,7 +6948,6 @@ CountEffectCandidates:
     cmp	r1, r0
     beq	.L_F_0805E968_skip_2
     b	.L_F_0805E968_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_0805E968_skip_3:
     ldr	r0, =CARD_ORD_5165
@@ -7143,7 +7086,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805EA08_loop_2
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805EB0C:
@@ -7320,7 +7262,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805EB0C_loop_3
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805EC7C:
@@ -7516,7 +7457,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805ED90_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805EE1C:
@@ -7588,7 +7528,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805EE1C_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805EEB8:
@@ -7657,7 +7596,6 @@ CountEffectCandidates:
     cmp	r6, #1
     ble	.L_F_0805EEB8_loop_2
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805EF48:
@@ -7849,7 +7787,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805F034_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805F0E4:
@@ -8214,7 +8151,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805F270_loop_3
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805F3E0:
@@ -8358,7 +8294,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805F480_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805F518:
@@ -8421,7 +8356,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805F518_loop_2
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805F5A0:
@@ -8666,7 +8600,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805F6F8_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805F7A0:
@@ -8739,7 +8672,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805F7A0_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805F83C:
@@ -8800,7 +8732,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805F83C_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805F8C0:
@@ -8869,7 +8800,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805F8C0_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805F954:
@@ -9124,7 +9054,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805FA78_loop_2
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805FB70:
@@ -9191,7 +9120,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805FB70_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805FC00:
@@ -9435,7 +9363,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805FD00_loop_2
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805FE04:
@@ -9558,7 +9485,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805FE04_loop_2
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0805FF08:
@@ -9641,7 +9567,6 @@ CountEffectCandidates:
     bgt	.L_F_0805FF08_skip_4
     ldr	r0, =0x000014FC
     b	.L_F_0805FF08_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_0805FF08_skip_4:
     ldr	r0, =0x000016CA
@@ -9655,7 +9580,6 @@ CountEffectCandidates:
     bgt	.L_F_0805FF08_skip_6
     sub	r0, #54
     b	.L_F_0805FF08_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_0805FF08_skip_6:
     ldr	r0, =0x0000191B
@@ -9673,7 +9597,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0805FF08_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_0806000C:
@@ -9756,7 +9679,6 @@ CountEffectCandidates:
     bgt	.L_F_0806000C_skip_4
     ldr	r0, =0x000014FC
     b	.L_F_0806000C_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_0806000C_skip_4:
     ldr	r0, =0x000016CA
@@ -9770,7 +9692,6 @@ CountEffectCandidates:
     bgt	.L_F_0806000C_skip_6
     sub	r0, #54
     b	.L_F_0806000C_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_0806000C_skip_6:
     ldr	r0, =0x0000191B
@@ -9788,7 +9709,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0806000C_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_08060110:
@@ -9850,7 +9770,6 @@ CountEffectCandidates:
     bgt	.L_F_08060110_skip_5
     sub	r0, #10
     b	.L_F_08060110_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08060110_skip_4:
     ldr	r0, =CARD_ORD_6164
@@ -9891,7 +9810,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_08060110_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_080601E8:
@@ -9946,7 +9864,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_080601E8_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_08060260:
@@ -10082,7 +9999,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_08060300_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_08060388:
@@ -10116,7 +10032,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_08060388_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_080603D4:
@@ -10233,7 +10148,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_080603D4_loop_2
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_080604CC:
@@ -10296,7 +10210,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_080604CC_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_08060554:
@@ -10359,7 +10272,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_08060554_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_080605DC:
@@ -10480,7 +10392,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0806064C_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_080606E4:
@@ -10606,7 +10517,6 @@ CountEffectCandidates:
     cmp	r1, r0
     blt	.L_F_08060770_skip_4
     b	.L_F_08060770_skip_3
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08060770_skip_2:
     ldr	r0, =CARD_ELEMENTAL_HERO_BUBBLEMAN
@@ -10741,7 +10651,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_08060770_loop_2
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_08060914:
@@ -10887,7 +10796,6 @@ CountEffectCandidates:
     bgt	.L_F_0806099C_skip_4
     ldr	r0, =0x000014FC
     b	.L_F_0806099C_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_0806099C_skip_4:
     ldr	r0, =0x000016CA
@@ -10901,7 +10809,6 @@ CountEffectCandidates:
     bgt	.L_F_0806099C_skip_6
     sub	r0, #54
     b	.L_F_0806099C_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_0806099C_skip_6:
     ldr	r0, =0x0000191B
@@ -10919,7 +10826,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_0806099C_loop
     bl	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_08060AA0:
@@ -10979,7 +10885,6 @@ CountEffectCandidates:
     cmp	r1, r0
     beq	.L_F_08060AA0_skip_4
     b	.L_F_08060AA0_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08060AA0_skip_2:
     ldr	r0, =CARD_ELEMENTAL_HERO_BUBBLEMAN
@@ -11086,7 +10991,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_08060B80_loop
     b	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_08060C04:
@@ -11209,7 +11113,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_08060C04_loop_2
     b	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_08060D04:
@@ -11418,7 +11321,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_08060DB8_loop_2
     b	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_08060EB8:
@@ -11479,7 +11381,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_08060EB8_loop
     b	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_08060F3C:
@@ -11792,7 +11693,6 @@ CountEffectCandidates:
     cmp	r6, r0
     blt	.L_F_08061124_loop
     b	.L_F_08061382
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
 .L_F_080611D0:
@@ -11979,7 +11879,6 @@ CountEffectCandidates:
     bgt	.L_F_08061288_skip_5
     sub	r0, #54
     b	.L_F_08061288_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08061288_skip_5:
     ldr	r0, =0x0000191B
@@ -12002,7 +11901,6 @@ CountEffectCandidates:
     bne	.L_F_08061288_skip_6
     movs	r0, #0
     b	.L_F_0806148A
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08061288_skip_6:
     ldr	r1, =0x000012BE
@@ -12051,7 +11949,6 @@ CountEffectCandidates:
     add	r0, r4, #0
     bl	RemoveLocationFromCardList
     b	.L_F_08061288_skip_9
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08061288_skip_10:
     add	r6, #1

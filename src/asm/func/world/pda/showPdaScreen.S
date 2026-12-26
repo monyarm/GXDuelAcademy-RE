@@ -38,7 +38,6 @@ ShowPdaScreen:
     movs	r2, #1
     bl	FormatDate
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
     ldr	r2, =WeekDay - SaveData
@@ -121,7 +120,6 @@ ShowPdaScreen:
 .endif
     add	r4, sl
     b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     mov	r0, r9

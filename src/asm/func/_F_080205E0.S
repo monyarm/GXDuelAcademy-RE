@@ -29,7 +29,6 @@ F_080205E0:
     ldr	r0, [r7, #0]
     lsl	r0, r0, #11
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
     ldrh	r1, [r7, #2]
@@ -272,7 +271,6 @@ F_080205E0:
     cmp	r1, r0
     beq	.L_skip_13
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
     movs	r0, #1
@@ -400,7 +398,6 @@ F_080205E0:
     movs	r1, #0
     str	r1, [r0, #0]
     bl	.L_F_08021A2E
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
     ldr	r3, =card_number_to_id
@@ -527,7 +524,6 @@ F_080205E0:
     add	r0, r0, r4
     str	r0, [r5, #0]
     b	.L_skip_24
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_25:
     ldrh	r1, [r7, #2]
@@ -697,7 +693,6 @@ F_080205E0:
     cmp	r1, r0
     beq	.L_skip_38
     b	.L_skip_36
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_35:
     ldr	r0, [r7, #0]
@@ -925,7 +920,6 @@ F_080205E0:
     add	r0, r0, r1
     str	r0, [r5, #0]
     b	.L_skip_41
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_42:
     mov	r2, r9
@@ -1145,7 +1139,6 @@ F_080205E0:
     and	r0, r3
     strb	r0, [r6, #0]
     b	.L_skip_49
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_47:
     cmp	r4, r0
@@ -1240,7 +1233,6 @@ F_080205E0:
     cmp	r1, r0
     beq	.L_skip_63
     b	.L_skip_64
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_62:
     movs	r0, #177
@@ -1407,7 +1399,6 @@ F_080205E0:
     orr	r0, r2
     strb	r0, [r1, #0]
     b	.L_skip_49
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_57:
     add	r2, r7, #0
@@ -1462,7 +1453,6 @@ F_080205E0:
     cmp	r1, r0
     beq	.L_skip_72
     b	.L_skip_73
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_71:
     ldr	r0, =CARD_DES_KANGAROO
@@ -1634,7 +1624,6 @@ F_080205E0:
     b	.L_skip_93
 .L_skip_100:
     b	.L_skip_85
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_83:
     ldrh	r1, [r7, #2]
@@ -2029,7 +2018,6 @@ F_080205E0:
     b	.L_skip_125
 .L_skip_124:
     b	.L_skip_118
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_112:
     ldr	r0, =CARD_BIG_CORE
@@ -2066,7 +2054,6 @@ F_080205E0:
     b	.L_skip_127
 .L_skip_134:
     b	.L_skip_118
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_116:
     ldr	r3, [sp, #24]
@@ -2166,7 +2153,6 @@ F_080205E0:
     movs	r0, #1
     sub	r0, r0, r4
     b	.L_skip_138
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_120:
     ldr	r3, [sp, #24]
@@ -2553,5 +2539,4 @@ F_080205E0:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

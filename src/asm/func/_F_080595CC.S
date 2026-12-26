@@ -7,7 +7,7 @@ F_080595CC:
     push	{r6, r7}
     sub	sp, #120
     ldr	r5, =EffectContext
-    ldr	r0, =0x000007BF
+    ldr	r0, =EffectContext_prompt_in_chain
     add	r0, r0, r5
     mov	r8, r0
     ldrb	r2, [r0, #0]
@@ -127,7 +127,7 @@ F_080595CC:
     ldr	r1, =0xFFFC03FF
     and	r0, r1
     str	r0, [r3, #0]
-    ldr	r5, =0x000007BF
+    ldr	r5, =EffectContext_prompt_in_chain
     add	r5, r9
     movs	r4, #3
     add	r1, r4, #0
@@ -165,7 +165,6 @@ F_080595CC:
     movs	r0, #1
     orr	r2, r0
     b	.L_skip_19
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_18:
     and	r1, r4
@@ -219,7 +218,7 @@ F_080595CC:
     movs	r2, #52
     bl	QueueDuelCommand
     ldr	r1, =DuelEngine
-    ldr	r2, =0x00000351
+    ldr	r2, =DuelEngine_unk_351_0
     add	r1, r1, r2
     movs	r0, #17
     neg	r0, r0
@@ -250,7 +249,6 @@ F_080595CC:
     ldrb	r7, [r6, #0]
     and	r0, r7
     b	.L_skip_23
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_22:
     ldr	r0, =0x000007DC
@@ -264,7 +262,7 @@ F_080595CC:
     cmp	r0, #0
     beq	.L_loop
     ldr	r1, =DuelEngine
-    ldr	r3, =0x00000351
+    ldr	r3, =DuelEngine_unk_351_0
     add	r1, r1, r3
     movs	r0, #16
     ldrb	r7, [r1, #0]
@@ -295,7 +293,6 @@ F_080595CC:
     orr	r0, r1
     strb	r0, [r2, #0]
     b	.L_loop
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_24:
     ldr	r3, =0x000007BF
@@ -315,11 +312,10 @@ F_080595CC:
     and	r0, r2
     strb	r0, [r1, #0]
     b	.L_loop
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     ldr	r0, =DuelEngine
-    ldr	r3, =0x00000351
+    ldr	r3, =DuelEngine_unk_351_0
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -346,7 +342,6 @@ F_080595CC:
     movs	r1, #1
     orr	r0, r1
     b	.L_skip_27
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_26:
     add	r0, r7, #0
@@ -396,7 +391,7 @@ F_080595CC:
     movs	r2, #52
     bl	QueueDuelCommand
     ldr	r1, =DuelEngine
-    ldr	r2, =0x00000351
+    ldr	r2, =DuelEngine_unk_351_0
     add	r1, r1, r2
     movs	r0, #5
     neg	r0, r0
@@ -443,7 +438,7 @@ F_080595CC:
     b	.L_loop
 .L_skip_29:
     ldr	r1, =DuelEngine
-    ldr	r3, =0x00000351
+    ldr	r3, =DuelEngine_unk_351_0
     add	r1, r1, r3
     movs	r0, #4
     ldrb	r7, [r1, #0]
@@ -468,11 +463,10 @@ F_080595CC:
     orr	r0, r1
     strb	r0, [r2, #0]
     b	.L_loop
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
     ldr	r0, =DuelEngine
-    ldr	r1, =0x00000351
+    ldr	r1, =DuelEngine_unk_351_0
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #29
@@ -628,7 +622,7 @@ F_080595CC:
     bl	InflictDamage
 .L_skip_7:
     ldr	r1, =EffectContext
-    ldr	r3, =0x000007BF
+    ldr	r3, =EffectContext_prompt_in_chain
     add	r2, r1, r3
     movs	r0, #3
     ldrb	r7, [r2, #0]

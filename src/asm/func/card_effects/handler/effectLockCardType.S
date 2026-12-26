@@ -225,7 +225,6 @@ EffectLockCardType:
     b	.L_skip_17
 .L_skip_20:
     b	.L_skip_21
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_14:
     movs	r7, #127
@@ -566,7 +565,6 @@ EffectLockCardType:
 .L_skip_34:
     movs	r0, #10
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     bl	F_0802F9C4

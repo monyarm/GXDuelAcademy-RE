@@ -122,7 +122,6 @@ ShowEffectActivationDialogue:
     ldr	r0, =CARD_POLYMERIZATION
     bl	PutOpponentCardOnDeckTop
     b	.L_case
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
     ldr	r0, =CARD_POWER_BOND
@@ -227,5 +226,4 @@ ShowEffectActivationDialogue:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

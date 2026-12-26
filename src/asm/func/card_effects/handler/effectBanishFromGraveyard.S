@@ -42,7 +42,6 @@ EffectBanishFromGraveyard:
     cmp	r1, r0
     beq	.L_skip_3
     b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     movs	r0, #164
@@ -184,7 +183,6 @@ EffectBanishFromGraveyard:
     mov	r0, sp
     bl	AskQuestion
     b	.L_skip_20
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_19:
     ldr	r0, =str_select_card_in_the_list_to_remove_from_t
@@ -192,7 +190,6 @@ EffectBanishFromGraveyard:
 .L_skip_20:
     movs	r0, #127
     b	.L_skip_21
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
     cmp	r6, #1
@@ -250,7 +247,6 @@ EffectBanishFromGraveyard:
     strb	r0, [r2, #0]
     movs	r0, #125
     b	.L_skip_21
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_22:
     ldrb	r1, [r5, #0]
@@ -351,5 +347,4 @@ EffectBanishFromGraveyard:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

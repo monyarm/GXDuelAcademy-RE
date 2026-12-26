@@ -179,7 +179,6 @@ DrawChosenSetting:
     cmp	r6, r0
     ble	.L_loop_3
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
     ldrb	r2, [r2, #0]

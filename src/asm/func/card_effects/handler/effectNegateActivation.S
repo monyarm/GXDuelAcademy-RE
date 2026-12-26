@@ -90,7 +90,6 @@ EffectNegateActivation:
     cmp	r1, r0
     beq	.L_skip_15
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_14:
     ldr	r0, =0x00001541
@@ -138,7 +137,6 @@ EffectNegateActivation:
     b	.L_skip_26
 .L_skip_25:
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_24:
     ldr	r0, =CARD_ROYAL_SURRENDER
@@ -152,7 +150,6 @@ EffectNegateActivation:
     b	.L_skip_2
 .L_skip_28:
     b	.L_skip_13
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
     add	r0, r6, #0
@@ -174,7 +171,6 @@ EffectNegateActivation:
     movs	r1, #0
     bl	QueueActionParam
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
     add	r0, r6, #0
@@ -227,7 +223,6 @@ EffectNegateActivation:
     lsr	r0, r0, #31
     lsr	r1, r5, #24
     b	.L_skip_34
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     cmp	r5, #0
@@ -412,7 +407,6 @@ EffectNegateActivation:
     ldrb	r2, [r6, #0]
     lsl	r0, r2, #31
     b	.L_skip_45
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_21:
     add	r0, r6, #0

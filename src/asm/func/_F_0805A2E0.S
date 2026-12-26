@@ -53,7 +53,6 @@ F_0805A2E0:
     bge	.L_loop
     movs	r5, #0
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_loop_2:
     ldr	r2, [sp, #136]
@@ -193,7 +192,6 @@ F_0805A2E0:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case

@@ -54,7 +54,6 @@ ShowPuzzleTitle:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case
@@ -93,7 +92,6 @@ ShowPuzzleTitle:
     add	r1, r4, #0
     bl	ReplaceCardIdInTemplate
     b	.L_skip
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
     ldr	r1, =lesson_titles + 0x30
@@ -134,7 +132,6 @@ ShowPuzzleTitle:
     mov	r3, sp
     bl	DrawText
     b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     ldr	r1, =lesson_titles + 0x30
@@ -276,5 +273,4 @@ ShowPuzzleTitle:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

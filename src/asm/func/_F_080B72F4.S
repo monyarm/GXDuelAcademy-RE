@@ -96,7 +96,6 @@ F_080B72F4:
     beq	.L_skip_5
     add	r7, #1
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     movs	r3, #1
@@ -166,5 +165,4 @@ F_080B72F4:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

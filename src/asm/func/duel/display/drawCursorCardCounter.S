@@ -80,7 +80,6 @@ DrawCursorCardCounter:
     b	.L_skip_13
 .L_skip_12:
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
     ldr	r0, =CARD_ORD_4877
@@ -119,7 +118,6 @@ DrawCursorCardCounter:
     b	.L_skip_14
 .L_skip_22:
     b	.L_skip_6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     ldr	r0, =CARD_TOWER_OF_BABEL
@@ -144,7 +142,6 @@ DrawCursorCardCounter:
     cmp	r2, r0
     beq	.L_skip_6
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_23:
     ldr	r0, =CARD_BLAST_MAGICIAN
@@ -167,7 +164,6 @@ DrawCursorCardCounter:
     cmp	r2, r0
     beq	.L_skip_16
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     movs	r0, #127
@@ -193,7 +189,6 @@ DrawCursorCardCounter:
     ldrb	r0, [r0, #0]
     mov	r8, r0
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
     movs	r0, #127
@@ -324,7 +319,6 @@ DrawCursorCardCounter:
     cmp	r0, #1
     beq	.L_skip_33
     b	.L_skip_30
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_32:
     cmp	r0, #3
@@ -415,5 +409,4 @@ DrawCursorCardCounter:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

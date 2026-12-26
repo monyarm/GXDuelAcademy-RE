@@ -71,7 +71,6 @@ EffectGainLp:
     cmp	r1, r0
     beq	.L_skip_9
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     ldr	r0, =CARD_ZOLGA
@@ -109,7 +108,6 @@ EffectGainLp:
     b	.L_skip_19
 .L_skip_18:
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
     ldr	r0, =CARD_MYSTIK_WOK
@@ -118,7 +116,6 @@ EffectGainLp:
     b	.L_skip_21
 .L_skip_20:
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     mov	r1, r8

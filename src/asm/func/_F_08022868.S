@@ -24,7 +24,7 @@ F_08022868:
     b	.L_skip_4
 .L_skip_3:
     ldr	r4, =ActionQueue
-    ldr	r2, =0x0000090C
+    ldr	r2, =ActionQueue_count
     add	r5, r4, r2
     ldrb	r0, [r5, #0]
     cmp	r0, #0
@@ -37,7 +37,7 @@ F_08022868:
     add	r1, r7, #0
     movs	r2, #8
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x0000080C
+    ldr	r0, =ActionQueue_lengths
     add	r1, r4, r0
     ldrb	r0, [r1, #0]
     strb	r0, [r4, #8]
@@ -119,7 +119,7 @@ F_08022868:
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
-    ldr	r0, =0x0000090F
+    ldr	r0, =ActionQueue_unk_90F_5
     add	r1, r5, r0
     movs	r0, #31
     ldrb	r2, [r1, #0]
@@ -219,7 +219,7 @@ F_08022868:
     bl	PlayDuelMusic
 .L_skip_13:
     ldr	r0, =ActionQueue
-    ldr	r2, =0x0000090C
+    ldr	r2, =ActionQueue_count
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     cmp	r0, #0
@@ -232,7 +232,6 @@ F_08022868:
 .L_skip_10:
     movs	r0, #1
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     movs	r0, #0

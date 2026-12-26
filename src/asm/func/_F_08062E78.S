@@ -23,7 +23,6 @@ F_08062E78:
     cmp	r1, #0
     beq	.L_skip_4
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     cmp	r1, #20
@@ -124,7 +123,6 @@ F_08062E78:
     ldr	r2, =0x00005632
     add	r1, r4, r2
     b	.L_skip_13
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_loop_3:
     add	r0, r5, #0
@@ -227,7 +225,6 @@ F_08062E78:
     ldr	r2, =0x00005632
     add	r1, r4, r2
     b	.L_skip_13
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
     add	r0, r5, #0
@@ -398,7 +395,6 @@ F_08062E78:
     strh	r0, [r1, #0]
     movs	r0, #0
     b	.L_skip_37
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_35:
     ldr	r1, [r7, #0]
@@ -507,12 +503,10 @@ F_08062E78:
     b	.L_skip_37
     .ltorg
 .L_skip_2:
-    ldr	r0, .L_pool_1
+    ldr	r0, =BattleState
     ldr	r3, [r0, #0]
     b	.L_loop_5
-    .hword 0x0000
-.L_pool_1:
-    .word BattleState
+    .ltorg
 .L_skip_7:
     ldr	r1, =0x00005656
     add	r0, r7, r1

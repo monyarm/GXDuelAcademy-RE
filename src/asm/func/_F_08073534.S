@@ -110,7 +110,6 @@ F_08073534:
     cmp	r1, r0
     beq	.L_skip_10
     b	.L_skip_9
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     movs	r3, #1
@@ -138,7 +137,6 @@ F_08073534:
     cmp	r2, #0
     beq	.L_loop
     b	.L_skip_9
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
     bl	GetFieldSpell
@@ -199,7 +197,7 @@ F_08073534:
     b	.L_skip_13
     .ltorg
 .L_skip_5:
-    ldr	r4, .L_pool_1
+    ldr	r4, =0x0000270F
     ldrh	r3, [r6, #36]
     lsl	r2, r3, #17
     lsr	r2, r2, #17
@@ -237,9 +235,6 @@ F_08073534:
     bl	RecordNormalSummon
     movs	r0, #1
     b	.L_return
-    .hword 0x0000
-.L_pool_1:
-    .word 0x0000270F
     .ltorg
 .L_case:
     movs	r0, #0

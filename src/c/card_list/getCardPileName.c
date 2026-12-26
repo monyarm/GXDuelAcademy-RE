@@ -5,16 +5,16 @@
 
 const char *GetCardPileName(u16 location) {
     if (CardListParams.purpose == LIST_SHOWN) {
-        switch (CardListParams.pile & 15) {
+        switch (LIST_PILE(CardListParams.pile)) {
             case EFFECT_LIST_FUSION_DECK:
                 return str_fusion_deck;
             case EFFECT_LIST_DECK:
                 return str_deck_2;
             case EFFECT_LIST_GRAVEYARD:
-                if (CardListParams.pile / 16) return str_opponents_graveyard;
+                if (LIST_PILE_PLAYER(CardListParams.pile)) return str_opponents_graveyard;
                 return str_your_graveyard;
             case EFFECT_LIST_REMOVED:
-                if (CardListParams.pile / 16) return str_opponents_cards_removed_from_play;
+                if (LIST_PILE_PLAYER(CardListParams.pile)) return str_opponents_cards_removed_from_play;
                 return str_your_cards_removed_from_play;
             case EFFECT_LIST_HAND:
                 return str_hand;

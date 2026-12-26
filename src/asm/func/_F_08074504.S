@@ -17,7 +17,6 @@ F_08074504:
     cmp	r4, #0
     beq	.L_skip_6
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     cmp	r4, #2
@@ -48,7 +47,6 @@ F_08074504:
     bne	.L_skip_15
     movs	r0, #30
     b	.L_skip_16
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
     bl	RunAiSummon

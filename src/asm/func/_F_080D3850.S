@@ -4,7 +4,7 @@ F_080D3850:
     push	{r4, r5, r6, r7, lr}
     ldr	r7, =CardListData
     ldr	r5, =PackOpening
-    ldr	r0, =0x000017AC
+    ldr	r0, =PackOpening_unk_17AC
     add	r6, r5, r0
     ldrb	r4, [r6, #0]
     cmp	r4, #2
@@ -13,13 +13,12 @@ F_080D3850:
     bgt	.L_skip_2
     cmp	r4, #0
     beq	.L_skip_3
-    .hword 0xE0A0   @ b.n	0x80d39ac
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    b	.L_to_1
     .ltorg
 .L_skip_2:
     cmp	r4, #3
     beq	.L_skip_5
-    .hword 0xE096   @ b.n	0x80d39ac
+    b	.L_to_1
 .L_skip_3:
     ldr	r1, =CardListScreen
     ldr	r2, =CardListScreen_card_motion
@@ -27,7 +26,7 @@ F_080D3850:
     ldrh	r0, [r0, #0]
     cmp	r0, #1
     bls	.L_skip_6
-    .hword 0xE08F   @ b.n	0x80d39ac
+    b	.L_to_1
 .L_skip_6:
     sub	r2, #198
     add	r0, r1, r2
@@ -39,7 +38,7 @@ F_080D3850:
     bl	F_080D1958
     cmp	r0, #0
     bne	.L_skip_7
-    .hword 0xE083   @ b.n	0x80d39ac
+    b	.L_to_1
 .L_skip_7:
     ldr	r3, =REG_IME
     strh	r4, [r3, #0]
@@ -65,7 +64,7 @@ F_080D3850:
     bl	OpenCardDetailScreen
     movs	r0, #0
     bl	SetCardMotion
-    ldr	r2, =0x000017A5
+    ldr	r2, =PackOpening_unk_17A4_8
     add	r1, r5, r2
     movs	r0, #1
     ldrb	r2, [r1, #0]
@@ -73,13 +72,13 @@ F_080D3850:
     strb	r0, [r1, #0]
     movs	r0, #2
     strb	r0, [r6, #0]
-    .hword 0xE05F   @ b.n	0x80d39ac
+    b	.L_to_1
     .ltorg
 .L_skip:
     bl	RunCardDetailScreen
     lsl	r0, r0, #16
     cmp	r0, #0
-    .hword 0xD048   @ beq.n	0x80d39ac
+    beq	.L_to_1
     ldr	r2, =CardListScreen
     ldr	r0, =CardListScreen_name_scrolls
     add	r1, r2, r0
@@ -99,8 +98,7 @@ F_080D3850:
     bl	SetCardMotion
     movs	r0, #3
     strb	r0, [r6, #0]
-    .hword 0xE032   @ b.n	0x80d39ac
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    b	.L_to_1
     .ltorg
 .L_skip_5:
     bl	FadeInOpenedPack
@@ -118,24 +116,25 @@ F_080D3850:
     bl	SetCardMotion
     movs	r0, #0
     strb	r0, [r6, #0]
-    ldr	r0, =0x000017A5
+    ldr	r0, =PackOpening_unk_17A4_8
     add	r1, r5, r0
     movs	r0, #2
     neg	r0, r0
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
-    ldr	r0, =0x000017A4
+    ldr	r0, =PackOpening_unk_17A4_0
     add	r2, r5, r0
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFFE01FF
+    ldr	r1, =~PackOpening_unk_17A4_9_MASK
     and	r0, r1
     str	r0, [r2, #0]
-    .hword 0xE00B   @ b.n	0x80d39ac
+    b	.L_to_1
     .ltorg
 .L_skip_9:
-    .hword 0xF001
-    .hword 0xFD56, 0xBCF0   @ ldc2l	12, cr11, [r6, #-960]	@ 0xfffffc40
+    bl	DrawPackOpeningList
+.L_to_1:
+    pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
     .hword 0x0000   @ pad to 4-byte boundary

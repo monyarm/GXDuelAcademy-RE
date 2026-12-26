@@ -83,7 +83,6 @@ DrawPdaMenu:
     ldr	r2, =0x00009398
     bl	AddOamEntry
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     add	r1, r3, #0

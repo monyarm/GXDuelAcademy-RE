@@ -58,7 +58,6 @@ F_0801AE7C:
     mov	r1, r8
     bl	InflictDamage
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     cmp	r6, #0

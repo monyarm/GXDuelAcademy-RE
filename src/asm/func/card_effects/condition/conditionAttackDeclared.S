@@ -91,7 +91,6 @@ ConditionAttackDeclared:
     cmp	r1, r0
     beq	.L_skip_6
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     ldr	r0, =CARD_MIRROR_FORCE
@@ -99,7 +98,6 @@ ConditionAttackDeclared:
     beq	.L_skip_6
     add	r0, #105
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     ldr	r0, =CARD_SAKURETSU_ARMOR
@@ -124,7 +122,6 @@ ConditionAttackDeclared:
     cmp	r1, r0
     bne	.L_skip_2
     b	.L_skip_3
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     ldrb	r4, [r4, #0]

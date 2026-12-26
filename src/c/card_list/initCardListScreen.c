@@ -23,8 +23,8 @@ void InitCardListScreen(u16 screen, u16 required, struct CardListEntry *chosen, 
         CardListParams.chosen_entries = chosen;
         if (chosen == NULL) CardListParams.required_count = 0;
         ClearChosenEntries();
-        CardListParams.purpose = kind & 0x7FF;
-        CardListParams.pile = kind >> 11;
+        CardListParams.purpose = LIST_KIND_PURPOSE(kind);
+        CardListParams.pile = LIST_KIND_PILE(kind);
         SortCardList(0);
         for (i = 0; i < 10; i++) CardListData.lists[0].group_orders[i] = 10;
     }

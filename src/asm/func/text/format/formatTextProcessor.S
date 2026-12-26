@@ -17,7 +17,7 @@ FormatTextProcessor:
     str	r2, [sp, #40]
     cmp	r0, #0
     bne	.L_skip
-    bl	F_080BCB70
+    bl	.L_return_1
 .L_skip:
     mov	r7, r8
     add	r7, #68
@@ -1533,3 +1533,14 @@ FormatTextProcessor:
     add	r0, r5, #0
     movs	r1, #0
     bl	DrawTextOnBg
+.L_return_1:
+    movs	r0, #1
+    add	sp, #52
+    pop	{r3, r4, r5}
+    mov	r8, r3
+    mov	r9, r4
+    mov	sl, r5
+    pop	{r4, r5, r6, r7}
+    pop	{r1}
+    bx	r1
+    .hword 0x0000   @ pad to 4-byte boundary

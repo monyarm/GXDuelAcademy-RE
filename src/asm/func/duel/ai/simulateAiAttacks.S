@@ -355,7 +355,6 @@ SimulateAiAttacks:
     bgt	.L_skip_8
     ldr	r0, [sp, #36]
     b	.L_skip_9
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
     movs	r0, #0

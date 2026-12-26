@@ -103,16 +103,13 @@ EffectFusionFromGraveyard:
     str	r0, [r3, #36]
     movs	r0, #126
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_step128_human:
-    ldr	r0, .L_str_select_fusion
+    ldr	r0, =str_select_fusion_monster_in_the_list_to_spe
     bl	AskQuestion
     movs	r0, #127
     b	.L_return
-    .hword 0x0000
-.L_str_select_fusion:
-    .word str_select_fusion_monster_in_the_list_to_spe
+    .ltorg
 .L_step127_pick_fusion_monster:
     ldrb	r7, [r6, #0]
     lsl	r0, r7, #31
@@ -224,7 +221,7 @@ EffectFusionFromGraveyard:
     b	.L_next_step124
     .ltorg
 .L_step126_human:              @ "Select %d monsters in the list to use ..."
-    ldr	r1, .L_str_select_materials
+    ldr	r1, =str_select_6_d_7_monsters_in_the_list_to_use
     ldr	r2, =card_type_category_lut
     ldrb	r7, [r7, #0]
     lsl	r0, r7, #4
@@ -238,8 +235,6 @@ EffectFusionFromGraveyard:
     bl	AskQuestion
     movs	r0, #125
     b	.L_return
-.L_str_select_materials:
-    .word str_select_6_d_7_monsters_in_the_list_to_use
     .ltorg
 .L_step125_pick_materials:
     movs	r0, #6
@@ -301,7 +296,6 @@ EffectFusionFromGraveyard:
 .L_next_step124:
     movs	r0, #124
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_step124_remove_materials:
     ldr	r1, =card_type_category_lut
@@ -447,7 +441,6 @@ EffectFusionFromGraveyard:
 .L_next_step98:
     movs	r0, #98
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_step98_bookkeeping:
     ldr	r3, =Duelist   @ Fusion Summon counter? bits 5-11 of +0x16, capped at 127
@@ -460,7 +453,7 @@ EffectFusionFromGraveyard:
     movs	r1, #127
     and	r0, r1
     lsl	r0, r0, #5
-    ldr	r1, =0xFFFFF01F
+    ldr	r1, =~Duelist_fusion_summons_MASK
     and	r1, r2
     orr	r1, r0
     strh	r1, [r3, #22]
@@ -496,7 +489,6 @@ EffectFusionFromGraveyard:
 .L_next_step97:
     movs	r0, #97
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_fail:
     movs	r0, #0

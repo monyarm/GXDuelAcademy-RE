@@ -151,7 +151,7 @@ DrawQuestion:
     movs	r2, #4
     movs	r3, #4
     bl	LoadTiles2D
-    ldr	r3, =0x00000811
+    ldr	r3, =PromptState_unk_811_7
     add	r4, r4, r3
     movs	r0, #128
     ldrb	r4, [r4, #0]

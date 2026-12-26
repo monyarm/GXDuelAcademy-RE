@@ -332,7 +332,6 @@ F_0809CE64:
     bl	DrawAsciiGlyph
     mov	sl, r4
     b	.L_skip_13
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
     movs	r2, #0
@@ -418,7 +417,6 @@ F_0809CE64:
     ldr	r5, [sp, #8]
     add	r5, #64
     b	.L_skip_19
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_16:
     cmp	r0, #22
@@ -553,7 +551,6 @@ F_0809CE64:
     movs	r2, #32
     bl	CopyData
     b	.L_skip_18
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_19:
     ldr	r0, =card_stats
@@ -578,7 +575,6 @@ F_0809CE64:
     movs	r2, #32
     bl	LoadDataInWordChuncks
     b	.L_skip_27
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_26:
     add	r0, r4, #0
@@ -716,7 +712,6 @@ F_0809CE64:
     cmp	r4, #3
     ble	.L_loop_8
     b	.L_skip_35
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_30:
     lsl	r5, r7, #2
@@ -786,7 +781,6 @@ F_0809CE64:
     movs	r1, #10
     bl	__modsi3
     b	.L_skip_43
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_41:
     movs	r0, #14
