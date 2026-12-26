@@ -1,6 +1,8 @@
 #ifndef TARGET_SELECT_H
 #define TARGET_SELECT_H
 
+#include "structs/SysState.h"
+
 enum Phase
 {
     PHASE_DRAW = 0,
@@ -55,7 +57,7 @@ struct TargetSelect
     u8 unk_1E_5:1;
     u8 unk_1E_6:2;
     u8 unk_1F_0:5;
-    u8 duel_result:3; /* enum DuelResult */
+    enum DuelResult duel_result:3;
     u8 link_lost:1;
     u8 unk_20_1:1;
     u8 unk_20_2:1;

@@ -5,7 +5,7 @@
 
 // used only by cut card 5040 (Electromagnetic Bagworm); names from the Konami card id (YGOPRODeck)
 
-u16 F_08015A08(s32 player, s32 slot);
+u16 GetCurrentRace(s32 player, s32 slot);
 
 static inline u32 PlayerSlot(u32 player, u8 slot) {
     return slot << 8 | player;
@@ -19,7 +19,7 @@ s32 EffectCut5040(struct CardEffectArgs *args) {
         s32 zone = FindFreeMonsterZone(args->player, 0);
 
         if (player != args->player && GetMonsterCardNumber(player, slot) && IsMonsterFaceUp(player, slot) &&
-            zone != -1 && F_08015A08(player, slot) == TYPE_MACHINE)
+            zone != -1 && GetCurrentRace(player, slot) == TYPE_MACHINE)
             QueueLinkCardOrZone(args->player, LOCATION_CARD(args->location).card,
                                 PlayerSlot(args->player, zone), 4);
     }

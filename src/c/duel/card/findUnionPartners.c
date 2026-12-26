@@ -3,13 +3,7 @@
 #include "game/card.h"
 #include "game/duel.h"
 #include "structs/DuelField.h"
-
-struct UnionPartners
-{
-    u16 monster; /* a card id */
-    u16 unk_2[3];
-};
-extern const struct UnionPartners union_partners[];
+#include "structs/UnionPartners.h"
 
 /* -1 without one */
 s32 FindUnionPartners(s32 location) {

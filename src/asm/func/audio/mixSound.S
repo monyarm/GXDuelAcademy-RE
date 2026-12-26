@@ -323,15 +323,15 @@ MixSound:
 .L_pool_last_voice:
     .word MixerVoices + 11 * MIXER_VOICE_SIZE
 .L_pool_samples:
-    .word MixedSamples
+    .word MixerOutput
 .L_pool_echo_units:
     .word EchoUnits
 .L_pool_samples_2:
-    .word MixedSamples
+    .word MixerOutput
 .L_pool_fifo:
     .word REG_FIFO_A
 .L_pool_samples_3:
-    .word MixedSamples
+    .word MixerOutput
 .L_pool_dma_clear:
     .word 0x84400004
 .L_pool_zero:

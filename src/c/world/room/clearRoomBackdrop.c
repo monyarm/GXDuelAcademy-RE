@@ -1,7 +1,8 @@
 #include "global.h"
+#include "structs/RoomBackdrop.h"
 
-extern u32 RoomBackdrop;
+void CallsFastClearMemory(void *dst, u32 size);
 
 void ClearRoomBackdrop(void) {
-    CallsFastClearMemory(&RoomBackdrop, 8);
+    CallsFastClearMemory(&RoomBackdrop, sizeof(RoomBackdrop));
 }

@@ -1,11 +1,11 @@
 #include "global.h"
 #include "structs/ShopState.h"
-void *F_080BD608(void);
+void *IsDialogueTalking(void);
 void DrawShopkeeperFace(u32, u32, u32);
 s32 DialogUpdateAndCheckBusy(void);
 
 s32 RunShopTalk(void) {
-    if (F_080BD608() != NULL) {
+    if (IsDialogueTalking() != NULL) {
         ShopState.speaking = 1;
     } else {
         ShopState.speaking = 0;

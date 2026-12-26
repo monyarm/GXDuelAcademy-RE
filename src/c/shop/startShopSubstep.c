@@ -3,7 +3,7 @@
 
 void ShopGreetings(void);
 void ShopService(void);
-const char *ShopShowPacks(u16 pack, u16 description);
+const char *GetPackRecommendation(u16 pack, u16 description);
 
 /* returns whether the keeper says something */
 s32 StartShopSubstep(u16 substep) {
@@ -18,7 +18,7 @@ s32 StartShopSubstep(u16 substep) {
             SayLine(str_dorothy_do_not_want_it, REGION_JP ? 16 : 20, 0);
             return 1;
         case SHOP_PACK_DETAILS:
-            ShopDialogueShow(ShopShowPacks(ShopState.pack, ShopState.sadie), 0, 1);
+            ShopDialogueShow(GetPackRecommendation(ShopState.pack, ShopState.sadie), 0, 1);
             break;
         case SHOP_ASK_BUY:
             SayLine(str_dorothy_is_this_okay, REGION_JP ? 20 : 14, 1);

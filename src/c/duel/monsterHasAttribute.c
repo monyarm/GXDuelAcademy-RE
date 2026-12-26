@@ -2,18 +2,14 @@
 #include "card_ids.h"
 #include "game/card.h"
 #include "structs/CardStats.h"
-
-struct MonsterStats
-{
-    u16 card;
-    u8 race_attribute; /* the attribute in the upper 3 bits */
-};
+#include "structs/CurrentStats.h"
+#include "game/duel.h"
 
 /* Elemental Mistress Doriado counts as WIND, WATER, FIRE and EARTH while her own attribute is unchanged */
-s32 MonsterHasAttribute(struct MonsterStats *monster, s32 attribute) {
+s32 MonsterHasAttribute(struct CurrentStats *monster, s32 attribute) {
     if (monster != NULL) {
         if (card_number_to_id[monster->card] == CARD_ELEMENTAL_MISTRESS_DORIADO) {
-            if (monster->race_attribute >> 5 == CARD_STATS_ATTRIBUTE(card_stats[monster->card])) {
+            if (monster->attribute == CARD_STATS_ATTRIBUTE(card_stats[monster->card])) {
                 switch (attribute) {
                     case ATTR_WATER:
                     case ATTR_FIRE:
@@ -23,7 +19,7 @@ s32 MonsterHasAttribute(struct MonsterStats *monster, s32 attribute) {
                 }
             }
         }
-        if (monster->race_attribute >> 5 == attribute) return 1;
+        if (monster->attribute == attribute) return 1;
     }
     return 0;
 }

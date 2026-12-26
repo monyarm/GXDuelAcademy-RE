@@ -11,7 +11,7 @@ void DrawDebugDuelistName(u32 duelist);
 void DrawDebugCategory(u32 category);
 void FadeScreenToBlack(void);
 s32 FadeIn(u32 frames);
-u8 DebugMenuCanvas[] asm("ScreenWork+0x10");
+extern u8 MenuTextCanvas[];
 
 /* in three steps; 1 at the end */
 s32 LoadDebugMenu(void) {
@@ -22,7 +22,7 @@ s32 LoadDebugMenu(void) {
             s32 i;
 
             FadeScreenToBlack();
-            SetTextCanvas(DebugMenuCanvas);
+            SetTextCanvas(MenuTextCanvas);
             map = (u16 *)&VRAM;
             tile = 32;
             for (i = 0; i < 0x400; i++) *map++ = tile++;

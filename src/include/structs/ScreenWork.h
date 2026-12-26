@@ -38,12 +38,18 @@ ASSERT_SIZE(ScreenWork, 0x54);
 
 extern struct ScreenWork ScreenWork;
 
+/* the same memory: the BG offset of each screen line, which a handler of the HBlank interrupt sets */
+extern u16 LineScroll[240];
+
 /* the calendar's use of the same memory */
 struct CalendarScreen
 {
     u8 unk_0[4];
     struct Date today;
-    u8 unk_8[0x10];
+    u32 first_shown;
+    u32 unk_C;
+    u32 last_shown;
+    u8 unk_14[4];
     u32 day;
     u32 first_day;
     struct Date month;
@@ -167,12 +173,12 @@ enum ActivationSettingStep
     SETTINGS_CURSOR_DOWN = 2,
     SETTINGS_LIST_UP = 3, /* the list moves under the cursor */
     SETTINGS_LIST_DOWN = 4,
-};
+} __attribute__((packed));
 
 /* the dialog that sets when a card asks to be activated (str_activation_setting) */
 struct ActivationSettingScreen
 {
-    u8 step; /* enum ActivationSettingStep */
+    enum ActivationSettingStep step;
     u8 in_duel:1;
     u8 unk_1_1:7;
     u16 row;          /* chosen, of the list; DrawActivationSettingRow draws at it */

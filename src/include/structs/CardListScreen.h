@@ -23,7 +23,7 @@ enum CardListView
     LIST_VIEW_BOTH = 1,  /* side by side, 7 in a row */
     LIST_VIEW_SECOND = 2,
     LIST_VIEW_SMALL_PICTURES = 3, /* 9 in a row */
-};
+} __attribute__((packed));
 
 /* what the keys move */
 enum CardListMode
@@ -75,7 +75,7 @@ struct CardListScreen
     void (*vblank_callback)(void); /* SysState's, which the screen replaced */
     struct CardListScroll scroll[2];
     u8 no_groups:1;
-    u8 view:4; /* enum CardListView */
+    enum CardListView view:4;
     u16 deck_part:4;
     u8 b_pressed:1;
     u8 r_pressed:1;

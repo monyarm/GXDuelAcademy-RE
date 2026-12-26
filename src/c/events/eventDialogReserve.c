@@ -1,16 +1,14 @@
 #include "global.h"
+#include "structs/RoomDialog.h"
 
-extern u32 RoomDialog;
+void DialogFormatSetup(u32 a0, u32 position, u32 size);
+void DialogSetTextAlignment(u32 alignment);
 
 s32 EventDialogReserve(void) {
-    u16 *p0;
-    u8 *p1;
-    p0 = (u16 *)&RoomDialog;
-    p1 = (u8 *)&RoomDialog;
-    *p0 = 0;
-    p0[1] = 0;
-    p1[210 << 1] = 1 | p1[210 << 1];
-    DialogFormatSetup(0, 176 << 4, 2334);
+    RoomDialog.unk_0 = 0;
+    RoomDialog.unk_2 = 0;
+    RoomDialog.open = 1;
+    DialogFormatSetup(0, 0xB00, 0x91E);
     DialogSetTextAlignment(0);
     return 1;
 }

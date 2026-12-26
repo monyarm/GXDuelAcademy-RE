@@ -6,7 +6,7 @@
 #include "structs/SysState.h"
 
 void ResetRoomWindows2(void);
-void F_0809E2D8(void);
+void DarkenMessageArea(void);
 void FadeOutMusic(void);
 
 /* the end of a room's visit: what comes next is a duel, the weekend's screen or the map */
@@ -31,6 +31,6 @@ s32 EndRoomVisit(void) {
         }
         return 1;
     }
-    F_0809E2D8();
+    DarkenMessageArea();
     return 0;
 }

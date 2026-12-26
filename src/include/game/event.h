@@ -20,7 +20,7 @@ struct CommandWork
     u16 substep;
     s16 values[8];
 };
-extern struct CommandWork CommandWork asm("NextScreen");
+extern struct CommandWork CommandWork;
 #define CLEAR_COMMAND_WORK()                           \
     CommandWork.step = 0;                              \
     CommandWork.substep = 0;                           \

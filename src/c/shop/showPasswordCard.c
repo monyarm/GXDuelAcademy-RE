@@ -1,10 +1,10 @@
 #include "global.h"
 #include "structs/ScreenWork.h"
 
-extern u8 UnkRam_0202B540[];
-extern u8 ScreenWork_[] asm("ScreenWork");
+extern u8 PasswordTextCanvas[];
+extern struct SpriteList PasswordSprites;
 u16 FadeOutPasswordScreen(void);
-void OpenCardDetailScreen(u16 card, u16 a, void *b, void *text_canvas);
+void OpenCardDetailScreen(u16 card, u16 frames_left, struct SpriteList *sprites, void *text_canvas);
 u16 RunCardDetailScreen(void);
 void F_080D6EDC(void);
 void DrawPasswordCardDetails(u16 card);
@@ -16,7 +16,7 @@ void ShowPasswordCard(void) {
     switch (PASSWORD_SCREEN->card_step) {
         case 0:
             if (FadeOutPasswordScreen()) {
-                OpenCardDetailScreen(PASSWORD_SCREEN->card, 0, ScreenWork_ + 0x20, UnkRam_0202B540);
+                OpenCardDetailScreen(PASSWORD_SCREEN->card, 0, &PasswordSprites, PasswordTextCanvas);
                 PASSWORD_SCREEN->card_step++;
             }
             break;

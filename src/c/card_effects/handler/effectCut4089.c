@@ -11,7 +11,7 @@ s32 EffectCut4089(struct CardEffectArgs *args) {
         for (player = 0; player <= 1; player++) {
             for (slot = 0; slot <= 4; slot++) {
                 if (GetMonsterCardNumber(player, slot) && IsMonsterFaceUp(player, slot))
-                    F_08015A08(player, slot);
+                    GetCurrentRace(player, slot);
             }
         }
     }

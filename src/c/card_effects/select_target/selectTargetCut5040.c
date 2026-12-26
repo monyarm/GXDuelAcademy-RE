@@ -17,7 +17,7 @@ s32 SelectTargetCut5040(struct CardEffectArgs *args) {
                 GetMonsterCardNumber(OPPONENT(args->player), i);
                 if (IsMonsterFaceUp(OPPONENT(args->player), i) &&
                     GetMonsterCardNumber(OPPONENT(args->player), i) &&
-                    (u16)F_08015A08(OPPONENT(args->player), i) == TYPE_MACHINE) {
+                    (u16)GetCurrentRace(OPPONENT(args->player), i) == TYPE_MACHINE) {
                     ReplaceStringInTemplate2(text, str_select_opponents_s_monster_to_gain_contr,
                                              type_name_machine);
                     AskQuestion(text);

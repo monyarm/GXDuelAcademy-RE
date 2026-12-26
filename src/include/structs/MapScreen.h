@@ -118,6 +118,6 @@ struct MapPin
     u16 picture;
     u8 unk_8_0:1; /* set and not read */
 };
-extern struct MapPin MapPins[8] asm("NextScreen");
+extern struct MapPin MapPins[8];
 
 #endif

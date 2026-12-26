@@ -14,7 +14,7 @@ void ActionPayLifePoints(void) {
             break;
         case 1:
             Duelist[player].life_points -= amount;
-            F_0801F3B4(player, amount);
+            RecordLifePointChange(player, amount);
         default:
             DrawBothLifePoints();
             ActionQueue.running = 0;

@@ -3,6 +3,7 @@
 #include "game/gfx.h"
 #include "structs/RoomState.h"
 #include "structs/SaveData.h"
+#include "structs/RoomBackdrop.h"
 
 s32 GetPlayerRoom(void);
 void LeaveRoomForScreen(u32);
@@ -13,11 +14,6 @@ s32 ReturnToRoom(u32, u32);
 void FadeScreenToBlack(void);
 s32 FadeIn(s32 speed);
 s32 FadeOut(s32 speed);
-extern struct RoomBackdrop
-{
-    u8 unk_0[4];
-    u16 room;
-} RoomBackdrop;
 
 /* 0 for the one the player is in */
 s32 EventGotoRoom(const u16 *args) {

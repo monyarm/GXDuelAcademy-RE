@@ -11,7 +11,7 @@ s32 ShowNextLetters(void) {
     s32 speed, pixels;
 
     if (dialogue == NULL) return 1;
-    dialogue->unk_198_3 = 1;
+    dialogue->talking = 1;
     speed = (u16)dialogue->speed;
     pixels = (dialogue->speed >> 16) + speed;
     cell = (u16 *)GetDialogueMap() + ((u8)dialogue->position + 33) + dialogue->column +

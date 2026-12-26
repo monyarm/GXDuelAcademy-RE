@@ -3,6 +3,15 @@
 
 #include "structs/SaveData.h"
 
+/* the entries of the link page */
+enum PdaSlide
+{
+    PDA_SLIDES_IN,
+    PDA_IN_PLACE,
+    PDA_SLIDES_OUT,
+    PDA_GONE,
+} __attribute__((packed));
+
 struct PdaScreen
 {
     u8 on_ds:1; /* no Link page then */
@@ -11,7 +20,7 @@ struct PdaScreen
     u8 link_entry:1;
     u8 unk_0_11:1;
     u8 link_entry_running:1;
-    u8 slide:2; /* enum PdaSlide */
+    enum PdaSlide slide:2;
     u16 slide_distance:6 __attribute__((packed));
     u32 unk_0_21:11;
     u16 slide_frames; /* since the last step */

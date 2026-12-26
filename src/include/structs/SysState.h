@@ -62,8 +62,9 @@ enum DuelResult
     DUEL_LOST = 2,
     DUEL_DRAWN = 3,
     DUEL_TIMED_WON = 4,
-    DUEL_TIMED_LOST = 5, /* or drawn */
-};
+    DUEL_TIMED_LOST = 5,           /* or drawn */
+    DUEL_RESULT_TWO_BYTES = 0xFFF, /* no value: gives the packed enum its size */
+} __attribute__((packed));
 
 enum WinReason
 {
@@ -73,7 +74,7 @@ enum WinReason
     WIN_REASON_DESTINY_BOARD = 4,
     WIN_REASON_FINAL_COUNTDOWN = 5,
     WIN_REASON_TIME_UP = 6,
-};
+} __attribute__((packed));
 
 struct SysState
 {
@@ -132,8 +133,8 @@ struct SysState
     u16 duel_kind:3;
     u16 duel_linked:1;
     u16 duel_opponent:6; /* enum Character, or the deck pool's deck */
-    u16 win_reason:3;    /* enum WinReason */
-    u16 duel_result:3;   /* enum DuelResult */
+    enum WinReason win_reason:3;
+    enum DuelResult duel_result:3;
     u16 duel;
     u16 staked_card;            /* against Titan, 0: none */
     u16 written_exam_correct:4; /* 10 points each */

@@ -18,7 +18,7 @@ void ActionBlockMonsterZone(void) {
         } else Duelist[player].blocked_monster_zones &= ~(1 << zone);
         if (DUEL_FIELD->select.field[player][zone] == LOCATION_NONE) {
             SetDuelScreenState(DUEL_SCREEN_BLOCK_ZONE,
-                               ActionQueue.current.params[1] << 16 | ActionQueue.current.params[0]);
+                               SCREEN_PARAMS(ActionQueue.current.params[0], ActionQueue.current.params[1]));
             ActionQueue.step++;
             return;
         }

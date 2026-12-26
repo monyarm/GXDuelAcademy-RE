@@ -3,14 +3,9 @@
 #include "structs/MapLocationPicture.h"
 #include "structs/SaveData.h"
 #include "structs/ScreenWork.h"
+#include "game/gfx.h"
 
-struct LocationThumb
-{
-    u32 size;
-    u8 tiles[4]; /* of `size` bytes */
-};
-extern const struct LocationThumb *const *const location_thumb_root[];
-void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
+extern const struct SizedData *const *const location_thumb_root[];
 
 /* loads the picture of a location at this time of day, in colors 128.., and puts it right of the screen */
 void LoadLocationPicture(s32 location) {
@@ -19,7 +14,7 @@ void LoadLocationPicture(s32 location) {
     u16 *tiles = (u16 *)&ScreenWork;
     u32 i;
 
-    LoadDataInWordChuncks(tiles, location_thumb_root[SaveData.period][location]->tiles,
+    LoadDataInWordChuncks(tiles, location_thumb_root[SaveData.period][location]->data,
                           location_thumb_root[SaveData.period][location]->size);
     for (i = 0; i < 0xC00; i++) *tiles++ += first_color;
     picture->location = location;

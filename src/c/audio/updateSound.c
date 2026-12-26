@@ -5,13 +5,6 @@
 
 void UpdateTracks(struct SoundDriver *driver);
 
-struct Load
-{
-    u8 pad[64];
-    u16 sum, count, last_sum, average;
-};
-extern struct Load Load asm("MixedSamples");
-
 void UpdateSound(void) {
     u32 off = (u16)(SoundDriver.flags & 0x2000);
     u32 sum, count;
@@ -19,12 +12,12 @@ void UpdateSound(void) {
 
     if (off) return;
     UpdateTracks(&SoundDriver);
-    count = Load.count;
-    sum = Load.sum;
+    count = MixerOutput.load_count;
+    sum = MixerOutput.load_sum;
     average = 0;
     if (count != 0) average = Div(sum, count);
-    Load.sum = 0;
-    Load.count = 0;
-    Load.last_sum = sum;
-    Load.average = average;
+    MixerOutput.load_sum = 0;
+    MixerOutput.load_count = 0;
+    MixerOutput.last_load_sum = sum;
+    MixerOutput.average_load = average;
 }

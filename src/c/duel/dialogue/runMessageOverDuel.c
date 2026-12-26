@@ -4,31 +4,31 @@
 #include "structs/PromptState.h"
 #include "structs/DuelProgress.h"
 
-s32 F_08009814(void);
-s32 F_08009824(void);
-s32 F_08009C94(void);
+s32 OpenQuestion(void);
+s32 CloseQuestion(void);
+s32 RunQuestion(void);
 s32 IsDuelTimed(void);
 
 /* 0 when none is shown */
 s32 RunMessageOverDuel(void) {
-    if (PromptState.unk_0_0) {
-        switch (PromptState.unk_818) {
+    if (PromptState.open) {
+        switch (PromptState.step) {
             case 0:
-                if (F_08009814()) PromptState.unk_818++;
+                if (OpenQuestion()) PromptState.step++;
                 return 1;
             case 1:
                 if (IsDuelTimed() && DuelProgress.phase_step > 1u && DuelProgress.phase_step <= 8u &&
                     (Duelist[0].timer == 0 || Duelist[1].timer == 0)) {
-                    PromptState.unk_818++;
+                    PromptState.step++;
                     return 1;
                 }
-                if (F_08009C94()) PromptState.unk_818++;
+                if (RunQuestion()) PromptState.step++;
                 return 1;
             case 2:
-                if (F_08009824()) PromptState.unk_818++;
+                if (CloseQuestion()) PromptState.step++;
                 return 1;
             default:
-                PromptState.unk_0_0 = 0;
+                PromptState.open = 0;
                 return 1;
         }
     }

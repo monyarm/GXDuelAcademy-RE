@@ -1,13 +1,17 @@
 #include "global.h"
 
-struct Struct0
+/* a line of a scripted duel */
+struct Announcement
 {
-    u8 field_0;
-    u8 field_1;
-    s32 field_4;
-    u16 field_8;
-    u16 field_10;
+    u8 player;
+    u8 kind;
+    const char *text;
+    u16 card; /* Konami ids */
+    u16 other;
 };
-void AnnounceMove(struct Struct0 *a0) {
-    DuelistAnnouncingMove(a0->field_0, a0->field_1, a0->field_4, a0->field_8, a0->field_10);
+
+void DuelistAnnouncingMove(u16 player, u16 kind, const char *text, u16 card, u16 other);
+
+void AnnounceMove(struct Announcement *line) {
+    DuelistAnnouncingMove(line->player, line->kind, line->text, line->card, line->other);
 }

@@ -58,8 +58,18 @@ ASSERT_SIZE(EchoUnit, 0x14);
 
 extern struct MixerVoice MixerVoices[MIXER_VOICE_COUNT];
 extern struct EchoUnit EchoUnits[3];
-extern u8 MixedSamples[2][32]; /* right (FIFO A), left (FIFO B) */
-extern u8 MixerCode[];         /* MixSound runs here, in IWRAM */
+struct MixerOutput
+{
+    u8 samples[2][32]; /* right (FIFO A), left (FIFO B); half of them mixed per interrupt */
+    /* of the time MixSound took in the interrupts since the last frame, and of the frame before */
+    u16 load_sum;
+    u16 load_count;
+    u16 last_load_sum;
+    u16 average_load;
+};
+ASSERT_SIZE(MixerOutput, 0x48);
+extern struct MixerOutput MixerOutput;
+extern u8 MixerCode[]; /* MixSound runs here, in IWRAM */
 
 extern u32 EchoVoices; /* 2 bits per mixer voice: 0 dry, n: EchoUnits[n - 1] */
 extern u32 MixerDmaDummy;

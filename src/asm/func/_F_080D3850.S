@@ -60,7 +60,7 @@ F_080D3850:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldr	r2, =ScreenTextCanvas
-    ldr	r3, =UnkRam_0202B540
+    ldr	r3, =PasswordTextCanvas
     movs	r1, #0
     bl	OpenCardDetailScreen
     movs	r0, #0

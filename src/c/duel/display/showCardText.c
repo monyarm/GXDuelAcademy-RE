@@ -11,7 +11,7 @@ void LoadCardTextWindow(u8 location);
 
 /* while R is held; 1 when it is over */
 s32 ShowCardText(u8 location) {
-    if (DuelState.screen_running || PromptState.unk_0_0) {
+    if (DuelState.screen_running || PromptState.open) {
         DuelFieldState.frames = 0;
         DuelFieldState.show_step = 0;
         DuelFieldState.step = 0;

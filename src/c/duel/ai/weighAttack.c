@@ -18,7 +18,7 @@ void WeighAttack(struct AttackPlan *plan) {
     F_080205E0(battle, 1, 0);
     plan->score = battle->sides[0].damage - battle->sides[1].damage;
     plan->result = battle->sides[0].destroyed;
-    plan->result |= battle->sides[1].destroyed ? ATTACK_DESTROYS_ATTACKER : 0;
+    plan->result = (s32)plan->result | (battle->sides[1].destroyed ? ATTACK_DESTROYS_ATTACKER : 0);
     switch (LOCATION_CARD(battle->attacker).card) {
         case CARD_DIMENSIONAL_WARRIOR:
         case CARD_D_D_CRAZY_BEAST:

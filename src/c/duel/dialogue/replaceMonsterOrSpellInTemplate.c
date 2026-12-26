@@ -8,7 +8,7 @@ char *StrCopy(char *dst, const char *src);
 /* writes a duel message: #E, #R and #S and #M1 give the card's name, #P the player's, #M2 the second name */
 void ReplaceMonsterOrSpellInTemplate(const char *template, const char *card, const char *other) {
     const char *src = template;
-    char *dst = (char *)&DuelState + 0x43B;
+    char *dst = DuelState.message;
     s32 replaced;
 
     while (*src != 0) {

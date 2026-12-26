@@ -21,7 +21,7 @@ enum CardListSource
     CARD_LIST_SIDE_DECK = 3,
     CARD_LIST_DUEL = 4,
     CARD_LIST_OTHER = 5,
-};
+} __attribute__((packed));
 
 /* the columns of a list; a card is in every group it fits */
 enum CardListGroup
@@ -44,7 +44,8 @@ enum CardListGroup
     FUSION_CARD_GROUPS = 7,
     /* of a duel's list */
     CARD_GROUP_DUEL_MONSTERS = 6,
-};
+    CARD_GROUP_TWO_BYTES = 0xFFF, /* no value: gives the packed enum its size */
+} __attribute__((packed));
 
 /* One of the two lists */
 struct CardListHalf
@@ -54,12 +55,12 @@ struct CardListHalf
     u16 group_card_counts[CARD_GROUPS];  /* with every copy */
     u16 groups[CARD_GROUPS][CARD_COUNT]; /* places in `entries` */
     u16 group_orders[CARD_GROUPS];       /* what each is sorted by (card_list_sorts) */
-    u8 source:4;                         /* enum CardListSource */
+    enum CardListSource source:4;
     u8 unk_70BC_4:4;
     u8 unk_70BD[1];
     u16 count;
-    u32 chosen:12;                       /* place in `entries`, 0xFFF for none */
-    u16 group:8 __attribute__((packed)); /* enum CardListGroup, the one shown */
+    u32 chosen:12;                                      /* place in `entries`, 0xFFF for none */
+    enum CardListGroup group:8 __attribute__((packed)); /* the one shown */
     u32 unk_70C0_20:12;
 };
 
@@ -73,7 +74,7 @@ enum CardListScreenKind
     LIST_SCREEN_DUEL = 5,
     LIST_SCREEN_TRUNK = 6,
     LIST_SCREEN_OPENED_CARDS = 7,
-};
+} __attribute__((packed));
 
 struct CardListData
 {
@@ -82,7 +83,7 @@ struct CardListData
     u16 limits_checked:1; /* the deck editor is not left while the deck breaks the ban list */
     u16 must_choose:1;    /* a card, before leaving */
     u16 step:8;
-    u8 screen:4; /* enum CardListScreenKind */
+    enum CardListScreenKind screen:4;
     u16 active_list:4 __attribute__((packed));
     u16 deck:4;
     u32 unk_E188_23:9;

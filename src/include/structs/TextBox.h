@@ -1,6 +1,16 @@
 #ifndef TEXT_BOX_H
 #define TEXT_BOX_H
 
+enum TextBoxStep
+{
+    TEXT_BOX_START,
+    TEXT_BOX_SLIDE_IN,
+    TEXT_BOX_SHOWN,
+    TEXT_BOX_SLIDE_OUT,
+    TEXT_BOX_DONE,
+    TEXT_BOX_STEP_TWO_BYTES = 0xFFF, /* no value: gives the packed enum its size */
+} __attribute__((packed));
+
 /* a framed box with a text in it, on a BG or made of sprites (SysState.text_box; 0x08003CFC..0x08004968) */
 struct TextBox
 {
@@ -17,7 +27,7 @@ struct TextBox
     u8 unk_12[2];
     u32 flags; /* enum TextBoxFlag */
     void *canvas;
-    u16 step; /* enum TextBoxStep */
+    enum TextBoxStep step;
     u16 timer;
     s16 x; /* of its center */
     s16 y;
@@ -27,15 +37,6 @@ struct TextBox
     u16 offset; /* added to y (low byte) and x (high byte), both signed */
 };
 ASSERT_SIZE(TextBox, 0x28);
-
-enum TextBoxStep
-{
-    TEXT_BOX_START,
-    TEXT_BOX_SLIDE_IN,
-    TEXT_BOX_SHOWN,
-    TEXT_BOX_SLIDE_OUT,
-    TEXT_BOX_DONE,
-};
 
 enum TextBoxFlag
 {

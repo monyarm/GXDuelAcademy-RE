@@ -1,11 +1,11 @@
 #include "global.h"
 #include "structs/SysState.h"
+#include "structs/ExamScreen.h"
 
-s32 UpdateLayers(); /* extern */
-extern void *SysState__vp[] asm("SysState");
+s32 UpdateLayers();
 
 void UpdateExamCharacter(void) {
-    if (1 & (*(u8 *)((s8 *)(SysState__vp[119]) + (0x544)))) {
+    if (SysState.exam_screen->owns_vblank) {
         UpdateLayers();
         DrawSprites();
     }

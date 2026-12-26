@@ -23,7 +23,7 @@ F_080D6EDC:
     bl	LoadDataInWordChuncks
     movs	r5, #0
     strh	r5, [r4, #0]
-    ldr	r0, =UnkRam_0202B540
+    ldr	r0, =PasswordTextCanvas
     bl	SetTextCanvas
     ldr	r0, =ScreenTextCanvas
     bl	ClearSprites

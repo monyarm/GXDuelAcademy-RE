@@ -6,7 +6,7 @@
 
 void MoveFieldCursor(void);
 u16 GetCursorPlace(void);
-u8 CardAtPlace(u16 place) asm("GetCardAtPlace");
+u8 GetCardAtPlace(u16 place);
 
 /* lets the player move the cursor over the whole field; 1 once A is pressed (TargetSelect.picked_place and, where a
    card lies, picked_location) */
@@ -18,7 +18,7 @@ s32 PickFieldPlace(void) {
     MoveFieldCursor();
     if (keys & KEY_A) {
         u16 place = GetCursorPlace();
-        u8 location = CardAtPlace(place);
+        u8 location = GetCardAtPlace(place);
 
         if (location != LOCATION_NONE) {
             DUEL_FIELD->select.picked_location = location;

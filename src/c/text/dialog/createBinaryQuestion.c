@@ -1,22 +1,16 @@
 #include "global.h"
-#include "strings/system_string.h"
 #include "structs/PromptState.h"
+#include "strings/system_string.h"
 
-extern u32 UnkRam_02027AD1;
-extern u32 UnkRam_02027CD1;
+void StrCopy(char *dst, const char *src);
+void CreateQuestion(const char *question);
 
-void CreateBinaryQuestion(u32 a0, u32 a1, u32 a2) {
-    CreateQuestion(a0);
-    if (a1 != 0) {
-        StrCopy(&UnkRam_02027AD1, a1);
-    } else {
-        StrCopy(&UnkRam_02027AD1, str_yes);
-    }
-    if (a2 != 0) {
-        StrCopy(&UnkRam_02027CD1, a2);
-    } else {
-        StrCopy(&UnkRam_02027CD1, str_no);
-    }
-    PromptState.unk_801 = 1;
-    return;
+/* yes and no where no answers are given */
+void CreateBinaryQuestion(const char *question, const char *first, const char *second) {
+    CreateQuestion(question);
+    if (first != NULL) StrCopy(PromptState.lines[1], first);
+    else StrCopy(PromptState.lines[1], str_yes);
+    if (second != NULL) StrCopy(PromptState.lines[2], second);
+    else StrCopy(PromptState.lines[2], str_no);
+    PromptState.kind = PROMPT_YES_NO;
 }

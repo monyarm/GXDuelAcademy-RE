@@ -16,7 +16,7 @@ struct AttackPlan
     u8 attacker; /* locations */
     u8 target;   /* LOCATION_NONE: the player */
     u32 direct:1;
-    u32 result:2;                         /* enum AttackResult */
+    enum AttackResult result:2;
     s32 score:21 __attribute__((packed)); /* damage to the player less damage to the AI */
     u8 unk_5[3];
 };

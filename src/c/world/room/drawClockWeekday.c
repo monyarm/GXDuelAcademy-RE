@@ -4,21 +4,16 @@
 #include "game/gfx.h"
 #include "structs/SaveData.h"
 
-struct SizedTiles
-{
-    u32 size;
-    u8 tiles[4];
-};
-extern const struct SizedTiles *const clock_day_icons[7];
+extern const struct SizedData *const clock_day_icons[7];
 
 void DrawClockWeekday(void) {
     u16 *map = (u16 *)BG_MAP(28);
     u16 tile = 0x100;
     u8 *vram = BG_TILE_ADDRESS(2, 0x100);
     u32 row, col;
-    const struct SizedTiles *icon = clock_day_icons[WEEKDAY(SaveData.today)];
+    const struct SizedData *icon = clock_day_icons[WEEKDAY(SaveData.today)];
 
-    LoadDataInWordChuncks(vram, icon->tiles, icon->size);
+    LoadDataInWordChuncks(vram, icon->data, icon->size);
     for (row = 0; row < 3; row++) {
         for (col = 0; col < 3; col++) {
             *map++ = tile | 0xD000;

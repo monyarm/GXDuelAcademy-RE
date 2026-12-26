@@ -1,9 +1,8 @@
 #include "global.h"
+#include "structs/RoomBackdrop.h"
 
-extern u32 RoomBackdrop;
+void LoadRoomBackground(u32 room, u32 period);
 
 void ReloadRoomBackground(void) {
-    u16 *p0;
-    p0 = (u16 *)&RoomBackdrop;
-    LoadRoomBackground(p0[2], p0[3]);
+    LoadRoomBackground(RoomBackdrop.room, RoomBackdrop.period);
 }

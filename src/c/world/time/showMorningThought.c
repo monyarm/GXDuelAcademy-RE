@@ -7,7 +7,7 @@
 
 u16 EventSay(const u16 *);
 void PlayMusic(u32);
-void F_0809E2D8(void);
+void DarkenMessageArea(void);
 void ResetRoomWindows2(void);
 
 /* what the player thinks after getting up: text 53 on the weekend, 59 on the first day, else 54; 1 once it is read */
@@ -19,7 +19,7 @@ s32 ShowMorningThought(void) {
         day = WEEKDAY(SaveData.today);
         if (day == 6 || day == 0) PlayMusic(MUSIC_WEEKEND);
         else PlayMusic(MUSIC_WEEKDAY);
-        F_0809E2D8();
+        DarkenMessageArea();
         RoomState.step_started = 1;
     }
     day = WEEKDAY(SaveData.today);

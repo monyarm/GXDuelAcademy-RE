@@ -9,7 +9,7 @@ u16 F_08095004(u32 x, u32 y, u32 a2) {
 
     if (DuelFieldState.unk_1C_0 & 0x80) width = 18;
     y = DrawOutlinedWrappedText(x, y, width, 14 << 8 | 12, a2);
-    if (PromptState.unk_801 == 0 && DuelFieldState.unk_1B + 12 > width * 8) {
+    if (PromptState.kind == PROMPT_MESSAGE && DuelFieldState.unk_1B + 12 > width * 8) {
         DuelFieldState.unk_1B = x;
         y += 14;
     }

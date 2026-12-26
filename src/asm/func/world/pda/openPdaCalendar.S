@@ -199,7 +199,7 @@ OpenPdaCalendar:
     ldr	r1, =REG_BG3CNT
     movs	r0, #8
     strh	r0, [r1, #0]
-    bl	F_080BE954
+    bl	LoadCalendarGrayTile
     ldr	r1, =REG_BG3HOFS
     movs	r0, #4
     strh	r0, [r1, #0]

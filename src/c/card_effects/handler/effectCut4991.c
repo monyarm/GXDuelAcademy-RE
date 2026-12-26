@@ -19,7 +19,7 @@ s32 EffectCut4991(struct CardEffectArgs *args) {
             v1 = 0;
             do {
                 if (GetMonsterCardNumber(v2, v1) != 0) {
-                    if (IsMonsterFaceUp(v2, v1) != 0) F_08015A40(v2, v1);
+                    if (IsMonsterFaceUp(v2, v1) != 0) GetCurrentAttribute(v2, v1);
                 }
                 v1 = v1 + 1;
             } while (v1 <= 4);

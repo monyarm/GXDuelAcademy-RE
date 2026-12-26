@@ -18,7 +18,7 @@ DrawQuestion:
     lsl	r0, r0, #16
     lsr	r7, r0, #16
 .L_skip:
-    ldr	r1, =PromptState_unk_801
+    ldr	r1, =PromptState_kind
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     cmp	r0, #7
@@ -200,14 +200,14 @@ DrawQuestion:
     ldr	r1, =ui_duel_cursor_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r2, =PromptState_unk_812
+    ldr	r2, =PromptState_refused_answer
     add	r1, r4, r2
     ldrb	r0, [r1, #0]
     cmp	r0, #0
     beq	.L_skip_6
     ldrb	r0, [r1, #0]
     sub	r0, #1
-    ldr	r3, =PromptState_unk_814
+    ldr	r3, =PromptState_cursor
     add	r1, r4, r3
     strh	r0, [r1, #0]
     ldr	r0, =OBJ_PLTT + 0x180
@@ -271,14 +271,14 @@ DrawQuestion:
 .L_skip_8:
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r2, =PromptState_unk_812
+    ldr	r2, =PromptState_refused_answer
     add	r1, r4, r2
     ldrb	r0, [r1, #0]
     cmp	r0, #0
     beq	.L_skip_10
     ldrb	r0, [r1, #0]
     sub	r0, #1
-    ldr	r3, =PromptState_unk_814
+    ldr	r3, =PromptState_cursor
     add	r1, r4, r3
     strh	r0, [r1, #0]
     ldr	r0, =OBJ_PLTT + 0x180
@@ -376,10 +376,10 @@ DrawQuestion:
     bl	DrawTextOnObj
     movs	r6, #15
     ldr	r1, =PromptState
-    ldr	r2, =PromptState_unk_812
+    ldr	r2, =PromptState_refused_answer
     add	r0, r1, r2
     ldrb	r5, [r0, #0]
-    ldr	r3, =PromptState_unk_814
+    ldr	r3, =PromptState_cursor
     add	r0, r1, r3
     ldrh	r0, [r0, #0]
     add	r0, #1
@@ -392,7 +392,7 @@ DrawQuestion:
     bne	.L_skip_17
     movs	r5, #1
 .L_skip_17:
-    ldr	r2, =PromptState_unk_801
+    ldr	r2, =PromptState_kind
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     cmp	r0, #5

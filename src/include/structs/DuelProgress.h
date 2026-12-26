@@ -17,12 +17,13 @@ enum DuelStep
     DUEL_STEP_START_DEMO = 11,
     DUEL_STEP_RUN_DEMO = 12,
     DUEL_STEP_END_DEMO = 13,
-};
+    DUEL_STEP_TWO_BYTES = 0xFFF, /* no value: gives the packed enum its size */
+} __attribute__((packed));
 
 struct DuelProgress
 {
-    u8 demo:1;        /* a demo script plays the duel */
-    u16 phase_step:8; /* enum DuelStep */
+    u8 demo:1; /* a demo script plays the duel */
+    enum DuelStep phase_step:8;
     u16 unk_0_9:7;
     u8 unk_2[2];
     u32 shown_life_points[2]; /* the numbers drawn, by player */

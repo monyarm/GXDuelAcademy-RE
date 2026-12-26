@@ -9,7 +9,7 @@
     "elemental_hero": {"name": "Elemental Hero"},
     // CanTargetGravekeepersCannonholder: Spy .. Spy+6, Spy+8
     "gravekeepers": {"name": "Gravekeeper's", "include": ["ord_5514", "ord_5515", "ord_5517"]},
-    // F_08012460, Amazoness Paladin's ATK (which also counts Amazon Archer, by name)
+    // GetCurrentStats, Amazoness Paladin's ATK (which also counts Amazon Archer, by name)
     "amazoness": {"name": "Amazoness", "include": ["ord_5291", "ord_5646", "ord_5647"]},
     // CanTargetNinjitsuArtOfDecoy, CanTargetNinjitsuArtOfTransformation
     "ninja": {"name": "Ninja", "include": ["ord_5817"]},

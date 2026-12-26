@@ -34,11 +34,11 @@ enum DuelScreenState
     DUEL_SCREEN_DUEL_NUMBER = 23, /* parameter: the duels of the match played before */
     DUEL_SCREEN_SHOW_CARD = 24,
     DUEL_SCREEN_MESSAGE = 25, /* parameter: the text */
-    DUEL_SCREEN_UNK_26 = 26,
-    DUEL_SCREEN_CUT_IN = 27, /* unk_4: the character */
+    DUEL_SCREEN_FULL_TEXT = 26,
+    DUEL_SCREEN_CUT_IN = 27,
     DUEL_SCREEN_UNK_28 = 28,
     DUEL_SCREEN_MATCH_RESULT = 29, /* parameter: enum DuelResult of the last duel */
-    DUEL_SCREEN_UNK_30 = 30,
+    DUEL_SCREEN_FIELD_LAYOUT = 30,
     DUEL_SCREEN_LIFE_POINTS = 31, /* parameter: the change */
     DUEL_SCREEN_FIELD = 32,       /* parameter: the new Field Spell */
     DUEL_SCREEN_COIN_CALL = 33,   /* a coin toss that one side was called for */
@@ -65,7 +65,8 @@ enum CardCommand
     COMMAND_FUSION = 11,
     COMMAND_SPECIAL_SUMMON = 12,
     COMMAND_ACTIVATION_SETTING = 13,
-};
+    CARD_COMMAND_TWO_BYTES = 0xFFF, /* no value: gives the packed enum its size */
+} __attribute__((packed));
 
 /* the parameter of DUEL_SCREEN_CARD_ANIMATION; the first two are also how a card leaves the field before it travels on */
 enum CardAnimation
@@ -99,7 +100,7 @@ struct DuelState
     u8 screen_running:1; /* until the screen state has ended */
     u32 screen_state:7;
     u32 unk_0_20:12;
-    u16 unk_4;
+    u16 screen_duelist; /* whose portrait or cut-in it shows, 0 for none; which picture << 8 */
     u8 unk_6[2];
     u32 screen_param;
     u16 screen_card;
@@ -109,7 +110,7 @@ struct DuelState
     struct CardPosition screen_to;
     u8 info_fixed:1;
     u8 command_menu_step:4;
-    u16 command:4; /* enum CardCommand; the card it is for: */
+    enum CardCommand command:4 __attribute__((packed)); /* the card it is for: */
     u16 commands:16 __attribute__((packed));
     u8 command_player:1;
     u16 command_zone:7 __attribute__((packed));
@@ -147,12 +148,27 @@ struct DuelState
     u8 results_step:4;
     u16 link_error_step:4;
     u16 unk_438_10:6;
-    u8 unk_43A[0x202];
+    u8 unk_43A;
+    char message[0x201]; /* what a duelist says (ReplaceMonsterOrSpellInTemplate) */
     u16 unk_63C;
     u8 unk_63E[0x12];
 };
 ASSERT_SIZE(DuelState, 0x650);
 
 extern struct DuelState DuelState;
+
+/* a screen parameter made of two values */
+#define SCREEN_PARAMS(low, high) ((high) << 16 | (low))
+#define SCREEN_PARAM_LOW()       ((u16)DuelState.screen_param)
+#define SCREEN_PARAM_HIGH()      (DuelState.screen_param >> 16)
+
+/* the parameter of DUEL_SCREEN_COIN_CALL and DUEL_SCREEN_COINS */
+#define COIN_PARAM_COINS(count)  ((count) << 14)
+#define COIN_PARAM_HEADS(count)  ((count) << 11)
+#define COIN_PARAM_CALLED(count) ((count) << 8)
+#define COIN_PARAM_RIGHT         1
+#define PARAM_COINS(param)       FIELD(param, 14, 2)
+#define PARAM_HEADS(param)       FIELD(param, 11, 3)
+#define PARAM_CALLED(param)      FIELD(param, 8, 3)
 
 #endif

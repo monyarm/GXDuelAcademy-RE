@@ -8,8 +8,8 @@
 #include "structs/TextBox.h"
 
 extern struct TextBox PasswordTextBox;
-extern struct OptionPicker UnkRam_0202B4F0;
-extern u8 UnkRam_0202B540[];
+extern struct OptionPicker PasswordPicker;
+extern u8 PasswordTextCanvas[];
 void PlaySfx(u32 sound);
 void InitOptionPicker(struct OptionPicker *picker, void *canvas, u32 tile, u32 palette, u32 width,
                       u32 height);
@@ -43,9 +43,9 @@ void EnterPassword(void) {
         } else PlaySfx(SOUND_ERROR);
     }
     if (SysState.keys_pressed & KEY_B) {
-        InitTextBox(&PasswordTextBox, UnkRam_0202B540, 0x2C0, 15, 6);
+        InitTextBox(&PasswordTextBox, PasswordTextCanvas, 0x2C0, 15, 6);
         ShowTextBoxFitted(TEXT_BOX_SIZE(20, 10), 0, str_stop_entering_password);
-        InitOptionPicker(&UnkRam_0202B4F0, UnkRam_0202B540, 0x280, 14, 22, 2);
+        InitOptionPicker(&PasswordPicker, PasswordTextCanvas, 0x280, 14, 22, 2);
         PickYesOrNo(1, 120, 128);
         PASSWORD_SCREEN->picker_shown = 0;
         PASSWORD_SCREEN->box_shown = 1;

@@ -6,8 +6,8 @@ void F_0801EEA8(void) {
     switch (ActionQueue.step) {
         case 0:
             count = ActionQueue.current.params[0] & 7;
-            high = count << 11;
-            count = count << 8 | 0xC000;
+            high = COIN_PARAM_HEADS(count);
+            count = COIN_PARAM_CALLED(count) | COIN_PARAM_COINS(3);
             SetDuelScreenState(DUEL_SCREEN_COINS, high | count);
             ActionQueue.step++;
             break;

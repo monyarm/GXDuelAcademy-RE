@@ -385,25 +385,25 @@ F_080E7A70:
     add	r2, r5, #1
     movs	r0, #136
     movs	r1, #66
-    bl	F_080E795C
+    bl	DrawObjDigits
     add	r0, r5, #0
     bl	FindTimedDuel
     add	r2, r0, #0
     movs	r0, #168
     movs	r1, #66
-    bl	F_080E795C
+    bl	DrawObjDigits
     add	r0, r5, #0
     bl	GetTimedDuelDraftNumber
     add	r2, r0, #0
     movs	r0, #200
     movs	r1, #66
-    bl	F_080E795C
+    bl	DrawObjDigits
     b	.L_skip_22
 .L_skip_21:
     add	r2, r5, #1
     movs	r0, #120
     movs	r1, #98
-    bl	F_080E795C
+    bl	DrawObjDigits
     ldr	r0, =0x00600088
     add	r1, r7, #0
     movs	r2, #200
@@ -421,7 +421,7 @@ F_080E7A70:
     add	r1, #18
     movs	r0, #120
     add	r2, r5, #0
-    bl	F_080E795C
+    bl	DrawObjDigits
 .L_skip_22:
     add	r6, #1
     cmp	r6, #5

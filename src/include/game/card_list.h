@@ -64,7 +64,7 @@ enum CardListCommand
     LIST_COMMAND_ADD_COUNTER = 41,
     LIST_COMMAND_REMOVE_COUNTER = 42,
     LIST_COMMAND_LOOK_AT_FIELD = 43,
-};
+} __attribute__((packed));
 
 /* with the key LIST_COMMAND_SORT sorts by */
 #define SORT_DESCENDING 0x8000
@@ -120,7 +120,7 @@ struct CardListQueue
     u32 unk_0_19:13;
     struct
     {
-        u8 command; /* enum CardListCommand */
+        enum CardListCommand command;
         u8 unk_1;
         u16 args[3];
     } commands[32]; /* used in a ring */

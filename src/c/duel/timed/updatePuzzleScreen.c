@@ -2,8 +2,6 @@
 #include "structs/ScreenWork.h"
 #include "structs/SysState.h"
 
-extern u16 line_scroll[240] asm("ScreenWork");
-
 u16 RunPuzzleScreen(void);
 void InitPuzzleScreen(void);
 
@@ -21,5 +19,5 @@ u16 UpdatePuzzleScreen(void) {
 
 /* at each HBlank */
 void ScrollLine(void) {
-    REG_BG1HOFS = line_scroll[REG_VCOUNT];
+    REG_BG1HOFS = LineScroll[REG_VCOUNT];
 }

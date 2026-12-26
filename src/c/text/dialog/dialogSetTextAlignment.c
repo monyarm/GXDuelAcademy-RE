@@ -1,24 +1,11 @@
 #include "global.h"
 #include "structs/SysState.h"
+#include "structs/Dialogue.h"
 
-s32 *DialogSetTextAlignment(u32 a0) {
-    u32 new_var;
-    unsigned long v0;
-    s32 *v1;
-    new_var = (u32)(&SysState);
-    if ((*((s32 *)(new_var + (228 << 1)))) != 0) {
-        v0 = *((s32 *)(*((s32 *)(((u32)(&SysState)) + (228 << 1)))));
-        if ((1 & v0) == 0) {
-            if (a0 > 2) {
-                a0 = 2;
-            }
-            *((s32 *)(*((s32 *)(((u32)(&SysState)) + (228 << 1))))) = (v0 & (-7)) | (a0 << 1);
-            return (s32 *)(a0 << 1);
-        } else {
-            v1 = (s32 *)(1 & v0);
-        }
-    } else {
-        v1 = (s32 *)(((u32)(&SysState)) + (228 << 1));
+/* 0 left, 1 center, 2 right; not while the box is in use */
+void DialogSetTextAlignment(u32 alignment) {
+    if (SysState.dialogue != NULL && !(SysState.dialogue->unk_0 & 1)) {
+        if (alignment > 2) alignment = 2;
+        SysState.dialogue->unk_0 = (SysState.dialogue->unk_0 & ~6) | alignment << 1;
     }
-    return v1;
 }

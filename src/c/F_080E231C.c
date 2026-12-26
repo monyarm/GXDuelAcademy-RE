@@ -1,12 +1,8 @@
 #include "global.h"
 #include "structs/SysState.h"
 
-extern u8 SysState_[] asm("SysState");
-
-void F_080E231C(u16 x) {
-    u32 v;
-    v = (SysState_[0x1F0] & ~0x3F) | 0x1F;
-    SysState_[0x1F0] = v;
-    REG_BLDCNT = x;
-    REG_BLDY = (v << 26) >> 26;
+void F_080E231C(u16 blend) {
+    SysState.fade = 31;
+    REG_BLDCNT = blend;
+    REG_BLDY = SysState.fade;
 }

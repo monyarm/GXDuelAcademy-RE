@@ -10,8 +10,8 @@ void StartSoundOutput(void) {
     s32 i;
 
     REG_IE &= ~(IE_DMA1 | IE_TIMER0) & 0xFFFF;
-    STOP_FIFO_DMA(1, MixedSamples[0]);
-    STOP_FIFO_DMA(2, MixedSamples[1]);
+    STOP_FIFO_DMA(1, MixerOutput.samples[0]);
+    STOP_FIFO_DMA(2, MixerOutput.samples[1]);
     *(vu32 *)&REG_DMA1CNT_L = 0;
     REG_SOUNDCNT_X = SOUNDCNT_X_ENABLE;
     REG_SOUNDCNT_L = 0;
@@ -31,9 +31,9 @@ void StartSoundOutput(void) {
         *(vu32 *)&REG_FIFO_A = 0;
         *(vu32 *)&REG_FIFO_B = 0;
     }
-    DmaSet(1, MixedSamples[0], &REG_FIFO_A,
+    DmaSet(1, MixerOutput.samples[0], &REG_FIFO_A,
            DMACNT_ENABLE | DMACNT_IRQ | DMACNT_AT_SPECIAL | DMACNT_32 | DMACNT_REPEAT | 4);
-    DmaSet(2, MixedSamples[1], &REG_FIFO_B,
+    DmaSet(2, MixerOutput.samples[1], &REG_FIFO_B,
            DMACNT_ENABLE | DMACNT_AT_SPECIAL | DMACNT_32 | DMACNT_REPEAT | 4);
     REG_IE |= IE_DMA1;
     SetMixerRate(SoundDriver.mixer_rate);

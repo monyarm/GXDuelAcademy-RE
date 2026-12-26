@@ -7,7 +7,7 @@
 void InitMixer(void) {
     struct MixerVoice *voice = MixerVoices;
     u32 i = MIXER_VOICE_COUNT;
-    u8 *samples = MixedSamples[0];
+    u8 *samples = MixerOutput.samples[0];
     const void *code = MixSound;
     u8 *dst = MixerCode;
     u8 *sample;
@@ -21,7 +21,7 @@ void InitMixer(void) {
     do {
         *sample++ = 0;
         i++;
-    } while (i < sizeof(MixedSamples));
+    } while (i < sizeof(MixerOutput.samples));
     {
         vu32 *dma = &REG_DMA3SAD;
 

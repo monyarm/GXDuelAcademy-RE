@@ -4,14 +4,7 @@
 #include "structs/DuelState.h"
 #include "structs/SaveData.h"
 #include "structs/SysState.h"
-
-struct SavedOptions
-{
-    u8 unk_0;
-    u8 show_cut_ins:1;
-    u8 unk_1_1:7;
-};
-extern struct SavedOptions DemoDuel;
+#include "structs/DemoDuel.h"
 
 s32 StartDemoDuelScript(void) {
     switch (DUEL_FIELD->select.phase_state) {

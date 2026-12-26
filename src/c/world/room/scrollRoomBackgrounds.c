@@ -1,13 +1,7 @@
 #include "global.h"
 #include "structs/RoomState.h"
-
-struct Point
-{
-    u16 x;
-    u16 y;
-};
-extern struct Point RoomDialog;
-extern struct Point RoomBackdrop;
+#include "structs/RoomDialog.h"
+#include "structs/RoomBackdrop.h"
 
 void UploadLayers(void);
 
@@ -17,9 +11,9 @@ void ScrollRoomBackgrounds(void) {
     if (!RoomState.background_off) {
         REG_BG0HOFS = RoomState.scroll_x;
         REG_BG0VOFS = RoomState.scroll_y;
-        REG_BG2HOFS = RoomDialog.x + RoomState.scroll_x;
-        REG_BG2VOFS = RoomDialog.y + RoomState.scroll_y;
-        REG_BG3HOFS = RoomBackdrop.x;
-        REG_BG3VOFS = RoomBackdrop.y;
+        REG_BG2HOFS = RoomDialog.unk_0 + RoomState.scroll_x;
+        REG_BG2VOFS = RoomDialog.unk_2 + RoomState.scroll_y;
+        REG_BG3HOFS = RoomBackdrop.scroll_x;
+        REG_BG3VOFS = RoomBackdrop.scroll_y;
     }
 }

@@ -2,7 +2,7 @@
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 
-u16 IsDeckEditorList(void);
+u16 IsFusionDeckShown(void);
 
 u16 HasFusionGroups(void) {
     struct CardListData *data = &CardListData;
@@ -16,6 +16,6 @@ u16 HasFusionGroups(void) {
                 return 0;
             return 1;
         case LIST_SCREEN_DUEL:
-            return IsDeckEditorList();
+            return IsFusionDeckShown();
     }
 }

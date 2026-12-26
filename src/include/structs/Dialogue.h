@@ -37,7 +37,7 @@ struct Dialogue
     u8 unk_198_0:1;
     u8 unk_198_1:1;
     u8 unk_198_2:1;
-    u8 unk_198_3:1;
+    u8 talking:1;
     u8 unk_198_4:1;
     u8 unk_198_5:1;
     u8 unk_198_6:2;

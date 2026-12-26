@@ -11,8 +11,8 @@ void ActionEnterBattlePhase(void) {
         case 0:
             DUEL_FIELD->select.phase = PHASE_BATTLE;
             SetDuelScreenState(DUEL_SCREEN_BATTLE_PHASE, ActionQueue.current.id & ACTION_PLAYER_1
-                                                             ? 0x10000 | PHASE_BATTLE
-                                                             : PHASE_BATTLE);
+                                                             ? SCREEN_PARAMS(PHASE_BATTLE, 1)
+                                                             : SCREEN_PARAMS(PHASE_BATTLE, 0));
             ActionQueue.step++;
             break;
         case 1:
@@ -21,7 +21,7 @@ void ActionEnterBattlePhase(void) {
                 for (zone = 0; zone <= 4; zone++) {
                     u16 cell = zone << 8;
                     if (TestCardFlagAt(GetCardAtPlace(cell), CARD_FLAG_CAN_ATTACK)) {
-                        SetDuelScreenState(DUEL_SCREEN_SELECT, cell << 16);
+                        SetDuelScreenState(DUEL_SCREEN_SELECT, SCREEN_PARAMS(0, cell));
                         break;
                     }
                 }

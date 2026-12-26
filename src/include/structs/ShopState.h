@@ -7,7 +7,7 @@ enum ShopTurnDirection
     SHOP_TURN_IDLE,
     SHOP_TURN_PREVIOUS, /* to the pack before the chosen one */
     SHOP_TURN_NEXT,     /* to the pack after the chosen one */
-};
+} __attribute__((packed));
 
 /* ShopState.slide: the window with the money and the basket (SlideShopWindow) */
 enum ShopWindowState
@@ -16,7 +16,7 @@ enum ShopWindowState
     SHOP_WINDOW_COMES,
     SHOP_WINDOW_SHOWN,
     SHOP_WINDOW_GOES,
-};
+} __attribute__((packed));
 
 /* ShopState.step, in shop_steps */
 enum ShopStep
@@ -58,16 +58,16 @@ struct ShopState
     u32 packs_on_sale; /* a bit per pack, 32 to 63 in the second */
     u32 packs_on_sale_2;
     u8 single_pack:1;
-    u8 pack:6;                                      /* the one shown */
-    u16 next_pack:6 __attribute__((packed));        /* the one shown when the wheel has turned */
-    u16 yes_no_choice:4 __attribute__((packed));    /* 0 yes, 1 no */
-    u8 pack_place:2;                                /* its place on the wheel of four */
-    u32 pack_names_width:6;                         /* tiles the widest pack name needs, and 2 */
-    u8 turn_direction:2;                            /* enum ShopTurnDirection */
+    u8 pack:6;                                   /* the one shown */
+    u16 next_pack:6 __attribute__((packed));     /* the one shown when the wheel has turned */
+    u16 yes_no_choice:4 __attribute__((packed)); /* 0 yes, 1 no */
+    u8 pack_place:2;                             /* its place on the wheel of four */
+    u32 pack_names_width:6;                      /* tiles the widest pack name needs, and 2 */
+    enum ShopTurnDirection turn_direction:2;
     u16 text_box_offset:10 __attribute__((packed)); /* lines the box is below its place */
     u16 pack_opened:10; /* share of the shown pack's cards the player has, in 0.1% */
     u16 buying_shown:1; /* the basket is empty: the shown pack is to be bought */
-    u8 slide:2;         /* enum ShopWindowState */
+    enum ShopWindowState slide:2;
     u16 slide_position:8 __attribute__((packed));
     u8 filling:1;  /* a copy of the shown pack goes into the basket each frame (R) */
     u8 emptying:1; /* or out of it (L) */

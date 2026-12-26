@@ -1,9 +1,9 @@
 #include "global.h"
+#include "structs/BanlistEntry.h"
 
-extern u8 banlist[][8];
+const struct BanlistEntry *GetBanlistEntry(u16 index) {
+    s32 place = index;
 
-u8 *GetBanlistEntry(u16 a0) {
-    s32 x = a0;
-    if (x > 62) return 0;
-    return (u8 *)banlist + a0 * 8;
+    if (place > BANLIST_LAST) return NULL;
+    return &banlist[index];
 }

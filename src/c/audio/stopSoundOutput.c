@@ -6,8 +6,8 @@ void ResetSoundDriver(void);
 
 void StopSoundOutput(void) {
     ResetSoundDriver();
-    STOP_FIFO_DMA(1, MixedSamples[0]);
-    STOP_FIFO_DMA(2, MixedSamples[1]);
+    STOP_FIFO_DMA(1, MixerOutput.samples[0]);
+    STOP_FIFO_DMA(2, MixerOutput.samples[1]);
     *(vu32 *)&REG_DMA1CNT_L = 0;
     *(vu32 *)&REG_TM0CNT_L = 0;
     REG_IE &= ~(IE_DMA1 | IE_TIMER0) & 0xFFFF;

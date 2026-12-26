@@ -4,7 +4,7 @@
 
 void F_0809C8F8(void);
 void AnimateRoomCorner(void);
-void F_080A17E4(void);
+void RunRoomDialogue(void);
 void UpdateRoomNpcs(void);
 
 void F_0809E0A4(void) {
@@ -12,7 +12,7 @@ void F_0809E0A4(void) {
         F_0809C8F8();
         AnimateRoomCorner();
     }
-    F_080A17E4();
+    RunRoomDialogue();
     UpdateRoomNpcs();
     DrawSprites();
 }

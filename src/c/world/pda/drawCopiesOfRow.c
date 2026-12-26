@@ -3,7 +3,7 @@
 #include "structs/CardListScreen.h"
 #include "structs/SaveData.h"
 #include "structs/SysState.h"
-u32 CardOfRow(u32 list, u32 row) asm("GetCardListCard");
+u32 GetCardListCard(u32 list, u32 row);
 void CopyCardListMaps(void);
 void WriteNumberToMap(u16 *map, u32 number, u32 digits, u32);
 
@@ -11,7 +11,7 @@ void WriteNumberToMap(u16 *map, u32 number, u32 digits, u32);
 void DrawCopiesOfRow(u16 row) {
     struct CardListEntry *entries = (struct CardListEntry *)&CardListData;
     struct CardListEntry *entry = &entries[row];
-    u16 card = CardOfRow(0, row);
+    u16 card = GetCardListCard(0, row);
     u8 owned = SaveData.cards[card - 1].count;
     u32 count;
     u16 *map;

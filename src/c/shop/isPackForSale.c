@@ -2,7 +2,7 @@
 #include "structs/PackHeader.h"
 
 extern const u16 card_total_number;
-s32 GetCardCollectionCount(u32 character);
+s32 CountCollectedCards(u32 character);
 s32 GetPackKind(u16 pack);
 u16 IsBasicPackForSale(u16 pack);
 u16 IsCollectionPackForSale(u16 pack);
@@ -21,7 +21,7 @@ s32 IsPackForSale(u16 pack) {
         case PACK_KIND_THEME:
             return IsThemePackForSale(pack);
         case PACK_KIND_GIFT: {
-            u16 share = GetCardCollectionCount(0) * 1000 / card_total_number;
+            u16 share = CountCollectedCards(0) * 1000 / card_total_number;
 
             if (share >= 900) return 1;
         }

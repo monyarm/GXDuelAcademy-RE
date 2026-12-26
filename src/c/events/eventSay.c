@@ -9,9 +9,9 @@ u16 GetFlag(u32 flag);
 void SetFlag(u32 flag);
 void SetCounter(u32 counter, u32 count, u32 daily, u32 keep);
 void DialogFormatSetup(u32 text, u32 position, u32 size);
-s32 F_080BD608(void);
+s32 IsDialogueTalking(void);
 void SetLayerAnim(u16 layer, u32 anim, u32 keep);
-void DialogSetPortraitId(u32 id);
+void DialogSetSpeed(u32 id);
 s32 DialogUpdateAndCheckBusy(void);
 
 /* a line of dialogue: who says it moves their mouth */
@@ -36,14 +36,14 @@ s32 EventSay(const u16 *args) {
     }
     for (i = 0; i <= 1; i++) {
         if (RoomNpcs.slides[i].speaking) {
-            if (F_080BD608()) SetLayerAnim(i, 6, 1);
+            if (IsDialogueTalking()) SetLayerAnim(i, 6, 1);
             else SetLayerAnim(i, 7, 0);
         } else {
             SetLayerAnim(i, 4, 1);
         }
     }
-    if (SysState.keys_held & KEY_R) DialogSetPortraitId(32);
-    else DialogSetPortraitId(16);
+    if (SysState.keys_held & KEY_R) DialogSetSpeed(32);
+    else DialogSetSpeed(16);
     if (DialogUpdateAndCheckBusy()) return 1;
     return 0;
 }

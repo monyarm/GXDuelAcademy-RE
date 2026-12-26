@@ -1,23 +1,17 @@
 #include "global.h"
 #include "structs/PromptState.h"
 
-extern u32 UnkRam_02027AD1;
-extern u32 UnkRam_02027CD1;
-extern u32 UnkRam_02027ED1;
+void StrCopy(char *dst, const char *src);
+void CreateQuestion(const char *question);
 
-struct Elem0
-{
-    u8 field_0;
-    u8 _pad0[3];
-};
-void CreateQuestionMultiple(u32 a0, u32 a1, u32 a2, u32 a3) {
-    CreateQuestion(a0);
-    if (a1 != 0) StrCopy(&UnkRam_02027AD1, a1);
-    if (a2 != 0) StrCopy(&UnkRam_02027CD1, a2);
-    if (a3 == 0) {
-        PromptState.unk_801 = 2;
+void CreateQuestionMultiple(const char *question, const char *first, const char *second, const char *third) {
+    CreateQuestion(question);
+    if (first != NULL) StrCopy(PromptState.lines[1], first);
+    if (second != NULL) StrCopy(PromptState.lines[2], second);
+    if (third == NULL) {
+        PromptState.kind = PROMPT_TWO_CHOICES;
     } else {
-        StrCopy(&UnkRam_02027ED1, a3);
-        ((struct Elem0 *)&UnkRam_02027ED1)[128].field_0 = 3;
+        StrCopy(PromptState.lines[3], third);
+        PromptState.kind = PROMPT_THREE_CHOICES;
     }
 }

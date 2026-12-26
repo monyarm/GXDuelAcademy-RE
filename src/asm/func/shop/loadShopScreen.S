@@ -20,7 +20,7 @@ LoadShopScreen:
     lsl	r1, r1, #3
     bl	FastClearMemory
     bl	LoadDebugFont
-    ldr	r0, =UnkRam_0202B540
+    ldr	r0, =PasswordTextCanvas
     bl	SetTextCanvas
     ldr	r0, =ScreenTextCanvas
     bl	ClearSprites
@@ -136,7 +136,7 @@ LoadShopScreen:
     cmp	r1, #0
     bne	.L_loop_4
     ldr	r0, =UnkRam_0203CE50
-    ldr	r1, =UnkRam_0202B540
+    ldr	r1, =PasswordTextCanvas
     movs	r3, #146
     lsl	r3, r3, #1
     movs	r2, #228

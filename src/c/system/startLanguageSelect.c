@@ -5,7 +5,7 @@
 #include "structs/ScreenWork.h"
 #include "structs/SysState.h"
 
-extern u8 UnkRam_0202B0D0[];
+extern u8 MenuTextCanvas[];
 void ResetBgAffine(void);
 void LoadDebugFont(void);
 void BgResetOffsets(void);
@@ -28,7 +28,7 @@ u32 StartLanguageSelect(void) {
             LoadDebugFont();
             BgResetOffsets();
             ClearScreenFade();
-            SetTextCanvas(UnkRam_0202B0D0);
+            SetTextCanvas(MenuTextCanvas);
             DrawPushSelectButton();
             F_080E6F5C(*(u16 *)&ScreenWork);
             F_080E70B8();

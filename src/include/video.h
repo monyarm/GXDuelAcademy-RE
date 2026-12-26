@@ -54,7 +54,7 @@ enum ObjShape
     OBJ_FLIP_X = 0x10,
     OBJ_FLIP_Y = 0x20,
     OBJ_BLENDED = 0x400,
-};
+} __attribute__((packed));
 
 #define SCREEN_POSITION(x, y) ((y) << 16 | (x))
 /* the same with x computed first, which the compiler keeps to */

@@ -3,15 +3,6 @@
 
 #include "structs/PdaScreen.h"
 
-/* PdaScreen.slide */
-enum PdaSlide
-{
-    PDA_SLIDES_IN,
-    PDA_IN_PLACE,
-    PDA_SLIDES_OUT,
-    PDA_GONE,
-};
-
 /* the menu or the page's entries move in from `distance` steps away */
 #define PDA_SLIDE_IN(distance)             \
     PdaScreen.slide = PDA_SLIDES_IN;       \

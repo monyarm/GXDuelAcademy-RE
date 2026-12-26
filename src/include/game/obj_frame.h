@@ -9,7 +9,7 @@ struct ObjPiece
     u8 tile;
     u8 x:4;
     u8 y:4;
-    u16 shape; /* enum ObjShape */
+    enum ObjShape shape;
 };
 
 struct ObjFrame

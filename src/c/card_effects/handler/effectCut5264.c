@@ -4,7 +4,7 @@
 
 // used only by cut card 5264 (Skull Lair); names from the Konami card id (YGOPRODeck)
 
-void F_08015A24(s32 player, s32 slot);
+void GetCurrentLevel(s32 player, s32 slot);
 
 s32 EffectCut5264(struct CardEffectArgs *args) {
     if (!args->negated && args->target_count == 2) {
@@ -13,7 +13,7 @@ s32 EffectCut5264(struct CardEffectArgs *args) {
         u8 slot = HIGH_BYTE(target);
         u16 card = GetMonsterCardNumber(player, slot);
 
-        if (IsMonsterFaceUp(player, slot) && card) F_08015A24(player, slot);
+        if (IsMonsterFaceUp(player, slot) && card) GetCurrentLevel(player, slot);
     }
     return 0;
 }

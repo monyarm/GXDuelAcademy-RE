@@ -54,7 +54,7 @@ HEADERS = {
 
 # enums of a u16 field: old_agbcc compiles an enum-typed bitfield like the u16 only when the enum is
 # two bytes, which takes `packed` and a member above 255
-TWO_BYTES = {'Room'}
+TWO_BYTES = {'Room', 'Expression'}
 # one byte: the save data reads its period as a byte
 ONE_BYTE = {'Period'}
 

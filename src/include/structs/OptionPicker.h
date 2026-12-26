@@ -16,7 +16,7 @@ enum OptionPickerStep
     OPTION_PICKER_CHANGING,
     OPTION_PICKER_PICKED,
     OPTION_PICKER_CLOSED,
-};
+} __attribute__((packed));
 
 /* a line showing one of several options between two arrows, changed with Left and Right (0x08000230..0x08000E04) */
 struct OptionPicker
@@ -36,7 +36,7 @@ struct OptionPicker
     u8 unk_E[2];
     const char *const *texts;
     const void *const *icons; /* four tiles before each text, or NULL */
-    u8 step:4;                /* enum OptionPickerStep */
+    enum OptionPickerStep step:4;
     u16 arrow_frame:6 __attribute__((packed));
     u8 drawn:1; /* the BG's map is written */
     u8 changing:1;

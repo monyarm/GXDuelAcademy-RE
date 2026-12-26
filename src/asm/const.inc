@@ -18,6 +18,11 @@
 .equ PdaScreen, 0x0200A1D0       @ PDA screen state
 .equ PromptState, 0x020278D0     @ question prompt: answer texts in 4 x 0x200 slots (+1), then count/cursor/result at +0x801..
 .equ ScreenTextCanvas, 0x0202B0E0 @ the text canvas of the screens that use the start of ScreenWork
+.equ LineScroll, 0x0202B0C0      @ ScreenWork's memory: the BG offset of each screen line (timed duel screens)
+.equ MenuTextCanvas, 0x0202B0D0  @ of the language and debug menus and the card detail screen opened again
+.equ PasswordSprites, 0x0202B0E0 @ the SpriteList of the card detail screen of the password machine
+.equ PasswordPicker, 0x0202B4F0
+.equ PasswordTextCanvas, 0x0202B540
 .equ ScreenWork, 0x0202B0C0      @ small work area shared by many screens (title, boot, intro, name entry, PDA, trade, password, puzzle, lessons, debug menu, map, duel)
 .equ SCREEN_WORK_SIZE, 0x54
 .equ CardListParams, 0x0200A270  @ what the card list screen shows (initCardListScreen stores its arguments here)
@@ -58,6 +63,7 @@
 .equ CurrentMusic, 0x0200A1C0   @ the MUSIC_ number playing, 0xFFFF for none (PlayMusic, StopMusic)
 .equ DebugMenu, 0x0200A200   @ the debug menu's choices (duelist, category)
 .equ DemoDuel, 0x0200A230   @ the scripted demo duel: the cut-in option it changes, put back at its end
+.equ LaterScreen, 0x0200A230   @ the same memory: "After a few turns."
 .equ StudentRankingScreen, 0x02019DB0   @ the ranking after the exams (LoadStudentRanking)
 .equ AiState, 0x02019EF0   @ where the AI is in its turn: phase, step, substep
 .equ AiWork, 0x0201A550   @ the AI's lists: candidates, chosen materials
@@ -119,21 +125,14 @@
 .equ DuelLinkQueue, 0x02020C90   @ struct LinkQueue
 .equ ActionQueue, 0x020214E0
 .equ UnkRam_020278A6, 0x020278A6
-.equ UnkRam_020278D1, 0x020278D1
-.equ UnkRam_02027AD1, 0x02027AD1
-.equ UnkRam_02027CD1, 0x02027CD1
-.equ UnkRam_02027ED1, 0x02027ED1
 .equ PointingHandLayout1, 0x02028230
 .equ PointingHandLayout0, 0x02028234
 .equ FieldView, 0x02028240
 .equ Tutorial, 0x02028250
-.equ UnkRam_0202B0D0, 0x0202B0D0
 .equ UnkRam_0202B120, 0x0202B120
 .equ UnkRam_0202B140, 0x0202B140
 .equ UnkRam_0202B2A0, 0x0202B2A0
 .equ UnkRam_0202B440, 0x0202B440
-.equ UnkRam_0202B4F0, 0x0202B4F0
-.equ UnkRam_0202B540, 0x0202B540
 .equ UnkRam_0202C5D0, 0x0202C5D0
 .equ ExamScreen, 0x0203B0C0       @ the written exam; other screens use this memory too
 .equ UnkRam_0203B0C0, 0x0203B0C0
@@ -160,10 +159,14 @@
 .equ MixerVoices, 0x03000EE8    @ 12 struct MixerVoice
 .equ MIXER_VOICE_SIZE, 0x18
 .equ MixerDmaDummy, 0x03001008    @ a short DMA to it stops a FIFO channel
-.equ MixedSamples, 0x0300100C    @ 2 x 32 bytes, right (FIFO A) and left (FIFO B); half filled per interrupt
+.equ MixerOutput, 0x0300100C
 .equ EchoUnits, 0x03001054    @ 3 struct EchoUnit
 .equ EchoVoices, 0x03001090    @ 2 bits per mixer voice: 0 dry, n: EchoUnits[n - 1]
 .equ NextScreen, 0x03001800
+@ the day screen, the map and the room use the same memory
+.equ DayState, 0x03001800
+.equ MapPins, 0x03001800
+.equ CommandWork, 0x03001800
 .equ UnkRam_03001808, 0x03001808
 .equ UnkRam_03001844, 0x03001844
 .equ UnkRam_03001918, 0x03001918

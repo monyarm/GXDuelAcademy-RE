@@ -4,13 +4,13 @@
 #include "structs/Duelist.h"
 
 s32 IsBetterAttack(struct AttackPlan *best, struct AttackPlan *plan) {
-    switch (plan->result) {
+    switch ((s32)plan->result) {
         case ATTACK_DESTROYS_NONE:
             if (plan->score > best->score) return 1;
             if (!best->direct && plan->direct) return 1;
             break;
         case ATTACK_DESTROYS_TARGET:
-            switch (best->result) {
+            switch ((s32)best->result) {
                 case ATTACK_DESTROYS_NONE:
                 case ATTACK_DESTROYS_ATTACKER:
                 case ATTACK_DESTROYS_BOTH:
@@ -24,7 +24,7 @@ s32 IsBetterAttack(struct AttackPlan *best, struct AttackPlan *plan) {
             if (plan->score > best->score) return 1;
             break;
         case ATTACK_DESTROYS_BOTH:
-            switch (best->result) {
+            switch ((s32)best->result) {
                 case ATTACK_DESTROYS_ATTACKER:
                 case ATTACK_DESTROYS_BOTH:
                     if (plan->score > best->score) return 1;

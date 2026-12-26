@@ -10,6 +10,6 @@ struct LaterScreen
 };
 ASSERT_SIZE(LaterScreen, 4);
 
-extern struct LaterScreen LaterScreen asm("DemoDuel");
+extern struct LaterScreen LaterScreen;
 
 #endif

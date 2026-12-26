@@ -16,7 +16,8 @@ enum CardListPurpose
     LIST_PUT_IN_ORDER = 7,
     LIST_ADD_COUNTERS = 8,
     LIST_REMOVE_COUNTERS = 9,
-};
+    LIST_PURPOSE_TWO_BYTES = 0xFFF, /* no value: gives the packed enum its size */
+} __attribute__((packed));
 /* the purpose LIST_SHOWN with the pile that is shown (enum EffectListSource) and whose it is */
 #define LIST_SHOWN_PILE(pile, player) (((player) & 1) << 15 | ((pile) & 15) << 11)
 
@@ -28,7 +29,7 @@ struct CardListParams
     u16 required_count:10 __attribute__((packed));
     u32 unk_0_21:11;
     struct CardListEntry *chosen_entries;
-    u16 purpose:12;                     /* enum CardListPurpose */
+    enum CardListPurpose purpose:12;
     u16 pile:5 __attribute__((packed)); /* LIST_SHOWN_PILE; the player in bit 4 */
     u32 unk_8_17:15;
     u16 counters[16];  /* by entry: to add or to remove */

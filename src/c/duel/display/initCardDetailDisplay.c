@@ -15,7 +15,7 @@ void InitCardDetailDisplay(void) {
     REG_DISPCNT = DISPCNT_OBJ_1D;
     FastClearMemory(BG_TILE_ADDRESS(1, 0), 0x2000);
     FastClearMemory(&VRAM, 0x2800);
-    ClearSprites(CardDetailScreen.unk_24);
+    ClearSprites(CardDetailScreen.sprites);
     SetTextCanvas(CardDetailScreen.text_canvas);
     REG_BG0CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(0) | BGCNT_8BPP;
     REG_BG1CNT = BGCNT_PRIO(0) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(1) | BGCNT_REG_64x32;

@@ -1,6 +1,8 @@
 #ifndef CARD_DETAIL_SCREEN_H
 #define CARD_DETAIL_SCREEN_H
 
+#include "structs/Sprite.h"
+
 /* the screen that shows one card with its text (OpenCardDetailScreen sets it up) */
 struct CardDetailScreen
 {
@@ -19,7 +21,7 @@ struct CardDetailScreen
     s32 unk_18;
     s32 text_scroll;
     s32 text_height;
-    void *unk_24;
+    struct SpriteList *sprites;
     void *text_canvas;
 };
 ASSERT_SIZE(CardDetailScreen, 0x2C);

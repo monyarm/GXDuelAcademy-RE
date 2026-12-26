@@ -1,23 +1,12 @@
 #include "global.h"
 #include "structs/TextState.h"
 #include "game/gfx.h"
+#include "structs/RoomBackdrop.h"
 
-/* a block of data after its size in bytes */
-struct SizedData
-{
-    u32 size;
-    u8 data[4];
-};
 /* by room, then by period of the day */
 extern const struct SizedData *const *const location_bg_tiles_table[];
 extern const struct SizedData *const *const location_bg_map_table[];
 extern const u8 *const *const location_bg_palette_table[];
-extern struct
-{
-    u32 unk_0;
-    u16 room;
-    u16 period;
-} RoomBackdrop;
 void CallsFastClearMemory(void *dst, u32 size);
 void CopyData(void *dst, const void *src, u32 size);
 

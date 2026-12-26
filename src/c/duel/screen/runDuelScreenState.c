@@ -15,11 +15,11 @@ void RunDuelTextScreen(void);
 void RunRoundNumberScreen(void);
 void RunShowCardScreen(void);
 void RunMessageScreen(void);
-void F_0800B0DC(void);
+void RunFullScreenTextScreen(void);
 void RunCutInScreen(void);
 void F_0800AF48(void);
-void F_0800B374(void);
-void F_0800AF94(void);
+void RunMatchResultScreen(void);
+void RunFieldLayoutScreen(void);
 void RunLifePointsScreen(void);
 void RunFieldScreen(void);
 void RunCoinCallScreen(void);
@@ -84,8 +84,8 @@ s32 RunDuelScreenState(void) {
             case DUEL_SCREEN_MESSAGE:
                 RunMessageScreen();
                 break;
-            case DUEL_SCREEN_UNK_26:
-                F_0800B0DC();
+            case DUEL_SCREEN_FULL_TEXT:
+                RunFullScreenTextScreen();
                 break;
             case DUEL_SCREEN_UNK_28:
                 F_0800AF48();
@@ -94,10 +94,10 @@ s32 RunDuelScreenState(void) {
                 RunCutInScreen();
                 break;
             case DUEL_SCREEN_MATCH_RESULT:
-                F_0800B374();
+                RunMatchResultScreen();
                 break;
-            case DUEL_SCREEN_UNK_30:
-                F_0800AF94();
+            case DUEL_SCREEN_FIELD_LAYOUT:
+                RunFieldLayoutScreen();
                 break;
             case DUEL_SCREEN_LIFE_POINTS:
                 RunLifePointsScreen();

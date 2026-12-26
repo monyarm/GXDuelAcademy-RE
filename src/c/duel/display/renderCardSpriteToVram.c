@@ -1,15 +1,9 @@
 #include "global.h"
 #include "structs/TextState.h"
 #include "game/gfx.h"
-u32 PaletteTransformPixel(u32 pixels, u32 palette);
+#include "structs/TokenArt.h"
 
-/* the art of a Token: 80x80 pixels, 8bpp */
-struct TokenArt
-{
-    u16 palette[64];
-    u16 pixels[80 * 80 / 2];
-};
-extern const struct TokenArt *const token_pointer_table[];
+u32 PaletteTransformPixel(u32 pixels, u32 palette);
 
 /* loads a Token's art into the 2D OBJ tiles, with its colors at a palette bank */
 void RenderCardSpriteToVram(u16 token, u16 tile, u8 palette) {

@@ -6,10 +6,10 @@ void ActionTossCoin(void) {
     u32 coin, shown;
     switch (ActionQueue.step) {
         case 0:
-            coin = (ActionQueue.current.params[0] & 7) << 11 | 0x4000;
+            coin = COIN_PARAM_HEADS(ActionQueue.current.params[0] & 7) | COIN_PARAM_COINS(1);
             if (ActionQueue.current.params[0] == ActionQueue.current.params[1]) {
-                shown = coin | 0x100;
-                shown |= 1; /* the call was right */
+                shown = coin | COIN_PARAM_CALLED(1);
+                shown |= COIN_PARAM_RIGHT;
             } else {
                 shown = coin;
             }

@@ -170,9 +170,12 @@ RODATA_FILTER = $(if $(shell head -3 $(1) | grep -x '// rodata: separate'),-e 's
 # rebuilds only the files that include it.
 # $(1): the region of an object only it builds, $(2): the dependency file.
 C_REGION_FLAGS = -DREGION_EU=$(if $(filter eu,$(1)),1,0) -DREGION_JP=$(if $(filter jp,$(1)),1,0)
+# Every bitfield of an enum with a <NAME>_TWO_BYTES member (the member only gives the enum its size) gets a
+# warning that it is too narrow; those are left out.
 define COMPILE_C
 	@mkdir -p $(@D)
 	set -o pipefail; $(CC) -E -P -x c $(call C_REGION_FLAGS,$(1)) -I src/include -I $(GENERATED_ASM_DIR)/include -MD -MP -MT $@ -MF $(2) $< | $(call AGBCC_FOR,$<) $(call AGBCC_FLAGS,$<) -o - \
+	    2> >(grep -v 'is narrower than values of its type' >&2) \
 	  | sed -e '/^\.gcc2_compiled\./d' $(call RODATA_FILTER,$<) -e 's/\.L\([0-9A-Za-z_]\+\)/.L_c_$(subst /,_,$*)_\1/g' \
 	    $(if $(findstring agbcc_arm,$(call AGBCC_FOR,$<)),-e '1i .arm') > $@
 endef

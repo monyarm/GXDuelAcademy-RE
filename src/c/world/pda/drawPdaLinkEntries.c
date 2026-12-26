@@ -10,8 +10,8 @@ u16 DrawPdaLinkEntries(void) {
     u16 ready;
     s32 i;
 
-    if (PdaScreen.slide == 3) return 1;
-    if (PdaScreen.slide == 1) {
+    if (PdaScreen.slide == PDA_GONE) return 1;
+    if (PdaScreen.slide == PDA_IN_PLACE) {
         ready = 1;
         PdaScreen.slide_distance = 0;
     } else ready = SlidePda(15);

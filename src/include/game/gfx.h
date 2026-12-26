@@ -2,6 +2,14 @@
 #define GAME_GFX_H
 
 void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
+
+/* a block of data after its size in bytes */
+struct SizedData
+{
+    u32 size;
+    u8 data[4];
+};
+
 /* copies width x height tiles into rows of 32 tiles (2D OBJ mapping) */
 void LoadTiles2D(void *dst, const void *tiles, u16 width, u16 height);
 /* position: SCREEN_POSITION; shape: enum ObjShape; tile: OBJ_TILE */

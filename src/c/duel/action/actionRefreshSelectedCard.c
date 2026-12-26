@@ -19,8 +19,9 @@ void ActionRefreshSelectedCard(void) {
             case ZONE_SPELL_TRAP:
             case ZONE_FIELD:
             case ZONE_HAND:
-                SetDuelScreenState(2, (ActionQueue.current.id & ACTION_PLAYER_1 ? 3 : 2) | (zone | index << 8)
-                                                                                               << 16);
+                SetDuelScreenState(
+                    DUEL_SCREEN_UNK_2,
+                    SCREEN_PARAMS(ActionQueue.current.id & ACTION_PLAYER_1 ? 3 : 2, zone | index << 8));
                 ActionQueue.step++;
                 return;
         }

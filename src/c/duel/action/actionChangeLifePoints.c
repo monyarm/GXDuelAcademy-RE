@@ -14,11 +14,11 @@ void ActionChangeLifePoints(u16 gain) {
         case 1:
             if (gain) {
                 Duelist[player].life_points += amount;
-                F_0801F3B4(player, amount);
+                RecordLifePointChange(player, amount);
             } else {
                 if (Duelist[player].life_points > amount) Duelist[player].life_points -= amount;
                 else Duelist[player].life_points = 0;
-                F_0801F3B4(OPPONENT(player), amount);
+                RecordLifePointChange(OPPONENT(player), amount);
             }
             DrawBothLifePoints();
         default:

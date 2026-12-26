@@ -35,8 +35,8 @@ enum CardFlag
     CARD_FLAG_UNK_22 = 22, /* cleared for all monsters in battle action 94 (InitializeBattleAttackFlags) */
     CARD_FLAG_NO_ATTACK_UNTIL_NEXT_TURN_ENDS = 24, /* ActionFinishTurn makes it flag 25 */
     CARD_FLAG_NO_ATTACK_THIS_TURN = 25,
-    CARD_FLAG_UNK_27 = 27,               /* tested in stat refresh F_08012460 */
-    CARD_FLAG_UNK_28 = 28,               /* tested in stat refresh F_08012460 */
+    CARD_FLAG_UNK_27 = 27,               /* tested in stat refresh GetCurrentStats */
+    CARD_FLAG_UNK_28 = 28,               /* tested in stat refresh GetCurrentStats */
     CARD_FLAG_TAKEN_BY_GRAVEROBBER = 29, /* cut card 4985; the player who plays it loses 2000 LP */
     /* a face-down Spell or Trap that may be activated: at once if it is a Spell but not a Quick-Play one,
        else from the end of the turn it was set in */
@@ -48,7 +48,7 @@ enum CardFlag
 
 /* One card of a duelist, Duelist[loc >> 7].cards[loc & 0x7F] for a card-location byte loc
    (0xFF = none). The stats start as the card's card_stats word (ResetCardStats) and hold the
-   current values after effects (RefreshCardStats rewrites them from F_08012460's computed record). */
+   current values after effects (RefreshCardStats rewrites them from GetCurrentStats's computed record). */
 struct DuelCard
 {
     u16 card:15;

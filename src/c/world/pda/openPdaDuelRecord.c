@@ -7,14 +7,14 @@
 extern const u16 card_total_number;
 extern const u16 ui_pda_record_digits_pal[];
 
-s32 GetCardCollectionCount(u32 character);
+s32 CountCollectedCards(u32 character);
 s32 CountRightExamQuestions(void);
 s32 GetDuelStatByType(u32 character, u32 kind);
 void DrawPdaDuelRecordLabels(void);
 void DrawPdaDuelRecord(void);
 
 s32 OpenPdaDuelRecord(void) {
-    PdaScreen.cards_collected = GetCardCollectionCount(0) * 1000 / card_total_number;
+    PdaScreen.cards_collected = CountCollectedCards(0) * 1000 / card_total_number;
     PdaScreen.exam_questions_right = CountRightExamQuestions() * 5;
     PdaScreen.wins = GetDuelStatByType(0, DUEL_STAT_WINS);
     PdaScreen.losses = GetDuelStatByType(0, DUEL_STAT_LOSSES);

@@ -3,9 +3,9 @@
 
 void StartDuelScreenState(u32 state, u32, u32, u32);
 
-void ShowCutIn(u32 a0, u32 param) {
+void ShowCutIn(u32 duelist, u32 param) {
     DuelState.screen_state = DUEL_SCREEN_CUT_IN;
-    DuelState.unk_4 = a0;
+    DuelState.screen_duelist = duelist;
     DuelState.screen_param = param;
     StartDuelScreenState(DuelState.screen_state, 0, 0, 0);
 }

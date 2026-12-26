@@ -11,8 +11,8 @@ void InitSoundDriver(u8 **code) {
 
     REG_SOUNDBIAS = (REG_SOUNDBIAS & 0x3FFF) | 0x4000;
     REG_SOUNDCNT_X = 0;
-    STOP_FIFO_DMA(1, MixedSamples[0]);
-    STOP_FIFO_DMA(2, MixedSamples[1]);
+    STOP_FIFO_DMA(1, MixerOutput.samples[0]);
+    STOP_FIFO_DMA(2, MixerOutput.samples[1]);
     *(vu32 *)&REG_DMA1CNT_L = 0;
     if (code != NULL) *code = MixerCode;
     SoundDriver.mixer_rate = 0;

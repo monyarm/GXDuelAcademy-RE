@@ -87,7 +87,7 @@ F_08098FA4:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
-    bl	F_08009814
+    bl	OpenQuestion
     cmp	r0, #0
     beq	.L_loop
     ldr	r1, =DuelFieldState
@@ -136,7 +136,7 @@ F_08098FA4:
     orr	r0, r1
     strh	r0, [r4, #28]
 .L_skip_6:
-    bl	F_08095FF8
+    bl	DrawQuestionSprites
     ldrh	r1, [r4, #12]
     cmp	r1, #1
     beq	.L_skip_7
@@ -366,7 +366,7 @@ F_08098FA4:
     b	.L_loop
     .ltorg
 .L_case_5:
-    bl	F_08009824
+    bl	CloseQuestion
     cmp	r0, #0
     bne	.L_skip_25
     b	.L_loop

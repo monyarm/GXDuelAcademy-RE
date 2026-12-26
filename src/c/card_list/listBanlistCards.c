@@ -2,13 +2,8 @@
 #include "structs/SaveData.h"
 #include "structs/CardListData.h"
 #include "game/save.h"
+#include "structs/BanlistEntry.h"
 
-struct BanlistEntry
-{
-    u16 card;
-    u16 copies[3]; /* by banlist */
-};
-const struct BanlistEntry *GetBanlistEntry(u16 index);
 u16 CardIdToNumber(u16 id);
 u16 CountCardInMainDeck(u32 deck, u32 card);
 u16 CountCardInSideDeck(u32 deck, u32 card);

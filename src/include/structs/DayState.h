@@ -15,6 +15,6 @@ struct DayState
     u16 character_events[36];  /* the story event a character waits with (PlaceStoryEvent), or 0 */
 };
 
-extern struct DayState DayState asm("NextScreen");
+extern struct DayState DayState;
 
 #endif

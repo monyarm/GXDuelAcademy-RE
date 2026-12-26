@@ -9,7 +9,7 @@ void ActionEnterPhase(u32 phase) {
         case 0:
             DUEL_FIELD->select.phase = phase;
             shown = (u16)phase;
-            if (ActionQueue.current.id & ACTION_PLAYER_1) shown |= 0x10000;
+            if (ActionQueue.current.id & ACTION_PLAYER_1) shown |= SCREEN_PARAMS(0, 1);
             SetDuelScreenState(DUEL_SCREEN_PHASE, shown);
             ActionQueue.step++;
             break;

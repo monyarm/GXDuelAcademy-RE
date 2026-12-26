@@ -142,8 +142,8 @@ struct SaveDay
     u16 day;
     u16 period:2; /* enum Period; 3 for none */
     u16 character:5;
-    u16 room:5; /* enum Room (its first 32), 0: where the player is */
-    u16 busy:3; /* BUSY_*; 0: only a note, the time is free for an appointment */
+    enum Room room:5; /* one of the first 32, 0: where the player is */
+    u16 busy:3;       /* BUSY_*; 0: only a note, the time is free for an appointment */
     u16 done:1;
     u16 kind:4; /* 3: with the character's name (FormatDayRecord) */
     u16 unused_4_4:12;

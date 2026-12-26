@@ -16,7 +16,7 @@ F_080D4558:
     movs	r1, #128
     lsl	r1, r1, #3
     bl	FastClearMemory
-    ldr	r0, =UnkRam_0202B540
+    ldr	r0, =PasswordTextCanvas
     bl	SetTextCanvas
     ldr	r0, =ScreenTextCanvas
     bl	ClearSprites

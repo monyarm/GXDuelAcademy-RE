@@ -3,7 +3,7 @@
 
 s32 GetMonsterCardNumber(u32 player, u32 zone);
 s32 IsMonsterFaceUp(u32 player, u32 zone);
-s32 F_080159E0(u32 player, u32 zone);
+s32 GetCurrentAtk(u32 player, u32 zone);
 s32 HalfRoundedUp(s32 value);
 void QueueLinkCardOrZone(u32 player, u32 card, u32 target, u32 kind);
 
@@ -20,7 +20,8 @@ s32 EffectCut5009(struct CardEffectArgs *args) {
 
         if (GetMonsterCardNumber(player, zone) && IsMonsterFaceUp(player, zone) &&
             GetMonsterCardNumber(second_player, second_zone) && IsMonsterFaceUp(second_player, second_zone))
-            QueueLinkCardOrZone(args->player, HalfRoundedUp(F_080159E0(player, zone)), args->targets[1], 9);
+            QueueLinkCardOrZone(args->player, HalfRoundedUp(GetCurrentAtk(player, zone)), args->targets[1],
+                                9);
     }
     return 0;
 }

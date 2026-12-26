@@ -15,7 +15,7 @@ s32 RunDuelMenu(void) {
             DuelFieldState.scratch++;
             break;
         case 1:
-            if (!PromptState.unk_0_0) DuelFieldState.scratch = 2;
+            if (!PromptState.open) DuelFieldState.scratch = 2;
             break;
         case 2: {
             u16 answer = PromptState.answer;

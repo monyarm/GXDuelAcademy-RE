@@ -80,7 +80,7 @@ OfferPasswordCard:
     add	r0, sp, #4
     bl	ReplaceNumberInTemplate
     ldr	r0, =PasswordTextBox
-    ldr	r1, =UnkRam_0202B540
+    ldr	r1, =PasswordTextCanvas
     movs	r2, #176
     lsl	r2, r2, #2
     movs	r3, #2

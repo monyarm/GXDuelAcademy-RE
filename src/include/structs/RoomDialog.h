@@ -1,16 +1,19 @@
 #ifndef ROOM_DIALOG_H
 #define ROOM_DIALOG_H
 
+#include "structs/Dialogue.h"
+
 /* the dialogue window of the room */
 struct RoomDialog
 {
-    s16 unk_0;
-    s16 unk_2;
+    u16 unk_0;
+    u16 unk_2;
     s16 frames_left;  /* of the 10 the window opens or closes in */
     s16 shake_frames; /* left of the room shaking (ShakeRoom) */
-    u8 unk_8[0x19C];
+    struct Dialogue dialogue;
     u8 open:1;
-    u8 unk_1A4_1:7;
+    u8 talking:1; /* its dialogue runs */
+    u8 unk_1A4_2:6;
     u8 unk_1A5[3];
 };
 ASSERT_SIZE(RoomDialog, 0x1A8);

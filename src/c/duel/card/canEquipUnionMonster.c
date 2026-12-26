@@ -2,14 +2,8 @@
 #include "game/card.h"
 #include "game/duel.h"
 #include "structs/Duelist.h"
+#include "structs/UnionPartners.h"
 
-struct UnionPartners
-{
-    u16 monster; /* a card id */
-    u16 partners[2];
-    u16 unk_6;
-};
-extern const struct UnionPartners union_partners[];
 s32 FindUnionPartners(s32 location);
 s32 FindEquippedUnion(s32 location);
 s32 FindEmptySpellTrapZone(s32 player);

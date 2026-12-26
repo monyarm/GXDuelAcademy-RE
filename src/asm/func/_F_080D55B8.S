@@ -27,7 +27,7 @@ F_080D55B8:
     str	r0, [r1, #4]
     movs	r0, #1
     strh	r0, [r3, #0]
-    ldr	r0, =UnkRam_0202B540
+    ldr	r0, =PasswordTextCanvas
     bl	SetTextCanvas
     ldr	r0, =ScreenTextCanvas
     bl	ClearSprites

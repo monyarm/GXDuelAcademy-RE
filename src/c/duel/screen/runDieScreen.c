@@ -4,7 +4,5 @@
 s32 RunDieRoll(u32 player, u16 result);
 
 void RunDieScreen(void) {
-    u32 param = DuelState.screen_param;
-
-    if (RunDieRoll(param >> 16, param)) DuelState.screen_running = 0;
+    if (RunDieRoll(SCREEN_PARAM_HIGH(), SCREEN_PARAM_LOW())) DuelState.screen_running = 0;
 }

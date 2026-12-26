@@ -7,8 +7,8 @@
 #include "structs/TextState.h"
 
 extern struct TextBox PasswordTextBox;
-extern struct OptionPicker UnkRam_0202B4F0;
-extern u8 UnkRam_0202B540[];
+extern struct OptionPicker PasswordPicker;
+extern u8 PasswordTextCanvas[];
 extern const char *const password_messages[];
 void ReplaceNumberInTemplate(char *out, const char *template, u32 number);
 void InitOptionPicker(struct OptionPicker *picker, void *canvas, u32 tile, u32 palette, u32 width,
@@ -20,9 +20,9 @@ void AskToBuyPasswordCard(void) {
     char text[0x800];
 
     ReplaceNumberInTemplate(text, str_you_need_6_d_7_dp_to_acquire_this_card_w, PASSWORD_SCREEN->price);
-    InitTextBox(&PasswordTextBox, UnkRam_0202B540, 0x2C0, 15, 6);
+    InitTextBox(&PasswordTextBox, PasswordTextCanvas, 0x2C0, 15, 6);
     ShowTextBoxFitted(TEXT_BOX_SIZE(20, 10), 0, text);
-    InitOptionPicker(&UnkRam_0202B4F0, UnkRam_0202B540, 0x280, 14, 22, 4);
+    InitOptionPicker(&PasswordPicker, PasswordTextCanvas, 0x280, 14, 22, 4);
     SetPickerOptions(3, 0, &password_messages[PASSWORD_OPTIONS], NULL, 120, 128);
     PASSWORD_SCREEN->picker_shown = 0;
     PASSWORD_SCREEN->box_shown = 1;

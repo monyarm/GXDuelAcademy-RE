@@ -1,6 +1,9 @@
 #ifndef PDA_MAIL_H
 #define PDA_MAIL_H
 
+#include "characters.h"
+#include "rooms.h"
+
 /* a mail that arrives */
 struct NewMail
 {
@@ -12,9 +15,9 @@ struct NewMail
 /* a mail of the PDA (src/data/pda_mails.json) */
 struct PdaMail
 {
-    u16 character;  /* who tells it; CHARACTER_EVERYONE: nobody */
-    u16 expression; /* enum Expression: their portrait */
-    u16 room;       /* where they tell it */
+    u16 character;              /* who tells it; CHARACTER_EVERYONE: nobody */
+    enum Expression expression; /* their portrait */
+    enum Room room;             /* where they tell it */
     u16 unk_6;
     const char *text;
 };
