@@ -21,7 +21,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gxda import asmout, paths  # noqa: E402
+from gxda import asmout, paths, slug  # noqa: E402
 
 LABEL = re.compile(r'^(str_\w+):\s*$')
 TEXT = re.compile(r'^\s+\.(?:asciz|sjis)\s+"((?:[^"\\]|\\.)*)"')
@@ -50,8 +50,18 @@ def strings() -> dict:
     return out
 
 
+def snippet_strings(rel: str) -> list:
+    """The labels tools/format_data_file.py (emit_snippet) gives an original source file's name and lines."""
+    label = 'str_' + slug.slugify(os.path.basename(rel))
+    with open(os.path.join(paths.ASM_DIR, 'original_code', rel), encoding='utf-8') as f:
+        lines = f.read().splitlines()
+    return [(label, rel)] + [(f'{label}_{n}', line) for n, line in enumerate(lines, 1)]
+
+
 def _json_strings(out: dict, stem: str, entries: list) -> None:
     for entry in entries:
+        if 'c_snippet' in entry:
+            out.setdefault(stem, []).extend(snippet_strings(entry['c_snippet']))
         if entry.get('label', '').startswith('str_'):
             text = entry.get('en', entry.get('text'))
             out.setdefault(stem, []).append((entry['label'], text if isinstance(text, str) else None))

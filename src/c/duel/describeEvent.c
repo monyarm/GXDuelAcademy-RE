@@ -1,4 +1,5 @@
 #include "global.h"
+#include "strings/rom_17D633C.h"
 #include "game/card.h"
 #include "game/duel.h"
 #include "strings/system_string.h"
@@ -6,8 +7,6 @@
 #include "structs/Duelist.h"
 #include "structs/SaveData.h"
 #include "game/gfx.h"
-
-extern const char str_space[];
 
 const char *GetCardName(u32 location);
 void ReplaceStringInTemplate2(char *out, const char *template, const char *text);

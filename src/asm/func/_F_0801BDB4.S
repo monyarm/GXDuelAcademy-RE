@@ -270,7 +270,7 @@ F_0801BDB4:
 .L_skip_7:
     add	r0, r5, #0
     mov	r1, r9
-    bl	F_0800F26C
+    bl	TakeCardAway
     movs	r0, #127
     and	r0, r5
     sub	r0, #100

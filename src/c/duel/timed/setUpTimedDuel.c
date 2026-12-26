@@ -1,4 +1,5 @@
 #include "global.h"
+#include "strings/rom_17D633C.h"
 #include "structs/DeckPool.h"
 #include "game/duel.h"
 #include "structs/DuelField.h"
@@ -8,7 +9,6 @@
 s32 GetTimedDuelSeconds(u32 duel);
 void SetDuelTimers(s32 seconds);
 u16 CardIdToNumber(u16 id);
-extern const char str_this_is_unsupported_card[];
 void DebugPrintf(const char *format, ...);
 void AddDuelCard(u32 player, u16 card);
 void FillDecks(u32 player);

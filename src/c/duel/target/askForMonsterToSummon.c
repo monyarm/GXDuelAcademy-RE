@@ -1,4 +1,5 @@
 #include "global.h"
+#include "strings/rom_17D633C.h"
 #include "structs/DuelField.h"
 #include "card_ids.h"
 #include "game/card.h"
@@ -9,7 +10,6 @@
 
 s32 PickListCardForAi(u32 card, u32 a1);
 void FusionSummonDialogue(u32 player, u32 kind, u32 card, u32 source);
-extern const char str_need_to_be_selected_by_cpu[];
 void DebugPrintf(const char *format, ...);
 void JustReturnsToo(void);
 

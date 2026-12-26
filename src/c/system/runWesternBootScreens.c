@@ -1,4 +1,5 @@
 #include "global.h"
+#include "strings/str_licensed_by_nintendo.h"
 #include "sheets.h"
 #include "game/boot_screens.h"
 #include "game/text.h"
@@ -7,7 +8,6 @@
 #define TEXT_TILE 32 /* the first one of the text, which covers the screen */
 
 extern const u16 ui_system_debug_font_pal[];
-extern const char str_licensed_by_nintendo[];
 void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
 s32 GetAsciiTextWidth(const void *text);
 s32 DrawTitleText(u32 x, u32 y, u16 color, const void *text);

@@ -1,9 +1,8 @@
 #include "global.h"
+#include "strings/rom_17D633C.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/EffectContext.h"
 
-extern const char str_d_duelmagic_c[];
-extern const char str_j_is_not_minus_1[];
 void AgbAssert(const char *file, u32 line, const char *expression, u32 stop);
 void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
 

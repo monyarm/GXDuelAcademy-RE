@@ -186,7 +186,9 @@ $(GENERATED_ASM_DIR)/c/%.s: $(GENERATED_ASM_DIR)/c_src/%.c | $(TYPES_H) $(ENUM_H
 
 $(GENERATED_ASM_DIR)/c_src/%.c: $(STAMP_DIR)/format_%.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $<; }
-$(GENERATED_ASM_DIR)/c_src/data/rom/%.c: $(DATA_DIR)/misc/%.json tools/format_data_file.py tools/gxda/cdata.py
+# the assertion texts of the original's source files, which some data files name
+ORIGINAL_CODE := $(shell find $(ASM_DIR)/original_code -name '*.c')
+$(GENERATED_ASM_DIR)/c_src/data/rom/%.c: $(DATA_DIR)/misc/%.json tools/format_data_file.py tools/gxda/cdata.py $(ORIGINAL_CODE)
 	@mkdir -p $(@D)
 	python3 tools/format_data_file.py $< $@
 $(GENERATED_ASM_DIR)/c_src/related_cards.c $(GENERATED_ASM_DIR)/c_src/fusions.c $(GENERATED_ASM_DIR)/c_src/rituals.c $(GENERATED_ASM_DIR)/c_src/upkeep_costs.c $(GENERATED_ASM_DIR)/c_src/card_stat_text.c $(GENERATED_ASM_DIR)/c_src/same_name_cards.c $(GENERATED_ASM_DIR)/c_src/union_partners.c $(GENERATED_ASM_DIR)/c_src/banish_costs.c $(GENERATED_ASM_DIR)/c_src/contact_fusions.c $(GENERATED_ASM_DIR)/c_src/banlist.c $(GENERATED_ASM_DIR)/c_src/password_costs.c $(GENERATED_ASM_DIR)/c_src/field_bonus.c $(GENERATED_ASM_DIR)/c_src/card_effects.c : $(STAMP_DIR)/card_tables.stamp
@@ -765,7 +767,7 @@ $(SHEETS_H): tools/format_sheet_header.py $(DATA_DIR)/ui_gfx.jsonc $(DATA_DIR)/b
 # extern declarations of the str_ text labels with each string's text, one header per source
 # (include/strings/<source>.h; tools/format_string_header.py)
 STRING_SOURCES := $(shell grep -rlE '^str_' $(ASM_DIR)/data 2>/dev/null)
-STRING_JSON_SOURCES := $(wildcard $(DATA_DIR)/strings/*.json) $(DATA_DIR)/debug_strings.json $(DATA_DIR)/duelist_names.json $(wildcard $(DATA_DIR)/misc/*.json)
+STRING_JSON_SOURCES := $(wildcard $(DATA_DIR)/strings/*.json) $(DATA_DIR)/debug_strings.json $(DATA_DIR)/duelist_names.json $(wildcard $(DATA_DIR)/misc/*.json) $(ORIGINAL_CODE)
 STRING_HEADERS := $(patsubst %.S,$(GENERATED_ASM_DIR)/include/strings/%.h,$(notdir $(STRING_SOURCES))) \
                   $(GENERATED_ASM_DIR)/include/strings/system_string.h \
                   $(GENERATED_ASM_DIR)/include/strings/debug_strings.h \

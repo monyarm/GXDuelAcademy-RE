@@ -1,4 +1,5 @@
 #include "global.h"
+#include "strings/rom_17D633C.h"
 #include "structs/Duelist.h"
 #include "game/debug.h"
 #include "game/duel.h"
@@ -6,7 +7,6 @@
 #include "structs/UpkeepCost.h"
 
 extern const struct UpkeepCost upkeep_costs[];
-extern const char str_there_are_d_spellcounter[]; /* "There are %d SpellCounter.\n" */
 s32 FindUpkeepCost(s32 location);
 s32 CountOtherTributableMonsters(u32 player, u32 except, u32 tribute_for, u16 source);
 void JustReturnsToo(void);

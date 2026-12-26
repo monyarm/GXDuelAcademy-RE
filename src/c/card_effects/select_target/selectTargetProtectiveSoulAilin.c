@@ -1,13 +1,11 @@
 #include "global.h"
+#include "strings/rom_17D633C.h"
 #include "structs/Duelist.h"
 #include "game/debug.h"
 #include "strings/system_string.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/EffectContext.h"
 #include "structs/PromptState.h"
-
-extern const u8 str_d_magic_lock3_c[];
-extern const u8 str_d_magic_lock3_c_1[];
 
 s32 SelectTargetProtectiveSoulAilin(struct CardEffectArgs *args, u32 target) {
     if (args->origin == ORIGIN_FACE_UP) {
