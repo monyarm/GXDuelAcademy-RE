@@ -10,18 +10,18 @@ the hook once with `make hooks`).
 
 <!-- coverage:start -->
 ```text
-Literals       : 9768/12333 (79.202%) named in function pools/tables
-  addresses    : 7869/7874 (99.936%) named
-  placeholders : 281 of the named are UnkRam_/unk_ names awaiting review
-Functions in C : 3494/3849 (90.777%)
-Bytes in C     : 655000/990428 (66.133%) of the Thumb code
+Literals       : 9721/12271 (79.219%) named in function pools/tables
+  addresses    : 7835/7840 (99.936%) named
+  placeholders : 280 of the named are UnkRam_/unk_ names awaiting review
+Functions in C : 3497/3849 (90.855%)
+Bytes in C     : 656724/990428 (66.307%) of the Thumb code
 C literals     : 6 raw address constants in 5 src/c files (want a gba.h name or a symbol)
-Function names : 3574/3879 (92.137%) named, rest F_<ADDR>
-RAM names      : 107/146 (73.288%) named, rest UnkRam_<ADDR>
+Function names : 3576/3879 (92.189%) named, rest F_<ADDR>
+RAM names      : 107/145 (73.793%) named, rest UnkRam_<ADDR>
 Struct fields  : 1342/2080 (64.519%) named, rest unk_<off>
-C arguments    : 3372/3757 (89.752%) named, rest a<N>/arg<N>
-C locals       : 4763/4865 (97.903%) named, rest v<N>/p<N>/temp_/var_
-Total          : 79.283% (weighted: WEIGHTS in tools/coverage.py)
+C arguments    : 3375/3760 (89.761%) named, rest a<N>/arg<N>
+C locals       : 4776/4878 (97.909%) named, rest v<N>/p<N>/temp_/var_
+Total          : 79.383% (weighted: WEIGHTS in tools/coverage.py)
 ```
 <!-- coverage:end -->
 

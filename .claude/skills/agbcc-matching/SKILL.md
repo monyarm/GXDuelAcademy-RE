@@ -298,6 +298,17 @@ Steps 2 to 4 are mechanical, so try them all by script (every occurrence alone a
 - Unreachable code behind a function is a function nothing calls: disassemble its bytes and write it as C in the same file.
 - A local struct over a RAM block is often only a codegen shape. Check whether the shared header can take the same field types before keeping it, and look at the assembly that uses its `_MASK`/`_SHIFT` names.
 
+## 6i. More Shapes That Matched
+
+- **A value read as `x << n >> n` before a compare** is a bitfield copied to a local first (`enum DuelOverlay overlay = DuelState.overlay; if (overlay == ...)`) or a `switch (field)`.
+- **The declared type of a one-bit field decides that form too**: `DuelSettings.chooses_order` had to be `u32 ...:1`, not `u8`.
+- **Two registers swapped between a pointer and a counter over several like loops**: the loops were one macro with a `do { ... } while (0)` body (`LIST_TIMED_DUELS` in `eventDeckPoolScreen.c`). It has to be used for all of them; around a single statement it is a permuter hack.
+- **A subtraction that keeps both operands' registers** (`ldrsh r1; movs r0, #10; sub r4, r0, r1`): the result goes into a local the function already uses for something else (the loop counter).
+- **An element used twice whose address is computed once**: a pointer to it (`struct Sprite **sprite = &list[i];`), not the element in a local.
+- **`>> 1` against `/ 2`** differ for signed values: a missing `lsr #31; add` means the shift.
+- **`cmp #1; bcs`** for `x < 1` on a `u32` needs the 1 in a local (`u32 least = 1`).
+- **`i < sizeof x`** makes the loop unsigned, so it is not turned into a count-down: `(s32)sizeof x`.
+
 ## 7. Function Pointer Calls
 
 agbcc emits `bl _call_via_rN` stubs for pointer dereferences. The original object has these pre-named; name them before asmlift to avoid relocation mismatches.
