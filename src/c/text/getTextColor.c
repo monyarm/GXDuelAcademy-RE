@@ -38,6 +38,6 @@ u16 GetTextColor(u16 number, u16 dark) {
             b = 31;
             break;
     }
-    if (dark) return (b * 3 / 4 & 31) << 10 | (g * 3 / 4 & 31) << 5 | (r * 3 / 4 & 31);
-    return b << 10 | g << 5 | r;
+    if (dark) return BGR(b * 3 / 4 & 31, g * 3 / 4 & 31, r * 3 / 4 & 31);
+    return BGR(b, g, r);
 }

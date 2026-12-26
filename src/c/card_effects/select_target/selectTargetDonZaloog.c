@@ -24,7 +24,7 @@ s32 SelectTargetDonZaloog(struct CardEffectArgs *args, u32 target) {
             if (args->player != 0) return 1;
             possible = 0;
             for (i = 0; i <= 1; i++)
-                if (CanUseDonZaloogChoice(args, target, i)) possible |= 1 << i;
+                if (CanUseDonZaloogChoice(args, target, i)) possible |= MASK_BIT(i);
             switch (possible) {
                 case 0:
                     return 1;

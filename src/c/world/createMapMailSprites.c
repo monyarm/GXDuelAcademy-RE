@@ -14,6 +14,6 @@ void CreateMapMailSprites(void) {
     SET_SPRITE_PRIORITY(MapBand.icon, 0);
     SET_SPRITE_ORDER(MapBand.icon, 0);
     DrawYouHaveMail(4, 1);
-    MapBand.text_count =
-        CreateSprites(MapBand.text, 28 << 16 | 240, 2 << 16 | 28, 1 << 16 | 4, SPRITE_BLEND | SPRITE_HIDDEN);
+    MapBand.text_count = CreateSprites(MapBand.text, HALVES(240, 28), HALVES(28, 2), HALVES(4, 1),
+                                       SPRITE_BLEND | SPRITE_HIDDEN);
 }

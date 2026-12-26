@@ -8,7 +8,7 @@ void CopyWords64(void *dst, const void *src, u32 size);
 void CopySheetDigit(const u8 *src, u8 *dst, u16 stride, u16 index) {
     s32 row;
 
-    src += (index >> 3) * 4096;
+    src += index / 8 * 4096;
     src += (index & 7) * 128;
     for (row = 0; row < 3; row++) {
         CopyWords64(dst, src, 96);

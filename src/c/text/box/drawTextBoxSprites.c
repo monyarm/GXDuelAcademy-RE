@@ -31,7 +31,7 @@ void DrawTextBoxSprites(s32 x, s32 y) {
                 else if (tall > 1) tall--;
                 else break;
             }
-            if (top + (tall << 3) >= 0 && top < 160)
+            if (top + tall * 8 >= 0 && top < 160)
                 AddOamEntry(POSITION((u16)left, top), SHAPE(tall, wide),
                             box->palette << 12 | box->priority << 10 |
                                 (box->tile + (box->height - rows) * 32 + box->width - columns));

@@ -7,7 +7,7 @@ extern const s16 sine_table[];
 
 /* draws the object on a circle around the middle of the screen */
 void DrawObjectOnCircle(s32 radius, s32 n, u8 angle) {
-    u8 step = -(n << 7) / 8;
+    u8 step = -(n * 128) / 8;
     s32 x, y;
 
     angle = angle + step;

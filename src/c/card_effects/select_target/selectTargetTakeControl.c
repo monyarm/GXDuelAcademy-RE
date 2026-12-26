@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/DuelProgress.h"
 #include "audio_ids.h"
 #include "card_ids.h"
 #include "duels.h"
@@ -9,8 +10,6 @@
 #include "structs/DuelField.h"
 #include "structs/EffectContext.h"
 #include "structs/SysState.h"
-
-extern u8 DuelProgress;
 
 s32 SelectTargetTakeControl(struct CardEffectArgs *args) {
     u32 zones;
@@ -63,7 +62,7 @@ s32 SelectTargetTakeControl(struct CardEffectArgs *args) {
             }
             if (PickFieldLocation(zones)) {
                 u32 location = DUEL_FIELD->select.picked_location;
-                if ((DuelProgress & 1) && SysState.duel == CYBER_END_DUEL && location != 131) {
+                if (DuelProgress.demo && SysState.duel == CYBER_END_DUEL && location != LOCATION(1, 3)) {
                     PlaySfx(SOUND_ERROR);
                     return 0;
                 }

@@ -11,7 +11,8 @@ void BgResetOffsets(void);
 u16 OpenExodiaPicture(void) {
     switch (SpecialWinScreen.substep) {
         case 0:
-            REG_WIN0V = (u8)(160 - SpecialWinScreen.frames / 2) | (SpecialWinScreen.frames / 2) << 8;
+            REG_WIN0V =
+                WINDOW_RANGE_BYTES(SpecialWinScreen.frames / 2, (u8)(160 - SpecialWinScreen.frames / 2));
             if (SpecialWinScreen.frames++ > 16u) {
                 NEXT_SUBSTEP();
             }

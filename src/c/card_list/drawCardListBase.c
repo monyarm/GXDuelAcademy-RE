@@ -20,8 +20,8 @@ u32 GetCardListCard(u32 list, u32 entry);
 void DrawCardListBase(void) {
     s32 cursor_shown;
 
-    F_080AE0F8(SysState.vblank_count >> 4);
-    PulsePaletteColor(1, 10, SysState.vblank_count >> 2);
+    F_080AE0F8(SysState.vblank_count / 16);
+    PulsePaletteColor(1, 10, SysState.vblank_count / 4);
     if (!CardListScreen.no_groups) F_080B86A8(CardListScreen.mode == LIST_MODE_GROUPS ? 1 : 0);
     DrawColumnCounts();
     DrawDeckCounts();

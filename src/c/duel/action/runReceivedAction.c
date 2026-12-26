@@ -25,7 +25,7 @@ s32 RunReceivedAction(void) {
             DuelEngine.action_step++;
             return 1;
         default:
-            switch (ActionQueue.current.id & 0xFFF) {
+            switch (ACTION_ID()) {
                 case ACTION_BEGIN_TURN:
                 case ACTION_GAIN_LP:
                 case ACTION_DAMAGE:

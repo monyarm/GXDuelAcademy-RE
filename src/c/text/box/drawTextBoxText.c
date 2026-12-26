@@ -53,6 +53,6 @@ void DrawTextBoxText(const void *text) {
     DrawText(0, 0, TEXT_BOX_TEXT_STYLE(large, 7), text);
     TextState.wrap_width++;
     if (box->flags & TEXT_BOX_ON_BG)
-        DrawTextOnBg((u8 *)(((&REG_BG0CNT)[box->bg] & 12) << 12) + (box->tile * 32 + (u32)&VRAM), 0);
+        DrawTextOnBg((u8 *)BGCNT_TILES((&REG_BG0CNT)[box->bg]) + box->tile * 32, 0);
     else DrawTextOnObj((u8 *)&OBJ_VRAM + 0x420 + box->tile * 32, 0);
 }

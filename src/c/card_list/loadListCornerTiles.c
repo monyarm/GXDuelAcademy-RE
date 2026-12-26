@@ -10,8 +10,8 @@ void LoadListCornerTiles(u16 color) {
 
     pixel = color;
     pixel &= 15;
-    pair = pixel << 4 | pixel;
-    fill = pair << 8 | pair;
+    pair = pixel * 16 | pixel;
+    fill = HALFWORD(pair, pair);
     for (i = 0; i < 16; i++) *tile++ = fill;
     for (i = 0; i < 16; i++) {
         if (i < 14) *tile++ = fill;

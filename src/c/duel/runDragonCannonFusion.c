@@ -67,10 +67,11 @@ void RunDragonCannonFusion(void) {
                         break;
                     case 1:
                         MonsterRecord.tributes =
-                            LOW_BYTE(MonsterRecord.tributes) | location << 8 | NO_THIRD_TRIBUTE;
+                            HALFWORD(LOW_BYTE(MonsterRecord.tributes), location) | NO_THIRD_TRIBUTE;
                         break;
                     case 2:
-                        MonsterRecord.tributes = (u16)MonsterRecord.tributes | (u16)(location | 0xFF00) << 16;
+                        MonsterRecord.tributes =
+                            HALVES((u16)MonsterRecord.tributes, (u16)(location | 0xFF00));
                         break;
                 }
                 QueueActionParam(ACTION_REFRESH_SELECTED_CARD, location);

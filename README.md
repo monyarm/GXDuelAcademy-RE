@@ -15,13 +15,13 @@ Literals       : 9380/12299 (76.266%) named in function pools/tables
   placeholders : 181 of the named are UnkRam_/unk_ names awaiting review
 Functions in C : 3494/3853 (90.683%)
 Bytes in C     : 655000/990428 (66.133%) of the Thumb code
-C literals     : 8 raw address constants in 7 src/c files (want a gba.h name or a symbol)
+C literals     : 6 raw address constants in 5 src/c files (want a gba.h name or a symbol)
 Function names : 3573/3883 (92.016%) named, rest F_<ADDR>
-RAM names      : 107/148 (72.297%) named, rest UnkRam_<ADDR>
+RAM names      : 107/146 (73.288%) named, rest UnkRam_<ADDR>
 Struct fields  : 1342/2080 (64.519%) named, rest unk_<off>
-C arguments    : 3362/3757 (89.486%) named, rest a<N>/arg<N>
-C locals       : 4764/4873 (97.763%) named, rest v<N>/p<N>/temp_/var_
-Total          : 78.925% (weighted: WEIGHTS in tools/coverage.py)
+C arguments    : 3371/3757 (89.726%) named, rest a<N>/arg<N>
+C locals       : 4761/4864 (97.882%) named, rest v<N>/p<N>/temp_/var_
+Total          : 78.966% (weighted: WEIGHTS in tools/coverage.py)
 ```
 <!-- coverage:end -->
 

@@ -68,7 +68,7 @@ s32 LoadStudentRanking(void) {
     }
     StudentRankingScreen.known = done;
     for (i = 1; i < NAMED_STUDENTS; i++) {
-        if (SaveData.characters[(u16)GetRankedCharacter(i)].met) StudentRankingScreen.known |= 1 << i;
+        if (SaveData.characters[(u16)GetRankedCharacter(i)].met) StudentRankingScreen.known |= MASK_BIT(i);
     }
     StudentRankingScreen.students[0].character = 0;
     StudentRankingScreen.students[0].score =

@@ -13,7 +13,7 @@ void DrawTimedDuelTiers(u16 open) {
     if (open == 0) left = 60 - TIMED_DUEL_SELECT->slide;
     DrawTimedDuelCounts(left, TIMED_DUEL_SELECT->chosen_tier);
     if (open) {
-        PulsePaletteColor(5, 15, SysState.vblank_count >> 2);
+        PulsePaletteColor(5, 15, SysState.vblank_count / 4);
         DrawTimedDuelTierCursor(TIMED_DUEL_SELECT->chosen_tier);
     }
     DrawTimedDuelTierBars(left, TIMED_DUEL_SELECT->chosen_tier);

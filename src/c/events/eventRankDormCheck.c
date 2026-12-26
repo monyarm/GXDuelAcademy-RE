@@ -84,7 +84,7 @@ s32 EventRankDormCheck(void) {
                     if (RUN(COMMAND_WINDOW_OPEN)) CommandWork.substep++;
                     break;
                 case 1:
-                    args[0] = CHARACTER_PROCTOR | POSITION_CENTER << 8 | 0x8000;
+                    args[0] = HALFWORD(CHARACTER_PROCTOR, POSITION_CENTER) | 0x8000;
                     args[1] = 20;
                     if (RUN(COMMAND_NPC_MOVE)) CommandWork.substep++;
                     break;

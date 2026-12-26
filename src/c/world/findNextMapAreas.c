@@ -50,6 +50,6 @@ void FindNextMapAreas(void) {
     }
     MapCursor.ways = 0;
     for (i = 0; i < 4; i++) {
-        if (MapCursor.next_areas[i] != -1) MapCursor.ways |= 1 << i;
+        if (MapCursor.next_areas[i] != -1) MapCursor.ways |= MASK_BIT(i);
     }
 }

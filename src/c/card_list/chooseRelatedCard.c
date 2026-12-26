@@ -31,9 +31,9 @@ void ChooseRelatedCard(void) {
     struct RelatedCards *related = CardListScreen.related;
     u16 whose = CardListScreen.related_card;
     u32 one = 1; /* a variable, or the code differs */
-    u32 side = whose >> 13;
+    u32 side = RELATED_CARD_SIDE(whose);
     u32 to = whose >> 12 & one;
-    u16 card = CardListScreen.related_card & 0xFFF;
+    u16 card = RELATED_CARD_NUMBER(CardListScreen.related_card);
     u16 picked = 0;
     u16 place;
     u32 from;

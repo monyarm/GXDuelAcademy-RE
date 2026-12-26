@@ -6,7 +6,7 @@ extern const u16 pda_cursor_colors[];
 
 /* a color going through eight shades and back */
 void PulsePdaCursor(void) {
-    u16 step = (SysState.vblank_count >> 2) % 14u;
+    u16 step = SysState.vblank_count / 4 % 14u;
 
     if (step > 7) step = 14 - step;
     *OBJ_COLOR(239) = pda_cursor_colors[step];

@@ -36,7 +36,7 @@ s32 LoadDebugDeckMenu(void) {
         u16 x = 9, x2 = 8;
 
         DrawStringOnMap(2, x | (u8)(i * 16 + 4) << 8, 15, deck_screen_records[i].name);
-        DrawStringOnMap(2, x2 | (u8)(i * 16 + 3) << 8, 7, deck_screen_records[i].name);
+        DrawStringOnMap(2, HALFWORD(x2, (u8)(i * 16 + 3)), 7, deck_screen_records[i].name);
     }
     LoadDataInWordChuncks(OBJ_TILE_ADDRESS(0x2CC), ui_deck_stat_glyphs, 320);
     LOAD_PALETTES(OBJ_PALETTE(3), ui_deck_stat_glyphs_pal, 1);

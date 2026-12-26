@@ -41,7 +41,7 @@ u32 ChangePickerOption(u32 option) {
                     ClearOptionPicker();
                     DrawPickerOption(option);
                 }
-                mosaic = picker->flags & OPTION_PICKER_ON_BG ? size << 4 | size : size << 8 | size << 12;
+                mosaic = picker->flags & OPTION_PICKER_ON_BG ? size * 16 | size : size << 8 | size << 12;
                 REG_MOSAIC = mosaic;
             } else {
                 if (picker->flags & OPTION_PICKER_ON_BG)

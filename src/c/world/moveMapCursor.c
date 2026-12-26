@@ -19,8 +19,8 @@ void MoveMapCursor(void) {
 
         MapCursor.frames_left -= SAVE_ANIMATION_SPEED + 1;
         MapCursor.frames_left = MapCursor.frames_left < 0 ? 0 : MapCursor.frames_left;
-        MapCursor.x = (to_x + Div((from_x - to_x) * MapCursor.frames_left, MapCursor.frames)) << 4;
-        MapCursor.y = (to_y + Div((from_y - to_y) * MapCursor.frames_left, MapCursor.frames)) << 4;
+        MapCursor.x = (to_x + Div((from_x - to_x) * MapCursor.frames_left, MapCursor.frames)) * 16;
+        MapCursor.y = (to_y + Div((from_y - to_y) * MapCursor.frames_left, MapCursor.frames)) * 16;
         if (MapCursor.frames_left == 0) {
             MapCursor.frames = 0;
             MapCursor.area = MapCursor.to_area;

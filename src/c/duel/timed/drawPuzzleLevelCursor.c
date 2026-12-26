@@ -4,5 +4,5 @@
 
 void DrawPuzzleLevelCursor(u16 row) {
     ObjAnimeSetAnim(&TimedDuelScreen.objects[1], 0, 0);
-    ObjAnimeDraw(&TimedDuelScreen.objects[1], (row * 3 + 3) << 19, 0, 2);
+    ObjAnimeDraw(&TimedDuelScreen.objects[1], POSITION(0, (row * 3 + 3) * 8), 0, 2);
 }

@@ -15,7 +15,7 @@ void RunPdaSettingsPage(void) {
             break;
         case 2:
             REG_BLDCNT = BLDCNT_STD | BLDCNT_TOP(BLDCNT_BG1) | BLDCNT_BOT(BLDCNT_BG2 | BLDCNT_OBJ);
-            REG_BLDALPHA = 8 | 8 << 8;
+            REG_BLDALPHA = BLEND_WEIGHTS(8, 8);
             REG_DISPCNT |= DISPCNT_BG1;
             PdaScreen.page_step = 3;
         case 3:

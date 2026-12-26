@@ -22,11 +22,11 @@ s32 TryAiSummon(u16 candidate) {
             u32 zone = HIGH_BYTE(summon.materials[i]);
 
             F_0800F26C(place, zone);
-            F_0800E38C(place, (zone & 31) << 10 | 0x8000);
+            F_0800E38C(place, CARD_PLACE(1, zone & 31, 0, 0, 0));
         }
         location = (u8)at;
         F_0800F26C(location, 0);
-        F_0800E38C(location, (FindFreeMonsterZone(1, 0) & 63) << 4 | 0x8008);
+        F_0800E38C(location, CARD_PLACE(1, ZONE_MONSTER, FindFreeMonsterZone(1, 0), 1, 0));
         return 1;
     }
     return 0;

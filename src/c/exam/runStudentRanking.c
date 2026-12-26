@@ -46,7 +46,7 @@ s32 RunStudentRanking(void) {
                     }
                     if (SysState.keys_pressed & KEY_L) {
                         if (StudentRankingScreen.scroll_x == 0)
-                            DrawRankingScores(StudentRankingScreen.scroll_y >> 3);
+                            DrawRankingScores(StudentRankingScreen.scroll_y / 8);
                         ObjAnimeSetAnim(&StudentRankingScreen.page_arrow, 0, 0);
                         StudentRankingScreen.substep = 4;
                         PlaySfx(SOUND_CURSOR);

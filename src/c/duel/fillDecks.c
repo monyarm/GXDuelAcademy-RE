@@ -21,7 +21,7 @@ void FillDecks(s32 player) {
     Duelist[player].deck_count = 0;
     Duelist[player].fusion_deck_count = 0;
     for (i = 0; i < Duelist[player].slots_used; i++) {
-        s32 location = ((player & 1) << 7 & 128) | (i & 127);
+        s32 location = ((player & 1) << 7 & LOCATION_PLAYER_BIT) | LOCATION_SLOT(i);
         u32 card = LOCATION_CARD(location).card;
         u32 stats;
 

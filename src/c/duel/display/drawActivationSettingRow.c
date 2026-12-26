@@ -20,7 +20,7 @@ void DrawActivationSettingRow(s32 row) {
 
     if (row < 0) row += GetActivationSettingCount();
     else if (row >= GetActivationSettingCount()) row = GetActivationSettingCount() - row;
-    mask = 1 << activation_setting_events[row];
+    mask = MASK_BIT(activation_setting_events[row]);
     name = GetEffectEventName(activation_setting_events[row]);
     if (ACTIVATION_SETTING_SCREEN->allowed != -1) color = 6;
     if (!(mask & ACTIVATION_SETTING_SCREEN->allowed)) color = 2;

@@ -17,8 +17,9 @@ s32 EffectExhaustingSpell(struct CardEffectArgs *args) {
                 target = location;
                 if (target != 0xFF && !IS_TOKEN_SLOT((u32)LOCATION_SLOT(target)) &&
                     CallCanTarget(args, target))
-                    RemoveSpellCounters(location,
-                                        Duelist[target >> 7].cards[LOCATION_SLOT(location)].spell_counters);
+                    RemoveSpellCounters(
+                        location,
+                        Duelist[LOCATION_U8_PLAYER(target)].cards[LOCATION_SLOT(location)].spell_counters);
             }
         }
     }

@@ -20,7 +20,7 @@ u16 DrawPicture(u16 place, u16 color, u16 tile, const u16 *picture) {
 
         at &= 0xFF00;
         map_block = (u16 *)((u8 *)&VRAM);
-        y = at >> 3;
+        y = at / 8;
         cell = x | y;
         flip = entry & 0xC00;
         if (x > 31) {

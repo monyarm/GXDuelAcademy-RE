@@ -10,7 +10,7 @@ void CreateCharacterIcons(void) {
     u32 i;
 
     for (i = 0; i < 7; icon++, i++) {
-        icon->sprite = AllocateSprite(-192, i * 16 + 16, (i & 3) * 4 + (u16)((i >> 2) * 64 + 128));
+        icon->sprite = AllocateSprite(-192, i * 16 + 16, (i & 3) * 4 + (u16)(i / 4 * 64 + 128));
         icon->sprite->palette = 0;
         icon->sprite->shape = 128; /* 32x32 */
         SET_SPRITE_PRIORITY(icon->sprite, 0);

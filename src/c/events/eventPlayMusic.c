@@ -10,7 +10,7 @@ void PlaySongFadingIn(u32 music, u32 speed);
 struct MusicArgs
 {
     u16 music:8;
-    u16 fade:6;
+    u16 fade:6; /* the speed */
     u16 fade_in:1;
     u16 again:1;
 };
@@ -18,9 +18,9 @@ struct MusicArgs
 /* plays a song; 0 stops it, 1 stands for the day's own */
 s32 EventPlayMusic(const u16 *args) {
     u32 word = args[0];
-    u32 again = (word << 16) >> 31;
+    u32 again = (u16)word >> 15;
     u32 fade_in = (word << 16) >> 30 & 1;
-    u32 fade = (word & 0x3F00) >> 8;
+    u32 fade = FIELD(word, 8, 6);
     u32 index = word & 255;
     u32 music;
 

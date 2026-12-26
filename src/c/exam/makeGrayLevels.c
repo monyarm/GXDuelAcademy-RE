@@ -6,7 +6,7 @@ void MakeGrayLevels(u16 *dst, const u16 *src, u32 count, u32 level) {
 
     for (i = 0; i < count; i++) {
         *dst = ((*src & 31) * 76 + (*src >> 5 & 31) * 150 + (*src >> 10 & 31) * 29) >> 8;
-        *dst = *dst * level >> 4;
+        *dst = *dst * level / 16;
         src++;
         dst++;
     }

@@ -25,7 +25,7 @@ void LoadFieldLayout2(void) {
     CopyTilesToObjColumns(OBJ_TILE_ADDRESS(POINTER_TILE), sprites_field_hands_c + 0x1000, 4, 4, 16);
     CopyTilesToObjColumns(OBJ_TILE_ADDRESS(DUEL_TILE_LINK_MARK), sprites_field_hands_c, 2, 4, 16);
     CopyTilesToObjColumns(OBJ_TILE_ADDRESS(DUEL_TILE_PLACE_ARROW), sprites_field_hands_c + 0x4000, 2, 2, 16);
-    switch (DuelFieldState.cursor_row >> 1) {
+    switch (DuelFieldState.cursor_row / 2) {
         case 0:
             FieldView.scroll = 80;
             FieldView.view = FIELD_VIEW_LOWER;

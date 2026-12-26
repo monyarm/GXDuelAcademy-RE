@@ -14,7 +14,7 @@ void DrawTokenPicture(u16 *map, u16 cell, u16 token, u16 tile, u16 color) {
         for (j = 0; j < 10; j++) map[j] = number++;
         map += 32;
     }
-    CopyData(&PLTT[(color >> 4) * 32], token_pointer_table[token], 128);
+    CopyData(&PLTT[color / 16 * 32], token_pointer_table[token], 128);
     pixels = (u16 *)&VRAM[0x4000 + tile * 32];
     CopyData(pixels, token_pointer_table[token] + 128, 0x1900);
     for (i = 0; i < 0xC80; i++) {

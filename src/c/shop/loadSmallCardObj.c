@@ -34,7 +34,7 @@ void LoadSmallCardObj(u16 card, u16 slot) {
     dst = (u16 *)OBJ_TILE_ADDRESS(0x100 + slot * 128);
     src = card_thumb_bitmaps[card];
     for (y = 0; y < 4; y++) {
-        for (x = 0; x < 128; x++) *dst++ = *src++ + ((palette << 12) + (palette << 4));
+        for (x = 0; x < 128; x++) *dst++ = *src++ + ((palette << 12) + palette * 16);
         dst += 0x180;
     }
 }

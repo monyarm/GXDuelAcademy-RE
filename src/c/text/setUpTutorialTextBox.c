@@ -29,7 +29,7 @@ void SetUpTutorialTextBox(u16 mode) {
     Tutorial.text_end = 0;
     REG_WIN0H = WINDOW_RANGE(80, 80);
     REG_WIN0V = WINDOW_RANGE_BYTES(y - 1, y + 14);
-    Tutorial.revealed = y << 8 | 80;
+    Tutorial.revealed = HALFWORD(80, y);
     REG_WIN1H = WINDOW_RANGE(80, 224);
     REG_WIN1V = WINDOW_RANGE(40, 104);
     REG_WININ =

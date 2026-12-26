@@ -97,7 +97,7 @@ s32 MoveCardToOtherList(u16 side, u16 to, u16 card) {
         row = CardListScreen.scroll[FROM].top;
         CardListScreen.scroll[FROM].cursor = cursor;
         CardListScreen.scroll[FROM].top = top;
-        if (count == 0) half->chosen = 0xFFF;
+        if (count == 0) half->chosen = NO_LIST_ENTRY;
         else half->chosen = half->groups[half->group][top + cursor];
     }
     if (CardListScreen.scroll[0].as_pictures) DrawFirstListPictures();

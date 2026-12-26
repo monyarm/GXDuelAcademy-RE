@@ -27,7 +27,7 @@ void TriggerCardEffectEventAtLocation(u32 trigger, u32 cards) {
     args.event_value_2 = HIGH_HALF(cards);
     if (SysState.duel_linked && DUEL_FIELD->select.turn_player) {
         SwapEffectPlayers(&args);
-        trigger = args.player << 31 | (u8)(args.event & 0x3F) << 25 | args.origin << 21 | args.location;
+        trigger = EFFECT_TRIGGER(args.player, args.event, args.origin, args.location);
         cards = HALVES(args.event_value, args.event_value_2);
         data[0] = trigger;
         data[1] = HIGH_HALF(trigger);

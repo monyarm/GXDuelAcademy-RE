@@ -54,6 +54,9 @@ void InitTextCanvas8bpp(s32 width, s32 height);
 /* half-width letters, for every language but Japanese (JP: from the save, as it holds the English texts too) */
 #define USES_ASCII_FONT() (REGION_JP ? SAVE_LANGUAGE != 0 : !IS_JAPANESE_ROM())
 /* the options most texts set after that */
+/* DrawOutlinedWrappedText: the room of a character */
+#define TEXT_CELL(width, height) ((height) << 8 | (width))
+
 /* the color of the text and of what is behind it */
 #define TEXT_ON(color, background) ((background) << 4 | (color))
 

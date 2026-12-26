@@ -40,5 +40,7 @@ extern struct ActionQueue ActionQueue;
 
 /* the player an action is for, 0 or 1 */
 #define ACTION_PLAYER() (ActionQueue.current.id >> 15)
+/* which action it is (enum Action), without its player */
+#define ACTION_ID() (ActionQueue.current.id & 0xFFF)
 
 #endif

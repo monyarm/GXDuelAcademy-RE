@@ -4,7 +4,7 @@
 
 /* moving a little: from above, below, the left or the right */
 void DrawTutorialHand(u32 position, u16 direction) {
-    u16 shift = (SysState.vblank_count >> 2) % 3u;
+    u16 shift = SysState.vblank_count / 4 % 3u;
     u16 shape;
     u16 tile;
 

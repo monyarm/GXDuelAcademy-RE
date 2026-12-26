@@ -6,7 +6,7 @@
 void AddFlippedOamEntry(u32, u32, u16, u32);
 
 void DrawBasketWindowArrow(void) {
-    u16 frame = (SysState.vblank_count >> 4) % 3u;
+    u16 frame = SysState.vblank_count / 16 % 3u;
 
     switch (ShopState.slide) {
         case SHOP_WINDOW_HIDDEN:

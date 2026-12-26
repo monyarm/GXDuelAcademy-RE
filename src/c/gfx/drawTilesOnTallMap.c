@@ -15,7 +15,7 @@ void DrawTilesOnTallMap(u16 row, u16 size, u16 *map, u16 tile) {
                 target += 0x800;
                 line -= 32;
             }
-            target[(u16)(line << 5 | x)] = tile++;
+            target[(u16)(line * 32 | x)] = tile++;
         }
     }
 }

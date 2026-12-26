@@ -38,8 +38,8 @@ void InitShop(void) {
                 if (pack >= PACK_POWER_DESTRUCTIONS && pack <= PACK_TRAP_SPECIAL_2) continue;
                 break;
         }
-        if (pack > 31) ShopState.packs_on_sale_2 |= 1 << (pack - 32);
-        else ShopState.packs_on_sale |= 1 << pack;
+        if (pack > 31) ShopState.packs_on_sale_2 |= MASK_BIT(pack - 32);
+        else ShopState.packs_on_sale |= MASK_BIT(pack);
         count++;
     }
     if (count == 1) ShopState.single_pack = 1;

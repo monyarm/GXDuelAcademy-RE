@@ -6,7 +6,7 @@
 extern const u8 ui_deck_slot_blink_pal_0[][32];
 
 void F_080D4788(void) {
-    u16 frame = (SysState.vblank_count >> 3) % 3u;
+    u16 frame = SysState.vblank_count / 8 % 3u;
     const u8 *colors = ui_deck_slot_blink_pal_0[0];
     vu16 *palette;
 

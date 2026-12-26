@@ -6,6 +6,6 @@
 u32 GetDialogueMap(void) {
     u32 result = (u32)SysState.dialogue;
 
-    if (result) result = (((&REG_BG0CNT)[((struct Dialogue *)result)->bg] & 0x1F00) << 3) + 0x06000000;
+    if (result) result = BGCNT_MAP((&REG_BG0CNT)[((struct Dialogue *)result)->bg]);
     return result;
 }

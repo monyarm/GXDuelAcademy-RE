@@ -81,11 +81,11 @@ u32 ChooseAppointmentRoom(u32 days, u32 period, u32 character) {
         NOT_IN(ROOM_OBELISK_BLUE_BOYS_DORM_YOUR_ROOM);
     }
     for (i = 1; i < 26; i++)
-        if (SaveData.rooms[i].open && !SaveData.rooms[i].closed) open |= 1 << i;
+        if (SaveData.rooms[i].open && !SaveData.rooms[i].closed) open |= MASK_BIT(i);
     open &= rooms;
     if (open == 0) return 0;
     rooms = 0; /* from here on, how many there are */
     for (i = 1; i < 26; i++)
-        if (open & (1 << i)) list[rooms++] = i;
+        if (open & MASK_BIT(i)) list[rooms++] = i;
     return list[Mod(Random(), rooms)];
 }

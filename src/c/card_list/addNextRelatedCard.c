@@ -21,7 +21,7 @@ s32 AddNextRelatedCard(void) {
     u32 one = 1; /* a variable, or the code differs */
     struct RelatedCards *related;
 
-    side = whose >> 13;
+    side = RELATED_CARD_SIDE(whose);
     to = whose >> 12 & one;
     related = CardListScreen.related;
     while (CardListScreen.related_index < related->count) {

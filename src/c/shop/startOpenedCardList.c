@@ -13,7 +13,7 @@ void StartOpenedCardList(void) {
     PackOpening.unk_17A4_9 = 9;
     CardListScreen.scroll[list->active_list].top = 0;
     CardListScreen.scroll[list->active_list].cursor = 2;
-    list->lists[0].chosen = 0xFFF;
+    list->lists[0].chosen = NO_LIST_ENTRY;
     DrawChosenCardInfo(0);
     SetCardMotion(CARD_MOTION_LEAVE);
     DarkenOtherRows();

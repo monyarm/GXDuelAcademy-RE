@@ -17,7 +17,7 @@ void DrawListCursorBar(u32 cursor);
 void DrawTrunkSprites(void) {
     s32 cursor_shown = 0;
 
-    PulsePaletteColor(1, 10, SysState.vblank_count >> 2);
+    PulsePaletteColor(1, 10, SysState.vblank_count / 4);
     switch (TrunkScreen.step) {
         case 0:
         case 2:

@@ -10,5 +10,5 @@ void DimExamChoice(u32 n) {
     s32 value = CreateSprites(0, 0, 0x50005, 0, 0x2000);
 
     n = screen->choice_count - 1 > n ? n : screen->choice_count - 1;
-    SetSpritesTile(screen->choice_sprites[n], value, exam_choice_tiles.dimmed[n] >> 1);
+    SetSpritesTile(screen->choice_sprites[n], value, exam_choice_tiles.dimmed[n] / 2);
 }

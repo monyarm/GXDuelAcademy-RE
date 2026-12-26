@@ -66,7 +66,7 @@ s32 FinishSummon(u32 player, s32 location, s32 kind, u16 flags) {
     for (i = 0; i < 2; i++) {
         occupied[i] = 0;
         for (j = 0; j < 10; j++)
-            if (DUEL_FIELD->select.field[i][j] != LOCATION_NONE) occupied[i] |= 1 << j;
+            if (DUEL_FIELD->select.field[i][j] != LOCATION_NONE) occupied[i] |= MASK_BIT(j);
     }
     if (!LOCATION_CARD(location).face_up) {
         switch (kind) {

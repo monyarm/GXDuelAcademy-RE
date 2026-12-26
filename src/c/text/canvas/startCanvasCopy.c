@@ -9,8 +9,8 @@ void StartCanvasCopy(u16 *target, s32 stride, s32 background) {
     s32 pixels;
 
     low &= 0xF;
-    pixels = low << 4 | low;
-    pixels = pixels | pixels << 8;
+    pixels = low * 16 | low;
+    pixels = HALFWORD(pixels, pixels);
     text->copy_background = pixels;
     text->copy_stride = stride;
     text->copy_row_out = target;

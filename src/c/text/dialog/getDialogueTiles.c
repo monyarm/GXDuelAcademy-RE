@@ -6,6 +6,6 @@
 u32 GetDialogueTiles(void) {
     u32 result = (u32)SysState.dialogue;
 
-    if (result) result = (((&REG_BG0CNT)[((struct Dialogue *)result)->bg] & 0xC) << 12) + 0x06000000;
+    if (result) result = BGCNT_TILES((&REG_BG0CNT)[((struct Dialogue *)result)->bg]);
     return result;
 }

@@ -12,9 +12,11 @@ void InitOpenedCardMenu(void) {
     s32 i;
     u16 card = GetCardListCard(CardListData.active_list, CardListData.lists[CardListData.active_list].chosen);
 
-    CardListScreen.menu_entries = 1 << LIST_MENU_GROUPS | 1 << LIST_MENU_SORT | 1 << LIST_MENU_LEAVE;
-    if (ShouldConfirmActivation(card)) CardListScreen.menu_entries |= 1 << LIST_MENU_CARD_SETTINGS;
-    if (card == 0) CardListScreen.menu_entries &= ~(1 << LIST_MENU_SORT | 1 << LIST_MENU_CARD_SETTINGS);
+    CardListScreen.menu_entries =
+        MASK_BIT(LIST_MENU_GROUPS) | MASK_BIT(LIST_MENU_SORT) | MASK_BIT(LIST_MENU_LEAVE);
+    if (ShouldConfirmActivation(card)) CardListScreen.menu_entries |= MASK_BIT(LIST_MENU_CARD_SETTINGS);
+    if (card == 0)
+        CardListScreen.menu_entries &= ~(MASK_BIT(LIST_MENU_SORT) | MASK_BIT(LIST_MENU_CARD_SETTINGS));
     if (!HAS_BIT(CardListScreen.menu_entries, CardListScreen.menu_entry)) {
         for (i = 0; i < 16; i++) {
             if (HAS_BIT(CardListScreen.menu_entries, i)) {

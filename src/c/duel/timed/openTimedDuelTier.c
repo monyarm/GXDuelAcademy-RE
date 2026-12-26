@@ -31,7 +31,7 @@ void OpenTimedDuelTier(void) {
         case 1: {
             u16 distance = y - 12;
 
-            if (++TIMED_DUEL_SELECT->slide > distance >> 3) {
+            if (++TIMED_DUEL_SELECT->slide > distance / 8) {
                 SetTimedDuelRowOffset(272);
                 LoadTimedDuelPlates(TIMED_DUEL_SELECT->chosen_tier);
                 TIMED_DUEL_SELECT->slide = 0;

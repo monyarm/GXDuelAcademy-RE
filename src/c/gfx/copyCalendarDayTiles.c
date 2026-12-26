@@ -3,15 +3,15 @@
 void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
 
 /* the tiles of a day on another ground than colour 0 */
-#define COPY_DAY(color)                           \
-    for (i = 0; i < size; i++) {                  \
-        u32 right = *src++;                       \
-        u32 left = right & 15;                    \
-                                                  \
-        right >>= 4;                              \
-        if (left == 0) left = color;              \
-        if (right == 0) right = color;            \
-        *dst++ = (left & 15) | (right & 15) << 4; \
+#define COPY_DAY(color)                   \
+    for (i = 0; i < size; i++) {          \
+        u32 right = *src++;               \
+        u32 left = LEFT_PIXEL(right);     \
+                                          \
+        right >>= 4;                      \
+        if (left == 0) left = color;      \
+        if (right == 0) right = color;    \
+        *dst++ = PIXEL_PAIR(left, right); \
     }
 
 /* Saturdays and Sundays on another ground */

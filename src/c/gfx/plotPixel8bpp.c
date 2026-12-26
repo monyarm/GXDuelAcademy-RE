@@ -14,7 +14,7 @@ void PlotPixel8bpp(u32 x, u32 y, u8 color, u32 canvas) {
     u32 value;
 
     word = (u32 *)BG_TILE_ADDRESS(1, tile + column * 2 + width * row * 2);
-    word += left >> 2;
+    word += left / 4;
     word += top * 2;
     value = *word;
     bytes[0] = value;
@@ -22,5 +22,5 @@ void PlotPixel8bpp(u32 x, u32 y, u8 color, u32 canvas) {
     bytes[2] = value >>= 16;
     bytes[3] = HIGH_BYTE(value);
     bytes[left & 3] = color;
-    *word = (bytes[0] | bytes[1] << 8) | (bytes[2] | bytes[3] << 8) << 16;
+    *word = HALVES(bytes[0] | bytes[1] << 8, bytes[2] | bytes[3] << 8);
 }

@@ -2,7 +2,7 @@
 #include "structs/SaveData.h"
 
 #define PLATE_COLUMN(place) ((place) & 3)
-#define PLATE_ROW(place)    ((place) >> 2)
+#define PLATE_ROW(place)    (place) / 4
 #define PLATE_TILE_DIGIT    2 /* the digits 0 to 9 */
 #define PLATE_TILE_NUMBER   12
 

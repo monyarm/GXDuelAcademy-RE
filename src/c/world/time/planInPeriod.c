@@ -15,7 +15,7 @@ u32 PlanInPeriod(u8 (*days)[2], u32 count, struct SaveDay *event, u32 period) {
     if (count == 0) return 0;
     found_count = 0;
     for (i = 0; i < count; i++)
-        if (((u16 *)days)[i] >> 8 == period) found[found_count++] = i;
+        if (HIGH_BYTE(((u16 *)days)[i]) == period) found[found_count++] = i;
     if (found_count != 0) {
         pick = &found[RANDOM(found_count)];
         event->day = days[*pick][0] + 64;

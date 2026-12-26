@@ -15,8 +15,8 @@ s32 ShowCardTurnLayout1(void) {
     s32 index = DuelState.screen_to.index;
     u32 to_face_up = DuelState.screen_to.face_up;
     u32 to_defense = DuelState.screen_to.defense_position;
-    u8 from = from_defense << 1 | from_face_up;
-    u8 to = to_defense << 1 | to_face_up;
+    u8 from = from_defense * 2 | from_face_up;
+    u8 to = to_defense * 2 | to_face_up;
     u8 flips = player ? 3 : 0;
 
     switch (DuelState.screen_substep) {

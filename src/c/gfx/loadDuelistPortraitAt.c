@@ -20,7 +20,7 @@ void LoadDuelistPortraitAt(s32 duelist, u8 variant, u16 tile, u8 palette) {
                 u32 old = pixels;
 
                 if (pixels & 0xFF00) pixels += (palette & 15) << 12;
-                if (old & 0xFF) pixels += (palette & 15) << 4;
+                if (old & 0xFF) pixels += (palette & 15) * 16;
                 dst[i] = pixels;
                 src++;
             }

@@ -9,7 +9,7 @@ void CopyScreenMap(void *cells, const void *map, u32 size, u32 bank, u32 first_t
 /* the logo's tiles follow the scenery's */
 #define LOGO_TILE   200
 #define LOGO_TILES  (REGION_JP ? 261 : 270)
-#define SCREEN_SIZE (30 | 20 << 8)
+#define SCREEN_SIZE MAP_SIZE(30, 20)
 
 void DrawEnglishTitleLogo(void) {
     LoadDataInWordChuncks(BG_TILE_ADDRESS(0, LOGO_TILE), bg_title_logo_en, LOGO_TILES * 32);

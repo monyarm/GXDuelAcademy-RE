@@ -15,7 +15,7 @@ void DrawRankingSprites(void) {
                 case 0:
                     return;
                 case 1:
-                    ObjAnimeSetAnim(&StudentRankingScreen.scroll_arrow, (StudentRankingScreen.timer >> 2) + 2,
+                    ObjAnimeSetAnim(&StudentRankingScreen.scroll_arrow, StudentRankingScreen.timer / 4 + 2,
                                     0);
                     break;
                 case 2:
@@ -30,7 +30,7 @@ void DrawRankingSprites(void) {
                     break;
                 case 3:
                 case 4:
-                    ObjAnimeSetAnim(&StudentRankingScreen.scroll_arrow, 3 - (StudentRankingScreen.timer >> 2),
+                    ObjAnimeSetAnim(&StudentRankingScreen.scroll_arrow, 3 - StudentRankingScreen.timer / 4,
                                     0);
                     break;
             }

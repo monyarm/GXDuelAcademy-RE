@@ -22,9 +22,9 @@ u16 ReceiveLinkPackets(u16 (*received)[8]) {
                 LinkState.sum += LinkState.packet_read[LinkState.halfword];
             if (LinkState.sum == 0xFFFF) {
                 CpuSet(LinkState.packet_read + 2, received[LinkState.player], 8);
-                LinkState.packets_checked |= 1 << LinkState.player;
+                LinkState.packets_checked |= MASK_BIT(LinkState.player);
             } else {
-                LinkState.packets_checked |= 1 << (LinkState.player + 4);
+                LinkState.packets_checked |= MASK_BIT(LinkState.player + 4);
             }
             zero = 0;
             CpuSet(&zero, LinkState.packet_read + 2, 0x5000004);

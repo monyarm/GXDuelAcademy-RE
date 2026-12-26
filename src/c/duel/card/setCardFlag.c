@@ -2,8 +2,8 @@
 #include "structs/Duelist.h"
 
 void SetCardFlag(u32 player, u32 zone, u16 flag) {
-    u32 word = flag >> 5;
-    u32 bit = 1 << (flag & 31);
+    u32 word = flag / 32;
+    u32 bit = MASK_BIT(flag % 32);
 
     Duelist[player].cards[zone].flags[word] |= bit;
 }

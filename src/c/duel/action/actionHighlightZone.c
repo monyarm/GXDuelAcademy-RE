@@ -6,10 +6,11 @@
 
 void ActionHighlightZone(void) {
     u8 location = ActionQueue.current.params[0];
-    u32 zones = 1 << (PLACE_ZONE(LOCATION_CARD(location).zone) + (LOCATION_CARD(location).zone_index & 127) +
-                      LOCATION_PLAYER(LOCATION_CARD(location).zone) * 11);
+    u32 zones =
+        MASK_BIT(PLACE_ZONE(LOCATION_CARD(location).zone) + (LOCATION_CARD(location).zone_index & 127) +
+                 LOCATION_PLAYER(LOCATION_CARD(location).zone) * 11);
 
-    if (ActionQueue.current.params[1]) zones |= 1 << (2 * 11);
+    if (ActionQueue.current.params[1]) zones |= MASK_BIT(2 * 11);
     if (ActionQueue.step == 0) {
         SetDuelScreenState(DUEL_SCREEN_HIGHLIGHT, zones);
         ActionQueue.step++;

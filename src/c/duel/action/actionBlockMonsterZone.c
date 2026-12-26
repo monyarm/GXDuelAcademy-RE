@@ -13,9 +13,9 @@ void ActionBlockMonsterZone(void) {
         if (ActionQueue.current.params[1]) {
             u32 blocked = Duelist[player].blocked_monster_zones;
 
-            blocked |= 1 << zone;
+            blocked |= MASK_BIT(zone);
             Duelist[player].blocked_monster_zones = blocked;
-        } else Duelist[player].blocked_monster_zones &= ~(1 << zone);
+        } else Duelist[player].blocked_monster_zones &= ~MASK_BIT(zone);
         if (DUEL_FIELD->select.field[player][zone] == LOCATION_NONE) {
             SetDuelScreenState(DUEL_SCREEN_BLOCK_ZONE,
                                SCREEN_PARAMS(ActionQueue.current.params[0], ActionQueue.current.params[1]));

@@ -3,7 +3,7 @@
 
 /* 8 pieces, `x` pixels in, or that much out again */
 void DrawFullScreenText(u16 x, u16 leaving) {
-    u16 column = x >> 5;
+    u16 column = x / 32;
     s32 i;
 
     if (leaving) {

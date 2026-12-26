@@ -32,7 +32,7 @@ s32 RunActivationSettings(void) {
                 PlaySfx(SOUND_CURSOR);
             }
             if (keys & KEY_A) {
-                u32 event = 1 << activation_setting_events[ACTIVATION_SETTING_SCREEN->row];
+                u32 event = MASK_BIT(activation_setting_events[ACTIVATION_SETTING_SCREEN->row]);
 
                 if (ACTIVATION_SETTING_SCREEN->allowed & event) ACTIVATION_SETTING_SCREEN->settings ^= event;
             }

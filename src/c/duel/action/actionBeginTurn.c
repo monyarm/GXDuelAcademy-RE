@@ -20,7 +20,7 @@ void ActionBeginTurn(void) {
     u32 turn;
     u32 location;
 
-    turn = ActionQueue.current.id >> 15;
+    turn = ACTION_PLAYER();
     Duelist[turn].cannot_change_position = 0;
     Duelist[turn].summon_limits = 0;
     Duelist[turn].blue_eyes_attacked = 0;

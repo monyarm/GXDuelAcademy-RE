@@ -29,7 +29,7 @@ void LoadDimmedExamMark(u16 on, u16 *dst, u16 shade, u16 wide) {
     if (shade != 0) {
         out = dst;
         for (y = 0; y < 5; y++) {
-            for (x = 0; x < 160; x++) *out++ += (u8)shade << 8 | (u8)shade;
+            for (x = 0; x < 160; x++) *out++ += HALFWORD(shade, shade);
             if (wide == 1) out += 0x160;
         }
     }

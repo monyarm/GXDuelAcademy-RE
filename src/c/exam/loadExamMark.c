@@ -21,7 +21,7 @@ void LoadExamMark(u16 right, u16 *tiles, u16 color, u16 is_obj) {
     if (color) {
         out = tiles;
         for (i = 0; i < 5; i++) {
-            for (j = 0; j < 160; j++) *out++ += (u8)color << 8 | (u8)color;
+            for (j = 0; j < 160; j++) *out++ += HALFWORD(color, color);
             if (is_obj == 1) out += 0x160;
         }
     }

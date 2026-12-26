@@ -21,7 +21,7 @@ void DrawPackListArrows(void);
 void DrawPackOpeningList(void) {
     s32 arrows = 0, cursor = 0;
 
-    PulsePaletteColor(1, 10, SysState.vblank_count >> 2);
+    PulsePaletteColor(1, 10, SysState.vblank_count / 4);
     F_080D4788();
     switch (PackOpening.unk_17A4_9) {
         case 1:

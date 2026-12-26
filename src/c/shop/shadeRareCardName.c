@@ -18,8 +18,8 @@ void ShadeRareCardName(void) {
                     u8 left, right;
 
                     if (TextState.pixels_4bpp) {
-                        left = *pixels & 15;
-                        right = *pixels >> 4;
+                        left = LEFT_PIXEL(*pixels);
+                        right = RIGHT_PIXEL(*pixels);
                     } else {
                         left = pixels[0];
                         right = pixels[1];
@@ -27,7 +27,7 @@ void ShadeRareCardName(void) {
                     if (left > 1) left += shade;
                     if (right > 1) right += shade;
                     if (TextState.pixels_4bpp) {
-                        *pixels = (left & 15) | (right & 15) << 4;
+                        *pixels = PIXEL_PAIR(left, right);
                     } else {
                         *pixels++ = left;
                         *pixels = right;

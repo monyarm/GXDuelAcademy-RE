@@ -1,5 +1,11 @@
 #include "global.h"
 
+struct ObjFlags
+{
+    u32 a:18;
+    u32 x:1;
+    u32 frames:2;
+};
 s32 F_080B7050(s32 *a0) {
     s32 v0;
     if (*a0 << 13 < 0) {

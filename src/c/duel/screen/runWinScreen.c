@@ -45,7 +45,7 @@ extern const u8 ui_duel_text_win_pal_0[];
 #define NEXT_LETTER_COMES() (DuelState.screen_substep / 3 >= 5)
 
 static inline u32 EvenScale(u32 scale) {
-    return (u16)scale | scale << 16;
+    return HALVES((u16)scale, scale);
 }
 
 /* the letters of "WIN" come one after the other, stay and fade while they part; 1 at the end */

@@ -15,7 +15,7 @@ void CopyTile4bppAs8bpp(u16 *out, const u16 *tile, u16 bank, u16 flips) {
         for (j = 0; j < 4; j++) {
             u8 color = four >> (j * 4) & 15;
 
-            if (color) color |= bank << 4;
+            if (color) color |= bank * 16;
             *pixel++ = color;
         }
     }

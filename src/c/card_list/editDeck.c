@@ -23,7 +23,7 @@ void FastClearMemory(void *dst, s32 size);
 void EditDeck(u16 deck) {
     struct CardListHalf *list = &ACTIVE_LIST;
     struct CardListEntry *entry;
-    u32 mask = 0xFFF;
+    u32 mask = LIST_PLACE(~0);
 
     CardListData.deck = deck;
     if (CardListData.tutorial) {
@@ -56,7 +56,7 @@ void EditDeck(u16 deck) {
         SetCardMotion(CARD_MOTION_ENTER);
     } else {
         CardListScreen.mode = LIST_MODE_EMPTY;
-        list->chosen = 0xFFF;
+        list->chosen = NO_LIST_ENTRY;
         ACTIVE_SCROLL.cursor = 2;
     }
     DrawCardListCursor();

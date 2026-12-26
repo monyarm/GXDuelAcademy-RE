@@ -26,7 +26,7 @@ s32 SelectTargetGroundCollapse(struct CardEffectArgs *args) {
                     PlaySfx(SOUND_CONFIRM);
                     side = LOCATION(player, 0);
                     AddEffectTarget(args, side | LOCATION_SLOT(slot));
-                    QueueActionParam(PLAYER_ACTION(args->player, 7), (u8)side | (slot << 8));
+                    QueueActionParam(PLAYER_ACTION(args->player, 7), HALFWORD((u8)side, slot));
                     EffectContext.select_target_step++;
                 } else {
                     PlaySfx(SOUND_ERROR);
@@ -50,7 +50,7 @@ s32 SelectTargetGroundCollapse(struct CardEffectArgs *args) {
                     if (args->targets[0] != location) {
                         PlaySfx(SOUND_CONFIRM);
                         AddEffectTarget(args, location);
-                        QueueActionParam(PLAYER_ACTION(args->player, 7), (u8)side | (slot << 8));
+                        QueueActionParam(PLAYER_ACTION(args->player, 7), HALFWORD((u8)side, slot));
                         return 1;
                     }
                 }

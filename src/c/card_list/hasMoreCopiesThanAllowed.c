@@ -8,8 +8,8 @@ s32 HasMoreCopiesThanAllowed(void) {
     s32 i;
 
     for (i = 0; i < list->count; i++) {
-        u32 entry = *(u32 *)&list->entries[i];
-        u16 limit = GetCardLimit(entry << 21 >> 21);
+        struct CardListEntry entry = list->entries[i];
+        u16 limit = GetCardLimit(entry.card);
 
         if (limit != 0) {
             switch (limit) {

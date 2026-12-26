@@ -41,7 +41,7 @@ s32 BanishToSummon(s32 player, s32 location) {
         case 1:
             row = FindBanishRow(card);
             DUEL_FIELD->select.summon_cost_cards =
-                banish_costs[row].attributes[1] << 8 | banish_costs[row].attributes[0];
+                HALFWORD(banish_costs[row].attributes[0], banish_costs[row].attributes[1]);
             switch (banish_costs[row].count) {
                 case 1:
                     ReplaceStringInTemplate2(part, str_select_6_d_7_5_s_7_monsters_to_remove_fr,

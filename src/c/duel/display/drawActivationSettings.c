@@ -9,10 +9,10 @@ void DrawTimeLeft(u32 time);
 void AddOamEntry8bpp(u32 position, u32 shape, u16 tile);
 
 /* the list is endless */
-#define DRAW_CHECK_MARK(row, y)                                                      \
-    if (row < 0) row += GetActivationSettingCount();                                 \
-    else if (row >= GetActivationSettingCount()) row -= GetActivationSettingCount(); \
-    if (1 << activation_setting_events[row] & ACTIVATION_SETTING_SCREEN->settings)   \
+#define DRAW_CHECK_MARK(row, y)                                                         \
+    if (row < 0) row += GetActivationSettingCount();                                    \
+    else if (row >= GetActivationSettingCount()) row -= GetActivationSettingCount();    \
+    if (MASK_BIT(activation_setting_events[row]) & ACTIVATION_SETTING_SCREEN->settings) \
     AddOamEntry(SCREEN_POSITION(0, y), OBJ_16x16, OBJ_TILE(SETTING_TILE_CHECK_MARK, 3, 10))
 
 /* the sprites of the dialog: the title, the card, the time left, and a mark at the rows that are on (one more

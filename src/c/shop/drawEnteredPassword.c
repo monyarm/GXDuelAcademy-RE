@@ -7,5 +7,5 @@ void DrawEnteredPassword(u16 palette) {
 
     for (i = 0; i < 8; i++)
         AddOamEntry(0x470000 | (128 + i * 12), OBJ_16x16,
-                    (u16)(PASSWORD_SCREEN->digits[i] * 2 + 128 | (palette << 12 | 0x400)));
+                    (u16)(PASSWORD_SCREEN->digits[i] * 2 + 128 | MAP_TILE(0x400, palette)));
 }

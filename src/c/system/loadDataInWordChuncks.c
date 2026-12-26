@@ -4,7 +4,7 @@
 void LoadDataInWordChuncks(u16 *dst, u16 *src, u32 len) {
     u16 *d = dst;
 
-    len = (len + 1) >> 1;
+    len = (len + 1) / 2;
     while (len != 0) {
         *d++ = *src++;
         len--;

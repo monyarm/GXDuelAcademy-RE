@@ -33,8 +33,8 @@ void LoadBattleCard(s32 side, u8 location) {
     u32 tile = side * 200 + 0x252;
     u32 right = side & 1;
 
-    ShowCardOrTokenPicture(map, cell, location, tile, (right * 4 + 3) << 4);
-    LoadPicture4bppAs8bpp(side * 14 + 1 + (side * 64 + 1) * 32, (right + 1) << 4, FRAME_TILE,
+    ShowCardOrTokenPicture(map, cell, location, tile, (right * 4 + 3) * 16);
+    LoadPicture4bppAs8bpp(side * 14 + 1 + (side * 64 + 1) * 32, (right + 1) * 16, FRAME_TILE,
                           scene_card_info_monster_card_frame);
     if (IS_TOKEN_SLOT(LOCATION_SLOT(location)))
         LOAD_PALETTES(BG_PALETTE(right + 1), card_frame_palettes_token, 1);
@@ -50,7 +50,7 @@ void LoadBattleCard(s32 side, u8 location) {
 
     switch (LOCATION_CARD(location).race) {
         case TYPE_DRAGON ... TYPE_SPELL:
-            DrawIconOn8bpp(SCREEN_POSITION(86, 6), FRAME_CANVAS, ((side & 1) + 11) << 4,
+            DrawIconOn8bpp(SCREEN_POSITION(86, 6), FRAME_CANVAS, ((side & 1) + 11) * 16,
                            icon_attribute_small_light + (LOCATION_CARD(location).attribute - 1) * 128,
                            icon_attribute_small_light_pal + (LOCATION_CARD(location).attribute - 1) * 32);
             /* a star for each level, closer to each other when there are more than 9 */

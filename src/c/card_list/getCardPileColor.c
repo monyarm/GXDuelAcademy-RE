@@ -6,7 +6,7 @@
 /* red for the opponent's */
 s32 GetCardPileColor(u16 location) {
     if (CardListParams.purpose == LIST_SHOWN && CardListParams.pile != 0) {
-        if (CardListParams.pile >> 4) return CARD_LIST_TEXT_RED;
+        if (CardListParams.pile / 16) return CARD_LIST_TEXT_RED;
         return CARD_LIST_TEXT_BLUE;
     }
     if (BIT(location, 7)) return CARD_LIST_TEXT_RED;

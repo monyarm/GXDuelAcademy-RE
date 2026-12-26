@@ -42,7 +42,7 @@ void SwapEffectPlayers(struct CardEffectArgs *args) {
 
             first = LOCATION_WITH_PLAYER(first, LOCATION_PLAYER(first) ^ 1);
             second = LOCATION_WITH_PLAYER(second, LOCATION_PLAYER(second) ^ 1);
-            args->event_value_2 = second << 8 | first;
+            args->event_value_2 = HALFWORD(first, second);
             break;
         }
     }

@@ -18,7 +18,7 @@ u32 ScrollDuelistBio(void) {
     PdaScreen.substep++;
     if (SysState.keys_held & KEY_A) PdaScreen.substep++;
     row = PdaScreen.substep / 48u;
-    if (row >= PdaDuelistsScreen.text_height >> 1 || SysState.keys_pressed & KEY_R) {
+    if (row >= PdaDuelistsScreen.text_height / 2 || SysState.keys_pressed & KEY_R) {
         PdaScreen.substep = 0;
         REG_DISPCNT &= ~DISPCNT_WIN0 & 0xFFFF;
         SetLayerAnim(0, 4, 1);
@@ -27,16 +27,16 @@ u32 ScrollDuelistBio(void) {
         UpdateLayers();
         return 1;
     }
-    if (row - (PdaDuelistsScreen.unk_8 >> 1) > 6) {
+    if (row - PdaDuelistsScreen.unk_8 / 2 > 6) {
         ScrollMailTextDown();
         ScrollMailTextDown();
     }
-    DrawBioProgress(PdaScreen.substep / 6u, (PdaDuelistsScreen.text_height >> 1) * 8);
+    DrawBioProgress(PdaScreen.substep / 6u, PdaDuelistsScreen.text_height / 2 * 8);
     if (row > 6) row = 6;
     SetPdaRowWindow(PdaScreen.substep / 6u & 7, row);
     DrawRecordRowPattern(row);
     UpdateLayers();
     frame = SysState.vblank_count & 255;
-    if (!(LOW_BYTE(SysState.vblank_count) & 7)) DrawBioPattern(frame >> 3);
+    if (!(LOW_BYTE(SysState.vblank_count) & 7)) DrawBioPattern(frame / 8);
     return 0;
 }

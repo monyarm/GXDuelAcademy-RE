@@ -35,7 +35,7 @@ u16 RunCoinToss(u16 count, u16 results) {
 
     switch (DuelState.screen_step) {
         case 0: {
-            u32 player = ActionQueue.current.id >> 15;
+            u32 player = ACTION_PLAYER();
             struct ObjAnime *heads, *tails;
 
             ClearScreenFade();
@@ -66,7 +66,7 @@ u16 RunCoinToss(u16 count, u16 results) {
             CopyTextToObj(OBJ_TILE_ADDRESS(NAME_TILE), 0);
             DuelFieldState.frames = 0;
             DuelFieldState.scratch = 0;
-            DuelFieldState.scratch_2 = 4 << 8 | 7; /* the frames that show the side, of tails and heads */
+            DuelFieldState.scratch_2 = HALFWORD(7, 4); /* the frames that show the side, of tails and heads */
             DuelState.screen_step++;
             break;
         }

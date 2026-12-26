@@ -12,7 +12,7 @@ void OpenFullScreenText(const void *text) {
     TextState.large = 1;
     SELECT_FONT_GLYPHS();
     if (text) {
-        DrawOutlinedWrappedText(2, 2, 32, 16 << 8 | 12, text);
+        DrawOutlinedWrappedText(2, 2, 32, TEXT_CELL(12, 16), text);
         CopyTextToBg(OBJ_TILE_ADDRESS(0x3C0), 0);
     } else {
         FastClearMemory(OBJ_TILE_ADDRESS(0x3C0), 0x800);

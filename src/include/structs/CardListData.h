@@ -59,7 +59,7 @@ struct CardListHalf
     u8 unk_70BC_4:4;
     u8 unk_70BD[1];
     u16 count;
-    u32 chosen:12;                                      /* place in `entries`, 0xFFF for none */
+    u32 chosen:12;                                      /* place in `entries`, or NO_LIST_ENTRY */
     enum CardListGroup group:8 __attribute__((packed)); /* the one shown */
     u32 unk_70C0_20:12;
 };
@@ -100,6 +100,9 @@ struct CardListData
 };
 
 extern struct CardListData CardListData;
+
+#define NO_LIST_ENTRY     0xFFF             /* CardListHalf.chosen of an empty list */
+#define LIST_PLACE(place) ((place) & 0xFFF) /* as much of a place in `entries` as `chosen` holds */
 
 /* the other one of the two lists: the trunk of a deck, the deck of the trunk */
 #define OTHER_LIST_OF(list) (((list) + 1) & 1)

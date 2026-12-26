@@ -4,7 +4,7 @@
 
 void F_080BEBF0(u16 y) {
     u32 row = y & 7;
-    u32 line = y >> 3;
+    u32 line = y / 8;
     s32 i;
     if (TextState.pixels_4bpp) {
         for (i = 0; i <= 47; i++) {

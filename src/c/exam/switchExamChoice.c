@@ -19,7 +19,7 @@ void SwitchExamChoice(void) {
         case 0:
             (*left)--;
             blur = Div((*frames - *left) * 15, *frames);
-            blur = (blur << 4) & 0xF0;
+            blur = blur * 16 & 0xF0;
             REG_MOSAIC = blur;
             if (*left == 0) screen->sub_step++;
             break;

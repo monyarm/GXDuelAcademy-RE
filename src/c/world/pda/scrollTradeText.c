@@ -6,7 +6,7 @@ void ScrollTradeText(void) {
     u8 x = CardTrade.scroll + 48;
 
     if ((x & 7) == 0) {
-        u8 column = (x >> 3) + 25;
+        u8 column = x / 8 + 25;
         u8 tile;
         u16 cell;
         u16 *map;

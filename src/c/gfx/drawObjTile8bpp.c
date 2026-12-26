@@ -11,13 +11,13 @@ void DrawObjTile8bpp(u32 position, u16 to, const u8 *pixels, u8 palette) {
         for (column = 0; column < 4; column++) {
             u8 color;
 
-            if (*pixels & 15) {
-                color = (palette << 4) | (*pixels & 15);
+            if (LEFT_PIXEL(*pixels)) {
+                color = PALETTE_COLOR(palette, LEFT_PIXEL(*pixels));
                 SetObjPixel8bpp(x + column * 2, y + row, color, to);
             }
             color = *pixels & 0xF0;
             if (color) {
-                color = palette << 4 | color >> 4;
+                color = PALETTE_COLOR(palette, RIGHT_PIXEL(color));
                 SetObjPixel8bpp(x + column * 2 + 1, y + row, color, to);
             }
             pixels++;

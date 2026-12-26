@@ -20,7 +20,7 @@ void LoadTitleScreen(void) {
     LOAD_TILES(BG_TILE_ADDRESS(0, 1), bg_title_scenery);
     LoadDataInWordChuncks(BG_PALETTE(0),
                           bg_title_scenery_palettes[TITLE_SCREEN->palette][TITLE_SCREEN->palette_step], 192);
-    CopyScreenMap(BG_MAP(30), bg_title_scenery_map_0, 32 | 64 << 8, 0, 0);
+    CopyScreenMap(BG_MAP(30), bg_title_scenery_map_0, MAP_SIZE(32, 64), 0, 0);
     if (IS_JAPANESE_ROM()) DrawJapaneseTitleLogo();
     else DrawEnglishTitleLogo();
     LOAD_SHEET(OBJ_TILE_ADDRESS(0), ui_title_backdrop);

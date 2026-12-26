@@ -37,7 +37,7 @@ void DrawPickerOption(u32 option) {
     width = x << 24;
     x = (u16)MEASURE_TEXT(0, 0, x << 8 | TEXT_BLUE, text);
     if (picker->icons != NULL) x = 0;
-    else x = picker->width * 4 - (x >> 1);
+    else x = picker->width * 4 - x / 2;
     DrawText(x + 1, y + 1, (width >> 24) << 8 | TEXT_RED, text);
     DrawText(x, y, (width >> 24) << 8 | TEXT_BLUE, text);
     if (picker->flags & OPTION_PICKER_ON_BG) {

@@ -96,7 +96,6 @@
 .equ RoomMessage, 0x03003280   @ StartMessage / RunMessage: step, timer, text, font size
 
 @ ---- unidentified RAM (tools/name_literals.py --placeholders; replace with real names after review) ----
-.equ UnkRam_0200384E, 0x0200384E
 .equ UnkRam_02004AE8, 0x02004AE8
 .equ ScriptedDuel, 0x0200A220   @ a duel that plays by itself (a tutorial)
 .equ CardDetailScreen, 0x0200A240
@@ -124,7 +123,6 @@
 .equ LinkMatch, 0x02020C88
 .equ DuelLinkQueue, 0x02020C90   @ struct LinkQueue
 .equ ActionQueue, 0x020214E0
-.equ UnkRam_020278A6, 0x020278A6
 .equ PointingHandLayout1, 0x02028230
 .equ PointingHandLayout0, 0x02028234
 .equ FieldView, 0x02028240

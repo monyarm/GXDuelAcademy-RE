@@ -20,7 +20,7 @@ void LoadPicture4bppAs8bpp(u16 place, u16 color, u16 tile, const u8 *picture) {
         u16 pixels = *tiles;
         u16 left = (LOW_BYTE(pixels) & 15) | (LOW_BYTE(pixels) & 0xF0) << 4;
         u8 high = HIGH_BYTE(pixels);
-        u16 right = (high & 15) | high >> 4 << 8;
+        u16 right = HALFWORD(LEFT_PIXEL(high), RIGHT_PIXEL(high));
 
         MOVE_COLORS(left);
         *out++ = left;

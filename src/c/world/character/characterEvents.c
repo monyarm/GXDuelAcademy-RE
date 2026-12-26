@@ -63,7 +63,7 @@ u32 GetJadenEvent(u32 room) {
         !GetFlag(FLAG_SAW_HEROES_SCOLDED)) {
         u32 duels = GetDuelStatByType(CHARACTER_JADEN, DUEL_STAT_WINS);
 
-        if (duels > (u32)GetDuelStatByType(CHARACTER_JADEN, DUEL_STAT_DUELS) >> 1)
+        if (duels > (u32)GetDuelStatByType(CHARACTER_JADEN, DUEL_STAT_DUELS) / 2)
             event = EVENT_HEROES_SCOLDED;
     }
     if (event == 0) {

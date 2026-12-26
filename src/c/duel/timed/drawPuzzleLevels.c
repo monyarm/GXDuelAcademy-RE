@@ -23,7 +23,7 @@ void DrawPuzzleLevels(u16 state) {
             ObjAnimeDraw(&TimedDuelScreen.scroll_arrows[1], SCREEN_POSITION(112, 144), 0, 2);
             ObjAnimeUpdate(&TimedDuelScreen.scroll_arrows[1]);
         }
-        PulsePaletteColor(5, 15, SysState.vblank_count >> 2);
+        PulsePaletteColor(5, 15, SysState.vblank_count / 4);
         DrawPuzzleLevelCursor(TimedDuelScreen.chosen_entry);
     }
     DrawPuzzleLevelBars(time, TimedDuelScreen.chosen_entry);

@@ -4,7 +4,7 @@
 
 /* its four frames, forwards and back again */
 void DrawSettingsCursor(void) {
-    s32 frame = (u16)((SysState.vblank_count >> 3) % 7u);
+    s32 frame = (u16)(SysState.vblank_count / 8 % 7u);
     s32 y = SETTINGS_GAP + SETTINGS_TOP;
     s32 i;
 

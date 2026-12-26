@@ -11,7 +11,7 @@ u32 OpenRelatedCards(u16 side, u16 to, u16 card) {
     struct RelatedCards *related = GetRelatedCards(card);
 
     if (related != NULL) {
-        CardListScreen.related_card = (side & 1) << 13 | (to & 1) << 12 | (card & 0xFFF);
+        CardListScreen.related_card = RELATED_CARD(side & 1, to & 1, card & 0xFFF);
         CardListScreen.related = related;
         CardListScreen.related_index = 0;
         switch (related->kind) {

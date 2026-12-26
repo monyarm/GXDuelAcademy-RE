@@ -8,6 +8,6 @@ void PlaceTextBoxOnBg(s32 x, s32 y) {
         (&REG_BG0VOFS)[box->bg * 2] = box->height * 4 - (y + (s8)box->offset);
         (&REG_BG0CNT)[box->bg] = (&REG_BG0CNT)[box->bg] & 0xFFFC;
         (&REG_BG0CNT)[box->bg] = (&REG_BG0CNT)[box->bg] | box->priority;
-        REG_DISPCNT |= 1 << (box->bg + 8);
+        REG_DISPCNT |= MASK_BIT(box->bg + 8);
     }
 }

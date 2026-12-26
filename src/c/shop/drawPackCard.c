@@ -10,8 +10,8 @@ void DrawPackCard(u16 x, u16 y, u16 card, u16 scale) {
     struct OamEntry *entry;
 
     entry = (struct OamEntry *)(OAM_BUFFER->count * 8 + (u32)OAM_BUFFER);
-    AddScaledOamEntry(POSITION(x + 4, y + 12), OBJ_32x32, shadow | 0x800, 256 << 16 | scale);
+    AddScaledOamEntry(POSITION(x + 4, y + 12), OBJ_32x32, shadow | 0x800, HALVES(scale, 256));
     entry->attribute_0 |= 0x2000;
     tile = card * 3 + 1;
-    AddScaledOamEntry(POSITION(left, y), OBJ_64x64, tile << 12 | 0x802, 256 << 16 | scale);
+    AddScaledOamEntry(POSITION(left, y), OBJ_64x64, tile << 12 | 0x802, HALVES(scale, 256));
 }

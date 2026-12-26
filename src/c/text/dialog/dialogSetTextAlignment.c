@@ -6,6 +6,6 @@
 void DialogSetTextAlignment(u32 alignment) {
     if (SysState.dialogue != NULL && !(SysState.dialogue->unk_0 & 1)) {
         if (alignment > 2) alignment = 2;
-        SysState.dialogue->unk_0 = (SysState.dialogue->unk_0 & ~6) | alignment << 1;
+        SysState.dialogue->unk_0 = (SysState.dialogue->unk_0 & ~6) | alignment * 2;
     }
 }

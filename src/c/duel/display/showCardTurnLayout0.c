@@ -17,8 +17,8 @@ s32 ShowCardTurnLayout0(void) {
     u32 to_defense = DuelState.screen_to.defense_position;
     u8 sprite = 0;
     u8 rows = 0;
-    u8 from = from_defense << 1 | from_face_up;
-    u8 to = to_defense << 1 | to_face_up;
+    u8 from = from_defense * 2 | from_face_up;
+    u8 to = to_defense * 2 | to_face_up;
 
     switch (DuelState.screen_substep) {
         case 0: {

@@ -8,7 +8,7 @@ s32 FindGlyph(u16 code) {
     s32 low = 0;
     s32 high = font_glyph_count - 1;
 
-    if (code > 0xEFFF) return (code & 127) | ((code & 0xF00) >> 1);
+    if (code > 0xEFFF) return (code & 127) | (code & 0xF00) / 2;
     for (;;) {
         s32 middle = (low + high) / 2;
         u16 found = font_codes[middle];

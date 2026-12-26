@@ -4,7 +4,7 @@ extern const s16 sine_table[];
 
 /* the screen position of the n-th of 20 things on a circle */
 u32 GetCirclePosition(s32 radius, u8 angle, s32 n) {
-    s32 turn = -(n << 7);
+    s32 turn = -(n * 128);
     u8 step;
     s32 x, y;
 

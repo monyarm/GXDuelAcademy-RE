@@ -8,6 +8,6 @@ s32 GetActivationSettingFlags(void) {
     s32 settings = -1;
     s32 i;
 
-    for (i = 0; i < GetActivationSettingCount(); i++) settings &= ~(1 << activation_setting_events[i]);
+    for (i = 0; i < GetActivationSettingCount(); i++) settings &= ~MASK_BIT(activation_setting_events[i]);
     return settings;
 }

@@ -21,7 +21,7 @@ s32 EffectCut5011(struct CardEffectArgs *args, s32 a1, s32 a2, s32 a3) {
                     } else {
                         action = ACTION_REFRESH_SELECTED_CARD;
                     }
-                    QueueActionParams(action, (u16)OPPONENT(args->player), (u32)(v2 << 24) >> 16);
+                    QueueActionParams(action, (u16)OPPONENT(args->player), (u8)v2 << 8);
                     if (!args->player) {
                         v4 = ACTION_PLAYER_1 | ACTION_UNK_58;
                     } else {

@@ -6,7 +6,7 @@ void ScrollRunningText(void) {
     u8 line = ACTIVATION_SETTING_SCREEN->name_scroll + 48;
 
     if ((line & 7) == 0) {
-        u8 x = (line >> 3) + 25;
+        u8 x = line / 8 + 25;
         u8 column;
         u16 *dst;
         u32 tile;

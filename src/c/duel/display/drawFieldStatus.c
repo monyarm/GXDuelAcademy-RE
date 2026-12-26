@@ -26,7 +26,7 @@ void DrawFieldStatus(void) {
         if (turn > 999) turn = 999;
         DrawFieldNumber(SCREEN_POSITION(13, 36), turn, 3, 3, 0, 1);
         if (DuelProgress.phase_step > DUEL_STEP_OPENING && DUEL_FIELD->select.phase <= (u32)PHASE_END) {
-            AddOamEntry((DUEL_FIELD->select.phase << 19) + (48 << 16), OBJ_16x8,
+            AddOamEntry(SCREEN_POSITION(0, DUEL_FIELD->select.phase * 8 + 48), OBJ_16x8,
                         (DUEL_FIELD->select.phase * 32 + DUEL_TILE_PHASE_LIT) |
                             (DUEL_FIELD->select.turn_player ? OBJ_TILE(0, 1, 6) : OBJ_TILE(0, 1, 4)));
         }

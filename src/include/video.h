@@ -7,7 +7,25 @@
 #define BG_PALETTE(n)  ((u8 *)(&PLTT) + (n) * 32)
 #define OBJ_PALETTE(n) ((u8 *)(&OBJ_PLTT) + (n) * 32)
 #define BG_COLOR(n)    ((u16 *)(&PLTT) + (n))
-#define OBJ_COLOR(n)   ((u16 *)(&OBJ_PLTT) + (n))
+
+/* the parts of a color, 0..31 each (RGB puts them together) */
+#define COLOR_RED(color)   ((color) & 31)
+#define COLOR_GREEN(color) ((color) >> 5 & 31)
+#define COLOR_BLUE(color)  ((color) >> 10 & 31)
+#define COLOR_MAX          31
+/* RGB with the parts put together the other way round, which some of the code needs */
+#define BGR(b, g, r) ((b) << 10 | (g) << 5 | (r))
+
+/* the two pixels in a byte of a 16-color tile, and a color of one of the 16 palettes as an 8bpp pixel has it */
+#define LEFT_PIXEL(byte)              ((byte) & 15)
+#define RIGHT_PIXEL(byte)             ((byte) >> 4)
+#define PIXEL_PAIR(left, right)       (((left) & 15) | ((right) & 15) << 4)
+#define PALETTE_COLOR(palette, color) ((palette) << 4 | (color))
+
+/* where a background's control register puts its tiles and its map */
+#define BGCNT_TILES(control) ((((control) & BGCNT_CHARBASE(3)) << 12) + (u32) & VRAM)
+#define BGCNT_MAP(control)   ((((control) & BGCNT_SCREENBASE(31)) << 3) + (u32) & VRAM)
+#define OBJ_COLOR(n)         ((u16 *)(&OBJ_PLTT) + (n))
 
 /* a tile of 16 colors: of BGs in one of the four blocks BGCNT_CHARBASE chooses from, of sprites */
 #define BG_TILE_ADDRESS(block, tile) ((u8 *)(&VRAM) + (block) * 0x4000 + (tile) * 32)
@@ -19,6 +37,8 @@
 
 /* what a cell holds */
 #define MAP_TILE(tile, palette) ((tile) | (palette) << 12)
+/* the size of a screen map, in tiles */
+#define MAP_SIZE(width, height) ((width) | (height) << 8)
 
 /* REG_WINnH, REG_WINnV; the second one for sides that are computed */
 #define WINDOW_RANGE(from, to)       ((from) << 8 | (to))

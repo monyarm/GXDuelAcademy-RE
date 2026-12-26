@@ -15,5 +15,5 @@ void F_080D981C(void) {
         u16 width = GetTextWidth(GetPackName(i));
         if (widest < width) widest = width;
     }
-    ShopState.pack_names_width = ((s32)(widest + 7) >> 3) + 2;
+    ShopState.pack_names_width = ((s32)(widest + 7) / 8) + 2;
 }

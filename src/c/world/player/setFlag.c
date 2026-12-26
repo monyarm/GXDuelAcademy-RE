@@ -4,8 +4,8 @@
 void UpdateHeadChecksum(void);
 
 void SetFlag(u32 a0) {
-    u32 idx = a0 >> 4;
+    u32 idx = a0 / 16;
     u32 bit = a0 & 15;
-    SaveData.flags[idx] |= 1 << bit;
+    SaveData.flags[idx] |= MASK_BIT(bit);
     UpdateHeadChecksum();
 }

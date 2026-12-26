@@ -22,7 +22,7 @@ void GainLifePoints(s32 player, u32 amount) {
 
     from = 255;
     card = CARD_FIRE_PRINCESS;
-    players = (u16)(1 << player);
+    players = (u16)MASK_BIT(player);
     CountCardInZones(card, 255, (u16)players, 1, 14, 0);
     if (amount == 0) return;
     QueueActionParams(PLAYER_ACTION(player, ACTION_GAIN_LP), WORD_PARAMS(amount));

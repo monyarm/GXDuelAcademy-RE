@@ -21,7 +21,7 @@ void SortShownList(u16 order, u16 descending) {
     SortCardListByKey(CardListData.active_list, list->group, order, descending);
     CardListScreen.scroll[CardListData.active_list].top = 0;
     CardListScreen.scroll[CardListData.active_list].cursor = 0;
-    list->chosen = list->groups[list->group][0] & 0xFFF;
+    list->chosen = LIST_PLACE(list->groups[list->group][0]);
     list->group_orders[list->group] = order;
     DrawSortIcon();
     entry = &CardListData.lists[CardListData.active_list]

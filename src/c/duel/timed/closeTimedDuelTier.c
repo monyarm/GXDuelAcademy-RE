@@ -29,7 +29,7 @@ void CloseTimedDuelTier(void) {
         case 1: {
             u16 distance = y - 12;
 
-            if (++TIMED_DUEL_SELECT->slide > distance >> 3) {
+            if (++TIMED_DUEL_SELECT->slide > distance / 8) {
                 SetTimedDuelRowOffset(272);
                 DrawTimedDuelTierMaps();
                 TIMED_DUEL_SELECT->slide = 0;

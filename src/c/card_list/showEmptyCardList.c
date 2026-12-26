@@ -12,7 +12,7 @@ void ShowEmptyCardList(void) {
     CardListScreen.mode = LIST_MODE_EMPTY;
     CardListScreen.scroll[CardListData.active_list].top = 0;
     CardListScreen.scroll[CardListData.active_list].cursor = 2;
-    list->chosen = 0xFFF;
+    list->chosen = NO_LIST_ENTRY;
     DrawChosenCardInfo(NULL);
     DrawCardListCursor();
     SetCardMotion(CARD_MOTION_LEAVE);

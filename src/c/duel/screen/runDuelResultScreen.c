@@ -12,7 +12,7 @@ extern const u8 *const *const result_banner_images[];
 #define STEP_FRAMES 32
 #define TOP         32
 
-#define HALF_POSITION(i, y) (((i) * 64 + 56) | (y) << 16)
+#define HALF_POSITION(i, y) POSITION((i) * 64 + 56, y)
 #define HALF_TILE(i)        OBJ_TILE((i) * 8 + DUEL_TILE_BANNER, 0, color + BANNER_PALETTE)
 
 /* "SUCCEEDED" or "FAILED" of a duel with a task, in two halves; 1 at the end */

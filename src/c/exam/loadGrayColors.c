@@ -8,5 +8,5 @@ void LoadGrayColors(u32 color, u16 is_obj) {
 
     if (is_obj == 1) out = OBJ_COLOR(color);
     else out = BG_COLOR(color);
-    for (i = 0; i < 32; i++) *out++ = (i & 31) << 10 | (i & 31) << 5 | (i & 31);
+    for (i = 0; i < 32; i++) *out++ = BGR(i & 31, i & 31, i & 31);
 }

@@ -16,14 +16,14 @@ void PulsePalette(u16 *dst, const u16 *src, u8 count, u32 pulse) {
     if (frame <= 31) level = low + frame * range / 32;
     else level = low + range - (frame - 32) * range / 32;
     for (i = 0; i < count; i++) {
-        u16 red = (*src & 31) * level / 256;
-        u16 green = (*src >> 5 & 31) * level / 256;
-        u16 blue = (*src >> 10 & 31) * level / 256;
+        u16 red = COLOR_RED(*src) * level / 256;
+        u16 green = COLOR_GREEN(*src) * level / 256;
+        u16 blue = COLOR_BLUE(*src) * level / 256;
 
-        if (red > 31) red = 31;
-        if (green > 31) green = 31;
-        if (blue > 31) blue = 31;
-        *dst = (blue & 31) << 10 | (green & 31) << 5 | (red & 31);
+        if (red > COLOR_MAX) red = COLOR_MAX;
+        if (green > COLOR_MAX) green = COLOR_MAX;
+        if (blue > COLOR_MAX) blue = COLOR_MAX;
+        *dst = BGR(blue & 31, green & 31, red & 31);
         dst++;
         src++;
     }

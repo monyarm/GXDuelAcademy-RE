@@ -6,7 +6,7 @@ extern const u16 pack_palettes[][48];
 
 /* draws a pack's picture into the sprite tiles, 2 to a row */
 void RenderCardPackLayoutType2(u16 pack, u16 place) {
-    u16 *dst = (u16 *)&OBJ_VRAM[0x2000 + ((place & 1) * 16 + (u16)((place >> 1) * 12) * 32) * 32];
+    u16 *dst = (u16 *)&OBJ_VRAM[0x2000 + ((place & 1) * 16 + (u16)(place / 2 * 12) * 32) * 32];
     const u16 *src = pack_bitmap_table[pack];
     s32 i, j;
 

@@ -16,6 +16,6 @@ void CopyMapToTallMap(u16 row, u16 size, u16 *map, const u16 *cells, u8 palette)
                 part += 0x800;
                 y -= 32;
             }
-            part[(u16)(y << 5 | j)] = *cells++ | palette << 12;
+            part[(u16)(y * 32 | j)] = *cells++ | palette << 12;
         }
 }

@@ -48,7 +48,7 @@ void ClosePuzzleLevel(void) {
         case 2: {
             u16 distance = y - 20;
 
-            if (++TimedDuelScreen.slide > distance >> 3) {
+            if (++TimedDuelScreen.slide > distance / 8) {
                 StartLineScroll(272);
                 DrawPuzzleLevelMaps();
                 TimedDuelScreen.slide = 0;

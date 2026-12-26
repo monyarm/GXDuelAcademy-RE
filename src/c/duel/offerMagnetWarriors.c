@@ -46,7 +46,7 @@ s32 OfferMagnetWarriors(void) {
                             return 0;
                         case 1:
                             DUEL_FIELD->select.summon_cost_cards =
-                                (u8)DUEL_FIELD->select.summon_cost_cards | location << 8;
+                                HALFWORD((u8)DUEL_FIELD->select.summon_cost_cards, location);
                             DUEL_FIELD->select.summon_cost_step = 1;
                             DUEL_FIELD->select.summon_cost_paid++;
                             break;

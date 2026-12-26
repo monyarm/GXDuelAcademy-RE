@@ -12,5 +12,5 @@ void ShowChoiceInColor(u32 n) {
 
     n = screen->choice_count - 1 > n ? n : screen->choice_count - 1;
     LoadCardPictureColors(screen->choice_cards[n], 32, 1);
-    SetSpritesTile(screen->choice_sprites[n], value, exam_choice_tiles.color[n] >> 1);
+    SetSpritesTile(screen->choice_sprites[n], value, exam_choice_tiles.color[n] / 2);
 }

@@ -20,7 +20,7 @@ void InitDuelCard(s32 player, s32 slot) {
             CARD.attribute = 1;
             break;
         default:
-            CARD.atk = (*stats << 14 >> 23) * 10;
+            CARD.atk = (FIELD(*stats, 9, 9)) * 10;
             CARD.def = (*stats & 0x1FF) * 10;
             CARD.race = CARD_STATS_RACE(*stats);
             CARD.attribute = CARD_STATS_ATTRIBUTE(*stats);

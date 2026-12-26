@@ -1,5 +1,8 @@
 #include "global.h"
 
-s32 TestCardFlagAt(s32 a0, u16 a1) {
-    return (u16)TestCardFlag(BIT(a0, 7) >> 7, 127 & a0, a1, a0);
+#include "game/duel.h"
+
+/* flag: enum CardFlag */
+s32 TestCardFlagAt(s32 location, u16 flag) {
+    return (u16)TestCardFlag(LOCATION_PLAYER(location), LOCATION_SLOT(location), flag, location);
 }

@@ -30,9 +30,9 @@ void DrawCardLevelOrSubtype(u16 card) {
             level = CARD_STATS_LEVEL(card_stats[card]);
             tiles = ui_system_debug_font + 32;
             for (i = 0; i < level; i++) {
-                u32 position = (92 - i * 8) | 22 << 16;
+                u32 position = POSITION(92 - i * 8, 22);
 
-                if (level > 9u) position = (i * 80 / level + 20) | 22 << 16;
+                if (level > 9u) position = POSITION(i * 80 / level + 20, 22);
                 DrawTile4bppOn8bpp(position, 0, tiles, (void *)0x40E0002);
             }
             break;

@@ -14,7 +14,7 @@ s32 TargetGradius(u32 player) {
 
     switch (DUEL_FIELD->select.summon_cost_step) {
         case 0:
-            if (CountCardInZones(CARD_GRADIUS, 255, (u16)(1 << player), 1, 14, 1) == 0) {
+            if (CountCardInZones(CARD_GRADIUS, 255, (u16)MASK_BIT(player), 1, 14, 1) == 0) {
                 DUEL_FIELD->select.command_running = 0;
                 break;
             }

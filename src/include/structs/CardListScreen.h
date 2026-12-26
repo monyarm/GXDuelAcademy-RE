@@ -130,7 +130,7 @@ struct CardListScreen
     u16 option_picker_shown:1;
     u16 unk_18EE_2:1;
     u16 adding_related:1; /* one a frame (AddNextRelatedCard) */
-    /* the card whose related cards are added: bits 0..11 the card, 12 the list they go to, 13 to the side deck */
+    /* RELATED_CARD: the list they go to, whether to the side deck, the card whose related cards are added */
     u32 related_card:14 __attribute__((packed));
     u8 unk_18F0_2:6;
     u8 unk_18F1[3];
@@ -148,5 +148,10 @@ struct CardListScreen
 ASSERT_SIZE(CardListScreen, 0x1908);
 
 extern struct CardListScreen CardListScreen;
+
+/* CardListScreen.related_card */
+#define RELATED_CARD(side, to, card) ((side) << 13 | (to) << 12 | (card))
+#define RELATED_CARD_SIDE(whose)     ((whose) >> 13)
+#define RELATED_CARD_NUMBER(whose)   ((whose) & 0xFFF)
 
 #endif

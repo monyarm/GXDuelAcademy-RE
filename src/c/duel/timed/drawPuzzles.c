@@ -17,7 +17,7 @@ void DrawPuzzles(u16 shown) {
     DrawPuzzleLevelTitle(20, PUZZLE_LEVEL);
     DrawPuzzleLevelBar(0, 20, PUZZLE_LEVEL);
     if (shown) {
-        PulsePaletteColor(5, 15, SysState.vblank_count >> 2);
+        PulsePaletteColor(5, 15, SysState.vblank_count / 4);
         DrawPuzzleCursor(TimedDuelScreen.chosen_puzzle);
     }
     DrawPuzzlePlates(PUZZLE_LEVEL, TimedDuelScreen.puzzle_count, x);

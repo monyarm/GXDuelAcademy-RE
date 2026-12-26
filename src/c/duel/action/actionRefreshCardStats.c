@@ -22,7 +22,7 @@ void ActionRefreshCardStats(void) {
                     case ZONE_FIELD:
                     case ZONE_HAND:
                         SetDuelScreenState(DUEL_SCREEN_SELECT,
-                                           SCREEN_PARAMS(ActionQueue.current.id >> 15, zone | place << 8));
+                                           SCREEN_PARAMS(ACTION_PLAYER(), zone | place << 8));
                         ActionQueue.step++;
                         return;
                 }

@@ -8,8 +8,9 @@ s32 GainLifePoints(s32 player, s32 amount);
 
 void GainFromSolemnWishes(s32 player) {
     u8 location;
-    s32 count = FindCardInZones(CARD_SOLEMN_WISHES, LOCATION_NONE, (u16)(1 << player), ZONE_MASK_SPELL_TRAP,
-                                STATE_FACE_UP | STATE_ATTACK | STATE_IN_EFFECT, 0, &location);
+    s32 count =
+        FindCardInZones(CARD_SOLEMN_WISHES, LOCATION_NONE, (u16)MASK_BIT(player), ZONE_MASK_SPELL_TRAP,
+                        STATE_FACE_UP | STATE_ATTACK | STATE_IN_EFFECT, 0, &location);
 
     if (count > 0 && location != LOCATION_NONE) {
         QueueHighlightCard(player, location);

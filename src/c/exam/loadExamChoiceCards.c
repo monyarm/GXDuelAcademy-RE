@@ -19,7 +19,7 @@ void LoadExamChoiceCards(void) {
         LoadExamCard(screen->choice_cards[i], OBJ_TILE_ADDRESS(exam_choice_tiles.color[i]), 32, 1);
         LoadDimmedExamCard(screen->choice_cards[i], OBJ_TILE_ADDRESS(tile = exam_choice_tiles.dimmed[i]), 96,
                            1);
-        count = CreateSprites(screen->choice_sprites[i], 90 << 16 | 100, 0x50005, tile >> 1, 0x2200);
+        count = CreateSprites(screen->choice_sprites[i], HALVES(100, 90), 0x50005, tile / 2, 0x2200);
         for (j = 0; j < count; j++) {
             struct Sprite *piece = screen->choice_sprites[i][j];
 
