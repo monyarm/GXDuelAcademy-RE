@@ -19,12 +19,12 @@ u16 DrawPictureOnScreen(u16 place, u16 color, u16 tile, const u16 *picture, u16 
         u32 flip;
 
         at &= 0xFF00;
-        map_block = (u16 *)BG_MAP(screen >> 8);
+        map_block = (u16 *)BG_MAP(HIGH_BYTE(screen));
         y = at >> 3;
         cell = x | y;
         flip = entry & 0xC00;
         if (x > 31) {
-            map_block = (u16 *)((u8 *)&VRAM + 0x800 + (screen >> 8) * 0x800);
+            map_block = (u16 *)((u8 *)&VRAM + 0x800 + HIGH_BYTE(screen) * 0x800);
             y |= x - 32;
             cell = y;
         }

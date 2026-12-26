@@ -72,7 +72,7 @@ s32 BanishToSummon(s32 player, s32 location) {
 
                 if (CARD_STATS_IS_MONSTER(card_stats[LOCATION_CARD(other).card]) &&
                     (CardHasAttribute(other, (u8)DUEL_FIELD->select.summon_cost_cards) ||
-                     CardHasAttribute(other, DUEL_FIELD->select.summon_cost_cards >> 8)))
+                     CardHasAttribute(other, HIGH_BYTE(DUEL_FIELD->select.summon_cost_cards))))
                     AddLocationToCardList(other);
             }
             OpenEffectCardList(banish_costs[row].count, 1);
@@ -126,8 +126,8 @@ s32 BanishToSummon(s32 player, s32 location) {
             if ((u8)DUEL_FIELD->select.summon_cost_cards != LOCATION_NONE)
                 SendCardToGraveyard((u8)DUEL_FIELD->select.summon_cost_cards,
                                     CARD_MOVE_BY(player & 1) | CARD_DESTINATION_REMOVED, location);
-            if (DUEL_FIELD->select.summon_cost_cards >> 8 != LOCATION_NONE)
-                SendCardToGraveyard(DUEL_FIELD->select.summon_cost_cards >> 8,
+            if (HIGH_BYTE(DUEL_FIELD->select.summon_cost_cards) != LOCATION_NONE)
+                SendCardToGraveyard(HIGH_BYTE(DUEL_FIELD->select.summon_cost_cards),
                                     CARD_MOVE_BY(player & 1) | CARD_DESTINATION_REMOVED, location);
             ProcessCardActions();
             return 1;

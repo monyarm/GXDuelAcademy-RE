@@ -19,7 +19,7 @@ void LoadCardListSprites(void) {
     LOAD_SHEET(OBJ_TILE_ADDRESS(LIST_TILE_CARD_NAME_BAR), ui_deck_blue_bar);
     LOAD_PALETTES(OBJ_PALETTE(3), ui_ui_elements_pal, 1);
     LOAD_SHEET(OBJ_TILE_ADDRESS(LIST_TILE_CARD_FRAMES), ui_card_info_frame_small);
-    LOAD_PALETTES(&OBJ_PLTT, ui_system_debug_font_pal, 1);
-    *(u16 *)&OBJ_PLTT = 0;
+    LOAD_PALETTES(OBJ_PALETTE(0), ui_system_debug_font_pal, 1);
+    *OBJ_COLOR(0) = 0;
     LOAD_PALETTES(OBJ_PALETTE(2), ui_deck_sort_icons_pal, 1);
 }

@@ -59,7 +59,7 @@ void OpenActivationSettings(u16 card, u32 settings, u16 in_duel) {
     REG_BG2CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(2);
     REG_BG3CNT = BGCNT_PRIO(3) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(3);
     if (in_duel) {
-        LOAD_PALETTES(&OBJ_PLTT, ui_duel_number_glyphs_pal_token, 2);
+        LOAD_PALETTES(OBJ_PALETTE(0), ui_duel_number_glyphs_pal_token, 2);
         LOAD_PALETTES(OBJ_PALETTE(2), ui_duel_number_glyphs_pal_token + 128, 1);
         LOAD_SHEET(OBJ_TILE_ADDRESS(SETTING_TILE_TIME_DIGITS), ui_duel_small_digits);
         CopyTilesToObjColumns(OBJ_TILE_ADDRESS(SETTING_TILE_TIME + 2), ui_duel_timer, 4, 2, 4);
@@ -77,7 +77,7 @@ void OpenActivationSettings(u16 card, u32 settings, u16 in_duel) {
             map = (u16 *)OBJ_TILE_ADDRESS(SETTING_TILE_TIME + 32 + 1);
         }
     }
-    LOAD_PALETTES(&PLTT, ui_system_debug_font_pal, 1);
+    LOAD_PALETTES(BG_PALETTE(0), ui_system_debug_font_pal, 1);
     map = BG_COLOR(8);
     *map = 0;
     LOAD_PALETTES(BG_PALETTE(10), bg_menu_a_pal_0, 4);

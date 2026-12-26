@@ -8,7 +8,7 @@ void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
 s32 QueueDuelCommand(u16 command, const void *data, u32 size);
 void QueueDuelCommandOneArg(u16 command, u16 arg);
 void ShowChain(struct CardChain *chain, u32);
-s32 F_080084A4(void);
+s32 IsChainShown(void);
 void SetPendingCardEffectArgs(struct CardEffectArgs *args, struct CardEffectArgs *target);
 s32 RunResponse(u16);
 void F_0802F9C4(void);
@@ -52,7 +52,7 @@ s32 RunChainBuilding(void) {
             EffectContext.chain_step++;
             return 1;
         case 4:
-            if (!F_080084A4()) EffectContext.chain_step++;
+            if (!IsChainShown()) EffectContext.chain_step++;
             return 1;
         case 5:
             if (SysState.duel_linked && !DuelEngine.chain_shown) return 1;

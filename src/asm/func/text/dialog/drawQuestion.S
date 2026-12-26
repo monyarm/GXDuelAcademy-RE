@@ -14,7 +14,7 @@ DrawQuestion:
     add	r2, r4, #1
     movs	r0, #1
     movs	r1, #1
-    bl	F_08095004
+    bl	DrawPromptLine
     lsl	r0, r0, #16
     lsr	r7, r0, #16
 .L_skip:
@@ -59,7 +59,7 @@ DrawQuestion:
     ldr	r0, =PromptState_lines + 0x200
     add	r2, r4, r0
     movs	r0, #20
-    bl	F_08095004
+    bl	DrawPromptLine
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     add	r1, r7, #0
@@ -82,7 +82,7 @@ DrawQuestion:
     ldr	r3, =PromptState_lines + 0x200
     add	r2, r4, r3
     movs	r0, #20
-    bl	F_08095004
+    bl	DrawPromptLine
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     add	r7, #8
@@ -106,7 +106,7 @@ DrawQuestion:
     ldr	r3, =PromptState_lines + 0x200
     add	r2, r4, r3
     movs	r0, #20
-    bl	F_08095004
+    bl	DrawPromptLine
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     add	r1, r7, #0
@@ -118,7 +118,7 @@ DrawQuestion:
     ldr	r3, =PromptState_lines + 0x400
     add	r2, r4, r3
     movs	r0, #20
-    bl	F_08095004
+    bl	DrawPromptLine
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     add	r1, r7, #0
@@ -132,7 +132,7 @@ DrawQuestion:
     add	r4, r4, r3
     movs	r0, #20
     add	r2, r4, #0
-    bl	F_08095004
+    bl	DrawPromptLine
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     b	.L_case_8

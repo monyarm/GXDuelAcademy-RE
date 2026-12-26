@@ -37,7 +37,7 @@ u16 RunAiBattlePhase(void) {
 
                     F_08076660();
                     if (LOCATION_U8_CARD(location).defense_position) {
-                        if ((s32)(AiWork.best_attacker[0] >> 16) < atk) {
+                        if ((s32)HIGH_HALF(AiWork.best_attacker[0]) < atk) {
                             if (!LOCATION_U8_CARD(location).face_up) {
                                 s32 flips = 1;
 
@@ -71,7 +71,7 @@ u16 RunAiBattlePhase(void) {
                                 return 0;
                             }
                         }
-                    } else if ((s32)(AiWork.best_attacker[0] >> 16) > atk) {
+                    } else if ((s32)HIGH_HALF(AiWork.best_attacker[0]) > atk) {
                         ChangeBattlePosition(1, location, 0, 0);
                         QueueActionParams(ACTION_SET_CARD_FLAG, (u16)location, CARD_FLAG_POSITION_FIXED);
                         return 0;

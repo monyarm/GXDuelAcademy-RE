@@ -33,7 +33,7 @@ void DrawZoneContents(s32 player, s32 zone) {
             else
                 DrawCardInZone(player, zone, LOCATION_CARD(location).face_up,
                                LOCATION_CARD(location).defense_position, location);
-        } else if (zone <= 4 && Duelist[player].blocked_monster_zones >> zone & 1)
+        } else if (zone <= 4 && HAS_BIT(Duelist[player].blocked_monster_zones, zone))
             DrawClosedZone(player, zone, 1);
         else DrawCardInZone(player, zone, 0, 0, LOCATION_NONE);
     } else {

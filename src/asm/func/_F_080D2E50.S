@@ -203,7 +203,7 @@ F_080D2E50:
     lsl	r1, r1, #5
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
-    bl	F_080D4CC8
+    bl	DrawPackListTitle
     ldr	r5, =CardListData
     ldr	r2, =CardListHalf_chosen
     add	r0, r5, r2

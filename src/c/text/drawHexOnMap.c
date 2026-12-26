@@ -4,8 +4,8 @@
 /* the last digit at `position` */
 void DrawHexOnMap(u16 tile, u16 position, u32 color, u16 value) {
     s32 width = font_desc_width[1][TextState.large];
-    s32 x = (u8)position;
-    s32 y = position >> 8;
+    s32 x = LOW_BYTE(position);
+    s32 y = HIGH_BYTE(position);
 
     do {
         s32 digit = value & 15;

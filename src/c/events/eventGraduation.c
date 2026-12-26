@@ -35,7 +35,7 @@ void ResetAndRestart(u32 flags);
     {                                                                             \
         vu16 *dma_ = (vu16 *)DMA_REGS(n);                                         \
         dma_[5] &= ~((DMACNT_AT_SPECIAL | DMACNT_GAMEPAK | DMACNT_REPEAT) >> 16); \
-        dma_[5] &= ~(DMACNT_ENABLE >> 16);                                        \
+        dma_[5] &= ~HIGH_HALF(DMACNT_ENABLE);                                     \
         dma_[5];                                                                  \
     }                                                                             \
     DmaWait(n)
@@ -74,7 +74,7 @@ s32 EventGraduation(void) {
         case 3:
             DrawTextInBox(str_save_game_data_ok, 12);
             RoomTextBox.flags |= TEXT_BOX_WAIT;
-            *(u16 *)&PLTT = RGB(31, 31, 31);
+            *BG_COLOR(0) = RGB(31, 31, 31);
             REG_DISPCNT = DISPCNT_OBJ;
             REG_BLDCNT = BLDCNT_TOP(BLDCNT_ALL | BLDCNT_BACKDROP);
             REG_BLDY = 0;

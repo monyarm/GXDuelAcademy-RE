@@ -21,7 +21,7 @@ extern const s16 sine_table[];
 
 /* the coins stand side by side, each over its name, which is two sprites wide */
 #define COIN_X(i)   (240 / (count + 1) * ((i) + 1))
-#define IS_TAILS(i) (results >> (i) & 1)
+#define IS_TAILS(i) HAS_BIT(results, i)
 #define DRAW_COIN(i, y)                                                                            \
     if (!IS_TAILS(i)) ObjAnimeDraw(&DuelFieldState.objects[1], POSITION(COIN_X(i) - 16, y), 0, 0); \
     else ObjAnimeDraw(&DuelFieldState.objects[0], POSITION(COIN_X(i) - 16, y), 0, 0);
@@ -104,7 +104,7 @@ u16 RunCoinToss(u16 count, u16 results) {
                 DRAW_COIN(i, 88)
             }
             running = ObjAnimeUpdate(&DuelFieldState.objects[1]);
-            if (DuelFieldState.objects[0].frame < DuelFieldState.scratch_2 >> 8)
+            if (DuelFieldState.objects[0].frame < HIGH_BYTE(DuelFieldState.scratch_2))
                 ObjAnimeUpdate(&DuelFieldState.objects[0]);
             if (DuelFieldState.objects[1].frame >= (u8)DuelFieldState.scratch_2) {
                 for (i = 0; i < count; i++) {

@@ -9,8 +9,8 @@
 static inline u32 GetAskedLocation(s32 i) {
     s32 place = i >> 1;
 
-    if (i & 1) return DUEL_FIELD->select.request_args[place + 1] >> 8;
-    return (u8)DUEL_FIELD->select.request_args[place + 1];
+    if (i % 2) return HIGH_BYTE(DUEL_FIELD->select.request_args[place + 1]);
+    return LOW_BYTE(DUEL_FIELD->select.request_args[place + 1]);
 }
 
 /* the player chooses the order their effects go on the chain in; the answers hold the locations like the arguments */
@@ -49,7 +49,7 @@ s32 AskForEffectOrder(u32 player) {
             second = REQUEST_SWAP_PLAYER(second);
         }
         if (next < DUEL_FIELD->select.request_args[0])
-            DUEL_FIELD->select.answers[i + 1] = (u8)first | (u8)second << 8;
+            DUEL_FIELD->select.answers[i + 1] = HALFWORD(first, second);
         else DUEL_FIELD->select.answers[i + 1] = HALFWORD(first, LOCATION_NONE);
     }
     return 1;

@@ -12,7 +12,7 @@ s32 EffectTributeForDamage(struct CardEffectArgs *args) {
             QueueUseOncePerTurnEffect(args->location);
         case CARD_CATAPULT_TURTLE:
         case CARD_SPIRITUAL_FIRE_ART_KURENAI:
-            damage = args->targets[1] << 8 | args->targets[0];
+            damage = TARGETS_AS_NUMBER(args, 0);
             break;
         case CARD_CANNON_SOLDIER:
         case CARD_WOODLAND_SPRITE:

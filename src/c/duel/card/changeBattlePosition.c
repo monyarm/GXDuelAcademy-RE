@@ -19,7 +19,7 @@ void ChangeBattlePosition(u32 player, u16 location, u16 turns, u16 a3) {
     u32 done = 0;
     u32 event = CARD_EFFECT_EVENT_POSITION_CHANGED;
 
-    if (LOCATION_CARD(location).zone & 127) return;
+    if PLACE_ZONE (LOCATION_CARD(location).zone) return;
     QueueActionParams(PLAYER_ACTION(player, ACTION_CHANGE_POSITION), location, turns);
     if (turns) {
         if (!LOCATION_CARD(location).face_up) QueueShowDeckTopCard(player, location);

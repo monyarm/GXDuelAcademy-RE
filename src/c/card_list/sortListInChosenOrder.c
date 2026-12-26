@@ -7,7 +7,7 @@ void LoadListButton(u32, u32);
 void PlaySfx(u32);
 
 s32 SortListInChosenOrder(u16 order) {
-    if ((CardListData.unk_E18C >> order) & 1) {
+    if HAS_BIT (CardListData.unk_E18C, order) {
         if (CardListScreen.box_choice != order) {
             CardListScreen.box_choice = order;
             LoadListButton(3, CardListScreen.box_choice);

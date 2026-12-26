@@ -101,4 +101,7 @@ struct CardListData
 
 extern struct CardListData CardListData;
 
+/* the other one of the two lists: the trunk of a deck, the deck of the trunk */
+#define OTHER_LIST_OF(list) (((list) + 1) & 1)
+
 #endif

@@ -31,7 +31,7 @@ void LoadFinalCountdownWin(void) {
     REG_BG2CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(24) | BGCNT_REG_64x64;
     REG_BG3CNT = BGCNT_PRIO(3) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(22) | BGCNT_REG_32x64;
     LOAD_TILES(BG_TILE_ADDRESS(0, 1), bg_final_countdown);
-    LOAD_PALETTES(&PLTT, bg_final_countdown_pal_0, 4);
+    LOAD_PALETTES(BG_PALETTE(0), bg_final_countdown_pal_0, 4);
     CopyScreenMap(BG_MAP(22), bg_final_countdown_map_0, 0x2620, 0, 0);
     for (i = 0; i <= 3; i++)
         CopyScreenMap(BG_MAP(0x18 + i), bg_final_countdown_map_1 + ((i & 1) << 1 | (i & 2) >> 1) * 0x800,
@@ -41,7 +41,7 @@ void LoadFinalCountdownWin(void) {
                       0x2020, 0, 0);
     LOAD_SHEET(OBJ_TILE_ADDRESS(0x20), fx_spiral);
     LOAD_SHEET(OBJ_TILE_ADDRESS(0x30), fx_wipe_mask);
-    LOAD_PALETTES(&OBJ_PLTT, fx_spiral_pal_0, 2);
+    LOAD_PALETTES(OBJ_PALETTE(0), fx_spiral_pal_0, 2);
     ObjAnimeInit(GetWinEffect(0), fx_spiral_layout, OBJ_TILE_PALETTE(0x20, 0), 1);
     ObjAnimeInit(GetWinEffect(1), fx_wipe_mask_layout, OBJ_TILE_PALETTE(0x30, 1), 1);
     for (i = 0; i <= 1; i++) {

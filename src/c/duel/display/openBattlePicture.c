@@ -34,7 +34,7 @@ void OpenBattlePicture(u8 mine, u8 theirs) {
     REG_BG1CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(2) | BGCNT_8BPP | BGCNT_REG_32x64;
     REG_BG2CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(4);
     REG_BG3CNT = BGCNT_PRIO(3) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(5);
-    LOAD_PALETTES(&PLTT, ui_system_debug_font_pal, 1);
+    LOAD_PALETTES(BG_PALETTE(0), ui_system_debug_font_pal, 1);
     if (mine != LOCATION_NONE) LoadBattleCard(0, mine);
     if (theirs != LOCATION_NONE) LoadBattleCard(1, theirs);
     FastClearMemory(BG_TILE_ADDRESS(3, 0), 64);

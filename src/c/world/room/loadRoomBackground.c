@@ -18,7 +18,7 @@ void LoadRoomBackground(u32 room, u32 period) {
     CallsFastClearMemory(&VRAM, 32);
     LoadDataInWordChuncks(BG_TILE_ADDRESS(0, 1), tiles[period]->data, tiles[period]->size);
     LoadDataInWordChuncks(BG_MAP(31), maps[period]->data, maps[period]->size);
-    CopyData(&PLTT, palettes[period], 256);
+    CopyData(BG_PALETTE(0), palettes[period], 256);
     RoomBackdrop.room = room;
     RoomBackdrop.period = period;
 }

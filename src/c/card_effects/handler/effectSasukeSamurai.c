@@ -4,7 +4,7 @@
 #include "structs/Duelist.h"
 
 s32 EffectSasukeSamurai(struct CardEffectArgs *args) {
-    if ((LOCATION_CARD(args->location).zone & 0x7F) == ZONE_MONSTER &&
+    if (PLACE_ZONE(LOCATION_CARD(args->location).zone) == ZONE_MONSTER &&
         LOCATION_CARD(args->event_value_2).zone == PLAYER_ZONE(OtherPlayer(args->player), ZONE_MONSTER) &&
         LOCATION_CARD(args->event_value_2).defense_position && !LOCATION_CARD(args->event_value_2).face_up)
         DestroyCard(args->player, args->event_value_2, args->location);

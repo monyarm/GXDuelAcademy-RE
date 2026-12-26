@@ -14,5 +14,5 @@ void PulseTwoColors(u16 frames) {
     colors = (vu16 *)(OBJ_COLOR(129));
     pair = D_097F3818[step];
     colors[0] = pair;
-    colors[1] = pair >> 16;
+    colors[1] = HIGH_HALF(pair);
 }

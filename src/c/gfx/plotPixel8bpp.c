@@ -4,7 +4,7 @@
    16 colors) | the width in tiles << 16 */
 void PlotPixel8bpp(u32 x, u32 y, u8 color, u32 canvas) {
     u16 tile = canvas;
-    u8 width = canvas >> 16;
+    u8 width = HIGH_HALF(canvas);
     u16 column = x >> 3;
     u16 row = y >> 3;
     u16 left = x & 7;
@@ -20,7 +20,7 @@ void PlotPixel8bpp(u32 x, u32 y, u8 color, u32 canvas) {
     bytes[0] = value;
     bytes[1] = (u16)value >> 8;
     bytes[2] = value >>= 16;
-    bytes[3] = value >> 8;
+    bytes[3] = HIGH_BYTE(value);
     bytes[left & 3] = color;
     *word = (bytes[0] | bytes[1] << 8) | (bytes[2] | bytes[3] << 8) << 16;
 }

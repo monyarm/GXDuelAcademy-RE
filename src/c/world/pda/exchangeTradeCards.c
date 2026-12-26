@@ -106,7 +106,7 @@ s32 ExchangeTradeCards(void) {
             SELECT_FONT_GLYPHS();
             DrawText(2, 3, 0x2008, str_traded_cards);
             DrawText(2, 3, 7, str_traded_cards);
-            CopyTextToBg(&VRAM[0x6040], 0);
+            CopyTextToBg(BG_TILE_ADDRESS(1, 258), 0);
             ShowTradeCard(CardTrade.received_card);
             CardTrade.substep++;
             return 0;

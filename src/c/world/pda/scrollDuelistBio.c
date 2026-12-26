@@ -37,6 +37,6 @@ u32 ScrollDuelistBio(void) {
     DrawRecordRowPattern(row);
     UpdateLayers();
     frame = SysState.vblank_count & 255;
-    if (!((u8)SysState.vblank_count & 7)) DrawBioPattern(frame >> 3);
+    if (!(LOW_BYTE(SysState.vblank_count) & 7)) DrawBioPattern(frame >> 3);
     return 0;
 }

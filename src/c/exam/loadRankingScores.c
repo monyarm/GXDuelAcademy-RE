@@ -16,7 +16,7 @@ void LoadRankingScores(u16 written, u16 skill, u16 practical) {
     TextState.large = 1;
     SELECT_FONT_GLYPHS();
     InitTextCanvas(8, 2);
-    DrawText(2, 2, 8 << 4 | TEXT_WHITE, LoadDuelistFullName(0));
+    DrawText(2, 2, TEXT_ON(TEXT_WHITE, TEXT_DARK_GRAY), LoadDuelistFullName(0));
     CopyTextToBg(BG_TILE_ADDRESS(1, 0x101), 0);
     tile = 0x311;
     InitTextCanvas(24, 2);
@@ -24,7 +24,7 @@ void LoadRankingScores(u16 written, u16 skill, u16 practical) {
         text = str_slifer_red;
         if (SaveData.player.dorm == DORM_RA) text = str_ra_yellow;
     } else text = str_obelisk_blue;
-    DrawText(2, 2, 8 << 4 | TEXT_WHITE, text);
+    DrawText(2, 2, TEXT_ON(TEXT_WHITE, TEXT_DARK_GRAY), text);
     CopyTextToBg(BG_TILE_ADDRESS(0, tile), 0);
     for (i = 0; i < 4; i++) {
         s32 score = 0;
@@ -45,7 +45,7 @@ void LoadRankingScores(u16 written, u16 skill, u16 practical) {
         }
         tile = 0x341 + i * 12;
         InitTextCanvas(6, 2);
-        DrawSjisNumber(30, 3, 8 << 4 | TEXT_WHITE, score);
+        DrawSjisNumber(30, 3, TEXT_ON(TEXT_WHITE, TEXT_DARK_GRAY), score);
         CopyTextToBg(BG_TILE_ADDRESS(0, tile), 0);
     }
     for (i = 0; i < 3; i++) {
@@ -62,7 +62,7 @@ void LoadRankingScores(u16 written, u16 skill, u16 practical) {
         }
         tile = 0x371 + i * 32;
         InitTextCanvas(16, 2);
-        DrawText(2, 2, 8 << 4 | TEXT_WHITE, exam);
+        DrawText(2, 2, TEXT_ON(TEXT_WHITE, TEXT_DARK_GRAY), exam);
         CopyTextToBg(BG_TILE_ADDRESS(0, tile), 0);
     }
 }

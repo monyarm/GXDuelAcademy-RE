@@ -1,12 +1,12 @@
 #include "global.h"
 #include "game/steps.h"
 
-u16 F_080E7104(void);
+u16 InitLanguageSelect(void);
 u16 StartLanguageSelect(void);
 u16 F_080E71D4(void);
 u16 FadeOutDebugMenu(void);
 
 /* RunLanguageSelect */
 const StepFunc language_select_steps[] = {
-    F_080E7104, StartLanguageSelect, F_080E71D4, FadeOutDebugMenu, NULL,
+    InitLanguageSelect, StartLanguageSelect, F_080E71D4, FadeOutDebugMenu, NULL,
 };

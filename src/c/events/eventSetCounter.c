@@ -7,7 +7,7 @@ s32 EventSetCounter(const u16 *args) {
     u32 daily, keep;
 
     daily = args[0] >> 15;
-    keep = args[0] >> 14 & 1;
+    keep = HAS_BIT(args[0], 14);
     SetCounter(args[0] & 0x3FFF, args[1], daily, keep);
     return 1;
 }

@@ -10,7 +10,7 @@ s32 EffectMetamorphosis(struct CardEffectArgs *args, u32 target) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:
                 if (ConditionCanActivate(args, target) && CountEmptyFieldSlots(args->player) &&
-                    (LOCATION_CARD(location).zone & 0x7F) == ZONE_FUSION_DECK)
+                    PLACE_ZONE(LOCATION_CARD(location).zone) == ZONE_FUSION_DECK)
                     return EFFECT_HANDLER_STEP_127;
                 break;
             case EFFECT_HANDLER_STEP_127:

@@ -13,7 +13,7 @@ void DrawPointingHandLayout1(u8 kind, u8 player, u8 zone, u8 index, u16 frame) {
     u32 position;
 
     LOAD_FIELD_HAND(sprites_field_hands_a, kind, frame)
-    position = GetFieldCursorPosition(PlaceToCursor(PLACE(player & 1, zone & 127, index)));
+    position = GetFieldCursorPosition(PlaceToCursor(PLACE(player & 1, PLACE_ZONE(zone), index)));
     x = position;
     y = SCREEN_Y(position);
     if (kind != 0) {

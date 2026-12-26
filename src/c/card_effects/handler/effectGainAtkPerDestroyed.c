@@ -4,7 +4,7 @@
 #include "structs/Duelist.h"
 
 s32 EffectGainAtkPerDestroyed(struct CardEffectArgs *args) {
-    if (!args->negated && (LOCATION_CARD(args->location).zone & 0x7F) == ZONE_MONSTER) {
+    if (!args->negated && PLACE_ZONE(LOCATION_CARD(args->location).zone) == ZONE_MONSTER) {
         QueueActionParam(PLAYER_ACTION(args->player, ACTION_INCREMENT_TURN_COUNTER), args->location);
         QueueActionParam(PLAYER_ACTION(args->player, ACTION_REFRESH_SELECTED_CARD), args->location);
     }

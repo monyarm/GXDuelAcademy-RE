@@ -15,7 +15,7 @@ void DrawTimeLeft(u32 time) {
     u16 seconds = time % 60;
     s32 i;
 
-    if (warning && (SysState.frame_count >> 2 & 1)) palette = 2;
+    if (warning && HAS_BIT(SysState.frame_count, 2)) palette = 2;
     AddOamEntry(SCREEN_POSITION(207, 116), OBJ_8x8,
                 OBJ_TILE(hours % 10 + SETTING_TILE_TIME_DIGITS, 0, palette));
     for (i = 0; i < 2; i++) {

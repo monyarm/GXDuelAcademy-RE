@@ -14,10 +14,10 @@ void ScrollTextBoxMap(u32 lines) {
     u8 blank;
 
     if (dialogue == NULL) return;
-    map = (u16 *)(GetDialogueMap() + (dialogue->position >> 8) * 64 + 66);
-    width = (u8)dialogue->size - 2;
-    height = (dialogue->size >> 8) - 2;
-    palette = *(u16 *)&dialogue->bg >> 8 << 12;
+    map = (u16 *)(GetDialogueMap() + HIGH_BYTE(dialogue->position) * 64 + 66);
+    width = LOW_BYTE(dialogue->size) - 2;
+    height = HIGH_BYTE(dialogue->size) - 2;
+    palette = DIALOGUE_PALETTE(dialogue) << 12;
     blank = (dialogue->unk_0 & 6) != 0;
     if (lines == 0 || lines > height) return;
     for (i = 0; i < height - lines; i++) {

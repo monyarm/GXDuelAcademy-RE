@@ -36,7 +36,7 @@ void RunCardMoveScreen(void) {
         case 0:
             switch (zone) {
                 case ZONE_MONSTER:
-                    if (Duelist[player].blocked_monster_zones >> (zone + index) & 1) blocked = 1;
+                    if (HAS_BIT(Duelist[player].blocked_monster_zones, zone + index)) blocked = 1;
                 case ZONE_SPELL_TRAP:
                 case ZONE_FIELD:
                     if (blocked) DrawClosedZone(player, index, blocked);
@@ -62,9 +62,9 @@ void RunCardMoveScreen(void) {
             DuelState.screen_step++;
             return;
         case 1: {
-            u32 from = player << 7 | LOCATION_SLOT(zone);
+            u32 from = PLACE(player, PLACE_ZONE(zone), 0);
             u32 from_bits = index << 8;
-            u32 to = to_player << 7 | LOCATION_SLOT(to_zone);
+            u32 to = PLACE(to_player, PLACE_ZONE(to_zone), 0);
             u32 to_bits = to_index << 8;
 
             if ((from | from_bits) == (to | to_bits)) {

@@ -8,7 +8,7 @@ u32 CanEquipMonster(u32 player, u32 a1, u32 target_player, u32 target_zone) {
     struct CardEffectArgs args;
 
     args.player = player;
-    return CanTargetEquip(&args, (u16)((u8)target_player | (u8)target_zone << 8));
+    return CanTargetEquip(&args, (u16)HALFWORD(target_player, target_zone));
 }
 
 /* nothing calls this */

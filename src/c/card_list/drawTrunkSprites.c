@@ -9,7 +9,7 @@ void DrawListScrollPointer(u32 entry, u32 count);
 void DrawPopupSprites(void);
 void AnimateChosenCard(void);
 void DrawListScrollBar(void);
-void F_080C1734(void);
+void DrawTrunkGroupIcons(void);
 void DrawRowCopyCounts(void);
 void DrawListCursorBar(u32 cursor);
 
@@ -33,7 +33,7 @@ void DrawTrunkSprites(void) {
     }
     AnimateChosenCard();
     DrawListScrollBar();
-    F_080C1734();
+    DrawTrunkGroupIcons();
     DrawRowCopyCounts();
     if (cursor_shown) DrawListCursorBar(CardListScreen.scroll[CardListData.active_list].cursor);
 }

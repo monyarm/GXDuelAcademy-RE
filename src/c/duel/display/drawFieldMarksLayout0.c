@@ -45,7 +45,7 @@ void DrawFieldMarksLayout0(void) {
             PointingHandLayout0.loaded = 1;
         }
         x = GetPlacePoint(FIELD_CURSOR()) & 0xFFFF;
-        y = GetPlacePoint(FIELD_CURSOR()) >> 16;
+        y = HIGH_HALF(GetPlacePoint(FIELD_CURSOR()));
         AddOamEntry(POSITION(x, y), PointingHandLayout0.shape, POINTING_HAND_TILE());
     } else {
         DuelFieldState.flags &= ~FIELD_CURSOR_SHOWN;

@@ -28,7 +28,7 @@ void CopyData(void *dst, const void *src, u32 size);
    which waits below the screen. clear: empties the window's place instead */
 void DrawMessageWindow(u32 size, u16 clear) {
     u32 width = CLAMP((u16)size, 0, FULL_WIDTH);
-    u32 height = CLAMP((u16)(size >> 16), 0, FULL_HEIGHT);
+    u32 height = CLAMP((u16)HIGH_HALF(size), 0, FULL_HEIGHT);
     u16 *map;
     const u16 *full;
     u32 y, left;

@@ -16,5 +16,5 @@ void DuelistAnnouncingMove(u16 player, u16 kind, const char *text, u16 card, u16
     if (card != 0) card_name = GetCardNameFromOrdId(CardIdToNumber(card));
     if (other != 0) other_name = GetCardNameFromOrdId(CardIdToNumber(other));
     ReplaceMonsterOrSpellInTemplate(text, card_name, other_name);
-    QueueActionParams3(257, (u16)((u8)player | (u8)kind << 8), WORD_PARAMS(DuelState.message));
+    QueueActionParams3(ACTION_DUELIST_SPEAKS, (u16)HALFWORD(player, kind), WORD_PARAMS(DuelState.message));
 }

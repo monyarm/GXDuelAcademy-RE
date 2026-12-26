@@ -17,5 +17,5 @@ void DrawDeckPartBox(u16 width) {
         AddOamEntry(POSITION(x + 16, y), OBJ_8x32, OBJ_TILE(LIST_TILE_BOX_MIDDLE, 1, 4));
         x -= pitch;
     }
-    AddOamEntry(y << 16 | 16, OBJ_8x32, OBJ_TILE(LIST_TILE_BOX_LEFT, 1, 4));
+    AddOamEntry(SCREEN_POSITION(16, y), OBJ_8x32, OBJ_TILE(LIST_TILE_BOX_LEFT, 1, 4));
 }

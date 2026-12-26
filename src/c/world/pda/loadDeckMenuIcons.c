@@ -11,7 +11,7 @@ void LoadDeckMenuIcons(void) {
     s32 entry;
 
     for (entry = 0; entry < 3; entry++) {
-        if ((CardListScreen.menu_entries >> entry) & 1) {
+        if HAS_BIT (CardListScreen.menu_entries, entry) {
             CopySheetDigit(ui_pda_deck_menu_icons, OBJ_TILE_ADDRESS(0xA0 + (u16)(count * 3)), 12, entry);
             count++;
         }

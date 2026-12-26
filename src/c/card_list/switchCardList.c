@@ -10,7 +10,7 @@ void ShowCardAtCursor(void);
 void CopyDeckEditMap(u32 view);
 void PlaySfx(u32 sound);
 
-#define OTHER_LIST CardListData.lists[(list + 1) & 1]
+#define OTHER_LIST CardListData.lists[OTHER_LIST_OF(list)]
 
 void SwitchCardList(u16 list) {
     u16 last, at, row;

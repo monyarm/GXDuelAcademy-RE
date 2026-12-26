@@ -17,8 +17,8 @@ s32 CardMatchesFilter(s32 location, u16 id, u16 zones, u16 states) {
         if (TestCardFlagAt(location, CARD_FLAG_NEGATED)) return 0;
         if (!TestCardFlagAt(location, CARD_FLAG_ACTIVATED)) return 0;
     }
-    if (!(zones >> zone & 1)) return 0;
-    if (!(states >> face_up & 1)) return 0;
+    if (!HAS_BIT(zones, zone)) return 0;
+    if (!HAS_BIT(states, face_up)) return 0;
     if (!(states & STATE_ATTACK << defense)) return 0;
     if (id != 0) {
         if (IS_TOKEN_SLOT(LOCATION_SLOT(location))) return 0;

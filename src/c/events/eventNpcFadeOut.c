@@ -44,7 +44,7 @@ s32 EventNpcFadeOut(const u16 *args) {
                     if (RoomNpcs.manager.layers[i].character == character || character == EVERYONE) {
                         RoomNpcs.slides[i].x = table_17D6F8C[1];
                         RoomNpcs.slides[i].y = 88;
-                        SetLayerPosition(i, table_17D6F8C[1] | 88 << 16);
+                        SetLayerPosition(i, POSITION(table_17D6F8C[1], 88));
                     }
                 }
                 RoomState.wait_frames--;

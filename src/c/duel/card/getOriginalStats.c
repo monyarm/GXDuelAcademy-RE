@@ -95,7 +95,7 @@ void GetOriginalStats(s32 location, s32 *atk, s32 *def) {
                     break;
                 case CARD_UFOROID_FIGHTER: {
                     u32 first = (u8)THE_CARD.effect_value;
-                    u32 second = THE_CARD.effect_value >> 8;
+                    u32 second = HIGH_BYTE(THE_CARD.effect_value);
 
                     if (first != LOCATION_NONE && !IS_TOKEN_SLOT_U32(LOCATION_SLOT(first)) &&
                         second != LOCATION_NONE && !IS_TOKEN_SLOT_U32(LOCATION_SLOT(second))) {

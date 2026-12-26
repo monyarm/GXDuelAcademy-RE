@@ -35,24 +35,24 @@ s32 LoadEndingCard(void) {
     REG_BG0CNT = BGCNT_PRIO(0) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(31);
     REG_BG2CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(29);
     REG_BG3CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(30);
-    LOAD_PALETTES(&PLTT, ui_system_debug_font_pal, 1);
+    LOAD_PALETTES(BG_PALETTE(0), ui_system_debug_font_pal, 1);
     REG_DISPCNT = DISPCNT_BG0 | DISPCNT_BG3;
     ShuffleEndingCards(EndingScreen.order);
     DrawPictureOnScreen(71, 16, 1, scene_card_rotation_hero_signal[0], 0x1E00);
-    LOAD_PALETTES(&OBJ_PLTT, sprites_winged_kuriboh_pal, 2);
+    LOAD_PALETTES(OBJ_PALETTE(0), sprites_winged_kuriboh_pal, 2);
     LOAD_SHEET_ROWS(OBJ_TILE_ADDRESS(0x20), sprites_winged_kuriboh, 0, 16);
     LOAD_SHEET_ROWS(OBJ_TILE_ADDRESS(0x30), sprites_winged_kuriboh, 16, 16);
     {
         struct ObjAnime *kuriboh = &EndingScreen.objects[0];
 
-        ObjAnimeInit(kuriboh, sprites_winged_kuriboh_layout, 32 << 16, 1);
+        ObjAnimeInit(kuriboh, sprites_winged_kuriboh_layout, OBJ_TILE_PALETTE(32, 0), 1);
         kuriboh->tiles_2d = 1;
         ObjAnimeSetAnim(kuriboh, 0, 0);
     }
     {
         struct ObjAnime *kuriboh = &EndingScreen.objects[1];
 
-        ObjAnimeInit(kuriboh, sprites_winged_kuriboh_layout, 32 << 16 | 1, 1);
+        ObjAnimeInit(kuriboh, sprites_winged_kuriboh_layout, OBJ_TILE_PALETTE(32, 1), 1);
         kuriboh->tiles_2d = 1;
         ObjAnimeSetAnim(kuriboh, 4, 1);
     }

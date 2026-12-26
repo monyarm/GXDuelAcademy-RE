@@ -14,7 +14,7 @@ u32 CountCollectedCards(u16 copies) {
         card = SaveData.cards;
         left = cards;
         do {
-            s32 count = (u8)card->count;
+            s32 count = LOW_BYTE(card->count);
 
             if (!copies && count > 0) count = 1;
             total += count;

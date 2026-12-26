@@ -4,6 +4,6 @@
 
 void ActionSetEffectValueBytes(void) {
     LOCATION_CARD(ActionQueue.current.params[0]).effect_value =
-        (u8)ActionQueue.current.params[2] << 8 | (u8)ActionQueue.current.params[1];
+        LOW_BYTE(ActionQueue.current.params[2]) << 8 | LOW_BYTE(ActionQueue.current.params[1]);
     ActionQueue.running = 0;
 }

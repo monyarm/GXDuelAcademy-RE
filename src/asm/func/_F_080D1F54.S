@@ -55,7 +55,7 @@ F_080D1F54:
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #22
     lsr	r0, r0, #24
-    bl	F_080D1EDC
+    bl	PlaceShopWindow
 .L_skip_3:
     bl	DrawBasketWindowArrow
     ldr	r2, =SysState

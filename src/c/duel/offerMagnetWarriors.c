@@ -55,7 +55,7 @@ s32 OfferMagnetWarriors(void) {
                                 s32 opens_zone = 0;
 
                                 OPENS_A_ZONE(LOW_BYTE(DUEL_FIELD->select.summon_cost_cards));
-                                OPENS_A_ZONE(LOW_BYTE(DUEL_FIELD->select.summon_cost_cards >> 8));
+                                OPENS_A_ZONE(LOW_BYTE(HIGH_BYTE(DUEL_FIELD->select.summon_cost_cards)));
                                 OPENS_A_ZONE(location);
                                 if (!opens_zone) {
                                     ReplaceStringInTemplate2(text,
@@ -70,7 +70,8 @@ s32 OfferMagnetWarriors(void) {
                             }
                             CleanupCardActions();
                             SendCardToGraveyard((u8)DUEL_FIELD->select.summon_cost_cards, 1, LOCATION_NONE);
-                            SendCardToGraveyard(DUEL_FIELD->select.summon_cost_cards >> 8, 1, LOCATION_NONE);
+                            SendCardToGraveyard(HIGH_BYTE(DUEL_FIELD->select.summon_cost_cards), 1,
+                                                LOCATION_NONE);
                             SendCardToGraveyard(location, 1, LOCATION_NONE);
                             ProcessCardActions();
                             DUEL_FIELD->select.summon_cost_step++;

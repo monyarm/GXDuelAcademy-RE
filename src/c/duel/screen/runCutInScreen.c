@@ -7,8 +7,8 @@ s32 RunCutIn(u32 character, u32 picture);
 
 /* a duelist's cut-in, unless the player turned them off */
 void RunCutInScreen(void) {
-    u32 character = (u8)DuelState.screen_duelist;
-    u32 picture = DuelState.screen_duelist >> 8;
+    u32 character = LOW_BYTE(DuelState.screen_duelist);
+    u32 picture = HIGH_BYTE(DuelState.screen_duelist);
     u32 text = DuelState.screen_param;
 
     if (SAVE_SHOW_CUT_INS && character) {

@@ -22,7 +22,7 @@ void CreateNumberChoices(void) {
         size = MeasureText(1, 1, TEXT_OUTLINE | 0xF7, screen->choice_texts[i]);
         InitTextCanvasClip(5, 5, 1, 2);
         width = size;
-        height = size >> 16;
+        height = HIGH_HALF(size);
         x = (40 - width) / 2u;
         y = (40 - height) / 2u;
         DrawText(x, y, TEXT_OUTLINE | TEXT_WHITE, screen->choice_texts[i]);

@@ -159,7 +159,7 @@ F_08023D6C:
     and	r0, r2
     bl	.L_F_08024F40
 .L_skip_16:
-    bl	F_080084A4
+    bl	IsChainShown
     cmp	r0, #0
     bne	.L_F_08023F06
     ldrb	r2, [r4, #0]

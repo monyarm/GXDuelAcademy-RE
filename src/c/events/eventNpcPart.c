@@ -9,7 +9,7 @@ u16 F_080017E8(u16 index, u16 part, void *);
 
 /* character << 8 | part + 1 */
 s32 EventNpcPart(const u16 *args) {
-    u32 character = *args >> 8;
+    u32 character = HIGH_BYTE(*args);
     u32 part = (*args & 0xFF) - 1;
     u32 done = 1;
     u32 i;

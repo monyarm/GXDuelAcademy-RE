@@ -35,7 +35,7 @@ void RankStudents(u16 *scores, s32 count) {
     StudentRankingScreen.students[0].rank = count;
     F_080E2908(scores, count, 2, CompareNumbers);
     for (i = 0; i < NAMED_STUDENTS; i++) {
-        if (StudentRankingScreen.known >> i & 1) {
+        if (HAS_BIT(StudentRankingScreen.known, i)) {
             switch (StudentRankingScreen.students[i].score) {
                 case 500:
                     StudentRankingScreen.students[i].rank = 1;

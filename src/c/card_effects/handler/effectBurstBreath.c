@@ -12,7 +12,7 @@ s32 EffectBurstBreath(struct CardEffectArgs *args) {
             for (i = 0; i <= 4; i++) {
                 u8 location = DUEL_FIELD->select.field[player][i];
                 if (location != LOCATION_NONE && LOCATION_U8_CARD(location).face_up &&
-                    (u32)LOCATION_U8_CARD(location).def <= (args->targets[1] << 8 | args->targets[0]))
+                    (u32)LOCATION_U8_CARD(location).def <= TARGETS_AS_NUMBER(args, 0))
                     SendCardToGraveyard(location,
                                         CARD_MOVE_BY(args->player) | CARD_MOVE_DESTROYED |
                                             CARD_DESTINATION_GRAVEYARD,

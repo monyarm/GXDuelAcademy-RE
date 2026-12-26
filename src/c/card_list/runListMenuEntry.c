@@ -13,7 +13,7 @@ void ToggleListPictures(void);
 void SetCardMotion(u32 motion);
 void PlaySfx(u32 sound);
 
-#define OTHER_LIST ((CardListData.active_list + 1) & 1)
+#define OTHER_LIST OTHER_LIST_OF(CardListData.active_list)
 #define CHOSEN_CARD \
     GetCardListCard(CardListData.active_list, CardListData.lists[CardListData.active_list].chosen)
 /* those that wait behind the running one */

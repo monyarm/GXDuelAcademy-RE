@@ -232,7 +232,7 @@ void RunSummonCommand(u16 face_up, u16 special) {
                 CleanupCardActions();
                 SendCardToGraveyard((u8)DUEL_FIELD->select.summon_cost_cards,
                                     CARD_MOVE_TRIBUTED | CARD_DESTINATION_GRAVEYARD, LOCATION_NONE);
-                SendCardToGraveyard(DUEL_FIELD->select.summon_cost_cards >> 8,
+                SendCardToGraveyard(HIGH_BYTE(DUEL_FIELD->select.summon_cost_cards),
                                     CARD_MOVE_TRIBUTED | CARD_DESTINATION_GRAVEYARD, LOCATION_NONE);
                 ProcessCardActions();
                 SPECIAL_SUMMON(SUMMON_PROPER);

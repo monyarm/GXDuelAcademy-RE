@@ -9,6 +9,6 @@ void F_0809BCD4(s32 a0, s32 a1, s32 a2, u32 a3) {
         v0 = GetTextWidth(a3);
         DrawText(64 - v0 / 2, 2, TEXT_OUTLINE | 1, a3);
         DrawText(64 - v0 / 2, 2, 15, a3);
-        CopyTextToObj((u32)&OBJ_VRAM + 25088, 0);
+        CopyTextToObj(OBJ_TILE_ADDRESS(784), 0);
     }
 }

@@ -13,8 +13,8 @@ void RecordFlipSummon(s32 player, s32 location) {
     MonsterRecord.player = player;
     MonsterRecord.zone_index = LOCATION_CARD(location).zone_index;
     zone = LOCATION_CARD(location).zone_index;
-    MonsterRecord.zone = zone & 127;
-    side = zone >> 7 & 1;
+    MonsterRecord.zone = PLACE_ZONE(zone);
+    side = HAS_BIT(zone, 7);
     MonsterRecord.zone_player = side;
     MonsterRecord.tributes = NO_TRIBUTES;
     MonsterRecord.face_up = LOCATION_CARD(location).face_up;

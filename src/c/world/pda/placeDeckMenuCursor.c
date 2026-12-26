@@ -10,7 +10,7 @@ void PlaceDeckMenuCursor(void) {
 
     F_080B0FB4();
     for (i = 0; i < 16; i++) {
-        if (CardListScreen.menu_entries >> i & 1) {
+        if (HAS_BIT(CardListScreen.menu_entries, i)) {
             if (CardListScreen.menu_entry == i) {
                 DrawDeckMenuBubble(CardListScreen.menu_entry, (row * 24 + 36) | 48 << 16);
                 return;

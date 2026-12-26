@@ -3,10 +3,11 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelCard.h"
 
+u16 TestCardFlagAt(u32 location, u32 flag);
 s32 EffectMinorGoblinOfficial(struct CardEffectArgs *args, u32 a1) {
     if ((args->origin == ORIGIN_FACE_UP && args->event == STANDBY_PHASE)) {
         if (!args->negated) {
-            if ((TestCardFlagAt(args->location, CARD_FLAG_UNK_11) << 16) == 0) {
+            if (!TestCardFlagAt(args->location, CARD_FLAG_UNK_11)) {
                 InflictDamage(OPPONENT(args->player), 500);
             }
         }

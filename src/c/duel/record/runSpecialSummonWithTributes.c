@@ -19,8 +19,8 @@ s32 RunSpecialSummonWithTributes(void) {
     u32 player = MonsterRecord.player;
     u32 tributes = MonsterRecord.tributes;
     u8 first = tributes;
-    u8 second = (u16)tributes >> 8;
-    u8 third = tributes >> 16;
+    u8 second = HIGH_BYTE((u16)tributes);
+    u8 third = HIGH_HALF(tributes);
 
     switch (MonsterRecord.step) {
         case 0:

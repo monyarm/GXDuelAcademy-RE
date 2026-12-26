@@ -112,7 +112,7 @@ s32 RunBattlePicture(u16 value, u16 value2, u16 shown) {
                     }
                 }
             }
-            REG_BLDY = (SysState.frame_count >> 1 & 1) * 31;
+            REG_BLDY = HAS_BIT(SysState.frame_count, 1) * 31;
             DuelFieldState.scratch += SAVE_ANIMATION_SPEED + 1;
             if (DuelFieldState.scratch > 48) {
                 struct ObjAnime *object, *other;

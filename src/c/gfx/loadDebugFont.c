@@ -1,16 +1,16 @@
 #include "global.h"
+#include "sheets.h"
 
-extern u32 ui_system_debug_font;
-extern u32 ui_system_debug_font_pal;
+extern const u8 ui_system_debug_font_pal[];
 
 void LoadDebugFont(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v0;
-    LoadDataInWordChuncks((u32)&PLTT, &ui_system_debug_font_pal, 32);
-    LoadDataInWordChuncks((u32)&VRAM + 16384, &ui_system_debug_font, 128);
+    LOAD_PALETTES(BG_PALETTE(0), ui_system_debug_font_pal, 1);
+    LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 0), ui_system_debug_font, 128);
     v0 = 0;
-    *(u16 *)&PLTT = v0;
-    LoadDataInWordChuncks(&OBJ_PLTT, &ui_system_debug_font_pal, 32);
-    LoadDataInWordChuncks(&OBJ_VRAM, &ui_system_debug_font, 128);
-    *(u16 *)&OBJ_PLTT = v0;
+    *BG_COLOR(0) = v0;
+    LOAD_PALETTES(OBJ_PALETTE(0), ui_system_debug_font_pal, 1);
+    LoadDataInWordChuncks(&OBJ_VRAM, ui_system_debug_font, 128);
+    *OBJ_COLOR(0) = v0;
     return;
 }

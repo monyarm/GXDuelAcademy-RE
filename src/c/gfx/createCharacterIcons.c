@@ -22,5 +22,5 @@ void CreateCharacterIcons(void) {
         icon->unk_6 = 0;
         icon->unk_4 = 0;
     }
-    CopyData((void *)&OBJ_PLTT, ui_pda_duelist_icons_pal, 256);
+    CopyData(OBJ_PALETTE(0), ui_pda_duelist_icons_pal, 256);
 }

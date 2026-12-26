@@ -6,7 +6,7 @@
 // used only by cut card 5315 (Double Snare); names from the Konami card id (YGOPRODeck)
 s32 CanTargetCut5315(struct CardEffectArgs *args, u16 target) {
     u32 player = (u8)target;
-    s32 slot = target >> 8;
+    s32 slot = HIGH_BYTE(target);
     u32 card = (u16)GetMonsterCardNumber(player, slot);
     if (card > card_total_number || !card || !IsMonsterFaceUp(player, slot)) return 0;
     switch (card_number_to_id[card]) {

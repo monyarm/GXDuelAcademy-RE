@@ -43,8 +43,8 @@ void CreateMapCursor(void) {
         area = SysState.map_area;
     }
     if (area != -1) {
-        MapCursor.x = island_areas[area].pin_x << 4;
-        MapCursor.y = island_areas[area].pin_y << 4;
+        MapCursor.x = island_areas[area].pin_x * 16;
+        MapCursor.y = island_areas[area].pin_y * 16;
         SysState.map_area = area;
     } else {
         s32 count = 0;
@@ -78,11 +78,11 @@ void CreateMapCursor(void) {
             }
         }
         if (area == -1) {
-            MapCursor.x = 256 << 4;
-            MapCursor.y = 128 << 4;
+            MapCursor.x = 256 * 16;
+            MapCursor.y = 128 * 16;
         } else {
-            MapCursor.x = island_areas[area].pin_x << 4;
-            MapCursor.y = island_areas[area].pin_y << 4;
+            MapCursor.x = island_areas[area].pin_x * 16;
+            MapCursor.y = island_areas[area].pin_y * 16;
             SysState.map_area = area;
         }
     }

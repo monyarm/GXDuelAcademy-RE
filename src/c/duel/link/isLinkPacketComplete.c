@@ -5,7 +5,7 @@
 /* the packet that starts at a record of the queue: its last record follows */
 u32 IsLinkPacketComplete(s32 first) {
     u32 size = (u8)SysState.link_queue->records[first][0] + 6;
-    u16 last = (u8)size | LINK_RECORD_LAST;
+    u16 last = LOW_BYTE(size) | LINK_RECORD_LAST;
     s32 i;
 
     for (i = 0; i < size / 6 + 3; i++) {

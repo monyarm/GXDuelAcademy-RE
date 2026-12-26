@@ -24,7 +24,7 @@ void AddCardToGraveyard(u8 location) {
     if (card_number_to_id[LOCATION_CARD(location).card] == CARD_HOMUNCULUS_THE_ALCHEMIC_BEING)
         LOCATION_CARD(location).effect_value = CARD_STATS_ATTRIBUTE(card_stats[LOCATION_CARD(location).card]);
     Duelist[player].graveyard[Duelist[player].graveyard_count] = location;
-    Duelist[player].cards[slot].zone = player << 7 | ZONE_GRAVEYARD;
+    Duelist[player].cards[slot].zone = PLAYER_ZONE(player, ZONE_GRAVEYARD);
     Duelist[player].cards[slot].zone_index = Duelist[player].graveyard_count;
     Duelist[player].graveyard_count++;
 }

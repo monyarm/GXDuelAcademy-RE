@@ -10,7 +10,7 @@ void F_080BD478(void) {
     struct Dialogue *list = SysState.dialogue;
 
     if (list)
-        F_080BB8C0((list->position >> 8 << 8 | LOW_BYTE(list->position)) |
-                       (list->size >> 8 << 8 | LOW_BYTE(list->size)) << 16,
+        F_080BB8C0((HIGH_BYTE(list->position) << 8 | LOW_BYTE(list->position)) |
+                       (HIGH_BYTE(list->size) << 8 | LOW_BYTE(list->size)) << 16,
                    0, 0);
 }

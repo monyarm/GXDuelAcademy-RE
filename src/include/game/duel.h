@@ -267,6 +267,9 @@ enum Action
     ACTION_END_BATTLE = 100,
     ACTION_UNK_101 = 101,       /* sets bit 3 of 0x02020C21 */
     ACTION_NEGATE_ATTACK = 102, /* parameter: the attacker; the battle goes to its last step */
+    /* parameters: who speaks and, in the high byte, with which picture; the address of the text */
+    ACTION_SHOW_CUT_IN = 256,
+    ACTION_DUELIST_SPEAKS = 257,
 };
 
 /* the action queue takes halfwords */
@@ -333,6 +336,9 @@ enum SummonLimits
     SUMMON_LIMIT_FLIP = MASK_BIT(1),
     SUMMON_LIMIT_SPECIAL = MASK_BIT(2),
 };
+
+/* a number that an effect keeps in two of its target bytes */
+#define TARGETS_AS_NUMBER(args, n) ((args)->targets[(n) + 1] << 8 | (args)->targets[n])
 
 /* what a monster is Tributed for (CanTributeCard) */
 enum TributeFor

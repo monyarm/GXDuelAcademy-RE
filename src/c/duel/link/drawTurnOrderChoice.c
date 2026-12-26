@@ -27,7 +27,7 @@ void DrawTurnOrderChoice(void) {
     if (DuelSettings.step == 4) {
         if (CHOOSES_ORDER >= 0) color = 6;
     }
-    if (DuelSettings.step == 1) chosen = DuelSettings.timer >> 2 & 1 ? 4 : 0;
+    if (DuelSettings.step == 1) chosen = HAS_BIT(DuelSettings.timer, 2) ? 4 : 0;
     else chosen = color;
     ObjAnimeSetPalette(&DuelFieldState.objects[0], color);
     DrawQuestionTitleBar(out);

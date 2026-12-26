@@ -21,7 +21,7 @@ s32 FindCardInZones(u16 card, u32 except, u16 players, u16 zones, u16 states, u1
 
     if (found) *found = LOCATION_NONE;
     for (player = 0; player < 2; player++) {
-        if (!(players >> player & 1)) continue;
+        if (!HAS_BIT(players, player)) continue;
         zone = ZONE_MASK_MONSTER;
         while (1) {
             if (zone & zones) {

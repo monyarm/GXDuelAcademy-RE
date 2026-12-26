@@ -31,7 +31,7 @@ u16 ShowExodiaHand(void) {
             return 0;
         }
         case 1:
-            LOAD_PALETTES(&OBJ_PLTT, fx_exodia_sprites_pal, 14);
+            LOAD_PALETTES(OBJ_PALETTE(0), fx_exodia_sprites_pal, 14);
             LoadDataInWordChuncks(&OBJ_VRAM, fx_exodia_sprites, 0x8000);
             SpecialWinScreen.substep++;
             return 0;

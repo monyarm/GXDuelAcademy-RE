@@ -13,7 +13,7 @@ s32 ScrollDialogue(void) {
     s32 last;
 
     if (dialogue == NULL) return 1;
-    lines = dialogue->size >> 9;
+    lines = HIGH_BYTE(dialogue->size) / 2;
     last = lines - 1;
     if (!dialogue->unk_198_0) {
         dialogue->column = 0;
@@ -21,23 +21,23 @@ s32 ScrollDialogue(void) {
         if (dialogue->row < (u32)(lines - 2)) {
             dialogue->row++;
             dialogue->countdown = 0;
-        } else dialogue->countdown = 2 << 8;
+        } else dialogue->countdown = SCROLL_LEFT(2, 0);
         dialogue->unk_198_0 = 1;
     }
-    rows = (u16)dialogue->countdown >> 8;
+    rows = SCROLL_ROWS_LEFT(dialogue->countdown);
     if (rows != 0) {
-        pixels = (u8)dialogue->countdown;
+        pixels = SCROLL_PIXELS(dialogue->countdown);
         moved = 0;
-        pixels = (u16)dialogue->speed + pixels;
+        pixels = TEXT_SPEED_PIXELS(dialogue->speed) + pixels;
         while (pixels > 15) {
             pixels -= 16;
             moved++;
         }
         rows -= moved;
         if (rows < 0) rows = 0;
-        dialogue->countdown = (u8)pixels | (u8)rows << 8;
+        dialogue->countdown = SCROLL_LEFT(rows, pixels);
         ScrollTextBoxMap(moved);
-        if ((u16)dialogue->countdown >> 8 != 0) return 0;
+        if (SCROLL_ROWS_LEFT(dialogue->countdown) != 0) return 0;
     }
     dialogue->step = 0;
     return 1;

@@ -36,7 +36,7 @@ s32 ShowExamNumber(u32 number) {
         tiles += 2 * 32;
         LoadTiles2D(tiles, exam_ui_tiles_table[Mod(number, 10) + 14], 2, 4);
     }
-    CopyData(&OBJ_PLTT, exam_ui_palettes_table[13], 32);
+    CopyData(OBJ_PALETTE(0), exam_ui_palettes_table[13], 32);
     screen->picture_sprite_count =
         CreateSprites(screen->picture_sprites, SCREEN_POSITION(64, 24), 0x40008, 0x174, 0x200);
     for (i = 0; i < screen->picture_sprite_count; i++) {

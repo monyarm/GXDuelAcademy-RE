@@ -27,7 +27,7 @@ void LoadExamChoices(void) {
         CopyTextToBg(map, 0);
         map += 26 * 4 * 32;
     }
-    LoadTiles2D(&OBJ_VRAM, exam_ui_tiles_table[26], 1, 2);
+    LoadTiles2D(OBJ_TILE_ADDRESS(0), exam_ui_tiles_table[26], 1, 2);
     CopyData(BG_PALETTE(48), exam_ui_palettes_table[26], 32);
     for (i = 0; i <= 1; i++) {
         screen->arrows[i] = AllocateSprite(i * 224 + 8, 112, 0);

@@ -33,7 +33,7 @@ u32 CreateDateSprites(u32 day, u32 tile, u32 palette, struct Sprite **sprites) {
     }
     sprites[0]->scale_x = shown;
     LOAD_PALETTES(OBJ_PALETTE(palette), ui_system_debug_font_pal, 1);
-    *(u16 *)&PLTT = 0;
+    *BG_COLOR(0) = 0;
     FadeScreenToBlack();
     return count;
 }

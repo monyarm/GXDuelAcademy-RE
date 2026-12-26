@@ -12,7 +12,7 @@ extern const void *const island_map_panel_palettes[];
 const char *LoadAreaName(u16 area);
 
 #define CURSOR_IS_ON(area) \
-    (island_areas[area].pin_x << 4 == MapCursor.x && island_areas[area].pin_y << 4 == MapCursor.y)
+    (island_areas[area].pin_x * 16 == MapCursor.x && island_areas[area].pin_y * 16 == MapCursor.y)
 
 /* slides in the name of the area the cursor is on, and out again when it leaves */
 void RunMapAreaName(void) {

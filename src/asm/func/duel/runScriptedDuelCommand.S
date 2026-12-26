@@ -77,7 +77,7 @@ RunScriptedDuelCommand:
 .L_skip_14:
     add	r0, r5, #0
     add	r1, r4, #0
-    bl	F_08009CC4
+    bl	ShowDuelistSpeech
     b	.L_skip_15
     .ltorg
 .L_skip_4:

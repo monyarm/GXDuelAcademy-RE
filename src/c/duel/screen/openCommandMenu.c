@@ -9,7 +9,7 @@ s32 AnimateCommandMenuOpening(void);
 s32 OpenCommandMenu(u32 mask) {
     if (DuelFieldState.step == 0) {
         DuelState.command = 0;
-        while (!(mask & 1 << (u8)DuelState.command)) DuelState.command++;
+        while (!(mask & MASK_BIT((u8)DuelState.command))) DuelState.command++;
         DuelFieldState.flags &= ~FIELD_CURSOR_SHOWN;
         LoadCommandMenu(mask);
         DuelFieldState.step++;

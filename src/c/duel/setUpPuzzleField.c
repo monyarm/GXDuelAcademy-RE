@@ -40,7 +40,7 @@ void SetUpPuzzleField(void) {
     BgResetOffsets();
     ClearScreenFade();
     REG_BG0CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(0);
-    LOAD_PALETTES((void *)&PLTT, ui_system_debug_font_pal, 1);
-    *(u16 *)&PLTT = 0;
+    LOAD_PALETTES(BG_PALETTE(0), ui_system_debug_font_pal, 1);
+    *BG_COLOR(0) = 0;
     LaterScreen.step = 0;
 }

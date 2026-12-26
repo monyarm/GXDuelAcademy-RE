@@ -17,7 +17,7 @@ void LoadShopkeeper(u16 sadie) {
     data++;
     for (i = 0; i < 48; i++) {
         ShopState.face_banks[i][0] = *data;
-        ShopState.face_banks[i][1] = *data >> 8;
+        ShopState.face_banks[i][1] = HIGH_BYTE(*data);
         data++;
     }
     size = 48 * 64;

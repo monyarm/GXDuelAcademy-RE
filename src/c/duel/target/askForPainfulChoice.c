@@ -12,16 +12,15 @@ s32 Random(void);
 static inline u8 GetAskedLocation(s32 i) {
     u32 location;
 
-    if (i & 1) location = DUEL_FIELD->select.request_args[i / 2] >> 8;
-    else location = (u8)DUEL_FIELD->select.request_args[i / 2];
+    if (i % 2) location = HIGH_BYTE(DUEL_FIELD->select.request_args[i / 2]);
+    else location = LOW_BYTE(DUEL_FIELD->select.request_args[i / 2]);
     return location;
 }
 
 static inline u32 SwapPlayer(u8 location) {
     u32 other;
 
-    if (location != LOCATION_NONE)
-        other = (OPPONENT((u8)(location & LOCATION_PLAYER_BIT) >> 7) & 1) << 7 | LOCATION_SLOT(location);
+    if (location != LOCATION_NONE) other = LOCATION(OPPONENT(PLACE_PLAYER(location)), location);
     else other = LOCATION_NONE;
     return other;
 }
@@ -34,8 +33,8 @@ s32 AskForPainfulChoice(void) {
         case 0:
             if (DUEL_FIELD->select.request_player) {
                 s32 card = Random() % 5;
-                u8 chosen = card & 1 ? DUEL_FIELD->select.request_args[card / 2] >> 8
-                                     : (u8)DUEL_FIELD->select.request_args[card / 2];
+                u8 chosen = card & 1 ? HIGH_BYTE(DUEL_FIELD->select.request_args[card / 2])
+                                     : LOW_BYTE(DUEL_FIELD->select.request_args[card / 2]);
                 DUEL_FIELD->select.answers[0] = chosen;
                 QueueActionParam(ACTION_SHOW_CARD, chosen);
                 return 1;

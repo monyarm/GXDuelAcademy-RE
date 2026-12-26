@@ -67,7 +67,7 @@ void DrawCommandMenu(void) {
     else if (DuelFieldState.layout == 0 && DuelFieldState.cursor_row == 5) x -= 8;
     if (y - CommandMenu.count * 16 < 0) y = CommandMenu.count * 16;
     for (i = 1, right = CellX(cells) + x; i < 16; i++) {
-        if (DuelState.commands >> i & 1) {
+        if (HAS_BIT(DuelState.commands, i)) {
             u8 slides = i > 1 && CommandMenu.count > 1;
 
             y -= 16;
@@ -75,7 +75,7 @@ void DrawCommandMenu(void) {
                 u16 palette = 0;
 
                 if (i == DuelState.command) {
-                    palette = CommandMenu.wait >> 2 & 1 ? 0 : card_command_palettes[i];
+                    palette = HAS_BIT(CommandMenu.wait, 2) ? 0 : card_command_palettes[i];
                     AddOamEntry(SCREEN_POSITION(x - 18, slides ? y - StillClosed(speed) : y), OBJ_16x16,
                                 OBJ_TILE(446 + i * 2, 0, card_command_palettes[i]));
                 }

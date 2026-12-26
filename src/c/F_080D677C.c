@@ -12,6 +12,6 @@ void F_080D677C(u16 a0) {
     } else {
         v0 = 1799;
     }
-    DrawTextMaskOnTiles((u32)&VRAM + 17344, v0);
+    DrawTextMaskOnTiles(BG_TILE_ADDRESS(1, 30), v0);
     return;
 }

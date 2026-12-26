@@ -19,7 +19,7 @@ u16 CountUnusedCards(u16 *counts, u16 categories, u16 stat, u16 op, u16 value) {
     CountCardsInDecks(used);
     if (counts) FastClearMemory(counts, (card_total_number + 1) * 2);
     for (card = 1; card <= card_total_number; card++) {
-        s32 count = (u8)SaveData.cards[card - 1].count - used[card];
+        s32 count = LOW_BYTE(SaveData.cards[card - 1].count) - used[card];
         s32 bit;
         s32 number;
 
@@ -33,7 +33,7 @@ u16 CountUnusedCards(u16 *counts, u16 categories, u16 stat, u16 op, u16 value) {
                 continue;
         } else {
             bit = 7;
-            if (!(categories >> bit & 1)) continue;
+            if (!HAS_BIT(categories, bit)) continue;
         }
         number = GetCardStat(card, stat);
         if (number >= 0 && !(u16)F_080ABBA0(op, number, value)) continue;

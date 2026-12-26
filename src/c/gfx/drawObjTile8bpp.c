@@ -4,7 +4,7 @@ void SetObjPixel8bpp(s32 x, s32 y, u8 color, u16 tile);
 
 void DrawObjTile8bpp(u32 position, u16 to, const u8 *pixels, u8 palette) {
     u16 x = position;
-    u16 y = position >> 16;
+    u16 y = HIGH_HALF(position);
     s32 row, column;
 
     for (row = 0; row < 8; row++) {

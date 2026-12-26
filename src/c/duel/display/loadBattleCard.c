@@ -20,7 +20,7 @@ void DrawTile4bppOn8bpp(u32 position, u16 color, const void *tile, u32 canvas);
 extern const u8 icon_attribute_small_light[], icon_attribute_small_light_pal[];
 
 #define FRAME_TILE   (side * 296 + 2)
-#define FRAME_CANVAS ((u16)FRAME_TILE | 14 << 16 | 0x4000000)
+#define FRAME_CANVAS ((u16)FRAME_TILE | 14 << 16 | 0x400 << 16)
 #define NAME_TILES   (BG_TILE_ADDRESS(1, 0x1E + side * 296))
 
 /* one of the two cards of a battle's picture: side 0 on the left, 1 on the right */

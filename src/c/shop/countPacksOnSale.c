@@ -8,7 +8,7 @@ u16 CountPacksOnSale(void) {
     s32 i;
 
     for (i = 0; i < PACK_COUNT; i++) {
-        if (i > 31 ? (ShopState.packs_on_sale_2 >> (i - 32)) & 1 : (ShopState.packs_on_sale >> i) & 1)
+        if (i > 31 ? HAS_BIT(ShopState.packs_on_sale_2, i - 32) : HAS_BIT(ShopState.packs_on_sale, i))
             count += SaveData.packs[i].stock;
     }
     return count;

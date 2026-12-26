@@ -22,7 +22,7 @@ void LoadCommandMenu(u16 commands) {
     TextState.large = 0;
     SELECT_FONT_GLYPHS();
     for (i = 1; i < 16; i++) {
-        if (commands >> i & 1) {
+        if (HAS_BIT(commands, i)) {
             const char *text;
             s32 width;
 

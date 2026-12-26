@@ -5,7 +5,7 @@
 #include "structs/EffectContext.h"
 
 s32 EffectKarateMan(struct CardEffectArgs *args) {
-    if (!args->negated && (LOCATION_CARD(args->location).zone & 127) == ZONE_MONSTER) {
+    if (!args->negated && PLACE_ZONE(LOCATION_CARD(args->location).zone) == ZONE_MONSTER) {
         if (EffectContext.handler_step == EFFECT_HANDLER_STEP_START) {
             QueueUseOncePerTurnEffect(args->location);
             return EFFECT_HANDLER_STEP_127;

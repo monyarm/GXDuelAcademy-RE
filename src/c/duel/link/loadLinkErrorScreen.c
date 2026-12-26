@@ -31,7 +31,7 @@ s32 LoadLinkErrorScreen(void) {
     SysState.unk_174 = 1;
     REG_BG0CNT = BGCNT_PRIO(0) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(0);
     REG_BG1CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(1);
-    LOAD_PALETTES(&PLTT, ui_system_debug_font_pal, 1);
+    LOAD_PALETTES(BG_PALETTE(0), ui_system_debug_font_pal, 1);
     LOAD_PALETTES(BG_PALETTE(10), bg_menu_d_pal_0, 1);
     LOAD_TILES(BG_TILE_ADDRESS(1, 1), bg_menu_d);
     CopyScreenMap(BG_MAP(1), bg_menu_d_map_0, 0x141E, 0, 0);

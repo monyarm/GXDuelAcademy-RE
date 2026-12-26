@@ -20,7 +20,7 @@ void DrawPasswordCardFrame(u16 card) {
     for (i = 0; i < *cell_count; i++) {
         u16 at = *cells++;
         u16 entry = *cells++;
-        u16 place = ((at & 63) + (at >> 8) * FRAME_WIDTH) * 32;
+        u16 place = ((at & 63) + HIGH_BYTE(at) * FRAME_WIDTH) * 32;
         u16 flips = entry & SCREEN_FLIP_MASK;
         u16 tile = entry & SCREEN_ID_MASK;
 

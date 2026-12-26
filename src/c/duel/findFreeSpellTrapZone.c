@@ -3,7 +3,7 @@
 
 /* not one in the mask of zones; -1 without one */
 s32 FindFreeSpellTrapZone(u32 player, u32 taken) {
-    u32 bit = 1 << 5;
+    u32 bit = 32;
     s32 zone;
 
     for (zone = 5; zone <= 9; zone++) {

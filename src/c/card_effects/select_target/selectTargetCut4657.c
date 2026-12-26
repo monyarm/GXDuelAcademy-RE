@@ -12,7 +12,7 @@ s32 SelectTargetCut4657(struct CardEffectArgs *args) {
     switch (EffectContext.select_target_step) {
         case 0:
             args->target_count = 0;
-            if (!F_08010C10(args->player, 1, 0)) return 1;
+            if (!CountMonstersInState(args->player, 1, 0)) return 1;
             AskQuestion(str_select_your_monster_to_equip);
             EffectContext.select_target_step++;
             return 0;

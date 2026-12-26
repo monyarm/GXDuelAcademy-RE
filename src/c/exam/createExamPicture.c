@@ -12,7 +12,7 @@ void CreateExamPicture(u32 which) {
     u32 i;
 
     LoadTiles2D(OBJ_TILE_ADDRESS(0x174), exam_ui_tiles_table[which + 10], 12, 4);
-    CopyData(&OBJ_PLTT, exam_ui_palettes_table[which + 10], 32);
+    CopyData(OBJ_PALETTE(0), exam_ui_palettes_table[which + 10], 32);
     screen->picture_sprite_count =
         CreateSprites(screen->picture_sprites, SCREEN_POSITION(72, 64), 0x4000C, 0x174, 0x200);
     for (i = 0; i < screen->picture_sprite_count; i++) {

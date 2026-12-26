@@ -17,15 +17,15 @@ s32 SelectTargetGroundCollapse(struct CardEffectArgs *args) {
         case 1:
             if (PickFieldPlace()) {
                 u32 at = DUEL_FIELD->select.picked_place;
-                u8 player = LOCATION_PLAYER((u8)at);
+                u8 player = PLACE_PLAYER(at);
                 u8 zone = LOCATION_SLOT(at);
-                s32 slot = (at >> 8) & 0x7F;
+                s32 slot = LOCATION_SLOT(HIGH_BYTE(at));
                 if (zone == 0 && DUEL_FIELD->select.field[player][slot] == LOCATION_NONE &&
-                    !((Duelist[player].blocked_monster_zones >> slot) & 1)) {
+                    !HAS_BIT(Duelist[player].blocked_monster_zones, slot)) {
                     u16 side;
                     PlaySfx(SOUND_CONFIRM);
-                    side = (player & 1) << 7;
-                    AddEffectTarget(args, side | (slot & 0x7F));
+                    side = LOCATION(player, 0);
+                    AddEffectTarget(args, side | LOCATION_SLOT(slot));
                     QueueActionParam(PLAYER_ACTION(args->player, 7), (u8)side | (slot << 8));
                     EffectContext.select_target_step++;
                 } else {
@@ -40,13 +40,13 @@ s32 SelectTargetGroundCollapse(struct CardEffectArgs *args) {
         case 3:
             if (PickFieldPlace()) {
                 u32 at = DUEL_FIELD->select.picked_place;
-                u8 player = LOCATION_PLAYER((u8)at);
+                u8 player = PLACE_PLAYER(at);
                 u8 zone = LOCATION_SLOT(at);
-                s32 slot = (at >> 8) & 0x7F;
+                s32 slot = LOCATION_SLOT(HIGH_BYTE(at));
                 if (zone == 0 && DUEL_FIELD->select.field[player][slot] == LOCATION_NONE &&
-                    !((Duelist[player].blocked_monster_zones >> slot) & 1)) {
-                    u16 side = (player & 1) << 7;
-                    u32 location = side | (slot & 0x7F);
+                    !HAS_BIT(Duelist[player].blocked_monster_zones, slot)) {
+                    u16 side = LOCATION(player, 0);
+                    u32 location = side | LOCATION_SLOT(slot);
                     if (args->targets[0] != location) {
                         PlaySfx(SOUND_CONFIRM);
                         AddEffectTarget(args, location);

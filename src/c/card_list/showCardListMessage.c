@@ -42,10 +42,10 @@ void ShowCardListMessage(u16 message) {
             return;
     }
     size = F_080B9C80(text, 20, 10, 1);
-    DebugPrintf(str_dbgprint_d_n, size >> 16);
+    DebugPrintf(str_dbgprint_d_n, HIGH_HALF(size));
     DebugPrintf(str_dbgprint2_d_n, (u16)size);
     JustReturnsToo();
-    if (size >> 16 > 9) flags = 0;
+    if (HIGH_HALF(size) > 9) flags = 0;
     InitTextBox(&CardListTextBox, &ScreenWork, 0x120, 5, flags);
     ShowTextBoxFitted(TEXT_BOX_SIZE(20, 10), 0, text);
     CardListScreen.text_box_shown = 1;

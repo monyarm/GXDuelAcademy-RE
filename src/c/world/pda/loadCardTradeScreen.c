@@ -58,7 +58,7 @@ void LoadCardTradeScreen(u16 traded) {
     LOAD_PALETTES(BG_PALETTE(2), ui_system_debug_font_pal, 1);
     map = BG_COLOR(40);
     *map = 0;
-    LOAD_PALETTES(&PLTT, bg_gray_panels_pal_0, 1);
+    LOAD_PALETTES(BG_PALETTE(0), bg_gray_panels_pal_0, 1);
     LoadDataInWordChuncks(BG_PALETTE(1), bg_gray_panels_pal_0 + (SaveData.player.dorm + 1) * 32, 32);
     LOAD_TILES(BG_TILE_ADDRESS(1, 2), bg_gray_panels);
     map = (u16 *)BG_MAP(3);

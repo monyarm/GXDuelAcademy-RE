@@ -18,7 +18,7 @@ void DrawTextBoxSprites(s32 x, s32 y) {
     if (box == NULL || SysState.obj_affine == NULL) return;
     tall = 3;
     rows = box->height;
-    top = y + (s8)(box->offset >> 8) - rows * 4;
+    top = y + (s8)HIGH_BYTE(box->offset) - rows * 4;
     while (rows > 0) {
         while (rows < 1 << tall) tall--;
         wide = 3;

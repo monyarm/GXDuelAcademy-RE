@@ -7,8 +7,8 @@ void ShowTextBox(u32 size, u32 style, const void *text) {
     if (box) {
         box->width = size;
         box->max_width = size;
-        box->height = size >> 16;
-        box->max_height = size >> 16;
+        box->height = HIGH_HALF(size);
+        box->max_height = HIGH_HALF(size);
         if (box->flags & TEXT_BOX_ON_BG) {
             if (style != box->style) {
                 LoadTextBoxPalette((u16 *)BG_PALETTE(box->palette), style);

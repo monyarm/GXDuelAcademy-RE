@@ -6,7 +6,7 @@
 
 void ActionHighlightZone(void) {
     u8 location = ActionQueue.current.params[0];
-    u32 zones = 1 << ((LOCATION_CARD(location).zone & 127) + (LOCATION_CARD(location).zone_index & 127) +
+    u32 zones = 1 << (PLACE_ZONE(LOCATION_CARD(location).zone) + (LOCATION_CARD(location).zone_index & 127) +
                       LOCATION_PLAYER(LOCATION_CARD(location).zone) * 11);
 
     if (ActionQueue.current.params[1]) zones |= 1 << (2 * 11);

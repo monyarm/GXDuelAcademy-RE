@@ -12,6 +12,6 @@ void F_080D474C(void) {
 
     LoadCardStatIcons();
     LOAD_TILES(BG_TILE_ADDRESS(2, 0xAA), ui_deck_slot_blink);
-    LoadDataInWordChuncks((void *)palette, ui_deck_slot_blink_pal_0, 32);
+    LOAD_PALETTES((void *)palette, ui_deck_slot_blink_pal_0, 1);
     *palette = 0x294A;
 }

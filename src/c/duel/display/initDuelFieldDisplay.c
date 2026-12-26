@@ -10,7 +10,7 @@ void DrawLifePoints(u32 player, u32 number);
 
 s32 InitDuelFieldDisplay(void) {
     FastClearMemory(&DuelFieldState, sizeof DuelFieldState);
-    *(u8 *)((u8 *)&DuelFieldState + 0x14) = 255;
+    DuelFieldState.info_card = 255;
     DuelFieldState.layout = SAVE_OPTIONS.unk_1_6;
     DuelFieldState.cursor_column = 2;
     DuelFieldState.cursor_row = 1;

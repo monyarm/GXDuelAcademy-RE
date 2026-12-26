@@ -6,5 +6,5 @@
 u32 CreateDateSprites(u32 day, u32 tile, u32 palette, struct Sprite **sprites);
 
 void CreateRoomDate(void) {
-    RoomState.counters[0] = CreateDateSprites(SaveData.today, 240 << 2, 15, RoomState.sprites);
+    RoomState.counters[0] = CreateDateSprites(SaveData.today, 960, 15, RoomState.sprites);
 }

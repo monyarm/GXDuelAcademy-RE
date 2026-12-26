@@ -13,10 +13,10 @@ s32 EffectCut5009(struct CardEffectArgs *args) {
     if (!args->negated && args->target_count == 2) {
         u16 first = args->targets[0];
         u32 player = args->targets[0];
-        u32 zone = first >> 8;
+        u32 zone = HIGH_BYTE(first);
         u16 second = args->targets[1];
         u32 second_player = second;
-        u32 second_zone = second >> 8;
+        u32 second_zone = HIGH_BYTE(second);
 
         if (GetMonsterCardNumber(player, zone) && IsMonsterFaceUp(player, zone) &&
             GetMonsterCardNumber(second_player, second_zone) && IsMonsterFaceUp(second_player, second_zone))

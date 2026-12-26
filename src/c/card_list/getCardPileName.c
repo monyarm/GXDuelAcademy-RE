@@ -21,7 +21,7 @@ const char *GetCardPileName(u16 location) {
         }
     }
     if (BIT(location, 7)) {
-        switch (location & 127) {
+        switch (LOCATION_SLOT(location)) {
             case ZONE_GRAVEYARD:
                 return str_opponents_graveyard;
             case ZONE_REMOVED:
@@ -38,7 +38,7 @@ const char *GetCardPileName(u16 location) {
                 return subtype_name_field;
         }
     } else {
-        switch (location & 127) {
+        switch (LOCATION_SLOT(location)) {
             case ZONE_GRAVEYARD:
                 return str_your_graveyard;
             case ZONE_REMOVED:

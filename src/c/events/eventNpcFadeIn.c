@@ -12,7 +12,7 @@ void SetLayerPosition(u16 layer, u32 position);
 /* at a place */
 s32 EventNpcFadeIn(const u16 *args) {
     u32 character = args[0] & 0xFF;
-    s32 place = args[0] >> 8;
+    s32 place = HIGH_BYTE(args[0]);
     u16 done = 0;
     u32 i;
 
@@ -42,7 +42,7 @@ s32 EventNpcFadeIn(const u16 *args) {
     }
     for (i = 0; i <= 1; i++) {
         if (RoomNpcs.manager.layers[i].character == character) {
-            SetLayerPosition(i, table_17D6F8C[place] | 88 << 16);
+            SetLayerPosition(i, POSITION(table_17D6F8C[place], 88));
             RoomNpcs.slides[i].x = table_17D6F8C[place];
             RoomNpcs.slides[i].y = 88;
         }

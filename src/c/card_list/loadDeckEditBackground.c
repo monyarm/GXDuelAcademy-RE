@@ -29,7 +29,7 @@ void LoadDeckEditBackground(void) {
                     CopyDeckEditMap(4);
                     break;
             }
-            CardPileBackgroundLoad((u8 *)&CardListScreen + 0x800, 2, 0, 5, 70, scene_deck_part_marks);
+            CardPileBackgroundLoad((u8 *)CardListScreen.bg_maps[1], 2, 0, 5, 70, scene_deck_part_marks);
             break;
     }
 }

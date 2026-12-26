@@ -17,7 +17,7 @@ s32 CanEquipUnionMonster(s32 player, s32 location, s32 target) {
     if (card_number_to_id[LOCATION_CARD(target).card] != union_partners[i].partners[0] &&
         card_number_to_id[LOCATION_CARD(target).card] != union_partners[i].partners[1])
         return 0;
-    if ((LOCATION_CARD(target).zone & 127) != ZONE_MONSTER || !LOCATION_CARD(target).face_up) return 0;
+    if (PLACE_ZONE(LOCATION_CARD(target).zone) != ZONE_MONSTER || !LOCATION_CARD(target).face_up) return 0;
     if (FindEquippedUnion(target) != LOCATION_NONE || FindEmptySpellTrapZone(player) == -1) return 0;
     if (!TestCardFlagAt(location, CARD_FLAG_ONCE_PER_TURN_EFFECT_2)) return 0;
     return 1;

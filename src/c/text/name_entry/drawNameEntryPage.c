@@ -17,21 +17,21 @@ void DrawShadowedCharacter(u32 two_bytes, u32 code, u16 x, u16 y);
 #define FIRST_TILE   29
 
 /* one of the row's two words */
-#define DRAW_WORD()                                                   \
-    for (i = 0; i < 8; i++) {                                         \
-        u32 code = *(s8 *)word >= 0 ? *word : word[0] << 8 | word[1]; \
-                                                                      \
-        if (*word == 0) break;                                        \
-        if (code >= 0x80) {                                           \
-            DrawShadowedCharacter(1, code, x, y);                     \
-            x += 16;                                                  \
-            word += 2;                                                \
-            i++;                                                      \
-        } else {                                                      \
-            DrawShadowedCharacter(0, code, x, y);                     \
-            x += 8;                                                   \
-            word++;                                                   \
-        }                                                             \
+#define DRAW_WORD()                                            \
+    for (i = 0; i < 8; i++) {                                  \
+        u32 code = *(s8 *)word >= 0 ? *word : SJIS_CODE(word); \
+                                                               \
+        if (*word == 0) break;                                 \
+        if (code >= 0x80) {                                    \
+            DrawShadowedCharacter(1, code, x, y);              \
+            x += 16;                                           \
+            word += 2;                                         \
+            i++;                                               \
+        } else {                                               \
+            DrawShadowedCharacter(0, code, x, y);              \
+            x += 8;                                            \
+            word++;                                            \
+        }                                                      \
     }
 
 /* the letters or words of the page */
@@ -84,7 +84,7 @@ void DrawNameEntryPage(void) {
                     DrawShadowedCharacter(1, code, x, y);
                 } else {
                     DrawShadowedCharacter(0, (u8)code, x, y);
-                    DrawShadowedCharacter(0, code >> 8, x + 8, y);
+                    DrawShadowedCharacter(0, HIGH_BYTE(code), x + 8, y);
                 }
                 x += 16;
                 if (i == 4) x += 8;

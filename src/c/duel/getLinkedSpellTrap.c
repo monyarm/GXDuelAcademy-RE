@@ -8,7 +8,7 @@ s32 GetLinkedSpellTrap(s32 location) {
 
     for (i = 0; i < LOCATION_CARD(location).linked_by_count; i++) {
         u16 link = LOCATION_CARD(location).linked_by[i];
-        s32 kind = link >> 8;
+        s32 kind = HIGH_BYTE(link);
         u8 linked = link;
 
         if (kind == 6 && LOCATION_SLOT(LOCATION_CARD(linked).zone) == ZONE_SPELL_TRAP) return linked;

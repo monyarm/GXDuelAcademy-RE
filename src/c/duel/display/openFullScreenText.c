@@ -6,7 +6,7 @@
 void OpenFullScreenText(const void *text) {
     DuelFieldState.scratch = 0;
     DuelFieldState.scratch_2 = 0;
-    ((u16 *)&DuelFieldState)[15] = 0;
+    DuelFieldState.text_width = 0;
     InitTextCanvasWrap(32, 2, 1, 2);
     TextState.ascii = USES_ASCII_FONT();
     TextState.large = 1;

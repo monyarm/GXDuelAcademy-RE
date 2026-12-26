@@ -623,7 +623,7 @@ RunAction:
     bl	ActionShowCutIn
     b	.L_skip_2
 .L_case_105:
-    bl	F_0801F35C
+    bl	ActionDuelistSpeaks
     b	.L_skip_2
 .L_case_103:
     movs	r4, #0

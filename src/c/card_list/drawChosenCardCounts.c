@@ -34,7 +34,7 @@ void DrawChosenCardCounts(u16 list, u16 index) {
                     count = entry->location;
                     if (count > 99) count = 99;
                     second = 2;
-                    other = GetCardLocationInList((list + 1) & 1, card);
+                    other = GetCardLocationInList(OTHER_LIST_OF(list), card);
                     break;
                 case CARD_LIST_DECK:
                     other = entry->mark;

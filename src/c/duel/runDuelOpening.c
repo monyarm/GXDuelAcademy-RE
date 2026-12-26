@@ -25,7 +25,8 @@ s32 RunDuelOpening(void) {
     switch (DUEL_FIELD->select.phase_state) {
         case 0:
             QueueActionParams3(ACTION_SET_LIFE_POINTS, DuelProgress.shown_life_points[0],
-                               DuelProgress.shown_life_points[0] >> 16, DuelProgress.shown_life_points[1]);
+                               HIGH_HALF(DuelProgress.shown_life_points[0]),
+                               DuelProgress.shown_life_points[1]);
             QueueActionParam(28, 0);
             if (LinkMatch.match_length == 3) QueueActionParam(ACTION_SHOW_DUEL_NUMBER, LinkMatch.duel_count);
             DUEL_FIELD->select.phase_state++;

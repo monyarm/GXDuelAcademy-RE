@@ -18,7 +18,7 @@ s32 EffectGroundCollapse(struct CardEffectArgs *args) {
         s32 zone = LOCATION_SLOT(targets[i]);
 
         if (DUEL_FIELD->select.field[player][zone] != LOCATION_NONE) return 0;
-        if (Duelist[player].blocked_monster_zones >> zone & 1) return 0;
+        if (HAS_BIT(Duelist[player].blocked_monster_zones, zone)) return 0;
     }
     for (i = 0; i <= 1; i++) {
         u8 *target = targets + i;

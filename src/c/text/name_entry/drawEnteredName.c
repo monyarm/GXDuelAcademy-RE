@@ -19,8 +19,8 @@ void DrawEnteredName(void) {
             x += 8;
             text++;
         } else {
-            DrawSjisGlyph(text[0] << 8 | text[1], x, y + 1, 15);
-            DrawSjisGlyph(text[0] << 8 | text[1], x, y, 7);
+            DrawSjisGlyph(SJIS_CODE(text), x, y + 1, 15);
+            DrawSjisGlyph(SJIS_CODE(text), x, y, 7);
             i++;
             x += 16;
             text += 2;

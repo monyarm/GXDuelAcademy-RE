@@ -17,7 +17,7 @@ void RunShowCardScreen(void);
 void RunMessageScreen(void);
 void RunFullScreenTextScreen(void);
 void RunCutInScreen(void);
-void F_0800AF48(void);
+void RunDuelistSpeakingScreen(void);
 void RunMatchResultScreen(void);
 void RunFieldLayoutScreen(void);
 void RunLifePointsScreen(void);
@@ -87,8 +87,8 @@ s32 RunDuelScreenState(void) {
             case DUEL_SCREEN_FULL_TEXT:
                 RunFullScreenTextScreen();
                 break;
-            case DUEL_SCREEN_UNK_28:
-                F_0800AF48();
+            case DUEL_SCREEN_DUELIST_SPEAKS:
+                RunDuelistSpeakingScreen();
                 break;
             case DUEL_SCREEN_CUT_IN:
                 RunCutInScreen();

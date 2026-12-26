@@ -1,4 +1,6 @@
 #include "global.h"
+#include "game/duel.h"
+#include "game/duel.h"
 #include "structs/ActionQueue.h"
 #include "structs/DuelEngine.h"
 
@@ -24,10 +26,10 @@ s32 RunReceivedAction(void) {
             return 1;
         default:
             switch (ActionQueue.current.id & 0xFFF) {
-                case 12:
-                case 41:
-                case 42:
-                case 43:
+                case ACTION_BEGIN_TURN:
+                case ACTION_GAIN_LP:
+                case ACTION_DAMAGE:
+                case ACTION_PAY_LP:
                     PlayDuelMusic();
                     break;
             }

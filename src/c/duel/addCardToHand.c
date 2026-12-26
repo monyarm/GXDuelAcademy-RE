@@ -13,7 +13,7 @@ void AddCardToHand(s32 player, u8 location) {
     s32 slot = LOCATION_SLOT(location);
 
     if (Duelist[player].hand_count > 126u) return;
-    Duelist[owner].cards[slot].zone = (player & 1) << 7 | ZONE_HAND;
+    Duelist[owner].cards[slot].zone = PLAYER_ZONE(player & 1, ZONE_HAND);
     Duelist[owner].cards[slot].zone_index = Duelist[player].hand_count;
     Duelist[player].hand[Duelist[player].hand_count] = location;
     Duelist[player].hand_count = (u16)(Duelist[player].hand_count + 1);

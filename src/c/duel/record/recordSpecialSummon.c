@@ -14,8 +14,8 @@ void RecordSpecialSummon(u32 player, u16 location, u16 defense, u16 face_up, u16
     MonsterRecord.player = player;
     MonsterRecord.zone_index = LOCATION_CARD(location).zone_index;
     zone = FindFreeMonsterZone(player, 0);
-    MonsterRecord.zone = zone & 0x7F;
-    MonsterRecord.zone_player = (zone >> 7) % 2;
+    MonsterRecord.zone = PLACE_ZONE(zone);
+    MonsterRecord.zone_player = LOCATION_U8_PLAYER(zone) % 2;
     MonsterRecord.tributes = NO_TRIBUTES;
     MonsterRecord.face_up = face_up;
     MonsterRecord.defense_position = defense;

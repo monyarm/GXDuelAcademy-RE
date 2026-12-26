@@ -18,5 +18,5 @@ void LoadIslandMap(u32 map) {
     LoadDataInWordChuncks(IslandMapCells, island_map_banks[map]->data, island_map_banks[map]->size);
     top = MapScreen.drawn_x >> 3;
     for (i = 0; i < 32; i++) DrawMapColumn(map, (i + top) & 63, (i + top) & 31, 64, 32);
-    CopyData((void *)&PLTT, island_map_palettes[map], 480);
+    CopyData(BG_PALETTE(0), island_map_palettes[map], 480);
 }

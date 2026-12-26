@@ -11,7 +11,7 @@ s32 HalveAtkForOpponent(struct CardEffectArgs *args) {
     u16 target = LOCATION_CARD(args->location).link_target;
 
     if (args->negated || target == LOCATION_NONE) return 0;
-    if (LOCATION_CARD(target).zone & 127) return 0;
+    if PLACE_ZONE (LOCATION_CARD(target).zone) return 0;
     if (LOCATION_CARD(target).face_up) {
         s32 player = OPPONENT(LOCATION_PLAYER(LOCATION_CARD(target).zone));
 

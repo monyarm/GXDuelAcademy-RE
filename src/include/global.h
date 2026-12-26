@@ -21,12 +21,17 @@ typedef signed int s32;
    and the zero shifts. */
 #define MASK_BIT(n)            (1 << (n))
 #define BIT(x, n)              (MASK_BIT(n) & (x))
+#define HAS_BIT(x, n)          ((x) >> (n) & 1)
 #define FIELD(x, start, width) ((((MASK_BIT(width) - 1) << (start)) & (x)) >> (start))
 
 /* two values in one halfword, where the original does not use bitfields */
 #define LOW_BYTE(halfword)  ((u8)(halfword))
 #define HIGH_BYTE(halfword) ((halfword) >> 8)
 #define HALFWORD(low, high) ((u8)(low) | (u8)(high) << 8)
+/* and of a word that holds two halfwords: a position, a size, two parameters */
+#define LOW_HALF(word)    ((u16)(word))
+#define HIGH_HALF(word)   ((word) >> 16)
+#define HALVES(low, high) ((low) | (high) << 16)
 
 /* STATIC_ASSERT(condition, name): stops the compiler with "size of array `name' is negative" when the
    condition does not hold; emits nothing.  ASSERT_SIZE(ShopState, 0x2BF8): the size of struct ShopState. */

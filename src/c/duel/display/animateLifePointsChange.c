@@ -13,7 +13,7 @@ void DrawLifePointsChange(u32 player, u32 amount, u32 gain);
 void DrawLifePoints(u32 player, u32 points);
 
 /* what is counted so far, a word in two halfwords */
-#define GET_COUNTED() (DuelFieldState.scratch_2 << 16 | DuelFieldState.scratch)
+#define GET_COUNTED() HALVES(DuelFieldState.scratch, DuelFieldState.scratch_2)
 #define SET_COUNTED(value)            \
     DuelFieldState.scratch = (value); \
     DuelFieldState.scratch_2 = (value) >> 16;

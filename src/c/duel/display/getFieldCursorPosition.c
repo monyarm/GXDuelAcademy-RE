@@ -6,7 +6,7 @@
 /* where the cursor is drawn at one of its places (PlaceToCursor), as SCREEN_POSITION */
 u32 GetFieldCursorPosition(u16 place) {
     u32 column = (u8)place;
-    u32 row = place >> 8;
+    u32 row = HIGH_BYTE(place);
     u16 x = field_positions_2[row - 1][column].x;
     u16 y = field_positions_2[row - 1][column].y;
     u32 count;

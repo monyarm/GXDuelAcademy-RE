@@ -9,7 +9,7 @@ u32 GetNextSortOrder(void) {
     for (i = 1; i < 12; i++) {
         u16 order = (CardListScreen.box_choice + i) % 12;
 
-        if ((data->unk_E18C >> order) & 1) return order;
+        if HAS_BIT (data->unk_E18C, order) return order;
     }
     return CardListScreen.box_choice;
 }

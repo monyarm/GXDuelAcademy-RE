@@ -19,11 +19,11 @@ void BgResetHorizontalOffsets(void);
 s32 RunCutIn(u8 character, u8 picture) {
     switch (picture) {
         case 0:
-            if (TALKING_LEFT >> character & 1) CUTIN_BACKDROP_X += 8;
+            if (HAS_BIT(TALKING_LEFT, character)) CUTIN_BACKDROP_X += 8;
             else CUTIN_BACKDROP_X -= 8;
             break;
         case 1:
-            if (SHAKING_LEFT >> character & 1) CUTIN_BACKDROP_X += 8;
+            if (HAS_BIT(SHAKING_LEFT, character)) CUTIN_BACKDROP_X += 8;
             else CUTIN_BACKDROP_X -= 8;
             break;
     }

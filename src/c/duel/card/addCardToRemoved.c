@@ -16,7 +16,7 @@ void AddCardToRemoved(u8 location) {
     ResetCardStats(location);
     ClearCardFlag(player, slot, CARD_FLAG_ONCE_PER_TURN_EFFECT);
     Duelist[player].removed[Duelist[player].removed_count] = location;
-    Duelist[player].cards[slot].zone = player << 7 | ZONE_REMOVED;
+    Duelist[player].cards[slot].zone = PLAYER_ZONE(player, ZONE_REMOVED);
     Duelist[player].cards[slot].zone_index = Duelist[player].removed_count;
     Duelist[player].removed_count++;
     if (card_number_to_id[LOCATION_CARD(location).card] == CARD_HOMUNCULUS_THE_ALCHEMIC_BEING)

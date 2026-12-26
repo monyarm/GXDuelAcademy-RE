@@ -95,7 +95,7 @@ void DrawPointingHandLayout0(u8 kind, u8 player, u8 zone, u8 index, u16 frame) {
             }
             break;
     }
-    position = GetPlacePoint(PlaceToCursor(PLACE(player & 1, zone & 127, index)));
+    position = GetPlacePoint(PlaceToCursor(PLACE(player & 1, PLACE_ZONE(zone), index)));
     x = position;
     y = SCREEN_Y(position);
     if (kind != 0) {

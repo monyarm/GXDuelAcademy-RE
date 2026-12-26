@@ -15,7 +15,7 @@ void LoadUnusedTrunkIntoList(u16 list) {
 
     CountCardsInDecks(used);
     for (card = 1; card <= card_total_number; card++) {
-        s32 count = (u8)SaveData.cards[card - 1].count - used[card];
+        s32 count = LOW_BYTE(SaveData.cards[card - 1].count) - used[card];
         struct CardListEntry *entry = &half->entries[row];
 
         if (count > 0) {

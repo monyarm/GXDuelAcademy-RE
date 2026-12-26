@@ -24,25 +24,25 @@ s32 DequeueDuelCommand(u16 *data) {
     if (QUEUE->records_end != QUEUE->records_read) {
         record = QUEUE->records[QUEUE->records_read];
         switch (LINK_RECORD_KIND(record)) {
-            case LINK_RECORD_SINGLE >> 8:
+            case HIGH_BYTE(LINK_RECORD_SINGLE):
                 LoadDataInWordChuncks(data, record + 1, LINK_RECORD_DATA_SIZE);
                 NEXT_RECORD();
                 QUEUE->reading = 0;
                 return (u8)record[0] * 2;
-            case LINK_RECORD_PART >> 8:
+            case HIGH_BYTE(LINK_RECORD_PART):
                 if (!IsLinkPacketComplete(QUEUE->records_read)) {
                     QUEUE->reading = 0;
                     return 0;
                 }
                 while (1) {
                     switch (LINK_RECORD_KIND(record)) {
-                        case LINK_RECORD_LAST >> 8:
+                        case HIGH_BYTE(LINK_RECORD_LAST):
                             size = (u8)record[0];
                             LoadDataInWordChuncks(data, record + 1, LINK_RECORD_DATA_SIZE);
                             NEXT_RECORD();
                             QUEUE->reading = 0;
                             return size * 2;
-                        case LINK_RECORD_PART >> 8:
+                        case HIGH_BYTE(LINK_RECORD_PART):
                             LoadDataInWordChuncks(data + (u8)record[0], record + 1, LINK_RECORD_DATA_SIZE);
                             NEXT_RECORD();
                             break;

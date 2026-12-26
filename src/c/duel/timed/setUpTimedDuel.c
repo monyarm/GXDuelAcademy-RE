@@ -43,38 +43,38 @@ void SetUpTimedDuel(u32 duel) {
         FillDecks(i);
     }
     for (i = 0; i < count; i++) {
-        u32 location = cards[i].player << 7 | (used[cards[i].player] & 0x7F);
+        u32 location = cards[i].player << 7 | LOCATION_SLOT(used[cards[i].player]);
 
-        switch (cards[i].zone & 0x7F) {
-            case ZONE_FIELD:
-                SetDuelScreenState(32, CardIdToNumber(cards[i].id));
-            case ZONE_SPELL_TRAP:
-                if (cards[i].face_up) SetCardFlagAt(location, CARD_FLAG_ACTIVATED);
-                else SetCardFlagAt(location, CARD_FLAG_SET_CARD_READY);
-            case ZONE_MONSTER:
-                RemoveLocationFromDeck(location);
-                LOCATION_U8_CARD(location).zone = cards[i].zone;
-                LOCATION_U8_CARD(location).zone_index = cards[i].zone_index;
-                LOCATION_U8_CARD(location).face_up = cards[i].face_up;
-                LOCATION_U8_CARD(location).defense_position = cards[i].defense_position;
-                DUEL_FIELD->select
-                    .field[LOCATION_U8_CARD(location).zone >> 7]
-                          [(LOCATION_U8_CARD(location).zone & 0x7F) + LOCATION_U8_CARD(location).zone_index] =
-                    location;
-                break;
-            case ZONE_GRAVEYARD:
-                RemoveLocationFromDeck(location);
-                AddCardToGraveyard(location);
-                break;
-            case ZONE_REMOVED:
-                RemoveLocationFromDeck(location);
-                AddCardToRemoved(location);
-                break;
-            case ZONE_HAND:
-                RemoveLocationFromDeck(location);
-                AddCardToHand(LOCATION_PLAYER(cards[i].zone), location);
-                break;
-        }
+        switch
+            PLACE_ZONE(cards[i].zone) {
+                case ZONE_FIELD:
+                    SetDuelScreenState(32, CardIdToNumber(cards[i].id));
+                case ZONE_SPELL_TRAP:
+                    if (cards[i].face_up) SetCardFlagAt(location, CARD_FLAG_ACTIVATED);
+                    else SetCardFlagAt(location, CARD_FLAG_SET_CARD_READY);
+                case ZONE_MONSTER:
+                    RemoveLocationFromDeck(location);
+                    LOCATION_U8_CARD(location).zone = cards[i].zone;
+                    LOCATION_U8_CARD(location).zone_index = cards[i].zone_index;
+                    LOCATION_U8_CARD(location).face_up = cards[i].face_up;
+                    LOCATION_U8_CARD(location).defense_position = cards[i].defense_position;
+                    DUEL_FIELD->select.field[LOCATION_U8_CARD(location).zone >> 7]
+                                            [PLACE_ZONE(LOCATION_U8_CARD(location).zone) +
+                                             LOCATION_U8_CARD(location).zone_index] = location;
+                    break;
+                case ZONE_GRAVEYARD:
+                    RemoveLocationFromDeck(location);
+                    AddCardToGraveyard(location);
+                    break;
+                case ZONE_REMOVED:
+                    RemoveLocationFromDeck(location);
+                    AddCardToRemoved(location);
+                    break;
+                case ZONE_HAND:
+                    RemoveLocationFromDeck(location);
+                    AddCardToHand(LOCATION_PLAYER(cards[i].zone), location);
+                    break;
+            }
         used[cards[i].player]++;
     }
 }

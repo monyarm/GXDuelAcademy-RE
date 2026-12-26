@@ -53,7 +53,7 @@ void MoveMapCursor(void) {
         MapCursor.arrows[2]->tile = picture + 0x310;
         MapCursor.arrows[3]->tile = picture + 0x310;
         for (i = 0; i < 4; i++) {
-            if (MapCursor.ways >> i & 1) SHOW_SPRITE(MapCursor.arrows[i]);
+            if (HAS_BIT(MapCursor.ways, i)) SHOW_SPRITE(MapCursor.arrows[i]);
             else HIDE_SPRITE(MapCursor.arrows[i]);
         }
     } else {

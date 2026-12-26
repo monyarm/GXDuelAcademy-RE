@@ -1,7 +1,7 @@
 #include "global.h"
 #include "game/pda.h"
 
-s32 F_080C672C(void);
+s32 ShowPdaLinkText(void);
 s32 DrawPdaLinkEntries(void);
 s32 RunPdaLinkEntries(void);
 s32 F_080C685C(void);
@@ -13,7 +13,7 @@ void RunPdaLinkPage(void) {
             if (DrawPdaMenu()) PdaScreen.page_step = 1;
             break;
         case 1:
-            if (F_080C672C()) {
+            if (ShowPdaLinkText()) {
                 PDA_SLIDE_IN(15);
                 PdaScreen.page_step = 2;
             }

@@ -5,7 +5,7 @@
 
 s32 EffectSoulReversal(struct CardEffectArgs *args) {
     if (!args->negated && args->target_count == 1 &&
-        (LOCATION_CARD(args->targets[0]).zone & 0x7F) == ZONE_GRAVEYARD)
+        PLACE_ZONE(LOCATION_CARD(args->targets[0]).zone) == ZONE_GRAVEYARD)
         ReturnCardToDeck(args->player, args->targets[0], 1, args->location);
     return 0;
 }

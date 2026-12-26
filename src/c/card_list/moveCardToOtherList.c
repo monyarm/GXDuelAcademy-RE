@@ -16,7 +16,7 @@ void RemoveListRow(u32 list, u32 row, u32 top);
 void DrawCardListCursor(void);
 void CountListedCards(void);
 
-#define FROM ((to + 1) & 1)
+#define FROM OTHER_LIST_OF(to)
 
 /* one copy of a card moves to the list `to`; the list it leaves closes the gap when it was the last one */
 s32 MoveCardToOtherList(u16 side, u16 to, u16 card) {

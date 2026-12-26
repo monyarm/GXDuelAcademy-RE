@@ -4,7 +4,7 @@
 #include "structs/Tutorial.h"
 
 void DrawTutorialTextArrow(void) {
-    u32 row = Tutorial.text_end >> 8;
+    u32 row = HIGH_BYTE(Tutorial.text_end);
     s32 y = row * 14 + 44;
     s32 x = (u8)Tutorial.text_end * 6 + 85;
 

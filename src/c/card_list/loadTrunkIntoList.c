@@ -11,7 +11,7 @@ void LoadTrunkIntoList(u16 list) {
     s32 card;
 
     for (card = 1; card <= card_total_number; card++) {
-        s32 count = (u8)SaveData.cards[card - 1].count;
+        s32 count = LOW_BYTE(SaveData.cards[card - 1].count);
 
         struct CardListEntry *entry = &half->entries[row];
 

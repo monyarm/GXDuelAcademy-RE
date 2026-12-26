@@ -26,22 +26,22 @@ s32 SelectTargetTakeControl(struct CardEffectArgs *args) {
             args->target_count = 0;
             switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
                 case CARD_ORD_4647:
-                    if (!F_08010C10(OPPONENT(args->player), 0, 0)) return 1;
+                    if (!CountMonstersInState(OPPONENT(args->player), 0, 0)) return 1;
                     AskQuestion(str_select_1_opponents_monster_to_switch_co);
                     break;
                 case CARD_CHANGE_OF_HEART:
                 case CARD_ORD_5035:
                 case CARD_RESHEF_THE_DARK_BEING:
-                    if (!F_08010C10(OPPONENT(args->player), 0, 0)) return 1;
+                    if (!CountMonstersInState(OPPONENT(args->player), 0, 0)) return 1;
                     AskQuestion(str_select_and_gain_control_of_1_opponents_2);
                     break;
                 case CARD_SNATCH_STEAL:
                 case CARD_ORD_5222:
-                    if (!F_08010C10(OPPONENT(args->player), 1, 0)) return 1;
+                    if (!CountMonstersInState(OPPONENT(args->player), 1, 0)) return 1;
                     AskQuestion(str_select_and_gain_control_of_1_opponents);
                     break;
                 default:
-                    if (!F_08010C10(OPPONENT(args->player), 0, 0)) return 1;
+                    if (!CountMonstersInState(OPPONENT(args->player), 0, 0)) return 1;
                     AskQuestion(str_select_opponents_monster_as_a_target);
                     break;
             }

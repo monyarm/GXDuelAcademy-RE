@@ -14,7 +14,7 @@ void ActionListLocation(void) {
         }
     } else {
         for (i = 0; i < (s32)Duelist[player].listed_location_count; i++) {
-            if (Duelist[player].listed_locations[i] == (u8)ActionQueue.current.params[0]) {
+            if (Duelist[player].listed_locations[i] == LOW_BYTE(ActionQueue.current.params[0])) {
                 Duelist[player].listed_location_count = (u8)(Duelist[player].listed_location_count - 1);
                 for (j = i; j < (s32)Duelist[player].listed_location_count; j++)
                     Duelist[player].listed_locations[j] = Duelist[player].listed_locations[j + 1];

@@ -7,7 +7,7 @@
 
 extern const u8 *const *const duel_field_designs[];
 extern const u8 *const duel_field_palettes[];
-void F_080992FC(void);
+void DrawFieldShadow(void);
 s32 FadeOutWith(s32 speed, u32 effect);
 s32 FadeInWith(s32 speed, u32 effect);
 
@@ -53,14 +53,14 @@ s32 ChangeFieldMat(u32 mat) {
         case 1:
             if (DuelFieldState.layout == 0) {
                 LOAD_SHEET(OBJ_TILE_ADDRESS(0x200), sprites_field_shadow);
-                F_080992FC();
+                DrawFieldShadow();
                 REG_DISPCNT |= DISPCNT_WINOBJ;
             }
             REG_DISPCNT |= DISPCNT_WIN0;
             DuelFieldState.step++;
             break;
         case 2:
-            if (DuelFieldState.layout == 0) F_080992FC();
+            if (DuelFieldState.layout == 0) DrawFieldShadow();
             if (FadeOutWith(SAVE_ANIMATION_SPEED + 1, 132)) {
                 switch (DuelFieldState.layout) {
                     case 0:
@@ -81,7 +81,7 @@ s32 ChangeFieldMat(u32 mat) {
             }
             break;
         case 3:
-            if (DuelFieldState.layout == 0) F_080992FC();
+            if (DuelFieldState.layout == 0) DrawFieldShadow();
             if (FadeInWith(SAVE_ANIMATION_SPEED + 1, 132)) {
                 REG_DISPCNT &= ~(DISPCNT_WIN0 | DISPCNT_WINOBJ);
                 DuelFieldState.step = 0;

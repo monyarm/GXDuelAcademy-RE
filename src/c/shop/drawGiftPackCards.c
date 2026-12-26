@@ -22,7 +22,7 @@ void DrawGiftPackCards(u16 *cards) {
         u16 n = 0;
 
         for (card = 1; card <= card_total_number; card++) {
-            if ((u8)SaveData.cards[card - 1].count == 0) {
+            if (LOW_BYTE(SaveData.cards[card - 1].count) == 0) {
                 if (n == pick) {
                     if (!IsCardDrawn(card, cards, drawn)) cards[drawn++] = DRAWN_NUMBER(card);
                     break;

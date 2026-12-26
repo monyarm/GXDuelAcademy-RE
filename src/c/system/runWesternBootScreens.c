@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sheets.h"
 #include "game/boot_screens.h"
 #include "game/text.h"
 #include "structs/TextState.h"
@@ -21,7 +22,7 @@ u16 RunWesternBootScreens(void) {
 
             REG_DISPCNT = 0;
             REG_BG0CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(1);
-            LoadDataInWordChuncks(&PLTT, ui_system_debug_font_pal, 32);
+            LOAD_PALETTES(BG_PALETTE(0), ui_system_debug_font_pal, 1);
             cell = (u16 *)&VRAM;
             tile = TEXT_TILE;
             for (i = 0; i < 32 * 32; i++) *cell++ = tile++;

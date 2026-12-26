@@ -17,7 +17,7 @@ void DrawPointingHandLayout2(u8 kind, u8 player, u8 zone, u8 index, u16 frame) {
     u8 view;
 
     LOAD_FIELD_HAND(sprites_field_hands_c, kind, frame)
-    cursor = PlaceToCursor(PLACE(player & 1, zone & 127, index));
+    cursor = PlaceToCursor(PLACE(player & 1, PLACE_ZONE(zone), index));
     view = ScrollViewToRow(CURSOR_ROW(cursor));
     if (view != 0) FieldView.view = view;
     position = GetPlacePositionLayout2(cursor);

@@ -1,5 +1,5 @@
 #include "global.h"
 
-void LoadPaletteAt(u32 a0, u32 a1) {
-    CopyData((a0 << 16 >> 20 << 5) + (u32)&PLTT, a1, 32);
+void LoadPaletteAt(u16 color, const void *palette) {
+    CopyData(BG_PALETTE(color >> 4), palette, 32);
 }

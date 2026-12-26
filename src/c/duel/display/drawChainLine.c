@@ -12,7 +12,7 @@ void DrawChainLine(s32 line, s32 height) {
 
     if (DuelState.chain->length > 3) first = DuelState.chain->length - 3;
     frame = GetCardFrame(DuelState.chain->links[first + line].location);
-    AddOamEntry((height * (line * 2 + 3) + 480) << 16, OBJ_32x32,
+    AddOamEntry(SCREEN_POSITION(0, (height * (line * 2 + 3) + 480)), OBJ_32x32,
                 frame != CARD_FRAME_TOKEN ? ((frame & 15) + 1) << 12 | 0x15C : 0x15C);
     for (i = 0; i < 7; i++)
         AddOamEntry(POSITION(i * 32 + 32, height * (line * 2 + 3) + 480), OBJ_32x32,

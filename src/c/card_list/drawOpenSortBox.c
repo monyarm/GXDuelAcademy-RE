@@ -14,7 +14,7 @@ void DrawOpenSortBox(void) {
     s32 top = 72;
 
     for (i = 0; i < 12; i++) {
-        s32 shown = CardListData.unk_E18C >> i & 1;
+        s32 shown = HAS_BIT(CardListData.unk_E18C, i);
 
         if (shown) {
             if (i == CardListScreen.box_choice) {
@@ -26,6 +26,6 @@ void DrawOpenSortBox(void) {
             column++;
         }
     }
-    AddOamEntry((top - 8) << 16 | 16, OBJ_8x32, OBJ_TILE(LIST_TILE_BOX_LEFT, 1, 4));
+    AddOamEntry(SCREEN_POSITION(16, top - 8), OBJ_8x32, OBJ_TILE(LIST_TILE_BOX_LEFT, 1, 4));
     AddOamEntry(POSITION(column * 16 + 24, top - 8), OBJ_8x32, OBJ_TILE(LIST_TILE_BOX_RIGHT, 1, 4));
 }

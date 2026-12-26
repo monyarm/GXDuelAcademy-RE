@@ -5,7 +5,7 @@
 
 void PlaySfx(s32);
 
-s32 F_080E938C(void) {
+s32 ChooseEraseData(void) {
     s32 chosen = 0;
 
     if (SysState.keys_pressed & KEY_B) {

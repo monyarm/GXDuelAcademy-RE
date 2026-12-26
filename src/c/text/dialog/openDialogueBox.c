@@ -25,12 +25,12 @@ u16 OpenDialogueBox(void) {
             case 2:
                 break;
             case 4: {
-                u8 x = text->position, y = text->position >> 8;
-                u32 width = (u8)text->size;
-                u8 height = text->size >> 8;
+                u8 x = text->position, y = HIGH_BYTE(text->position);
+                u32 width = LOW_BYTE(text->size);
+                u8 height = HIGH_BYTE(text->size);
 
                 width -= Div(text->countdown * width, 10);
-                x += ((u8)text->size - width) / 2;
+                x += (LOW_BYTE(text->size) - width) / 2;
                 F_080BB8C0((x | y << 8) | ((u8)width | height << 8) << 16, 2, 1);
             }
         }

@@ -7,7 +7,7 @@ void F_080B0FB4(void);
 void DrawSortKeyBox(void);
 void DrawOpenSortBox(void);
 void DrawListScrollPointer(u32 entry, u32 count);
-void F_080AC0F4(u16 row);
+void DrawDeckRowCursor(u16 row);
 void DrawPopupSprites(void);
 void DrawCardListBase(void);
 
@@ -34,7 +34,7 @@ void DrawCardListSprites(void) {
         case LIST_MODE_DECKS:
         case LIST_MODE_ERASE_DECK:
         case 14:
-            F_080AC0F4(CardListScreen.deck);
+            DrawDeckRowCursor(CardListScreen.deck);
             break;
         case LIST_MODE_DESCRIPTION:
             if (CardListScreen.popup_shown) DrawPopupSprites();

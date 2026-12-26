@@ -26,7 +26,7 @@ s32 AddNextRelatedCard(void) {
     related = CardListScreen.related;
     while (CardListScreen.related_index < related->count) {
         u16 card = CardIdToNumber(related->cards[CardListScreen.related_index++]);
-        u32 from = (to + 1) & 1;
+        u32 from = OTHER_LIST_OF(to);
         u16 place = FindCardInList(from, card);
         struct CardListEntry *entry = &CardListData.lists[from].entries[place];
 

@@ -6,7 +6,7 @@ u32 FindCardInZones(u32 id, u32 player, u32 mode, u32 zones, u32 flags, u32 a5, 
 
 /* each Chain Energy on the field makes a card used from the hand cost 500 more */
 s32 CanPayLifePoints(u32 player, s32 location, u32 cost) {
-    if ((LOCATION_CARD(location).zone & 0x7F) == ZONE_HAND) {
+    if (PLACE_ZONE(LOCATION_CARD(location).zone) == ZONE_HAND) {
         u8 from = LOCATION_NONE;
 
         cost += FindCardInZones(CARD_CHAIN_ENERGY, 255, 3, 32, 262, 0, &from) * 500;

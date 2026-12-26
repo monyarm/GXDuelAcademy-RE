@@ -25,43 +25,43 @@ s32 ExchangeLinkRecords(void) {
     QUEUE->received_size =
         ReceiveLinkRecord(other_gba_id[LINK_ID], QUEUE->received, sizeof(QUEUE->records[0]));
     if (QUEUE->received_size != 0) {
-        if (QUEUE->received_number == ((QUEUE->received[0] >> 8) & 15)) {
+        if (QUEUE->received_number == (HIGH_BYTE(QUEUE->received[0]) & 15)) {
             SendLinkRecord(repeated_link_record);
             QUEUE->received_size = 0;
             QUEUE->exchanging = 0;
             return 0;
         }
-        QUEUE->received_number = (QUEUE->received[0] >> 8) & 15;
+        QUEUE->received_number = HIGH_BYTE(QUEUE->received[0]) & 15;
         switch (LINK_RECORD_KIND(QUEUE->received)) {
-            case LINK_RECORD_RESEND >> 8:
+            case HIGH_BYTE(LINK_RECORD_RESEND):
                 SendLinkRecord(QUEUE->last_sent);
                 QUEUE->frames_without_record = 0;
                 QUEUE->exchanging = 0;
                 return 0;
-            case LINK_RECORD_REPEATED >> 8:
-            case LINK_RECORD_EMPTY >> 8:
+            case HIGH_BYTE(LINK_RECORD_REPEATED):
+            case HIGH_BYTE(LINK_RECORD_EMPTY):
                 SendQueuedLinkRecord();
                 QUEUE->frames_without_record = 0;
                 QUEUE->exchanging = 0;
                 return 0;
-            case LINK_RECORD_PART >> 8:
+            case HIGH_BYTE(LINK_RECORD_PART):
                 StoreLinkRecord(QUEUE->received);
                 QUEUE->frames_without_record = 0;
                 QUEUE->exchanging = 0;
                 return 0;
-            case LINK_RECORD_SINGLE >> 8:
+            case HIGH_BYTE(LINK_RECORD_SINGLE):
                 StoreLinkRecord(QUEUE->received);
                 QUEUE->packet_arrived = 1;
                 QUEUE->frames_without_record = 0;
                 QUEUE->exchanging = 0;
                 return 1;
-            case LINK_RECORD_LAST >> 8:
+            case HIGH_BYTE(LINK_RECORD_LAST):
                 StoreLinkRecord(QUEUE->received);
                 QUEUE->packet_arrived = 1;
                 QUEUE->frames_without_record = 0;
                 QUEUE->exchanging = 0;
                 return 1;
-            case LINK_RECORD_TRADE >> 8:
+            case HIGH_BYTE(LINK_RECORD_TRADE):
                 DebugPrintf(str_trade_04x_04d_04d_n, QUEUE->received[0], QUEUE->received[1],
                             QUEUE->received[2]);
                 JustReturnsToo();

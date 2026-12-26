@@ -6,7 +6,7 @@
 
 void SetPopupDarkness(s32 level);
 void SetPopupBlend(s32 level);
-void F_080D47C8(void);
+void LoadPackListSprites(void);
 void LoadChosenCardPicture(struct CardListEntry *entry);
 void SetCardMotion(u32);
 void DarkenOtherRows(void);
@@ -36,7 +36,7 @@ u16 ClosePackListBox(void) {
             REG_BLDCNT = 0;
             REG_BLDALPHA = 0;
             REG_BLDY = 0;
-            F_080D47C8();
+            LoadPackListSprites();
             LoadChosenCardPicture(&CardListData.lists[0].entries[CardListData.lists[0].chosen]);
             CardListScreen.box_frame = 0;
             CardListScreen.box_step++;

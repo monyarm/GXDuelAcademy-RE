@@ -11,8 +11,7 @@ void DrawSettingNames(void) {
 
         if (PdaSettings.row == row) palette = 1 << 12;
         for (i = 0; i < 4; i++)
-            AddOamEntry(POSITION(i * 32, y), OBJ_32x16,
-                        (u16)(0x100 + row * 64 + palette + i * 4) + (1 << 10));
+            AddOamEntry(POSITION(i * 32, y), OBJ_32x16, (u16)(0x100 + row * 64 + palette + i * 4) + 0x400);
         y += SETTING_HEIGHT + SETTINGS_GAP;
     }
 }

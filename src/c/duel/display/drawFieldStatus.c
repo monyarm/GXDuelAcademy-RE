@@ -31,7 +31,7 @@ void DrawFieldStatus(void) {
                             (DUEL_FIELD->select.turn_player ? OBJ_TILE(0, 1, 6) : OBJ_TILE(0, 1, 4)));
         }
         for (i = 0; i < 2; i++)
-            AddOamEntry((i * 32 + 32) << 16, OBJ_16x32,
+            AddOamEntry(SCREEN_POSITION(0, i * 32 + 32), OBJ_16x32,
                         (i * 128 + DUEL_TILE_PHASE_BOARD) | OBJ_TILE(0, 1, 0));
         AddOamEntry(SCREEN_POSITION(16, 32), OBJ_8x16, OBJ_TILE(DUEL_TILE_PHASE_BOARD + 2, 1, 0));
         /* the arrows to the two players */
@@ -53,7 +53,7 @@ void DrawFieldStatus(void) {
                 u16 seconds = time % 60;
                 s32 palette = 1;
 
-                if (warning && SysState.frame_count >> 2 & 1) palette = 4;
+                if (warning && HAS_BIT(SysState.frame_count, 2)) palette = 4;
                 for (j = 0; j < 2; j++) {
                     if (j == 0) {
                         AddOamEntry(i == 1 ? SCREEN_POSITION(15, 20) : SCREEN_POSITION(15, 108), OBJ_8x8,

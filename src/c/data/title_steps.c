@@ -14,13 +14,13 @@ u16 F_080E8E2C(void);
 u16 F_080E8FD4(void);
 u16 ShowTitleChoice(void);
 u16 LeaveTitleScreen(void);
-u16 F_080E92D4(void);
-u16 F_080E9370(void);
-u16 F_080E938C(void);
+u16 ShowEraseDataWarning(void);
+u16 FadeInEraseDataWarning(void);
+u16 ChooseEraseData(void);
 u16 FadeOutTitlePicture(void);
-u16 F_080E9438(void);
-u16 F_080E945C(void);
-u16 F_080E94AC(void);
+u16 EraseSaveData(void);
+u16 StartNewGame(void);
+u16 FadeOutTitleScreen(void);
 
 /* RunDebugDuelMenu */
 const StepFunc debug_duel_steps[] = {
@@ -29,8 +29,12 @@ const StepFunc debug_duel_steps[] = {
 
 /* RunTitleScreen */
 const StepFunc title_steps[] = {
-    InitTitleScreen, F_080E8C70, ShowTitleMenu,   FadeInTitleScreen,
-    F_080E8E2C,      F_080E8FD4, ShowTitleChoice, LeaveTitleScreen,
-    F_080E92D4,      F_080E9370, F_080E938C,      FadeOutTitlePicture,
-    F_080E9438,      F_080E945C, F_080E94AC,      NULL,
+    InitTitleScreen,      F_080E8C70,
+    ShowTitleMenu,        FadeInTitleScreen,
+    F_080E8E2C,           F_080E8FD4,
+    ShowTitleChoice,      LeaveTitleScreen,
+    ShowEraseDataWarning, FadeInEraseDataWarning,
+    ChooseEraseData,      FadeOutTitlePicture,
+    EraseSaveData,        StartNewGame,
+    FadeOutTitleScreen,   NULL,
 };

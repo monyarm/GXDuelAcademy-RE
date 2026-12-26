@@ -11,5 +11,5 @@ void InitExamDisplay(void) {
     REG_BG3CNT = BGCNT_PRIO(3) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(31);
     CallsFastClearMemory((void *)&VRAM, sizeof(VRAM));
     LOAD_PALETTES(OBJ_PALETTE(15), ui_system_debug_font_pal, 1);
-    LOAD_PALETTES((void *)&PLTT, ui_system_debug_font_pal, 1);
+    LOAD_PALETTES(BG_PALETTE(0), ui_system_debug_font_pal, 1);
 }

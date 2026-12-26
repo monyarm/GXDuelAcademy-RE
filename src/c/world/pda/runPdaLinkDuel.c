@@ -9,7 +9,7 @@ s32 DrawPdaLinkEntries(void);
 s32 StartDuel(u32 kind, u32 duel);
 void LoadPdaScreen(void);
 void PlayMusic(u32 music);
-s32 F_080C672C(void);
+s32 ShowPdaLinkText(void);
 s32 FadeInPda(void);
 
 /* 1 when the page is back */
@@ -36,7 +36,7 @@ s32 RunPdaLinkDuel(void) {
             PdaScreen.link_duel_step = 5;
             break;
         case 5:
-            if (F_080C672C()) PdaScreen.link_duel_step = 7;
+            if (ShowPdaLinkText()) PdaScreen.link_duel_step = 7;
             break;
         case 7:
             if (FadeInPda()) {

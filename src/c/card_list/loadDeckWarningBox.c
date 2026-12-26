@@ -1,9 +1,9 @@
 #include "global.h"
+#include "sheets.h"
 
-extern u32 ui_deck_warning_box;
-extern u32 ui_deck_warning_box_pal;
+extern const u8 ui_deck_warning_box_pal[];
 
 void LoadDeckWarningBox(void) {
-    LoadDataInWordChuncks((u32)&OBJ_PLTT + 160, &ui_deck_warning_box_pal, 32);
-    LoadTiles2D((u32)&OBJ_VRAM + 9216, &ui_deck_warning_box, 24, 8);
+    LOAD_PALETTES(OBJ_PALETTE(5), ui_deck_warning_box_pal, 1);
+    LOAD_SHEET(OBJ_TILE_ADDRESS(288), ui_deck_warning_box);
 }

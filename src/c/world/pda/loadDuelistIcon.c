@@ -32,7 +32,7 @@ void LoadDuelistIcon(u16 *dst, u16 look, u16 icon) {
     for (y = 0; y < 4; y++) {
         for (x = 0; x < 128; x++) {
             u8 low = ((const u16 *)tiles)[x];
-            u8 high = ((const u16 *)tiles)[x] >> 8;
+            u8 high = HIGH_BYTE(((const u16 *)tiles)[x]);
             if (low != 0) low += 32;
             if (high != 0) high += 32;
             dst[x] = high << 8 | low;

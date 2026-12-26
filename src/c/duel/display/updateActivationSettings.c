@@ -11,7 +11,7 @@ void UpdateActivationSettings(void) {
     if (ACTIVATION_SETTING_SCREEN->limit) {
         u16 *color = BG_COLOR(1);
 
-        if (SysState.vblank_count >> 4 & 1) {
+        if (HAS_BIT(SysState.vblank_count, 4)) {
             switch (ACTIVATION_SETTING_SCREEN->limit) {
                 case 1:
                     *color = 0x43F;

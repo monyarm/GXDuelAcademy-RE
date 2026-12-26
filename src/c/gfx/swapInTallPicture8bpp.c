@@ -25,7 +25,7 @@ u32 SwapInTallPicture8bpp(u16 place, u32 color, u16 tile, const u8 *picture, u8 
         u16 at = *cells++;
         u16 entry = *cells++;
         u16 x = CELL_COLUMN(at);
-        u16 row = (CELL_ROW(at) >> 8) - SCREEN_HEIGHT / 8;
+        u16 row = HIGH_BYTE(CELL_ROW(at)) - SCREEN_HEIGHT / 8;
         u8 *out = map_out;
         u16 cell = x | row * 32;
 

@@ -40,7 +40,7 @@ s32 RunTradeResult(void) {
                 DrawText(2, 5, 7, str_card_details);
                 DrawText(2, 21, 0x2008, str_end_trade);
                 DrawText(2, 21, 7, str_end_trade);
-                CopyTextToObj(&OBJ_VRAM[0xC00], 0);
+                CopyTextToObj(OBJ_TILE_ADDRESS(96), 0);
                 CardTrade.substep++;
             }
             return 0;

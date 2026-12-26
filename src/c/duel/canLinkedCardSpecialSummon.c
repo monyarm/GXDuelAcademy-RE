@@ -10,8 +10,8 @@ u16 TestCardFlagAt(u32 location, u32 flag);
 s32 CanLinkedCardSpecialSummon(s32 player, s32 location) {
     s32 monster = LOCATION_CARD(location).link_target;
 
-    if (LOCATION_CARD(location).link_kind == 2 && (LOCATION_CARD(monster).zone & 127) == ZONE_MONSTER &&
-        (LOCATION_CARD(location).zone & 127) == ZONE_SPELL_TRAP && LOCATION_CARD(monster).face_up &&
+    if (LOCATION_CARD(location).link_kind == 2 && PLACE_ZONE(LOCATION_CARD(monster).zone) == ZONE_MONSTER &&
+        PLACE_ZONE(LOCATION_CARD(location).zone) == ZONE_SPELL_TRAP && LOCATION_CARD(monster).face_up &&
         CanPlayerSpecialSummon(player) && CountEmptyFieldSlots(player))
         return TestCardFlagAt(location, CARD_FLAG_ONCE_PER_TURN_EFFECT_2);
     return 0;

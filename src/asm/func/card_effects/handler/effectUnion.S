@@ -160,12 +160,12 @@ EffectUnion:
     movs	r0, #0
     add	r1, r6, #0
     movs	r2, #255
-    bl	F_08010C78
+    bl	CountCardInEffect
     add	r4, r0, #0
     movs	r0, #1
     add	r1, r6, #0
     movs	r2, #255
-    bl	F_08010C78
+    bl	CountCardInEffect
     add	r7, r4, r0
     cmp	r7, #0
     bgt	.L_skip_18

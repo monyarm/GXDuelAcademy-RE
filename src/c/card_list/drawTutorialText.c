@@ -25,7 +25,7 @@ void DrawSjisGlyph(u32 code, s32 x, s32 y, u16 color);
    line, $f12 changes who talks, $t03 their expression, $F 1 2 both; @0 to @6 and @F choose the color. */
 void DrawTutorialText(const u8 *text) {
     s32 column = (u8)Tutorial.text_end;
-    s32 row = Tutorial.text_end >> 8;
+    s32 row = HIGH_BYTE(Tutorial.text_end);
     s32 x = column * 6 + 2;
     s32 y = row * 14 + 2;
     s32 color = Tutorial.text_color;
@@ -51,7 +51,7 @@ void DrawTutorialText(const u8 *text) {
                     case 'k':
                         Tutorial.page_over = 1;
                         Tutorial.text = text + 1;
-                        Tutorial.text_end = (u8)column | (u8)row << 8;
+                        Tutorial.text_end = HALFWORD(column, row);
                         return;
                 }
                 break;
@@ -132,7 +132,7 @@ void DrawTutorialText(const u8 *text) {
                         Tutorial.clear_page = 1;
                         Tutorial.page_over = 1;
                         Tutorial.text = text;
-                        Tutorial.text_end = (u8)column | (u8)row << 8;
+                        Tutorial.text_end = HALFWORD(column, row);
                         return;
                     }
                     DrawAsciiGlyph(*text, x, y, TEXT_OUTLINE | 0xC0B);
@@ -143,8 +143,8 @@ void DrawTutorialText(const u8 *text) {
                         NEW_LINE();
                     }
                 } else {
-                    u32 code = text[0] << 8 | text[1];
-                    u32 next = text[2] << 8 | text[3];
+                    u32 code = SJIS_CODE(text);
+                    u32 next = SJIS_CODE(text + 2);
 
                     width = 12;
                     if (x + 24 >= LINE_WIDTH && (IsLineStartForbidden(next) || IsLineEndForbidden(code))) {
@@ -157,7 +157,7 @@ void DrawTutorialText(const u8 *text) {
                         Tutorial.clear_page = 1;
                         Tutorial.page_over = 1;
                         Tutorial.text = text;
-                        Tutorial.text_end = (u8)column | (u8)row << 8;
+                        Tutorial.text_end = HALFWORD(column, row);
                         return;
                     }
                     DrawSjisGlyph(code, x, y, TEXT_OUTLINE | 0xC0B);
@@ -174,7 +174,7 @@ void DrawTutorialText(const u8 *text) {
         text++;
     }
     Tutorial.text = text;
-    Tutorial.text_end = (u8)column | (u8)row << 8;
+    Tutorial.text_end = HALFWORD(column, row);
     Tutorial.page_over = 1;
     Tutorial.text_over = 1;
 }

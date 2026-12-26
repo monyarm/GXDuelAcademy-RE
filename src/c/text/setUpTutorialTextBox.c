@@ -19,7 +19,7 @@ void SetUpTutorialTextBox(u16 mode) {
                         map[i] = 0;
                         break;
                     case 2:
-                        map[i] = tile++ | 0xF000;
+                        map[i] = MAP_TILE(tile++, 15);
                         break;
                 }
             }
@@ -27,11 +27,11 @@ void SetUpTutorialTextBox(u16 mode) {
         }
     }
     Tutorial.text_end = 0;
-    REG_WIN0H = 80 | 80 << 8;
-    REG_WIN0V = (y + 14) | (u8)(y - 1) << 8;
+    REG_WIN0H = WINDOW_RANGE(80, 80);
+    REG_WIN0V = WINDOW_RANGE_BYTES(y - 1, y + 14);
     Tutorial.revealed = y << 8 | 80;
-    REG_WIN1H = 224 | 80 << 8;
-    REG_WIN1V = 104 | 40 << 8;
+    REG_WIN1H = WINDOW_RANGE(80, 224);
+    REG_WIN1V = WINDOW_RANGE(40, 104);
     REG_WININ =
         WINCNT_BUILD(WINCNT_ALL | WINCNT_BLD, WINCNT_BG0 | WINCNT_BG2 | WINCNT_BG3 | WINCNT_OBJ | WINCNT_BLD);
     REG_WINOUT = WINCNT_ALL | WINCNT_BLD;

@@ -14,7 +14,7 @@ void FreeBlockedZones(s32 location) {
         case CARD_GROUND_COLLAPSE:
         case CARD_OJAMA_KING:
             for (i = 0; i < LOCATION_CARD(location).linked_by_count; i++) {
-                u32 kind = LOCATION_CARD(location).linked_by[i] >> 8;
+                u32 kind = HIGH_BYTE(LOCATION_CARD(location).linked_by[i]);
                 u32 zone = (u8)LOCATION_CARD(location).linked_by[i];
                 if (kind == 3)
                     QueueActionParams(

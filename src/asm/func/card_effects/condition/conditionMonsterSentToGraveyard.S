@@ -317,7 +317,7 @@ ConditionMonsterSentToGraveyard:
     sub	r0, r0, r1
     ldr	r1, =0x00001353
     movs	r2, #255
-    bl	F_08010C78
+    bl	CountCardInEffect
     cmp	r0, #0
     bgt	.L_case_11
     b	.L_case_4
@@ -333,7 +333,7 @@ ConditionMonsterSentToGraveyard:
     sub	r0, r0, r1
     ldr	r1, =0x00001354
     movs	r2, #255
-    bl	F_08010C78
+    bl	CountCardInEffect
     cmp	r0, #0
     bgt	.L_case_11
     b	.L_case_4

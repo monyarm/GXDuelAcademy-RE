@@ -23,7 +23,7 @@ s32 CanMoveRelatedCards(u16 to, u16 side, u16 count, struct CardListEntry *entri
     for (i = 0; i < count; i++) {
         copies = entries[i].location;
         card = entries[i].card;
-        there = GetCardLocationInList((to + 1) & 1, card);
+        there = GetCardLocationInList(OTHER_LIST_OF(to), card);
         if (there < copies) {
             ShowCardListMessage(LIST_MESSAGE_TOO_FEW_RELATED_CARDS);
             return 0;

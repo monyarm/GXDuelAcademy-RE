@@ -9,7 +9,7 @@ void DrawTextClipped(u16 x, u16 y, u16 color, const u8 *text) {
         u32 raw, code;
         s32 width;
         if (IS_ASCII(text)) raw = *text;
-        else raw = text[0] << 8 | text[1];
+        else raw = SJIS_CODE(text);
         code = raw;
         width = IS_ASCII(text) ? GetCharacterWidth() : GetSjisGlyphWidth();
         if (left + width > TextState.wrap_width) return;

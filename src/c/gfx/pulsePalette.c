@@ -5,7 +5,7 @@
    middle (256 for the colour itself) in the low halfword, its swing in the high one */
 void PulsePalette(u16 *dst, const u16 *src, u8 count, u32 pulse) {
     s32 frame = SysState.vblank_count & 63;
-    u16 swing = pulse >> 16;
+    u16 swing = HIGH_HALF(pulse);
     s16 low;
     u16 range;
     s32 level, i;

@@ -6061,12 +6061,12 @@ GetCurrentStats:
     movs	r0, #0
     add	r1, r4, #0
     movs	r2, #255
-    bl	F_08010C78
+    bl	CountCardInEffect
     add	r5, r0, #0
     movs	r0, #1
     add	r1, r4, #0
     movs	r2, #255
-    bl	F_08010C78
+    bl	CountCardInEffect
     add	r4, r5, r0
     cmp	r4, #0
     ble	.L_skip_557
@@ -6692,7 +6692,7 @@ GetCurrentStats:
     ldr	r1, =0x000015A2
     ldr	r0, [sp, #56]
     movs	r2, #255
-    bl	F_08010C78
+    bl	CountCardInEffect
     movs	r1, #200
     mul	r1, r0
     ldr	r0, [r7, #4]
@@ -6742,7 +6742,7 @@ GetCurrentStats:
     ldr	r1, =0x00001429
     ldr	r0, [sp, #56]
     movs	r2, #255
-    bl	F_08010C78
+    bl	CountCardInEffect
     lsl	r1, r0, #2
     add	r1, r1, r0
     lsl	r2, r1, #4

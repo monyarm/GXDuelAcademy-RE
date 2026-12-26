@@ -45,8 +45,8 @@ s32 LoadDuelField(void) {
     REG_BG1CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(1);
     REG_BG2CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(2);
     REG_BG3CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(3);
-    LOAD_PALETTES(&PLTT, ui_duel_number_glyphs_pal_token, 7);
-    LOAD_PALETTES(&OBJ_PLTT, ui_duel_number_glyphs_pal_token, 7);
+    LOAD_PALETTES(BG_PALETTE(0), ui_duel_number_glyphs_pal_token, 7);
+    LOAD_PALETTES(OBJ_PALETTE(0), ui_duel_number_glyphs_pal_token, 7);
     LoadDataInWordChuncks(BG_PALETTE(8), duel_field_palettes[DuelFieldState.mat], 32);
     FastClearMemory(BG_TILE_ADDRESS(3, 0), 64);
     LOAD_TILES(BG_TILE_ADDRESS(3, 2), ui_duel_number_glyphs);

@@ -24,15 +24,15 @@ void TriggerCardEffectEventAtLocation(u32 trigger, u32 cards) {
     args.negated = 0;
     args.unk_2_4 = 0;
     args.event_value = cards;
-    args.event_value_2 = cards >> 16;
+    args.event_value_2 = HIGH_HALF(cards);
     if (SysState.duel_linked && DUEL_FIELD->select.turn_player) {
         SwapEffectPlayers(&args);
         trigger = args.player << 31 | (u8)(args.event & 0x3F) << 25 | args.origin << 21 | args.location;
-        cards = args.event_value | args.event_value_2 << 16;
+        cards = HALVES(args.event_value, args.event_value_2);
         data[0] = trigger;
-        data[1] = trigger >> 16;
+        data[1] = HIGH_HALF(trigger);
         data[2] = cards;
-        data[3] = cards >> 16;
+        data[3] = HIGH_HALF(cards);
         QueueDuelCommand(0xF053, data, sizeof(data));
         return;
     }

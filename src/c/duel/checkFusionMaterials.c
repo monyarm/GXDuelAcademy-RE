@@ -17,7 +17,7 @@ s32 CheckFusionMaterials(u32 player, u8 location, u8 *list, s32 count, u16 a4, u
         s32 i;
 
         for (i = 0; i < count && !frees; i++) {
-            if ((LOCATION_CARD(list[i]).zone & 127) == ZONE_MONSTER) frees = 1;
+            if (PLACE_ZONE(LOCATION_CARD(list[i]).zone) == ZONE_MONSTER) frees = 1;
         }
         if (!frees) return 4;
     }

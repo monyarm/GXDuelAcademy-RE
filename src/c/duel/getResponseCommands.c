@@ -9,7 +9,7 @@ extern const u32 card_stats[];
 
 s32 GetResponseCommands(struct CardEffectArgs *args, s32 location) {
     if (LOCATION_CARD(location).zone & 0x80) {
-        switch ((s32)(LOCATION_CARD(location).zone & 127)) {
+        switch ((s32)PLACE_ZONE(LOCATION_CARD(location).zone)) {
             case ZONE_MONSTER:
             case ZONE_SPELL_TRAP:
             case ZONE_FIELD:
@@ -18,7 +18,7 @@ s32 GetResponseCommands(struct CardEffectArgs *args, s32 location) {
         }
         return 0;
     }
-    switch ((s32)(LOCATION_CARD(location).zone & 127)) {
+    switch ((s32)PLACE_ZONE(LOCATION_CARD(location).zone)) {
         case ZONE_MONSTER:
         case ZONE_HAND:
             break;

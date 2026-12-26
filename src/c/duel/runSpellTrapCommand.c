@@ -29,7 +29,7 @@ void TriggerCardEffectEvent(u32 player, u32 event, u32 cards);
 #define PASS_ON_EVENT()                                                                                    \
     TriggerCardEffectEventAtLocation(                                                                      \
         EFFECT_TRIGGER(DuelState.command_player, trigger->event, ORIGIN_HAND, DuelState.command_location), \
-        trigger->event_value | trigger->event_value_2 << 16)
+        HALVES(trigger->event_value, trigger->event_value_2))
 
 /* puts a Spell or Trap from the hand on the field: to activate it (in answer to `trigger`) or face down; 1 at the end */
 s32 RunSpellTrapCommand(u16 activate, u16 in_chain, struct CardEffectArgs *trigger) {

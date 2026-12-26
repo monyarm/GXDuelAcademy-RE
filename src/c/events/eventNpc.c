@@ -12,9 +12,9 @@ void SetLayerPriority(u16 layer, u32 on);
 /* puts a character into the room; the one that stood there leaves first */
 s32 EventNpc(const u16 *args) {
     s32 index = (args[0] >> 14) - 1;
-    s32 place = args[0] >> 8 & 15;
+    s32 place = HIGH_BYTE(args[0]) & 15;
     s32 character = args[0] & 0xFF;
-    s32 pose = args[1] >> 8;
+    s32 pose = HIGH_BYTE(args[1]);
     s32 face = (args[1] & 0xFF) - 1;
 
     if (!RoomState.command_started) {

@@ -10,7 +10,7 @@ void LoadSortIcons(void) {
     s32 i;
 
     for (i = 0; i <= 11; i++) {
-        if (CardListData.unk_E18C >> i & 1) {
+        if (HAS_BIT(CardListData.unk_E18C, i)) {
             u16 tile = count * 2;
 
             LoadTiles2D(OBJ_TILE_ADDRESS(tile + 160), ui_deck_sort_icons + i * 64, 2, 1);

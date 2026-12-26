@@ -9,7 +9,7 @@ void AddFlippedOamEntry(u32 position, u32 shape, u16 tile, u16 flip);
 /* the name of a button of the deck menu, like DrawNameBubble */
 void DrawDeckMenuBubble(u16 entry, u32 position) {
     u16 x = position;
-    u16 y = position >> 16;
+    u16 y = HIGH_HALF(position);
     u16 left = x - 8;
     u16 flip = 0;
     u16 width = deck_menu_bubble_widths[entry];

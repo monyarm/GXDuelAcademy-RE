@@ -23,7 +23,7 @@ u16 PutColorOnTransparentPixels(const u8 *pixels, u16 *out) {
     result = (*out & ~(bit * 15)) | bit;
     pixels++;
     bit = PIXEL_BIT(pixels[0]);
-    result = (result & ~(bit * 15 << 4)) | bit << 4;
+    result = (result & ~(bit * 240)) | bit << 4;
     pixels++;
     bit = PIXEL_BIT(pixels[0]);
     result = (result & ~(bit * 15 << 8)) | bit << 8;

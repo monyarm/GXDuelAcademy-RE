@@ -34,11 +34,11 @@ s32 SetUpDebugMenu(void) {
             LoadDebugFont();
             ClearSprites(&NextScreen);
             REG_BG0CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(0);
-            LOAD_PALETTES((void *)&PLTT, ui_system_debug_font_pal, 1);
-            *(u16 *)&PLTT = 0;
-            LOAD_TILES((void *)&OBJ_VRAM, ui_system_debug_font);
-            LOAD_PALETTES((void *)&OBJ_PLTT, ui_system_debug_font_pal, 1);
-            *(u16 *)&OBJ_PLTT = 0;
+            LOAD_PALETTES(BG_PALETTE(0), ui_system_debug_font_pal, 1);
+            *BG_COLOR(0) = 0;
+            LOAD_TILES(OBJ_TILE_ADDRESS(0), ui_system_debug_font);
+            LOAD_PALETTES(OBJ_PALETTE(0), ui_system_debug_font_pal, 1);
+            *OBJ_COLOR(0) = 0;
             return 1;
     }
 }

@@ -10,7 +10,7 @@ void SetLayerPosition(u16 index, u32 position) {
     layer = &layers->layers[index];
     if (!layer->in_use) return;
     layer->x = position;
-    layer->y = position >> 16;
+    layer->y = HIGH_HALF(position);
 }
 
 /* nothing calls these */

@@ -33,7 +33,7 @@ F_080D55B8:
     bl	ClearSprites
     bl	LoadCardListTextColors
     bl	F_080D474C
-    bl	F_080D47C8
+    bl	LoadPackListSprites
     movs	r0, #128
     lsl	r0, r0, #19
     strh	r4, [r0, #0]
@@ -82,7 +82,7 @@ F_080D55B8:
     lsl	r1, r1, #5
     add	r5, r4, r1
     ldrb	r0, [r5, #0]
-    bl	F_080D4CC8
+    bl	DrawPackListTitle
     ldr	r1, =REG_BG1VOFS
     movs	r0, #217
     strh	r0, [r1, #0]

@@ -32,7 +32,7 @@ s32 EffectBeckoningLight(struct CardEffectArgs *args, u32 target) {
             return 127;
         case 127:
             CountEffectCandidates(args->player, card_number_to_id[LOCATION_CARD(args->location).card], 0);
-            OpenEffectCardList(args->targets[1] << 8 | args->targets[0], 1);
+            OpenEffectCardList(TARGETS_AS_NUMBER(args, 0), 1);
             return 126;
         case 126:
             CleanupCardActions();

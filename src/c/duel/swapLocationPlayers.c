@@ -6,11 +6,10 @@ u32 SwapLocationPlayers(u16 locations) {
     u32 first, second;
     u8 location;
 
-    if ((u8)locations != LOCATION_NONE)
-        first = (((u8)(locations & 0x80) >> 7) ^ 1) << 7 | ((u8)locations & 0x7F);
+    if ((u8)locations != LOCATION_NONE) first = LOCATION_SWAP_PLAYER((u8)locations);
     else first = LOCATION_NONE;
-    location = locations >> 8;
-    if (location != LOCATION_NONE) second = ((((location & 0x80) >> 7) ^ 1) << 7 | (location & 0x7F)) << 8;
+    location = HIGH_BYTE(locations);
+    if (location != LOCATION_NONE) second = LOCATION_SWAP_PLAYER(location) << 8;
     else second = LOCATION_NONE << 8;
     return second | first;
 }

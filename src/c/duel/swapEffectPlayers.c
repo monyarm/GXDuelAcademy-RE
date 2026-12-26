@@ -38,7 +38,7 @@ void SwapEffectPlayers(struct CardEffectArgs *args) {
             break;
         case CARD_EFFECT_EVENT_BATTLE_DAMAGE: {
             u8 first = args->event_value_2;
-            u8 second = args->event_value_2 >> 8;
+            u8 second = HIGH_BYTE(args->event_value_2);
 
             first = LOCATION_WITH_PLAYER(first, LOCATION_PLAYER(first) ^ 1);
             second = LOCATION_WITH_PLAYER(second, LOCATION_PLAYER(second) ^ 1);

@@ -16,5 +16,5 @@ void ShowBitmapScreen(const u16 *data) {
     const void *pixels = picture->pixels;
 
     LoadDataInWordChuncks(&VRAM, pixels, picture->width * picture->height);
-    LoadDataInWordChuncks(&PLTT, colors, size);
+    LoadDataInWordChuncks(BG_PALETTE(0), colors, size);
 }

@@ -8,5 +8,5 @@ void RequestDiscardExcept(u32 player, u32 count, u16 unused, u16 by_opponent, u3
     u16 cause = unused != 0;
 
     if (by_opponent != 0) cause |= 2;
-    SetTargetSelectRequest(player, REQUEST_DISCARD_EXCEPT, (u8)count | (u8)except << 8, cause);
+    SetTargetSelectRequest(player, REQUEST_DISCARD_EXCEPT, LOW_BYTE(count) | (u8)except << 8, cause);
 }

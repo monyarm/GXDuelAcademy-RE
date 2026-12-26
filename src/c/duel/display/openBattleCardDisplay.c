@@ -9,8 +9,8 @@ void LoadSmallBattleCard(u32 player, u8 location);
 
 /* the two cards of a battle, or the attacker alone in a direct attack */
 void OpenBattleCardDisplay(u8 mine, u8 theirs) {
-    LOAD_SHEET(&OBJ_VRAM[0x4000], ui_card_info_frame_small);
-    LOAD_SHEET(&OBJ_VRAM[0x3800], ui_duel_lp_digits);
+    LOAD_SHEET(OBJ_TILE_ADDRESS(512), ui_card_info_frame_small);
+    LOAD_SHEET(OBJ_TILE_ADDRESS(448), ui_duel_lp_digits);
     if (!(ActionQueue.current.id & 0x8000) || !BattleState.unk_0_0) LoadSmallBattleCard(0, mine);
     if ((ActionQueue.current.id & 0x8000) || !BattleState.unk_0_0) LoadSmallBattleCard(1, theirs);
     DuelFieldState.show_step = 0;

@@ -47,10 +47,10 @@ s32 LoadStudentRanking(void) {
     REG_BG2CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(26) | BGCNT_REG_64x64;
     REG_BG3CNT = BGCNT_PRIO(3) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(30);
     LOAD_TILES(BG_TILE_ADDRESS(0, 1), bg_puzzle);
-    LOAD_PALETTES(&PLTT, ui_system_debug_font_pal, 1);
+    LOAD_PALETTES(BG_PALETTE(0), ui_system_debug_font_pal, 1);
     LOAD_PALETTES(BG_PALETTE(1), bg_puzzle_pal_0, 1);
     LOAD_SHEET(OBJ_TILE_ADDRESS(1), ui_puzzle_selector_arrows);
-    LOAD_PALETTES(&OBJ_PLTT, ui_system_debug_font_pal, 1);
+    LOAD_PALETTES(OBJ_PALETTE(0), ui_system_debug_font_pal, 1);
     LOAD_PALETTES(OBJ_PALETTE(1), ui_puzzle_selector_arrows_pal, 1);
     CopyScreenMap(BG_MAP(31), bg_puzzle_map_0, 0x141E, 1, 0);
     CopyScreenMap(BG_MAP(30), bg_puzzle_map_1, 0x141E, 1, 0);
@@ -58,9 +58,9 @@ s32 LoadStudentRanking(void) {
         struct ObjAnime *page_arrow = &StudentRankingScreen.page_arrow;
         struct ObjAnime *scroll_arrow;
 
-        ObjAnimeInit(page_arrow, ui_puzzle_selector_arrows_layout, 1 << 16 | 1, 1);
+        ObjAnimeInit(page_arrow, ui_puzzle_selector_arrows_layout, OBJ_TILE_PALETTE(1, 1), 1);
         scroll_arrow = &StudentRankingScreen.scroll_arrow;
-        ObjAnimeInit(scroll_arrow, ui_puzzle_selector_arrows_layout, 1 << 16 | 1, 1);
+        ObjAnimeInit(scroll_arrow, ui_puzzle_selector_arrows_layout, OBJ_TILE_PALETTE(1, 1), 1);
         scroll_arrow->tiles_2d = 1;
         ObjAnimeSetAnim(scroll_arrow, 0, 0);
         page_arrow->tiles_2d = 1;
@@ -84,7 +84,7 @@ s32 LoadStudentRanking(void) {
     SELECT_FONT_GLYPHS();
     x = GetTextWidth(str_test_results);
     x = (192 - x) / 2;
-    DrawText(x, 4, 8 << 4 | TEXT_WHITE, str_test_results);
+    DrawText(x, 4, TEXT_ON(TEXT_WHITE, TEXT_DARK_GRAY), str_test_results);
     CopyTextToObj(OBJ_TILE_ADDRESS(0x41), 0);
     REG_DISPCNT |= DISPCNT_BG0 | DISPCNT_BG1 | DISPCNT_BG2 | DISPCNT_BG3 | DISPCNT_OBJ;
     if (StudentRankingScreen.rows > 15u && player_row > 8) {

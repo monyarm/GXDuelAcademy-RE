@@ -43,7 +43,7 @@ s32 LoadDuelResults(u16 final) {
     REG_BG2CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(2) | BGCNT_REG_32x64;
     REG_BG3CNT = BGCNT_PRIO(3) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(4);
     LOAD_PALETTES(BG_PALETTE(1), bg_menu_b_pal_0, 1);
-    LOAD_PALETTES(&PLTT, ui_system_debug_font_pal, 1);
+    LOAD_PALETTES(BG_PALETTE(0), ui_system_debug_font_pal, 1);
     *BG_COLOR(4) = 0;
     LOAD_PALETTES(OBJ_PALETTE(1), ui_duel_number_glyphs_pal_token, 1);
     LOAD_TILES(BG_TILE_ADDRESS(1, 1), bg_menu_b);

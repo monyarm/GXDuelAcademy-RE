@@ -14,17 +14,18 @@ void ActionRefreshSelectedCard(void) {
 
     if (ActionQueue.step == 0) {
         RefreshCardStats(location);
-        switch (LOCATION_CARD(location).zone & 127) {
-            case ZONE_MONSTER:
-            case ZONE_SPELL_TRAP:
-            case ZONE_FIELD:
-            case ZONE_HAND:
-                SetDuelScreenState(
-                    DUEL_SCREEN_UNK_2,
-                    SCREEN_PARAMS(ActionQueue.current.id & ACTION_PLAYER_1 ? 3 : 2, zone | index << 8));
-                ActionQueue.step++;
-                return;
-        }
+        switch
+            PLACE_ZONE(LOCATION_CARD(location).zone) {
+                case ZONE_MONSTER:
+                case ZONE_SPELL_TRAP:
+                case ZONE_FIELD:
+                case ZONE_HAND:
+                    SetDuelScreenState(
+                        DUEL_SCREEN_UNK_2,
+                        SCREEN_PARAMS(ActionQueue.current.id & ACTION_PLAYER_1 ? 3 : 2, zone | index << 8));
+                    ActionQueue.step++;
+                    return;
+            }
     }
     ActionQueue.running = 0;
 }

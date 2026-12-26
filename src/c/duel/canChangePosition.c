@@ -6,7 +6,7 @@
 
 u16 TestCardFlagAt(u32 location, u32 flag);
 s32 CountLinkedCardsNamed(u32 location, u32 card, u32, u32 zones);
-s32 F_08010C78(u32 player, u16 card, s32 exclude);
+s32 CountCardInEffect(u32 player, u16 card, s32 exclude);
 s32 CountCardInZones(u32 card, s32 exclude, u32 players, u32 zones, s32 states, s32 a5);
 
 s32 CanChangePosition(s32 location) {
@@ -23,6 +23,6 @@ s32 CanChangePosition(s32 location) {
     if (CountCardInZones(CARD_THOUSAND_EYES_RESTRICT, location, PLAYER_MASK_BOTH, ZONE_MASK_MONSTER,
                          STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE, 1))
         return 0;
-    if (F_08010C78(OPPONENT(owner), CARD_ORD_5726, LOCATION_NONE)) return 0;
+    if (CountCardInEffect(OPPONENT(owner), CARD_ORD_5726, LOCATION_NONE)) return 0;
     return 1;
 }

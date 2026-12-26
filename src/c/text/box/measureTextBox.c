@@ -26,7 +26,7 @@ u32 MeasureTextBox(const void *text, s32 max_width, s32 max_height) {
         size = MeasureText(0, 0, TEXT_BOX_TEXT_STYLE(large, 7), text);
         TextState.wrap_width++;
         width = TILES_FOR((u16)size);
-        height = TILES_FOR((s32)(size >> 16));
+        height = TILES_FOR((s32)HIGH_HALF(size));
         return TEXT_BOX_SIZE(width + 2, height + 2);
     }
 }

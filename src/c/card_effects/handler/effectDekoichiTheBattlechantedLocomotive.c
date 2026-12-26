@@ -19,9 +19,9 @@ s32 EffectDekoichiTheBattlechantedLocomotive(struct CardEffectArgs *args) {
             if (location != LOCATION_NONE && location != args->location) {
                 u32 slot = LOCATION_SLOT(location);
                 if (!IS_TOKEN_SLOT_U32(slot)) { /* not a token */
-                    switch (card_number_to_id[Duelist[location >> 7].cards[slot].card]) {
+                    switch (card_number_to_id[Duelist[LOCATION_U8_PLAYER(location)].cards[slot].card]) {
                         case CARD_BOKOICHI_THE_FREIGHTENING_CAR:
-                            if (Duelist[location >> 7].cards[slot].face_up) count++;
+                            if (Duelist[LOCATION_U8_PLAYER(location)].cards[slot].face_up) count++;
                     }
                 }
             }

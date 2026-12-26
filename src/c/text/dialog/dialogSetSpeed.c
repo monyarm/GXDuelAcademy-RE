@@ -12,5 +12,6 @@ static inline u32 Clamp(u32 x, u32 low, u32 high) {
 void DialogSetSpeed(u32 speed) {
     struct Dialogue *dialogue = SysState.dialogue;
 
-    if (dialogue != NULL) dialogue->speed = (u16)Clamp(speed, 1, 255) | dialogue->speed >> 16 << 16;
+    if (dialogue != NULL)
+        dialogue->speed = TEXT_SPEED((u16)Clamp(speed, 1, 255), TEXT_SPEED_DUE(dialogue->speed));
 }

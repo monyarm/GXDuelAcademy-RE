@@ -9,7 +9,7 @@ void DrawListMenuCursor(void) {
     s32 x = 67, i;
 
     for (i = 0; i < 16; i++) {
-        if (CardListScreen.menu_entries >> i & 1) {
+        if (HAS_BIT(CardListScreen.menu_entries, i)) {
             if (CardListScreen.menu_entry == i) {
                 if (CardListScreen.has_menu_halves && i == 0 && CardListScreen.lower_menu_half) x += 24;
                 DrawListBoxCursor(row * 24 + 23, x);

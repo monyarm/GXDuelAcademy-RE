@@ -9,7 +9,7 @@ u16 InvokeCardEffectCost(void);
 u16 InvokeCardEffectSelectTarget(void);
 u16 InvokeCardEffectHandler(void);
 s32 PromptChainResponse(void);
-s32 F_080084A4(void);
+s32 IsChainShown(void);
 
 /* runs what the other GBA asked for and answers when it is done; 0 if there is nothing to do */
 s32 AdvanceCardEffectPipeline(void) {
@@ -48,7 +48,7 @@ s32 AdvanceCardEffectPipeline(void) {
         return 1;
     }
     if (DuelEngine.unk_351_7) {
-        if (!F_080084A4()) {
+        if (!IsChainShown()) {
             DuelEngine.unk_351_7 = 0;
             QueueDuelCommandNoArgs(0xF065);
         }

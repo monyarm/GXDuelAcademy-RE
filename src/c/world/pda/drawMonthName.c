@@ -5,18 +5,16 @@
 extern s32 calendar_month_table[];
 
 void DrawMonthName(u32 a0) {
-    s32 v0;
-    u16 v1;
-    u8 *p0;
-    v0 = calendar_month_table[a0 - 1];
-    p0 = (u8 *)&TextState;
-    p0[8] = 2 | p0[8];
-    p0[44] = 1 | p0[44];
+    s32 name = calendar_month_table[a0 - 1];
+    u16 width;
+
+    TextState.large = 1;
+    TextState.pixels_4bpp = 1;
     InitTextCanvas(8, 2);
-    v1 = GetTextWidth(v0);
-    DrawText((64 - v1) / 2, 1, TEXT_OUTLINE | 7, v0);
-    DrawText((64 - v1) / 2, 1, 8, v0);
-    CopyCanvasRows((u32)&OBJ_VRAM + 18432, 0, 1);
-    CopyCanvasRows((u32)&OBJ_VRAM + 19456, 1, 1);
+    width = GetTextWidth(name);
+    DrawText((64 - width) / 2, 1, TEXT_OUTLINE | 7, name);
+    DrawText((64 - width) / 2, 1, 8, name);
+    CopyCanvasRows(OBJ_TILE_ADDRESS(576), 0, 1);
+    CopyCanvasRows(OBJ_TILE_ADDRESS(608), 1, 1);
     TextState.pixels_4bpp = 0;
 }

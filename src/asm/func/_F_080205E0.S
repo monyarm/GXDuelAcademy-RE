@@ -226,7 +226,7 @@ F_080205E0:
     ldr	r1, =0x000013F7
     mov	r0, ip
     movs	r2, #255
-    bl	F_08010C78
+    bl	CountCardInEffect
     cmp	r0, #0
     ble	.L_skip_10
     bl	GetFieldInEffect
@@ -1124,7 +1124,7 @@ F_080205E0:
     ldr	r0, [sp, #12]
     add	r1, r5, #0
     movs	r2, #255
-    bl	F_08010C78
+    bl	CountCardInEffect
     cmp	r0, #0
     ble	.L_skip_54
     mov	r0, r9
@@ -1135,7 +1135,7 @@ F_080205E0:
     mov	r0, r8
     add	r1, r5, #0
     movs	r2, #255
-    bl	F_08010C78
+    bl	CountCardInEffect
     cmp	r0, #0
     bgt	.L_skip_55
     b	.L_skip_49
@@ -2469,7 +2469,7 @@ F_080205E0:
     ldr	r1, =0x000013F7
     add	r0, r2, #0
     movs	r2, #255
-    bl	F_08010C78
+    bl	CountCardInEffect
     cmp	r0, #0
     ble	.L_skip_147
     bl	GetFieldInEffect
@@ -2496,7 +2496,7 @@ F_080205E0:
     ldr	r1, =0x000013F7
     add	r0, r3, #0
     movs	r2, #255
-    bl	F_08010C78
+    bl	CountCardInEffect
     cmp	r0, #0
     ble	.L_skip_149
     bl	GetFieldInEffect

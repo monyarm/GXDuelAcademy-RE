@@ -5,7 +5,7 @@
 s32 F_080C23E4(u32 mail, u32 character, u32 kind, u32 value);
 s32 F_080C2624(void);
 s32 ScrollDuelistBio(void);
-s32 F_080C27A8(void);
+s32 ReadNewMail(void);
 s32 CloseNewMail(void);
 
 /* the PDA rings */
@@ -34,7 +34,7 @@ void RunPdaNewMail(void) {
             }
             break;
         case 4:
-            if (F_080C27A8()) {
+            if (ReadNewMail()) {
                 PdaScreen.substep = 0;
                 PdaScreen.page_step = 5;
             }

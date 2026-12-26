@@ -13,7 +13,7 @@ s32 TryTriggerCardEffect(u32 trigger, u32 value) {
     args.event = TRIGGER_EVENT(trigger);
     args.origin = TRIGGER_ORIGIN(trigger);
     args.event_value = value;
-    args.event_value_2 = value >> 16;
+    args.event_value_2 = HIGH_HALF(value);
     if (F_080303D8(&args, NULL)) {
         TriggerCardEffectEventAtLocation(trigger, value);
         return 1;

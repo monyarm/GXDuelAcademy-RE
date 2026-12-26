@@ -19,7 +19,7 @@ s32 TryAiSummon(u16 candidate) {
 
         for (i = 0; i < summon.material_count; i++) {
             u8 place = summon.materials[i];
-            u32 zone = summon.materials[i] >> 8;
+            u32 zone = HIGH_BYTE(summon.materials[i]);
 
             F_0800F26C(place, zone);
             F_0800E38C(place, (zone & 31) << 10 | 0x8000);

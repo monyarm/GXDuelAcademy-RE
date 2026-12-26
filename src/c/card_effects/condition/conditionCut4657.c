@@ -14,7 +14,7 @@ s32 ConditionCut4657(struct CardEffectArgs *args) {
             return 1;
         }
     }
-    if (F_08010C10(args->player, 1, 0) > 0) {
+    if (CountMonstersInState(args->player, 1, 0) > 0) {
         return 1;
     } else {
         return 0;

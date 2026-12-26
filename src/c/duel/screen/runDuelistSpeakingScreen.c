@@ -4,9 +4,9 @@
 void F_08098A48(void);
 s32 F_08098FA4(u32 text, u16 character, u16 picture);
 
-void F_0800AF48(void) {
-    u8 character = (u8)DuelState.screen_duelist;
-    u8 picture = DuelState.screen_duelist >> 8;
+void RunDuelistSpeakingScreen(void) {
+    u8 character = LOW_BYTE(DuelState.screen_duelist);
+    u8 picture = HIGH_BYTE(DuelState.screen_duelist);
     u32 text = DuelState.screen_param;
 
     if (character != 0) {

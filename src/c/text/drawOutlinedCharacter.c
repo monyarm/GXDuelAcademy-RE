@@ -18,7 +18,7 @@ u32 DrawOutlinedCharacter(const u8 **text, s32 x) {
             *text = *text + 1;
         }
     } else {
-        u32 character = p[0] << 8 | p[1];
+        u32 character = SJIS_CODE(p);
 
         DrawSjisGlyph(character, x + 1, 1, TEXT_OUTLINE | TEXT_UNREAD | 9);
         width = DrawSjisGlyph(character, x + 1, 1, TEXT_UNREAD | 7);

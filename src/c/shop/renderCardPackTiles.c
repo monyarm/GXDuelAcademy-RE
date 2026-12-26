@@ -18,7 +18,7 @@ void RenderCardPackTiles(u16 pack) {
     for (i = 0; i < 48 * 72 / 2; i++) {
         u16 pixels = *src++;
         u8 left = pixels;
-        u8 right = pixels >> 8;
+        u8 right = HIGH_BYTE(pixels);
 
         if (left) left += palette * 16;
         if (right) right += palette * 16;

@@ -38,14 +38,14 @@ s32 RunTutorialText(void) {
             switch (GetPageState()) {
                 case 0:
                     if (Tutorial.revealing) {
-                        s32 x = (u8)Tutorial.revealed;
-                        s32 y = Tutorial.revealed >> 8;
-                        s32 column = (u8)Tutorial.text_end;
-                        s32 row = Tutorial.text_end >> 8;
+                        s32 x = LOW_BYTE(Tutorial.revealed);
+                        s32 y = HIGH_BYTE(Tutorial.revealed);
+                        s32 column = LOW_BYTE(Tutorial.text_end);
+                        s32 row = HIGH_BYTE(Tutorial.text_end);
 
                         if (y == row * 14 + 42) {
                             x += 8;
-                            REG_WIN0H = (u8)x | 80 << 8;
+                            REG_WIN0H = WINDOW_RANGE(80, (u8)x);
                             if (x >= column * 6 + 80) {
                                 Tutorial.revealing = 0;
                                 REG_WIN0H = WINDOW_RANGE(80, 224);
@@ -56,14 +56,14 @@ s32 RunTutorialText(void) {
                                 REG_WIN0H = WINDOW_RANGE(80, 224);
                                 x = 80;
                                 y += 14;
-                                REG_WIN1V = 104 | (u8)(y - 1) << 8;
-                                REG_WIN0H = (u8)x | 80 << 8;
+                                REG_WIN1V = WINDOW_RANGE_BYTES(y - 1, 104);
+                                REG_WIN0H = WINDOW_RANGE_BYTES(80, x);
                                 REG_WIN0V = WINDOW_RANGE_BYTES(y - 1, y + 13);
                             } else {
-                                REG_WIN0H = (u8)x | 80 << 8;
+                                REG_WIN0H = WINDOW_RANGE_BYTES(80, x);
                             }
                         }
-                        Tutorial.revealed = (u8)x | (u8)y << 8;
+                        Tutorial.revealed = HALFWORD(x, y);
                     } else {
                         Tutorial.page_state++;
                     }

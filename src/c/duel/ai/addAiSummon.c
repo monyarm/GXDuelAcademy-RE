@@ -49,6 +49,6 @@ s32 AddAiSummon(u16 *list, s32 count, s32 location, s32 kind) {
             }
             break;
     }
-    list[count++] = (u8)location | (u8)kind << 8;
+    list[count++] = HALFWORD(location, kind);
     return count;
 }

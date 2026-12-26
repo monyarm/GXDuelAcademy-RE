@@ -51,6 +51,6 @@ void DrawDamage(s32 player, s32 number, u16 animated) {
         y = 72;
         palette = 2;
     }
-    if (animated) palette -= SysState.frame_count >> 2 & 1;
+    if (animated) palette -= HAS_BIT(SysState.frame_count, 2);
     DrawDamageNumber(x, y, -number, palette);
 }

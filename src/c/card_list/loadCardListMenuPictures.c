@@ -10,13 +10,13 @@ void LoadCardListMenuPictures(void) {
     s32 i;
 
     for (i = 0; i < 16; i++) {
-        if (CardListScreen.menu_entries >> i & 1) {
+        if (HAS_BIT(CardListScreen.menu_entries, i)) {
             if (CardListData.screen == LIST_SCREEN_SIDE_DECK_EDITOR && i == 0) {
                 CopySheetDigit(ui_deck_edit_commands, &OBJ_VRAM[0x1400] + (u16)(count * 3) * 32, 32, 21);
             } else {
                 CopySheetDigit(ui_deck_edit_commands, &OBJ_VRAM[0x1400] + (u16)(count * 3) * 32, 32, i);
                 if (CardListScreen.has_menu_halves && i == 0)
-                    CopySheetDigit(ui_deck_edit_commands, &OBJ_VRAM[0x17A0], 32, 16);
+                    CopySheetDigit(ui_deck_edit_commands, OBJ_TILE_ADDRESS(189), 32, 16);
             }
             count++;
         }

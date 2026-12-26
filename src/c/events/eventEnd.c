@@ -2,9 +2,10 @@
 #include "game/random.h"
 #include "flags.h"
 
+u16 GetFlag(u16 flag);
 s32 EventEnd(s32 a0, s32 a1) {
     if ((u16)GetFlag(FLAG_REFUSED_CHAZZ) == 1) {
-        if (GetFlag(FLAG_CHAZZ_IS_ANGRY) << 16 == 0) {
+        if (!GetFlag(FLAG_CHAZZ_IS_ANGRY)) {
             if (RANDOM(3) == 0) {
                 SetFlag(FLAG_CHAZZ_IS_ANGRY);
             } else {

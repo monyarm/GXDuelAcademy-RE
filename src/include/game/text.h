@@ -54,6 +54,12 @@ void InitTextCanvas8bpp(s32 width, s32 height);
 /* half-width letters, for every language but Japanese (JP: from the save, as it holds the English texts too) */
 #define USES_ASCII_FONT() (REGION_JP ? SAVE_LANGUAGE != 0 : !IS_JAPANESE_ROM())
 /* the options most texts set after that */
+/* the color of the text and of what is behind it */
+#define TEXT_ON(color, background) ((background) << 4 | (color))
+
+/* the character a Shift-JIS text goes on with, when its first byte is one of two */
+#define SJIS_CODE(text) ((text)[0] << 8 | (text)[1])
+
 #define SET_TEXT_FONT(wrapped, is_large, gap) \
     do {                                      \
         TextState.wrap = (wrapped);           \

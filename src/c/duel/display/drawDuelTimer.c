@@ -15,7 +15,7 @@ void DrawDuelTimer(u32 seconds) {
     u16 rest = seconds % 60;
     s32 i;
 
-    if (warning && SysState.frame_count >> 2 & 1) palette = 10;
+    if (warning && HAS_BIT(SysState.frame_count, 2)) palette = 10;
     AddOamEntry(SCREEN_POSITION(15, 116), OBJ_8x8, DIGIT(hours));
     for (i = 0; i <= 1; i++) {
         AddOamEntry(SCREEN_POSITION(27 - i * 5, 116), OBJ_8x8, DIGIT(minutes));

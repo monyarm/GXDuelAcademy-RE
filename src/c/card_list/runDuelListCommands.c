@@ -57,7 +57,7 @@ u16 RunDuelListCommands(void) {
     command = LIST_COMMAND.command;
     arg = LIST_COMMAND.args[0];
     arg2 = LIST_COMMAND.args[1];
-    word = LIST_COMMAND.args[0] | LIST_COMMAND.args[1] << 16;
+    word = HALVES(LIST_COMMAND.args[0], LIST_COMMAND.args[1]);
     switch (command) {
         case LIST_COMMAND_FADE_IN:
             switch (CardListQueue.step) {

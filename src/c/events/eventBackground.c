@@ -7,7 +7,7 @@
 void LoadRoomBackground(u32 room, u32 period);
 
 s32 EventBackground(const u16 *args) {
-    u32 room = args[0] >> 8;
+    u32 room = HIGH_BYTE(args[0]);
     u32 period = args[0] & 0xFF;
 
     if (room == 26) room = SaveData.room;

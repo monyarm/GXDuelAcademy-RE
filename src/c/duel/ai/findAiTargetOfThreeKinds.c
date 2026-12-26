@@ -31,7 +31,7 @@ u32 FindAiTargetOfThreeKinds(void) {
         }
         found = F_0807685C(1, 1, kind);
         if ((u16)found == LOCATION_NONE) ok = 0;
-        if (AiWork.best_attacker[0] >> 16 > found >> 16) found = F_08076A7C(1, 1, kind);
+        if (HIGH_HALF(AiWork.best_attacker[0]) > HIGH_HALF(found)) found = F_08076A7C(1, 1, kind);
         kind = (u16)found;
         if (kind == LOCATION_NONE) {
             ok = 0;

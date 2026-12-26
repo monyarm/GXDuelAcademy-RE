@@ -226,7 +226,7 @@ F_080202DC:
     lsr	r0, r0, #23
     ldr	r1, =0x000014E3
     movs	r2, #255
-    bl	F_08010C78
+    bl	CountCardInEffect
 .L_skip_22:
     cmp	r0, #0
     ble	.L_skip_21

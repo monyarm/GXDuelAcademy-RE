@@ -11,7 +11,7 @@ struct Dialogue
     u16 first_tile;  /* of the letters */
     u16 window_tile; /* of the box and the arrow in its corner */
     u16 text_id;
-    u16 position; /* in tiles: x, y << 8 */
+    u16 position; /* in tiles: x in the low byte, y in the high one */
     u16 size;
     s16 step; /* in dialogue_steps; 2 while the text starts with a # */
     u16 substep;
@@ -28,7 +28,7 @@ struct Dialogue
     u16 row;         /* where it goes in the box */
     u16 column;      /* of the next letter */
     u8 unk_14E[2];
-    u32 speed; /* in pixels a frame; the pixels already due in the high half */
+    u32 speed; /* TEXT_SPEED */
     s32 (*functions[10])(u16);
     u16 function_args[10];
     u16 function; /* the entry of functions to run, from 1; 0 for none */
@@ -44,6 +44,19 @@ struct Dialogue
     u8 unk_199[3];
 };
 ASSERT_SIZE(Dialogue, 0x19C);
+
+/* Dialogue.speed: the pixels a frame shows, and those already due from the frames before */
+#define TEXT_SPEED(pixels, due)  ((pixels) | (due) << 16)
+#define TEXT_SPEED_PIXELS(speed) ((u16)(speed))
+#define TEXT_SPEED_DUE(speed)    ((speed) >> 16)
+
+/* Dialogue.countdown while the box scrolls: rows to go, and the pixels scrolled of the next one */
+#define SCROLL_LEFT(rows, pixels)   HALFWORD(pixels, rows)
+#define SCROLL_ROWS_LEFT(countdown) ((u16)(countdown) >> 8)
+#define SCROLL_PIXELS(countdown)    LOW_BYTE(countdown)
+
+/* bg and palette are read as one halfword */
+#define DIALOGUE_PALETTE(dialogue) (*(u16 *)&(dialogue)->bg >> 8)
 
 /* the picture of the window, for InitDialogue */
 extern const u32 *const dialogue_window_tiles; /* after their size in bytes */

@@ -15,9 +15,9 @@ void InitOpenedCardMenu(void) {
     CardListScreen.menu_entries = 1 << LIST_MENU_GROUPS | 1 << LIST_MENU_SORT | 1 << LIST_MENU_LEAVE;
     if (ShouldConfirmActivation(card)) CardListScreen.menu_entries |= 1 << LIST_MENU_CARD_SETTINGS;
     if (card == 0) CardListScreen.menu_entries &= ~(1 << LIST_MENU_SORT | 1 << LIST_MENU_CARD_SETTINGS);
-    if (!(CardListScreen.menu_entries >> CardListScreen.menu_entry & 1)) {
+    if (!HAS_BIT(CardListScreen.menu_entries, CardListScreen.menu_entry)) {
         for (i = 0; i < 16; i++) {
-            if (CardListScreen.menu_entries >> i & 1) {
+            if (HAS_BIT(CardListScreen.menu_entries, i)) {
                 CardListScreen.menu_entry = i;
                 break;
             }

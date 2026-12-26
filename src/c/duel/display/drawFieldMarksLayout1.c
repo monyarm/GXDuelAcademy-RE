@@ -19,7 +19,7 @@ void DrawFieldMarksLayout1(void) {
     if (SHOWS_FIELD_CURSOR()) shown = 1;
     if (shown || DuelState.looking_at_field) {
         u32 x = GetFieldCursorPosition(FIELD_CURSOR()) & 0xFFFF;
-        u32 y = GetFieldCursorPosition(FIELD_CURSOR()) >> 16;
+        u32 y = HIGH_HALF(GetFieldCursorPosition(FIELD_CURSOR()));
         u32 priority = 0;
 
         if (DuelFieldState.cursor_row == 0) {

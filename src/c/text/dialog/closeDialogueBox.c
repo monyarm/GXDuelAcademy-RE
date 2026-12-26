@@ -25,13 +25,13 @@ u16 CloseDialogueBox(void) {
             case 2:
                 break;
             case 4: {
-                u32 x = (u8)text->position, y = text->position >> 8;
-                u32 full = (u8)text->size, height = text->size >> 8;
+                u32 x = LOW_BYTE(text->position), y = HIGH_BYTE(text->position);
+                u32 full = LOW_BYTE(text->size), height = HIGH_BYTE(text->size);
                 u32 width = Div(text->countdown * full, 10);
                 u32 left = x + (full - width) / 2;
                 u32 right = left + width;
 
-                if (width < (u8)text->size) {
+                if (width < LOW_BYTE(text->size)) {
                     F_080BB8C0((x | y << 8) | ((u8)(left - x) | height << 8) << 16, 0, 0);
                     F_080BB8C0(((u8)right | y << 8) | ((u8)(x + full - right) | height << 8) << 16, 0, 0);
                 }

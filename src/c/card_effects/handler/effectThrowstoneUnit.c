@@ -8,7 +8,7 @@ s32 EffectThrowstoneUnit(struct CardEffectArgs *args) {
     if (args->target_count == 4) {
         s32 target = args->targets[3];
         atk = LOCATION_CARD(args->location).atk;
-        if (args->targets[2] == args->location) atk = args->targets[1] << 8 | args->targets[0];
+        if (args->targets[2] == args->location) atk = TARGETS_AS_NUMBER(args, 0);
         if ((u32)LOCATION_CARD(target).def <= atk) DestroyCard(args->player, target, args->location);
     }
     return 0;

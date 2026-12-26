@@ -9,7 +9,7 @@ s32 FindFreeMonsterZone(u32 player, u32 skip) {
 
     for (; i < 5; i++) {
         if (DUEL_FIELD->select.field[player][i] == 255 && !(skip & bit) &&
-            !((Duelist[player].blocked_monster_zones >> i) & 1))
+            !HAS_BIT(Duelist[player].blocked_monster_zones, i))
             return i;
         bit <<= 1;
     }

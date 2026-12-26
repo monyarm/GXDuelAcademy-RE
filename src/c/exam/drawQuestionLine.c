@@ -14,7 +14,7 @@ void DrawQuestionLine(void) {
     TextState.wrap = 1;
     SELECT_FONT_GLYPHS();
     InitTextCanvas(224, 2);
-    DrawText(0, 4, TEXT_UNREAD | TEXT_BLUE << 4 | TEXT_WHITE, text);
+    DrawText(0, 4, TEXT_UNREAD | TEXT_ON(TEXT_WHITE, TEXT_BLUE), text);
     CopyTextToBg(BG_TILE_ADDRESS(0, 1), 0);
     /* the width without the color codes */
     while (*text) {

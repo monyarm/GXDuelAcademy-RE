@@ -36,7 +36,7 @@ enum DuelScreenState
     DUEL_SCREEN_MESSAGE = 25, /* parameter: the text */
     DUEL_SCREEN_FULL_TEXT = 26,
     DUEL_SCREEN_CUT_IN = 27,
-    DUEL_SCREEN_UNK_28 = 28,
+    DUEL_SCREEN_DUELIST_SPEAKS = 28,
     DUEL_SCREEN_MATCH_RESULT = 29, /* parameter: enum DuelResult of the last duel */
     DUEL_SCREEN_FIELD_LAYOUT = 30,
     DUEL_SCREEN_LIFE_POINTS = 31, /* parameter: the change */

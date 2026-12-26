@@ -19,9 +19,9 @@ void InitDeckMenuEntries(void) {
             break;
         }
     }
-    if (!(CardListScreen.menu_entries >> CardListScreen.menu_entry & 1)) {
+    if (!HAS_BIT(CardListScreen.menu_entries, CardListScreen.menu_entry)) {
         for (i = 0; i < 3; i++) {
-            if (CardListScreen.menu_entries >> i & 1) {
+            if (HAS_BIT(CardListScreen.menu_entries, i)) {
                 CardListScreen.menu_entry = i;
                 break;
             }

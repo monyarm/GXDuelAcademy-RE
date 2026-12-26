@@ -11,7 +11,7 @@ s32 CanMoveCardToOtherList(u16 to, u16 side, u16 card) {
     u16 copies, total, names;
     s32 i;
 
-    if (!GetCardLocationInList((to + 1) & 1, card)) return 0;
+    if (!GetCardLocationInList(OTHER_LIST_OF(to), card)) return 0;
     switch (CardListData.screen) {
         case LIST_SCREEN_DECK_EDITOR:
             if (to != 1) break;

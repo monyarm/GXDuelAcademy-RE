@@ -30,7 +30,7 @@ void LoadDestinyBoardWin(void) {
     /* a mistake of the original: this is the color at that place, not its address */
     LOAD_PALETTES((void *)*(u16 *)BG_PALETTE(2), destiny_board_palette_steps, 8);
     LOAD_PALETTES(OBJ_PALETTE(10), sprites_destiny_board_letters_pal, 1);
-    LOAD_SHEET(&OBJ_VRAM, sprites_destiny_board_letters);
+    LOAD_SHEET(OBJ_TILE_ADDRESS(0), sprites_destiny_board_letters);
     LOAD_SHEET(OBJ_TILE_ADDRESS(0x10), sprites_destiny_board_letters_part2);
     LOAD_SHEET(OBJ_TILE_ADDRESS(0x200), sprites_destiny_board_effects);
     LOAD_SHEET(OBJ_TILE_ADDRESS(0x210), sprites_destiny_board_effects_part2);
@@ -44,7 +44,7 @@ void LoadDestinyBoardWin(void) {
     effect->tiles_2d = 1;
     ObjAnimeSetAnim(effect, 0, 0);
     REG_BG0VOFS = -64;
-    *(u16 *)&PLTT = 0;
+    *BG_COLOR(0) = 0;
     SpecialWinScreen.step = 0;
     SpecialWinScreen.substep = 0;
     SpecialWinScreen.frames = 0;

@@ -13,14 +13,14 @@ void LinkCardOrZone(u32 player, u16 kind, u16 location, u16 target) {
         case CARD_OJAMA_KING:
             if (LOCATION_CARD(location).linked_by_count < 16u) {
                 LOCATION_CARD(location).linked_by[LOCATION_CARD(location).linked_by_count] =
-                    (u8)target | (u8)kind << 8;
+                    HALFWORD(target, kind);
                 LOCATION_CARD(location).linked_by_count++;
             }
             break;
         default:
             if (LOCATION_CARD(target).linked_by_count < 16u) {
                 LOCATION_CARD(target).linked_by[LOCATION_CARD(target).linked_by_count] =
-                    (u8)location | (u8)kind << 8;
+                    HALFWORD(location, kind);
                 LOCATION_CARD(target).linked_by_count++;
             }
             break;

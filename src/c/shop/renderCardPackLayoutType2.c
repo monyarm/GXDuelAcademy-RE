@@ -14,7 +14,7 @@ void RenderCardPackLayoutType2(u16 pack, u16 place) {
         for (j = 0; j < 256; j++) {
             u16 pixels = *src++;
             u8 left = pixels;
-            u8 right = pixels >> 8;
+            u8 right = HIGH_BYTE(pixels);
 
             if (left != 0) left = left + (place * 3 + 4) * 16;
             if (right != 0) right = right + (place * 3 + 4) * 16;

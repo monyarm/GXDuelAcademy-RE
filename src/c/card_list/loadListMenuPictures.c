@@ -12,7 +12,7 @@ void LoadListMenuPictures(void) {
     s32 i;
 
     for (i = 0; i <= 15; i++) {
-        if (CardListScreen.menu_entries >> i & 1) {
+        if (HAS_BIT(CardListScreen.menu_entries, i)) {
             if ((u32)i <= 1)
                 CopySheetDigit(ui_deck_command_arrows,
                                OBJ_TILE_ADDRESS(LIST_TILE_BOX_PICTURES + (u16)(count * 3)), 8, i);

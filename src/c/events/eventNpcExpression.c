@@ -9,7 +9,7 @@ void SetLayerExpression(u16 npc, u16 expression, void *);
 
 /* argument: character << 8 | expression */
 s32 EventNpcExpression(const u16 *args) {
-    u32 character = *args >> 8;
+    u32 character = HIGH_BYTE(*args);
     u32 expression = *args & 0xFF;
     u32 i;
 

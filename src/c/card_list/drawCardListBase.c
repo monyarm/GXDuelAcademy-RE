@@ -11,7 +11,7 @@ void DrawDeckCounts(void);
 void F_080B8548(void);
 void AnimateChosenCard(void);
 void DrawListScrollBar(void);
-void F_080AC0F4(u16 row);
+void DrawDeckRowCursor(u16 row);
 void DrawCursorBar(u16 rows);
 void DrawListCursor(u16 index);
 u32 GetCardListCard(u32 list, u32 entry);
@@ -35,7 +35,7 @@ void DrawCardListBase(void) {
         case LIST_MODE_SORT_BOX:
         case LIST_MODE_DECK_PARTS:
             if (CardListScreen.deck_list_shown) {
-                F_080AC0F4(CardListScreen.deck);
+                DrawDeckRowCursor(CardListScreen.deck);
                 break;
             }
             if (!GetCardListCard(CardListData.active_list,

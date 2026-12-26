@@ -9,7 +9,7 @@ u32 GetPreviousShownMenuEntry(void) {
     for (; i < 16; i++) {
         u16 entry = (screen->menu_entry - i + 16) % 16;
 
-        if ((screen->menu_entries >> entry) & 1) return entry;
+        if HAS_BIT (screen->menu_entries, entry) return entry;
     }
     return screen->menu_entry;
 }

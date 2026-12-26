@@ -7,7 +7,7 @@ void CopyData(void *dst, const void *src, u32 size);
    `color` on */
 void DrawTileOnCanvas(u32 position, u16 color, const u16 *tile, const void *palette) {
     u16 x = position;
-    s32 y = position >> 16;
+    s32 y = HIGH_HALF(position);
     u16 row, half, i;
 
     if (tile == NULL || palette == NULL) return;

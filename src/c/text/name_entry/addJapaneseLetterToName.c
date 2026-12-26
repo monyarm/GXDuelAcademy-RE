@@ -88,7 +88,7 @@ s32 AddJapaneseLetterToName(void) {
                 PlaySfx(SOUND_ERROR);
                 return 0;
             }
-            NAME_ENTRY_SCREEN->name[NAME_ENTRY_SCREEN->length] = *letter >> 8;
+            NAME_ENTRY_SCREEN->name[NAME_ENTRY_SCREEN->length] = HIGH_BYTE(*letter);
             NAME_ENTRY_SCREEN->name[NAME_ENTRY_SCREEN->length + 1] = *letter;
             NAME_ENTRY_SCREEN->length += 2;
         }

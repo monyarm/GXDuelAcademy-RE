@@ -7,7 +7,7 @@ void ObjAnimeInit(struct ObjAnime *obj, const void *layout, u32 tile_palette, u1
 
     CallsFastClearMemory(obj, sizeof(*obj));
     obj->layout = layout;
-    obj->tile = tile_palette >> 16;
+    obj->tile = HIGH_HALF(tile_palette);
     obj->palette = tile_palette;
     obj->color_256 = palette->count > 16;
     obj->preloaded = preloaded;

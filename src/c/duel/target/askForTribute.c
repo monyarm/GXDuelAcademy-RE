@@ -11,7 +11,7 @@ void TributeCard(u32 player, u32 location, u16 source);
 /* the player Tributes a monster; `request`: the location that may not be picked, and enum TributeFor in the upper byte */
 s32 AskForTribute(u32 player, u16 request, u16 card_location) {
     u16 except = (u8)request;
-    u16 tribute_for = request >> 8;
+    u16 tribute_for = HIGH_BYTE(request);
     u32 source = card_location;
 
     switch (DUEL_FIELD->select.action_step) {
