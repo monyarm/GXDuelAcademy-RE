@@ -40,5 +40,5 @@ void InflictDamage(s32 player, u32 amount) {
             return;
         }
     }
-    TriggerCardEffectEvent(player, 21, (u16)amount | player << 16);
+    TriggerCardEffectEvent(player, 21, HALVES((u16)amount, player));
 }

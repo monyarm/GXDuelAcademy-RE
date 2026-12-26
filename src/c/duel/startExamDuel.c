@@ -1,4 +1,5 @@
 #include "global.h"
+#include "characters.h"
 #include "structs/LinkMatch.h"
 #include "structs/DuelState.h"
 #include "structs/SysState.h"
@@ -8,7 +9,7 @@ void InitDuelState(void);
 void FastClearMemory(void *dst, s32 size);
 void LoadSavedDeck(void);
 void FillDecks(s32 player);
-void BuildFittedDeck(s32 character);
+void BuildFittedDeck(enum Character character);
 void ShuffleDeck(s32 player, s32 rounds);
 void SetDuelTimers(s32 seconds);
 

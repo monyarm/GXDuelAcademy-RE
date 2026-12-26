@@ -8,7 +8,7 @@ s32 ReadTextChar(const u8 *text) {
     u32 code;
 
     if (*(s8 *)text >= 0) return *text << 8;
-    code = *text << 8 | text[1];
+    code = HALFWORD(text[1], *text);
     if (code > 0xEFFF) code = font_codes[FindGlyph(code)];
     return code;
 }

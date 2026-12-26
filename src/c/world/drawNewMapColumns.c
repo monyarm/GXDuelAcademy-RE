@@ -7,7 +7,7 @@ s32 Mod(s32, s32);
 
 /* those that come into view, where the map has scrolled to */
 void DrawNewMapColumns(void) {
-    while ((MapScreen.x >> 4) - MapScreen.drawn_x > 8) {
+    while (WHOLE_PIXELS(MapScreen.x) - MapScreen.drawn_x > 8) {
         s32 column = (MapScreen.drawn_x + 248) >> 3;
         DrawMapColumn(SaveData.period, column, Mod(MapScreen.drawn_x + 248, 256) >> 3, 64, 32);
         MapScreen.drawn_x += 8;

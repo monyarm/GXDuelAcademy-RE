@@ -4,7 +4,7 @@
 
 void FreeChoiceSprites(void) {
     struct ExamScreen *screen = SysState.exam_screen;
-    u32 pieces = CreateSprites(0, 0, 5 | (5 << 16), 0, 0x2000);
+    u32 pieces = CreateSprites(0, 0, HALVES(5, 5), 0, 0x2000);
     u32 i, j;
 
     for (i = 0; i < screen->choice_count; i++)

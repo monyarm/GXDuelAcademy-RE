@@ -18,10 +18,10 @@ Bytes in C     : 658880/990428 (66.525%) of the Thumb code
 C literals     : 6 raw address constants in 5 src/c files (want a gba.h name or a symbol)
 Function names : 3586/3879 (92.447%) named, rest F_<ADDR>
 RAM names      : 107/145 (73.793%) named, rest UnkRam_<ADDR>
-Struct fields  : 1342/2080 (64.519%) named, rest unk_<off>
-C arguments    : 3380/3761 (89.870%) named, rest a<N>/arg<N>
-C locals       : 4806/4907 (97.942%) named, rest v<N>/p<N>/temp_/var_
-Total          : 79.522% (weighted: WEIGHTS in tools/coverage.py)
+Struct fields  : 1347/2087 (64.542%) named, rest unk_<off>
+C arguments    : 3382/3761 (89.923%) named, rest a<N>/arg<N>
+C locals       : 4794/4894 (97.957%) named, rest v<N>/p<N>/temp_/var_
+Total          : 79.526% (weighted: WEIGHTS in tools/coverage.py)
 ```
 <!-- coverage:end -->
 

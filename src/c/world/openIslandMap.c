@@ -18,8 +18,8 @@ s32 OpenIslandMap(void) {
     MapScreen.x = (MapCursor.x - 120 * 16) & ~127;
     MapScreen.y = (MapCursor.y - 80 * 16) & ~127;
     ScrollMapToCursor();
-    MapScreen.drawn_x = MapScreen.x >> 4;
-    MapScreen.drawn_y = MapScreen.y >> 4;
+    MapScreen.drawn_x = WHOLE_PIXELS(MapScreen.x);
+    MapScreen.drawn_y = WHOLE_PIXELS(MapScreen.y);
     LoadIslandMap(SaveData.period);
     CreateMapPins();
     CreateMapAreaNameSprites();

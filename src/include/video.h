@@ -82,7 +82,9 @@ enum ObjShape
 #define SCREEN_X(position)                ((u16)(position))
 #define SCREEN_Y(position)                ((position) >> 16)
 #define OBJ_TILE(tile, priority, palette) ((palette) << 12 | (priority) << 10 | (tile))
-#define SCALE_ONE                         256
+/* a place kept in sixteenths of a pixel, in pixels */
+#define WHOLE_PIXELS(sixteenths) ((sixteenths) >> 4)
+#define SCALE_ONE                256
 /* AddScaledOamEntry */
 #define OBJ_SCALE(x, y)                 ((u16)(y) << 16 | (x))
 #define SCALE_ROTATION(scale, rotation) ((scale) << 16 | (rotation))

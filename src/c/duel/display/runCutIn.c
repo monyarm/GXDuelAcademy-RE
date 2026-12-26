@@ -37,7 +37,7 @@ s32 RunCutIn(u8 character, u8 picture) {
             cells = BG_MAP_CELL(0, 0, 4);
             tile = 0xC0;
             for (row = 0; row < 8; row++) {
-                for (column = 0; column < 32; column++) cells[column] = (tile + column % 8) | 10 << 12;
+                for (column = 0; column < 32; column++) cells[column] = MAP_TILE(tile + column % 8, 10);
                 cells += 32;
                 tile += 8;
             }

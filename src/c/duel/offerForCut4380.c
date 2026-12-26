@@ -62,7 +62,7 @@ u32 OfferForCut4380(void) {
                             }
                         }
                         RecordSpecialSummonAskPosition(0, DuelState.command_location, 1, 1);
-                        MonsterRecord.tributes = DUEL_FIELD->select.summon_cost_cards | location << 16;
+                        MonsterRecord.tributes = DUEL_FIELD->select.summon_cost_cards | HALVES(0, location);
                         DUEL_FIELD->select.summon_cost_step++;
                         return 1;
                 }

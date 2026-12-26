@@ -197,7 +197,7 @@ def story_cdata(roster):
     decks = story_decks.base(roster)
     for name in dict.fromkeys(filter(None, decks)):
         deck(base, name)
-    base.label('deck_story_table')
+    base.label('character_base_decks')
     for name in decks:
         if name:
             base.expr_words([f'(u32){story_decks.label(name)}'], [story_decks.label(name)])

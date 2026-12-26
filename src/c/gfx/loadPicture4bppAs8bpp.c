@@ -35,7 +35,7 @@ void LoadPicture4bppAs8bpp(u16 place, u16 color, u16 tile, const u8 *picture) {
 
         at &= 0xFF00;
         map = (u16 *)&VRAM;
-        cell |= at >> 3;
+        cell |= at / 8;
         cell += place;
         *(map + cell) = (entry & 0xFFF) + tile / 2;
     }

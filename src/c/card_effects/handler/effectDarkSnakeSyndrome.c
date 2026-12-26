@@ -42,7 +42,7 @@ s32 EffectDarkSnakeSyndrome(struct CardEffectArgs *args) {
             }
         }
         for (i = 0; i <= 1; i++)
-            if (damaged[i]) TriggerCardEffectEvent(args->player, 21, i << 16 | (u16)damage);
+            if (damaged[i]) TriggerCardEffectEvent(args->player, 21, HALVES((u16)damage, i));
     } else {
         QueueActionParam(PLAYER_ACTION(args->player, ACTION_RESET_TURN_COUNTER), args->location);
     }

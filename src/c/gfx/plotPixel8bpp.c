@@ -5,8 +5,8 @@
 void PlotPixel8bpp(u32 x, u32 y, u8 color, u32 canvas) {
     u16 tile = canvas;
     u8 width = HIGH_HALF(canvas);
-    u16 column = x >> 3;
-    u16 row = y >> 3;
+    u16 column = x / 8;
+    u16 row = y / 8;
     u16 left = x & 7;
     u16 top = y & 7;
     u32 *word;

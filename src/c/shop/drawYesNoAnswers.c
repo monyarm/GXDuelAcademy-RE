@@ -8,13 +8,13 @@ void DrawYesNoAnswers(u16 chosen) {
     u32 palette = chosen == 0 ? 1 : 0;
 
     for (y = 0; y < 2; y++) {
-        for (x = 0; x < 28; x++) *map++ = tile++ | palette << 12;
+        for (x = 0; x < 28; x++) *map++ = MAP_TILE(tile++, palette);
         map += 4;
     }
     tile = 0x24C;
     palette = chosen == 1 ? 1 : 0;
     for (y = 0; y < 6; y++) {
-        for (x = 0; x < 28; x++) *map++ = tile++ | palette << 12;
+        for (x = 0; x < 28; x++) *map++ = MAP_TILE(tile++, palette);
         map += 4;
     }
 }

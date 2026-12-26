@@ -24,7 +24,7 @@ u32 CreateDateSprites(u32 day, u32 tile, u32 palette, struct Sprite **sprites) {
     DrawText(1, 2, 0x2107, text);
     DrawText(1, 2, 0x101, text);
     CopyTextToObj(OBJ_TILE_ADDRESS(tile), 0);
-    count = CreateSprites(sprites, SCREEN_POSITION(0, 120), (u16)tiles | 2 << 16, (u16)tile | palette << 16,
+    count = CreateSprites(sprites, SCREEN_POSITION(0, 120), HALVES((u16)tiles, 2), HALVES((u16)tile, palette),
                           count);
     for (i = 0; i < count; i++) {
         SET_SPRITE_PRIORITY(sprites[i], 0);

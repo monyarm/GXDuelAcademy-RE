@@ -30,5 +30,5 @@ u32 GetLayerPosition(u16 index) {
     if (index >= manager->count) return;
     layer = &manager->layers[index];
     if (!layer->in_use) return;
-    return layer->y << 16 | layer->x;
+    return POSITION(layer->x, layer->y);
 }

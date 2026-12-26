@@ -13,8 +13,8 @@ void MoveMapPins(void) {
 
     for (i = 0; i < 8; pin++, i++) {
         s32 tile = Mod(i, 4) * 2 + Div(i, 4) * 64;
-        pin->sprite->x = island_areas[i].pin_x - (MapScreen.x >> 4);
-        pin->sprite->y = island_areas[i].pin_y - (MapScreen.y >> 4);
+        pin->sprite->x = island_areas[i].pin_x - WHOLE_PIXELS(MapScreen.x);
+        pin->sprite->y = island_areas[i].pin_y - WHOLE_PIXELS(MapScreen.y);
         pin->frame++;
         while (pin->frame >= 36) pin->frame -= 36;
         if (Div(pin->frame, 6) != pin->picture) {

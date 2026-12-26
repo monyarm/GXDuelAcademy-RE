@@ -3,7 +3,7 @@
 #include "structs/Duelist.h"
 #include "structs/FieldPosition.h"
 
-#define PLACE_ROW(place)    ((u8)((place) >> 8))
+#define PLACE_ROW(place)    HIGH_BYTE(place)
 #define PLACE_COLUMN(place) ((u8)(place))
 
 /* the point of a place (row << 8 | column) on the screen; rows 0 and 5 are the hands, whose cards move together */

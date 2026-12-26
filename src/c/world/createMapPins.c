@@ -21,8 +21,8 @@ void CreateMapPins(void) {
         pin->picture = 0;
         tile += 408;
         LoadTiles2D(OBJ_TILE_ADDRESS(tile), island_map_marker_tiles[0], 2, 2);
-        pin->sprite = AllocateSprite(island_areas[i].pin_x - (MapScreen.x >> 4),
-                                     island_areas[i].pin_y - (MapScreen.y >> 4), tile);
+        pin->sprite = AllocateSprite(island_areas[i].pin_x - WHOLE_PIXELS(MapScreen.x),
+                                     island_areas[i].pin_y - WHOLE_PIXELS(MapScreen.y), tile);
         SET_SPRITE_PRIORITY(pin->sprite, 0);
         SET_SPRITE_ORDER(pin->sprite, 3);
         pin->sprite->shape = SPRITE_SHAPE(16, 16);

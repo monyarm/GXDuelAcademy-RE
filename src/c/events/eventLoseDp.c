@@ -3,12 +3,11 @@
 #include "strings/system_string.h"
 #include "structs/RoomState.h"
 #include "structs/SaveData.h"
+#include "game/message.h"
 
 extern char MessageText[];
 
 void PutNumberInText(char *dst, const char *template, u32 number, u32, u32);
-void StartMessage(const char *text, u32 size);
-u32 RunMessage(void);
 void DecrementDP(u32 points);
 
 /* ten thousands, rest */
@@ -26,7 +25,7 @@ s32 EventLoseDp(const u16 *args) {
         StartMessage(text, 12);
         RoomState.command_started = 1;
     }
-    if (RunMessage() == 5) {
+    if (RunMessage() == MESSAGE_CLOSED) {
         DecrementDP(points);
         done = 1;
     }

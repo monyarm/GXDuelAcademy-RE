@@ -201,11 +201,11 @@ def pack_equates(registry: dict) -> str:
 
 def duel_header(entries: list) -> str:
     names = duels.names(entries)
-    out = [BANNER, '#ifndef DUELS_H', '#define DUELS_H', '', 'enum Duel', '{']
+    out = [BANNER, '#ifndef DUELS_H', '#define DUELS_H', '', '#include "structs/BaseDeck.h"', '', 'enum Duel', '{']
     out += [f'    DUEL_{names[i].upper()} = {i},' for i in sorted(names)]
     out += [f'    {name} = {i},' for name, i in duels.special(entries)]
     out += [f'    DUEL_COUNT = {len(entries)},', '};', '']
-    out += [f'extern const u32 {story_decks.label(d)}[][2];' for d in story_decks.presets()]
+    out += [f'extern const struct BaseDeckCard {story_decks.label(d)}[];' for d in story_decks.presets()]
     for macro, lines in duels.case_lists(entries):
         out += ['', ' \\\n    '.join([f'#define {macro}', *lines])]
     return '\n'.join([*out, '', '#endif']) + '\n'

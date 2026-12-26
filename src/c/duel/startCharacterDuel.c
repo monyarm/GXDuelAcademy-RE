@@ -1,4 +1,5 @@
 #include "global.h"
+#include "characters.h"
 #include "duels.h"
 #include "structs/LinkMatch.h"
 #include "structs/DuelProgress.h"
@@ -14,8 +15,7 @@ void FastClearMemory(void *, s32);
 void LoadSavedDeck(void);
 void FillDecks(s32);
 void ShuffleDeck(s32, s32);
-void BuildFittedDeck(s32);
-void FillAndShuffleDeck(s32, const void *, u16);
+void BuildFittedDeck(enum Character character);
 void SetDuelTimers(s32);
 
 /* the duel's own deck (duels.json "deck") in place of the opponent's */

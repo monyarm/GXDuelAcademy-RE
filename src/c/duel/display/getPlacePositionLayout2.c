@@ -4,7 +4,7 @@
 #include "structs/FieldPosition.h"
 #include "structs/FieldView.h"
 
-#define PLACE_ROW(place)    ((u8)((place) >> 8))
+#define PLACE_ROW(place)    HIGH_BYTE(place)
 #define PLACE_COLUMN(place) ((u8)(place))
 
 /* GetPlacePoint for layout 2, where the middle view shows rows 2 and 3 elsewhere */

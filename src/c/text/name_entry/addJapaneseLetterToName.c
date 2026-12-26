@@ -66,7 +66,7 @@ s32 AddJapaneseLetterToName(void) {
             s32 next = place + 1;
             u8 *second = &NAME_ENTRY_SCREEN->name[next];
             u8 *first = &NAME_ENTRY_SCREEN->name[place];
-            u16 last = *first << 8 | *second;
+            u16 last = HALFWORD(*second, *first);
 
             if (*letter == DAKUTEN_KEY) {
                 if (AddDakuten(&last)) {

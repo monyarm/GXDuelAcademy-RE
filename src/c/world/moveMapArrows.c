@@ -10,10 +10,10 @@
 void MoveMapArrows(void) {
     s32 moved;
 
-    SHOW_ARROW(0, MapScreen.y >> 4 > 0);
-    SHOW_ARROW(1, MapScreen.y >> 4 < 96);
-    SHOW_ARROW(2, MapScreen.x >> 4 > 0);
-    SHOW_ARROW(3, MapScreen.x >> 4 < 272);
+    SHOW_ARROW(0, WHOLE_PIXELS(MapScreen.y) > 0);
+    SHOW_ARROW(1, WHOLE_PIXELS(MapScreen.y) < 96);
+    SHOW_ARROW(2, WHOLE_PIXELS(MapScreen.x) > 0);
+    SHOW_ARROW(3, WHOLE_PIXELS(MapScreen.x) < 272);
     if (++MapArrows.frame > 30) MapArrows.frame = 0;
     moved = Div(MapArrows.frame * 12, 30);
     MapArrows.sprites[0]->x = 120;

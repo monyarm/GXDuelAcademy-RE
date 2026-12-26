@@ -6,6 +6,7 @@
 #include "strings/text_pool.h"
 #include "structs/RoomState.h"
 #include "structs/SaveData.h"
+#include "game/message.h"
 
 extern char MessageText[];
 
@@ -14,8 +15,6 @@ s32 RunTrunkListSteps(void);
 s32 GetPickedListCard(void);
 void RemoveCardFromTrunk(s16 card, s32 count);
 void ReplaceStringInTemplate2(char *dst, const char *template, const char *text);
-void StartMessage(const char *text, u32 size);
-u32 RunMessage(void);
 void ClearScreenFade(void);
 s32 FadeOut(s32 speed);
 s32 FadeIn(s32 speed);
@@ -87,7 +86,7 @@ s32 EventPickGiftCard(void) {
             CommandWork.step++;
             break;
         case 9:
-            if (RunMessage() == 5) {
+            if (RunMessage() == MESSAGE_CLOSED) {
                 REG_DISPCNT &= ~DISPCNT_BG1;
                 CommandWork.step++;
             } else REG_DISPCNT |= DISPCNT_BG1;

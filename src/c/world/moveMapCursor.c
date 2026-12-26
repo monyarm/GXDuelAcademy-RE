@@ -29,8 +29,8 @@ void MoveMapCursor(void) {
             FindNextMapAreas();
         }
     }
-    x = (MapCursor.x - MapScreen.x) >> 4;
-    y = (MapCursor.y - MapScreen.y) >> 4;
+    x = WHOLE_PIXELS(MapCursor.x - MapScreen.x);
+    y = WHOLE_PIXELS(MapCursor.y - MapScreen.y);
     MapCursor.sprite->x = x;
     MapCursor.sprite->y = y;
     if (MapCursor.area != -1) {

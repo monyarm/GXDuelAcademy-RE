@@ -5,7 +5,7 @@
 void Unpack4bppTo8bpp(u16 *dst, const u8 *src, u16 palette, u32 size) {
     u32 i;
 
-    for (i = 0; i < size >> 1; i++) {
+    for (i = 0; i < size / 2; i++) {
         u8 left = LEFT_PIXEL(*src) | palette << 4;
         u8 right = RIGHT_PIXEL(*src & 0xF0) | (palette << 4);
 
