@@ -126,6 +126,7 @@ enum Zone
     ZONE_GRAVEYARD = 13,
     ZONE_REMOVED = 14,
     ZONE_HAND = 15,
+    ZONE_NONE = 17,
 };
 
 /* zones as a bit mask (bit = the zone's first slot): FindCardInZones */
@@ -316,6 +317,12 @@ void QueueActionParam(u16 action, u16 param);
 /* where and how a card is put on the field: what ActionMoveCard and action 33 (a Token) take */
 #define CARD_PLACE(player, zone, index, face_up, defense) \
     (((player) & 1) << 15 | (zone) << 10 | ((index) & 63) << 4 | ((face_up) & 1) << 3 | ((defense) & 1) << 2)
+/* and its parts */
+#define PLACED_PLAYER(place)  (((place) & 1 << 15) >> 15)
+#define PLACED_ZONE(place)    (((place) & 31 << 10) >> 10)
+#define PLACED_INDEX(place)   (((place) & 63 << 4) >> 4)
+#define PLACED_FACE_UP(place) (((place) & 1 << 3) >> 3)
+#define PLACED_DEFENSE(place) (((place) & 1 << 2) >> 2)
 
 /* how a monster was summoned: each sets a card flag (ActionSetSummonFlags) */
 enum SummonFlags

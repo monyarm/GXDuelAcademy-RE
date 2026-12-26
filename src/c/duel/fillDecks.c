@@ -2,6 +2,7 @@
 #include "game/bg.h"
 #include "game/card.h"
 #include "game/duel.h"
+#include "game/insert_into_deck.h"
 #include "structs/CardStats.h"
 #include "structs/Duelist.h"
 #include "structs/SaveData.h"
@@ -9,8 +10,6 @@
 void InitDuelCard(s32 player, s32 slot);
 void SetCardEffectFlags(u32 location, u32 settings);
 u32 GetCardEffectFlags(u32 card);
-void F_0800FA38(s32 player, s32 index, u8 location);
-void F_0800FBDC(s32 player, s32 index, u8 location);
 
 /* puts a duelist's cards into their Deck and Fusion Deck, with the activation settings of each */
 void FillDecks(s32 player) {
@@ -33,7 +32,7 @@ void FillDecks(s32 player) {
         } else SetCardEffectFlags(location, GetCardEffectFlags(card));
         stats = card_stats[card];
         if (CARD_STATS_RACE(stats) <= 20 && CARD_STATS_CATEGORY(stats) == 2)
-            F_0800FA38(player, Duelist[player].fusion_deck_count, location);
-        else F_0800FBDC(player, Duelist[player].fusion_deck_count, location);
+            InsertIntoFusionDeck(player, Duelist[player].fusion_deck_count, location);
+        else InsertIntoDeck(player, Duelist[player].fusion_deck_count, location);
     }
 }

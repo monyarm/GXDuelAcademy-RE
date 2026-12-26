@@ -51,7 +51,7 @@ void RunCardMoveScreen(void) {
                     break;
                 case ZONE_HAND:
                     break;
-                case 17: /* no place: straight to its arrival */
+                case ZONE_NONE: /* straight to its arrival */
                     DuelState.screen_step++;
                     break;
                 default:

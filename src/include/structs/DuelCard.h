@@ -13,7 +13,7 @@ enum CardFlag
     CARD_FLAG_PROPERLY_SUMMONED = 1,
     CARD_FLAG_NORMAL_SUMMONED = 2,
     CARD_FLAG_SPECIAL_SUMMONED = 3,
-    CARD_FLAG_UNK_4 = 4,          /* tested by CountEffectCandidates; cleared by F_0800E38C */
+    CARD_FLAG_UNK_4 = 4,          /* tested by CountEffectCandidates; cleared by PlaceCardAt */
     CARD_FLAG_UNK_5 = 5,          /* turn marker: cleared in ActionBeginTurn/ActionFinishTurn/F_0800F26C */
     CARD_FLAG_UNK_6 = 6,          /* turn marker: cleared in ActionBeginTurn/ActionFinishTurn/F_0800F26C */
     CARD_FLAG_POSITION_FIXED = 8, /* this turn: it was summoned or has changed its position */
@@ -72,7 +72,7 @@ struct DuelCard
     u8 unk_10_2:3;
     u32 battled_with:12; /* the location of the card it battled last; action 96 sets it for both */
     u32 unk_12_1:15;
-    u16 effect_value; /* per-card effect memory: Homunculus's chosen attribute, 0xFFFF for Copycat (_F_0800FA38) */
+    u16 effect_value; /* per-card effect memory: Homunculus's chosen attribute, 0xFFFF for Copycat */
     u8 turn_counter;
     u8 spell_counters;
     u8 link_target; /* card-location byte this card is linked to, 0xFF none (UnlinkCard) */

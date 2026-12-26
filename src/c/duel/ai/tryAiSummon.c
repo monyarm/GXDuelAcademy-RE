@@ -4,7 +4,7 @@
 
 u16 PrepareAiSummon(u32 candidate, struct AiSummon *summon);
 void F_0800F26C(u8 location, u32 zone);
-void F_0800E38C(u8 location, u32 place);
+void PlaceCardAt(u8 location, u32 place);
 u32 FindFreeMonsterZone(u32 player, u32 column);
 
 /* makes a summon in the duelists' data only, for the AI to see what the field would be worth; whether it can
@@ -22,11 +22,11 @@ s32 TryAiSummon(u16 candidate) {
             u32 zone = HIGH_BYTE(summon.materials[i]);
 
             F_0800F26C(place, zone);
-            F_0800E38C(place, CARD_PLACE(1, zone & 31, 0, 0, 0));
+            PlaceCardAt(place, CARD_PLACE(1, zone & 31, 0, 0, 0));
         }
         location = (u8)at;
         F_0800F26C(location, 0);
-        F_0800E38C(location, CARD_PLACE(1, ZONE_MONSTER, FindFreeMonsterZone(1, 0), 1, 0));
+        PlaceCardAt(location, CARD_PLACE(1, ZONE_MONSTER, FindFreeMonsterZone(1, 0), 1, 0));
         return 1;
     }
     return 0;

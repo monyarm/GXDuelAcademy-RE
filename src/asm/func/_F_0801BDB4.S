@@ -134,7 +134,7 @@ F_0801BDB4:
     bne	.L_skip_8
     ldrh	r1, [r4, #4]
     add	r0, r5, #0
-    bl	F_0800E38C
+    bl	PlaceCardAt
     ldr	r3, =Duelist
     movs	r0, #127
     and	r0, r5
@@ -315,7 +315,7 @@ F_0801BDB4:
     ldr	r4, =ActionQueue
     ldrh	r1, [r4, #4]
     add	r0, r5, #0
-    bl	F_0800E38C
+    bl	PlaceCardAt
     movs	r3, #145
     lsl	r3, r3, #4
     add	r4, r4, r3
@@ -328,7 +328,7 @@ F_0801BDB4:
     ldr	r4, =ActionQueue
     ldrh	r1, [r4, #4]
     add	r0, r5, #0
-    bl	F_0800E38C
+    bl	PlaceCardAt
     movs	r1, #2
     neg	r1, r1
     ldr	r0, [sp, #4]

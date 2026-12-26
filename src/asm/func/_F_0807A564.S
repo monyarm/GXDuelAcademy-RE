@@ -314,7 +314,7 @@ F_0807A564:
     ldrb	r2, [r2, #3]
     lsr	r1, r2, #1
     add	r2, r7, #0
-    bl	F_0800FBDC
+    bl	InsertIntoDeck
     b	.L_case_2
 .L_case_3:
     ldr	r2, [sp, #8]
@@ -329,7 +329,7 @@ F_0807A564:
     ldrb	r2, [r2, #3]
     lsr	r1, r2, #1
     add	r2, r7, #0
-    bl	F_0800FA38
+    bl	InsertIntoFusionDeck
 .L_case_2:
     ldr	r0, [sp, #8]
     add	r0, r8

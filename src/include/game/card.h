@@ -5,6 +5,10 @@
 #include "upper.h"
 
 extern s32 card_stats[];
+/* the same as card_stats[card], but the compiler does not move the address out of a loop */
+static inline u32 GetCardStats(u32 card) {
+    return card_stats[card];
+}
 extern u16 card_total_number;
 extern u16 card_number_to_id[];
 
