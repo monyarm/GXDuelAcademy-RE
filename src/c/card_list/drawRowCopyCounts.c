@@ -3,7 +3,7 @@
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 
-void F_080C1788(void) {
+void DrawRowCopyCounts(void) {
     struct CardListData *data = &CardListData;
     u32 top = CardListScreen.scroll[CardListData.active_list].top;
     s32 rows = 5;

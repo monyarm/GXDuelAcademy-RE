@@ -4,7 +4,7 @@
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 
-void F_080B7790(u32 x, u32 y);
+void DrawSortOrderCursor(u32 x, u32 y);
 void DrawNameBubble(u32, u32 entry, u32 position);
 
 /* with the name of the chosen order above it */
@@ -18,7 +18,7 @@ void DrawOpenSortBox(void) {
 
         if (shown) {
             if (i == CardListScreen.box_choice) {
-                F_080B7790(column * 16 + 23, top - 1);
+                DrawSortOrderCursor(column * 16 + 23, top - 1);
                 DrawNameBubble(3, CardListScreen.box_choice, SCREEN_POSITION(column * 16 + 32, 48));
             }
             AddOamEntry(POSITION(column * 16 + 24, top), OBJ_16x16, OBJ_TILE(column * 2 + 160, 1, 2));

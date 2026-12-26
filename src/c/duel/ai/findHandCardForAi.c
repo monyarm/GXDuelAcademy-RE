@@ -10,8 +10,8 @@ u16 HasTargetForAi(u32 location);
 u16 CardIdToNumber(u16 id);
 u16 HasZoneForSpellTrap(u32 player, u16 card);
 
-/* the location of a card with that Konami id in the player's hand that the AI can activate, or 0xFF */
-s32 F_08073A58(s32 player, u16 id) {
+/* the location of a card with that Konami id in the hand that the AI wants to activate, or LOCATION_NONE */
+s32 FindHandCardForAi(s32 player, u16 id) {
     s32 i;
 
     if (HasZoneForSpellTrap(player, CardIdToNumber(id))) {

@@ -306,7 +306,7 @@ F_0808F654:
     ldr	r3, =ui_duel_subtype_marks
     add	r2, r2, r3
     movs	r3, #7
-    bl	F_0808F314
+    bl	DrawObjTile8bpp
     b	.L_skip_18
     .ltorg
 .L_skip_19:
@@ -327,7 +327,7 @@ F_0808F654:
     lsl	r1, r1, #2
     ldr	r2, =ui_duel_small_icons + 0x20
     movs	r3, #0
-    bl	F_0808F314
+    bl	DrawObjTile8bpp
     add	r4, #1
     cmp	r4, sl
     blt	.L_skip_19

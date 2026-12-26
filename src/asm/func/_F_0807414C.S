@@ -56,7 +56,7 @@ F_0807414C:
 .L_loop:
     ldrh	r1, [r5, #0]
     movs	r0, #1
-    bl	F_08073A58
+    bl	FindHandCardForAi
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     cmp	r4, #255

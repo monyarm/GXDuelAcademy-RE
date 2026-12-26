@@ -3,14 +3,14 @@
 #include "game/gfx.h"
 #include "structs/CardListScreen.h"
 
-void F_080B0D7C(s32 y, s32 x);
+void DrawListBoxCursor(s32 y, s32 x);
 void DrawNameBubble(u32, u32 entry, u32 position);
 
 void DrawSortKeyBox(void) {
     u16 y = 68;
 
     DrawNameBubble(2, CardListScreen.box_choice, POSITION(CardListScreen.box_choice * 24 + 36, 48));
-    F_080B0D7C(CardListScreen.box_choice * 24 + 23, 67);
+    DrawListBoxCursor(CardListScreen.box_choice * 24 + 23, 67);
     AddOamEntry(SCREEN_POSITION(24, y), OBJ_64x32, OBJ_TILE(LIST_TILE_BOX_PICTURES, 1, 3));
     AddOamEntry(SCREEN_POSITION(88, y), OBJ_32x32, OBJ_TILE(LIST_TILE_BOX_PICTURES + 8, 1, 3));
     y = 64;

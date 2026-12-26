@@ -95,7 +95,7 @@ F_080C23E4:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_loop
-    bl	F_080C1F54
+    bl	PlaceMailSpeaker
     ldr	r0, =OBJ_PLTT
     ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32

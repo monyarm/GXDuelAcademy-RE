@@ -9,7 +9,7 @@ s32 LoadExaminer(void) {
 
     if (screen->examiner != 0)
         while (done == 0) done = LoadLayer(0, screen->examiner, 1, 0, screen->layer_buffer);
-    F_08002024(0, 0x4C00D0);
+    SetLayerPosition(0, 0x4C00D0);
     SetLayerPriority(0, 2);
     return done;
 }

@@ -1,6 +1,6 @@
-.file "_F_08093FA4.S"
+.file "moveFieldCursorTo.S"
 .thumb
-F_08093FA4:
+MoveFieldCursorTo:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}

@@ -10,5 +10,5 @@ s32 IsLayerVisible(u16 index) {
     if (index >= layers->count) return 0;
     layer = &layers->layers[index];
     if (!layer->in_use) return 0;
-    return ((((u8 *)layer)[0xAA]) & 2) != 0;
+    return layer->visible != 0;
 }

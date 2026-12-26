@@ -7,7 +7,7 @@
 
 extern const u16 table_17D6F8C[];
 void SetLayerPriority(u16 layer, u32 on);
-void F_08002024(u16 layer, u32 position);
+void SetLayerPosition(u16 layer, u32 position);
 
 /* at a place */
 s32 EventNpcFadeIn(const u16 *args) {
@@ -42,7 +42,7 @@ s32 EventNpcFadeIn(const u16 *args) {
     }
     for (i = 0; i <= 1; i++) {
         if (RoomNpcs.manager.layers[i].character == character) {
-            F_08002024(i, table_17D6F8C[place] | 88 << 16);
+            SetLayerPosition(i, table_17D6F8C[place] | 88 << 16);
             RoomNpcs.slides[i].x = table_17D6F8C[place];
             RoomNpcs.slides[i].y = 88;
         }

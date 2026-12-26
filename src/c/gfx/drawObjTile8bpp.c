@@ -2,7 +2,7 @@
 
 void SetObjPixel8bpp(s32 x, s32 y, u8 color, u16 tile);
 
-void F_0808F314(u32 position, u16 to, const u8 *pixels, u8 palette) {
+void DrawObjTile8bpp(u32 position, u16 to, const u8 *pixels, u8 palette) {
     u16 x = position;
     u16 y = position >> 16;
     s32 row, column;

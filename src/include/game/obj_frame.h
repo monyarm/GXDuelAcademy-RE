@@ -9,15 +9,13 @@ struct ObjPiece
     u8 tile;
     u8 x:4;
     u8 y:4;
-    u16 unk_2_0:6;
-    u16 size:2;
-    u16 unk_2_8:6;
-    u16 shape:2;
+    u16 shape; /* enum ObjShape */
 };
 
 struct ObjFrame
 {
-    u32 count;
+    u8 count:4;
+    u8 unk_1[3];
     struct ObjPiece pieces[4];
 };
 

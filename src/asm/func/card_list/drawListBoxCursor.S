@@ -1,6 +1,6 @@
-.file "_F_080B0D7C.S"
+.file "drawListBoxCursor.S"
 .thumb
-F_080B0D7C:
+DrawListBoxCursor:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -24,7 +24,7 @@ F_080B0D7C:
     lsl	r0, r2, #2
     add	r0, r0, r2
     lsl	r0, r0, #2
-    ldr	r1, =card_cursor_frames
+    ldr	r1, =list_box_cursor_frames
     add	r6, r0, r1
     ldrb	r7, [r6, #0]
     lsl	r0, r7, #28

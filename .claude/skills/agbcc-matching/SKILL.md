@@ -11,6 +11,10 @@ description: Use when matching a GBA function to its original bytes with agbcc/o
 
 agbcc (GCC 2.95 for ARM/GBA) is sensitive to variable types, declaration order, expression form, and loop structure. These patterns help match target codegen when asmlift's initial output or hand-translation scores poorly.
 
+## 0. No Assembly Inside C
+
+A C function has no `asm("...")` statement (not an empty one either) and no `register T x asm("rN")`. A function that matches only with these is not decompiled: it stays in `src/asm/func/`, with the best clean draft in `tmp/lift/best/`. The same goes for code that no programmer would write and that only moves registers (`do { return 0; } while (0)`, `new_var = !(x == y)`, arithmetic on a pointer's integer value where the struct field says the same): keep looking for the original's shape, or leave the function in assembly. `asm("Name")` after a declaration, which only gives a symbol another C name, is fine; the exception for bytes behind a function that no source produces is in the matching skill. `make check-tools` fails on the first two. Permuter and lever output with `asm("")`, `register` or `new_var` is a hint about register pressure, never the result.
+
 ## 1. Type Width: 32-bit vs 8/16-bit
 
 **Rule:** Use `u32`/`s32` for local variables and loop counters. Narrow types (`u8`, `u16`) force sign/zero-extension on every use.

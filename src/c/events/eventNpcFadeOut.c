@@ -8,7 +8,7 @@
 
 extern const u16 table_17D6F8C[];
 void SetLayerPriority(u16 layer, u32 on);
-void F_08002024(u16 layer, u32 position);
+void SetLayerPosition(u16 layer, u32 position);
 
 /* fades out a character of the room, or everyone; they end up beside the screen */
 s32 EventNpcFadeOut(const u16 *args) {
@@ -44,7 +44,7 @@ s32 EventNpcFadeOut(const u16 *args) {
                     if (RoomNpcs.manager.layers[i].character == character || character == EVERYONE) {
                         RoomNpcs.slides[i].x = table_17D6F8C[1];
                         RoomNpcs.slides[i].y = 88;
-                        F_08002024(i, table_17D6F8C[1] | 88 << 16);
+                        SetLayerPosition(i, table_17D6F8C[1] | 88 << 16);
                     }
                 }
                 RoomState.wait_frames--;

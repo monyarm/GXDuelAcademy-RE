@@ -10,7 +10,7 @@ void DrawPopupSprites(void);
 void AnimateChosenCard(void);
 void DrawListScrollBar(void);
 void F_080C1734(void);
-void F_080C1788(void);
+void DrawRowCopyCounts(void);
 void DrawListCursorBar(u32 cursor);
 
 /* the scroll bar or a box, and the cursor while nothing else has the keys */
@@ -34,6 +34,6 @@ void DrawTrunkSprites(void) {
     AnimateChosenCard();
     DrawListScrollBar();
     F_080C1734();
-    F_080C1788();
+    DrawRowCopyCounts();
     if (cursor_shown) DrawListCursorBar(CardListScreen.scroll[CardListData.active_list].cursor);
 }

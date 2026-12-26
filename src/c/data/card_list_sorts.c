@@ -22,33 +22,36 @@ const CompareCardListEntries card_list_sorts[] = {
     CompareCardLevels,  CompareListEntries, CompareListOrder,      CompareCardListUnowned,
 };
 
-/* the four corners of the cursor F_080B7790 draws, in three sizes */
-const struct ObjFrame deck_cursor_frames[] = {
+/* the four corners of the cursor DrawSortOrderCursor draws, in three sizes */
+const struct ObjFrame sort_order_cursor_frames[] = {
     {
         4,
+        {0},
         {
-            {0, 0, 0, 0, 0, 0, 0},
-            {1, 3, 0, 0, 0, 0, 1},
-            {32, 0, 1, 0, 0, 0, 2},
-            {33, 3, 1, 0, 1, 0, 0},
+            {0, 0, 0, OBJ_8x8},
+            {1, 3, 0, OBJ_16x8},
+            {32, 0, 1, OBJ_8x16},
+            {33, 3, 1, OBJ_16x16},
         },
     },
     {
         4,
+        {0},
         {
-            {0, 1, 1, 0, 0, 0, 0},
-            {1, 2, 1, 0, 0, 0, 1},
-            {64, 1, 8, 0, 0, 0, 0},
-            {65, 2, 8, 0, 0, 0, 1},
+            {0, 1, 1, OBJ_8x8},
+            {1, 2, 1, OBJ_16x8},
+            {64, 1, 8, OBJ_8x8},
+            {65, 2, 8, OBJ_16x8},
         },
     },
     {
         4,
+        {0},
         {
-            {0, 2, 2, 0, 0, 0, 0},
-            {2, 9, 2, 0, 0, 0, 0},
-            {64, 2, 7, 0, 0, 0, 0},
-            {66, 9, 7, 0, 0, 0, 0},
+            {0, 2, 2, OBJ_8x8},
+            {2, 9, 2, OBJ_8x8},
+            {64, 2, 7, OBJ_8x8},
+            {66, 9, 7, OBJ_8x8},
         },
     },
 };

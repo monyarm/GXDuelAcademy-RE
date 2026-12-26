@@ -2,7 +2,7 @@
 #include "game/gfx.h"
 #include "structs/PdaScreen.h"
 
-void F_080C22F0(void);
+void ShowMailProgressBar(void);
 void SetLayerAnim(u32, u32, u32);
 
 s32 F_080C2624(void) {
@@ -10,7 +10,7 @@ s32 F_080C2624(void) {
         REG_WIN0H = WINDOW_RANGE(134, 134);
         REG_WIN0V = WINDOW_RANGE(24, 40);
         PdaScreen.substep = 0;
-        F_080C22F0();
+        ShowMailProgressBar();
         SetLayerAnim(0, 6, 1);
         return 1;
     } else {

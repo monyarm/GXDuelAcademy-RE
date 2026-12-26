@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/CardListScreen.h"
 
-void F_080B0D7C(s32 y, s32 x);
+void DrawListBoxCursor(s32 y, s32 x);
 void DrawNameBubble(u32, u32 entry, u32 position);
 
 void DrawListMenuCursor(void) {
@@ -12,7 +12,7 @@ void DrawListMenuCursor(void) {
         if (CardListScreen.menu_entries >> i & 1) {
             if (CardListScreen.menu_entry == i) {
                 if (CardListScreen.has_menu_halves && i == 0 && CardListScreen.lower_menu_half) x += 24;
-                F_080B0D7C(row * 24 + 23, x);
+                DrawListBoxCursor(row * 24 + 23, x);
                 break;
             }
             row++;

@@ -1203,6 +1203,17 @@ class RegionFlagTest(unittest.TestCase):
                     with open(os.path.join(folder, name), encoding='utf-8') as f:
                         self.assertIsNone(bad.search(f.read()), name)
 
+    def test_c_is_c(self):
+        """No instructions and no chosen registers inside a function (AGENTS.md, "No assembly inside C")."""
+        bad = re.compile(r'\bregister\b[^;]*\basm\s*\(|^[ \t]+asm\b(\s+volatile)?\s*\(', re.M)
+        found = []
+        for folder, _, names in os.walk(os.path.join(paths.ROOT, 'src/c')):
+            for name in names:
+                with open(os.path.join(folder, name), encoding='utf-8') as f:
+                    if bad.search(f.read()):
+                        found.append(name)
+        self.assertEqual(sorted(found), [])
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

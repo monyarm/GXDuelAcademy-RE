@@ -3,13 +3,15 @@
 #include "structs/CardListData.h"
 #include "structs/DuelState.h"
 #include "structs/Duelist.h"
+#include "game/card.h"
 #include "game/duel.h"
 
-extern const u16 card_number_to_id[];
-struct Sum
+/* AiSummon.location read as part of a halfword */
+struct PlannedLocation
 {
     u16 location:8;
 };
+
 extern struct AiSummon AiPlannedSummon;
 s32 CountEffectCandidates(u32 player, u32 card, u32 list);
 void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
@@ -30,7 +32,6 @@ s32 PickListCardForAi(u16 card, u32 list) {
     do {
         swapped = 0;
         for (i = 0; i < count - 1; i++) {
-
             s32 attack = ATTACK_OF(DuelState.chosen[i].location);
 
             if (attack < ATTACK_OF(DuelState.chosen[i + 1].location)) {
@@ -43,7 +44,7 @@ s32 PickListCardForAi(u16 card, u32 list) {
     } while (swapped);
     for (i = 0; i < count; i++) {
         struct DuelState *state = &DuelState;
-        struct Sum *planned = (struct Sum *)&AiPlannedSummon.location;
+        struct PlannedLocation *planned = (struct PlannedLocation *)&AiPlannedSummon.location;
         if (state->chosen[i].location == planned->location && i != 0) {
             struct CardListEntry entry;
             LoadDataInWordChuncks(&entry, &state->chosen[0], sizeof(entry));
