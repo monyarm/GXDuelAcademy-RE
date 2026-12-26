@@ -104,7 +104,7 @@ F_0809A588:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_8
-    bl	F_080941C8
+    bl	JumpFieldCursor
 .L_skip_8:
     movs	r1, #129
     lsl	r1, r1, #1
