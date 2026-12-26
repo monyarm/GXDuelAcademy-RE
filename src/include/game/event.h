@@ -55,4 +55,11 @@ s32 CountUnusedCards(u32, u32, u32, u32, u32);
 #define COUNTER_TO_ADD_TO(arg) ((arg) & 0x7FFF)
 #define COUNTER_ADDS(arg)      ((arg) >> 15) /* or it is taken from it */
 
+/* the third and fourth argument of appointment */
+#define APPOINTMENT_KIND(arg)      ((arg) >> 12)
+#define APPOINTMENT_PERIOD(arg)    ((arg) >> 14)
+#define APPOINTMENT_CHARACTER(arg) ((arg) >> 9 & 31)
+#define APPOINTMENT_ROOM(arg)      ((arg) >> 4) /* and the bits above: SaveDay.room keeps five */
+#define APPOINTMENT_BUSY(arg)      ((arg) & 15)
+
 #endif
