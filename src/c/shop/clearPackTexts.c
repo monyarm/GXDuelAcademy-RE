@@ -3,7 +3,7 @@
 
 void ClearShopTextRow(u32 at, u32 width);
 
-void F_080D9980(void) {
+void ClearPackTexts(void) {
     u16 *map = BG_MAP_CELL(3, 8, 8);
     s32 row, col;
 

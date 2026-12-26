@@ -13,10 +13,10 @@ s32 OpenBasketPacks(void) {
     FastClearMemory(&PackOpening, 0x1814);
     if (ShopState.slide_position < middle) {
         ShopState.slide_position = 24;
-        ShopState.slide = 0;
+        ShopState.slide = SHOP_WINDOW_HIDDEN;
     } else {
         ShopState.slide_position = 144;
-        ShopState.slide = 2;
+        ShopState.slide = SHOP_WINDOW_SHOWN;
     }
     F_080D4558();
     for (pack = 0; pack < PACK_COUNT; pack++) {

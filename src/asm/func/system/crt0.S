@@ -103,6 +103,7 @@ IrqHandler:
     msr	spsr_fc, r0
     bx	lr
     nop
+IrqHandlerEnd:
     nop
 .L_irq_vector:
     .word INTR_VECTOR

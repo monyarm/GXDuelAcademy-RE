@@ -69,7 +69,7 @@ s32 TurnShopPackWheel(void) {
     }
     ShopState.turn_direction = SHOP_TURN_IDLE;
     ShopState.text_box_offset = 0;
-    ShopState.pack = ShopState.unk_70_7;
+    ShopState.pack = ShopState.next_pack;
     ShowPackName(ShopState.pack);
     return 0;
 }

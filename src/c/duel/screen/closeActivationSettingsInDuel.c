@@ -1,12 +1,14 @@
 #include "global.h"
+#include "structs/DuelState.h"
 
 u32 CloseActivationSettings(void);
 
 u16 CloseActivationSettingsInDuel(void) {
-    return (u16)CloseActivationSettings();
+    return CloseActivationSettings();
 }
-asm(".byte "
-    "0x00,0x00,0x04,0x49,0x05,0x48,0x09,0x18,0x11,0x20,0x40,0x42,0x0a,0x78,0x10,0x40,0x08,0x70,0x01,0x20,"
-    "0x70,0x47");
-asm(".word 0x02019F00");
-asm(".word 0x00000434");
+
+/* nothing calls this */
+s32 HideActivationSettings(void) {
+    DuelState.settings_open = 0;
+    return 1;
+}

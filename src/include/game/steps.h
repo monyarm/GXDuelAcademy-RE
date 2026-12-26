@@ -58,4 +58,19 @@ struct DuelRunner
         return 1;                                            \
     }
 
+/* a screen with one function that opens it and one that runs it, on SysState.step_1 */
+#define DEFINE_OPEN_AND_RUN(name, open, run) \
+    u16 run(void);                           \
+                                             \
+    s32 name(void) {                         \
+        u32 step = SysState.step_1;          \
+                                             \
+        if (step == 0) {                     \
+            open;                            \
+            SysState.step_1++;               \
+            return 0;                        \
+        }                                    \
+        return run();                        \
+    }
+
 #endif

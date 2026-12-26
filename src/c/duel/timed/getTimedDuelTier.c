@@ -1,9 +1,12 @@
 #include "global.h"
 #include "structs/DeckPool.h"
 
-s32 GetTimedDuelTier(u32 a0) {
-    if (a0 <= 99) return deck_pool_table[a0].tier;
+s32 GetTimedDuelTier(u32 duel) {
+    if (duel <= 99) return deck_pool_table[duel].tier;
     return 0;
 }
-asm(".byte 0x03,0x4a,0x81,0x00,0x09,0x18,0x89,0x00,0x89,0x18,0x08,0x68,0xc0,0x68,0x70,0x47");
-asm(".word deck_pool_table");
+
+/* nothing calls this */
+s32 GetTimedDuelCardCount(s32 duel) {
+    return deck_pool_table[duel].deck->card_count;
+}

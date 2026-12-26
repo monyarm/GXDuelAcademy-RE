@@ -6,7 +6,8 @@
 void PlaySfx(u32 id);
 void DrawYesNoAnswers(u16 choice);
 
-s32 F_080D87D8(void) {
+/* 1 when one of the two is chosen: the password machine or to leave */
+s32 RunSoldOutMenu(void) {
     if (SysState.keys_pressed & KEY_UP) {
         if (ShopState.yes_no_choice != 0) PlaySfx(SOUND_CURSOR);
         ShopState.yes_no_choice = 0;
@@ -18,7 +19,7 @@ s32 F_080D87D8(void) {
         DrawYesNoAnswers(1);
     }
     if (SysState.keys_pressed & KEY_A) {
-        if (ShopState.yes_no_choice == 0) ShopState.next_step = 8;
+        if (ShopState.yes_no_choice == 0) ShopState.next_step = SHOP_STEP_PASSWORD_MACHINE;
         else ShopState.next_step = 0;
         PlaySfx(SOUND_CONFIRM);
         return 1;

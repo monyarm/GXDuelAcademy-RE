@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/ShopState.h"
 void *F_080BD608(void);
-void F_080D99E0(u32, u32, u32);
+void DrawShopkeeperFace(u32, u32, u32);
 s32 DialogUpdateAndCheckBusy(void);
 
 s32 RunShopTalk(void) {
@@ -10,12 +10,12 @@ s32 RunShopTalk(void) {
     } else {
         ShopState.speaking = 0;
         ShopState.mouth_frame = 0;
-        F_080D99E0(ShopState.expression, ShopState.eye_frame, 0);
+        DrawShopkeeperFace(ShopState.expression, ShopState.eye_frame, 0);
     }
     if (DialogUpdateAndCheckBusy()) {
         ShopState.speaking = 0;
         ShopState.mouth_frame = 0;
-        F_080D99E0(ShopState.expression, ShopState.eye_frame, 0);
+        DrawShopkeeperFace(ShopState.expression, ShopState.eye_frame, 0);
         return 1;
     }
     return 0;

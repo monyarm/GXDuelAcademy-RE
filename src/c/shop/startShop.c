@@ -3,7 +3,7 @@
 
 s32 StartShop(void) {
     InitShop();
-    F_080D9D68(1);
-    ShopState.step = 1;
+    LoadShopScreen(1);
+    ShopState.step = SHOP_STEP_FADE_IN;
     return 1;
 }

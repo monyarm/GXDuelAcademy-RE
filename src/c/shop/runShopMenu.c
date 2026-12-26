@@ -14,8 +14,8 @@ void CallsFastClearMemory(void *dst, u32 size);
 void F_080D981C(void);
 u16 NextOpenPack(u32 pack, u32 back);
 
-/* 1 when the packs are to be paid */
-s32 AskEmptyBasket(void) {
+/* "Select a pack" starts with an empty basket; 1 for "Use password machine" */
+s32 RunShopMenu(void) {
     if (SysState.keys_pressed & KEY_UP) {
         if (ShopState.yes_no_choice != 0) PlaySfx(SOUND_CURSOR);
         ShopState.yes_no_choice = 0;
@@ -34,12 +34,12 @@ s32 AskEmptyBasket(void) {
         ShopDialogueShow(text, 2, 0);
         ShopState.text_box_step = 0;
         ShopState.yes_no_choice = 0;
-        ShopState.substep = 3;
-        ShopState.next_substep = 5;
+        ShopState.substep = SHOP_TALK;
+        ShopState.next_substep = SHOP_ASK_LEAVE;
         PlaySfx(SOUND_CANCEL);
     } else if (SysState.keys_pressed & KEY_A) {
         if (ShopState.yes_no_choice == 1) {
-            ShopState.next_step = 8;
+            ShopState.next_step = SHOP_STEP_PASSWORD_MACHINE;
             PlaySfx(SOUND_CONFIRM);
             return 1;
         }
@@ -47,7 +47,7 @@ s32 AskEmptyBasket(void) {
         F_080D981C();
         ShopState.pack = NextOpenPack(PACK_COUNT - 1, 0);
         ShopState.text_box_step = 0;
-        ShopState.substep = 6;
+        ShopState.substep = SHOP_SHOW_PACKS;
         ShopState.next_step = 0;
         PlaySfx(SOUND_CONFIRM);
     }

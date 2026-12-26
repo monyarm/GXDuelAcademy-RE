@@ -7,9 +7,10 @@
 #include "characters.h"
 #include "structs/SaveData.h"
 #include "structs/SysState.h"
-extern const u32 *const location_banner_set;
-extern const u32 *const b1 asm("location_banner_set + 4");
-extern const u32 *const b2 asm("location_banner_set + 8");
+/* the tiles and the map start with their size in bytes */
+extern const u32 *const location_banner_tiles;
+extern const u16 *const location_banner_palette;
+extern const u32 *const location_banner_map;
 extern const char location_title_zane[];
 const char *LoadPlaceName(u32 room);
 void DrawLocationBanner(void) {
@@ -17,9 +18,9 @@ void DrawLocationBanner(void) {
     s32 x;
     if (SysState.event == EVENT_BLAIRS_SECRET && SaveData.room == ROOM_OBELISK_BLUE_BOYS_DORM_YOUR_ROOM)
         name = location_title_zane;
-    LoadDataInWordChuncks(BG_TILE_ADDRESS(2, 0x124), location_banner_set + 1, *location_banner_set);
-    LoadDataInWordChuncks(BG_TILE_ADDRESS(3, 0x100), b2 + 1, *b2);
-    CopyData(BG_PALETTE(13), b1, 32);
+    LoadDataInWordChuncks(BG_TILE_ADDRESS(2, 0x124), location_banner_tiles + 1, *location_banner_tiles);
+    LoadDataInWordChuncks(BG_TILE_ADDRESS(3, 0x100), location_banner_map + 1, *location_banner_map);
+    CopyData(BG_PALETTE(13), location_banner_palette, 32);
     if (name) {
         InitTextCanvas(24, 2);
         SET_TEXT_FONT(1, 1, 0);

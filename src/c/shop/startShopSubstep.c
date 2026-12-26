@@ -8,22 +8,22 @@ const char *ShopShowPacks(u16 pack, u16 description);
 /* returns whether the keeper says something */
 s32 StartShopSubstep(u16 substep) {
     switch (substep) {
-        case 2:
+        case SHOP_GREET:
             ShopGreetings();
             break;
-        case 4:
+        case SHOP_MENU:
             ShopService();
             return 1;
-        case 8:
+        case SHOP_ASK_STOP_BUYING:
             SayLine(str_dorothy_do_not_want_it, REGION_JP ? 16 : 20, 0);
             return 1;
-        case 9:
+        case SHOP_PACK_DETAILS:
             ShopDialogueShow(ShopShowPacks(ShopState.pack, ShopState.sadie), 0, 1);
             break;
-        case 10:
+        case SHOP_ASK_BUY:
             SayLine(str_dorothy_is_this_okay, REGION_JP ? 20 : 14, 1);
             return 1;
-        case 11:
+        case SHOP_ASK_ANYTHING_ELSE:
             SayLine(str_dorothy_anything_else, REGION_JP ? 22 : 26, 1);
             return 1;
     }

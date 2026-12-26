@@ -1,6 +1,6 @@
-.file "_F_080D9D68.S"
+.file "loadShopScreen.S"
 .thumb
-F_080D9D68:
+LoadShopScreen:
     push	{r4, r5, r6, r7, lr}
     ldr	r4, =0xFFFFF7F8
     add	sp, r4

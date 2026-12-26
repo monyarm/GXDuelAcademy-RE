@@ -23,7 +23,7 @@ F_080B86A8:
     lsr	r4, r0, #24
     movs	r3, #3
     movs	r2, #2
-    ldr	r1, =deck_edit_columns + 4
+    ldr	r1, =deck_edit_card_columns
     lsl	r0, r4, #1
     add	r0, r0, r1
     ldrh	r0, [r0, #0]

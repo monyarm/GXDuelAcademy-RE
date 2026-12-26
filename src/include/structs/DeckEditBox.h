@@ -17,6 +17,6 @@ struct DeckEditBox
 };
 
 extern const struct DeckEditBox deck_edit_boxes[];
-extern const u16 deck_edit_card_columns[] asm("deck_edit_columns+4");
+extern const u16 deck_edit_card_columns[];
 
 #endif

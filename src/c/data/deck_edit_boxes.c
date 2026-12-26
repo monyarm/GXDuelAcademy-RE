@@ -1,8 +1,11 @@
 #include "global.h"
 #include "structs/DeckEditBox.h"
 
-/* x of the columns; the code reads from the third on */
-const u16 deck_edit_columns[] = {0, 0, 25, 49, 65, 81, 97, 113, 129, 145, 161, 177};
+/* nothing reads these */
+const u16 deck_edit_unused_columns[] = {0, 0};
+
+/* x of the columns */
+const u16 deck_edit_card_columns[] = {25, 49, 65, 81, 97, 113, 129, 145, 161, 177};
 
 /* three frames of the box for the other columns and three for the first one, with a spare each */
 const struct DeckEditBox deck_edit_boxes[8] = {

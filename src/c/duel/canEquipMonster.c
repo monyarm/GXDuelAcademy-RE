@@ -11,4 +11,7 @@ u32 CanEquipMonster(u32 player, u32 a1, u32 target_player, u32 target_zone) {
     return CanTargetEquip(&args, (u16)((u8)target_player | (u8)target_zone << 8));
 }
 
-asm("movs r0, #0\nbx lr"); /* a function nothing calls */
+/* nothing calls this */
+s32 F_08015A8C(void) {
+    return 0;
+}

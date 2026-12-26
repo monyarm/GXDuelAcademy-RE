@@ -137,7 +137,7 @@ struct DuelState
     u32 unk_42C_17:15;
     u32 settings_flags;
     u32 settings_step:4;
-    u32 unk_434_4:1;
+    u32 settings_open:1;
     u32 unk_434_5:7;
     u32 unk_434_12:8;
     u32 options_step:4;

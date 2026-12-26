@@ -2,7 +2,7 @@
 #include "structs/ShopState.h"
 s32 RunPackOpening(void);
 void InitShop(void);
-void F_080D9D68(u32);
+void LoadShopScreen(u32);
 u16 FadeInShop(void);
 
 /* then goes back to the shop */
@@ -11,8 +11,8 @@ s32 RunShopPackOpening(void) {
         case 0:
             if (RunPackOpening()) {
                 InitShop();
-                F_080D9D68(0);
-                ShopState.step = 6;
+                LoadShopScreen(0);
+                ShopState.step = SHOP_STEP_OPEN_PACKS;
                 ShopState.substep++;
             }
             break;
@@ -20,9 +20,9 @@ s32 RunShopPackOpening(void) {
             if (FadeInShop()) {
                 ShopState.text_box_offset = 0;
                 ShopState.text_box_step = 0;
-                ShopState.substep = 1;
-                ShopState.next_substep = 11;
-                ShopState.step = 2;
+                ShopState.substep = SHOP_NEXT_TALK;
+                ShopState.next_substep = SHOP_ASK_ANYTHING_ELSE;
+                ShopState.step = SHOP_STEP_COUNTER;
             }
             break;
     }

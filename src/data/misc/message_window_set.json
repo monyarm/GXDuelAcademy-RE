@@ -2,11 +2,25 @@
  "domain": "message_window_set",
  "entries": [
   {
-   "label": "message_window_set",
+   "label": "message_window_tiles",
    "pointers": [
-    "bg_message_window",
-    "bg_message_window_pal_0",
-    "bg_message_window_map_0",
+    "bg_message_window"
+   ]
+  },
+  {
+   "label": "message_window_palette",
+   "pointers": [
+    "bg_message_window_pal_0"
+   ]
+  },
+  {
+   "label": "message_window_map",
+   "pointers": [
+    "bg_message_window_map_0"
+   ]
+  },
+  {
+   "pointers": [
     "NULL"
    ]
   }

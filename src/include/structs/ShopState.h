@@ -9,6 +9,47 @@ enum ShopTurnDirection
     SHOP_TURN_NEXT,     /* to the pack after the chosen one */
 };
 
+/* ShopState.slide: the window with the money and the basket (SlideShopWindow) */
+enum ShopWindowState
+{
+    SHOP_WINDOW_HIDDEN,
+    SHOP_WINDOW_COMES,
+    SHOP_WINDOW_SHOWN,
+    SHOP_WINDOW_GOES,
+};
+
+/* ShopState.step, in shop_steps */
+enum ShopStep
+{
+    SHOP_STEP_START,
+    SHOP_STEP_FADE_IN,
+    SHOP_STEP_COUNTER,
+    SHOP_STEP_FADE_OUT,
+    SHOP_STEP_LEAVE_PART,
+    SHOP_STEP_OPEN_PACKS = 6,
+    SHOP_STEP_PASSWORD_MACHINE = 8,
+};
+
+/* ShopState.substep at the counter (RunShopCounter) */
+enum ShopSubstep
+{
+    SHOP_WIPE_IN,
+    SHOP_NEXT_TALK, /* the text box comes in and the keeper says what next_substep needs */
+    SHOP_GREET,
+    SHOP_TALK, /* until the text is read, then next_substep */
+    SHOP_MENU,
+    SHOP_ASK_LEAVE,
+    SHOP_SHOW_PACKS,
+    SHOP_CHOOSE_PACKS,
+    SHOP_ASK_STOP_BUYING,
+    SHOP_PACK_DETAILS,
+    SHOP_ASK_BUY,
+    SHOP_ASK_ANYTHING_ELSE,
+    SHOP_SOLD_OUT_MENU,
+    SHOP_SAY_GOODBYE,
+    SHOP_HIDE_TEXT, /* then next_substep, or leaves */
+};
+
 struct ShopState
 {
     u32 basket_price;
@@ -17,18 +58,19 @@ struct ShopState
     u32 packs_on_sale; /* a bit per pack, 32 to 63 in the second */
     u32 packs_on_sale_2;
     u8 single_pack:1;
-    u8 pack:6; /* the one shown */
-    u32 unk_70_7:6;
+    u8 pack:6;                                      /* the one shown */
+    u16 next_pack:6 __attribute__((packed));        /* the one shown when the wheel has turned */
     u16 yes_no_choice:4 __attribute__((packed));    /* 0 yes, 1 no */
     u8 pack_place:2;                                /* its place on the wheel of four */
     u32 pack_names_width:6;                         /* tiles the widest pack name needs, and 2 */
     u8 turn_direction:2;                            /* enum ShopTurnDirection */
     u16 text_box_offset:10 __attribute__((packed)); /* lines the box is below its place */
     u16 pack_opened:10; /* share of the shown pack's cards the player has, in 0.1% */
-    u16 unk_74_15:1;
-    u8 slide:2; /* 0 out, 1 moving in, 2 in, 3 moving out (SlideShopWindow) */
+    u16 buying_shown:1; /* the basket is empty: the shown pack is to be bought */
+    u8 slide:2;         /* enum ShopWindowState */
     u16 slide_position:8 __attribute__((packed));
-    u8 unk_77_2:2;
+    u8 filling:1;  /* a copy of the shown pack goes into the basket each frame (R) */
+    u8 emptying:1; /* or out of it (L) */
     u8 text_box_moving:1;
     u8 points_shown:1;
     u8 unk_77_6:2;

@@ -14,10 +14,10 @@ void DrawMoneyBox(u16 shown) {
     if (x > 239) return;
     frame = (SysState.vblank_count >> 4) % 3u;
     switch (ShopState.slide) {
-        case 0:
+        case SHOP_WINDOW_HIDDEN:
             AddOamEntry(SCREEN_POSITION(x + 8, 139), OBJ_8x8, OBJ_TILE(frame + 184, 0, 1));
             break;
-        case 2:
+        case SHOP_WINDOW_SHOWN:
             AddFlippedOamEntry(SCREEN_POSITION(x + 11, 139), OBJ_8x8, OBJ_TILE(frame + 184, 0, 1));
             break;
     }

@@ -21,24 +21,24 @@ s32 AskBuyPack(void) {
     }
     if (SysState.keys_pressed & KEY_A) {
         if (ShopState.yes_no_choice == 0) {
-            if (ShopState.unk_74_15) {
+            if (ShopState.buying_shown) {
                 ShopState.basket[ShopState.pack]++;
                 ShopState.basket_count++;
                 ShopState.basket_price += pack_headers[ShopState.pack].price;
-                ShopState.unk_74_15 = 0;
+                ShopState.buying_shown = 0;
             }
             PlaySfx(SOUND_CONFIRM);
-            ShopState.next_step = 6;
+            ShopState.next_step = SHOP_STEP_OPEN_PACKS;
             return 1;
         }
         PlaySfx(SOUND_CONFIRM);
-        ShopState.unk_74_15 = 0;
-        ShopState.substep = 6;
+        ShopState.buying_shown = 0;
+        ShopState.substep = SHOP_SHOW_PACKS;
         ShopState.next_step = 0;
     } else if (SysState.keys_pressed & KEY_B) {
         PlaySfx(SOUND_CANCEL);
-        ShopState.unk_74_15 = 0;
-        ShopState.substep = 6;
+        ShopState.buying_shown = 0;
+        ShopState.substep = SHOP_SHOW_PACKS;
     }
     return 0;
 }

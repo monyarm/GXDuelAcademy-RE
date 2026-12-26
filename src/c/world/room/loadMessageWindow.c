@@ -10,14 +10,14 @@ struct SizedTiles
     u32 size;
     u8 tiles[4];
 };
-extern const struct SizedTiles *const message_window_set[];
-extern const struct SizedTiles *const message_window_set_palette[] asm("message_window_set+4");
-extern const struct SizedTiles *const message_window_set_frame[] asm("message_window_set+8");
+extern const struct SizedTiles *const message_window_tiles[];
+extern const u16 *const message_window_palette[];
+extern const struct SizedTiles *const message_window_map[];
 
 void LoadMessageWindow(s32 set) {
-    LoadDataInWordChuncks(BG_TILE_ADDRESS(3, 1), message_window_set[set]->tiles,
-                          message_window_set[set]->size);
-    LoadDataInWordChuncks(BG_TILE_ADDRESS(3, 0x1AE), message_window_set_frame[set]->tiles,
-                          message_window_set_frame[set]->size);
-    CopyData(BG_PALETTE(14), message_window_set_palette[set], 32);
+    LoadDataInWordChuncks(BG_TILE_ADDRESS(3, 1), message_window_tiles[set]->tiles,
+                          message_window_tiles[set]->size);
+    LoadDataInWordChuncks(BG_TILE_ADDRESS(3, 0x1AE), message_window_map[set]->tiles,
+                          message_window_map[set]->size);
+    CopyData(BG_PALETTE(14), message_window_palette[set], 32);
 }

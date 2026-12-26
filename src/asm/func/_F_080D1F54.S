@@ -57,7 +57,7 @@ F_080D1F54:
     lsr	r0, r0, #24
     bl	F_080D1EDC
 .L_skip_3:
-    bl	F_080D1EF0
+    bl	DrawBasketWindowArrow
     ldr	r2, =SysState
     movs	r0, #163
     lsl	r0, r0, #1

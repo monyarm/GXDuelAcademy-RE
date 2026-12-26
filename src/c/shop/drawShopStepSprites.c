@@ -6,7 +6,7 @@ void DrawPrice(u32 points);
 void DrawShopRowCursor(u16 row);
 void DrawMoneyBox(u16 shown);
 void DrawBasketInfo(void);
-void F_080D76A4(void);
+void DrawPackWheelArrows(void);
 void DrawPackFigures(u16 pack);
 void DrawPackOffer(u16 pack);
 void DrawPackArt(u32 x, u32 y, u16 index, u32);
@@ -25,27 +25,27 @@ static inline void DrawRisingPack(void) {
 void DrawShopStepSprites(void) {
     if (ShopState.points_shown) DrawPrice(SaveData.duel_points);
     switch (ShopState.substep) {
-        case 4:
-        case 5:
-        case 8:
-        case 10:
-        case 11:
-        case 12:
+        case SHOP_MENU:
+        case SHOP_ASK_LEAVE:
+        case SHOP_ASK_STOP_BUYING:
+        case SHOP_ASK_BUY:
+        case SHOP_ASK_ANYTHING_ELSE:
+        case SHOP_SOLD_OUT_MENU:
             DrawShopRowCursor(ShopState.yes_no_choice);
             break;
-        case 6:
+        case SHOP_SHOW_PACKS:
             DrawRisingPack();
             break;
-        case 7:
+        case SHOP_CHOOSE_PACKS:
             DrawMoneyBox(ShopState.slide_position);
             DrawBasketInfo();
-            F_080D76A4();
+            DrawPackWheelArrows();
             DrawPackFigures(ShopState.pack);
             break;
-        case 1:
-            if (ShopState.next_substep == 9) DrawRisingPack();
+        case SHOP_NEXT_TALK:
+            if (ShopState.next_substep == SHOP_PACK_DETAILS) DrawRisingPack();
             break;
-        case 9:
+        case SHOP_PACK_DETAILS:
             GetPackPercent(ShopState.pack);
             DrawPackOffer(ShopState.pack);
             DrawPackArt(32, 48, ShopState.pack_place, 100);

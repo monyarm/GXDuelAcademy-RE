@@ -5,15 +5,15 @@
 
 void AddFlippedOamEntry(u32, u32, u16, u32);
 
-void F_080D1EF0(void) {
+void DrawBasketWindowArrow(void) {
     u16 frame = (SysState.vblank_count >> 4) % 3u;
 
     switch (ShopState.slide) {
-        case 0:
+        case SHOP_WINDOW_HIDDEN:
             AddOamEntry(SCREEN_POSITION(224, 139), OBJ_8x8, frame + 18);
             break;
-        case 2:
-            AddFlippedOamEntry(0x8B006B, OBJ_8x8, frame + 18, 0x1000);
+        case SHOP_WINDOW_SHOWN:
+            AddFlippedOamEntry(SCREEN_POSITION(107, 139), OBJ_8x8, frame + 18, 0x1000);
             break;
     }
 }

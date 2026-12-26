@@ -10,15 +10,15 @@ void InitPasswordScreen(void);
 s32 LeaveShopPart(void) {
     STOP_SCREEN();
     switch (ShopState.next_step) {
-        case 6:
+        case SHOP_STEP_OPEN_PACKS:
             if (SaveData.duel_points < ShopState.basket_price) SaveData.duel_points = 0;
             else SaveData.duel_points -= ShopState.basket_price;
             OpenBasketPacks();
-            ShopState.step = 6;
+            ShopState.step = SHOP_STEP_OPEN_PACKS;
             break;
-        case 8:
+        case SHOP_STEP_PASSWORD_MACHINE:
             InitPasswordScreen();
-            ShopState.step = 8;
+            ShopState.step = SHOP_STEP_PASSWORD_MACHINE;
             break;
         default:
             if (ShopState.sadie) FadeOutMusic();

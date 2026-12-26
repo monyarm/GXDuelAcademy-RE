@@ -17,6 +17,7 @@ enum Irq
     IRQ_DMA2,
     IRQ_DMA3,
     IRQ_KEYPAD,
+    IRQ_GAMEPAK,
 };
 
 extern u32 IrqHandlerTable[];

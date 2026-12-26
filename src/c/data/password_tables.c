@@ -4,11 +4,11 @@
 
 u16 StartShop(void);
 u16 FadeInShop(void);
-u16 F_080D7E50(void);
+u16 RunShopCounter(void);
 u16 FadeOutShop(void);
 u16 LeaveShopPart(void);
 u16 RunShopPackOpening(void);
-u16 F_080D834C(void);
+u16 RunShopPasswordMachine(void);
 
 /* by the message to show; 0: none */
 const char *const password_messages[] = {
@@ -44,5 +44,6 @@ const u16 D_097F3848[] = {
 
 /* RunShop; the shop also jumps to the steps behind the end of the list */
 const StepFunc shop_steps[] = {
-    StartShop, FadeInShop, F_080D7E50, FadeOutShop, LeaveShopPart, NULL, RunShopPackOpening, NULL, F_080D834C,
+    StartShop,          FadeInShop, RunShopCounter,         FadeOutShop, LeaveShopPart, NULL,
+    RunShopPackOpening, NULL,       RunShopPasswordMachine,
 };

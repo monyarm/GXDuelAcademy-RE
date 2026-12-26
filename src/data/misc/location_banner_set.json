@@ -2,11 +2,25 @@
  "domain": "location_banner_set",
  "entries": [
   {
-   "label": "location_banner_set",
+   "label": "location_banner_tiles",
    "pointers": [
-    "bg_location_banner",
-    "bg_location_banner_pal_0",
-    "bg_location_banner_map_0",
+    "bg_location_banner"
+   ]
+  },
+  {
+   "label": "location_banner_palette",
+   "pointers": [
+    "bg_location_banner_pal_0"
+   ]
+  },
+  {
+   "label": "location_banner_map",
+   "pointers": [
+    "bg_location_banner_map_0"
+   ]
+  },
+  {
+   "pointers": [
     "NULL"
    ]
   }

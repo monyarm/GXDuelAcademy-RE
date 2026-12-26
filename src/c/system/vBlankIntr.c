@@ -15,7 +15,7 @@ void VBlankIntr(void) {
     }
 }
 
-/* nothing calls it */
-void Hang(void) {
+/* the cartridge was pulled out */
+void GamePakIntr(void) {
     while (1);
 }

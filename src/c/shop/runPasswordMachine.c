@@ -6,7 +6,7 @@ u16 RunPasswordScreen(void);
 u16 FadeOutPasswordScreen(void);
 u16 ClosePasswordScreen(void);
 
-s32 F_080D61D4(void) {
+s32 RunPasswordMachine(void) {
     switch (PASSWORD_SCREEN->screen_step) {
         case 0:
             if (InitPasswordScreen()) PASSWORD_SCREEN->screen_step = 1;
