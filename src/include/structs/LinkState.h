@@ -27,7 +27,7 @@ struct SioMulti
     u8 busy:1;
     u8 unk_1_0:6;
     u8 irq:1;
-    u8 unk_1_7:1;
+    u8 unused_1_7:1;
     u8 data[2]; /* REG_SIODATA8 */
 };
 

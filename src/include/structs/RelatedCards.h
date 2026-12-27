@@ -23,7 +23,7 @@ struct RelatedCards
     enum RelatedCardsKind kind:4;
     enum CardId card:16;
     u32 count:4;
-    u32 unk_2_8:8;
+    u32 unused_2_8:8;
     u32 cards[6];
 };
 ASSERT_SIZE(RelatedCards, 0x1C);

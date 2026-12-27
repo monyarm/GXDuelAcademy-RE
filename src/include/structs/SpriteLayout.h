@@ -31,11 +31,11 @@ struct SpritePiece
     s16 x;
     s16 y;
     u16 flip:2;
-    u16 unk_6_2:2;
+    u16 unused_6_2:2;
     u16 shape:2;
     u16 size:2;
     u16 palette:4;
-    u16 unk_6_12:4;
+    u16 unused_6_12:4;
 };
 
 struct SpritePattern

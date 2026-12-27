@@ -11,7 +11,7 @@ struct CardListScroll
     u8 as_pictures:1; /* else a card in a row, with its name */
     u16 top:12 __attribute__((packed));
     u16 cursor:8; /* below it */
-    u32 unk_0_26:6;
+    u32 unused_0_26:6;
 };
 
 struct RelatedCards;

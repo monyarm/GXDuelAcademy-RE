@@ -46,7 +46,7 @@ struct TimedDuelSelect
     u8 list_step:4;
     u16 list_substep:4;
     u8 step:3;
-    u8 unk_D_5:3;
+    u8 unused_D_5:3;
     u16 slide;
     struct ObjAnime objects[2];
 };

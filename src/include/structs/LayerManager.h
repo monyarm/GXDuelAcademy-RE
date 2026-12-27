@@ -81,7 +81,7 @@ struct LayerManager
     u16 anim_speed; /* sixteenths of an animation step a frame; the upper byte holds those left over (UpdateLayers) */
     struct Layer layers[2];
     struct LayerUpload uploads[4];
-    u8 unk_1B4[4];
+    u8 unused_1B4[4];
 };
 ASSERT_SIZE(LayerManager, 0x1B8);
 

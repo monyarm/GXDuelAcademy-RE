@@ -13,7 +13,7 @@ struct SongTrack
     u8 unk_15[5];
     u8 next_sample; /* in sample_list, from 1 on; 0: the track plays its own */
     s8 instrument;  /* in instruments; 0: the samples its notes name */
-    u8 unk_1C[4];
+    u8 unused_1C[4];
 };
 ASSERT_SIZE(SongTrack, 0x20);
 

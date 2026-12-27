@@ -39,7 +39,7 @@ struct OamBuffer
     struct OamEntry entries[OAM_ENTRIES];
     u8 count;
     u8 affine_count; /* matrices in use */
-    u8 unk_402[2];
+    u8 unused_402[2];
 };
 
 #define OAM_BUFFER ((struct OamBuffer *)SysState.obj_affine)

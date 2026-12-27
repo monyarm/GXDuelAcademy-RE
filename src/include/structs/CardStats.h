@@ -27,7 +27,7 @@ struct SpellTrapStats
     u32 unk_0_0:17;
     enum SpellTrapSubtype subtype:3;
     enum Type race:5;
-    u32 unk_0_25:7;
+    u32 unused_0_25:7;
 };
 ASSERT_SIZE(SpellTrapStats, 0x4);
 
