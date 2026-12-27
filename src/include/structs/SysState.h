@@ -79,7 +79,7 @@ enum WinReason
 struct SysState
 {
     u32 random_seed; /* Random() state */
-    u8 unk_4[0x140];
+    u8 irq_handler[0x140]; /* copied IrqHandler, the interrupt vector */
     /* 1: a VBlank came, 2: its handler is running (VBlankIntr); the doubled reads of the original's
        code show a volatile bitfield */
     volatile u16 vblank_flags:16;

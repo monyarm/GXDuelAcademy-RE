@@ -49,7 +49,8 @@ struct LinkState
     u8 packets_seen; /* packets_checked of every frame so far */
     u8 has_new_packets;
     u16 packets_checked; /* bits 0 and 1: the player's packet is whole; 4 and 5: it is not */
-    u8 unk_344[2];
+    u8 sync_enabled; /* the leader sends the sync marker */
+    u8 unused_345;
     u16 unk_346;
     u8 unk_348[2];
     u8 unk_34A[2];

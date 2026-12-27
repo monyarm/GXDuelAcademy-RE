@@ -40,9 +40,9 @@ void InitSystem(void) {
     IrqHandlerTable[IRQ_GAMEPAK] = (u32)GamePakIntr;
     IrqHandlerTable[14] = 0;
     IrqHandlerTable[15] = 0;
-    DmaCopy16(3, IrqHandler, SysState.unk_4, IrqHandlerEnd - (u8 *)IrqHandler + 16);
+    DmaCopy16(3, IrqHandler, SysState.irq_handler, IrqHandlerEnd - (u8 *)IrqHandler + 16);
     DmaWait(3);
-    INTR_VECTOR = (u32)SysState.unk_4;
+    INTR_VECTOR = (u32)SysState.irq_handler;
     REG_IME = 0;
     REG_IE = IE_GAMEPAK | IE_DMA2 | IE_DMA1 | IE_VBLANK;
     REG_DISPSTAT = DISPSTAT_VBL_IRQ | DISPSTAT_HBL_IRQ;

@@ -22,7 +22,7 @@ u16 UpdateLink(u16 (*received)[8]) {
                 REG_IF = IE_SERIAL | IE_TIMER3;
                 *(vu32 *)&REG_TM3CNT_L = 0xB1FC;
                 LinkState.leader = 8;
-                LinkState.unk_344[0] = 1;
+                LinkState.sync_enabled = 1;
             }
             if (!LinkState.packet.data[0]) LinkState.packet.data[0] = LINK_PACKET_EMPTY;
             LinkState.step = 1;

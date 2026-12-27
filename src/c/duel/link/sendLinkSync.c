@@ -2,7 +2,7 @@
 #include "structs/LinkState.h"
 
 void SendLinkSync(void) {
-    if (LinkState.step && LinkState.unk_344[0]) {
+    if (LinkState.step && LinkState.sync_enabled) {
         u32 data;
         vu16 *sio = &REG_SIOCNT;
 
