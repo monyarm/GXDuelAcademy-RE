@@ -50,7 +50,7 @@ RunPdaCalendar:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_4
-    bl	F_080BE980
+    bl	FillPdaCalendarMaps
     ldr	r1, =ScreenWork
     add	r1, #40
     movs	r0, #2
@@ -487,7 +487,7 @@ RunPdaCalendar:
     lsr	r0, r0, #28
     cmp	r0, #4
     bls	.L_skip_5
-    bl	F_080BE9C0
+    bl	FillPdaCalendarMapsSwapped
     movs	r0, #1
     ldrb	r2, [r4, #0]
     orr	r0, r2

@@ -51,7 +51,7 @@ void ActionFinishTurn(void) {
                     ClearCardFlagAt(location, CARD_FLAG_NO_ATTACK_UNTIL_NEXT_TURN_ENDS);
                     SetCardFlagAt(location, CARD_FLAG_NO_ATTACK_THIS_TURN);
                 }
-                if (LOCATION_U8_CARD(location).unk_10_2) LOCATION_U8_CARD(location).unk_10_2--;
+                if (LOCATION_U8_CARD(location).attack_lock_turns) LOCATION_U8_CARD(location).attack_lock_turns--;
                 EndLinksOfTurn(location);
                 if (card_number_to_id[LOCATION_U8_CARD(location).card] == CARD_THEINEN_THE_GREAT_SPHINX)
                     ClearCardFlagAt(location, CARD_FLAG_ONCE_PER_TURN_EFFECT_2);

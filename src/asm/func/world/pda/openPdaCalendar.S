@@ -260,7 +260,7 @@ OpenPdaCalendar:
     lsl	r3, r3, #2
     add	r0, r3, #0
     strh	r0, [r1, #0]
-    bl	F_080BE980
+    bl	FillPdaCalendarMaps
     movs	r2, #128
     lsl	r2, r2, #19
     ldrh	r0, [r2, #0]

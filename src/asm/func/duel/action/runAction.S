@@ -557,7 +557,7 @@ RunAction:
     bl	ActionSetLifetime
     b	.L_skip_2
 .L_case_82:
-    bl	F_0801C92C
+    bl	ActionSetAttackLockTurns
     b	.L_skip_2
 .L_case_83:
     bl	ActionEndLinksOfKind

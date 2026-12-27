@@ -47,7 +47,7 @@ OfferPasswordCard:
     cmp	r2, r0
     bhi	.L_skip_9
     strh	r6, [r4, #22]
-    bl	F_080D64DC
+    bl	BeginPasswordCardReveal
     ldrh	r0, [r4, #10]
     bl	DrawPasswordCardDetails
     ldrb	r3, [r4, #19]

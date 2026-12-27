@@ -255,7 +255,7 @@ enum Action
     ACTION_NEGATE = 80,
     ACTION_SET_LIFETIME = 81,      /* DuelCard.lifetime */
     ACTION_END_LINKS_OF_KIND = 83, /* parameters: the card linked to, the kind of link */
-    ACTION_UNK_82 = 82,            /* writes DuelCard.unk_10_2 */
+    ACTION_SET_ATTACK_LOCK_TURNS = 82, /* sets how many turns a monster cannot attack */
     ACTION_SHOW_HAND_CARD = 84,
     ACTION_UNK_85 = 85, /* F_0801EBBC: duel screen sequence 6 with 0x10000 | parameter */
     ACTION_SHOW_SUMMON_FROM_HAND = 86,

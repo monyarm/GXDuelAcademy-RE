@@ -69,7 +69,7 @@ struct DuelCard
     /* turns left until the card is destroyed (0: no limit); action 81 sets it, EffectDestroyAtEndPhase starts
        it at 5. It crosses into the next word: packed for the modern gcc that writes the offsets */
     u16 lifetime:4 __attribute__((packed));
-    u8 unk_10_2:3;
+    u8 attack_lock_turns:3; /* turns left unable to attack (Harpie Lady 3) */
     u32 battled_with:12; /* the location of the card it battled last; action 96 sets it for both */
     u32 unk_12_1:15;
     u16 effect_value; /* per-card effect memory: Homunculus's chosen attribute, 0xFFFF for Copycat */
