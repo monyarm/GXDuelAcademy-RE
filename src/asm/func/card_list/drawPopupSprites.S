@@ -55,7 +55,7 @@ DrawPopupSprites:
     movs	r1, #64
     bl	AddBlendedOamEntry8bpp
     ldr	r2, =CardListScreen
-    ldr	r7, =CardListScreen_unk_18E4_0
+    ldr	r7, =CardListScreen_text_drawn
     add	r1, r2, r7
     movs	r0, #1
     ldrb	r1, [r1, #0]

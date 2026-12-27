@@ -9,6 +9,6 @@ void CallsFastClearMemory(void *dst, s32 size);
 void InitRoomDialogue(void) {
     CallsFastClearMemory(&RoomDialog, sizeof(RoomDialog));
     InitDialogue(&RoomDialog.dialogue, &ScreenWork, 0, 0x40, 0, 0xF);
-    RoomDialog.unk_0 = 0;
-    RoomDialog.unk_2 = 0;
+    RoomDialog.background_x = 0;
+    RoomDialog.background_y = 0;
 }

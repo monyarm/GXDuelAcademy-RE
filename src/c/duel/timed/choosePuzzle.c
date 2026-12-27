@@ -73,7 +73,7 @@ void ChoosePuzzle(void) {
         ClearPuzzleTitle();
         PlaySfx(SOUND_CANCEL);
     }
-    if (TimedDuelScreen.unk_18_13) {
+    if (TimedDuelScreen.scroll_background) {
         TimedDuelScreen.background_x++;
         REG_BG3HOFS = TimedDuelScreen.background_x;
     }

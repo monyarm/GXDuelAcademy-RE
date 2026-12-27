@@ -17,8 +17,8 @@ struct CardDetailScreen
     u8 unk_A[2];
     s32 atk;
     s32 def;
-    s32 unk_14;
-    s32 unk_18;
+    s32 text_width; /* pixel width of the card name */
+    s32 background_x; /* BG1HOFS, advances once the text is wide enough */
     s32 text_scroll;
     s32 text_height;
     struct SpriteList *sprites;

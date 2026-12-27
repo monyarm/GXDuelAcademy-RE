@@ -6,8 +6,8 @@
 /* the dialogue window of the room */
 struct RoomDialog
 {
-    u16 unk_0;
-    u16 unk_2;
+    u16 background_x; /* added to the room scroll for BG2 */
+    u16 background_y;
     s16 frames_left;  /* of the 10 the window opens or closes in */
     s16 shake_frames; /* left of the room shaking (ShakeRoom) */
     struct Dialogue dialogue;

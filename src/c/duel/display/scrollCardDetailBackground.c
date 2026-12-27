@@ -2,9 +2,9 @@
 #include "structs/CardDetailScreen.h"
 
 void ScrollCardDetailBackground(void) {
-    if (CardDetailScreen.unk_14 >= 224) {
-        CardDetailScreen.unk_18++;
-        CardDetailScreen.unk_18 %= 512;
-        REG_BG1HOFS = CardDetailScreen.unk_18;
+    if (CardDetailScreen.text_width >= 224) {
+        CardDetailScreen.background_x++;
+        CardDetailScreen.background_x %= 512;
+        REG_BG1HOFS = CardDetailScreen.background_x;
     }
 }

@@ -20,5 +20,5 @@ void DrawCardDescriptionPopup(struct CardListEntry *entry) {
     CardListScreen.text_lines = (TextState.bottom + 7) / 8;
     CopyCanvasRows(OBJ_TILE_ADDRESS(LIST_TILE_CARD_TEXT), 0, 14);
     TextState.pixels_4bpp = 0;
-    CardListScreen.unk_18E4_0 = 1;
+    CardListScreen.text_drawn = 1;
 }

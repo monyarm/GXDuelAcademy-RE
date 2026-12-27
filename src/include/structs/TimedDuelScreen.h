@@ -13,7 +13,7 @@ struct TimedDuelScreen
     u16 chosen_puzzle:8 __attribute__((packed)); /* of the level, 4 to a row */
     u16 puzzle_count:8;
     u8 puzzle_open:1; /* its duel or question runs instead of the list */
-    u8 unk_18_13:1;
+    u8 scroll_background:1; /* increments background_x and BG3HOFS each frame */
     u32 background_x:9;
     u32 open_step:4;
     u32 puzzle_step:4;

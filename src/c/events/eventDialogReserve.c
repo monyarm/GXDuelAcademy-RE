@@ -5,8 +5,8 @@ void DialogFormatSetup(u32 a0, u32 position, u32 size);
 void DialogSetTextAlignment(u32 alignment);
 
 s32 EventDialogReserve(void) {
-    RoomDialog.unk_0 = 0;
-    RoomDialog.unk_2 = 0;
+    RoomDialog.background_x = 0;
+    RoomDialog.background_y = 0;
     RoomDialog.open = 1;
     DialogFormatSetup(0, 0xB00, 0x91E);
     DialogSetTextAlignment(0);

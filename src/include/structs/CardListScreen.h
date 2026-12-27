@@ -116,7 +116,7 @@ struct CardListScreen
     /* of the card that flies: eighths of a pixel in each frame (CARD_FLIGHT_SPEED), and CARD_FLIGHT_BACK */
     u16 flight_speed_x;
     u16 flight_speed_y;
-    u8 unk_18E4_0:1;
+    u8 text_drawn:1; /* the popup text is ready */
     u8 popup_shown:1;
     u8 unk_18E4_2:6;
     u8 unk_18E5[1];

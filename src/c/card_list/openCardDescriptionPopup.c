@@ -20,7 +20,7 @@ s32 OpenCardDescriptionPopup(void) {
             CardListScreen.box_frame = 0;
             CardListScreen.popup_darkness = 0;
             CardListScreen.popup_shown = 0;
-            CardListScreen.unk_18E4_0 = 0;
+            CardListScreen.text_drawn = 0;
             REG_WIN0H = WINDOW_RANGE(0, 240);
             REG_WIN0V = WINDOW_RANGE(0, 112);
             REG_WININ = WINCNT_ALL | WINCNT_BLD;
