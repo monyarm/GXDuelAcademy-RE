@@ -124,7 +124,7 @@ struct SysState
     u16 vblank_timer:15; /* counts while the next bit is set */
     u16 vblank_timer_on:1;
     u16 last_sfx_frame;
-    u8 unk_202_0:1;
+    u8 new_game:1;
     u8 resume_day_music:1; /* a link error stopped it */
     u8 on_ds:1;
     u8 unk_202_3:5;
@@ -150,8 +150,8 @@ struct SysState
     u8 date_shown:1; /* today's, on a black screen (ShowDate) */
     u8 room_visited
         :2; /* in this part of the day; 2 and 3 after a mail on the last night of the week (LeaveRoomForWeekend) */
-    u8 unk_222_3:1;
-    u8 unk_222_4:1;
+    u8 advance_day_pending:1;
+    u8 first_night_handled:1;
     u8 rooms_set_up:1; /* for this part of the day (SetUpPartOfDay) */
     u8 mail_waiting:1; /* the PDA opens with this mail (RunPdaNewMail) */
     u16 mail:8;

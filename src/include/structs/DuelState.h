@@ -162,7 +162,7 @@ struct DuelState
     u32 options_step:4;
     u8 setup_step:4;
     enum SetupPrompt setup_prompt:4;
-    u8 unk_438_0:2;
+    u8 starting_player:2;
     u8 results_step:4;
     u16 link_error_step:4;
     u16 unk_438_10:6;

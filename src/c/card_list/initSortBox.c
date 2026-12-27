@@ -10,7 +10,7 @@ void InitSortBox(void) {
     struct CardListData *data = &CardListData;
     struct CardListHalf *list = &data->lists[data->active_list];
 
-    data->unk_E18C = F_080B72F4();
+    data->sort_order_mask = F_080B72F4();
     CardListScreen.box_choice = list->group_orders[list->group];
     LoadSortIcons();
     LoadListButton(3, CardListScreen.box_choice);

@@ -87,7 +87,7 @@ struct CardListData
     u16 active_list:4 __attribute__((packed));
     u16 deck:4;
     u32 unk_E188_23:9;
-    u16 unk_E18C;
+    u16 sort_order_mask; /* available sort orders, a bit per order */
     u8 unk_E18E[2];
     u32 compare;
     u8 main_count; /* of the edited deck (CountListedCards) */

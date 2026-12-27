@@ -23,7 +23,7 @@ s32 ChangeFieldLayout(u16 layout) {
             REG_BG2VOFS = 0;
             if (layout > 2) layout = 0;
             DuelFieldState.layout = layout;
-            ((struct SaveCard *)&SaveData)->unk_1_6 = layout;
+            ((struct SaveCard *)&SaveData)->field_layout = layout;
             LoadFieldLayout();
             DrawAllZones();
             DuelFieldState.step++;

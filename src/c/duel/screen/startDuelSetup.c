@@ -6,6 +6,6 @@ void LoadCoins(void);
 
 void StartDuelSetup(void) {
     FastClearMemory(&DuelSettings, sizeof(DuelSettings));
-    DuelState.unk_438_0 = 0;
+    DuelState.starting_player = 0;
     LoadCoins();
 }

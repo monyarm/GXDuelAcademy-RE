@@ -14,7 +14,7 @@ void WeighAttack(struct AttackPlan *plan) {
 
     battle->attacker = plan->attacker;
     battle->target = plan->target;
-    battle->unk_0_0 = plan->direct;
+    battle->direct_attack = plan->direct;
     F_080205E0(battle, 1, 0);
     plan->score = battle->sides[0].damage - battle->sides[1].damage;
     plan->result = battle->sides[0].destroyed;

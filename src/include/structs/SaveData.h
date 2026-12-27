@@ -86,7 +86,7 @@ struct SaveCard
     u8 show_cut_ins:1;
     u8 japanese_names:1;
     u8 deck_in_use:5;
-    u8 unk_1_6:2;
+    u8 field_layout:2;
     u8 unk_2[2];
     u16 unk_4_0:1;
     u8 obtained:1;

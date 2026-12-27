@@ -26,7 +26,7 @@ struct BattleSide
 /* the attack being carried out (the battle steps _F_08062E78, _F_08067E60, ... run) */
 struct BattleState
 {
-    u8 unk_0_0:1;
+    u8 direct_attack:1;
     u8 unk_0_1:1;
     u8 unk_0_2:3;
     u16 unk_0_5:5 __attribute__((packed));

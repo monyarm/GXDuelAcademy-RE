@@ -12,8 +12,8 @@ s32 AdvanceTime(void);
 s32 StartPartOfDay(void) {
     SysState.obj_affine = NULL;
     CallsFastClearMemory(&DayState, sizeof(DayState));
-    if (!SysState.unk_222_4 && SysState.unk_202_0) {
-        SysState.unk_222_4 = 1;
+    if (!SysState.first_night_handled && SysState.new_game) {
+        SysState.first_night_handled = 1;
         if (GetFlag(FLAG_FIRST_NIGHT_DONE) == 1) {
             DayState.next_screen = RunPda;
             SysState.step_1 = 4;
@@ -25,9 +25,9 @@ s32 StartPartOfDay(void) {
         StartScreen(RunRoomAtNight);
         return 0;
     }
-    if (SysState.unk_222_3) {
+    if (SysState.advance_day_pending) {
         SysState.days_passed = AdvanceTime();
-        SysState.unk_222_3 = 0;
+        SysState.advance_day_pending = 0;
     }
     return 1;
 }

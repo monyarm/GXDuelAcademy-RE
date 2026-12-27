@@ -9,7 +9,7 @@ void ClearDayEvent(void) {
     for (i = 0; i < 4; i++) SysState.unk_216[i] = 0;
     SysState.date_shown = 0;
     SysState.room_visited = 0;
-    SysState.unk_222_3 = 0;
-    SysState.unk_222_4 = 0;
+    SysState.advance_day_pending = 0;
+    SysState.first_night_handled = 0;
     SysState.map_area = 0xFFFF;
 }

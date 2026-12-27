@@ -19,7 +19,7 @@ u32 LeaveTitleScreen(void) {
                 if (TITLE_SCREEN->has_save == 0) SysState.step_1 = 11;
                 break;
             case 1:
-                SysState.unk_202_0 = 1;
+                SysState.new_game = 1;
                 SysState.step_1 = 12;
                 break;
         }

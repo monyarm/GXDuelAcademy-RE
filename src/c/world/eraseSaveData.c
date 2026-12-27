@@ -3,6 +3,6 @@
 
 s32 EraseSaveData(void) {
     StartNewSave();
-    SysState.unk_202_0 = 0;
+    SysState.new_game = 0;
     return 1;
 }

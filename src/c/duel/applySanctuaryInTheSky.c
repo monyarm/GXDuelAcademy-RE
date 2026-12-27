@@ -13,7 +13,7 @@ void ApplySanctuaryInTheSky(struct BattleState *battle) {
     if (GetFieldSpell() != CARD_THE_SANCTUARY_IN_THE_SKY) return;
     fairy = 0;
     if (LOCATION_CARD(battle->attacker).race == TYPE_FAIRY) fairy = 1;
-    if (!battle->unk_0_0 && LOCATION_CARD(battle->target).race == TYPE_FAIRY) fairy = 1;
+    if (!battle->direct_attack && LOCATION_CARD(battle->target).race == TYPE_FAIRY) fairy = 1;
     if (!fairy) return;
     for (i = 0; i <= 1; i++) {
         for (j = 0; j <= 4; j++) {

@@ -12,7 +12,7 @@ void SetUpPowerBondDemo(void) {
 
     field->duelist[0].life_points = 2500;
     field->duelist[1].life_points = 2000;
-    switch (DuelState.unk_438_0) {
+    switch (DuelState.starting_player) {
         case 1:
             field->select.turn += 13;
             break;
