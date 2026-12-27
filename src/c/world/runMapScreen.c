@@ -9,7 +9,7 @@
 extern const StepFunc map_screen_steps[];
 
 void F_080ED3BC(void);
-void F_080ED3C0(void);
+void DrawMapScreenSprites(void);
 
 s32 RunMapScreen(void) {
     s32 step;
@@ -23,7 +23,7 @@ s32 RunMapScreen(void) {
             RESET_STEPS_FROM_2();
         }
         current = SysState.step_1;
-        if (HAS_FRAME_WORK(current)) F_080ED3C0();
+        if (HAS_FRAME_WORK(current)) DrawMapScreenSprites();
         return 0;
     }
     return 1;

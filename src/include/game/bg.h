@@ -4,7 +4,7 @@
 void FastClearMemory(void *dst, s32 size);
 
 /* Clears the first BG map block (VRAM + 0) and fills rows 5..10 with tiles 0x10..0xCF and rows
-   3..4 with tiles 0xD0..0x10F, in order (F_080E70B8 and F_080E769C, two copies of the same
+   3..4 with tiles 0xD0..0x10F, in order (FillLanguageSelectTileMap and F_080E769C, two copies of the same
    code). */
 static inline void FillLinearTileMap(void) {
     u16 *p;

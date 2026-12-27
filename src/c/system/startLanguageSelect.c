@@ -13,7 +13,7 @@ void ClearScreenFade(void);
 void *SetTextCanvas(void *pixels);
 void DrawPushSelectButton(void);
 void F_080E6F5C(u16 choice);
-void F_080E70B8(void);
+void FillLanguageSelectTileMap(void);
 u16 FadeIn(s32 speed);
 
 u32 StartLanguageSelect(void) {
@@ -31,7 +31,7 @@ u32 StartLanguageSelect(void) {
             SetTextCanvas(MenuTextCanvas);
             DrawPushSelectButton();
             F_080E6F5C(*(u16 *)&ScreenWork);
-            F_080E70B8();
+            FillLanguageSelectTileMap();
             SysState.step_3++;
             break;
         default:
