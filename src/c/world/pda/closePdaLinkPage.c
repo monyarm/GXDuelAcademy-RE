@@ -6,7 +6,7 @@ void LoadPdaIcons(void);
 void ShowPdaScreen(void);
 void F_080C4BDC(void);
 
-s32 F_080C685C(void) {
+s32 ClosePdaLinkPage(void) {
     switch (PdaScreen.substep) {
         case 0:
             FastClearMemory(&OAM, sizeof(OAM));

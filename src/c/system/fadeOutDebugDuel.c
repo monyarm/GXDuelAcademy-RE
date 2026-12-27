@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/SaveData.h"
 
-s32 F_080E8334(void) {
+s32 FadeOutDebugDuel(void) {
     s32 v0;
     if (FadeOut(SAVE_ANIMATION_SPEED + 1) == 0) {
         v0 = 0;

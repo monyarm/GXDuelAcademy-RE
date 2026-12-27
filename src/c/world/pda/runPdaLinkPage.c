@@ -4,7 +4,7 @@
 s32 ShowPdaLinkText(void);
 s32 DrawPdaLinkEntries(void);
 s32 RunPdaLinkEntries(void);
-s32 F_080C685C(void);
+s32 ClosePdaLinkPage(void);
 
 /* it slides in, runs and slides out */
 void RunPdaLinkPage(void) {
@@ -31,7 +31,7 @@ void RunPdaLinkPage(void) {
             if (DrawPdaLinkEntries()) PdaScreen.page_step = 5;
             break;
         case 5:
-            if (F_080C685C()) {
+            if (ClosePdaLinkPage()) {
                 CLOSE_PDA_PAGE();
             }
             break;

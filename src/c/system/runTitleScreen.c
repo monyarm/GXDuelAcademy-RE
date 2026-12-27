@@ -8,7 +8,7 @@
 
 extern const StepFunc title_steps[];
 
-void F_080E8C30(void);
+void AdvanceTitleScreenFrames(void);
 void F_080E8C40(void);
 
 s32 RunTitleScreen(void) {
@@ -17,7 +17,7 @@ s32 RunTitleScreen(void) {
     if (title_steps[step = SysState.step_1] != NULL) {
         s32 current;
 
-        if (HAS_FRAME_WORK(step)) F_080E8C30();
+        if (HAS_FRAME_WORK(step)) AdvanceTitleScreenFrames();
         if (title_steps[SysState.step_1]()) {
             SysState.step_1++;
             RESET_STEPS_FROM_2();
