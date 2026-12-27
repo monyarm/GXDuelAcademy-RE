@@ -4,7 +4,7 @@
 
 s32 F_0808FA20(u16 location, u16 kind);
 
-void F_0800A9F4(void) {
+void RunCardCutInScreen(void) {
     u16 location = SCREEN_PARAM_LOW();
     u16 kind = SCREEN_PARAM_HIGH();
 

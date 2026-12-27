@@ -1,4 +1,4 @@
 #include "global.h"
 #include "game/action.h"
 
-DEFINE_SCREEN_ACTION(ActionShowCardToGraveyard, DUEL_SCREEN_UNK_6, SCREEN_PARAMS(ActionQueue.current.params[0], 5))
+DEFINE_SCREEN_ACTION(ActionShowCardToGraveyard, DUEL_SCREEN_CARD_CUT_IN, SCREEN_PARAMS(ActionQueue.current.params[0], 5))

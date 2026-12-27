@@ -13,7 +13,7 @@ enum DuelScreenState
     DUEL_SCREEN_HIGHLIGHT = 3, /* parameter: a bit per field zone, 11 for each player */
     DUEL_SCREEN_CARD_MOVE = 4,
     DUEL_SCREEN_CARD_ANIMATION = 5, /* parameter: enum CardAnimation */
-    DUEL_SCREEN_UNK_6 = 6,
+    DUEL_SCREEN_CARD_CUT_IN = 6,
     DUEL_SCREEN_PUT_TOKEN = 7,
     DUEL_SCREEN_BLOCK_ZONE = 8, /* parameter: the zone, 1 to block or 0 to free it in the high halfword */
     DUEL_SCREEN_PHASE = 9,      /* parameter: enum Phase, the player in the high halfword */
