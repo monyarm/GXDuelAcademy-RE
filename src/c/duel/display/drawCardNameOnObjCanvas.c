@@ -12,7 +12,7 @@ void DrawCardNameOnObjCanvas(u8 location) {
     TextState.ascii = USES_ASCII_FONT();
     TextState.large = 1;
     SELECT_FONT_GLYPHS();
-    F_08002B14(location);
+    DrawLocationCardName(location);
     colors = CARD_STATS_IS_MONSTER(card_stats[LOCATION_CARD(location).card]) ? 0xC0C : 0xF0F;
     CopyTextToObj(OBJ_TILE_ADDRESS(0x1E2), colors);
 }

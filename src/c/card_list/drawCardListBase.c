@@ -3,7 +3,7 @@
 #include "structs/CardListScreen.h"
 #include "structs/SysState.h"
 
-void F_080AE0F8(u16 on);
+void SetCardListHighlightPalette(u16 on);
 void PulsePaletteColor(u32, u32, u32);
 void F_080B86A8(u32);
 void DrawColumnCounts(void);
@@ -20,7 +20,7 @@ u32 GetCardListCard(u32 list, u32 entry);
 void DrawCardListBase(void) {
     s32 cursor_shown;
 
-    F_080AE0F8(SysState.vblank_count / 16);
+    SetCardListHighlightPalette(SysState.vblank_count / 16);
     PulsePaletteColor(1, 10, SysState.vblank_count / 4);
     if (!CardListScreen.no_groups) F_080B86A8(CardListScreen.mode == LIST_MODE_GROUPS ? 1 : 0);
     DrawColumnCounts();

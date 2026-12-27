@@ -1,6 +1,6 @@
 #include "global.h"
 
-void F_080AE0F8(u16 on) {
+void SetCardListHighlightPalette(u16 on) {
     u16 *palette;
 
     on &= 1;

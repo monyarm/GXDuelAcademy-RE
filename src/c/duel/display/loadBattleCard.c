@@ -14,7 +14,7 @@ void ShowCardOrTokenPicture(void *map, u32 cell, u8 location, u32 tile, u32 colo
 void LoadPicture4bppAs8bpp(u16 cell, u16 color, u16 tile, const void *scene);
 const void *GetCardFramePalette(u16 card);
 void DrawTextMaskOnTiles(void *dst, u32 colors);
-void F_08002B14(u8 location);
+void DrawLocationCardName(u8 location);
 void DrawIconOn8bpp(u32 position, u32 canvas, u32 color, const void *tiles, const void *palette);
 void DrawTile4bppOn8bpp(u32 position, u16 color, const void *tile, u32 canvas);
 extern const u8 icon_attribute_small_light[], icon_attribute_small_light_pal[];
@@ -44,7 +44,7 @@ void LoadBattleCard(s32 side, u8 location) {
     TextState.ascii = USES_ASCII_FONT();
     TextState.large = 1;
     SELECT_FONT_GLYPHS();
-    F_08002B14(location);
+    DrawLocationCardName(location);
     if (IS_TOKEN_SLOT(LOCATION_SLOT(location))) DrawTextMaskOnTiles(NAME_TILES, 0x808);
     else DrawTextMaskOnTiles(NAME_TILES, CARD_STATS_IS_MONSTER(card_stats[card]) ? 0x808 : 0x707);
 
