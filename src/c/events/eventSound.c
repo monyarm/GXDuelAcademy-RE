@@ -1,6 +1,7 @@
 #include "global.h"
+#include "audio_ids.h"
 
-extern u16 sound_sfx_index[];
+extern u16 sound_sfx_index[SOUND_COUNT + 1];
 
 void StopSfx(void);
 void PlaySfx(s32);

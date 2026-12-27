@@ -7,15 +7,13 @@ extern const u16 *const bg_name_entry_maps[];
 extern const u8 ui_name_entry_menu_tabs_layout[], ui_name_entry_menu_tabs_pal_0[];
 
 #define CURSOR_TILE 32
-#define MAP_WIDTH   30
-#define MAP_HEIGHT  20
 
 #define COPY_MAP(number, which)                                          \
     cell = BG_MAP_CELL(number, 0, 0);                                    \
     map = bg_name_entry_maps[which];                                     \
-    for (row = 0; row < MAP_HEIGHT; row++) {                             \
-        for (column = 0; column < MAP_WIDTH; column++) *cell++ = *map++; \
-        cell += 32 - MAP_WIDTH;                                          \
+    for (row = 0; row < SCREEN_TILE_HEIGHT; row++) {                     \
+        for (column = 0; column < SCREEN_TILE_WIDTH; column++) *cell++ = *map++; \
+        cell += BG_MAP_WIDTH - SCREEN_TILE_WIDTH;                         \
     }
 
 void LoadNameEntryGraphics(void) {

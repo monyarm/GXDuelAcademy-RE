@@ -28,7 +28,7 @@ s32 Mod(s32, s32);
 /* plans the events of the next days whose conditions are met; returns 1 if it planned any. PlanFixedEvents has
    the ones with a date of the year. */
 s32 PlanWeekEvents(void) {
-    u16 free[16];
+    u16 free[FREE_TIME_COUNT];
     struct SaveDay event;
     struct Date date, date_2, date_3;
     u32 planned = 0;

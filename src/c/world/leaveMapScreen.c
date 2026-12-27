@@ -19,7 +19,7 @@ s32 LeaveMapScreen(void) {
         StartScreen(RunRoom);
         SysState.map_area = 0xFFFF;
         if (SaveData.player.dorm == DORM_SLIFER) {
-            if (SaveData.room == 20) {
+            if (SaveData.room == ROOM_SLIFER_RED_DORM_YOUR_ROOM) {
                 SaveData.counters[COUNTER_DAYS_IN_MY_ROOM].running = 1;
                 AddToCounter(COUNTER_DAYS_IN_MY_ROOM, 1);
             } else {

@@ -2,6 +2,7 @@
 #define SHOP_STATE_H
 
 #define SHOP_BASKET_MAX 99
+#define SHOPKEEPER_FACE_CELLS 48
 
 #include "packs.h"
 
@@ -78,7 +79,7 @@ struct ShopState
     u8 text_box_moving:1;
     u8 points_shown:1;
     u8 unk_77_6:2;
-    u8 face_banks[48][2]; /* the palette bank of each cell of the keeper's face */
+    u8 face_banks[SHOPKEEPER_FACE_CELLS][2]; /* the palette bank of each cell of the keeper's face */
     u8 sadie:1;           /* on Saturdays Sadie is behind the counter, not Dorothy */
     u8 expression:4;
     u8 blinking:1;

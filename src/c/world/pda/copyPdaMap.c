@@ -10,8 +10,8 @@ void CopyPdaMap(u16 screen) {
     const u16 *src = bg_pda_maps[screen];
     s32 x, y;
 
-    for (y = 0; y < 20; y++) {
-        for (x = 0; x < 30; x++) *dst++ = *src++ + 0x1000;
-        dst += 2;
+    for (y = 0; y < SCREEN_TILE_HEIGHT; y++) {
+        for (x = 0; x < SCREEN_TILE_WIDTH; x++) *dst++ = *src++ + 0x1000;
+        dst += BG_MAP_WIDTH - SCREEN_TILE_WIDTH;
     }
 }

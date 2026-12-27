@@ -1,6 +1,9 @@
 #ifndef PACK_HEADER_H
 #define PACK_HEADER_H
 
+/* the maximum number of cards a pack can hold in one opening (layout capacity) */
+#define MAX_CARDS_PER_PACK 15
+
 /* the cards of one rarity a pack can hold */
 struct PackTier
 {

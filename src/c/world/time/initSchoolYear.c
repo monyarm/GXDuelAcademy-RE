@@ -23,7 +23,7 @@ void InitSchoolYear(void) {
     struct SaveDay *day = SaveData.days;
     u32 i;
 
-    for (i = 0; i < 32; i++) player->name[i] = 0;
+    for (i = 0; i < ARRAY_SIZE(player->name); i++) player->name[i] = 0;
     player->dorm = DORM_SLIFER;
     player->rank = RANK_APPRENTICE_DUELIST; /* the lowest */
     player->normal_spells_used = 0;
@@ -48,7 +48,7 @@ void InitSchoolYear(void) {
     }
     for (i = 0; i < DAYS_COUNT; i++) {
         day->day = 0;
-        day->period = PERIOD_CURRENT_PERIOD; /* none */
+        day->period = PERIOD_NONE; /* none */
         day->character = CHARACTER_BASTION;
         day->room = ROOM_CURRENT_ROOM;
         day->busy = 0;
@@ -62,7 +62,7 @@ void InitSchoolYear(void) {
     SaveData.day_count = 0;
     SaveData.unk_5B06 = 0;
     SaveData.days[0].day = 0xFFFF; /* not used; sorts before all */
-    for (i = 0; i < (FLAG_COUNT + 15) / 16; i++) SaveData.flags[i] = 0;
+    for (i = 0; i < ARRAY_SIZE(SaveData.flags); i++) SaveData.flags[i] = 0;
     for (i = 0; i < EXAM_QUESTION_COUNT; i++) {
         SaveData.exam_questions[i].asked = 0;
         SaveData.exam_questions[i].right = 0;

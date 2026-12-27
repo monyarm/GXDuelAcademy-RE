@@ -2,8 +2,9 @@
 #include "structs/TextState.h"
 #include "game/gfx.h"
 #include "structs/RoomState.h"
+#include "audio_ids.h"
 
-extern const u16 sound_sfx_index[];
+extern const u16 sound_sfx_index[SOUND_COUNT + 1];
 
 s32 PlayEventSfx(u32 effect) {
     u16 sound = sound_sfx_index[effect];

@@ -82,7 +82,7 @@ u32 AdvanceTime(void) {
                 SaveData.day_count++;
             } else {
                 day->day = 0;
-                day->period = PERIOD_CURRENT_PERIOD;
+                day->period = PERIOD_NONE;
                 day->character = CHARACTER_BASTION;
                 day->room = ROOM_CURRENT_ROOM;
                 day->busy = 0;

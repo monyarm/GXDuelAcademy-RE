@@ -360,9 +360,12 @@ CARD_ART_BINS := $(foreach d,cards card_thumbs,$(foreach stem,$(CARD_ART_STEMS),
                   $(GFX_DIR)/$(d)/$(stem).gbapal))
 
 
-.PHONY: all clean verify reassemble check-tools hooks format format-check \
+.PHONY: all clean verify reassemble check-tools check-data hooks format format-check \
         export-data export-types export-cards export-shop export-datasets \
         export-ai-groups export-starter-decks export-tokens export-font export-sound-data
+
+check-data:
+	python3 tools/validate_data.py
 
 check-tools:
 	python3 tools/selftest.py
@@ -1211,7 +1214,7 @@ progressEU: tmp/rebuilt_eu.raw
 progressJP: tmp/rebuilt_jp.raw
 	python3 tools/region_progress.py jp
 
-verify: $(foreach r,$(BUILD_REGIONS),verify$(shell echo $(r) | tr a-z A-Z))
+verify: check-data $(foreach r,$(BUILD_REGIONS),verify$(shell echo $(r) | tr a-z A-Z))
 
 clean:
 	rm -rf tmp $(foreach r,$(REGIONS),rebuilt_$(r).gba)

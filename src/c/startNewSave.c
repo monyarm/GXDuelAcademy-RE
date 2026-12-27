@@ -22,7 +22,7 @@ void StartNewSave(void) {
     WriteStarterDecks();
     SaveData.today = 0;
     SaveData.room = ROOM_CURRENT_ROOM;
-    SaveData.period = 0;
+    SaveData.period = PERIOD_MORNING;
     JustReturns3();
     InitSchoolYear();
     UpdateHeadChecksum();

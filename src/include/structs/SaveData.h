@@ -21,6 +21,8 @@ enum Dorm
 #define TIMED_DUEL_COUNT 100
 #define PUZZLE_COUNT 68
 #define FLAG_WORD_COUNT ((FLAG_COUNT + 15) / 16)
+#define PERIOD_NONE PERIOD_CURRENT_PERIOD /* SaveDay.period: no period */
+#define PLAYER_NAME_LENGTH 32
 
 /* deck size limits */
 #define DECK_MIN_CARDS 40
@@ -186,7 +188,7 @@ enum DuelFeat
 
 struct SavePlayer
 {
-    char name[32];
+    char name[PLAYER_NAME_LENGTH];
     enum Dorm dorm:2;
     enum Rank rank:4;
     /* counted up to 5 over the duels against characters, then the feat is set */
@@ -223,7 +225,7 @@ struct SaveData
     struct SaveDay days[DAYS_COUNT]; /* the latest first, from 1 on */
     u16 day_count;             /* how many of days are used; see DAY_COUNT_MASK */
     u16 unk_5B06;
-    u16 flags[(FLAG_COUNT + 15) / 16];           /* the event flags, one bit each (flags.jsonc) */
+    u16 flags[FLAG_WORD_COUNT];                  /* the event flags, one bit each (flags.jsonc) */
     struct SaveExamQuestion exam_questions[EXAM_QUESTION_COUNT]; /* the first is not used */
     struct SaveTimedDuel timed_duels[TIMED_DUEL_COUNT]; /* by deck pool entry (RunTimedDuelSelect) */
     struct SaveTimedDuel puzzles[PUZZLE_COUNT];
@@ -234,13 +236,11 @@ struct SaveData
 
 extern struct SaveData SaveData;
 
-STATIC_ASSERT(sizeof(SaveData.days) / sizeof(SaveData.days[0]) == DAYS_COUNT, days_count_mismatch);
-STATIC_ASSERT(sizeof(SaveData.flags) / sizeof(SaveData.flags[0]) == FLAG_WORD_COUNT, flag_word_count_mismatch);
-STATIC_ASSERT(sizeof(SaveData.exam_questions) / sizeof(SaveData.exam_questions[0]) == EXAM_QUESTION_COUNT,
-              exam_question_count_mismatch);
-STATIC_ASSERT(sizeof(SaveData.timed_duels) / sizeof(SaveData.timed_duels[0]) == TIMED_DUEL_COUNT,
-              timed_duel_count_mismatch);
-STATIC_ASSERT(sizeof(SaveData.puzzles) / sizeof(SaveData.puzzles[0]) == PUZZLE_COUNT, puzzle_count_mismatch);
+STATIC_ASSERT(ARRAY_SIZE(SaveData.days) == DAYS_COUNT, days_count_mismatch);
+STATIC_ASSERT(ARRAY_SIZE(SaveData.flags) == FLAG_WORD_COUNT, flag_word_count_mismatch);
+STATIC_ASSERT(ARRAY_SIZE(SaveData.exam_questions) == EXAM_QUESTION_COUNT, exam_question_count_mismatch);
+STATIC_ASSERT(ARRAY_SIZE(SaveData.timed_duels) == TIMED_DUEL_COUNT, timed_duel_count_mismatch);
+STATIC_ASSERT(ARRAY_SIZE(SaveData.puzzles) == PUZZLE_COUNT, puzzle_count_mismatch);
 
 /* The options live in card 1's record (bytes +0 and +1 of the save data); old_agbcc has no
    anonymous unions, so they are reached through these. */

@@ -1,8 +1,9 @@
 #include "global.h"
 #include "game/calendar.h"
+#include "audio_ids.h"
 #include "structs/SaveData.h"
 
-extern const u16 sound_music_index[];
+extern const u16 sound_music_index[MUSIC_COUNT + 2];
 void StopMusic(void);
 void PlayMusic(u32 music);
 void PlaySongFadingIn(u32 music, u32 speed);

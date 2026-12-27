@@ -1,5 +1,6 @@
 #include "global.h"
 #include "card_ids.h"
+#include "card_types.h"
 #include "game/card.h"
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
@@ -11,6 +12,6 @@ s32 CanTargetMakiu(struct CardEffectArgs *args, u16 target) {
     if (!IS_TOKEN_SLOT(LOCATION_SLOT(target)) &&
         card_number_to_id[LOCATION_CARD(target).card] == CARD_SUMMONED_SKULL)
         return 1;
-    if (LOCATION_CARD(target).race == 19) return 1;
+    if (LOCATION_CARD(target).race == TYPE_THUNDER) return 1;
     return 0;
 }

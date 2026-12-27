@@ -3,6 +3,8 @@
 
 #include "game/objanime.h"
 #include "packs.h"
+#include "structs/PackHeader.h"
+#include "structs/ShopState.h"
 
 struct OpenedCard
 {
@@ -12,7 +14,7 @@ struct OpenedCard
     u32 count:10; /* copies of it opened (SortOpenedCards) */
 };
 
-#define MAX_OPENED_CARDS 1485
+#define MAX_OPENED_CARDS (SHOP_BASKET_MAX * MAX_CARDS_PER_PACK)
 
 /* the screen that opens a booster pack */
 struct PackOpening

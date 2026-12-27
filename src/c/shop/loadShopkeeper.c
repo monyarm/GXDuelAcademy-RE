@@ -15,12 +15,12 @@ void LoadShopkeeper(u16 sadie) {
 
     if (sadie == 1) data = shopkeeper_sadie_face;
     data++;
-    for (i = 0; i < 48; i++) {
+    for (i = 0; i < SHOPKEEPER_FACE_CELLS; i++) {
         ShopState.face_banks[i][0] = *data;
         ShopState.face_banks[i][1] = HIGH_BYTE(*data);
         data++;
     }
-    size = 48 * 64;
+    size = SHOPKEEPER_FACE_CELLS * 64;
     LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 0x15E), data, size);
     if (sadie == 1) {
         data = shopkeeper_sadie_body;

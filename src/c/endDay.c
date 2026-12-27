@@ -32,7 +32,7 @@ s32 EndDay(void) {
     ClearFlag(FLAG_WEEK_PLANNED);
     for (i = 0; i < ROOM_COUNT; i++) SaveData.rooms[i].closed = 0;
     SysState.room_visited = 0;
-    SaveData.room = 0;
+    SaveData.room = ROOM_DUEL_ACADEMY_DUEL_ACADEMY;
     StartScreen(RunDay);
     return 0;
 }

@@ -5,9 +5,9 @@
 void CallsFastClearMemory(void *dst, u32 size);
 void CopyData(void *dst, const void *src, u32 size);
 
-#define FULL_WIDTH  30
+#define FULL_WIDTH  SCREEN_TILE_WIDTH
 #define FULL_HEIGHT 9
-#define MAP_WIDTH   32
+#define MAP_WIDTH   BG_MAP_WIDTH
 
 /* a row of the window: the left half of the full window's, its middle tile if the width is odd and its
    right half; then both go on to the next row */

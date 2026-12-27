@@ -1,8 +1,9 @@
 #include "global.h"
+#include "characters.h"
 #include "structs/SaveData.h"
 
 u32 GetDuelStatByType(u32 character, u32 kind) {
-    if (character > 35) character = 35;
+    if (character > CHARACTER_PROCTOR) character = CHARACTER_PROCTOR;
     switch (kind) {
         case DUEL_STAT_UNK_A:
             return SaveData.characters[character].unk_A;

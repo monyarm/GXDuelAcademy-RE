@@ -64,7 +64,7 @@ s32 EventGraduation(void) {
             SaveData.characters[CHARACTER_SHEPPARD].met = 1;
             SetFlag(FLAG_DAY_OVER);
             AdvanceTime();
-            SaveData.room = 0;
+            SaveData.room = ROOM_DUEL_ACADEMY_DUEL_ACADEMY;
             ClearFlag(FLAG_DAY_OVER);
             ClearFlag(FLAG_HOME_FOR_THE_NIGHT);
             for (i = 0; i < ROOM_COUNT; i++) SaveData.rooms[i].closed = 0;

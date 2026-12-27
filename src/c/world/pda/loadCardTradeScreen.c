@@ -22,17 +22,17 @@ void BgResetOffsets(void);
 void ShowTradeCard(u16 card);
 
 #define COPY_PANELS()                                     \
-    for (y = 0; y < 20; y++) {                            \
-        for (x = 0; x < 30; x++) {                        \
+    for (y = 0; y < SCREEN_TILE_HEIGHT; y++) {            \
+        for (x = 0; x < SCREEN_TILE_WIDTH; x++) {         \
             if (*src & SCREEN_ID_MASK) map[x] = *src + 1; \
             src++;                                        \
         }                                                 \
-        map += 32;                                        \
+        map += BG_MAP_WIDTH;                               \
     }
 #define PUT_TEXT_CELLS(width)                                   \
     for (y = 0; y < 2; y++) {                                   \
         for (x = 0; x < (width); x++) map[x] = tile++ | 0x2000; \
-        map += 32;                                              \
+        map += BG_MAP_WIDTH;                                    \
     }
 
 /* `traded`: after the trade, with the received card */

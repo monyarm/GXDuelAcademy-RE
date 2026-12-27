@@ -50,6 +50,10 @@
 
 #define SCREEN_WIDTH  240
 #define SCREEN_HEIGHT 160
+#define SCREEN_TILE_WIDTH  30
+#define SCREEN_TILE_HEIGHT 20
+#define BG_MAP_WIDTH       32
+#define BG_MAP_HEIGHT      32
 #define FULL_WIDTH    WINDOW_RANGE(0, SCREEN_WIDTH) /* REG_WINnH */
 
 /* a sprite's x or y counts up to 512 or 256: for places left of or above the screen */
