@@ -6,7 +6,7 @@
 void RunDuelOverlay(void);
 u16 RunDuelFrame(void);
 
-/* TargetSelect.unk_20_1 as part of a byte: read as a field it gives other code */
+/* TargetSelect.setup_done as part of a byte: read as a field it gives other code */
 struct TargetSelectFlags
 {
     struct Duelist duelists[2];

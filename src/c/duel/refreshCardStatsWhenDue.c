@@ -21,7 +21,7 @@ s32 RefreshCardStatsWhenDue(void) {
             case 6:
                 if (EffectContext.chain_step == 0 && EffectContext.respond_step == 0 && F_0802F9C4())
                     return 0;
-                if (DUEL_FIELD->select.unk_18_0) {
+                if (DUEL_FIELD->select.stats_refresh_pending) {
                     if (SysState.duel_linked) {
                         if (!DuelEngine.stats_refresh_requested) {
                             RefreshAllCardStats();
@@ -33,12 +33,12 @@ s32 RefreshCardStatsWhenDue(void) {
                         } else if (DuelEngine.stats_refresh_acknowledged) {
                             DuelEngine.stats_refresh_requested = 0;
                             DuelEngine.stats_refresh_acknowledged = 0;
-                            DUEL_FIELD->select.unk_18_0 = 0;
+                            DUEL_FIELD->select.stats_refresh_pending = 0;
                         }
                     } else {
                         RefreshAllCardStats();
                         DuelFieldState.flags &= ~FIELD_INFO_LOADED;
-                        DUEL_FIELD->select.unk_18_0 = 0;
+                        DUEL_FIELD->select.stats_refresh_pending = 0;
                     }
                     return 0;
                 }

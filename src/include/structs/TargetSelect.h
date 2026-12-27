@@ -44,7 +44,7 @@ struct TargetSelect
 {
     u8 field[2][11]; /* per player: 5 monster, 5 spell/trap, 1 field zone; card-location bytes */
     u8 unk_16[2];
-    u8 unk_18_0:1;
+    u8 stats_refresh_pending:1;
     u8 unk_18_1:1;
     u8 unk_18_2:4;
     u8 duel_over:1;
@@ -59,7 +59,7 @@ struct TargetSelect
     u8 unk_1F_0:5;
     enum DuelResult duel_result:3;
     u8 link_lost:1;
-    u8 unk_20_1:1;
+    u8 setup_done:1;
     u8 unk_20_2:1;
     u32 unk_20_3:8;
     u32 puzzle_retries:4; /* left, 9 at first */

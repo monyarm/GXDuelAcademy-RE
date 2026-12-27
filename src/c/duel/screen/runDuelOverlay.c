@@ -237,7 +237,7 @@ void RunDuelOverlay(void) {
                     }
                     return;
                 case 4:
-                    if (FadeOutDuelSetup()) DUEL_FIELD->select.unk_20_1 = 1;
+                    if (FadeOutDuelSetup()) DUEL_FIELD->select.setup_done = 1;
                     return;
             }
             /* no break, but the step is never above 4 */
