@@ -5,7 +5,7 @@
 #include "structs/RoomState.h"
 
 void ClearDialogueFunction(s32 index);
-void F_0809C030(void);
+void HideRoomLayers(void);
 void CloseMessageWindow(void);
 u16 AdvanceTime(void);
 s32 RunDay(void);
@@ -16,7 +16,7 @@ s32 LeaveRoomForNextDay(void) {
 
     REG_DISPCNT = 0;
     for (i = 0; i < 3; i++) ClearDialogueFunction(i);
-    F_0809C030();
+    HideRoomLayers();
     CloseMessageWindow();
     CloseSprites();
     SysState.vblank_callback = NULL;

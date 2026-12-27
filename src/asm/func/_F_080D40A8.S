@@ -24,7 +24,7 @@ F_080D40A8:
     .word .L_case_4
     .word .L_case_5
 .L_case:
-    bl	F_080D4038
+    bl	OpenCardListSortBox
     ldr	r1, =CardListScreen
     ldr	r3, =CardListScreen_box_frame
     add	r2, r1, r3
@@ -125,7 +125,7 @@ F_080D40A8:
     ldr	r3, =CardListScreen
     ldr	r4, =CardListScreen_lower_menu_half
     add	r0, r3, r4
-    ldr	r5, =PackOpening_unk_17A4_0
+    ldr	r5, =PackOpening_single_pack
     add	r2, r2, r5
     movs	r1, #60
     ldrb	r0, [r0, #0]
@@ -158,7 +158,7 @@ F_080D40A8:
     ldr	r3, =CardListScreen
     ldr	r1, =CardListScreen_lower_menu_half
     add	r0, r3, r1
-    ldr	r5, =PackOpening_unk_17A4_0
+    ldr	r5, =PackOpening_single_pack
     add	r2, r2, r5
     movs	r1, #60
     ldrb	r0, [r0, #0]
@@ -189,7 +189,7 @@ F_080D40A8:
     b	.L_loop
 .L_skip_8:
     ldr	r2, =PackOpening
-    ldr	r4, =PackOpening_unk_17A4_0
+    ldr	r4, =PackOpening_single_pack
     add	r2, r2, r4
     movs	r0, #125
     neg	r0, r0
@@ -233,7 +233,7 @@ F_080D40A8:
     b	.L_return
 .L_case_5:
     ldr	r0, =PackOpening
-    ldr	r1, =PackOpening_unk_17A4_0
+    ldr	r1, =PackOpening_single_pack
     add	r4, r0, r1
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #25
@@ -241,7 +241,7 @@ F_080D40A8:
     cmp	r0, #11
     bls	.L_skip_10
     ldr	r0, [r4, #0]
-    ldr	r1, =~PackOpening_unk_17A4_9_MASK
+    ldr	r1, =~PackOpening_list_step_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #3
@@ -270,7 +270,7 @@ F_080D40A8:
     bl	DrawCountOfRow
     bl	DarkenOtherRows
     ldr	r0, [r4, #0]
-    ldr	r1, =~PackOpening_unk_17A4_9_MASK
+    ldr	r1, =~PackOpening_list_step_MASK
     and	r0, r1
     str	r0, [r4, #0]
     movs	r0, #1

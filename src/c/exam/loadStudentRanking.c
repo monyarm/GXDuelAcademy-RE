@@ -41,7 +41,7 @@ s32 LoadStudentRanking(void) {
     BgResetOffsets();
     FadeScreenToBlack();
     REG_DISPCNT = 0;
-    SysState.unk_174 = done;
+    SysState.gfx_flags = done;
     REG_BG0CNT = BGCNT_PRIO(0) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(31);
     REG_BG1CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(22) | BGCNT_REG_64x64;
     REG_BG2CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(26) | BGCNT_REG_64x64;

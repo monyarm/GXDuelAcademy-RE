@@ -16,7 +16,7 @@ u16 ChooseMail(struct NewMail *out);
 s32 InitMapScreen(void) {
     u32 i, j;
 
-    SysState.unk_174 = 1;
+    SysState.gfx_flags = 1;
     REG_DISPCNT = 0;
     ResetBgAffine();
     BgResetOffsets();

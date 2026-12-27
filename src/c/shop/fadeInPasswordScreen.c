@@ -4,11 +4,11 @@
 #include "structs/ScreenWork.h"
 
 s32 FadeIn(u32);
-void F_080D638C(void);
+void UpdatePasswordScreenGlow(void);
 void DrawPasswordScreen(void);
 
 s32 FadeInPasswordScreen(void) {
-    F_080D638C();
+    UpdatePasswordScreenGlow();
     DrawPasswordScreen();
     if (FadeIn(SAVE_ANIMATION_SPEED + 1)) {
         REG_BLDCNT = BLDCNT_STD | BLDCNT_TOP(BLDCNT_BG3) | BLDCNT_BOT(BLDCNT_ALL | BLDCNT_BACKDROP);

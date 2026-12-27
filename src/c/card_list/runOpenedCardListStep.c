@@ -9,11 +9,11 @@ void F_080D3850(void);
 void F_080D40A8(void);
 void RunOpenedCardText(void);
 void OpenedCardsScrollBarKeys(void);
-void F_080D36AC(void);
+void RunOpenedCardListInput(void);
 void RunOpenedCardSettings(void);
 
 s32 RunOpenedCardListStep(void) {
-    switch (PackOpening.unk_17A4_9) {
+    switch (PackOpening.list_step) {
         case 1:
             return ChooseOpenedCardsGroup();
         case 0:
@@ -29,7 +29,7 @@ s32 RunOpenedCardListStep(void) {
             RunOpenedCardText();
             break;
         case 9:
-            F_080D36AC();
+            RunOpenedCardListInput();
             break;
         case 2:
             if (!CHOSEN_CARD_MOVES) return F_080D3D58();

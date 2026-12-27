@@ -6,7 +6,7 @@
 #include "structs/SysState.h"
 
 extern const StepFunc room_steps[];
-void F_0809C030(void);
+void HideRoomLayers(void);
 void CloseMessageWindow(void);
 
 /* a room step that runs the steps 1..5 itself, then goes on with step 14 */
@@ -25,7 +25,7 @@ s32 RunRoomStartAgain(void) {
         RESET_STEPS_FROM_3();
     }
     if (SysState.step_2 == 6) {
-        F_0809C030();
+        HideRoomLayers();
         CloseMessageWindow();
         NEXT_NIGHT_ROOM_STEP(NIGHT_ROOM_ADVANCE_TIME);
         return 1;

@@ -29,7 +29,7 @@ struct PromptState
     u16 unk_80C;
     u8 unk_80E[2];
     u16 card:15; /* whose position is asked for (CreateCardPositionDialogue) */
-    u8 unk_811_7:1;
+    u8 player:1;
     u8 refused_answer; /* the Type or Attribute that cannot be chosen, from 1 on */
     u8 unk_813[1];
     u16 cursor; /* the answer it is on */

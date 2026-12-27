@@ -4,7 +4,7 @@
 #include "structs/RoomState.h"
 
 void SetUpRoomBackgrounds(void);
-void F_0809BF84(void);
+void InitRoomLayers(void);
 const u16 *GetEventScript(u32 script);
 u16 RoomScriptExecutor(void);
 u16 RoomUiUpdate(void);
@@ -23,7 +23,7 @@ u32 ReturnToRoom(u32 event, u16 music) {
             SetUpRoomBackgrounds();
             RoomState.background_off = 0;
             RoomState.npcs_off = 0;
-            F_0809BF84();
+            InitRoomLayers();
             RoomState.return_layer = 0;
             RoomState.return_step++;
             break;

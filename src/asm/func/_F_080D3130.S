@@ -132,10 +132,10 @@ F_080D3130:
     str	r0, [r4, #0]
     bl	OpenListScrollBar
     ldr	r2, =PackOpening
-    ldr	r7, =PackOpening_unk_17A4_0
+    ldr	r7, =PackOpening_single_pack
     add	r2, r2, r7
     ldr	r0, [r2, #0]
-    ldr	r1, =~PackOpening_unk_17A4_9_MASK
+    ldr	r1, =~PackOpening_list_step_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #5
@@ -193,10 +193,10 @@ F_080D3130:
     and	r0, r1
     str	r0, [r2, #0]
     ldr	r2, =PackOpening
-    ldr	r3, =PackOpening_unk_17A4_0
+    ldr	r3, =PackOpening_single_pack
     add	r2, r2, r3
     ldr	r0, [r2, #0]
-    ldr	r1, =~PackOpening_unk_17A4_9_MASK
+    ldr	r1, =~PackOpening_list_step_MASK
     and	r0, r1
     movs	r1, #224
     lsl	r1, r1, #4
@@ -302,10 +302,10 @@ F_080D3130:
     and	r0, r1
     str	r0, [r2, #0]
     bl	StartChoosingGroup
-    ldr	r7, =PackOpening_unk_17A4_0
+    ldr	r7, =PackOpening_single_pack
     add	r2, r6, r7
     ldr	r0, [r2, #0]
-    ldr	r1, =~PackOpening_unk_17A4_9_MASK
+    ldr	r1, =~PackOpening_list_step_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #2
@@ -498,16 +498,16 @@ F_080D3130:
     cmp	r0, #0
     beq	.L_skip_19
     ldr	r2, =PackOpening
-    ldr	r7, =PackOpening_unk_17A4_0
+    ldr	r7, =PackOpening_single_pack
     add	r3, r2, r7
     ldr	r0, [r3, #0]
-    ldr	r1, =~PackOpening_unk_17A4_9_MASK
+    ldr	r1, =~PackOpening_list_step_MASK
     and	r0, r1
     movs	r1, #192
     lsl	r1, r1, #3
     orr	r0, r1
     str	r0, [r3, #0]
-    ldr	r0, =PackOpening_unk_17AC
+    ldr	r0, =PackOpening_card_action_step
     add	r2, r2, r0
     movs	r0, #0
     strb	r0, [r2, #0]
@@ -521,10 +521,10 @@ F_080D3130:
     cmp	r0, #0
     beq	.L_skip_21
     ldr	r2, =PackOpening
-    ldr	r1, =PackOpening_unk_17A4_0
+    ldr	r1, =PackOpening_single_pack
     add	r2, r2, r1
     ldr	r0, [r2, #0]
-    ldr	r1, =~PackOpening_unk_17A4_9_MASK
+    ldr	r1, =~PackOpening_list_step_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #3
@@ -574,10 +574,10 @@ F_080D3130:
     str	r0, [r2, #0]
     bl	StartChoosingGroup
     ldr	r2, =PackOpening
-    ldr	r0, =PackOpening_unk_17A4_0
+    ldr	r0, =PackOpening_single_pack
     add	r2, r2, r0
     ldr	r0, [r2, #0]
-    ldr	r1, =~PackOpening_unk_17A4_9_MASK
+    ldr	r1, =~PackOpening_list_step_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #2

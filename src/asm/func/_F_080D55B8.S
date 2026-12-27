@@ -32,7 +32,7 @@ F_080D55B8:
     ldr	r0, =ScreenTextCanvas
     bl	ClearSprites
     bl	LoadCardListTextColors
-    bl	F_080D474C
+    bl	LoadDeckSlotBlink
     bl	LoadPackListSprites
     movs	r0, #128
     lsl	r0, r0, #19
@@ -100,7 +100,7 @@ F_080D55B8:
     movs	r0, #1
     bl	MapPackCardPicture
     bl	DrawSortIcon
-    ldr	r2, =PackOpening_unk_17A4_0
+    ldr	r2, =PackOpening_single_pack
     add	r4, r4, r2
     ldr	r0, [r4, #0]
     movs	r1, #255

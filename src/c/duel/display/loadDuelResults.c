@@ -22,8 +22,8 @@ void DrawResultTitle(const char *text);
 s32 CalculateDP(void);
 s32 F_0808A4F8(void);
 s32 F_0808B51C(void);
-s32 F_0808A45C(void);
-s32 F_0808A444(void);
+s32 DrawPracticalExamGrade(void);
+s32 DrawPracticalExamResult(void);
 
 /* the results after a duel, or (final 0) those so far of a match or an exam */
 s32 LoadDuelResults(u16 final) {
@@ -37,7 +37,7 @@ s32 LoadDuelResults(u16 final) {
     ClearSprites(&ScreenWork);
     DuelEndScreen.final = final;
     REG_DISPCNT = 0;
-    SysState.unk_174 = 1;
+    SysState.gfx_flags = 1;
     REG_BG0CNT = BGCNT_PRIO(0) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(0);
     REG_BG1CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(1);
     REG_BG2CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(2) | BGCNT_REG_32x64;
@@ -68,10 +68,10 @@ s32 LoadDuelResults(u16 final) {
         case DUEL_KIND_EXAM:
             if (final) {
                 DrawResultTitle(str_practical_exam_decision);
-                DuelEndScreen.height = F_0808A45C();
+                DuelEndScreen.height = DrawPracticalExamGrade();
             } else {
                 DrawResultTitle(str_practical_exam_progress);
-                DuelEndScreen.height = F_0808A444();
+                DuelEndScreen.height = DrawPracticalExamResult();
             }
             break;
     }

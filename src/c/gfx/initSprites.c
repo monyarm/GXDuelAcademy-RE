@@ -13,7 +13,7 @@ void InitSprites(void *memory) {
 
     SysState.sprites = list;
     CallsFastClearMemory(list, sizeof(struct SpriteList));
-    SysState.unk_174 |= 1;
+    SysState.gfx_flags |= 1;
     for (i = 0; i < SPRITE_COUNT; i++) {
         sprite->x = 0;
         sprite->y = 0;

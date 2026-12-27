@@ -16,7 +16,7 @@ s32 RunOpenedCardList(void) {
         CardListScreen.rows_blended = 0;
         REG_DISPCNT &= ~DISPCNT_BG0;
     }
-    if (PackOpening.unk_17A4_8) return done;
+    if (PackOpening.settings_open) return done;
     RunListNameDrawing();
     ScrollLongName();
     F_080D2BE8();

@@ -78,7 +78,7 @@ enum WinReason
 
 struct SysState
 {
-    u32 unk_0;
+    u32 random_seed; /* Random() state */
     u8 unk_4[0x140];
     /* 1: a VBlank came, 2: its handler is running (VBlankIntr); the doubled reads of the original's
        code show a volatile bitfield */
@@ -94,7 +94,7 @@ struct SysState
     u16 repeat_delay:5;
     u16 key_log_next:6; /* only counts to 15 */
     u16 key_log[16];    /* the last keys pressed (IsKonamiCodeEntered) */
-    u16 unk_174;
+    u16 gfx_flags;
     u8 unk_176[0x46];
     struct ObjAffine *obj_affine; /* the OAM copy, seen as its affine parameters */
     struct LinkQueue *link_queue;
@@ -123,7 +123,7 @@ struct SysState
     u16 vblank_count;
     u16 vblank_timer:15; /* counts while the next bit is set */
     u16 vblank_timer_on:1;
-    u16 unk_200;
+    u16 last_sfx_frame;
     u8 unk_202_0:1;
     u8 resume_day_music:1; /* a link error stopped it */
     u8 on_ds:1;

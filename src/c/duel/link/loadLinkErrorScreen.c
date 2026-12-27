@@ -28,7 +28,7 @@ s32 LoadLinkErrorScreen(void) {
     SetTextCanvas(&SpecialWinScreen);
     FadeScreenToBlack();
     REG_DISPCNT = 0;
-    SysState.unk_174 = 1;
+    SysState.gfx_flags = 1;
     REG_BG0CNT = BGCNT_PRIO(0) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(0);
     REG_BG1CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(1);
     LOAD_PALETTES(BG_PALETTE(0), ui_system_debug_font_pal, 1);

@@ -114,7 +114,7 @@ ScreenRouterDispatch:
 .L_skip_12:
     cmp	r3, #0
     beq	.L_skip_13
-    bl	F_08009EB0
+    bl	TurnOffDuelDisplayStep
     bl	LeaveLinkDuel
     b	.L_skip_2
     .ltorg

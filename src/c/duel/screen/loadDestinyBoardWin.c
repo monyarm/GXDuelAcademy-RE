@@ -22,7 +22,7 @@ void LoadDestinyBoardWin(void) {
 
     FadeScreenToBlack();
     REG_DISPCNT = 0;
-    SysState.unk_174 = on;
+    SysState.gfx_flags = on;
     REG_BG0CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(0);
     REG_BG1CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(1);
     tile = DrawPicture(0, 16, 1, scene_destiny_board) + 1;

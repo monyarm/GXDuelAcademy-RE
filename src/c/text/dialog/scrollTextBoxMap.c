@@ -18,7 +18,7 @@ void ScrollTextBoxMap(u32 lines) {
     width = LOW_BYTE(dialogue->size) - 2;
     height = HIGH_BYTE(dialogue->size) - 2;
     palette = DIALOGUE_PALETTE(dialogue) << 12;
-    blank = (dialogue->unk_0 & 6) != 0;
+    blank = (dialogue->flags & 6) != 0;
     if (lines == 0 || lines > height) return;
     for (i = 0; i < height - lines; i++) {
         CopyData(map, map + lines * 32, width * 2);

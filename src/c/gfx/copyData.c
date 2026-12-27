@@ -2,11 +2,11 @@
 #include "game/gfx.h"
 #include "structs/SysState.h"
 
-/* copies by the CPU, the BIOS or DMA, whatever SysState.unk_174 asks for */
+/* copies by the CPU, the BIOS or DMA, whatever SysState.gfx_flags asks for */
 void CopyData(void *dst, const void *src, s32 size) {
-    if (SysState.unk_174 & 0x1000) {
+    if (SysState.gfx_flags & 0x1000) {
         LoadDataInWordChuncks(dst, src, size);
-    } else if (SysState.unk_174 & 0x2000) {
+    } else if (SysState.gfx_flags & 0x2000) {
         CpuSet(src, dst, size / 2 & 0x1FFFFF);
     } else {
         while (size > 0x3FF) {

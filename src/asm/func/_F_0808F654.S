@@ -206,7 +206,7 @@ F_0808F654:
     bl	LoadDataInWordChuncks
 .L_skip_14:
     add	r0, r7, #0
-    bl	F_0808F0DC
+    bl	DrawCardNameOnObjCanvas
     cmp	r6, #21
     beq	.L_skip_15
     cmp	r6, #21

@@ -16,7 +16,7 @@ void ShowPdaScreen(void);
 void F_080C4BDC(void);
 
 void LoadPdaScreen(void) {
-    SysState.unk_174 = 1;
+    SysState.gfx_flags = 1;
     SetTextCanvas(PdaTextCanvas);
     ClearSprites(UnkRam_0202B140);
     REG_DISPCNT = 0;

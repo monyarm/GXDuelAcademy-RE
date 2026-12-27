@@ -11,12 +11,12 @@ void FadeScreenToBlack(void);
 void SetUpRoomBackgrounds(void);
 void ClearRoomBackdrop(void);
 void ClearRoomNpcs(void);
-void F_0809BF84(void);
+void InitRoomLayers(void);
 
 /* clears the room screen's state and starts its script, SysState.event */
 s32 RoomUiInit(void) {
     CallsFastClearMemory(&RoomState, sizeof(RoomState));
-    SysState.unk_174 = 1;
+    SysState.gfx_flags = 1;
     REG_DISPCNT = 0;
     ResetBgAffine();
     BgResetOffsets();
@@ -31,7 +31,7 @@ s32 RoomUiInit(void) {
     SetUpRoomBackgrounds();
     ClearRoomBackdrop();
     ClearRoomNpcs();
-    F_0809BF84();
+    InitRoomLayers();
     RoomState.next_screen = NULL;
     RoomState.frame_callback = 0;
     RoomState.scroll_x = 0;

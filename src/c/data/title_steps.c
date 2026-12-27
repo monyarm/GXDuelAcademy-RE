@@ -7,7 +7,7 @@ u16 F_080E7A70(void);
 u16 RunDebugDuel(void);
 u16 F_080E8334(void);
 u16 InitTitleScreen(void);
-u16 F_080E8C70(void);
+u16 SetUpTitleScreenGraphics(void);
 u16 ShowTitleMenu(void);
 u16 FadeInTitleScreen(void);
 u16 F_080E8E2C(void);
@@ -29,7 +29,7 @@ const StepFunc debug_duel_steps[] = {
 
 /* RunTitleScreen */
 const StepFunc title_steps[] = {
-    InitTitleScreen,      F_080E8C70,
+    InitTitleScreen,      SetUpTitleScreenGraphics,
     ShowTitleMenu,        FadeInTitleScreen,
     F_080E8E2C,           F_080E8FD4,
     ShowTitleChoice,      LeaveTitleScreen,

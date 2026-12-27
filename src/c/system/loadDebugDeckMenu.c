@@ -24,7 +24,7 @@ s32 LoadDebugDeckMenu(void) {
     FastClearMemory(&OAM, 0x400);
     LoadDebugFont();
     REG_DISPCNT = 0;
-    SysState.unk_174 = 0;
+    SysState.gfx_flags = 0;
     REG_BG0CNT = BGCNT_PRIO(3) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(0);
     TextState.ascii = 0;
     TextState.large = 0;

@@ -17,7 +17,7 @@ F_080D2E50:
     cmp	r0, #0
     beq	.L_skip
     ldr	r2, =PackOpening
-    ldr	r3, =PackOpening_unk_17A4_0
+    ldr	r3, =PackOpening_single_pack
     add	r1, r2, r3
     movs	r0, #1
     ldrb	r1, [r1, #0]
@@ -100,7 +100,7 @@ F_080D2E50:
     cmp	r0, #0
     beq	.L_skip_4
     ldr	r2, =PackOpening
-    ldr	r3, =PackOpening_unk_17A4_0
+    ldr	r3, =PackOpening_single_pack
     add	r1, r2, r3
     movs	r0, #1
     ldrb	r1, [r1, #0]
@@ -294,10 +294,10 @@ F_080D2E50:
     mov	r0, r8
     bl	SetCardMotion
     ldr	r0, =PackOpening
-    ldr	r1, =PackOpening_unk_17A4_0
+    ldr	r1, =PackOpening_single_pack
     add	r0, r0, r1
     ldr	r1, [r0, #0]
-    ldr	r2, =~PackOpening_unk_17A4_9_MASK
+    ldr	r2, =~PackOpening_list_step_MASK
     and	r1, r2
     str	r1, [r0, #0]
     movs	r0, #1

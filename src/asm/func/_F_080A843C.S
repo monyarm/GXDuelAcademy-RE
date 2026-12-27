@@ -32,7 +32,7 @@ F_080A843C:
     mov	r2, r9
     add	r1, r0, r2
     mov	r0, r8
-    bl	F_080A83F8
+    bl	CompareEncodedText
     add	r4, r0, #0
     cmp	r4, #0
     beq	.L_skip
@@ -42,7 +42,7 @@ F_080A843C:
     mov	r2, r9
     add	r1, r0, r2
     mov	r0, r8
-    bl	F_080A83F8
+    bl	CompareEncodedText
     cmp	r0, #0
     beq	.L_skip
     lsl	r0, r6, #2
@@ -51,7 +51,7 @@ F_080A843C:
     mov	r2, r9
     add	r1, r0, r2
     mov	r0, r8
-    bl	F_080A83F8
+    bl	CompareEncodedText
     cmp	r0, #0
     bne	.L_skip_2
 .L_skip:

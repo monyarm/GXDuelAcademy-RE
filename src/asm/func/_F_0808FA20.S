@@ -357,7 +357,7 @@ F_0808FA20:
     b	.L_skip_2
 .L_skip_10:
     mov	r0, r9
-    bl	F_0808F9F4
+    bl	PlayCardEffectSfx
     b	.L_skip_2
     .ltorg
 .L_case_3:

@@ -218,7 +218,7 @@ DrawQuestionSprites:
     ldrh	r0, [r0, #0]
     cmp	r0, #1
     bne	.L_skip_7
-    ldr	r0, =PromptState_unk_811_7
+    ldr	r0, =PromptState_player
     add	r1, r2, r0
     add	r0, r3, #0
     ldrb	r1, [r1, #0]

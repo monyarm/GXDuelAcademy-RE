@@ -22,7 +22,7 @@ s32 FadeOut(s32 speed);
 s32 FadeIn(s32 speed);
 void LeaveRoomForScreen(u32);
 void ClearRoomNpcs(void);
-void F_0809BF84(void);
+void InitRoomLayers(void);
 s32 ReturnToRoom(u32, u32);
 void FadeScreenToBlack(void);
 
@@ -100,7 +100,7 @@ s32 EventDuel(const u16 *args) {
             break;
         case 2:
             ClearRoomNpcs();
-            F_0809BF84();
+            InitRoomLayers();
             RoomState.step++;
             break;
         case 3:

@@ -131,7 +131,7 @@ F_08019884:
     bl	UnlinkCard
     add	r0, r5, #0
     add	r1, r6, #0
-    bl	F_0801985C
+    bl	QueueUnlinkCardAction
     b	.L_case_2
     .ltorg
 .L_case_3:
@@ -237,7 +237,7 @@ F_08019884:
     bne	.L_case_5
     add	r0, r5, #0
     add	r1, r6, #0
-    bl	F_0801985C
+    bl	QueueUnlinkCardAction
     b	.L_case_5
     .ltorg
 .L_case_4:

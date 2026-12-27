@@ -18,7 +18,7 @@ void DialogFormatSetup(u16 id, u16 position, u16 size) {
         dialog->step = 0;
         dialog->substep = 0;
         dialog->countdown = 0;
-        dialog->unk_0 = 0;
+        dialog->flags = 0;
         dialog->variable_count = 0;
         for (i = 0; i < 8; i++) dialog->variables[i] = 0;
         dialog->text_color = 1;

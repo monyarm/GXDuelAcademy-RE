@@ -8,7 +8,7 @@ void CreateCardPositionDialogue(const char *question, u16 card, u16 player) {
     CreateQuestion(question);
     PromptState.kind = PROMPT_CARD_POSITION;
     PromptState.card = card;
-    PromptState.unk_811_7 = player;
+    PromptState.player = player;
 }
 
 void F_08079EA4(const char *question, u32 a1, u32 a2, u16 a3) {

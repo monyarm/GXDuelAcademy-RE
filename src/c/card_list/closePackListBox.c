@@ -43,7 +43,7 @@ u16 ClosePackListBox(void) {
             break;
         case 3:
             SetCardMotion(CARD_MOTION_ENTER);
-            PackOpening.unk_17A4_9 = 0;
+            PackOpening.list_step = 0;
             DarkenOtherRows();
             CardListScreen.rows_blended = 1;
             REG_DISPCNT &= ~DISPCNT_WIN0;

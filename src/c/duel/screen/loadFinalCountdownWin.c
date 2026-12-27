@@ -25,7 +25,7 @@ void LoadFinalCountdownWin(void) {
     FastClearMemory(BG_TILE_ADDRESS(2, 0x180), 0x5000);
     SetScreenWhite();
     REG_DISPCNT = 0;
-    SysState.unk_174 = 1;
+    SysState.gfx_flags = 1;
     REG_BG0CNT = BGCNT_PRIO(0) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(0);
     REG_BG1CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(28) | BGCNT_REG_64x64;
     REG_BG2CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(24) | BGCNT_REG_64x64;

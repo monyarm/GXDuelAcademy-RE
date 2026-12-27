@@ -143,7 +143,7 @@ F_080BEC70:
     add	r0, r6, #1
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    bl	F_080BEBF0
+    bl	DrawTextCursorLine
     add	r6, #6
     ldr	r2, =TextState
     ldr	r3, =TextState_bottom_MASK
@@ -226,7 +226,7 @@ F_080BEC70:
     add	r0, r6, #1
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    bl	F_080BEBF0
+    bl	DrawTextCursorLine
     add	r6, #6
     ldr	r2, =TextState
     ldr	r3, =TextState_bottom_MASK
@@ -309,7 +309,7 @@ F_080BEC70:
     add	r0, r6, #1
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    bl	F_080BEBF0
+    bl	DrawTextCursorLine
     add	r6, #6
     ldr	r2, =TextState
     ldr	r3, =TextState_bottom_MASK

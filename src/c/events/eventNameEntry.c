@@ -17,7 +17,7 @@ u16 FadeOutNameEntry(void);
 u16 CloseNameEntry(void);
 s32 CopyEnteredName(u8 *name);
 void ClearRoomNpcs(void);
-void F_0809BF84(void);
+void InitRoomLayers(void);
 s32 ReturnToRoom(u32, u32);
 void FadeScreenToBlack(void);
 
@@ -63,7 +63,7 @@ s32 EventNameEntry(const u16 *args) {
             if (CopyEnteredName((u8 *)SaveData.player.name) == 1) RoomState.name_entered = 1;
             else RoomState.name_entered = 0;
             ClearRoomNpcs();
-            F_0809BF84();
+            InitRoomLayers();
             RoomState.step++;
             break;
         case 6:

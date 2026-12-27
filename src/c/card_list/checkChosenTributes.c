@@ -8,7 +8,7 @@
 #include "structs/EffectContext.h"
 #include "structs/ScreenWork.h"
 
-u32 F_0805A25C(u8 monster, u8 *materials, s32 count);
+u32 CheckContractFusionMaterials(u8 monster, u8 *materials, s32 count);
 void ReplaceStringInTemplate2(char *out, const char *text, const char *replacement);
 const char *GetCardNameFromOrdId(u32 card);
 extern struct TextBox CardListTextBox;
@@ -26,7 +26,7 @@ s32 CheckChosenTributes(void) {
         if (entry.mark != 0) message[count++] = entry.location;
     }
     CardListScreen.text_box_shown = 0;
-    switch ((s32)F_0805A25C(EffectContext.monster_to_summon, (u8 *)message, count)) {
+    switch ((s32)CheckContractFusionMaterials(EffectContext.monster_to_summon, (u8 *)message, count)) {
         case 2:
         case 3:
             ReplaceStringInTemplate2(

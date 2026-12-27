@@ -11,7 +11,7 @@ void BgResetOffsets(void);
 extern const u16 ui_system_debug_font_pal[];
 
 void InitCardDetailDisplay(void) {
-    SysState.unk_174 = 33;
+    SysState.gfx_flags = 33;
     REG_DISPCNT = DISPCNT_OBJ_1D;
     FastClearMemory(BG_TILE_ADDRESS(1, 0), 0x2000);
     FastClearMemory(&VRAM, 0x2800);

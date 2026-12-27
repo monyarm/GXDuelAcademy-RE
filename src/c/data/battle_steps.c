@@ -8,7 +8,7 @@ u16 F_08062E78(void);
 u16 F_08063358(void);
 u16 F_08063548(void);
 u16 F_0806359C(void);
-u16 F_08063AE0(void);
+u16 TriggerBattlePhaseEvent(void);
 u16 F_08063B18(void);
 u16 F_08066B24(void);
 u16 F_080674DC(void);
@@ -22,7 +22,7 @@ const StepFunc battle_phase_steps[] = {
     BeginBattlePhaseStep, StateMachineDuelPhases,
     F_080626DC,           F_08062E78,
     F_08063358,           F_08063548,
-    F_0806359C,           F_08063AE0,
+    F_0806359C,           TriggerBattlePhaseEvent,
     F_08063B18,           NULL,
 };
 

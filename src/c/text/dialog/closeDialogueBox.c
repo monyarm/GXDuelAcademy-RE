@@ -10,9 +10,9 @@ u16 CloseDialogueBox(void) {
     struct Dialogue *text = SysState.dialogue;
 
     if (text != NULL) {
-        if (!text->unk_198_0) {
-            text->countdown = text->unk_0 & 8 ? 10 : 1;
-            text->unk_198_0 = 1;
+        if (!text->step_started) {
+            text->countdown = text->flags & 8 ? 10 : 1;
+            text->step_started = 1;
         }
         text->countdown--;
         {
@@ -21,7 +21,7 @@ u16 CloseDialogueBox(void) {
                               : text->countdown < 0                          ? 0
                                                                              : text->countdown;
         }
-        switch (text->unk_0 & 6) {
+        switch (text->flags & 6) {
             case 2:
                 break;
             case 4: {

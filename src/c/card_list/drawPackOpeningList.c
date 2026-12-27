@@ -5,13 +5,13 @@
 #include "structs/SysState.h"
 
 void PulsePaletteColor(u16 palette, u16 color, u16 time);
-void F_080D4788(void);
+void UpdateDeckSlotBlink(void);
 void DrawChosenColumnName(void);
 void DrawListScrollPointer(u16 entry, u16 count);
 void DrawPopupSprites(void);
 void F_080B86A8(u32);
 void DrawColumnCounts(void);
-void F_080B8548(void);
+void DrawCardListGroupIcon(void);
 void F_080D51D8(void);
 void AnimateChosenCard(void);
 void DrawListScrollBar(void);
@@ -22,14 +22,14 @@ void DrawPackOpeningList(void) {
     s32 arrows = 0, cursor = 0;
 
     PulsePaletteColor(1, 10, SysState.vblank_count / 4);
-    F_080D4788();
-    switch (PackOpening.unk_17A4_9) {
+    UpdateDeckSlotBlink();
+    switch (PackOpening.list_step) {
         case 1:
             DrawChosenColumnName();
             break;
         case 0:
         case 9:
-            arrows = !PackOpening.unk_17A4_0;
+            arrows = !PackOpening.single_pack;
         case 2:
             cursor = 1;
             break;
@@ -41,9 +41,9 @@ void DrawPackOpeningList(void) {
             if (CardListScreen.popup_shown) DrawPopupSprites();
             break;
     }
-    F_080B86A8(PackOpening.unk_17A4_9 == 1);
+    F_080B86A8(PackOpening.list_step == 1);
     DrawColumnCounts();
-    F_080B8548();
+    DrawCardListGroupIcon();
     F_080D51D8();
     AnimateChosenCard();
     DrawListScrollBar();

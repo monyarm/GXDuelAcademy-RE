@@ -21,7 +21,7 @@ void RunOpenedCardSettings(void) {
     struct CardListData *data = &CardListData;
     u16 card;
 
-    switch (PackOpening.unk_17AC) {
+    switch (PackOpening.card_action_step) {
         case 0:
             if (CardListScreen.card_motion > CARD_MOTION_SHOWN) return;
             CardListScreen.rows_blended = 0;
@@ -32,21 +32,21 @@ void RunOpenedCardSettings(void) {
             card = GetCardListCard(0, data->lists[0].chosen);
             OpenActivationSettings(card, SaveData.cards[card - 1].effect_flags);
             SetCardMotion(CARD_MOTION_HIDDEN);
-            PackOpening.unk_17A4_8 = 1;
-            PackOpening.unk_17AC = 1;
+            PackOpening.settings_open = 1;
+            PackOpening.card_action_step = 1;
             break;
         case 1:
-            if (FadeInActivationSettings()) PackOpening.unk_17AC = 2;
+            if (FadeInActivationSettings()) PackOpening.card_action_step = 2;
             break;
         case 2:
-            if (RunActivationSettings()) PackOpening.unk_17AC = 3;
+            if (RunActivationSettings()) PackOpening.card_action_step = 3;
             break;
         case 3:
             if (CloseActivationSettings(0)) {
                 if (CardListScreen.name_scrolls) SetListRowHBlank(1, CardListScreen.name_width);
                 F_080D55B8();
                 SetCardMotion(CARD_MOTION_HIDDEN);
-                PackOpening.unk_17AC = 4;
+                PackOpening.card_action_step = 4;
             }
             break;
         case 4:
@@ -54,9 +54,9 @@ void RunOpenedCardSettings(void) {
                 DarkenOtherRows();
                 CardListScreen.rows_blended = 1;
                 SetCardMotion(CARD_MOTION_ENTER);
-                PackOpening.unk_17AC = 0;
-                PackOpening.unk_17A4_8 = 0;
-                PackOpening.unk_17A4_9 = 0;
+                PackOpening.card_action_step = 0;
+                PackOpening.settings_open = 0;
+                PackOpening.list_step = 0;
             } else {
                 DrawPackOpeningList();
             }

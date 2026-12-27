@@ -8,7 +8,7 @@
 s32 GetPlayerRoom(void);
 void LeaveRoomForScreen(u32);
 void ClearRoomNpcs(void);
-void F_0809BF84(void);
+void InitRoomLayers(void);
 void UpdateHeadChecksum(void);
 s32 ReturnToRoom(u32, u32);
 void FadeScreenToBlack(void);
@@ -34,7 +34,7 @@ s32 EventGotoRoom(const u16 *args) {
             break;
         case 1:
             ClearRoomNpcs();
-            F_0809BF84();
+            InitRoomLayers();
             SaveData.room = room;
             RoomBackdrop.room = room;
             UpdateHeadChecksum();

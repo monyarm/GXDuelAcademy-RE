@@ -4,7 +4,7 @@
 u16 RunPasswordMessage(void);
 u16 RunPasswordInput(void);
 void ShowPasswordCard(void);
-void F_080D638C(void);
+void UpdatePasswordScreenGlow(void);
 void DrawPasswordScreen(void);
 
 s32 RunPasswordScreen(void) {
@@ -16,7 +16,7 @@ s32 RunPasswordScreen(void) {
     }
     if (PASSWORD_SCREEN->box_shown) done = RunPasswordMessage();
     else done = RunPasswordInput();
-    F_080D638C();
+    UpdatePasswordScreenGlow();
     DrawPasswordScreen();
     if (done) {
         PASSWORD_SCREEN->points_shown = 0;

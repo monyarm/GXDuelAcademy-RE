@@ -3,7 +3,7 @@
 #include "structs/CardListScreen.h"
 
 void CopyWords64(void *dst, const void *src, u32 size);
-void F_080B2FEC(void *tiles, struct CardListEntry *entry);
+void DrawCardListEntryText(void *tiles, struct CardListEntry *entry);
 void PlaceFirstListNames(void);
 void PlaceSecondListNames(void);
 void CopyCardListMaps(void);
@@ -33,7 +33,7 @@ void CopyCardListMaps(void);
     at = list->groups[list->group][row];                                                   \
     entry = &CardListData.lists[half].entries[at];                                         \
     dst = names[(u16)(row % (u32)NAME_ROWS)];                                              \
-    F_080B2FEC(dst, entry);
+    DrawCardListEntryText(dst, entry);
 
 /* the list no longer has the entry; old_top: the first row shown before */
 void RemoveListRow(u16 half, u16 row, u16 old_top) {

@@ -10,12 +10,12 @@ s32 CloseRoomTextBox(void) {
     s32 rows, pixels, moved;
 
     if (dialogue == NULL) return 1;
-    if (!dialogue->unk_198_0) {
+    if (!dialogue->step_started) {
         dialogue->column = 0;
         dialogue->line = 0;
         dialogue->row = 0;
         dialogue->countdown = SCROLL_LEFT(HIGH_BYTE(dialogue->size) - 2, 0);
-        dialogue->unk_198_0 = 1;
+        dialogue->step_started = 1;
     }
     rows = SCROLL_ROWS_LEFT(dialogue->countdown);
     if (rows != 0) {

@@ -8,7 +8,7 @@ void BgResetOffsets(void);
 void SetScreenWhite(void);
 
 s32 F_08000E58(void) {
-    SysState.unk_174 = 0;
+    SysState.gfx_flags = 0;
     ResetBgAffine();
     SetTextCanvas(&ScreenWork);
     BgResetOffsets();

@@ -11,7 +11,7 @@ void LeaveRoomForScreen(u32);
 void ClearEndingScreen(void);
 u16 RunEnding(void);
 void ClearRoomNpcs(void);
-void F_0809BF84(void);
+void InitRoomLayers(void);
 s32 ReturnToRoom(u32, u32);
 void FadeScreenToBlack(void);
 
@@ -41,7 +41,7 @@ s32 EventIntro(const u16 *args) {
         case 2:
             if (RunEnding() != 1) break;
             ClearRoomNpcs();
-            F_0809BF84();
+            InitRoomLayers();
             RoomState.step++;
             break;
         case 3:

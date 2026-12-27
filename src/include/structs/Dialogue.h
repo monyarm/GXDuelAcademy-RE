@@ -4,7 +4,7 @@
 /* a text box and the text it shows (SysState.dialogue) */
 struct Dialogue
 {
-    u32 unk_0;
+    u32 flags;
     s32 result; /* DialogUpdateAndCheckBusy returns it at the end */
     u8 bg;
     u8 palette;
@@ -34,7 +34,7 @@ struct Dialogue
     u16 function; /* the entry of functions to run, from 1; 0 for none */
     u16 function_arg;
     void *canvas; /* the letters are drawn on */
-    u8 unk_198_0:1;
+    u8 step_started:1;
     u8 unk_198_1:1;
     u8 unk_198_2:1;
     u8 talking:1;

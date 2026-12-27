@@ -13,7 +13,7 @@ u32 GetNextPackInBasket(u16 pack);
 void ListOpenedCards(void);
 void F_080D55B8(void);
 void DrawPackCardName(s32 x, s32 y, struct CardListEntry *entry);
-void F_080D4C44(u32);
+void DrawOpenedCardListEmptyMessage(u32);
 
 s32 InitOpenedCardList(void) {
     FastClearMemory(&CardListData, sizeof CardListData);
@@ -22,13 +22,13 @@ s32 InitOpenedCardList(void) {
     SysState.vblank_callback = NULL;
     SortOpenedCards();
     SetCollectedPercents();
-    if (CountPacksToOpen() <= 1) PackOpening.unk_17A4_0 = 1;
+    if (CountPacksToOpen() <= 1) PackOpening.single_pack = 1;
     PackOpening.pack = GetNextPackInBasket(PACK_COUNT - 1);
     ListOpenedCards();
     CardListScreen.draw_entry = DrawPackCardName;
-    CardListScreen.draw_empty_text = F_080D4C44;
+    CardListScreen.draw_empty_text = DrawOpenedCardListEmptyMessage;
     CardListData.screen = LIST_SCREEN_OPENED_CARDS;
-    PackOpening.unk_17A4_9 = 1;
+    PackOpening.list_step = 1;
     F_080D55B8();
     return 1;
 }

@@ -361,7 +361,7 @@ F_080E7A70:
     movs	r0, #120
     movs	r1, #50
     ldr	r2, =versus_text
-    bl	F_080E7998
+    bl	DrawOamString
     ldr	r0, =0x00300088
     add	r1, r7, #0
     movs	r2, #192

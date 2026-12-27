@@ -13,8 +13,8 @@ u16 PlayPoolDuel(void);
 u16 EndPoolDuel(void);
 u16 SetUpStoryDuel(void);
 u16 PlayDemoDuel(void);
-u16 F_08006150(void);
-u16 F_08006160(void);
+u16 FadeOutDuelDisplayStep(void);
+u16 RestoreDuelDisplayAnimations(void);
 u16 RunLinkDuel(void);
 u16 RunCharacterDuel(void);
 u16 RunPoolDuel(void);
@@ -47,7 +47,7 @@ const StepFunc pool_duel_steps[] = {
 
 /* RunDemoDuel */
 const StepFunc demo_duel_steps[] = {
-    SetUpStoryDuel, PlayDemoDuel, F_08006150, F_08006160, NULL,
+    SetUpStoryDuel, PlayDemoDuel, FadeOutDuelDisplayStep, RestoreDuelDisplayAnimations, NULL,
 };
 
 const struct DuelRunner duel_runners[5] = {

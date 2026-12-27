@@ -13,14 +13,14 @@ s32 DialogUpdateAndCheckBusy(void) {
 
     if (dialog == NULL || dialog->text == NULL) return 1;
     if (dialogue_steps[dialog->step] != NULL) {
-        dialog->unk_0 |= 1;
+        dialog->flags |= 1;
         if (dialogue_steps[dialog->step]()) {
-            dialog->unk_198_0 = 0;
+            dialog->step_started = 0;
             dialog->step++;
             dialog->substep = 0;
         }
         return 0;
     }
-    dialog->unk_0 &= ~1;
+    dialog->flags &= ~1;
     return dialog->result;
 }

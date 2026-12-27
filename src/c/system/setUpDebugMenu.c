@@ -25,7 +25,7 @@ s32 SetUpDebugMenu(void) {
             return 0;
         default:
             ClearSprites(&NextScreen);
-            SysState.unk_174 = 3;
+            SysState.gfx_flags = 3;
             REG_DISPCNT = 0;
             FastClearMemory(BG_TILE_ADDRESS(1, 0), 0x2000);
             FastClearMemory((void *)&VRAM, 0x800);

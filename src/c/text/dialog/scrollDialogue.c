@@ -15,14 +15,14 @@ s32 ScrollDialogue(void) {
     if (dialogue == NULL) return 1;
     lines = HIGH_BYTE(dialogue->size) / 2;
     last = lines - 1;
-    if (!dialogue->unk_198_0) {
+    if (!dialogue->step_started) {
         dialogue->column = 0;
         dialogue->line = Mod(dialogue->line + 1, last);
         if (dialogue->row < (u32)(lines - 2)) {
             dialogue->row++;
             dialogue->countdown = 0;
         } else dialogue->countdown = SCROLL_LEFT(2, 0);
-        dialogue->unk_198_0 = 1;
+        dialogue->step_started = 1;
     }
     rows = SCROLL_ROWS_LEFT(dialogue->countdown);
     if (rows != 0) {

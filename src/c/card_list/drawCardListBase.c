@@ -8,7 +8,7 @@ void PulsePaletteColor(u32, u32, u32);
 void F_080B86A8(u32);
 void DrawColumnCounts(void);
 void DrawDeckCounts(void);
-void F_080B8548(void);
+void DrawCardListGroupIcon(void);
 void AnimateChosenCard(void);
 void DrawListScrollBar(void);
 void DrawDeckRowCursor(u16 row);
@@ -25,7 +25,7 @@ void DrawCardListBase(void) {
     if (!CardListScreen.no_groups) F_080B86A8(CardListScreen.mode == LIST_MODE_GROUPS ? 1 : 0);
     DrawColumnCounts();
     DrawDeckCounts();
-    F_080B8548();
+    DrawCardListGroupIcon();
     AnimateChosenCard();
     DrawListScrollBar();
     cursor_shown = 0;

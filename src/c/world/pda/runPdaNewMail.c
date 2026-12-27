@@ -3,7 +3,7 @@
 #include "structs/SysState.h"
 
 s32 F_080C23E4(u32 mail, u32 character, u32 kind, u32 value);
-s32 F_080C2624(void);
+s32 RunMailProgressBar(void);
 s32 ScrollDuelistBio(void);
 s32 ReadNewMail(void);
 s32 CloseNewMail(void);
@@ -22,7 +22,7 @@ void RunPdaNewMail(void) {
             }
             break;
         case 2:
-            if (F_080C2624()) {
+            if (RunMailProgressBar()) {
                 PdaScreen.substep = 0;
                 PdaScreen.page_step = 3;
             }

@@ -7,7 +7,7 @@
 void CountCardsInDecks(u16 *counts);
 void FastClearMemory(void *dst, s32 size);
 s32 GetCardStat(u16 card, u16 stat);
-s32 F_080ABBA0(u16 op, u16 a, u16 b);
+s32 CompareValuesByOperator(u16 op, u16 a, u16 b);
 
 /* counts the cards of the trunk that are in no deck, of the categories in a mask (bit 7 Spells, bit 8
    Traps) and with a stat that compares to a value; `counts`, if given, gets the number of each */
@@ -36,7 +36,7 @@ u16 CountUnusedCards(u16 *counts, u16 categories, u16 stat, u16 op, u16 value) {
             if (!HAS_BIT(categories, bit)) continue;
         }
         number = GetCardStat(card, stat);
-        if (number >= 0 && !(u16)F_080ABBA0(op, number, value)) continue;
+        if (number >= 0 && !(u16)CompareValuesByOperator(op, number, value)) continue;
         total += count;
         if (counts) counts[card] = count;
     }

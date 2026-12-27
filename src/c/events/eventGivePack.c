@@ -17,7 +17,7 @@ void AddPacksToBasket(u32, u32, u32 pack, u32);
 u16 OpenBasketPacks(void);
 u16 RunPackOpening(void);
 void ClearRoomNpcs(void);
-void F_0809BF84(void);
+void InitRoomLayers(void);
 s32 ReturnToRoom(u32, u32);
 void FadeScreenToBlack(void);
 
@@ -55,7 +55,7 @@ s32 EventGivePack(const u16 *args) {
         case 3:
             if (RunPackOpening() != 1) break;
             ClearRoomNpcs();
-            F_0809BF84();
+            InitRoomLayers();
             RoomState.step++;
             break;
         case 4:

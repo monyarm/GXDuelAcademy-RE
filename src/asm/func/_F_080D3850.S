@@ -4,7 +4,7 @@ F_080D3850:
     push	{r4, r5, r6, r7, lr}
     ldr	r7, =CardListData
     ldr	r5, =PackOpening
-    ldr	r0, =PackOpening_unk_17AC
+    ldr	r0, =PackOpening_card_action_step
     add	r6, r5, r0
     ldrb	r4, [r6, #0]
     cmp	r4, #2
@@ -64,7 +64,7 @@ F_080D3850:
     bl	OpenCardDetailScreen
     movs	r0, #0
     bl	SetCardMotion
-    ldr	r2, =PackOpening_unk_17A4_8
+    ldr	r2, =PackOpening_settings_open
     add	r1, r5, r2
     movs	r0, #1
     ldrb	r2, [r1, #0]
@@ -116,17 +116,17 @@ F_080D3850:
     bl	SetCardMotion
     movs	r0, #0
     strb	r0, [r6, #0]
-    ldr	r0, =PackOpening_unk_17A4_8
+    ldr	r0, =PackOpening_settings_open
     add	r1, r5, r0
     movs	r0, #2
     neg	r0, r0
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
-    ldr	r0, =PackOpening_unk_17A4_0
+    ldr	r0, =PackOpening_single_pack
     add	r2, r5, r0
     ldr	r0, [r2, #0]
-    ldr	r1, =~PackOpening_unk_17A4_9_MASK
+    ldr	r1, =~PackOpening_list_step_MASK
     and	r0, r1
     str	r0, [r2, #0]
     b	.L_to_1

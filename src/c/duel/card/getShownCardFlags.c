@@ -8,7 +8,7 @@
 extern const u32 card_stats[];
 extern const u16 card_number_to_id[];
 s32 FindCardEffect(u16 card);
-u32 F_0800DC38(s32 location);
+u32 IsCardActiveInDamageStep(s32 location);
 
 /* as the detail screen shows them */
 u32 GetShownCardFlags(s32 location) {
@@ -33,6 +33,6 @@ u32 GetShownCardFlags(s32 location) {
             flags |= 0x40000;
             break;
     }
-    if (!(u16)F_0800DC38(location)) flags &= ~0x20000;
+    if (!(u16)IsCardActiveInDamageStep(location)) flags &= ~0x20000;
     return flags;
 }

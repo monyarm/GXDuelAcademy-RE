@@ -126,7 +126,7 @@ F_080D3D58:
     add	r0, r3, r4
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #27
-    ldr	r0, =PackOpening_unk_17A4_0
+    ldr	r0, =PackOpening_single_pack
     add	r2, r2, r0
     lsr	r1, r1, #25
     movs	r0, #125
@@ -151,7 +151,7 @@ F_080D3D58:
     cmp	r0, #0
     beq	.L_loop
     ldr	r2, =PackOpening
-    ldr	r4, =PackOpening_unk_17A4_0
+    ldr	r4, =PackOpening_single_pack
     add	r2, r2, r4
     movs	r0, #125
     neg	r0, r0
@@ -199,7 +199,7 @@ F_080D3D58:
     movs	r3, #0
     strb	r3, [r0, #0]
     ldr	r1, =PackOpening
-    ldr	r0, =PackOpening_unk_17A4_0
+    ldr	r0, =PackOpening_single_pack
     add	r4, r1, r0
     ldrb	r2, [r4, #0]
     lsl	r0, r2, #25
@@ -221,7 +221,7 @@ F_080D3D58:
     b	.L_skip_11
 .L_skip_8:
     ldr	r0, [r4, #0]
-    ldr	r1, =~PackOpening_unk_17A4_9_MASK
+    ldr	r1, =~PackOpening_list_step_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #4
@@ -284,7 +284,7 @@ F_080D3D58:
     ldr	r0, =0x000017A4
     add	r2, r2, r0
     ldr	r0, [r2, #0]
-    ldr	r1, =~PackOpening_unk_17A4_9_MASK
+    ldr	r1, =~PackOpening_list_step_MASK
     and	r0, r1
     movs	r1, #144
     lsl	r1, r1, #5

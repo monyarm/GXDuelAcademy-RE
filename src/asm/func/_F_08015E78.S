@@ -214,7 +214,7 @@ F_08015E78:
     beq	.L_skip_18
     add	r0, r6, #0
     add	r1, r7, #0
-    bl	F_0801985C
+    bl	QueueUnlinkCardAction
 .L_skip_18:
     add	r5, #1
     ldr	r3, =Duelist

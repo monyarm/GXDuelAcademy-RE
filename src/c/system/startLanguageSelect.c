@@ -19,9 +19,9 @@ u16 FadeIn(s32 speed);
 u32 StartLanguageSelect(void) {
     switch (SysState.step_3) {
         case 0:
-            SysState.unk_174 = 0;
+            SysState.gfx_flags = 0;
             REG_DISPCNT = 0;
-            SysState.step_3 = SysState.unk_174 + 1;
+            SysState.step_3 = SysState.gfx_flags + 1;
             break;
         case 1:
             ResetBgAffine();

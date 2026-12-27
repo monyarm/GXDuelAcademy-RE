@@ -153,7 +153,7 @@ F_080C29F4:
     strh	r2, [r3, #2]
     movs	r0, #6
 .L_skip_5:
-    bl	F_080C28F0
+    bl	GetPdaIconSlot
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     movs	r1, #2
@@ -163,7 +163,7 @@ F_080C29F4:
 .L_skip_6:
     movs	r0, #36
 .L_skip_2:
-    bl	F_080C28F0
+    bl	GetPdaIconSlot
     lsl	r0, r0, #16
     lsr	r7, r0, #16
 .L_skip_7:

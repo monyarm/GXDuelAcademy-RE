@@ -5,7 +5,7 @@
 #include "structs/SaveData.h"
 #include "structs/SysState.h"
 void ClearDialogueFunction(s32 index);
-void F_0809C030(void);
+void HideRoomLayers(void);
 void CloseMessageWindow(void);
 void RestockPacks(void);
 u16 AdvanceTime(void);
@@ -19,7 +19,7 @@ s32 EndDay(void) {
 
     REG_DISPCNT = 0;
     for (i = 0; i < 3; i++) ClearDialogueFunction(i);
-    F_0809C030();
+    HideRoomLayers();
     CloseMessageWindow();
     CloseSprites();
     SysState.vblank_callback = NULL;

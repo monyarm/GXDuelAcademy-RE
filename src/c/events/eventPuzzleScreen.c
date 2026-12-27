@@ -11,7 +11,7 @@ void LeaveRoomForScreen(u32);
 u16 InitPuzzleScreen(void);
 u16 RunPuzzleScreen(void);
 void ClearRoomNpcs(void);
-void F_0809BF84(void);
+void InitRoomLayers(void);
 s32 ReturnToRoom(u32, u32);
 void FadeScreenToBlack(void);
 
@@ -39,7 +39,7 @@ s32 EventPuzzleScreen(void) {
         case 2:
             if (RunPuzzleScreen() != 1) break;
             ClearRoomNpcs();
-            F_0809BF84();
+            InitRoomLayers();
             RoomState.step++;
             break;
         case 3:
