@@ -9,7 +9,7 @@ u32 AddToCounter(u32 id, s32 count);
 void UpdateHeadChecksum(void);
 
 /* 0: draws a number 0..6 (the first seven times in order) and saves it; 1: gives the saved one */
-s32 EventRoll7(const u16 *args) {
+s32 EventExamTopic(const u16 *args) {
     u32 number;
 
     switch (*args) {
@@ -20,11 +20,11 @@ s32 EventRoll7(const u16 *args) {
                 AddToCounter(1, 1);
             } else number = RANDOM(7);
             EventWork.result = number;
-            SaveData.roll7_result = number;
+            SaveData.exam_topic = number;
             UpdateHeadChecksum();
             break;
         case 1:
-            EventWork.result = SaveData.roll7_result;
+            EventWork.result = SaveData.exam_topic;
             break;
     }
     return 1;

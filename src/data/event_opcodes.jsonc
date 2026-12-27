@@ -34,7 +34,7 @@
                "1140": "back_in_my_room", "1145": "nobody_is_hungry"},
     // day counters and tallies at 0x20060E4 (4 bytes each)
     "counter": {
-      "1": "exam_topics_seen",          // the first 7 exams take the topics in order (EventRoll7)
+      "1": "exam_topics_seen",          // the first 7 exams take the topics in order (EventExamTopic)
       "2": "syrus_sighting",            // set in the unfinished event 542, read nowhere
       "3": "chazz_anger_cooldown",      // no second ambush (546) while it runs
       "4": "test_timer",                // the test event 0
@@ -138,7 +138,7 @@
       "EventClearFlag", "EventIfFlag", "EventIfNotFlag", "EventMet", "EventSetLocationFlag",
       "EventUnlockMail", "EventAppointment", "EventWrittenExam", "EventStartNameEntry", "EventUnmet",
       "EventClearLocationFlag", "EventSetCounter", "EventTimedDuelMatch", "EventRankDormCheck", "EventShowTestResults",
-      "EventDeckPoolScreen", "EventSwitchDorm", "EventRoll7", "EventCardListScreen", "EventMusic",
+      "EventDeckPoolScreen", "EventSwitchDorm", "EventExamTopic", "EventCardListScreen", "EventMusic",
       "EventStopMusic", "EventPuzzleScreen", "EventRankNotify", "EventNpcFadeOut", "EventNpcFadeIn",
       "EventRandom", "EventIfNotMet", "EventDormNotify", "EventGivePack", "EventIfRankAbove",
       "EventSound", "EventIntro", "EventGraduation", "EventNameEntry", "EventIfCards",

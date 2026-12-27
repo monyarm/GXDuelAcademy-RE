@@ -224,7 +224,7 @@ struct SaveData
     struct SaveRoom rooms[ROOM_COUNT]; /* by enum Room; the first is not used */
     struct SaveDay days[DAYS_COUNT]; /* the latest first, from 1 on */
     u16 day_count;             /* how many of days are used; see DAY_COUNT_MASK */
-    u16 roll7_result;
+    u16 exam_topic;
     u16 flags[FLAG_WORD_COUNT];                  /* the event flags, one bit each (flags.jsonc) */
     struct SaveExamQuestion exam_questions[EXAM_QUESTION_COUNT]; /* the first is not used */
     struct SaveTimedDuel timed_duels[TIMED_DUEL_COUNT]; /* by deck pool entry (RunTimedDuelSelect) */
