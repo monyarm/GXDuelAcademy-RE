@@ -1,13 +1,13 @@
 #include "global.h"
 #include "game/text.h"
 
-void F_08002AB8(u16 a0) {
+void DrawCardNameOnBg(u16 card) {
     u16 *map = BG_MAP_CELL(3, 0, 1);
     u16 tile = 0x202;
     s32 row, column;
 
     InitTextCanvas(14, 2);
-    F_080026DC(a0);
+    F_080026DC(card);
     CopyTextToBg(BG_TILE_ADDRESS(2, 2), 0);
     for (row = 0; row <= 1; row++) {
         for (column = 0; column <= 13; column++) map[column] = tile++;

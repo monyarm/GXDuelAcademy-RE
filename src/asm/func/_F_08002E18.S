@@ -60,7 +60,7 @@ F_08002E18:
     movs	r2, #32
     bl	LoadDataInWordChuncks
     add	r0, r5, #0
-    bl	F_08002AB8
+    bl	DrawCardNameOnBg
     ldr	r0, =OBJ_PLTT + 0xE0
     mov	r4, r8
     sub	r4, #1
@@ -116,7 +116,7 @@ F_08002E18:
     movs	r2, #32
     bl	LoadDataInWordChuncks
     add	r0, r5, #0
-    bl	F_08002AB8
+    bl	DrawCardNameOnBg
     ldr	r0, =OBJ_PLTT + 0xE0
     ldr	r1, =icon_attribute_small_trap_pal
     movs	r2, #32
@@ -140,7 +140,7 @@ F_08002E18:
     movs	r2, #32
     bl	LoadDataInWordChuncks
     add	r0, r5, #0
-    bl	F_08002AB8
+    bl	DrawCardNameOnBg
     ldr	r0, =OBJ_PLTT + 0xE0
     ldr	r1, =icon_attribute_small_spell_pal
     movs	r2, #32
