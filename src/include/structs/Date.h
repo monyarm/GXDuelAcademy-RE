@@ -7,7 +7,7 @@ struct Date
     u16 year:6;
     u16 month:4;
     u16 day:6;
-    u16 unk_2; /* old_agbcc pads the struct to 4 bytes */
+    u16 unused_2; /* old_agbcc pads the struct to 4 bytes */
 };
 
 #endif

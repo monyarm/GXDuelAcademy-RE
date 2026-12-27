@@ -14,7 +14,7 @@ struct BaseDeck
 {
     const struct BaseDeckCard *cards; /* NULL without a deck of their own */
     u16 count;
-    u32 unk_8; /* 0 in all */
+    u32 unused_8; /* 0 in all */
 };
 ASSERT_SIZE(BaseDeck, 0xC);
 

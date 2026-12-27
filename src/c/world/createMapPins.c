@@ -16,7 +16,7 @@ void CreateMapPins(void) {
     for (i = 0; i < 8; pin++, i++) {
         s32 tile = Mod(i, 4) * 2 + Div(i, 4) * 64;
 
-        pin->unk_8_0 = 1;
+        pin->unused_8_0 = 1;
         pin->frame = 0;
         pin->picture = 0;
         tile += 408;

@@ -116,7 +116,7 @@ struct MapPin
     struct Sprite *sprite;
     u16 frame;
     u16 picture;
-    u8 unk_8_0:1; /* set and not read */
+    u8 unused_8_0:1; /* set and not read */
 };
 extern struct MapPin MapPins[8];
 

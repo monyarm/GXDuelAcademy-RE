@@ -27,7 +27,7 @@ struct BattleSide
 struct BattleState
 {
     u8 direct_attack:1;
-    u8 unk_0_1:1;
+    u8 attack_negated:1;
     u8 unk_0_2:3;
     u16 unk_0_5:5 __attribute__((packed));
     u8 unk_1_2:1;

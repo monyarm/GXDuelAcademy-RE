@@ -35,12 +35,12 @@ struct Dialogue
     u16 function_arg;
     void *canvas; /* the letters are drawn on */
     u8 step_started:1;
-    u8 unk_198_1:1;
+    u8 unused_198_1:1;
     u8 run_function_after_close:1;
     u8 talking:1;
-    u8 unk_198_4:1;
-    u8 unk_198_5:1;
-    u8 unk_198_6:2;
+    u8 unused_198_4:1;
+    u8 unused_198_5:1;
+    u8 unused_198_6:2;
     u8 unk_199[3];
 };
 ASSERT_SIZE(Dialogue, 0x19C);
