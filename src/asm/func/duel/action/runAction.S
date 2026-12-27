@@ -292,13 +292,13 @@ RunAction:
     bl	ActionShowMessage
     b	.L_skip_2
 .L_case_5:
-    bl	F_0801E9BC
+    bl	ActionShowFullText
     b	.L_skip_2
 .L_case_8:
     bl	ActionFixCursorInfo
     b	.L_skip_2
 .L_case_6:
-    bl	F_0801EA14
+    bl	ActionShowSelectScreen
     b	.L_skip_2
 .L_case_7:
     bl	F_0801EA68
