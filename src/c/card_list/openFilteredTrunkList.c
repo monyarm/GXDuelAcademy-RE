@@ -13,7 +13,7 @@ s32 OpenFilteredTrunkList(u16 must_choose, u16 categories, u16 stat, u16 op, u16
     CardListData.must_choose = must_choose;
     FillListWithUnusedCards(0, categories, stat, op, value);
     CardListData.lists[1].source = CARD_LIST_OTHER;
-    CardListScreen.unk_1903_0 = SaveData.player.dorm;
+    CardListScreen.dorm = SaveData.player.dorm;
     LoadCardListScreen();
     return 1;
 }

@@ -52,7 +52,7 @@ void LoadCardListScreen(void) {
     REG_BG0CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(2);
     LoadListCornerTiles(11);
     LOAD_TILES(BG_TILE_ADDRESS(1, 0), bg_deck_edit);
-    LoadDataInWordChuncks(BG_PALETTE(1), bg_deck_edit_palettes[CardListScreen.unk_1903_0], 96);
+    LoadDataInWordChuncks(BG_PALETTE(1), bg_deck_edit_palettes[CardListScreen.dorm], 96);
     LoadDeckEditBackground();
     DrawListTitles();
     if (CardListScreen.scroll[0].as_pictures) DrawFirstListPictures();

@@ -141,7 +141,7 @@ struct CardListScreen
     u8 unk_18FE[3];
     u8 box_step;
     u8 box_frame;
-    u8 unk_1903_0:2;
+    u8 dorm:2;
     u8 unk_1903_2:6;
     u8 unk_1904[4];
 };

@@ -9,7 +9,7 @@ void NegateChainLink(void) {
     if ((!SysState.duel_linked || !DUEL_FIELD->select.turn_player) && EffectContext.chain.length > 1u) {
         struct CardEffectArgs *link = &EffectContext.chain.links[EffectContext.chain.length - 2];
         link->negated = 1;
-        if (ActionQueue.current.params[0]) link->unk_2_4 = 1;
+        if (ActionQueue.current.params[0]) link->goes_to_graveyard = 1;
     }
     ActionQueue.running = 0;
 }

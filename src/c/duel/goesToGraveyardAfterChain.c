@@ -27,7 +27,7 @@ s32 GoesToGraveyardAfterChain(struct CardEffectArgs *args) {
     if (!TestCardFlagAt(args->location, CARD_FLAG_ACTIVATED)) return 0;
     switch ((s32)CARD_STATS_SUBTYPE(card_stats[LOCATION_CARD(args->location).card])) {
         case 2 ... 4: /* the subtypes that stay */
-            goes = args->unk_2_4;
+            goes = args->goes_to_graveyard;
             break;
         default:
             switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
@@ -40,7 +40,7 @@ s32 GoesToGraveyardAfterChain(struct CardEffectArgs *args) {
                 case CARD_ORD_4078:
                 case CARD_ORD_5098:
                 case CARD_ORD_5275:
-                    goes = args->unk_2_4;
+                    goes = args->goes_to_graveyard;
                     break;
             }
             break;

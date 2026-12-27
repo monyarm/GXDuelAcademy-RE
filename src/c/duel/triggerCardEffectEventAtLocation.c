@@ -22,7 +22,7 @@ void TriggerCardEffectEventAtLocation(u32 trigger, u32 cards) {
     args.event = TRIGGER_EVENT(trigger);
     args.origin = TRIGGER_ORIGIN(trigger);
     args.negated = 0;
-    args.unk_2_4 = 0;
+    args.goes_to_graveyard = 0;
     args.event_value = cards;
     args.event_value_2 = HIGH_HALF(cards);
     if (SysState.duel_linked && DUEL_FIELD->select.turn_player) {

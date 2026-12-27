@@ -15,7 +15,7 @@ s32 OpenSideDeckEditor(void) {
     CardListData.deck = SAVE_DECK;
     FillListWithSavedDeck(0, CardListData.deck);
     FillListWithSavedSideDeck(1, CardListData.deck);
-    CardListScreen.unk_1903_0 = SaveData.player.dorm;
+    CardListScreen.dorm = SaveData.player.dorm;
     CardListData.active_list = 0;
     CardListScreen.view = LIST_VIEW_BOTH;
     CountListedCards();

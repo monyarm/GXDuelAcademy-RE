@@ -16,7 +16,7 @@ s32 OpenDeckEditor(u16 limits_checked) {
     LoadTrunkIntoList(0);
     FillListWithEditedDeck(1, CardListData.deck);
     CardListData.limits_checked = limits_checked;
-    CardListScreen.unk_1903_0 = SaveData.player.dorm;
+    CardListScreen.dorm = SaveData.player.dorm;
     CardListData.active_list = 0;
     CardListScreen.view = LIST_VIEW_BOTH;
     CountListedCards();

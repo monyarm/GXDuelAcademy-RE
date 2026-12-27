@@ -58,7 +58,7 @@ struct CardEffectArgs
     CardEffectEvent16 event:6 __attribute__((packed));
     u8 negated:1; /* queued action 80 (NegateChainLink) sets it on the chain link that EffectNegateActivation
                      negates; its handler then does nothing */
-    u8 unk_2_4:1; /* set beside `negated` when action 80 has a parameter */
+    u8 goes_to_graveyard:1; /* negated link still goes to the graveyard after the chain */
     u8 unk_2_5:3;
     u8 unk_3;
     u16 event_value; /* event-dependent payload: location for DestroySummoned, LP amount for GainLpOnBattleDamage,

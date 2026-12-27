@@ -20,11 +20,11 @@ s32 EventRoll7(const u16 *args) {
                 AddToCounter(1, 1);
             } else number = RANDOM(7);
             EventWork.result = number;
-            SaveData.unk_5B06 = number;
+            SaveData.roll7_result = number;
             UpdateHeadChecksum();
             break;
         case 1:
-            EventWork.result = SaveData.unk_5B06;
+            EventWork.result = SaveData.roll7_result;
             break;
     }
     return 1;

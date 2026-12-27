@@ -15,7 +15,7 @@ s32 OpenUnusedTrunkList(u16 must_choose) {
     CardListData.must_choose = must_choose;
     LoadUnusedTrunkIntoList(0);
     CardListData.lists[1].source = CARD_LIST_OTHER;
-    CardListScreen.unk_1903_0 = SaveData.player.dorm;
+    CardListScreen.dorm = SaveData.player.dorm;
     LoadCardListScreen();
     if (must_choose != 0) ShowCardListMessage(LIST_MESSAGE_SELECT_ANTE);
     return 1;

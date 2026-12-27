@@ -60,7 +60,7 @@ void InitSchoolYear(void) {
         day++;
     }
     SaveData.day_count = 0;
-    SaveData.unk_5B06 = 0;
+    SaveData.roll7_result = 0;
     SaveData.days[0].day = 0xFFFF; /* not used; sorts before all */
     for (i = 0; i < ARRAY_SIZE(SaveData.flags); i++) SaveData.flags[i] = 0;
     for (i = 0; i < EXAM_QUESTION_COUNT; i++) {
