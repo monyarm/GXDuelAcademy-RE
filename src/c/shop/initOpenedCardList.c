@@ -13,7 +13,7 @@ u32 GetNextPackInBasket(u16 pack);
 void ListOpenedCards(void);
 void F_080D55B8(void);
 void DrawPackCardName(s32 x, s32 y, struct CardListEntry *entry);
-void DrawOpenedCardListEmptyMessage(u32);
+void DrawOpenedCardsEmptyMessage(u32);
 
 s32 InitOpenedCardList(void) {
     FastClearMemory(&CardListData, sizeof CardListData);
@@ -26,7 +26,7 @@ s32 InitOpenedCardList(void) {
     PackOpening.pack = GetNextPackInBasket(PACK_COUNT - 1);
     ListOpenedCards();
     CardListScreen.draw_entry = DrawPackCardName;
-    CardListScreen.draw_empty_text = DrawOpenedCardListEmptyMessage;
+    CardListScreen.draw_empty_text = DrawOpenedCardsEmptyMessage;
     CardListData.screen = LIST_SCREEN_OPENED_CARDS;
     PackOpening.list_step = 1;
     F_080D55B8();

@@ -1,9 +1,9 @@
 #include "global.h"
 
-void StripTextControlCodes(u8 *a0, u8 *a1) {
-    while (*a1 != 0) {
-        if (*a1 == 64) a1 += 2;
-        *a0++ = *a1++;
+void StripTextControlCodes(u8 *dst, u8 *src) {
+    while (*src != 0) {
+        if (*src == 64) src += 2;
+        *dst++ = *src++;
     }
-    *a0 = 0;
+    *dst = 0;
 }

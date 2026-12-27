@@ -2,7 +2,7 @@
 #include "game/text.h"
 #include "strings/system_string.h"
 
-void DrawOpenedCardListEmptyMessage(u16 a0) {
+void DrawOpenedCardsEmptyMessage(u16 list) {
     s32 width;
 
     TextState.large = 1;
@@ -10,7 +10,7 @@ void DrawOpenedCardListEmptyMessage(u16 a0) {
     width = GetTextWidth(str_there_are_no_cards);
     DrawText((168 - width) / 2 + 65, 3, TEXT_OUTLINE | 1, str_there_are_no_cards);
     DrawText((168 - width) / 2 + 65, 3, 15, str_there_are_no_cards);
-    if (a0 == 1) {
+    if (list == 1) {
         CopyTextToBg(BG_TILE_ADDRESS(3, 0x112), 0);
         PlaceSecondListNames();
     } else {

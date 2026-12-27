@@ -2,8 +2,8 @@
 #include "audio_ids.h"
 #include "game/gfx.h"
 
-void PlayCardEffectSfx(u16 a) {
-    switch (a) {
+void PlayCardEffectSfx(u16 effect_type) {
+    switch (effect_type) {
         case 1:
         case 2:
         case 3:

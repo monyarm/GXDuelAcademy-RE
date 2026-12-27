@@ -1,11 +1,11 @@
 #include "global.h"
 #include "game/gfx.h"
 
-void DrawOamString(s32 arg0, s32 arg1, u8 *arg2) {
-    while (*arg2 != 0) {
-        s32 v = (arg1 << 16) | arg0;
-        u8 c = *arg2++;
+void DrawOamString(s32 x, s32 y, u8 *text) {
+    while (*text != 0) {
+        s32 v = (y << 16) | x;
+        u8 c = *text++;
         AddOamEntry(v, OBJ_8x8, c);
-        arg0 += 8;
+        x += 8;
     }
 }
