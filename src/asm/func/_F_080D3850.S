@@ -35,7 +35,7 @@ F_080D3850:
     ldrb	r2, [r0, #0]
     and	r1, r2
     strb	r1, [r0, #0]
-    bl	F_080D1958
+    bl	FadeOutOpenedPack
     cmp	r0, #0
     bne	.L_skip_7
     b	.L_to_1

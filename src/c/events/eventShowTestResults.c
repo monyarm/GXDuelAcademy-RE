@@ -11,8 +11,8 @@ void LeaveRoomForScreen(u32);
 u16 LoadStudentRanking(void);
 s32 FadeInStudentRanking(void);
 s32 RunStudentRanking(void);
-s32 F_080CADFC(void);
-s32 F_080CAE18(void);
+s32 FadeOutTestResults(void);
+s32 ClearTestResultsDisplay(void);
 s32 ReturnToRoom(u32, u32);
 void FadeScreenToBlack(void);
 
@@ -46,11 +46,11 @@ s32 EventShowTestResults(void) {
             RoomState.step++;
             break;
         case 4:
-            if (F_080CADFC() != 1) break;
+            if (FadeOutTestResults() != 1) break;
             RoomState.step++;
             break;
         case 5:
-            if (F_080CAE18() != 1) break;
+            if (ClearTestResultsDisplay() != 1) break;
             RoomState.step++;
             break;
         case 6:

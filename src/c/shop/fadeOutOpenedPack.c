@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/SaveData.h"
 
-s32 F_080D1958(void) {
+s32 FadeOutOpenedPack(void) {
     if (FadeOut(SAVE_ANIMATION_SPEED + 1) != 0) {
         return 1;
     } else {

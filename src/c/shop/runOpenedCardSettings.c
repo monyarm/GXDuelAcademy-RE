@@ -4,7 +4,7 @@
 #include "structs/PackOpening.h"
 #include "structs/SaveData.h"
 
-s32 F_080D1958(void);
+s32 FadeOutOpenedPack(void);
 u16 GetCardListCard(u16 list, u32 entry);
 void OpenActivationSettings(u16 card, u32 settings);
 void SetCardMotion(u32);
@@ -25,7 +25,7 @@ void RunOpenedCardSettings(void) {
         case 0:
             if (CardListScreen.card_motion > CARD_MOTION_SHOWN) return;
             CardListScreen.rows_blended = 0;
-            if (!F_080D1958()) return;
+            if (!FadeOutOpenedPack()) return;
             REG_IME = 0;
             REG_IE &= ~2;
             REG_IME = 1;

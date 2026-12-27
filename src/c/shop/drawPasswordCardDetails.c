@@ -3,7 +3,7 @@
 void DrawPasswordCardFrame(u16);
 void F_080D6688(u16);
 void LoadAttributeIcon(u16);
-void F_080D677C(u16);
+void DrawPasswordCardName(u16);
 void DrawCardLevelOrSubtype(u16);
 void F_080D688C(u16);
 
@@ -16,7 +16,7 @@ void DrawPasswordCardDetails(u16 card) {
     DrawPasswordCardFrame(card);
     F_080D6688(card);
     LoadAttributeIcon(card);
-    F_080D677C(card);
+    DrawPasswordCardName(card);
     DrawCardLevelOrSubtype(card);
     F_080D688C(card);
     map = BG_MAP_CELL(2, 0, 1);
