@@ -6,7 +6,7 @@
 
 const void *GetPackName(u32 pack);
 
-void F_080D981C(void) {
+void CalculatePackNamesWidth(void) {
     u32 widest = 0;
     s32 i;
 

@@ -11,7 +11,7 @@ void DrawYesNoAnswers(u16 choice);
 void PlaySfx(u32 id);
 void ShopDialogueShow(const char *text, u32 expression, u32 a2);
 void CallsFastClearMemory(void *dst, u32 size);
-void F_080D981C(void);
+void CalculatePackNamesWidth(void);
 u16 NextOpenPack(u32 pack, u32 back);
 
 /* "Select a pack" starts with an empty basket; 1 for "Use password machine" */
@@ -44,7 +44,7 @@ s32 RunShopMenu(void) {
             return 1;
         }
         CallsFastClearMemory(&ShopState, 104);
-        F_080D981C();
+        CalculatePackNamesWidth();
         ShopState.pack = NextOpenPack(PACK_COUNT - 1, 0);
         ShopState.text_box_step = 0;
         ShopState.substep = SHOP_SHOW_PACKS;

@@ -9,7 +9,7 @@ s32 GetAsciiTextWidth(const u8 *text) {
     }
     return width;
 }
-s32 F_080DE700(const u8 *start) {
+s32 GetShiftJisTextWidth(const u8 *start) {
     s32 width = 0;
     const u8 *text = start;
     while (*text) {
