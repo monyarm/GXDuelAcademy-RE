@@ -14,7 +14,7 @@ struct PdaDuelistsScreen
     u8 unk_4_3:5;
     u8 unk_5;
     u16 text_height;
-    u16 unk_8;
+    u16 scroll_row; /* first visible text row */
     u8 unk_A[2];
 };
 

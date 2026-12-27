@@ -27,7 +27,7 @@ u32 ScrollDuelistBio(void) {
         UpdateLayers();
         return 1;
     }
-    if (row - PdaDuelistsScreen.unk_8 / 2 > 6) {
+    if (row - PdaDuelistsScreen.scroll_row / 2 > 6) {
         ScrollMailTextDown();
         ScrollMailTextDown();
     }

@@ -23,5 +23,5 @@ void DrawDuelistReply(u16 kind, u16 duelist, u16 a2) {
     CopyCanvasRows(OBJ_TILE_ADDRESS(0x200), 0, 15);
     TextState.pixels_4bpp = 0;
     PdaDuelistsScreen.text_height = (TextState.bottom + 7) / 8;
-    PdaDuelistsScreen.unk_8 = 0;
+    PdaDuelistsScreen.scroll_row = 0;
 }

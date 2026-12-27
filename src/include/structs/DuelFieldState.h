@@ -46,15 +46,15 @@ struct DuelFieldState
     u8 unk_19;
     u8 unk_1A_0:4;
     u8 unk_1A_4:4;
-    u8 unk_1B;
+    u8 prompt_line_x; /* x of the wrapped prompt line */
     u16 unk_1C_0:12;
     u16 unk_1C_12:1;
     u16 unk_1C_13:1;
     u16 unk_1C_14:1;
     u16 unk_1C_15:1;
     u16 text_width; /* shown so far of a text over the full screen */
-    u8 unk_20;
-    u8 unk_21;
+    u8 box_x;
+    u8 box_y; /* the duel text box position */
     u8 unk_22_0:4;
     u8 unk_22_4:4;
     u8 unk_23[1];
