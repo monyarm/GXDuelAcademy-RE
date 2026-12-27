@@ -242,7 +242,7 @@
     // tiles drawn with each palette (OBJ VRAM 2D, the sheet at tile 128):
     // glow: the 8x8 arrows (tiles 70-71, DrawPasswordArrows), the "-ERROR-" label
     // letters E R - 0 (DrawPasswordError, password_error_tiles) and the 32x32 orb
-    // (_F_080D6C5C, also with glow_0 in bank 3); entered: the digits 0-9;
+    // (AddPasswordScreenSprite, also with glow_0 in bank 3); entered: the digits 0-9;
     // empty_slot: the 0 glyph (_F_080D6ACC)
     "palette_tiles": {"glow_*": [[6, 2, 2, 1], [0, 0, 2, 2], [0, 2, 6, 2], [20, 0, 4, 4]],
                       "entered": [[0, 0, 20, 2]], "empty_slot": [[0, 0, 2, 2]]}},

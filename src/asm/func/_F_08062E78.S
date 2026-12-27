@@ -517,7 +517,7 @@ F_08062E78:
     mul	r0, r5
     add	r0, r0, r7
     ldr	r0, [r0, #0]
-    bl	F_080E2304
+    bl	HalveLifePoints
     add	r1, r0, #0
     add	r0, r5, #0
     bl	PayLifePoints

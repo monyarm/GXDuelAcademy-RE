@@ -287,7 +287,7 @@ EffectTimeWizard:
     lsl	r4, r6, #31
     lsr	r4, r4, #31
     add	r0, r7, #0
-    bl	F_080E2304
+    bl	HalveLifePoints
     add	r1, r0, #0
     add	r0, r4, #0
     bl	InflictDamage

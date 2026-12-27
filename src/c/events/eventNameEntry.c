@@ -9,7 +9,7 @@ s32 FadeOut(s32 speed);
 s32 FadeIn(s32 speed);
 void LeaveRoomForScreen(u32);
 u16 OpenNameEntry(void);
-s32 F_080A8810(void);
+s32 AllowNameEntryCancel(void);
 void SetEnteredName(u8 *name);
 u16 FadeInNameEntry(void);
 u16 UpdateNameEntry(void);
@@ -42,7 +42,7 @@ s32 EventNameEntry(const u16 *args) {
             break;
         case 1:
             if (OpenNameEntry() != 1) break;
-            F_080A8810();
+            AllowNameEntryCancel();
             SetEnteredName((u8 *)SaveData.player.name);
             RoomState.step++;
             break;

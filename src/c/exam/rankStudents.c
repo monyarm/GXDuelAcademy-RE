@@ -6,7 +6,7 @@ u32 GetRankedCharacter(u16 place);
 s32 CompareNumbers(const void *a, const void *b);
 s32 CompareRanks(const void *a, const void *b);
 s32 CompareNumbersBack(const void *a, const void *b);
-void F_080E2908(void *items, u16 count, u16 size, s32 (*compare)(const void *, const void *));
+void BubbleSort(void *items, u16 count, u16 size, s32 (*compare)(const void *, const void *));
 s32 BinarySearch(const void *key, const void *base, u16 count, u16 size,
                  s32 (*compare)(const void *, const void *));
 
@@ -33,7 +33,7 @@ void RankStudents(u16 *scores, s32 count) {
     *next = StudentRankingScreen.students[0].score;
     StudentRankingScreen.students[0].character = 0;
     StudentRankingScreen.students[0].rank = count;
-    F_080E2908(scores, count, 2, CompareNumbers);
+    BubbleSort(scores, count, 2, CompareNumbers);
     for (i = 0; i < NAMED_STUDENTS; i++) {
         if (HAS_BIT(StudentRankingScreen.known, i)) {
             switch (StudentRankingScreen.students[i].score) {
@@ -55,5 +55,5 @@ void RankStudents(u16 *scores, s32 count) {
             }
         }
     }
-    F_080E2908(StudentRankingScreen.students, NAMED_STUDENTS, 8, CompareRanks);
+    BubbleSort(StudentRankingScreen.students, NAMED_STUDENTS, 8, CompareRanks);
 }

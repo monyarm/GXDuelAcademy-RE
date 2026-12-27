@@ -4,7 +4,7 @@
 #include "structs/SaveData.h"
 
 s32 OpenNameEntry(void);
-s32 F_080A8810(void);
+s32 AllowNameEntryCancel(void);
 void SetEnteredName(u8 *name);
 s32 FadeInNameEntry(void);
 s32 UpdateNameEntry(void);
@@ -25,7 +25,7 @@ s32 RunDeckNaming(void) {
             REG_IE &= ~IE_HBLANK;
             REG_IME = 1;
             OpenNameEntry();
-            F_080A8810();
+            AllowNameEntryCancel();
             SetEnteredName((u8 *)SaveData.decks[CardListScreen.deck].name);
             CardListScreen.box_step = 1;
             break;

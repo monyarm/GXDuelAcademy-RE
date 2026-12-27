@@ -5,7 +5,7 @@
 void DrawPrice(u32 points);
 void DrawPasswordInput(void);
 void DrawPasswordArrows(void);
-void F_080D6C5C(u32);
+void AddPasswordScreenSprite(u32);
 void DrawEnteredPassword(u32);
 void DrawPasswordBox(u32, u32);
 void DrawPasswordArrow(void);
@@ -21,7 +21,7 @@ void DrawPasswordScreen(void) {
         case 1:
             DrawPasswordInput();
             DrawPasswordArrows();
-            F_080D6C5C(4);
+            AddPasswordScreenSprite(4);
             return;
         case 2:
             DrawEnteredPassword(7);
@@ -36,5 +36,5 @@ void DrawPasswordScreen(void) {
             DrawPasswordError();
             break;
     }
-    F_080D6C5C(3);
+    AddPasswordScreenSprite(3);
 }
