@@ -336,7 +336,7 @@ RunAction:
     bl	ActionTossCoin
     b	.L_skip_2
 .L_case_10:
-    bl	F_0801EEA8
+    bl	RunCoinFlipAction
     b	.L_skip_2
 .L_case_11:
     bl	ActionRollDie

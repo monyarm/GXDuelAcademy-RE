@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/DuelState.h"
 
-void F_08098A48(void);
+void ResetDuelTextBox(void);
 s32 F_08098FA4(u32 text, u16 character, u16 picture);
 
 void RunDuelistSpeakingScreen(void) {
@@ -12,7 +12,7 @@ void RunDuelistSpeakingScreen(void) {
     if (character != 0) {
         switch (DuelState.screen_step) {
             case 0:
-                F_08098A48();
+                ResetDuelTextBox();
                 DuelState.screen_step++;
                 return;
             case 1:

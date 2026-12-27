@@ -1,7 +1,7 @@
 #include "global.h"
 #include "game/action.h"
 
-void F_0801EEA8(void) {
+void RunCoinFlipAction(void) {
     u32 count, high;
     switch (ActionQueue.step) {
         case 0:

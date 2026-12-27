@@ -3,7 +3,7 @@
 
 void SetUpDuelTextBox(u32);
 
-void F_08098A48(void) {
+void ResetDuelTextBox(void) {
     SetUpDuelTextBox(2);
     DuelFieldState.unk_1A_0 = 1;
     DuelFieldState.unk_1C_0 &= 0xF7F;

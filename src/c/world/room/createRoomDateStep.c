@@ -4,7 +4,7 @@
 
 void CreateRoomDate(void);
 
-s32 F_0809E468(void) {
+s32 CreateRoomDateStep(void) {
     if (!SysState.date_shown) CreateRoomDate();
     else NEXT_NIGHT_ROOM_STEP(NIGHT_ROOM_LOAD_SCREEN);
     return 1;

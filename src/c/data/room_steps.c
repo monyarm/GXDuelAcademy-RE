@@ -23,7 +23,7 @@ u16 RunRoomTimedDuelSelect(void);
 u16 LeaveRoomForWeekend(void);
 u16 RunRoomStartAgain(void);
 u16 AdvanceTimeInRoom(void);
-u16 F_0809E468(void);
+u16 CreateRoomDateStep(void);
 u16 ShowRoomDateStep(void);
 u16 ShowMorningThought(void);
 u16 EndDay(void);
@@ -85,7 +85,7 @@ const StepFunc night_room_steps[] = {
     RunRoomStartAgain,
     AdvanceTimeInRoom,
     ShowBedtimeThought,
-    F_0809E468,
+    CreateRoomDateStep,
     ShowRoomDateStep,
     LoadRoomScreen,
     FadeInRoom,
