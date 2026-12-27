@@ -1,0 +1,12 @@
+{
+ "domain": "calendar_column_shifts",
+ "description": "Tile-number shifts for each column of the calendar picture.",
+ "rom_consumer": "src/c/gfx/drawCalendarPicture.c",
+ "entries": [
+  {
+   "comment": "tile-number shifts for the columns of the calendar picture",
+   "label": "calendar_column_shifts",
+   "u16": [1, 0, 0, 0, 0, 0, 2, 0]
+  }
+ ]
+}

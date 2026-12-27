@@ -41,7 +41,7 @@ void RestockPacks(void) {
             }
             if (IsPackForSale(pack) && stock == value) {
                 stock = (u16)(SaveData.packs[pack].stock + pack_headers[pack].restock_amount);
-                if (stock > 99) stock = 99;
+                if (stock > PACK_STOCK_MAX) stock = PACK_STOCK_MAX;
                 SaveData.packs[pack].stock = stock;
             }
         }

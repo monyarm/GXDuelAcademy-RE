@@ -1,5 +1,7 @@
 {
  "domain": "island_map_sprites_a",
+ "description": "Island map sprite tiles (sheet A).",
+ "rom_consumer": "island map screen",
  "entries": [
   {
    "label": "island_map_marker_tiles",

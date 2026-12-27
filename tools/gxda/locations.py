@@ -1,7 +1,7 @@
 """locations.jsonc access + ROM layout of the map location thumbnails.
 
 Layout (see docs/RE/research/location_thumbnails.md; file offsets):
-  0x1772E14  root table, 6 words -> 6 x 26-entry pointer tables
+  0x1772E14  root table, 6 words -> 6 x NUM_LOCATIONS-entry pointer tables
              (bitmaps morning/afternoon/night, then palettes)
   bitmap ptr -> 4-byte size header (0x1800) + 6144 bytes 96x64 8bpp
   palette ptr -> 128 bytes, 64-color BGR555
@@ -13,7 +13,8 @@ import struct
 
 from gxda import jsonc, paths, region_offsets, rom
 
-NUM_LOCATIONS = 26
+LOCATIONS_JSON = os.path.join(paths.DATA_DIR, 'locations.jsonc')
+NUM_LOCATIONS = len(jsonc.load_jsonc(LOCATIONS_JSON)['locations'])
 PERIODS = ('morning', 'afternoon', 'night')
 PERIOD_LABELS = {
     'morning': 'Morning',
@@ -25,23 +26,21 @@ BLOB_END = 0x17D54A0
 BMP_SIZE = 6144
 BMP_HEADER = 4
 PAL_SIZE = 128
-LOCATIONS_JSON = os.path.join(paths.DATA_DIR, 'locations.jsonc')
 
 
 def load_data() -> dict:
     """Load and validate the authored location hierarchy."""
     data = jsonc.load_jsonc(LOCATIONS_JSON)
     assert isinstance(data, dict), 'locations.jsonc must contain an object'
-    areas = data.get('areas')
-    assert isinstance(areas, dict) and areas, 'areas must be a non-empty object'
+    locs = data.get('locations')
+    assert isinstance(locs, list) and locs, 'locations must be a non-empty list'
     extras = data.get('extras', {})
     assert isinstance(extras, dict), 'extras must be an object'
-    total = sum(len(names) for names in areas.values())
-    assert total == NUM_LOCATIONS, total
-    for area, names in areas.items():
-        assert isinstance(area, str) and area
-        assert isinstance(names, list) and names, area
-        assert all(isinstance(name, str) and name for name in names), area
+    for i, loc in enumerate(locs):
+        assert isinstance(loc, dict), f'locations[{i}] must be an object'
+        assert loc.get('id') == i, f'locations[{i}].id must be {i}'
+        for key in ('area', 'name', 'display'):
+            assert isinstance(loc.get(key), str) and loc[key], f'locations[{i}].{key}'
     return data
 
 
@@ -49,26 +48,28 @@ def load() -> list:
     """Return flattened locations with all build-time values derived."""
     data = load_data()
     rows = []
-    code = 0
-    for area, names in data['areas'].items():
-        for name in names:
-            display = f'{area} ({name})'
-            rows.append({
-                'code': code,
-                'area': area,
-                'name': name,
-                'display_name': display,
-                'asset_name': {
-                    period: f'{display} [{PERIOD_LABELS[period]}]'
-                    for period in PERIODS
-                },
-            })
-            code += 1
+    for loc in data['locations']:
+        display = loc['display']
+        rows.append({
+            'code': loc['id'],
+            'area': loc['area'],
+            'name': loc['name'],
+            'display_name': display,
+            'asset_name': {
+                period: f'{display} [{PERIOD_LABELS[period]}]'
+                for period in PERIODS
+            },
+        })
     return rows
 
 
 def area_titles(data: dict | None = None) -> list:
-    return list((data or load_data())['areas'])
+    """Area names in first-appearance order."""
+    out = []
+    for loc in (data or load_data())['locations']:
+        if loc['area'] not in out:
+            out.append(loc['area'])
+    return out
 
 
 def short_titles(data: dict | None = None) -> list:
@@ -111,14 +112,14 @@ def blob_end_offset(region=None) -> int:
 
 
 def tables() -> tuple[list, list]:
-    """(bmp_ptrs, pal_ptrs): per period, 26 file-offset blob addresses."""
+    """(bmp_ptrs, pal_ptrs): per period, NUM_LOCATIONS file-offset blob addresses."""
     region = rom.current_region()
     root = struct.unpack('<6I', rom.read_region(region, root_offset(region), 24))
     out = []
     for half in (root[0:3], root[3:6]):
         per = []
         for table_addr in half:
-            ptrs = struct.unpack('<26I', rom.read_region(region, table_addr - paths.ROM_BASE,
+            ptrs = struct.unpack(f'<{NUM_LOCATIONS}I', rom.read_region(region, table_addr - paths.ROM_BASE,
                                                          4 * NUM_LOCATIONS))
             per.append([p - paths.ROM_BASE for p in ptrs])
         out.append(per)

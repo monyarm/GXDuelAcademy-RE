@@ -1,6 +1,7 @@
 #include "global.h"
 #include "game/card.h"
 #include "structs/CardListData.h"
+#include "structs/SaveData.h"
 
 u16 GetCardLocationInList(u32 list, u32 card);
 u16 CountSameNameCards(u32 card);
@@ -22,11 +23,11 @@ s32 CanMoveCardToOtherList(u16 to, u16 side, u16 card) {
             for (i = 0; i < names; i++) copies += GetCardLocationInList(1, GetNthSameNameCard(card, i));
             if (copies > 2) return 0;
             if (IsFusionMonster(card)) {
-                if (CardListData.main_count + CardListData.fusion_count > 98) return 0;
+                if (CardListData.main_count + CardListData.fusion_count >= DECK_MAX_CARDS) return 0;
                 return 1;
             }
-            if (CardListData.main_count + CardListData.fusion_count > 98) return 0;
-            if (side && CardListData.side_count > 14) return 0;
+            if (CardListData.main_count + CardListData.fusion_count >= DECK_MAX_CARDS) return 0;
+            if (side && CardListData.side_count >= SIDE_DECK_MAX_CARDS) return 0;
             break;
         case LIST_SCREEN_SIDE_DECK_EDITOR:
             if (IsFusionMonster(card)) return 0;

@@ -8,7 +8,7 @@ void UpdateHeadChecksum(void);
 s32 AddCardToSideDeck(s32 deck, u16 card) {
     if (card == 0) goto full;
     if (IsFusionMonster(card)) {
-        if (SaveData.decks[deck].main_count + SaveData.decks[deck].fusion_count >= 99) goto full;
+        if (SaveData.decks[deck].main_count + SaveData.decks[deck].fusion_count >= DECK_MAX_CARDS) goto full;
         SaveData.fusion_decks[deck][(u8)SaveData.decks[deck].fusion_count] = card;
         SaveData.decks[deck].fusion_count++;
     } else {

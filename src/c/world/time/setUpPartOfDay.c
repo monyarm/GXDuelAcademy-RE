@@ -159,8 +159,8 @@ s32 SetUpPartOfDay(void) {
                 u32 state = 0;
                 u32 on_weekday, schedule;
 
-                for (i = 0; i < 36; i++) DayState.character_events[i] = 0;
-                for (i = 1; i < 26; i++) SaveData.rooms[i].event = PlaceStoryEvent(i);
+                for (i = 0; i < CHARACTER_COUNT; i++) DayState.character_events[i] = 0;
+                for (i = 1; i < ROOM_COUNT; i++) SaveData.rooms[i].event = PlaceStoryEvent(i);
                 if (WEEKDAY(SaveData.today) == SATURDAY &&
                     (SaveData.period == PERIOD_MORNING || SaveData.period == PERIOD_AFTERNOON) &&
                     DayState.character_events[CHARACTER_SADIE] == 0 &&
@@ -184,9 +184,9 @@ s32 SetUpPartOfDay(void) {
                 on_weekday = WEEKDAY(SaveData.today) != SATURDAY;
                 i = RANDOM(4);
                 schedule = npc_schedule_selector[state][on_weekday][SaveData.period][i];
-                for (i = 1; i < 36; i++) {
+                for (i = 1; i < CHARACTER_COUNT; i++) {
                     if (DayState.character_events[i] == 0) {
-                        u32 room = npc_schedules[schedule * 36 + i];
+                        u32 room = npc_schedules[schedule * CHARACTER_COUNT + i];
 
                         if (SaveData.rooms[room].event == 0) {
                             if (SaveData.characters[i].present) {
@@ -197,7 +197,7 @@ s32 SetUpPartOfDay(void) {
                         }
                     }
                 }
-                for (i = 1; i < 26; i++)
+                for (i = 1; i < ROOM_COUNT; i++)
                     if (SaveData.rooms[i].event == 0) SaveData.rooms[i].event = GetEmptyRoomEvent(i);
             }
             SysState.rooms_set_up = 1;

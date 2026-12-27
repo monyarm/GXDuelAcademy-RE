@@ -1,5 +1,7 @@
 {
  "domain": "skip_arrows_ptrs",
+ "description": "Pointer table for skip arrow graphics.",
+ "rom_consumer": "skip arrow UI",
  "entries": [
   {
    "label": "skip_arrows_tiles_ptr",

@@ -930,7 +930,7 @@ $(STAMP_DIR)/format_character_pda_icons.stamp: tools/format_character_pda_icons.
 # Deck-screen records (tools/format_deck_screens.py)
 # from src/data/deck_screens.json.
 $(GENERATED_ASM_DIR)/c_src/data/rom/deck_screen_records.c: $(DATA_DIR)/deck_screens.json tools/format_deck_screens.py
-$(GENERATED_ASM_DIR)/c_src/data/rom/lesson_titles.c: $(DATA_DIR)/lesson_titles.json tools/format_lesson_titles.py
+$(GENERATED_ASM_DIR)/c_src/data/rom/lesson_title_pointers.c: $(DATA_DIR)/lesson_titles.json tools/format_lesson_titles.py
 
 # Event scripts: src/data/events/*.evt (tools/export_events.py), compiled by
 # tools/format_events.py; opcode names in src/data/event_opcodes.jsonc.

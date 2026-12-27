@@ -43,7 +43,7 @@ end
 - `unused:` holds commands after the end of a block, which the game never reaches.
 - `stage:` puts everything in it in place at once, where it stands: `npc` (without it, a step of its
   own), `window` (the empty text window), `background`. An event that opens another screen
-  (`give_pack`, `goto_room`, ...) needs one after it too, because that screen clears the window and
+  (`give pack`, `enter`, ...) needs one after it too, because that screen clears the window and
   the characters.
 - `cut:`, at the end of the file, holds the texts of the original that nothing shows: dropped lines and
   other versions of a scene. An empty one was dropped from the English game only; JP has its text.
@@ -126,12 +126,22 @@ there `{place}` is the meeting place.
 | `if has_spare_card:` `yes:` `no:` | any card outside the deck |
 | `ask_name:` `entered:` | name entry; goes on if it is left with B |
 | `give_dp <n>`, `lose_dp <n>` | |
+| `pause <frames>` | waits |
+| `window show`, `window hide` | opens or closes the text window |
+| `play music <song>`, `stop music`, `play sound <sfx>` | music and sound effects |
+| `enter <room>` | goes to a room |
+| `give card <card>`, `give pack <pack>` | |
+| `fade out <who>`, `fade in <who> <frames>` | fades a character out or in |
 | `start_timer <counter> <days> [stay]` | counts down by the day; `stay`: stays on at 0 |
-| `set_flag <flag>`, `clear_flag <flag>` | flags of `src/data/flags.jsonc`, a list: the place is the number |
+| `set flag <flag>`, `clear flag <flag>` | flags of `src/data/flags.jsonc`, a list: the place is the number |
+| `mark met <who>`, `mark unmet <who>` | marks a character as met / not met |
+| `unlock mail <who>` | unlocks the player's mail to a character |
+| `set rank <rank>`, `set dorm <dorm>` | changes the player's rank or dorm |
 | `set_counter`, `add_to_counter`, `subtract_from_counter <counter> <n>` | |
 | `schedule <kind> <who> <room> <period> +<days> <event>` | plans an event; kinds: `enum ScheduleKind` |
 
-All others are a name and its values (`src/data/event_opcodes.jsonc`).
+All others are a name and its values (`src/data/event_opcodes.jsonc`). The raw opcode names
+(`wait`, `window_open`, `music`, `goto_room`, ...) are accepted too.
 
 ## Warnings
 

@@ -1,5 +1,7 @@
 {
  "domain": "str_licensed_by_nintendo",
+ "description": "Licensed-by-Nintendo message strings.",
+ "rom_consumer": "boot/copyright screen",
  "entries": [
   {
    "label": "str_licensed_by_nintendo",

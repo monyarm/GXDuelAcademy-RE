@@ -1,5 +1,5 @@
 #include "global.h"
-#include "strings/rom_17D633C.h"
+#include "strings/duel_assertion_strings.h"
 #include "structs/DeckPool.h"
 #include "game/duel.h"
 #include "structs/DuelField.h"

@@ -4,5 +4,5 @@
 void ClearRoomCharacters(void) {
     u32 i;
 
-    for (i = 0; i < 26; i++) SaveData.rooms[i].character = 0;
+    for (i = 0; i < ROOM_COUNT; i++) SaveData.rooms[i].character = 0;
 }

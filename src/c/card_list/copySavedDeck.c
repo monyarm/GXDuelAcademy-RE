@@ -10,7 +10,7 @@ void CopySavedDeck(s32 to, s32 from) {
     SaveData.decks[to].main_count = SaveData.decks[from].main_count;
     SaveData.decks[to].side_count = SaveData.decks[from].side_count;
     SaveData.decks[to].fusion_count = SaveData.decks[from].fusion_count;
-    for (i = 0; i < 99; i++) {
+    for (i = 0; i < DECK_MAX_CARDS; i++) {
         SaveData.main_decks[to][i] = SaveData.main_decks[from][i];
         SaveData.side_decks[to][i] = SaveData.side_decks[from][i];
         SaveData.fusion_decks[to][i] = SaveData.fusion_decks[from][i];

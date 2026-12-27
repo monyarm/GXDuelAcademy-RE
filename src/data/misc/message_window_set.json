@@ -1,5 +1,7 @@
 {
  "domain": "message_window_set",
+ "description": "Message window tile set.",
+ "rom_consumer": "dialogue UI",
  "entries": [
   {
    "label": "message_window_tiles",

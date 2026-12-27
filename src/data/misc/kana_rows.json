@@ -1,0 +1,17 @@
+{
+ "domain": "kana_rows",
+ "description": "Handakuten/dakuten kana coding rows for name entry.",
+ "rom_consumer": "name entry: addHandakuten.c, addDakuten.c",
+ "entries": [
+  {
+   "label": "kana_ha_rows",
+   "sjis_codes": "ハは",
+   "comment": "handakuten base kana row"
+  },
+  {
+   "label": "kana_dakuten_rows",
+   "sjis_codes": "タサカたさか",
+   "comment": "dakuten base kana row"
+  }
+ ]
+}

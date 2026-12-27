@@ -11,6 +11,7 @@ import unittest.mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import validate_data
 from gxda import archetypes, card_tables, cards, cardtext, cdata, duels, eventcheck, eventfile, eventids, events, eventtext, jsonc, ldlayout, ldruns, levers, locations, paths, pngio, regions, rom, shop, slug, songs, sprites, textcodec, textpool  # noqa: E402
 from gxda.textcodec import EncodeError  # noqa: E402
 import preprocessor  # noqa: E402
@@ -264,6 +265,41 @@ end
                 params[:] = [f'@{p.number}' if isinstance(p, eventfile.Script) else p for p in params]
         with unittest.mock.patch.object(eventfile, 'label_names', lambda: {'@9002': 'out', '@9003': 'out'}):
             self.assertEqual(eventfile.dump(scripts), src)
+
+    def test_commands_sugar(self):
+        src = '''event 9001:
+    window show
+    pause 3
+    play music 0
+    stop music
+    play sound 0
+    enter 1
+    give card 4007
+    give pack 0
+    fade out 1
+    fade in 1 5
+    mark met 1
+    mark unmet 1
+    unlock mail 1
+    set flag 1
+    clear flag 1
+    set rank 1
+    set dorm 1
+    window hide
+end
+'''
+        commands = self.parse(src)[0].commands[:-1]
+        self.assertEqual([name for name, _ in commands],
+                         ['window_open', 'wait', 'music', 'stop_music', 'sound', 'goto_room', 'give_card',
+                          'give_pack', 'npc_fade_out', 'npc_fade_in', 'mark_met', 'unmet', 'unlock_mail',
+                          'set_flag', 'clear_flag', 'set_rank', 'set_dorm', 'window_close'])
+        for n, s in enumerate(self.parse(src), 9001):
+            s.number = n
+        scripts = self.parse(src)
+        for n, s in enumerate(scripts, 9001):
+            s.number = n
+        with unittest.mock.patch.object(eventfile, 'slug', lambda kind, v: str(v)):
+            self.assertEqual(eventfile.dump(scripts), src.replace('event 9001:', 'event 9001:'))
 
     def test_names(self):
         with unittest.mock.patch.dict(events.enums(), event=({5: 'first_night'}, {'first_night': 5})):
@@ -1213,6 +1249,12 @@ class RegionFlagTest(unittest.TestCase):
                     if bad.search(f.read()):
                         found.append(name)
         self.assertEqual(sorted(found), [])
+
+
+
+class TestDataValidation(unittest.TestCase):
+    def test_committed_data_is_valid(self):
+        self.assertEqual(validate_data.validate(), [])
 
 
 if __name__ == '__main__':

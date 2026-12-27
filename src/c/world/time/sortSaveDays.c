@@ -8,7 +8,7 @@ void SortSaveDays(void) {
     struct SaveDay *day = &SaveData.days[1];
     u32 i;
 
-    for (i = 1; i < 384; i++) {
+    for (i = 1; i < DAYS_COUNT; i++) {
         struct SaveDay *place = day - 1;
         struct SaveDay moved = *day;
         u32 moved_day = day->day;

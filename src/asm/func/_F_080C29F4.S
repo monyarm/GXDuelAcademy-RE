@@ -20,7 +20,7 @@ F_080C29F4:
     mov	r9, r4
     mov	r8, r0
 .L_loop:
-    ldr	r1, =table_17F322C
+    ldr	r1, =pda_duelist_characters
     mov	r2, r9
     lsl	r0, r2, #2
     add	r0, r0, r1

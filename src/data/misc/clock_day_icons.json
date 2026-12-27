@@ -1,5 +1,7 @@
 {
  "domain": "clock_day_icons",
+ "description": "Day-of-week clock icons.",
+ "rom_consumer": "clock UI",
  "entries": [
   {
    "label": "clock_day_icons",

@@ -1,5 +1,7 @@
 {
  "domain": "tile_grid_unused",
+ "description": "Unused tile grid data; no source reference traced.",
+ "rom_consumer": "none traced (kept for ROM layout)",
  "entries": [
   {
    "label": "tile_grid_unused",

@@ -67,7 +67,7 @@ s32 EventGraduation(void) {
             SaveData.room = 0;
             ClearFlag(FLAG_DAY_OVER);
             ClearFlag(FLAG_HOME_FOR_THE_NIGHT);
-            for (i = 0; i < 26; i++) SaveData.rooms[i].closed = 0;
+            for (i = 0; i < ROOM_COUNT; i++) SaveData.rooms[i].closed = 0;
             UpdateHeadChecksum();
             CommandWork.step++;
             break;

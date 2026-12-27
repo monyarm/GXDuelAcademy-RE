@@ -1,5 +1,7 @@
 {
  "domain": "duel_text_just_a_moment_tiles",
+ "description": "Tiles for the duel banner \"Just a moment\".",
+ "rom_consumer": "duel text banner",
  "entries": [
   {
    "label": "duel_text_just_a_moment_tiles",

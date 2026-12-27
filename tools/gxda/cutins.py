@@ -42,7 +42,7 @@ def load() -> list[dict]:
     """[dict(stem, tiles=[off, off], pal=off, layouts=[off, off])]"""
     n = count()
     chars = characters.load()
-    stems = slug.unique_slugs([chars[i + 1].get('en') or f'cutin_{i + 1}' for i in range(n)],
+    stems = slug.unique_slugs([chars[i + 1].get('names', {}).get('en') or f'cutin_{i + 1}' for i in range(n)],
                               strip_escapes=True, fallback='cutin')
     _, offs = _region_offs()
     out = []

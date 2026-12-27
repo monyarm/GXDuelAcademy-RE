@@ -36,9 +36,9 @@ Conventions (derived from the original ROM):
     first string of the system_strings blob (label `system_strings`),
     EXCEPT ID 5's short-name slot, which points at a blank string inside
     debug_strings.S (label `roster_short_empty`).
-  - Entries without "en_short" alias their full-name string for the
+  - Entries without names.short alias their full-name string for the
     short table (the original ROM does this for Dimitri, Torrey, Shadow
-    Duelist, Sadie and Proctor).  An "en_short" equal to "en" is still
+    Duelist, Sadie and Proctor).  A names.short equal to names.en is still
     stored as its own string, as the ROM does for e.g. Sartyr.
 """
 
@@ -69,8 +69,8 @@ def _unique_slugs(values, prefix):
 
 def generate(characters: list):
     ids = list(range(FIRST_CHARACTER_ID, FIRST_CHARACTER_ID + len(characters)))
-    full_slugs = _unique_slugs([c.get('en', '') for c in characters], '')
-    short_slugs = _unique_slugs([c.get('en_short', '') for c in characters], '')
+    full_slugs = _unique_slugs([c.get('names', {}).get('en', '') for c in characters], '')
+    short_slugs = _unique_slugs([c.get('names', {}).get('short', '') for c in characters], '')
 
     names = cdata.CData()
     tables = cdata.CData().balign(4)
@@ -78,28 +78,30 @@ def generate(characters: list):
     # Full-name strings and full table.
     full_entries = []           # (id, label or reserved-marker)
     for cid, card, slug in zip(ids, characters, full_slugs):
-        if 'en' not in card:   # reserved slot (may still carry a portrait name)
+        card_names = card.get('names', {})
+        if 'en' not in card_names:   # reserved slot (may still carry a portrait name)
             full_entries.append((cid, RESERVED_LABEL))
             continue
         label = f'char_full_{slug}'
         names.label(label)
-        names.asciz_text(card['en'])
+        names.asciz_text(card_names['en'])
         names.balign(2)
         full_entries.append((cid, label))
 
     # Short-name strings: only entries whose short text is stored separately.
     short_entries = []
     for cid, card, fslug, sslug in zip(ids, characters, full_slugs, short_slugs):
-        if 'en' not in card:   # reserved slot (may still carry a portrait name)
+        card_names = card.get('names', {})
+        if 'en' not in card_names:   # reserved slot (may still carry a portrait name)
             short_entries.append((cid, SHORT_EMPTY_LABEL if cid == FIRST_CHARACTER_ID
                                   else RESERVED_LABEL))
             continue
-        if 'en_short' not in card:   # short-name table reuses the full name
+        if 'short' not in card_names:   # short-name table reuses the full name
             short_entries.append((cid, f'char_full_{fslug}'))
             continue
         label = f'char_short_{sslug}'
         names.label(label)
-        names.asciz_text(card['en_short'])
+        names.asciz_text(card_names['short'])
         names.balign(2)
         short_entries.append((cid, label))
 

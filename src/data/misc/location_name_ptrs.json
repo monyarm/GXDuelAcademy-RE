@@ -1,0 +1,13 @@
+{
+ "domain": "location_name_ptrs",
+ "description": "Location name pointer placeholder table.",
+ "rom_consumer": "location UI",
+ "entries": [
+  {
+   "label": "location_name_ptrs",
+   "u32": [
+    0
+   ]
+  }
+ ]
+}

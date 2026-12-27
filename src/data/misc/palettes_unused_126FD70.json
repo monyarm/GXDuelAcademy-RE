@@ -1,5 +1,7 @@
 {
  "domain": "palettes_unused_126FD70",
+ "description": "Unused palette data at 0x126FD70; no source reference traced.",
+ "rom_consumer": "none traced (kept for ROM layout)",
  "entries": [
   {
    "label": "palettes_unused_126FD70",

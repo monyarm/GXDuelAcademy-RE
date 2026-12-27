@@ -1,11 +1,15 @@
 [
  {
+  "id": 5,
   "portrait": "Jaden Yuki"
  },
  {
-  "en": "Jaden Yuki",
-  "en_short": "Jaden",
-  "jp": "遊城十代",
+  "id": 6,
+  "names": {
+   "en": "Jaden Yuki",
+   "short": "Jaden",
+   "jp": "遊城十代"
+  },
   "duel_accept": [
    "Sure!",
    "There's nothing I love better than dueling.  And I love a challenge!",
@@ -91,9 +95,12 @@
   "room_events": true
  },
  {
-  "en": "Syrus Truesdale",
-  "en_short": "Syrus",
-  "jp": "丸籐翔",
+  "id": 7,
+  "names": {
+   "en": "Syrus Truesdale",
+   "short": "Syrus",
+   "jp": "丸籐翔"
+  },
   "duel_accept": [
    "Sure, why not.",
    "If I don't duel, I'll never be as good as {jaden}.",
@@ -169,9 +176,12 @@
   "room_events": true
  },
  {
-  "en": "Chumley Huffington",
-  "en_short": "Chumley",
-  "jp": "前田隼人",
+  "id": 8,
+  "names": {
+   "en": "Chumley Huffington",
+   "short": "Chumley",
+   "jp": "前田隼人"
+  },
   "duel_accept": [
    "Sure.",
    "I oughta get out of bed sometime.  How about we duel at {place}?"
@@ -239,9 +249,12 @@
   "room_events": true
  },
  {
-  "en": "Bastion Misawa",
-  "en_short": "Bastion",
-  "jp": "三沢大地",
+  "id": 9,
+  "names": {
+   "en": "Bastion Misawa",
+   "short": "Bastion",
+   "jp": "三沢大地"
+  },
   "duel_accept": [
    "Interesting.  I accept your challenge.  We shall meet at {place}.",
    "Now that that's decided, I'll research your Deck to exploit all its weaknesses."
@@ -310,9 +323,12 @@
   "room_events": true
  },
  {
-  "en": "Alexis Rhodes",
-  "en_short": "Alexis",
-  "jp": "天上院明日香",
+  "id": 10,
+  "names": {
+   "en": "Alexis Rhodes",
+   "short": "Alexis",
+   "jp": "天上院明日香"
+  },
   "duel_accept": [
    "Sounds like fun.  I knew our paths would cross sometime.  Better now than never.",
    "I'll be waiting at {place}."
@@ -390,9 +406,12 @@
   "room_events": true
  },
  {
-  "en": "Chazz Princeton",
-  "en_short": "Chazz",
-  "jp": "万丈目準",
+  "id": 11,
+  "names": {
+   "en": "Chazz Princeton",
+   "short": "Chazz",
+   "jp": "万丈目準"
+  },
   "duel_accept": [
    "Humph, you dare challenge me!",
    "Fine!  Come to {place}, {player}!  I'll show you how pathetic you are!"
@@ -480,9 +499,12 @@
   "room_events": true
  },
  {
-  "en": "Zane Truesdale",
-  "en_short": "Zane",
-  "jp": "丸籐亮",
+  "id": 12,
+  "names": {
+   "en": "Zane Truesdale",
+   "short": "Zane",
+   "jp": "丸籐亮"
+  },
   "duel_accept": [
    "I accept.",
    "I will wait for you at {place}.  I hope you present a challenge, {player}."
@@ -556,9 +578,12 @@
   "room_events": true
  },
  {
-  "en": "Vellian Crowler",
-  "en_short": "Crowler",
-  "jp": "クロノス",
+  "id": 13,
+  "names": {
+   "en": "Vellian Crowler",
+   "short": "Crowler",
+   "jp": "クロノス"
+  },
   "duel_quotes": {
    "draw": "It's time to start your lesson in humiliation!",
    "summon": "Ooh, perfect!  I summon #M1 in Attack Position!",
@@ -614,9 +639,12 @@
   "room_events": true
  },
  {
-  "en": "Lyman Banner",
-  "en_short": "Banner",
-  "jp": "大徳寺先生",
+  "id": 14,
+  "names": {
+   "en": "Lyman Banner",
+   "short": "Banner",
+   "jp": "大徳寺先生"
+  },
   "duel_quotes": {
    "draw": [
     "It is now my move.",
@@ -677,9 +705,12 @@
   "room_events": true
  },
  {
-  "en": "Fonda Fontaine",
-  "en_short": "Fontaine",
-  "jp": "鮎川恵美",
+  "id": 15,
+  "names": {
+   "en": "Fonda Fontaine",
+   "short": "Fontaine",
+   "jp": "鮎川恵美"
+  },
   "duel_quotes": {
    "draw": "Remember the first rule of dueling: Have fun!",
    "summon": "Yay! I summon #M1 in Attack Position!",
@@ -737,9 +768,12 @@
   "room_events": true
  },
  {
-  "en": "Sartyr",
-  "en_short": "Sartyr",
-  "jp": "樺山先生",
+  "id": 16,
+  "names": {
+   "en": "Sartyr",
+   "short": "Sartyr",
+   "jp": "樺山先生"
+  },
   "duel_quotes": {
    "draw": [
     "Dueling lesson one:",
@@ -803,9 +837,12 @@
   "room_events": true
  },
  {
-  "en": "Jasmine",
-  "en_short": "Jasmine",
-  "jp": "枕田ジュンコ",
+  "id": 17,
+  "names": {
+   "en": "Jasmine",
+   "short": "Jasmine",
+   "jp": "枕田ジュンコ"
+  },
   "duel_quotes": {
    "draw": [
     "You really think you can beat me?  How cute.",
@@ -869,9 +906,12 @@
   "room_events": true
  },
  {
-  "en": "Mindy",
-  "en_short": "Mindy",
-  "jp": "浜口ももえ",
+  "id": 18,
+  "names": {
+   "en": "Mindy",
+   "short": "Mindy",
+   "jp": "浜口ももえ"
+  },
   "duel_quotes": {
    "draw": "Yay!  Let's get it started!",
    "summon": "Like, I'm gonna summon #M1 in Attack Position!",
@@ -920,9 +960,12 @@
   "room_events": true
  },
  {
-  "en": "Brier",
-  "en_short": "Brier",
-  "jp": "小原洋司",
+  "id": 19,
+  "names": {
+   "en": "Brier",
+   "short": "Brier",
+   "jp": "小原洋司"
+  },
   "duel_quotes": {
    "draw": "I-It's my turn.  I d-d-draw!",
    "summon": "I th-th-think I'll summon #M1 in a-a-Attack Position…",
@@ -977,9 +1020,12 @@
   "room_events": true
  },
  {
-  "en": "Beauregard",
-  "en_short": "Beauregard",
-  "jp": "大原進",
+  "id": 20,
+  "names": {
+   "en": "Beauregard",
+   "short": "Beauregard",
+   "jp": "大原進"
+  },
   "duel_quotes": {
    "draw": [
     "It's my turn.",
@@ -1034,8 +1080,11 @@
   "room_events": true
  },
  {
-  "en": "Dimitri",
-  "jp": "神楽坂",
+  "id": 21,
+  "names": {
+   "en": "Dimitri",
+   "jp": "神楽坂"
+  },
   "duel_quotes": {
    "draw": "You will learn how powerful I am when I believe in the heart of the cards!",
    "summon": [
@@ -1096,9 +1145,12 @@
   "room_events": true
  },
  {
-  "en": "Damon",
-  "en_short": "Damon",
-  "jp": "大山平",
+  "id": 22,
+  "names": {
+   "en": "Damon",
+   "short": "Damon",
+   "jp": "大山平"
+  },
   "duel_quotes": {
    "draw": "Me always draw card best!",
    "summon": [
@@ -1162,8 +1214,11 @@
   "room_events": true
  },
  {
-  "en": "Torrey",
-  "jp": "高寺",
+  "id": 23,
+  "names": {
+   "en": "Torrey",
+   "jp": "高寺"
+  },
   "duel_quotes": {
    "draw": [
     "Spirits, guide me!",
@@ -1230,9 +1285,12 @@
   "room_events": true
  },
  {
-  "en": "Blair",
-  "en_short": "Blair",
-  "jp": "レイ",
+  "id": 24,
+  "names": {
+   "en": "Blair",
+   "short": "Blair",
+   "jp": "レイ"
+  },
   "note": "Rei",
   "duel_quotes": {
    "draw": [
@@ -1294,9 +1352,12 @@
   "room_events": true
  },
  {
-  "en": "Blair",
-  "en_short": "Blair",
-  "jp": "レイ（男装）",
+  "id": 25,
+  "names": {
+   "en": "Blair",
+   "short": "Blair",
+   "jp": "レイ（男装）"
+  },
   "note": "Rei in male disguise",
   "duel_quotes": {
    "draw": [
@@ -1346,9 +1407,12 @@
   "room_events": true
  },
  {
-  "en": "Gerard",
-  "en_short": "Gerard",
-  "jp": "国崎康介",
+  "id": 26,
+  "names": {
+   "en": "Gerard",
+   "short": "Gerard",
+   "jp": "国崎康介"
+  },
   "duel_quotes": {
    "draw": [
     "Dueling is nothing more than a game.",
@@ -1415,6 +1479,7 @@
   "room_events": true
  },
  {
+  "id": 27,
   "slug": "psycho_torrey",
   "portrait": "Entourage A",
   "duel_portrait": 18,
@@ -1453,6 +1518,7 @@
   "pda_icon": 28
  },
  {
+  "id": 28,
   "slug": "crony_a",
   "portrait": "Entourage B",
   "duel_portrait": 22,
@@ -1531,6 +1597,7 @@
   "room_events": true
  },
  {
+  "id": 29,
   "slug": "crony_b",
   "portrait": "Titan",
   "duel_portrait": 23,
@@ -1618,8 +1685,11 @@
   "room_events": true
  },
  {
-  "en": "Shadow Duelist",
-  "jp": "タイタン",
+  "id": 30,
+  "names": {
+   "en": "Shadow Duelist",
+   "jp": "タイタン"
+  },
   "duel_portrait": 24,
   "duel_quotes": {
    "draw": [
@@ -1690,6 +1760,7 @@
   "room_events": true
  },
  {
+  "id": 31,
   "slug": "mystery_duelist",
   "portrait": "Proctor",
   "duel_portrait": 0,
@@ -1729,6 +1800,7 @@
   "room_events": true
  },
  {
+  "id": 32,
   "portrait": "Pharaoh",
   "duel_portrait": 0,
   "duel_quotes": {
@@ -1767,6 +1839,7 @@
   "room_events": true
  },
  {
+  "id": 33,
   "portrait": "Beauregard Silhouette",
   "duel_portrait": 0,
   "duel_quotes": {
@@ -1804,6 +1877,7 @@
   "pda_icon": 28
  },
  {
+  "id": 34,
   "duel_portrait": 0,
   "duel_quotes": {
    "draw": "",
@@ -1833,6 +1907,7 @@
   "pda_icon": 28
  },
  {
+  "id": 35,
   "duel_portrait": 0,
   "duel_quotes": {
    "draw": "",
@@ -1862,9 +1937,12 @@
   "pda_icon": 28
  },
  {
-  "en": "Sheppard",
-  "en_short": "Sheppard",
-  "jp": "鮫島校長",
+  "id": 36,
+  "names": {
+   "en": "Sheppard",
+   "short": "Sheppard",
+   "jp": "鮫島校長"
+  },
   "duel_portrait": 25,
   "duel_quotes": {
    "draw": "#P, show me that you're a true duelist!",
@@ -1930,9 +2008,12 @@
   "room_events": true
  },
  {
-  "en": "Dorothy",
-  "en_short": "Dorothy",
-  "jp": "トメ",
+  "id": 37,
+  "names": {
+   "en": "Dorothy",
+   "short": "Dorothy",
+   "jp": "トメ"
+  },
   "duel_portrait": 0,
   "duel_quotes": {
    "draw": "",
@@ -1963,8 +2044,11 @@
   "room_events": true
  },
  {
-  "en": "Sadie",
-  "jp": "セイコ",
+  "id": 38,
+  "names": {
+   "en": "Sadie",
+   "jp": "セイコ"
+  },
   "duel_portrait": 0,
   "duel_quotes": {
    "draw": "",
@@ -1995,6 +2079,7 @@
   "room_events": true
  },
  {
+  "id": 39,
   "slug": "pharaoh",
   "duel_portrait": 27,
   "duel_quotes": {
@@ -2037,8 +2122,11 @@
   "pda_icon": 28
  },
  {
-  "en": "Proctor",
-  "jp": "試験官",
+  "id": 40,
+  "names": {
+   "en": "Proctor",
+   "jp": "試験官"
+  },
   "duel_portrait": 26,
   "duel_quotes": {
    "draw": "",

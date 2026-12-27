@@ -1,5 +1,7 @@
 {
  "domain": "color_ramp_153DD54",
+ "description": "16-colour fade ramp from palette data at 0x153DD54; no direct source reference traced.",
+ "rom_consumer": "none traced (kept for ROM layout)",
  "entries": [
   {
    "label": "color_ramp_153DD54",

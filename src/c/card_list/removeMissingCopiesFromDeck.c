@@ -25,5 +25,5 @@ void RemoveMissingCopiesFromDeck(void) {
         }
     }
     DrawCopiesOfRow(CardListData.lists[0].chosen);
-    if (SaveData.decks[SAVE_DECK].main_count < 40u) TrunkScreen.small_deck_box = 1;
+    if (SaveData.decks[SAVE_DECK].main_count < DECK_MIN_CARDS) TrunkScreen.small_deck_box = 1;
 }

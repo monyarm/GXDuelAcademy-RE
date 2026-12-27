@@ -66,7 +66,7 @@ u32 AdvanceTime(void) {
             goto same_day;
         }
         SaveData.period++;
-        if (SaveData.period == 3) {
+        if (SaveData.period == PERIOD_COUNT) {
             days = 1;
             SaveData.period = PERIOD_MORNING;
         }
@@ -75,7 +75,7 @@ u32 AdvanceTime(void) {
         struct SaveDay *day = &SaveData.days[1];
 
         SaveData.day_count = 0;
-        for (i = 1; i < 384; i++, day++) {
+        for (i = 1; i < DAYS_COUNT; i++, day++) {
             if (day->day == 0) continue;
             if (day->day > days) {
                 day->day -= days;
@@ -89,7 +89,7 @@ u32 AdvanceTime(void) {
             }
         }
         SortSaveDays();
-        for (i = 0; i < 40; i++)
+        for (i = 0; i < COUNTER_COUNT; i++)
             if (SaveData.counters[i].daily) TakeFromCounter(i, days);
         if (SaveData.player.dorm == DORM_SLIFER) AddToCounter(COUNTER_DAYS_IN_SLIFER, days);
         ClearFlag(FLAG_TALKED_TO_SARTYR_TODAY);

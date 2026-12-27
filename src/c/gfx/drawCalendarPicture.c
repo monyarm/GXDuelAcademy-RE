@@ -1,7 +1,7 @@
 #include "global.h"
 #include "game/gfx.h"
 
-extern const u16 D_097F2D84[];
+extern const u16 calendar_column_shifts[];
 
 /* draws one of the pictures at a cell of the calendar, those from 20 on wide */
 void DrawCalendarPicture(s32 column, s32 row, s32 picture, u16 dimmed) {
@@ -15,5 +15,5 @@ void DrawCalendarPicture(s32 column, s32 row, s32 picture, u16 dimmed) {
     if (picture <= 19) tile = picture % 10 + picture / 10 * 32 + tile;
     else tile = (picture - 20) % 5 * 2 + ((picture - 20) / 5 + 2) * 32 + tile;
     AddOamEntry(SCREEN_POSITION(x, y), picture > 19 ? 0x4000 : 0,
-                tile + ((D_097F2D84[column] + shift) << 12) + 0x400);
+                tile + ((calendar_column_shifts[column] + shift) << 12) + 0x400);
 }

@@ -2,9 +2,9 @@
 """Extract where each character stays into src/data/npc_schedules.json
 (committed source data, ROM-derived).
 
-ROM: file 0x13F6020 (after the event scripts; _F_080CC45C), 98 rows of 36
-bytes: row r, byte c = the room code of character id c (0 = not placed;
-column 0 unused).  The row comes from the selector at 0x17D7504, 96 bytes
+ROM: file 0x13F6020 (after the event scripts; _F_080CC45C), rows of one
+byte per character in characters.json order: row r, byte c = the room code
+of character id c (0 = not placed; column 0 unused).  The row comes from the selector at 0x17D7504, 96 bytes
 equal to index + 2 (built from it on rebuild), indexed by
 state * 24 + sunday * 12 + period * 4 + variant (state: 0/3 by flag 65,
 1, 2; variant: random 0-3).  JSON: {"unused": [row 0, row 1], "schedules":
@@ -18,11 +18,11 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import paths, rom  # noqa: E402
+from gxda import characters, paths, rom  # noqa: E402
 from gxda.events import enums  # noqa: E402
 
 OUT = os.path.join(paths.DATA_DIR, 'npc_schedules.json')
-TABLE, ROW, ROWS, FIRST_SELECTED = 0x13F6020, 36, 98, 2
+TABLE, ROW, FIRST_SELECTED = 0x13F6020, len(characters.load()), 2
 SELECTOR, STATES, DAYS, VARIANTS = 0x17D7504, 4, ['weekday', 'sunday'], 4
 
 

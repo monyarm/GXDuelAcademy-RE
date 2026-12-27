@@ -2,6 +2,10 @@
 #define SAVE_DATA_H
 
 #include "card_ids.h"
+#include "characters.h"
+#include "counters.h"
+#include "flags.h"
+#include "packs.h"
 #include "rooms.h"
 
 enum Dorm
@@ -10,6 +14,19 @@ enum Dorm
     DORM_RA = 1,
     DORM_OBELISK = 2,
 } __attribute__((packed));
+
+/* saved-data layout counts */
+#define DAYS_COUNT 384
+#define EXAM_QUESTION_COUNT 201
+#define TIMED_DUEL_COUNT 100
+#define PUZZLE_COUNT 68
+#define FLAG_WORD_COUNT ((FLAG_COUNT + 15) / 16)
+
+/* deck size limits */
+#define DECK_MIN_CARDS 40
+#define DECK_MAX_CARDS 99
+#define SIDE_DECK_MAX_CARDS 15
+#define PACK_STOCK_MAX 99
 
 /* the player's, best first; the titles are in rank_titles */
 enum Rank
@@ -195,27 +212,35 @@ struct SaveData
     u8 signature[8]; /* "YUGIOHGX" (WriteSaveSignature) */
     u16 head_checksum;
     /* the cards of the saved decks (card numbers); main and fusion deck hold 99 together (AddCardToMainDeck) */
-    u16 main_decks[8][99];
-    u16 side_decks[8][99];
-    u16 fusion_decks[8][99];
+    u16 main_decks[8][DECK_MAX_CARDS];
+    u16 side_decks[8][DECK_MAX_CARDS];
+    u16 fusion_decks[8][DECK_MAX_CARDS];
     struct SaveDeck decks[8]; /* the rows of the deck list */
-    struct SavePack packs[48];
+    struct SavePack packs[PACK_COUNT];
     struct SavePlayer player;
-    struct SaveCharacter characters[36];
-    struct SaveRoom rooms[26]; /* by enum Room; the first is not used */
-    struct SaveDay days[384];  /* the latest first, from 1 on */
+    struct SaveCharacter characters[CHARACTER_COUNT];
+    struct SaveRoom rooms[ROOM_COUNT]; /* by enum Room; the first is not used */
+    struct SaveDay days[DAYS_COUNT]; /* the latest first, from 1 on */
     u16 day_count;             /* how many of days are used; see DAY_COUNT_MASK */
     u16 unk_5B06;
-    u16 flags[12];                               /* the event flags, one bit each (flags.jsonc) */
-    struct SaveExamQuestion exam_questions[201]; /* the first is not used */
-    struct SaveTimedDuel timed_duels[100];       /* by deck pool entry (RunTimedDuelSelect) */
-    struct SaveTimedDuel puzzles[68];
-    struct SaveCounter counters[40]; /* enum Counter */
+    u16 flags[(FLAG_COUNT + 15) / 16];           /* the event flags, one bit each (flags.jsonc) */
+    struct SaveExamQuestion exam_questions[EXAM_QUESTION_COUNT]; /* the first is not used */
+    struct SaveTimedDuel timed_duels[TIMED_DUEL_COUNT]; /* by deck pool entry (RunTimedDuelSelect) */
+    struct SaveTimedDuel puzzles[PUZZLE_COUNT];
+    struct SaveCounter counters[COUNTER_COUNT]; /* enum Counter */
     u16 checksum;
     u8 unk_6186[2];
 };
 
 extern struct SaveData SaveData;
+
+STATIC_ASSERT(sizeof(SaveData.days) / sizeof(SaveData.days[0]) == DAYS_COUNT, days_count_mismatch);
+STATIC_ASSERT(sizeof(SaveData.flags) / sizeof(SaveData.flags[0]) == FLAG_WORD_COUNT, flag_word_count_mismatch);
+STATIC_ASSERT(sizeof(SaveData.exam_questions) / sizeof(SaveData.exam_questions[0]) == EXAM_QUESTION_COUNT,
+              exam_question_count_mismatch);
+STATIC_ASSERT(sizeof(SaveData.timed_duels) / sizeof(SaveData.timed_duels[0]) == TIMED_DUEL_COUNT,
+              timed_duel_count_mismatch);
+STATIC_ASSERT(sizeof(SaveData.puzzles) / sizeof(SaveData.puzzles[0]) == PUZZLE_COUNT, puzzle_count_mismatch);
 
 /* The options live in card 1's record (bytes +0 and +1 of the save data); old_agbcc has no
    anonymous unions, so they are reached through these. */

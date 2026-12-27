@@ -6,7 +6,7 @@
 #include "structs/SaveData.h"
 #include "structs/TextState.h"
 
-extern const u32 table_17F322C[];
+extern const u32 pda_duelist_characters[];
 extern const char *period_icons[];
 const char *LoadDuelistShortName(u16 character);
 const char *LoadDuelistFullName(u16 character);
@@ -18,14 +18,14 @@ void FillDuelRecordTextMap(void);
 void DrawDuelAppointment(u16 days, u16 period) {
     char text[0x200];
 #if REGION_JP
-    u16 character = table_17F322C[PdaDuelistsScreen.duelist];
+    u16 character = pda_duelist_characters[PdaDuelistsScreen.duelist];
 #endif
     const char *name;
     const char **icons;
     u16 icon;
 
 #if !REGION_JP
-    name = LoadDuelistShortName(table_17F322C[PdaDuelistsScreen.duelist]);
+    name = LoadDuelistShortName(pda_duelist_characters[PdaDuelistsScreen.duelist]);
 #endif
     TextState.large = 1;
     TextState.pixels_4bpp = 1;

@@ -1,5 +1,7 @@
 {
  "domain": "duel_text_phases_tiles",
+ "description": "Tiles for the duel phase banner.",
+ "rom_consumer": "duel text banner",
  "entries": [
   {
    "label": "duel_text_phases_tiles",

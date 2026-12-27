@@ -1,107 +1,243 @@
+// Ordered locations: order and explicit ids define the ROM location IDs.
 {
-  // Area order and location order define the ROM location IDs when flattened.
-  "areas": {
-    "Duel Academy": [
-      // ID 0; the area dispatcher intentionally has no entry for this ID.
-      // Main academy building.
-      "Duel Academy",
-      "Front of School",
-      "Duel Arena",
-      "Test Room",
-      "Classroom",
-      "Gym",
-      "Shop",
-      "Principal's Office",
-      "Dr. Crowler's Room"
-    ],
-    "Obelisk Blue - Boys' Dorm": [
-      "Front of Dorm",
-      "Lobby",
-      "Your Room"
-    ],
-    "Obelisk Blue - Girls' Dorm": [
-      "Front of Dorm",
-      "Lobby",
-      // Thumbnail is a "Now Printing" placeholder.
-      "Your Room"
-    ],
-    "Ra Yellow Dorm": [
-      "Front of Dorm",
-      "Cafeteria",
-      "Your Room"
-    ],
-    "Slifer Red Dorm": [
-      "Front of Dorm",
-      "Cafeteria",
-      "Your Room",
-      "Headmaster's Room",
-      "Jaden's Room"
-    ],
-    "Ocean": [
-      "Next to Ocean"
-    ],
-    "Volcano": [
-      "Near Crater"
-    ],
-    "Harbor": [
-      "Harbor"
-    ]
+ "locations": [
+  {
+   "id": 0,
+   "area": "Duel Academy",
+   "name": "Duel Academy",
+   "display": "Duel Academy (Duel Academy)"
   },
-  "names_jp": {
-    "Duel Academy": "アカデミア本校舎",
-    "Obelisk Blue - Boys' Dorm": "オベリスク・ブルー男子寮",
-    "Obelisk Blue - Girls' Dorm": "オベリスク・ブルー女子寮",
-    "Ra Yellow Dorm": "ラー・イエロー寮",
-    "Slifer Red Dorm": "オシリス・レッド寮",
-    "Ocean": "海岸",
-    "Volcano": "火山",
-    "Harbor": "港",
-    "Front of School": "校舎前",
-    "Duel Arena": "デュエル施設",
-    "Test Room": "試験会場",
-    "Classroom": "教室",
-    "Gym": "体育館",
-    "Shop": "購買部",
-    "Principal's Office": "校長室",
-    "Dr. Crowler's Room": "クロノス教諭室",
-    "Front of Dorm": "寮舎前",
-    "Lobby": "ロビー",
-    "Your Room": "自分の部屋",
-    "Cafeteria": "食堂",
-    "Headmaster's Room": "寮長の部屋",
-    "Jaden's Room": "十代たちの部屋",
-    "Next to Ocean": "海岸沿い",
-    "Near Crater": "火口付近",
-    "Obelisk Blue": "オベリスク・ブルー",
-    "Ra Yellow": "ラー・イエロー",
-    "Slifer Red": "オシリス・レッド",
-    "Zane's Room": "丸藤　亮の部屋"
+  {
+   "id": 1,
+   "area": "Duel Academy",
+   "name": "Front of School",
+   "display": "Duel Academy (Front of School)"
   },
-  // The frame drawn around a room (src/png/ui/room_frames/<name>.png), in the order of the ROM's
-  // tables behind "default", which every other room has.
-  "room_frames": {
-    "duel_arena": ["Duel Academy (Duel Arena)"],
-    "test_room": ["Duel Academy (Test Room)"],
-    "offices": ["Duel Academy (Classroom)", "Duel Academy (Principal's Office)", "Duel Academy (Dr. Crowler's Room)"],
-    "gym_shop": ["Duel Academy (Gym)", "Duel Academy (Shop)"],
-    "obelisk_dorm": [
-      "Obelisk Blue - Boys' Dorm (Lobby)", "Obelisk Blue - Boys' Dorm (Your Room)",
-      "Obelisk Blue - Girls' Dorm (Lobby)", "Obelisk Blue - Girls' Dorm (Your Room)"
-    ],
-    "ra_dorm": ["Ra Yellow Dorm (Cafeteria)", "Ra Yellow Dorm (Your Room)"],
-    "slifer_dorm": [
-      "Slifer Red Dorm (Cafeteria)", "Slifer Red Dorm (Your Room)", "Slifer Red Dorm (Headmaster's Room)",
-      "Slifer Red Dorm (Jaden's Room)"
-    ],
-    "ocean": ["Ocean (Next to Ocean)"],
-    "volcano": ["Volcano (Near Crater)"],
-    "harbor": ["Harbor (Harbor)"],
-    "outdoors": [
-      "Duel Academy (Front of School)", "Obelisk Blue - Boys' Dorm (Front of Dorm)",
-      "Obelisk Blue - Girls' Dorm (Front of Dorm)", "Ra Yellow Dorm (Front of Dorm)", "Slifer Red Dorm (Front of Dorm)"
-    ]
+  {
+   "id": 2,
+   "area": "Duel Academy",
+   "name": "Duel Arena",
+   "display": "Duel Academy (Duel Arena)"
   },
-  "extras": {
-    "zane_room": "Zane's Room"
+  {
+   "id": 3,
+   "area": "Duel Academy",
+   "name": "Test Room",
+   "display": "Duel Academy (Test Room)"
+  },
+  {
+   "id": 4,
+   "area": "Duel Academy",
+   "name": "Classroom",
+   "display": "Duel Academy (Classroom)"
+  },
+  {
+   "id": 5,
+   "area": "Duel Academy",
+   "name": "Gym",
+   "display": "Duel Academy (Gym)"
+  },
+  {
+   "id": 6,
+   "area": "Duel Academy",
+   "name": "Shop",
+   "display": "Duel Academy (Shop)"
+  },
+  {
+   "id": 7,
+   "area": "Duel Academy",
+   "name": "Principal's Office",
+   "display": "Duel Academy (Principal's Office)"
+  },
+  {
+   "id": 8,
+   "area": "Duel Academy",
+   "name": "Dr. Crowler's Room",
+   "display": "Duel Academy (Dr. Crowler's Room)"
+  },
+  {
+   "id": 9,
+   "area": "Obelisk Blue - Boys' Dorm",
+   "name": "Front of Dorm",
+   "display": "Obelisk Blue - Boys' Dorm (Front of Dorm)"
+  },
+  {
+   "id": 10,
+   "area": "Obelisk Blue - Boys' Dorm",
+   "name": "Lobby",
+   "display": "Obelisk Blue - Boys' Dorm (Lobby)"
+  },
+  {
+   "id": 11,
+   "area": "Obelisk Blue - Boys' Dorm",
+   "name": "Your Room",
+   "display": "Obelisk Blue - Boys' Dorm (Your Room)"
+  },
+  {
+   "id": 12,
+   "area": "Obelisk Blue - Girls' Dorm",
+   "name": "Front of Dorm",
+   "display": "Obelisk Blue - Girls' Dorm (Front of Dorm)"
+  },
+  {
+   "id": 13,
+   "area": "Obelisk Blue - Girls' Dorm",
+   "name": "Lobby",
+   "display": "Obelisk Blue - Girls' Dorm (Lobby)"
+  },
+  {
+   "id": 14,
+   "area": "Obelisk Blue - Girls' Dorm",
+   "name": "Your Room",
+   "display": "Obelisk Blue - Girls' Dorm (Your Room)"
+  },
+  {
+   "id": 15,
+   "area": "Ra Yellow Dorm",
+   "name": "Front of Dorm",
+   "display": "Ra Yellow Dorm (Front of Dorm)"
+  },
+  {
+   "id": 16,
+   "area": "Ra Yellow Dorm",
+   "name": "Cafeteria",
+   "display": "Ra Yellow Dorm (Cafeteria)"
+  },
+  {
+   "id": 17,
+   "area": "Ra Yellow Dorm",
+   "name": "Your Room",
+   "display": "Ra Yellow Dorm (Your Room)"
+  },
+  {
+   "id": 18,
+   "area": "Slifer Red Dorm",
+   "name": "Front of Dorm",
+   "display": "Slifer Red Dorm (Front of Dorm)"
+  },
+  {
+   "id": 19,
+   "area": "Slifer Red Dorm",
+   "name": "Cafeteria",
+   "display": "Slifer Red Dorm (Cafeteria)"
+  },
+  {
+   "id": 20,
+   "area": "Slifer Red Dorm",
+   "name": "Your Room",
+   "display": "Slifer Red Dorm (Your Room)"
+  },
+  {
+   "id": 21,
+   "area": "Slifer Red Dorm",
+   "name": "Headmaster's Room",
+   "display": "Slifer Red Dorm (Headmaster's Room)"
+  },
+  {
+   "id": 22,
+   "area": "Slifer Red Dorm",
+   "name": "Jaden's Room",
+   "display": "Slifer Red Dorm (Jaden's Room)"
+  },
+  {
+   "id": 23,
+   "area": "Ocean",
+   "name": "Next to Ocean",
+   "display": "Ocean (Next to Ocean)"
+  },
+  {
+   "id": 24,
+   "area": "Volcano",
+   "name": "Near Crater",
+   "display": "Volcano (Near Crater)"
+  },
+  {
+   "id": 25,
+   "area": "Harbor",
+   "name": "Harbor",
+   "display": "Harbor (Harbor)"
   }
+ ],
+ "names_jp": {
+  "Duel Academy": "アカデミア本校舎",
+  "Obelisk Blue - Boys' Dorm": "オベリスク・ブルー男子寮",
+  "Obelisk Blue - Girls' Dorm": "オベリスク・ブルー女子寮",
+  "Ra Yellow Dorm": "ラー・イエロー寮",
+  "Slifer Red Dorm": "オシリス・レッド寮",
+  "Ocean": "海岸",
+  "Volcano": "火山",
+  "Harbor": "港",
+  "Front of School": "校舎前",
+  "Duel Arena": "デュエル施設",
+  "Test Room": "試験会場",
+  "Classroom": "教室",
+  "Gym": "体育館",
+  "Shop": "購買部",
+  "Principal's Office": "校長室",
+  "Dr. Crowler's Room": "クロノス教諭室",
+  "Front of Dorm": "寮舎前",
+  "Lobby": "ロビー",
+  "Your Room": "自分の部屋",
+  "Cafeteria": "食堂",
+  "Headmaster's Room": "寮長の部屋",
+  "Jaden's Room": "十代たちの部屋",
+  "Next to Ocean": "海岸沿い",
+  "Near Crater": "火口付近",
+  "Obelisk Blue": "オベリスク・ブルー",
+  "Ra Yellow": "ラー・イエロー",
+  "Slifer Red": "オシリス・レッド",
+  "Zane's Room": "丸藤　亮の部屋"
+ },
+ "room_frames": {
+  "duel_arena": [
+   "Duel Academy (Duel Arena)"
+  ],
+  "test_room": [
+   "Duel Academy (Test Room)"
+  ],
+  "offices": [
+   "Duel Academy (Classroom)",
+   "Duel Academy (Principal's Office)",
+   "Duel Academy (Dr. Crowler's Room)"
+  ],
+  "gym_shop": [
+   "Duel Academy (Gym)",
+   "Duel Academy (Shop)"
+  ],
+  "obelisk_dorm": [
+   "Obelisk Blue - Boys' Dorm (Lobby)",
+   "Obelisk Blue - Boys' Dorm (Your Room)",
+   "Obelisk Blue - Girls' Dorm (Lobby)",
+   "Obelisk Blue - Girls' Dorm (Your Room)"
+  ],
+  "ra_dorm": [
+   "Ra Yellow Dorm (Cafeteria)",
+   "Ra Yellow Dorm (Your Room)"
+  ],
+  "slifer_dorm": [
+   "Slifer Red Dorm (Cafeteria)",
+   "Slifer Red Dorm (Your Room)",
+   "Slifer Red Dorm (Headmaster's Room)",
+   "Slifer Red Dorm (Jaden's Room)"
+  ],
+  "ocean": [
+   "Ocean (Next to Ocean)"
+  ],
+  "volcano": [
+   "Volcano (Near Crater)"
+  ],
+  "harbor": [
+   "Harbor (Harbor)"
+  ],
+  "outdoors": [
+   "Duel Academy (Front of School)",
+   "Obelisk Blue - Boys' Dorm (Front of Dorm)",
+   "Obelisk Blue - Girls' Dorm (Front of Dorm)",
+   "Ra Yellow Dorm (Front of Dorm)",
+   "Slifer Red Dorm (Front of Dorm)"
+  ]
+ },
+ "extras": {
+  "zane_room": "Zane's Room"
+ }
 }

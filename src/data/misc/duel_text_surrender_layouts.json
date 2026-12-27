@@ -1,5 +1,7 @@
 {
  "domain": "duel_text_surrender_layouts",
+ "description": "Tile layouts for the duel surrender banner.",
+ "rom_consumer": "duel text banner",
  "entries": [
   {
    "label": "duel_text_surrender_layouts",

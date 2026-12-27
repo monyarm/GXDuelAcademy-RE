@@ -1,5 +1,7 @@
 {
- "domain": "rom_17D633C",
+ "domain": "duel_assertion_strings",
+ "description": "Assertion strings from the duel kernel and tutorial sources.",
+ "rom_consumer": "duel C sources via strings/duel_assertion_strings.h",
  "entries": [
   {
    "label": "str_d_duelmagic_c",

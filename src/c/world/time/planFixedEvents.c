@@ -197,7 +197,7 @@ s32 PlanFixedEvents(void) {
                     break;
                 }
             }
-            if (period == 3) {
+            if (period == PERIOD_COUNT) {
                 ahead++;
                 continue;
             }

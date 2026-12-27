@@ -17,7 +17,7 @@ u32 GetOwnedShareOfPack(u32 pack);
 
 #define CAN_ADD_PACK()                                                               \
     (ShopState.basket[ShopState.pack] + 1 <= SaveData.packs[ShopState.pack].stock && \
-     ShopState.basket_count + 1 <= 99 &&                                             \
+     ShopState.basket_count + 1 <= SHOP_BASKET_MAX &&                                             \
      pack_headers[ShopState.pack].price + ShopState.basket_price <= SaveData.duel_points)
 #define ADD_PACK()                      \
     ShopState.basket[ShopState.pack]++; \

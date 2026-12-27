@@ -173,6 +173,35 @@ class _Writer:
                 self.line(d, f'jump {p[0]}')
             elif name in ('give_dp', 'lose_dp'):
                 self.line(d, f'{name} {p[0] * 10000 + p[1]}')
+            elif name == 'wait':
+                self.line(d, f'pause {p[0]}')
+            elif name in ('window_open', 'window_close'):
+                self.line(d, 'window show' if name == 'window_open' else 'window hide')
+            elif name == 'music':
+                self.line(d, f'play music {slug("music", p[0])}')
+            elif name == 'stop_music':
+                self.line(d, 'stop music')
+            elif name == 'sound':
+                self.line(d, f'play sound {slug("sound", p[0])}')
+            elif name == 'goto_room':
+                self.line(d, f'enter {slug("room", p[0])}')
+            elif name in ('give_card', 'give_pack'):
+                kind = 'card_ordinal' if name == 'give_card' else 'pack'
+                self.line(d, f'give {"card" if name == "give_card" else "pack"} {slug(kind, p[0])}')
+            elif name == 'npc_fade_out':
+                self.line(d, f'fade out {slug("character", p[0])}')
+            elif name == 'npc_fade_in':
+                who, frames = events.unpack(spec(name)['params'][0], p[0])
+                self.line(d, f'fade in {slug("character", who)} {frames}')
+            elif name in ('set_flag', 'clear_flag'):
+                self.line(d, f'{"set" if name == "set_flag" else "clear"} flag {slug("flag", p[0])}')
+            elif name in ('mark_met', 'unmet'):
+                self.line(d, f'mark {"met" if name == "mark_met" else "unmet"} {slug("character", p[0])}')
+            elif name == 'unlock_mail':
+                self.line(d, f'unlock mail {slug("character", p[0])}')
+            elif name in ('set_rank', 'set_dorm'):
+                kind = 'rank' if name == 'set_rank' else 'dorm'
+                self.line(d, f'set {kind} {slug(kind, p[0])}')
             elif name == 'set_counter':
                 kind, n = p[0] & 0xC000, slug('counter', p[0] & 0x3FFF)
                 assert kind in (0, STAY, STOP)
@@ -484,6 +513,54 @@ class _Reader:
         elif w in ('give_dp', 'lose_dp'):
             take(1)
             params = list(divmod(int(args[0]), 10000))
+        elif w == 'pause':
+            take(1)
+            name, params = 'wait', [int(args[0])]
+        elif w == 'window' and not mode:
+            if len(args) != 1 or args[0] not in ('show', 'hide'):
+                self.fail(node, 'expected: window show|hide')
+            name, params = ('window_open' if args[0] == 'show' else 'window_close'), []
+        elif w == 'play':
+            take(2)
+            if args[0] not in ('music', 'sound'):
+                self.fail(node, 'expected: play music|sound <name>')
+            kind = args[0]
+            name, params = kind, [number(kind, args[1], at)]
+        elif w == 'stop':
+            if args != ['music']:
+                self.fail(node, 'expected: stop music')
+            name, params = 'stop_music', []
+        elif w == 'enter':
+            take(1)
+            name, params = 'goto_room', [number('room', args[0], at)]
+        elif w == 'give':
+            take(2)
+            if args[0] not in ('card', 'pack'):
+                self.fail(node, 'expected: give card|pack <name>')
+            kind = 'card_ordinal' if args[0] == 'card' else 'pack'
+            name, params = ('give_card' if args[0] == 'card' else 'give_pack'), [number(kind, args[1], at)]
+        elif w == 'fade':
+            if len(args) == 2 and args[0] == 'out':
+                name, params = 'npc_fade_out', [number('character', args[1], at)]
+            elif len(args) == 3 and args[0] == 'in':
+                name, params = 'npc_fade_in', [events.pack(spec('npc_fade_in')['params'][0],
+                                                               [number('character', args[1], at), int(args[2])])]
+            else:
+                self.fail(node, 'expected: fade out <who> | fade in <who> <frames>')
+        elif w == 'mark':
+            if len(args) != 2 or args[0] not in ('met', 'unmet'):
+                self.fail(node, 'expected: mark met|unmet <character>')
+            name, params = ('mark_met' if args[0] == 'met' else 'unmet'), [number('character', args[1], at)]
+        elif w == 'unlock':
+            if len(args) != 2 or args[0] != 'mail':
+                self.fail(node, 'expected: unlock mail <character>')
+            name, params = 'unlock_mail', [number('character', args[1], at)]
+        elif w in ('set', 'clear'):
+            if len(args) != 2 or args[0] not in (('flag', 'rank', 'dorm') if w == 'set' else ('flag',)):
+                self.fail(node, f'expected: {w} flag <flag>' if w == 'clear' else 'expected: set flag|rank|dorm <value>')
+            kind = args[0]
+            name = {'flag': f'{w}_flag', 'rank': 'set_rank', 'dorm': 'set_dorm'}[kind]
+            params = [number(kind, args[1], at)]
         elif w in ('start_timer', 'set_counter'):
             stay = args[-1:] == ['stay']
             args = args[:len(args) - stay]

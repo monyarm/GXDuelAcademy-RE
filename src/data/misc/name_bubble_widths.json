@@ -1,89 +1,8 @@
 {
- "domain": "kana_ha_rows",
+ "domain": "name_bubble_widths",
+ "description": "Speech-bubble width tables selected by bubble kind in DrawNameBubble.",
+ "rom_consumer": "src/c/card_list/drawNameBubble.c",
  "entries": [
-  {
-   "label": "kana_ha_rows",
-   "sjis_codes": "ハは"
-  },
-  {
-   "label": "kana_dakuten_rows",
-   "sjis_codes": "タサカたさか"
-  },
-  {
-   "label": "table_17EDD54",
-   "rgb": [
-    [
-     17,
-     7,
-     0
-    ],
-    [
-     20,
-     13,
-     0
-    ],
-    [
-     24,
-     19,
-     1
-    ],
-    [
-     28,
-     25,
-     1
-    ],
-    [
-     31,
-     31,
-     2
-    ],
-    [
-     31,
-     31,
-     8
-    ],
-    [
-     31,
-     31,
-     14
-    ],
-    [
-     31,
-     31,
-     20
-    ],
-    [
-     31,
-     31,
-     14
-    ],
-    [
-     31,
-     31,
-     8
-    ],
-    [
-     31,
-     31,
-     2
-    ],
-    [
-     28,
-     25,
-     1
-    ],
-    [
-     24,
-     19,
-     1
-    ],
-    [
-     20,
-     13,
-     0
-    ]
-   ]
-  },
   {
    "label": "table_17EDD70",
    "u16": [
@@ -115,7 +34,8 @@
     72,
     80,
     80
-   ]
+   ],
+   "comment": "widths for bubble kind 0"
   },
   {
    "label": "table_17EDD8A",
@@ -164,7 +84,8 @@
     96,
     96,
     64
-   ]
+   ],
+   "comment": "widths for bubble kind 1"
   },
   {
    "label": "D_097EDDB4",
@@ -179,7 +100,8 @@
     64,
     64,
     72
-   ]
+   ],
+   "comment": "widths for bubble kind 2"
   },
   {
    "label": "D_097EDDBC",
@@ -214,7 +136,8 @@
     64,
     64,
     64
-   ]
+   ],
+   "comment": "widths for bubble kind 3"
   }
  ]
 }

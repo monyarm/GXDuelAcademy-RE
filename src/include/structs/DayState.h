@@ -1,6 +1,7 @@
 #ifndef DAY_STATE_H
 #define DAY_STATE_H
 
+#include "characters.h"
 #include "game/screen.h"
 #include "structs/Sprite.h"
 
@@ -12,7 +13,7 @@ struct DayState
     u16 sprite_count;
     s16 timer;                 /* of ShowDate */
     struct Sprite *sprites[8]; /* the date */
-    u16 character_events[36];  /* the story event a character waits with (PlaceStoryEvent), or 0 */
+    u16 character_events[CHARACTER_COUNT];  /* the story event a character waits with (PlaceStoryEvent), or 0 */
 };
 
 extern struct DayState DayState;

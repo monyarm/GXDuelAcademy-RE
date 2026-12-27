@@ -2,6 +2,7 @@
 #define PACK_OPENING_H
 
 #include "game/objanime.h"
+#include "packs.h"
 
 struct OpenedCard
 {
@@ -20,7 +21,7 @@ struct PackOpening
     u16 card_count;
     u16 unk_1736;
     u8 unk_1738[8];
-    u16 percent_collected[48]; /* of the cards of each opened pack */
+    u16 percent_collected[PACK_COUNT]; /* of the cards of each opened pack */
     u8 pack;                   /* whose cards are listed, PACK_COUNT for all */
     u8 unk_17A1[3];
     u8 unk_17A4_0:1;

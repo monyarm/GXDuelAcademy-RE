@@ -4,7 +4,7 @@
 #include "strings/system_string.h"
 #include "structs/PdaDuelistsScreen.h"
 
-extern const u32 table_17F322C[]; /* the character of each entry */
+extern const u32 pda_duelist_characters[]; /* the character of each entry */
 extern const char *const char_bio_table[];
 
 const char *LoadDuelistFullName(u32 character);
@@ -13,7 +13,7 @@ void FillDuelRecordTextMap(void);
 
 /* a duelist's name and bio, or only the placeholder of an unknown one */
 void DrawDuelistBio(u16 duelist) {
-    u16 character = table_17F322C[duelist];
+    u16 character = pda_duelist_characters[duelist];
     const char *name;
 
     TextState.large = 1;

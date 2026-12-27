@@ -3,6 +3,8 @@
 
 struct ObjAnime;
 
+#define SPRITE_COUNT 128
+
 enum SpriteFlag
 {
     SPRITE_USED = 1,
@@ -39,11 +41,11 @@ ASSERT_SIZE(Sprite, 0x1C);
 struct SpriteList
 {
     u16 flags;           /* 1: draw nothing, 2: all with mosaic, 4: all blended */
-    u16 depth_ends[128]; /* counting sort by depth (DrawSprites) */
+    u16 depth_ends[SPRITE_COUNT]; /* counting sort by depth (DrawSprites) */
     u8 unk_102[2];
     u8 oam[0x404];
-    struct Sprite sprites[128];
-    struct Sprite *sorted[128];
+    struct Sprite sprites[SPRITE_COUNT];
+    struct Sprite *sorted[SPRITE_COUNT];
 };
 ASSERT_SIZE(SpriteList, 0x1508);
 

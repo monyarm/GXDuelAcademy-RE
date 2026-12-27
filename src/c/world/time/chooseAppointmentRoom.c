@@ -4,12 +4,12 @@
 #include "rooms.h"
 #include "structs/SaveData.h"
 
-#define ALL_ROOMS    0x03FFFFFE /* 1 to 25 */
+#define ALL_ROOMS    (MASK_BIT(ROOM_COUNT) - 2) /* 1 to 25 */
 #define NOT_IN(room) rooms &= ~MASK_BIT(room)
 
 /* a room at random where a character can meet the player in days days, or 0 if none is open */
 u32 ChooseAppointmentRoom(u32 days, u32 period, u32 character) {
-    u32 list[26];
+    u32 list[ROOM_COUNT];
     u32 open = 0;
     u32 weekday = (SaveData.today + days) % 7;
     u32 dorm = SaveData.player.dorm;
@@ -80,12 +80,12 @@ u32 ChooseAppointmentRoom(u32 days, u32 period, u32 character) {
         NOT_IN(ROOM_OBELISK_BLUE_BOYS_DORM_LOBBY);
         NOT_IN(ROOM_OBELISK_BLUE_BOYS_DORM_YOUR_ROOM);
     }
-    for (i = 1; i < 26; i++)
+    for (i = 1; i < ROOM_COUNT; i++)
         if (SaveData.rooms[i].open && !SaveData.rooms[i].closed) open |= MASK_BIT(i);
     open &= rooms;
     if (open == 0) return 0;
     rooms = 0; /* from here on, how many there are */
-    for (i = 1; i < 26; i++)
+    for (i = 1; i < ROOM_COUNT; i++)
         if (open & MASK_BIT(i)) list[rooms++] = i;
     return list[Mod(Random(), rooms)];
 }

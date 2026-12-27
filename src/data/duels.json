@@ -1,152 +1,933 @@
 [
- {},
- {"opponent": "jaden"},
- {"opponent": "syrus"},
- {"opponent": "chumley"},
- {"opponent": "bastion"},
- {"opponent": "alexis"},
- {"opponent": "chazz"},
- {"opponent": "zane"},
- {"opponent": "crowler"},
- {"opponent": "banner"},
- {"opponent": "fontaine"},
- {"opponent": "sartyr"},
- {"opponent": "jasmine"},
- {"opponent": "mindy"},
- {"opponent": "brier"},
- {"opponent": "beauregard"},
- {"opponent": "dimitri"},
- {"opponent": "damon"},
- {"opponent": "torrey"},
- {"opponent": "blair"},
- {"opponent": "blair_1"},
- {"opponent": "gerard"},
- {"opponent": "crony_a"},
- {"opponent": "crony_b"},
- {"opponent": "shadow_duelist"},
- {"opponent": "sheppard"},
- {"opponent": "dorothy"},
- {"opponent": "sadie"},
- {"pool": 0},
- {"pool": 0},
- {"pool": 0},
- {"pool": 0},
- {"pool": 0},
- {"pool": 0},
- {"pool": 0},
- {"pool": 0},
- {"same_as": "exam_battle"},
- {"same_as": "exam_battle"},
- {"same_as": "exam_battle"},
- {"same_as": "exam_battle"},
- {"same_as": "exam_battle"},
- {"same_as": "exam_battle"},
- {"same_as": "exam_battle"},
- {"same_as": "exam_battle"},
- {"same_as": "exam_battle"},
- {"same_as": "exam_battle"},
- {"same_as": "exam_battle"},
- {"same_as": "exam_battle"},
- {"same_as": "exam_battle"},
- {"same_as": "exam_battle"},
- {"exam": "battle"},
- {"exam": "spells"},
- {"exam": "traps"},
- {"exam": "direct_damage"},
- {"exam": "fusion"},
- {"exam": "ritual"},
- {"exam": "special_summon"},
- {"same_as": "jaden_new_hero"},
- {"same_as": "jaden_new_hero"},
- {"same_as": "jaden_new_hero"},
- {"name": "jaden_new_hero", "opponent": "jaden", "music": "story_duel"},
- {"name": "crony_a_elite", "opponent": "crony_a", "music": "chazz_duel"},
- {"name": "crony_b_elite", "opponent": "crony_b", "music": "chazz_duel"},
- {"name": "chazz_elite", "opponent": "chazz", "music": "chazz_duel"},
- {"name": "fontaine_dropout", "opponent": "fontaine", "music": "story_duel"},
- {"name": "syrus_power_bond", "opponent": "syrus", "setup": "power_bond"},
- {"name": "zane_strongest", "opponent": "zane", "music": "story_duel_2"},
- {"name": "zane_power", "opponent": "zane", "music": "story_duel"},
- {"name": "jasmine_obelisk_queen", "opponent": "jasmine", "music": "story_duel"},
- {"name": "mindy_obelisk_queen", "opponent": "mindy", "music": "story_duel"},
- {"name": "alexis_obelisk_queen", "opponent": "alexis", "music": "story_duel"},
- {"name": "sartyr_who", "opponent": "sartyr", "music": "story_duel"},
- {"name": "brier_coward", "opponent": "brier", "music": "story_duel_2"},
- {"name": "beauregard_snaps", "opponent": "beauregard", "music": "story_duel_2"},
- {"name": "jaden_no_hero", "opponent": "jaden", "music": "story_duel"},
- {"name": "torrey_occult", "opponent": "torrey", "deck": "torrey_occult", "both_players": true, "music": "occult_duel"},
- {"name": "pharaoh", "opponent": "pharaoh", "music": "story_duel"},
- {"name": "titan_shadow_duel", "opponent": "shadow_duelist", "music": "shadow_duel"},
- {"name": "chazz_showdown", "opponent": "chazz", "music": "chazz_duel"},
- {"name": "chazz_thunder", "opponent": "chazz", "deck": "ojama", "music": "chazz_duel"},
- {"name": "beauregard_goblin_king", "opponent": "beauregard", "setup": "cyber_end", "music": "shadow_duel"},
- {"name": "dimitri_yugi_deck", "opponent": "dimitri", "deck": "yugi", "music": "story_duel_2"},
- {"name": "blair_maiden_in_love", "opponent": "blair", "music": "story_duel_2"},
- {"name": "damon_draw", "opponent": "damon", "deck": "damon_draw", "both_players": true, "music": "story_duel_2"},
- {"name": "torrey_psycho_shocker", "opponent": "torrey", "music": "shadow_duel"},
- {"name": "titan_archfiend", "opponent": "shadow_duelist", "music": "shadow_duel"},
- {"name": "bastion_seventh_deck", "opponent": "bastion", "music": "story_duel"},
- {"name": "festival_round_1", "music": "festival_duel"},
- {"name": "festival_round_2", "music": "festival_duel"},
- {"name": "festival_round_3", "music": "festival_duel"},
- {"name": "jaden_festival_final", "opponent": "jaden", "music": "festival_duel"},
- {"name": "bastion_festival_final", "opponent": "bastion", "music": "festival_duel"},
- {"name": "zane_festival_final", "opponent": "zane", "music": "festival_duel"},
- {"name": "chazz_festival_final", "opponent": "chazz", "music": "festival_duel"},
- {"name": "jaden_teacher", "opponent": "jaden", "music": "story_duel"},
- {"name": "chumley_shut_in", "opponent": "chumley", "music": "advice_duel"},
- {"name": "jaden_advice", "opponent": "jaden", "music": "advice_duel"},
- {"name": "syrus_advice", "opponent": "syrus", "music": "advice_duel"},
- {"name": "chumley_advice", "opponent": "chumley", "music": "advice_duel"},
- {"name": "bastion_advice", "opponent": "bastion", "music": "advice_duel"},
- {"name": "alexis_advice", "opponent": "alexis", "music": "advice_duel"},
- {"name": "chazz_advice", "opponent": "chazz", "music": "advice_duel"},
- {"name": "zane_advice", "opponent": "zane", "music": "advice_duel"},
- {"name": "jasmine_advice", "opponent": "jasmine", "music": "advice_duel"},
- {"name": "mindy_advice", "opponent": "mindy", "music": "advice_duel"},
- {"name": "brier_advice", "opponent": "brier", "music": "advice_duel"},
- {"name": "beauregard_advice", "opponent": "beauregard", "music": "advice_duel"},
- {"name": "dimitri_advice", "opponent": "dimitri", "music": "advice_duel"},
- {"name": "damon_advice", "opponent": "damon", "music": "advice_duel"},
- {"name": "torrey_advice", "opponent": "torrey", "music": "advice_duel"},
- {"name": "blair_advice", "opponent": "blair", "music": "advice_duel"},
- {"name": "blair_1_advice", "opponent": "blair_1", "music": "advice_duel"},
- {"name": "jaden_new_year", "opponent": "jaden", "music": "story_duel"},
- {"name": "syrus_new_year", "opponent": "syrus", "music": "story_duel"},
- {"name": "chumley_new_year", "opponent": "chumley", "music": "story_duel"},
- {"name": "bastion_new_year", "opponent": "bastion", "music": "story_duel"},
- {"name": "chazz_new_year", "opponent": "chazz", "music": "story_duel"},
- {"name": "zane_new_year", "opponent": "zane", "music": "story_duel"},
- {"name": "chocolate_round_1", "music": "story_duel"},
- {"name": "chocolate_round_2", "music": "story_duel"},
- {"name": "alexis_chocolate_final", "opponent": "alexis", "music": "story_duel"},
- {"name": "jasmine_chocolate_final", "opponent": "jasmine", "music": "story_duel"},
- {"name": "mindy_chocolate_final", "opponent": "mindy", "music": "story_duel"},
- {"name": "fontaine_chocolate_final", "opponent": "fontaine", "music": "story_duel"},
- {"name": "blair_chocolate_final", "opponent": "blair", "music": "story_duel"},
- {"name": "dorothy_chocolate_final", "opponent": "dorothy", "music": "story_duel"},
- {"name": "sadie_chocolate_final", "opponent": "sadie", "music": "story_duel"},
- {"name": "sheppard_king_of_games", "opponent": "sheppard", "music": "story_duel"},
- {"name": "brier_goblin_king", "opponent": "brier", "music": "shadow_duel"},
- {"name": "zane_vs_dimitri_auto", "scripted": true, "music": "story_duel_2"},
- {"name": "alexis_new_year", "opponent": "alexis", "music": "story_duel"},
- {"name": "syrus_chocolate", "opponent": "syrus", "music": "story_duel"},
- {"name": "brier_chocolate", "opponent": "brier", "music": "story_duel"},
- {"name": "chumley_chocolate", "opponent": "chumley", "music": "story_duel"},
- {"name": "damon_chocolate", "opponent": "damon", "music": "story_duel"},
- {"name": "dimitri_chocolate", "opponent": "dimitri", "music": "story_duel"},
- {"name": "jaden_chocolate", "opponent": "jaden", "music": "story_duel"},
- {"name": "bastion_chocolate", "opponent": "bastion", "music": "story_duel"},
- {"name": "chazz_chocolate", "opponent": "chazz", "music": "story_duel"},
- {"name": "syrus_dorm_rep", "opponent": "syrus", "music": "festival_duel"},
- {"name": "gerard_dorm_rep", "opponent": "gerard", "music": "festival_duel"},
- {"name": "jaden_dorm_rep", "opponent": "jaden", "music": "festival_duel"},
- {"name": "chumley_dorm_rep", "opponent": "chumley", "music": "festival_duel"},
- {"name": "beauregard_dorm_rep", "opponent": "beauregard", "music": "festival_duel"},
- {"name": "brier_dorm_rep", "opponent": "brier", "music": "festival_duel"},
- {"name": "dimitri_dorm_rep", "opponent": "dimitri", "music": "festival_duel"},
- {"name": "bastion_dorm_rep", "opponent": "bastion", "music": "festival_duel"},
- {"name": "torrey_dorm_rep", "opponent": "torrey", "music": "festival_duel"},
- {"name": "zane_dorm_rep", "opponent": "zane", "music": "festival_duel"},
- {"name": "chazz_dorm_rep", "opponent": "chazz", "music": "festival_duel"}
+ {
+  "id": 0,
+  "kind": "normal"
+ },
+ {
+  "id": 1,
+  "kind": "normal",
+  "opponent": "jaden"
+ },
+ {
+  "id": 2,
+  "kind": "normal",
+  "opponent": "syrus"
+ },
+ {
+  "id": 3,
+  "kind": "normal",
+  "opponent": "chumley"
+ },
+ {
+  "id": 4,
+  "kind": "normal",
+  "opponent": "bastion"
+ },
+ {
+  "id": 5,
+  "kind": "normal",
+  "opponent": "alexis"
+ },
+ {
+  "id": 6,
+  "kind": "normal",
+  "opponent": "chazz"
+ },
+ {
+  "id": 7,
+  "kind": "normal",
+  "opponent": "zane"
+ },
+ {
+  "id": 8,
+  "kind": "normal",
+  "opponent": "crowler"
+ },
+ {
+  "id": 9,
+  "kind": "normal",
+  "opponent": "banner"
+ },
+ {
+  "id": 10,
+  "kind": "normal",
+  "opponent": "fontaine"
+ },
+ {
+  "id": 11,
+  "kind": "normal",
+  "opponent": "sartyr"
+ },
+ {
+  "id": 12,
+  "kind": "normal",
+  "opponent": "jasmine"
+ },
+ {
+  "id": 13,
+  "kind": "normal",
+  "opponent": "mindy"
+ },
+ {
+  "id": 14,
+  "kind": "normal",
+  "opponent": "brier"
+ },
+ {
+  "id": 15,
+  "kind": "normal",
+  "opponent": "beauregard"
+ },
+ {
+  "id": 16,
+  "kind": "normal",
+  "opponent": "dimitri"
+ },
+ {
+  "id": 17,
+  "kind": "normal",
+  "opponent": "damon"
+ },
+ {
+  "id": 18,
+  "kind": "normal",
+  "opponent": "torrey"
+ },
+ {
+  "id": 19,
+  "kind": "normal",
+  "opponent": "blair"
+ },
+ {
+  "id": 20,
+  "kind": "normal",
+  "opponent": "blair_1"
+ },
+ {
+  "id": 21,
+  "kind": "normal",
+  "opponent": "gerard"
+ },
+ {
+  "id": 22,
+  "kind": "normal",
+  "opponent": "crony_a"
+ },
+ {
+  "id": 23,
+  "kind": "normal",
+  "opponent": "crony_b"
+ },
+ {
+  "id": 24,
+  "kind": "normal",
+  "opponent": "shadow_duelist"
+ },
+ {
+  "id": 25,
+  "kind": "normal",
+  "opponent": "sheppard"
+ },
+ {
+  "id": 26,
+  "kind": "normal",
+  "opponent": "dorothy"
+ },
+ {
+  "id": 27,
+  "kind": "normal",
+  "opponent": "sadie"
+ },
+ {
+  "id": 28,
+  "kind": "pool",
+  "pool": 0
+ },
+ {
+  "id": 29,
+  "kind": "pool",
+  "pool": 0
+ },
+ {
+  "id": 30,
+  "kind": "pool",
+  "pool": 0
+ },
+ {
+  "id": 31,
+  "kind": "pool",
+  "pool": 0
+ },
+ {
+  "id": 32,
+  "kind": "pool",
+  "pool": 0
+ },
+ {
+  "id": 33,
+  "kind": "pool",
+  "pool": 0
+ },
+ {
+  "id": 34,
+  "kind": "pool",
+  "pool": 0
+ },
+ {
+  "id": 35,
+  "kind": "pool",
+  "pool": 0
+ },
+ {
+  "id": 36,
+  "kind": "same_as",
+  "same_as": "exam_battle"
+ },
+ {
+  "id": 37,
+  "kind": "same_as",
+  "same_as": "exam_battle"
+ },
+ {
+  "id": 38,
+  "kind": "same_as",
+  "same_as": "exam_battle"
+ },
+ {
+  "id": 39,
+  "kind": "same_as",
+  "same_as": "exam_battle"
+ },
+ {
+  "id": 40,
+  "kind": "same_as",
+  "same_as": "exam_battle"
+ },
+ {
+  "id": 41,
+  "kind": "same_as",
+  "same_as": "exam_battle"
+ },
+ {
+  "id": 42,
+  "kind": "same_as",
+  "same_as": "exam_battle"
+ },
+ {
+  "id": 43,
+  "kind": "same_as",
+  "same_as": "exam_battle"
+ },
+ {
+  "id": 44,
+  "kind": "same_as",
+  "same_as": "exam_battle"
+ },
+ {
+  "id": 45,
+  "kind": "same_as",
+  "same_as": "exam_battle"
+ },
+ {
+  "id": 46,
+  "kind": "same_as",
+  "same_as": "exam_battle"
+ },
+ {
+  "id": 47,
+  "kind": "same_as",
+  "same_as": "exam_battle"
+ },
+ {
+  "id": 48,
+  "kind": "same_as",
+  "same_as": "exam_battle"
+ },
+ {
+  "id": 49,
+  "kind": "same_as",
+  "same_as": "exam_battle"
+ },
+ {
+  "id": 50,
+  "kind": "exam",
+  "exam": "battle"
+ },
+ {
+  "id": 51,
+  "kind": "exam",
+  "exam": "spells"
+ },
+ {
+  "id": 52,
+  "kind": "exam",
+  "exam": "traps"
+ },
+ {
+  "id": 53,
+  "kind": "exam",
+  "exam": "direct_damage"
+ },
+ {
+  "id": 54,
+  "kind": "exam",
+  "exam": "fusion"
+ },
+ {
+  "id": 55,
+  "kind": "exam",
+  "exam": "ritual"
+ },
+ {
+  "id": 56,
+  "kind": "exam",
+  "exam": "special_summon"
+ },
+ {
+  "id": 57,
+  "kind": "same_as",
+  "same_as": "jaden_new_hero"
+ },
+ {
+  "id": 58,
+  "kind": "same_as",
+  "same_as": "jaden_new_hero"
+ },
+ {
+  "id": 59,
+  "kind": "same_as",
+  "same_as": "jaden_new_hero"
+ },
+ {
+  "id": 60,
+  "kind": "story",
+  "name": "jaden_new_hero",
+  "opponent": "jaden",
+  "music": "story_duel"
+ },
+ {
+  "id": 61,
+  "kind": "story",
+  "name": "crony_a_elite",
+  "opponent": "crony_a",
+  "music": "chazz_duel"
+ },
+ {
+  "id": 62,
+  "kind": "story",
+  "name": "crony_b_elite",
+  "opponent": "crony_b",
+  "music": "chazz_duel"
+ },
+ {
+  "id": 63,
+  "kind": "story",
+  "name": "chazz_elite",
+  "opponent": "chazz",
+  "music": "chazz_duel"
+ },
+ {
+  "id": 64,
+  "kind": "story",
+  "name": "fontaine_dropout",
+  "opponent": "fontaine",
+  "music": "story_duel"
+ },
+ {
+  "id": 65,
+  "kind": "story",
+  "name": "syrus_power_bond",
+  "opponent": "syrus",
+  "setup": "power_bond"
+ },
+ {
+  "id": 66,
+  "kind": "story",
+  "name": "zane_strongest",
+  "opponent": "zane",
+  "music": "story_duel_2"
+ },
+ {
+  "id": 67,
+  "kind": "story",
+  "name": "zane_power",
+  "opponent": "zane",
+  "music": "story_duel"
+ },
+ {
+  "id": 68,
+  "kind": "story",
+  "name": "jasmine_obelisk_queen",
+  "opponent": "jasmine",
+  "music": "story_duel"
+ },
+ {
+  "id": 69,
+  "kind": "story",
+  "name": "mindy_obelisk_queen",
+  "opponent": "mindy",
+  "music": "story_duel"
+ },
+ {
+  "id": 70,
+  "kind": "story",
+  "name": "alexis_obelisk_queen",
+  "opponent": "alexis",
+  "music": "story_duel"
+ },
+ {
+  "id": 71,
+  "kind": "story",
+  "name": "sartyr_who",
+  "opponent": "sartyr",
+  "music": "story_duel"
+ },
+ {
+  "id": 72,
+  "kind": "story",
+  "name": "brier_coward",
+  "opponent": "brier",
+  "music": "story_duel_2"
+ },
+ {
+  "id": 73,
+  "kind": "story",
+  "name": "beauregard_snaps",
+  "opponent": "beauregard",
+  "music": "story_duel_2"
+ },
+ {
+  "id": 74,
+  "kind": "story",
+  "name": "jaden_no_hero",
+  "opponent": "jaden",
+  "music": "story_duel"
+ },
+ {
+  "id": 75,
+  "kind": "story",
+  "name": "torrey_occult",
+  "opponent": "torrey",
+  "deck": "torrey_occult",
+  "both_players": true,
+  "music": "occult_duel"
+ },
+ {
+  "id": 76,
+  "kind": "story",
+  "name": "pharaoh",
+  "opponent": "pharaoh",
+  "music": "story_duel"
+ },
+ {
+  "id": 77,
+  "kind": "story",
+  "name": "titan_shadow_duel",
+  "opponent": "shadow_duelist",
+  "music": "shadow_duel"
+ },
+ {
+  "id": 78,
+  "kind": "story",
+  "name": "chazz_showdown",
+  "opponent": "chazz",
+  "music": "chazz_duel"
+ },
+ {
+  "id": 79,
+  "kind": "story",
+  "name": "chazz_thunder",
+  "opponent": "chazz",
+  "deck": "ojama",
+  "music": "chazz_duel"
+ },
+ {
+  "id": 80,
+  "kind": "story",
+  "name": "beauregard_goblin_king",
+  "opponent": "beauregard",
+  "setup": "cyber_end",
+  "music": "shadow_duel"
+ },
+ {
+  "id": 81,
+  "kind": "story",
+  "name": "dimitri_yugi_deck",
+  "opponent": "dimitri",
+  "deck": "yugi",
+  "music": "story_duel_2"
+ },
+ {
+  "id": 82,
+  "kind": "story",
+  "name": "blair_maiden_in_love",
+  "opponent": "blair",
+  "music": "story_duel_2"
+ },
+ {
+  "id": 83,
+  "kind": "story",
+  "name": "damon_draw",
+  "opponent": "damon",
+  "deck": "damon_draw",
+  "both_players": true,
+  "music": "story_duel_2"
+ },
+ {
+  "id": 84,
+  "kind": "story",
+  "name": "torrey_psycho_shocker",
+  "opponent": "torrey",
+  "music": "shadow_duel"
+ },
+ {
+  "id": 85,
+  "kind": "story",
+  "name": "titan_archfiend",
+  "opponent": "shadow_duelist",
+  "music": "shadow_duel"
+ },
+ {
+  "id": 86,
+  "kind": "story",
+  "name": "bastion_seventh_deck",
+  "opponent": "bastion",
+  "music": "story_duel"
+ },
+ {
+  "id": 87,
+  "kind": "story",
+  "name": "festival_round_1",
+  "music": "festival_duel"
+ },
+ {
+  "id": 88,
+  "kind": "story",
+  "name": "festival_round_2",
+  "music": "festival_duel"
+ },
+ {
+  "id": 89,
+  "kind": "story",
+  "name": "festival_round_3",
+  "music": "festival_duel"
+ },
+ {
+  "id": 90,
+  "kind": "story",
+  "name": "jaden_festival_final",
+  "opponent": "jaden",
+  "music": "festival_duel"
+ },
+ {
+  "id": 91,
+  "kind": "story",
+  "name": "bastion_festival_final",
+  "opponent": "bastion",
+  "music": "festival_duel"
+ },
+ {
+  "id": 92,
+  "kind": "story",
+  "name": "zane_festival_final",
+  "opponent": "zane",
+  "music": "festival_duel"
+ },
+ {
+  "id": 93,
+  "kind": "story",
+  "name": "chazz_festival_final",
+  "opponent": "chazz",
+  "music": "festival_duel"
+ },
+ {
+  "id": 94,
+  "kind": "story",
+  "name": "jaden_teacher",
+  "opponent": "jaden",
+  "music": "story_duel"
+ },
+ {
+  "id": 95,
+  "kind": "story",
+  "name": "chumley_shut_in",
+  "opponent": "chumley",
+  "music": "advice_duel"
+ },
+ {
+  "id": 96,
+  "kind": "story",
+  "name": "jaden_advice",
+  "opponent": "jaden",
+  "music": "advice_duel"
+ },
+ {
+  "id": 97,
+  "kind": "story",
+  "name": "syrus_advice",
+  "opponent": "syrus",
+  "music": "advice_duel"
+ },
+ {
+  "id": 98,
+  "kind": "story",
+  "name": "chumley_advice",
+  "opponent": "chumley",
+  "music": "advice_duel"
+ },
+ {
+  "id": 99,
+  "kind": "story",
+  "name": "bastion_advice",
+  "opponent": "bastion",
+  "music": "advice_duel"
+ },
+ {
+  "id": 100,
+  "kind": "story",
+  "name": "alexis_advice",
+  "opponent": "alexis",
+  "music": "advice_duel"
+ },
+ {
+  "id": 101,
+  "kind": "story",
+  "name": "chazz_advice",
+  "opponent": "chazz",
+  "music": "advice_duel"
+ },
+ {
+  "id": 102,
+  "kind": "story",
+  "name": "zane_advice",
+  "opponent": "zane",
+  "music": "advice_duel"
+ },
+ {
+  "id": 103,
+  "kind": "story",
+  "name": "jasmine_advice",
+  "opponent": "jasmine",
+  "music": "advice_duel"
+ },
+ {
+  "id": 104,
+  "kind": "story",
+  "name": "mindy_advice",
+  "opponent": "mindy",
+  "music": "advice_duel"
+ },
+ {
+  "id": 105,
+  "kind": "story",
+  "name": "brier_advice",
+  "opponent": "brier",
+  "music": "advice_duel"
+ },
+ {
+  "id": 106,
+  "kind": "story",
+  "name": "beauregard_advice",
+  "opponent": "beauregard",
+  "music": "advice_duel"
+ },
+ {
+  "id": 107,
+  "kind": "story",
+  "name": "dimitri_advice",
+  "opponent": "dimitri",
+  "music": "advice_duel"
+ },
+ {
+  "id": 108,
+  "kind": "story",
+  "name": "damon_advice",
+  "opponent": "damon",
+  "music": "advice_duel"
+ },
+ {
+  "id": 109,
+  "kind": "story",
+  "name": "torrey_advice",
+  "opponent": "torrey",
+  "music": "advice_duel"
+ },
+ {
+  "id": 110,
+  "kind": "story",
+  "name": "blair_advice",
+  "opponent": "blair",
+  "music": "advice_duel"
+ },
+ {
+  "id": 111,
+  "kind": "story",
+  "name": "blair_1_advice",
+  "opponent": "blair_1",
+  "music": "advice_duel"
+ },
+ {
+  "id": 112,
+  "kind": "story",
+  "name": "jaden_new_year",
+  "opponent": "jaden",
+  "music": "story_duel"
+ },
+ {
+  "id": 113,
+  "kind": "story",
+  "name": "syrus_new_year",
+  "opponent": "syrus",
+  "music": "story_duel"
+ },
+ {
+  "id": 114,
+  "kind": "story",
+  "name": "chumley_new_year",
+  "opponent": "chumley",
+  "music": "story_duel"
+ },
+ {
+  "id": 115,
+  "kind": "story",
+  "name": "bastion_new_year",
+  "opponent": "bastion",
+  "music": "story_duel"
+ },
+ {
+  "id": 116,
+  "kind": "story",
+  "name": "chazz_new_year",
+  "opponent": "chazz",
+  "music": "story_duel"
+ },
+ {
+  "id": 117,
+  "kind": "story",
+  "name": "zane_new_year",
+  "opponent": "zane",
+  "music": "story_duel"
+ },
+ {
+  "id": 118,
+  "kind": "story",
+  "name": "chocolate_round_1",
+  "music": "story_duel"
+ },
+ {
+  "id": 119,
+  "kind": "story",
+  "name": "chocolate_round_2",
+  "music": "story_duel"
+ },
+ {
+  "id": 120,
+  "kind": "story",
+  "name": "alexis_chocolate_final",
+  "opponent": "alexis",
+  "music": "story_duel"
+ },
+ {
+  "id": 121,
+  "kind": "story",
+  "name": "jasmine_chocolate_final",
+  "opponent": "jasmine",
+  "music": "story_duel"
+ },
+ {
+  "id": 122,
+  "kind": "story",
+  "name": "mindy_chocolate_final",
+  "opponent": "mindy",
+  "music": "story_duel"
+ },
+ {
+  "id": 123,
+  "kind": "story",
+  "name": "fontaine_chocolate_final",
+  "opponent": "fontaine",
+  "music": "story_duel"
+ },
+ {
+  "id": 124,
+  "kind": "story",
+  "name": "blair_chocolate_final",
+  "opponent": "blair",
+  "music": "story_duel"
+ },
+ {
+  "id": 125,
+  "kind": "story",
+  "name": "dorothy_chocolate_final",
+  "opponent": "dorothy",
+  "music": "story_duel"
+ },
+ {
+  "id": 126,
+  "kind": "story",
+  "name": "sadie_chocolate_final",
+  "opponent": "sadie",
+  "music": "story_duel"
+ },
+ {
+  "id": 127,
+  "kind": "story",
+  "name": "sheppard_king_of_games",
+  "opponent": "sheppard",
+  "music": "story_duel"
+ },
+ {
+  "id": 128,
+  "kind": "story",
+  "name": "brier_goblin_king",
+  "opponent": "brier",
+  "music": "shadow_duel"
+ },
+ {
+  "id": 129,
+  "kind": "story",
+  "name": "zane_vs_dimitri_auto",
+  "scripted": true,
+  "music": "story_duel_2"
+ },
+ {
+  "id": 130,
+  "kind": "story",
+  "name": "alexis_new_year",
+  "opponent": "alexis",
+  "music": "story_duel"
+ },
+ {
+  "id": 131,
+  "kind": "story",
+  "name": "syrus_chocolate",
+  "opponent": "syrus",
+  "music": "story_duel"
+ },
+ {
+  "id": 132,
+  "kind": "story",
+  "name": "brier_chocolate",
+  "opponent": "brier",
+  "music": "story_duel"
+ },
+ {
+  "id": 133,
+  "kind": "story",
+  "name": "chumley_chocolate",
+  "opponent": "chumley",
+  "music": "story_duel"
+ },
+ {
+  "id": 134,
+  "kind": "story",
+  "name": "damon_chocolate",
+  "opponent": "damon",
+  "music": "story_duel"
+ },
+ {
+  "id": 135,
+  "kind": "story",
+  "name": "dimitri_chocolate",
+  "opponent": "dimitri",
+  "music": "story_duel"
+ },
+ {
+  "id": 136,
+  "kind": "story",
+  "name": "jaden_chocolate",
+  "opponent": "jaden",
+  "music": "story_duel"
+ },
+ {
+  "id": 137,
+  "kind": "story",
+  "name": "bastion_chocolate",
+  "opponent": "bastion",
+  "music": "story_duel"
+ },
+ {
+  "id": 138,
+  "kind": "story",
+  "name": "chazz_chocolate",
+  "opponent": "chazz",
+  "music": "story_duel"
+ },
+ {
+  "id": 139,
+  "kind": "story",
+  "name": "syrus_dorm_rep",
+  "opponent": "syrus",
+  "music": "festival_duel"
+ },
+ {
+  "id": 140,
+  "kind": "story",
+  "name": "gerard_dorm_rep",
+  "opponent": "gerard",
+  "music": "festival_duel"
+ },
+ {
+  "id": 141,
+  "kind": "story",
+  "name": "jaden_dorm_rep",
+  "opponent": "jaden",
+  "music": "festival_duel"
+ },
+ {
+  "id": 142,
+  "kind": "story",
+  "name": "chumley_dorm_rep",
+  "opponent": "chumley",
+  "music": "festival_duel"
+ },
+ {
+  "id": 143,
+  "kind": "story",
+  "name": "beauregard_dorm_rep",
+  "opponent": "beauregard",
+  "music": "festival_duel"
+ },
+ {
+  "id": 144,
+  "kind": "story",
+  "name": "brier_dorm_rep",
+  "opponent": "brier",
+  "music": "festival_duel"
+ },
+ {
+  "id": 145,
+  "kind": "story",
+  "name": "dimitri_dorm_rep",
+  "opponent": "dimitri",
+  "music": "festival_duel"
+ },
+ {
+  "id": 146,
+  "kind": "story",
+  "name": "bastion_dorm_rep",
+  "opponent": "bastion",
+  "music": "festival_duel"
+ },
+ {
+  "id": 147,
+  "kind": "story",
+  "name": "torrey_dorm_rep",
+  "opponent": "torrey",
+  "music": "festival_duel"
+ },
+ {
+  "id": 148,
+  "kind": "story",
+  "name": "zane_dorm_rep",
+  "opponent": "zane",
+  "music": "festival_duel"
+ },
+ {
+  "id": 149,
+  "kind": "story",
+  "name": "chazz_dorm_rep",
+  "opponent": "chazz",
+  "music": "festival_duel"
+ }
 ]

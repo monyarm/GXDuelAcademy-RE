@@ -8,8 +8,8 @@ struct Sprite *AllocateSprite(s16 x, s16 y, u16 tile) {
     if (list != NULL) {
         struct Sprite *sprite = list->sprites;
         s32 i;
-        for (i = 0; i < 128 && sprite->flags & SPRITE_USED; i++) sprite++;
-        if (i != 128) {
+        for (i = 0; i < SPRITE_COUNT && sprite->flags & SPRITE_USED; i++) sprite++;
+        if (i != SPRITE_COUNT) {
             sprite->x = x;
             sprite->y = y;
             sprite->origin_x = 0;

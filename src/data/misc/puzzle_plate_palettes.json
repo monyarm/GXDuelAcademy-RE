@@ -1,5 +1,7 @@
 {
  "domain": "puzzle_plate_palettes",
+ "description": "Puzzle plate palettes.",
+ "rom_consumer": "puzzle UI",
  "entries": [
   {
    "label": "puzzle_plate_palettes",

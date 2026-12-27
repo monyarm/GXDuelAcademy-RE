@@ -1,0 +1,10 @@
+{
+ "domain": "d_accs_exclude_assertions",
+ "description": "Assertion strings from duel/kernel/basic/d_accs_exclude.c.",
+ "rom_consumer": "src/c/duel/removeFromRemovedCards.c",
+ "entries": [
+  {
+   "c_snippet": "duel/kernel/basic/d_accs_exclude.c"
+  }
+ ]
+}

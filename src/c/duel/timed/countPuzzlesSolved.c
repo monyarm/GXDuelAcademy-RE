@@ -10,6 +10,6 @@ void CountPuzzlesSolved(void) {
     s32 i;
 
     FastClearMemory(TimedDuelScreen.solved, sizeof(TimedDuelScreen.solved));
-    for (i = 0; i < 68; i++)
+    for (i = 0; i < PUZZLE_COUNT; i++)
         if (SaveData.puzzles[i].won) TimedDuelScreen.solved[GetPuzzleLevel(i)]++;
 }

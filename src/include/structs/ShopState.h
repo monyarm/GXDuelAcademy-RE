@@ -1,6 +1,10 @@
 #ifndef SHOP_STATE_H
 #define SHOP_STATE_H
 
+#define SHOP_BASKET_MAX 99
+
+#include "packs.h"
+
 /* how the wheel of four packs turns */
 enum ShopTurnDirection
 {
@@ -54,7 +58,7 @@ struct ShopState
 {
     u32 basket_price;
     u16 basket_count;  /* packs, at most 99 */
-    u16 basket[49];    /* copies of each pack in the basket */
+    u16 basket[PACK_COUNT + 1]; /* copies of each pack in the basket */
     u32 packs_on_sale; /* a bit per pack, 32 to 63 in the second */
     u32 packs_on_sale_2;
     u8 single_pack:1;

@@ -1,7 +1,7 @@
 #include "global.h"
 #include "game/debug.h"
 #include "game/duel.h"
-#include "strings/rom_17D633C.h"
+#include "strings/duel_assertion_strings.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
 

@@ -1,5 +1,7 @@
 {
  "domain": "deck_menu_bubble_widths",
+ "description": "Widths of the deck-menu speech bubbles.",
+ "rom_consumer": "deck menu UI",
  "entries": [
   {
    "label": "deck_menu_bubble_widths",

@@ -5,6 +5,7 @@
 #include "structs/CardListParams.h"
 #include "structs/CardListScreen.h"
 #include "structs/DuelState.h"
+#include "structs/SaveData.h"
 
 void LoadCardListScreen(void);
 s32 FadeInCardList(void);
@@ -228,7 +229,7 @@ u16 RunDeckListCommands(void) {
             if (CardListData.tutorial) return 1;
             switch (CardListData.screen) {
                 case LIST_SCREEN_DECK_EDITOR:
-                    if (CardListData.main_count < 40) {
+                    if (CardListData.main_count < DECK_MIN_CARDS) {
                         ShowCardListMessage(LIST_MESSAGE_TOO_FEW_CARDS_IN_DECK);
                         PlaySfx(SOUND_ERROR);
                         break;

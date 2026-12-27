@@ -10,8 +10,8 @@ s32 EventBackground(const u16 *args) {
     u32 room = HIGH_BYTE(args[0]);
     u32 period = args[0] & 0xFF;
 
-    if (room == 26) room = SaveData.room;
-    if (period == 3) period = SaveData.period;
+    if (room == ROOM_CURRENT_ROOM) room = SaveData.room;
+    if (period == PERIOD_CURRENT_PERIOD) period = SaveData.period;
     LoadRoomBackground(room, period);
     RoomState.reload_background = 0;
     return 1;

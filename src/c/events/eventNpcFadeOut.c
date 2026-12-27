@@ -1,10 +1,10 @@
 #include "global.h"
 #include "gba/gba_bits.h"
 #include "structs/LayerManager.h"
+#include "characters.h"
 #include "structs/RoomState.h"
 
 #define FADE_FRAMES 20
-#define EVERYONE    36
 
 extern const u16 table_17D6F8C[];
 void SetLayerPriority(u16 layer, u32 on);
@@ -22,7 +22,7 @@ s32 EventNpcFadeOut(const u16 *args) {
         RoomState.wait_frames = 0;
         RoomState.command_started = 1;
         for (i = 0; i <= 1; i++) {
-            if (RoomNpcs.manager.layers[i].character == character || character == EVERYONE) {
+            if (RoomNpcs.manager.layers[i].character == character || character == CHARACTER_EVERYONE) {
                 SetLayerPriority(i, 3);
                 found = 1;
             }
@@ -41,7 +41,7 @@ s32 EventNpcFadeOut(const u16 *args) {
         switch (RoomState.wait_frames) {
             case 0:
                 for (i = 0; i <= 1; i++) {
-                    if (RoomNpcs.manager.layers[i].character == character || character == EVERYONE) {
+                    if (RoomNpcs.manager.layers[i].character == character || character == CHARACTER_EVERYONE) {
                         RoomNpcs.slides[i].x = table_17D6F8C[1];
                         RoomNpcs.slides[i].y = 88;
                         SetLayerPosition(i, POSITION(table_17D6F8C[1], 88));
@@ -51,7 +51,7 @@ s32 EventNpcFadeOut(const u16 *args) {
                 break;
             case -1:
                 for (i = 0; i <= 1; i++)
-                    if (RoomNpcs.manager.layers[i].character == character || character == EVERYONE)
+                    if (RoomNpcs.manager.layers[i].character == character || character == CHARACTER_EVERYONE)
                         SetLayerPriority(i, 1);
                 REG_BLDALPHA = BLDALPHA_BUILD(BLEND_FULL, BLEND_FULL);
                 REG_BLDCNT =

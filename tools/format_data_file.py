@@ -58,8 +58,13 @@ def main() -> int:
     if len(sys.argv) != 3:
         raise SystemExit('usage: format_data_file.py <input.json> <output.c>')
     src, out = sys.argv[1], sys.argv[2]
+    expected = os.path.splitext(os.path.basename(src))[0]
     with open(src, encoding='utf-8') as f:
         data = json.load(f)
+    assert data.get('domain') == expected, f'{src}: domain {data.get("domain")!r} does not match filename {expected!r}'
+    assert isinstance(data.get('description'), str) and data['description'], f'{src}: missing description'
+    assert isinstance(data.get('rom_consumer'), str) and data['rom_consumer'], f'{src}: missing rom_consumer'
+    assert isinstance(data.get('entries'), list), f'{src}: entries must be a list'
 
     def build(region):
         cd = cdata.CData()

@@ -11,7 +11,7 @@ import json
 import os
 import struct
 
-from gxda import cards, characters, duels, jsonc, locations, paths, rom, shop, songs, sound, tokens
+from gxda import cards, characters, duels, flags, jsonc, locations, paths, rom, shop, songs, sound, tokens
 from gxda.slug import unique_slugs
 
 TABLE, STREAM, END = 0x13EB200, 0x13EBB90, 0x13F6012
@@ -52,7 +52,7 @@ def enums() -> dict:
     out = {name: make(enumerate(values)) for name, values in raw.get('enums', {}).items()}
     out['command'] = make((int(op), c['name'].rstrip('?')) for op, c in raw['step'].items())
     out |= {
-        'character': make((i, c.get('slug') or c.get('en_short') or c.get('en')) for i, c in enumerate(characters.load())),
+        'character': make((i, c.get('slug') or c.get('names', {}).get('short') or c.get('names', {}).get('en')) for i, c in enumerate(characters.load())),
         'room': make((r['code'], r['display_name']) for r in locations.load()),
         'pack': make(enumerate(p['name'] for p in shop.packs())),
         'card': make((i + 1, c['name']) for i, c in enumerate(card_list)),
@@ -68,7 +68,7 @@ def enums() -> dict:
     out['song'], out['sfx'] = make(enumerate(song)), make(enumerate(sfx))
     out['music'] = make(enumerate(['stop', 'song_of_the_day', *song]))
     out['sound'] = make(enumerate(['stop', *sfx]))
-    out['flag'] = make(enumerate(jsonc.load_jsonc(FLAGS)))
+    out['flag'] = make((entry['id'], entry.get('name')) for entry in flags.load())
     out['event'] = make((int(n), name) for n, name in jsonc.load_jsonc(EVENT_NAMES).items())
     duel = duels.names(duels.load())
     out['duel'] = duel, {n: i for i, n in duel.items()}

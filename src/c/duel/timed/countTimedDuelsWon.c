@@ -10,6 +10,6 @@ void CountTimedDuelsWon(void) {
     s32 i;
 
     FastClearMemory(TIMED_DUEL_SELECT->won, sizeof(TIMED_DUEL_SELECT->won));
-    for (i = 0; i < 100; i++)
+    for (i = 0; i < TIMED_DUEL_COUNT; i++)
         if (SaveData.timed_duels[i].won) TIMED_DUEL_SELECT->won[GetTimedDuelTier(i) - 1]++;
 }

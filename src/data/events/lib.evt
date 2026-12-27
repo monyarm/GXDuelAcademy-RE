@@ -6,24 +6,24 @@
 scene <who> approaches [<mood=neutral>] [music <song=duel_challenge>]:
     stage:
         npc <who> <mood> off_right facing left
-    music <song>
-    wait 30
-    window_open
+    play music <song>
+    pause 30
+    window show
     move <who> center 20
 
 # Small talk on the way, with the sound of the room before it.
 scene <who> strolls by [<mood=neutral>]:
     stage:
         npc <who> <mood> off_left_2 facing right
-    window_open
-    sound stop
+    window show
+    play sound stop
     move <who> center 30
 
 # On the stage of a festival, with applause.
 scene <who> takes the stage [<mood=happy>]:
-    music school_event
-    sound cheering
-    window_open
+    play music school_event
+    play sound cheering
+    window show
     npc <who> <mood> off_left_2 facing right
     move <who> center 30
 
@@ -33,7 +33,7 @@ scene <who> returns [<mood=neutral>] [facing <side=left>] [music <song=song_of_t
     stage:
         window
         npc <who> <mood> center facing <side>
-    music <song>
+    play music <song>
 
 # The same without music.
 scene <who> stays [<mood=neutral>] [facing <side=left>]:
@@ -42,9 +42,9 @@ scene <who> stays [<mood=neutral>] [facing <side=left>]:
         npc <who> <mood> center facing <side>
 
 scene arrive at <room> [after <frames=60>]:
-    goto_room <room>
-    wait <frames>
-    window_open
+    enter <room>
+    pause <frames>
+    window show
 
 scene <who> enters from right [<mood=neutral>] [to <place=center>] [facing <side=left>] [in <frames=30>] [slot <slot>] [together]:
     npc <who> <mood> off_right [slot <slot>] facing <side>

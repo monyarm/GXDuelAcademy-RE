@@ -4,5 +4,5 @@
 void OpenRooms(void) {
     u32 i;
 
-    for (i = 1; i < 26; i++) SaveData.rooms[i].closed = 0;
+    for (i = 1; i < ROOM_COUNT; i++) SaveData.rooms[i].closed = 0;
 }

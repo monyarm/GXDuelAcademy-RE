@@ -1,202 +1,185 @@
-// Event flags (the bit array at 0x2005B08; set_flag, clear_flag, if flag): the place in the list is
-// the flag's number, so a new flag goes at the end.  null: no use found yet, free or only in code.
-// The comments name the event or function that shows what the flag means.
-[
-  // 0
-  null,
-  "got_dorm",   // event 4
-  "day_over",   // cleared when a day starts (_F_0809FB74)
-  "heard_entrance_speech",   // event 3
-  "first_night_done",   // event 5
-  "saw_jadens_new_hero",   // 530
-  "chazz_is_angry",   // 1 in 3 after refused_chazz (EventEnd)
-  "saw_power_bond",   // 561
-  "coward_brothers_got_serious",   // 589
-  "beat_beauregard",   // 589
-  // 10
-  "saw_heroes_scolded",   // 597
-  null,
-  "exam_exempt",   // 635, 654; the exam is skipped
-  "beat_obelisk_queens",   // 573
-  "became_king_of_games",   // EventGraduation
-  "school_champion",   // 1005; read nowhere
-  "beat_sheppard",   // 1005
-  "gerard_interview_done",   // 630
-  "chazz_left",   // 635
-  "bastion_seventh_deck_done",   // 678
-  // 20
-  "chazz_came_back",   // 642
-  "week_planned",   // the weekly scheduler (_F_080CD2A4)
-  "knows_blairs_secret",   // 659
-  "damon_returned",   // 668
-  "damon_missing",   // 666
-  "card_thief_caught",   // 648
-  "heard_ghost_voices",   // 589
-  "chazz_return_pending",   // 635, until it is planned (PlanFixedEvents)
-  "crowler_hired_shadow_duelist",   // 673
-  null,
-  // 30
-  null,
-  null,
-  "cronies_asked_for_help",   // 697
-  "saw_zane_vs_syrus",   // 563
-  null,
-  "beat_zane",   // 568
-  "beat_psycho_torrey",   // 605
-  null,
-  null,
-  null,
-  // 40
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  // 50
-  "festival_planned",   // 683
-  "christmas_planned",
-  "new_year_planned",
-  null,
-  "valentine_planned",   // 715
-  "reverse_valentine_planned",   // 726
-  "won_valentine_tournament",   // 715
-  "shadow_duelist_1",   // 615
-  "shadow_duelist_2",   // 615
-  "shadow_duelist_3",   // 615
-  // 60
-  "syrus_sighted",   // 542, unfinished
-  "refused_chazz",   // 110-126, until the script ends
-  "chazz_ambush_done",   // 546
-  "moved_to_obelisk",   // SetPlayerDormFlags
-  "moved_to_ra",   // SetPlayerDormFlags
-  "changed_dorm",   // SetPlayerDormFlags
-  "beat_yugis_deck",   // 654
-  "chumley_cheered_me_up",   // 534
-  "gerard_festival_gift",   // 683, whoever wins
-  "dueled_at_harbor",   // EventDuel
-  // 70
-  "dueled_at_volcano",   // EventDuel
-  "new_packs_october_planned",   // the days a new Basic pack comes out (PlanFixedEvents)
-  "new_packs_november_planned",
-  "new_packs_january_planned",
-  "new_packs_february_planned",
-  "new_packs_march_planned",
-  "new_packs_april_planned",
-  "new_packs_may_planned",
-  "new_packs_june_planned",
-  "home_for_the_night",   // EnterMapPlace, until the next day
-  // 80
-  "more_tutorials",   // 9 of the 11 tutorial chapters are open (CountPuzzleLevels)
-  "all_tutorials",
-  "exam_topic_announced",   // 387
-  "dorothy_gift_pending",   // 1009, 1012
-  "talked_to_sartyr_today",   // EventSay
-  "chocolate_from_alexis",   // 715, 726
-  "chocolate_from_jasmine",
-  "chocolate_from_mindy",
-  "chocolate_from_fontaine",
-  "chocolate_from_blair",
-  // 90
-  "chocolate_from_sadie",
-  "walked_home_with_jaden",   // 1072
-  "walked_home_twice_with_jaden",
-  "beach_duel_with_jaden",
-  "walked_home_with_syrus",
-  "walked_home_twice_with_syrus",
-  "beach_duel_with_syrus",
-  "walked_home_with_chumley",
-  "walked_home_twice_with_chumley",
-  "beach_duel_with_chumley",
-  // 100
-  "walked_home_with_bastion",
-  "walked_home_twice_with_bastion",
-  "beach_duel_with_bastion",
-  "walked_home_with_alexis",
-  "walked_home_twice_with_alexis",
-  "beach_duel_with_alexis",
-  "walked_home_with_chazz",
-  "walked_home_twice_with_chazz",
-  "beach_duel_with_chazz",
-  "walked_home_with_zane",
-  // 110
-  "walked_home_twice_with_zane",
-  "beach_duel_with_zane",
-  "heard_duel_points",   // hints and rumors, events 450-495 in order
-  "hint_ra_unlocked",   // EventRankDormCheck
-  "heard_dorm_switch",
-  "heard_raise_your_rank",
-  "heard_win_duels",
-  "hint_obelisk_unlocked",   // EventRankDormCheck
-  "heard_prepare_for_tests",
-  "heard_blair_looks_like_a_girl",
-  // 120
-  "heard_gerard_looks_old",
-  "heard_chazz_loses_temper",
-  "heard_fontaine_is_kind",
-  "heard_syrus_in_the_morning",
-  "heard_zane_reward",
-  "heard_prowler",
-  "heard_sartyr_gets_lonely",
-  "heard_brier_and_beauregard",
-  "heard_blair_at_harbor",
-  "heard_jinzo_club",
-  // 130
-  "heard_real_headmaster",
-  "heard_shadow_games",
-  "heard_thief_meet_everyone",
-  "heard_chazz_keeps_losing",
-  "heard_school_representative",
-  "heard_rival_school",
-  "heard_card_thief",
-  "heard_yugi_deck_exhibit",
-  "heard_blair_at_boys_dorm",
-  "heard_damon_flees",
-  // 140
-  "heard_crowler_revenge",
-  "heard_bastion_anti_jaden_deck",
-  "heard_festival",
-  "heard_festival_next_month",
-  "heard_chazz_dropped_out",
-  "saw_the_real_headmaster",   // 610
-  "passed_occult_test",   // 600
-  "left_my_room",   // _F_080EEC40, until the next day
-  "heard_staying_indoors",
-  "festival_over",   // 683
-  // 150
-  "heard_gerard_cheering",
-  "heard_going_home_together",
-  "heard_christmas",
-  "heard_new_year",
-  "heard_valentine",
-  "valentine_over",   // 715
-  "heard_reverse_valentine",
-  "heard_gifts_for_the_girls",
-  "crowler_doubt_planned",   // event 568 (ChooseMail)
-  "duel_points_rumor_planned",   // the rumors above, planned by the scheduler (PlanWeekEvents)
-  // 160
-  null,
-  "raise_your_rank_rumor_planned",
-  "chazz_loses_temper_rumor_planned",
-  "zane_reward_rumor_planned",
-  "prowler_rumor_planned",
-  "jinzo_club_rumor_planned",
-  "chazz_keeps_losing_rumor_planned",
-  "school_representative_rumor_planned",
-  "rival_school_rumor_planned",
-  "card_thief_rumor_planned",
-  // 170
-  "yugi_deck_exhibit_rumor_planned",
-  "damon_flees_rumor_planned",
-  null,
-  null,
-  "christmas_rumor_planned",
-  "valentine_rumor_planned",
-  "reverse_valentine_rumor_planned",
-  "king_of_games_ceremony",   // EventRankDormCheck, 360
-  "map_event_pending"   // _F_0809F68C
-]
+// Event flags (enum Flag; the bit array in SaveData.flags). Explicit ids preserve ROM numbers when flags are reordered or added.
+{
+  "description": "Event flags (enum Flag; the bit array in SaveData.flags). Explicit ids preserve ROM numbers when flags are reordered or added.",
+  "flags": [
+    {"id": 0},
+    {"id": 1, "name": "got_dorm", "description": "event 4"},
+    {"id": 2, "name": "day_over", "description": "cleared when a day starts (_F_0809FB74)"},
+    {"id": 3, "name": "heard_entrance_speech", "description": "event 3"},
+    {"id": 4, "name": "first_night_done", "description": "event 5"},
+    {"id": 5, "name": "saw_jadens_new_hero", "description": "530"},
+    {"id": 6, "name": "chazz_is_angry", "description": "1 in 3 after refused_chazz (EventEnd)"},
+    {"id": 7, "name": "saw_power_bond", "description": "561"},
+    {"id": 8, "name": "coward_brothers_got_serious", "description": "589"},
+    {"id": 9, "name": "beat_beauregard", "description": "589"},
+    {"id": 10, "name": "saw_heroes_scolded", "description": "597"},
+    {"id": 11},
+    {"id": 12, "name": "exam_exempt", "description": "635, 654; the exam is skipped"},
+    {"id": 13, "name": "beat_obelisk_queens", "description": "573"},
+    {"id": 14, "name": "became_king_of_games", "description": "EventGraduation"},
+    {"id": 15, "name": "school_champion", "description": "1005; read nowhere"},
+    {"id": 16, "name": "beat_sheppard", "description": "1005"},
+    {"id": 17, "name": "gerard_interview_done", "description": "630"},
+    {"id": 18, "name": "chazz_left", "description": "635"},
+    {"id": 19, "name": "bastion_seventh_deck_done", "description": "678"},
+    {"id": 20, "name": "chazz_came_back", "description": "642"},
+    {"id": 21, "name": "week_planned", "description": "the weekly scheduler (_F_080CD2A4)"},
+    {"id": 22, "name": "knows_blairs_secret", "description": "659"},
+    {"id": 23, "name": "damon_returned", "description": "668"},
+    {"id": 24, "name": "damon_missing", "description": "666"},
+    {"id": 25, "name": "card_thief_caught", "description": "648"},
+    {"id": 26, "name": "heard_ghost_voices", "description": "589"},
+    {"id": 27, "name": "chazz_return_pending", "description": "635, until it is planned (PlanFixedEvents)"},
+    {"id": 28, "name": "crowler_hired_shadow_duelist", "description": "673"},
+    {"id": 29},
+    {"id": 30},
+    {"id": 31},
+    {"id": 32, "name": "cronies_asked_for_help", "description": "697"},
+    {"id": 33, "name": "saw_zane_vs_syrus", "description": "563"},
+    {"id": 34},
+    {"id": 35, "name": "beat_zane", "description": "568"},
+    {"id": 36, "name": "beat_psycho_torrey", "description": "605"},
+    {"id": 37},
+    {"id": 38},
+    {"id": 39},
+    {"id": 40},
+    {"id": 41},
+    {"id": 42},
+    {"id": 43},
+    {"id": 44},
+    {"id": 45},
+    {"id": 46},
+    {"id": 47},
+    {"id": 48},
+    {"id": 49},
+    {"id": 50, "name": "festival_planned", "description": "683"},
+    {"id": 51, "name": "christmas_planned"},
+    {"id": 52, "name": "new_year_planned"},
+    {"id": 53},
+    {"id": 54, "name": "valentine_planned", "description": "715"},
+    {"id": 55, "name": "reverse_valentine_planned", "description": "726"},
+    {"id": 56, "name": "won_valentine_tournament", "description": "715"},
+    {"id": 57, "name": "shadow_duelist_1", "description": "615"},
+    {"id": 58, "name": "shadow_duelist_2", "description": "615"},
+    {"id": 59, "name": "shadow_duelist_3", "description": "615"},
+    {"id": 60, "name": "syrus_sighted", "description": "542, unfinished"},
+    {"id": 61, "name": "refused_chazz", "description": "110-126, until the script ends"},
+    {"id": 62, "name": "chazz_ambush_done", "description": "546"},
+    {"id": 63, "name": "moved_to_obelisk", "description": "SetPlayerDormFlags"},
+    {"id": 64, "name": "moved_to_ra", "description": "SetPlayerDormFlags"},
+    {"id": 65, "name": "changed_dorm", "description": "SetPlayerDormFlags"},
+    {"id": 66, "name": "beat_yugis_deck", "description": "654"},
+    {"id": 67, "name": "chumley_cheered_me_up", "description": "534"},
+    {"id": 68, "name": "gerard_festival_gift", "description": "683, whoever wins"},
+    {"id": 69, "name": "dueled_at_harbor", "description": "EventDuel"},
+    {"id": 70, "name": "dueled_at_volcano", "description": "EventDuel"},
+    {"id": 71, "name": "new_packs_october_planned", "description": "the days a new Basic pack comes out (PlanFixedEvents)"},
+    {"id": 72, "name": "new_packs_november_planned"},
+    {"id": 73, "name": "new_packs_january_planned"},
+    {"id": 74, "name": "new_packs_february_planned"},
+    {"id": 75, "name": "new_packs_march_planned"},
+    {"id": 76, "name": "new_packs_april_planned"},
+    {"id": 77, "name": "new_packs_may_planned"},
+    {"id": 78, "name": "new_packs_june_planned"},
+    {"id": 79, "name": "home_for_the_night", "description": "EnterMapPlace, until the next day"},
+    {"id": 80, "name": "more_tutorials", "description": "9 of the 11 tutorial chapters are open (CountPuzzleLevels)"},
+    {"id": 81, "name": "all_tutorials"},
+    {"id": 82, "name": "exam_topic_announced", "description": "387"},
+    {"id": 83, "name": "dorothy_gift_pending", "description": "1009, 1012"},
+    {"id": 84, "name": "talked_to_sartyr_today", "description": "EventSay"},
+    {"id": 85, "name": "chocolate_from_alexis", "description": "715, 726"},
+    {"id": 86, "name": "chocolate_from_jasmine"},
+    {"id": 87, "name": "chocolate_from_mindy"},
+    {"id": 88, "name": "chocolate_from_fontaine"},
+    {"id": 89, "name": "chocolate_from_blair"},
+    {"id": 90, "name": "chocolate_from_sadie"},
+    {"id": 91, "name": "walked_home_with_jaden", "description": "1072"},
+    {"id": 92, "name": "walked_home_twice_with_jaden"},
+    {"id": 93, "name": "beach_duel_with_jaden"},
+    {"id": 94, "name": "walked_home_with_syrus"},
+    {"id": 95, "name": "walked_home_twice_with_syrus"},
+    {"id": 96, "name": "beach_duel_with_syrus"},
+    {"id": 97, "name": "walked_home_with_chumley"},
+    {"id": 98, "name": "walked_home_twice_with_chumley"},
+    {"id": 99, "name": "beach_duel_with_chumley"},
+    {"id": 100, "name": "walked_home_with_bastion"},
+    {"id": 101, "name": "walked_home_twice_with_bastion"},
+    {"id": 102, "name": "beach_duel_with_bastion"},
+    {"id": 103, "name": "walked_home_with_alexis"},
+    {"id": 104, "name": "walked_home_twice_with_alexis"},
+    {"id": 105, "name": "beach_duel_with_alexis"},
+    {"id": 106, "name": "walked_home_with_chazz"},
+    {"id": 107, "name": "walked_home_twice_with_chazz"},
+    {"id": 108, "name": "beach_duel_with_chazz"},
+    {"id": 109, "name": "walked_home_with_zane"},
+    {"id": 110, "name": "walked_home_twice_with_zane"},
+    {"id": 111, "name": "beach_duel_with_zane"},
+    {"id": 112, "name": "heard_duel_points", "description": "hints and rumors, events 450-495 in order"},
+    {"id": 113, "name": "hint_ra_unlocked", "description": "EventRankDormCheck"},
+    {"id": 114, "name": "heard_dorm_switch"},
+    {"id": 115, "name": "heard_raise_your_rank"},
+    {"id": 116, "name": "heard_win_duels"},
+    {"id": 117, "name": "hint_obelisk_unlocked", "description": "EventRankDormCheck"},
+    {"id": 118, "name": "heard_prepare_for_tests"},
+    {"id": 119, "name": "heard_blair_looks_like_a_girl"},
+    {"id": 120, "name": "heard_gerard_looks_old"},
+    {"id": 121, "name": "heard_chazz_loses_temper"},
+    {"id": 122, "name": "heard_fontaine_is_kind"},
+    {"id": 123, "name": "heard_syrus_in_the_morning"},
+    {"id": 124, "name": "heard_zane_reward"},
+    {"id": 125, "name": "heard_prowler"},
+    {"id": 126, "name": "heard_sartyr_gets_lonely"},
+    {"id": 127, "name": "heard_brier_and_beauregard"},
+    {"id": 128, "name": "heard_blair_at_harbor"},
+    {"id": 129, "name": "heard_jinzo_club"},
+    {"id": 130, "name": "heard_real_headmaster"},
+    {"id": 131, "name": "heard_shadow_games"},
+    {"id": 132, "name": "heard_thief_meet_everyone"},
+    {"id": 133, "name": "heard_chazz_keeps_losing"},
+    {"id": 134, "name": "heard_school_representative"},
+    {"id": 135, "name": "heard_rival_school"},
+    {"id": 136, "name": "heard_card_thief"},
+    {"id": 137, "name": "heard_yugi_deck_exhibit"},
+    {"id": 138, "name": "heard_blair_at_boys_dorm"},
+    {"id": 139, "name": "heard_damon_flees"},
+    {"id": 140, "name": "heard_crowler_revenge"},
+    {"id": 141, "name": "heard_bastion_anti_jaden_deck"},
+    {"id": 142, "name": "heard_festival"},
+    {"id": 143, "name": "heard_festival_next_month"},
+    {"id": 144, "name": "heard_chazz_dropped_out"},
+    {"id": 145, "name": "saw_the_real_headmaster", "description": "610"},
+    {"id": 146, "name": "passed_occult_test", "description": "600"},
+    {"id": 147, "name": "left_my_room", "description": "_F_080EEC40, until the next day"},
+    {"id": 148, "name": "heard_staying_indoors"},
+    {"id": 149, "name": "festival_over", "description": "683"},
+    {"id": 150, "name": "heard_gerard_cheering"},
+    {"id": 151, "name": "heard_going_home_together"},
+    {"id": 152, "name": "heard_christmas"},
+    {"id": 153, "name": "heard_new_year"},
+    {"id": 154, "name": "heard_valentine"},
+    {"id": 155, "name": "valentine_over", "description": "715"},
+    {"id": 156, "name": "heard_reverse_valentine"},
+    {"id": 157, "name": "heard_gifts_for_the_girls"},
+    {"id": 158, "name": "crowler_doubt_planned", "description": "event 568 (ChooseMail)"},
+    {"id": 159, "name": "duel_points_rumor_planned", "description": "the rumors above, planned by the scheduler (PlanWeekEvents)"},
+    {"id": 160},
+    {"id": 161, "name": "raise_your_rank_rumor_planned"},
+    {"id": 162, "name": "chazz_loses_temper_rumor_planned"},
+    {"id": 163, "name": "zane_reward_rumor_planned"},
+    {"id": 164, "name": "prowler_rumor_planned"},
+    {"id": 165, "name": "jinzo_club_rumor_planned"},
+    {"id": 166, "name": "chazz_keeps_losing_rumor_planned"},
+    {"id": 167, "name": "school_representative_rumor_planned"},
+    {"id": 168, "name": "rival_school_rumor_planned"},
+    {"id": 169, "name": "card_thief_rumor_planned"},
+    {"id": 170, "name": "yugi_deck_exhibit_rumor_planned"},
+    {"id": 171, "name": "damon_flees_rumor_planned"},
+    {"id": 172},
+    {"id": 173},
+    {"id": 174, "name": "christmas_rumor_planned"},
+    {"id": 175, "name": "valentine_rumor_planned"},
+    {"id": 176, "name": "reverse_valentine_rumor_planned"},
+    {"id": 177, "name": "king_of_games_ceremony", "description": "EventRankDormCheck, 360"},
+    {"id": 178, "name": "map_event_pending", "description": "_F_0809F68C"}
+  ]
+}

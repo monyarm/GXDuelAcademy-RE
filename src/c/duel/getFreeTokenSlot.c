@@ -7,7 +7,7 @@
 u32 GetFreeTokenSlot(u32 player) {
     s32 slot;
 
-    for (slot = 100; slot < 127; slot++)
+    for (slot = TOKEN_SLOT_FIRST; slot < TOKEN_SLOT_FIRST + TOKEN_SLOT_COUNT; slot++)
         if (Duelist[player].cards[slot].zone == 255) return LOCATION(player, slot);
     return 255;
 }

@@ -550,7 +550,7 @@ s32 PlanWeekEvents(void) {
     if (event_day == 0 && SaveData.today > 6) {
         do {
             script = 0;
-            character = Mod(Random(), 36);
+            character = Mod(Random(), CHARACTER_COUNT);
             event_day++;
             switch (character) {
                 case CHARACTER_JADEN:

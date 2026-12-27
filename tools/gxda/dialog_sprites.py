@@ -57,7 +57,7 @@ def load() -> dict:
     _, offs = _region_offs()
     tiles, pals, lays = (_ptrs(offs.map_offset(o), n) for o in (TILES, PALETTES, LAYOUTS))
     chars = characters.load()
-    stems = slug.unique_slugs([chars[c].get('en') or chars[c].get('portrait') or f'portrait_{c}'
+    stems = slug.unique_slugs([chars[c].get('names', {}).get('en') or chars[c].get('portrait') or f'portrait_{c}'
                                for c in range(n)], strip_escapes=True, fallback='portrait')
     sets = {t: _ptrs(t, SET_SIZE) for t in tiles}
     exprs = {a: _ptrs(a, EXPRESSIONS) for a in lays}

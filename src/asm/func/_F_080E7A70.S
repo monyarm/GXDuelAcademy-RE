@@ -360,7 +360,7 @@ F_080E7A70:
 .L_skip_19:
     movs	r0, #120
     movs	r1, #50
-    ldr	r2, =table_17D7A44
+    ldr	r2, =versus_text
     bl	F_080E7998
     ldr	r0, =0x00300088
     add	r1, r7, #0

@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/TextState.h"
 
-extern const u16 table_17EDD54[];
+extern const u16 pulse_palette_ramp[];
 
 void PulsePaletteColor(u16 palette, u16 color, u16 time) {
     u16 *entry = (u16 *)OBJ_PALETTE(palette);
@@ -9,5 +9,5 @@ void PulsePaletteColor(u16 palette, u16 color, u16 time) {
 
     entry += color;
     step = time % 14u;
-    *entry = table_17EDD54[step];
+    *entry = pulse_palette_ramp[step];
 }

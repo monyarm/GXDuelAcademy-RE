@@ -18,6 +18,11 @@ def load():
         return json.load(f)
 
 
+def name(character: dict, field: str = 'en') -> str:
+    """A character's name field: full 'en', 'short', or 'jp'."""
+    return character.get('names', {}).get(field, '')
+
+
 def save(characters: list) -> None:
     with open(CHARACTERS_JSON, 'w', encoding='utf-8') as f:
         json.dump(characters, f, ensure_ascii=False, indent=1)
@@ -31,7 +36,7 @@ def portrait_stems(characters: list) -> list:
     assert len(characters) >= n, len(characters)
     names = []
     for i in range(n):
-        en = characters[i].get('portrait') or characters[i].get('en', '')
+        en = characters[i].get('portrait') or name(characters[i])
         names.append(en if en else f'unknown_{i}')
     stems = slug.unique_slugs(names, strip_escapes=True, fallback='duelist')
     assert len(set(stems)) == len(stems), 'portrait stems are not unique'

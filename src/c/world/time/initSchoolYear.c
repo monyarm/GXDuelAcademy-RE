@@ -2,6 +2,7 @@
 #include "structs/SaveData.h"
 #include "characters.h"
 #include "counters.h"
+#include "flags.h"
 #include "game/plan.h"
 #include "rooms.h"
 #include "schedule.h"
@@ -28,7 +29,7 @@ void InitSchoolYear(void) {
     player->normal_spells_used = 0;
     player->normal_traps_used = 0;
     player->duel_feats = 0;
-    for (i = 0; i < 36; i++) {
+    for (i = 0; i < CHARACTER_COUNT; i++) {
         character->present = 0;
         character->mail_unlocked = 0;
         character->met = 0;
@@ -40,14 +41,14 @@ void InitSchoolYear(void) {
         character->unk_A = 0;
         character++;
     }
-    for (i = 0; i < 26; i++) {
+    for (i = 0; i < ROOM_COUNT; i++) {
         SaveData.rooms[i].open = 0;
         SaveData.rooms[i].closed = 0;
         SaveData.rooms[i].character = 0;
     }
-    for (i = 0; i < 384; i++) {
+    for (i = 0; i < DAYS_COUNT; i++) {
         day->day = 0;
-        day->period = 3; /* none */
+        day->period = PERIOD_CURRENT_PERIOD; /* none */
         day->character = CHARACTER_BASTION;
         day->room = ROOM_CURRENT_ROOM;
         day->busy = 0;
@@ -61,13 +62,13 @@ void InitSchoolYear(void) {
     SaveData.day_count = 0;
     SaveData.unk_5B06 = 0;
     SaveData.days[0].day = 0xFFFF; /* not used; sorts before all */
-    for (i = 0; i < 12; i++) SaveData.flags[i] = 0;
-    for (i = 0; i < 201; i++) {
+    for (i = 0; i < (FLAG_COUNT + 15) / 16; i++) SaveData.flags[i] = 0;
+    for (i = 0; i < EXAM_QUESTION_COUNT; i++) {
         SaveData.exam_questions[i].asked = 0;
         SaveData.exam_questions[i].right = 0;
         SaveData.exam_questions[i].picked = 0;
     }
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < COUNTER_COUNT; i++) {
         SaveData.counters[i].running = 0;
         SaveData.counters[i].daily = 0;
         SaveData.counters[i].keep = 0;

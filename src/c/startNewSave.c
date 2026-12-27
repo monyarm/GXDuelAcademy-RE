@@ -21,7 +21,7 @@ void StartNewSave(void) {
     SaveData.player.rank = RANK_APPRENTICE_DUELIST;
     WriteStarterDecks();
     SaveData.today = 0;
-    SaveData.room = 26;
+    SaveData.room = ROOM_CURRENT_ROOM;
     SaveData.period = 0;
     JustReturns3();
     InitSchoolYear();

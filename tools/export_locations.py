@@ -7,7 +7,7 @@ ROM-derived; nothing is authored.
 
 ROM layout (see docs/RE/research/location_thumbnails.md; bus addresses are
 +0x08000000):
-  0x09772E14  root table, 6 words -> 6 x 26-entry pointer tables
+  0x09772E14  root table, 6 words -> 6 x NUM_LOCATIONS-entry pointer tables
               (bitmaps morning/afternoon/night, then palettes)
   bitmap ptr -> 4-byte header + 6144 bytes (96x64 8bpp tiled)
   palette ptr -> 128 bytes (64 colors, BGR555)
@@ -32,7 +32,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from gxda import locations, paths, rom  # noqa: E402
 
-NUM_LOCATIONS = 26
+NUM_LOCATIONS = locations.NUM_LOCATIONS
 PERIODS = ('morning', 'afternoon', 'night')
 ROOT = 0x1772E14           # file offset (bus - 0x08000000)
 BMP_SIZE = 6144            # 96x64, 8bpp tiled

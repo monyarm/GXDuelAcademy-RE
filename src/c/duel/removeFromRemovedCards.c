@@ -2,7 +2,7 @@
 #include "game/debug.h"
 #include "game/duel.h"
 #include "structs/Duelist.h"
-#include "strings/rom_17D6184.h"
+#include "strings/d_accs_exclude_assertions.h"
 
 /* takes a card out of its owner's removed cards and moves those behind it up */
 void RemoveFromRemovedCards(s32 location) {
