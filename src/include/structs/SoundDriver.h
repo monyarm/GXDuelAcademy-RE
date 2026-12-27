@@ -42,8 +42,8 @@ struct SoundDriver
     u16 sfx_pitch_step;
     u16 requested_tempo;
     u16 tempo; /* 256: a unit of delay is a frame */
-    u16 unk_378;
-    u16 unk_37A;
+    s16 echo_delay;  /* negative: disabled */
+    s16 echo_volume; /* negative: disabled */
     u8 sfx_volume_right;
     u8 sfx_volume_left;
     union

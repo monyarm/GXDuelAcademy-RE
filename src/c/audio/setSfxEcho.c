@@ -5,12 +5,12 @@
 void StartSfx(void);
 void StartRequestedSfx(void);
 
-void F_080F1058(s32 a, s32 volume) {
+void SetSfxEcho(s32 echo_volume, s32 echo_delay) {
     struct SoundDriver *driver = &SoundDriver;
 
-    if (volume > 127) volume = 127;
-    driver->unk_378 = volume;
-    driver->unk_37A = a;
+    if (echo_delay > 127) echo_delay = 127;
+    driver->echo_delay = echo_delay;
+    driver->echo_volume = echo_volume;
 }
 
 void StartSfxNow(void) {

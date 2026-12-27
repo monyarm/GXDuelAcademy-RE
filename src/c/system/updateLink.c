@@ -2,7 +2,7 @@
 #include "structs/LinkState.h"
 
 u16 ReceiveLinkPackets(u16 (*received)[8]);
-void F_080DDA44(void);
+void SendLinkSync(void);
 
 /* a frame of the link: connects first, then takes the packets received; returns what ReceiveLinkPackets found, with bit 7
    for the player that leads the link */
@@ -29,7 +29,7 @@ u16 UpdateLink(u16 (*received)[8]) {
             /* fall through */
         case 1:
             LinkState.status = ReceiveLinkPackets(received);
-            if ((LinkState.status & 3) == 0 && LinkState.leader == 8) F_080DDA44();
+            if ((LinkState.status & 3) == 0 && LinkState.leader == 8) SendLinkSync();
             break;
     }
     result = LinkState.status;

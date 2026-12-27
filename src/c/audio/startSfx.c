@@ -21,7 +21,7 @@ void StartSfx(s32 sound) {
     driver->sfx_pitch_step = 0;
     driver->sfx_rotation = 0;
     driver->sfx_data = NULL;
-    driver->unk_37A = 0xFFFF;
-    driver->unk_378 = -1;
+    driver->echo_volume = -1;
+    driver->echo_delay = -1;
     *(u16 *)&driver->sfx_volume_right = 0x3F3F;
 }

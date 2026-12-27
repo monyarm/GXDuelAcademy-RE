@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/LinkState.h"
 
-void F_080DDA44(void) {
+void SendLinkSync(void) {
     if (LinkState.step && LinkState.unk_344[0]) {
         u32 data;
         vu16 *sio = &REG_SIOCNT;
