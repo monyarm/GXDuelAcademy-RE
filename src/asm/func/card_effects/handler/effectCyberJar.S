@@ -153,7 +153,7 @@ EffectCyberJar:
     lsr	r4, r1, #17
     movs	r7, #1
     add	r1, r5, #0
-    bl	F_0801AB04
+    bl	QueueShowCardCutIn
     ldr	r1, =card_stats
     lsl	r0, r4, #2
     add	r0, r0, r1

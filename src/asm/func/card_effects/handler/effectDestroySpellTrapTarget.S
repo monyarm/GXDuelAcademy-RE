@@ -145,7 +145,7 @@ EffectDestroySpellTrapTarget:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     add	r1, r5, #0
-    bl	F_0801AB04
+    bl	QueueShowCardCutIn
     movs	r0, #16
     ldrb	r1, [r4, #0]
     orr	r0, r1

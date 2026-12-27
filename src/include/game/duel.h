@@ -257,11 +257,11 @@ enum Action
     ACTION_END_LINKS_OF_KIND = 83, /* parameters: the card linked to, the kind of link */
     ACTION_SET_ATTACK_LOCK_TURNS = 82, /* sets how many turns a monster cannot attack */
     ACTION_SHOW_HAND_CARD = 84,
-    ACTION_UNK_85 = 85, /* F_0801EBBC: duel screen sequence 6 with 0x10000 | parameter */
+    ACTION_SHOW_SUMMONED_MONSTER = 85, /* card cut-in for a monster summoned or flipped face-up */
     ACTION_SHOW_SUMMON_FROM_HAND = 86,
     ACTION_HIGHLIGHT_CARD = 87,
     ACTION_SHOW_CARD_TO_GRAVEYARD = 88,
-    ACTION_UNK_89 = 89, /* F_0801ED1C: duel screen sequence 6 with 0x90000 | parameter */
+    ACTION_SHOW_CARD_CUT_IN = 89, /* card cut-in without a sound effect */
     ACTION_SHOW_DECK_TOP_CARD = 90,
     ACTION_ATTACK_MONSTER = 96, /* parameters: the attacker, the attacked monster */
     ACTION_ATTACK_DIRECTLY = 97,

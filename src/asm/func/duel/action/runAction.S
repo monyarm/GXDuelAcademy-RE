@@ -566,7 +566,7 @@ RunAction:
     bl	ActionShowHandCard
     b	.L_skip_2
 .L_case_85:
-    bl	F_0801EBBC
+    bl	ActionShowSummonedMonster
     b	.L_skip_2
 .L_case_86:
     bl	ActionShowSummonFromHand
@@ -578,7 +578,7 @@ RunAction:
     bl	ActionShowCardToGraveyard
     b	.L_skip_2
 .L_case_89:
-    bl	F_0801ED1C
+    bl	ActionShowCardCutIn
     b	.L_skip_2
 .L_case_90:
     bl	ActionShowDeckTopCard

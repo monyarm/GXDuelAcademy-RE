@@ -12,7 +12,7 @@
 
 void TributeCard(u32 player, u32 location, u32 source);
 void AddEffectTarget(struct CardEffectArgs *args, u32 target);
-void F_0801AB04(u32 player, u32 location);
+void QueueShowCardCutIn(u32 player, u32 location);
 
 /* Tributes a monster, then picks a Fusion Monster of the same Level */
 s32 SelectTargetMetamorphosis(struct CardEffectArgs *args) {
@@ -49,6 +49,6 @@ s32 SelectTargetMetamorphosis(struct CardEffectArgs *args) {
             return 0;
     }
     AddEffectTarget(args, DuelState.chosen[0].location);
-    F_0801AB04(args->player, DuelState.chosen[0].location);
+    QueueShowCardCutIn(args->player, DuelState.chosen[0].location);
     return 1;
 }
