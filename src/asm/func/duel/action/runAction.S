@@ -563,25 +563,25 @@ RunAction:
     bl	ActionEndLinksOfKind
     b	.L_skip_2
 .L_case_84:
-    bl	F_0801EB6C
+    bl	ActionShowHandCard
     b	.L_skip_2
 .L_case_85:
     bl	F_0801EBBC
     b	.L_skip_2
 .L_case_86:
-    bl	F_0801EC14
+    bl	ActionShowSummonFromHand
     b	.L_skip_2
 .L_case_87:
-    bl	F_0801EC6C
+    bl	ActionHighlightCard
     b	.L_skip_2
 .L_case_88:
-    bl	F_0801ECC4
+    bl	ActionShowCardToGraveyard
     b	.L_skip_2
 .L_case_89:
     bl	F_0801ED1C
     b	.L_skip_2
 .L_case_90:
-    bl	F_0801ED74
+    bl	ActionShowDeckTopCard
     b	.L_skip_2
 .L_case_91:
     bl	ActionSetCardEffectFlags
