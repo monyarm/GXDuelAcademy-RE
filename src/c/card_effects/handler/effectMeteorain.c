@@ -3,6 +3,6 @@
 #include "structs/Duelist.h"
 
 s32 EffectMeteorain(struct CardEffectArgs *args) {
-    if (!args->negated) Duelist[args->player].unk_2AEF_3 = 1;
+    if (!args->negated) Duelist[args->player].piercing_damage = 1;
     return 0;
 }

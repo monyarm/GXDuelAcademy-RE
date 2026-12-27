@@ -158,7 +158,7 @@ struct SysState
     u16 mail_expression:8 __attribute__((packed));
     u16 mail_character:8;
     u32 mail_room:8;
-    u8 unk_224_23:1;
+    u8 timed_duel_selected:1;
     u8 unk_224_24:8;
     u32 unk_228_0:10;
     u16 duel_step:8 __attribute__((packed));

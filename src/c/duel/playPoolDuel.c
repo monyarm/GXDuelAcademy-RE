@@ -9,6 +9,6 @@ u16 PlayPoolDuel(void) {
     u16 result = RunDuelFrame();
 
     RunDuelOverlay();
-    if (result && !SysState.unk_224_23) FadeOutAfterDuel();
+    if (result && !SysState.timed_duel_selected) FadeOutAfterDuel();
     return result;
 }

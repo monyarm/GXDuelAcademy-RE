@@ -26,7 +26,7 @@ s32 SelectTargetCut5264(struct CardEffectArgs *args) {
             return 0;
         case 2:
             ReplaceNumberInTemplate(text, str_select_6_d_7_monsters_to_remove_from_the,
-                                    EffectContext.unk_7C0_18);
+                                    EffectContext.select_target_value);
             AskQuestion(text);
             EffectContext.select_target_step++;
             return 0;
@@ -35,12 +35,12 @@ s32 SelectTargetCut5264(struct CardEffectArgs *args) {
             EffectContext.select_target_step++;
             return 0;
         case 4:
-            EffectContext.unk_7C0_18--;
+            EffectContext.select_target_value--;
             EffectContext.select_target_step++;
             return 0;
         case 5:
-            if (EffectContext.unk_7C0_18) {
-                ReplaceNumberInTemplate(text2, str_there_are_6_d_7_remaining, EffectContext.unk_7C0_18);
+            if (EffectContext.select_target_value) {
+                ReplaceNumberInTemplate(text2, str_there_are_6_d_7_remaining, EffectContext.select_target_value);
                 AskQuestion(text2);
                 EffectContext.select_target_step = 3;
                 return 0;

@@ -57,7 +57,7 @@ void ActionBeginTurn(void) {
         Duelist[player].normal_summon_used = 0;
         Duelist[player].has_normal_summoned = 0;
         Duelist[player].has_special_summoned = 0;
-        Duelist[player].unk_2AEF_3 = 0;
+        Duelist[player].piercing_damage = 0;
     }
     ActionQueue.running = 0;
 }

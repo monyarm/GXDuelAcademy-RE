@@ -47,7 +47,7 @@ struct EffectContext
     u32 unk_7BC_26:8 __attribute__((packed));
     u32 cost_step:8;
     u16 select_target_step:8 __attribute__((packed));
-    u16 unk_7C0_18:8 __attribute__((packed));
+    u16 select_target_value:8 __attribute__((packed));
     u32 unk_7C0_26:6;
     u8 unk_7C4[2];
     EffectHandlerStep16 handler_step:8;

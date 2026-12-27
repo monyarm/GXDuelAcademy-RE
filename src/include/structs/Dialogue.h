@@ -36,7 +36,7 @@ struct Dialogue
     void *canvas; /* the letters are drawn on */
     u8 step_started:1;
     u8 unk_198_1:1;
-    u8 unk_198_2:1;
+    u8 run_function_after_close:1;
     u8 talking:1;
     u8 unk_198_4:1;
     u8 unk_198_5:1;

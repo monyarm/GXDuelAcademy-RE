@@ -17,6 +17,6 @@ s32 InitTimedDuelSelect(void) {
     DrawTimedDuelTierMaps();
     SetTimedDuelRowOffset(0x110);
     TIMED_DUEL_SELECT->chosen_tier = 5;
-    SysState.unk_224_23 = 1;
+    SysState.timed_duel_selected = 1;
     return 1;
 }

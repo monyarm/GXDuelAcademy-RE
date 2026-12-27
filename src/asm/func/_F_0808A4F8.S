@@ -484,7 +484,7 @@ F_0808A4F8:
     movs	r1, #202
     mov	r8, r1
     ldr	r1, =Duelist
-    ldr	r2, =Duelist_unk_2AEF_3
+    ldr	r2, =Duelist_piercing_damage
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #4
@@ -555,7 +555,7 @@ F_0808A4F8:
 .L_skip_24:
     ldr	r2, =0x00002007
     ldr	r5, =Duelist
-    ldr	r0, =Duelist_unk_2AEF_3
+    ldr	r0, =Duelist_piercing_damage
     add	r6, r5, r0
     ldrb	r1, [r6, #0]
     lsr	r0, r1, #4
@@ -657,7 +657,7 @@ F_0808A4F8:
     movs	r0, #202
     mov	r8, r0
     ldr	r1, =Duelist
-    ldr	r2, =DUELIST_SIZE + Duelist_unk_2AEF_3
+    ldr	r2, =DUELIST_SIZE + Duelist_piercing_damage
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #4
@@ -728,7 +728,7 @@ F_0808A4F8:
 .L_skip_30:
     ldr	r2, =0x00002007
     ldr	r5, =Duelist
-    ldr	r0, =DUELIST_SIZE + Duelist_unk_2AEF_3
+    ldr	r0, =DUELIST_SIZE + Duelist_piercing_damage
     add	r6, r5, r0
     ldrb	r1, [r6, #0]
     lsr	r0, r1, #4

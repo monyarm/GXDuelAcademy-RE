@@ -289,7 +289,7 @@ F_08006F44:
     movs	r2, #17
     neg	r2, r2
     and	r0, r2
-    ldr	r7, =Duelist_unk_2AEF_3
+    ldr	r7, =Duelist_piercing_damage
     add	r2, r4, r7
     ldrb	r7, [r2, #0]
     and	r1, r7

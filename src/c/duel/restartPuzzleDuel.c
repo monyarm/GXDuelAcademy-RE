@@ -27,7 +27,7 @@ void RestartPuzzleDuel(void) {
     SetUpTimedDuel(SysState.duel);
     Duelist[0].timer = seconds_0;
     Duelist[1].timer = seconds_1;
-    if (!SysState.unk_224_23) {
+    if (!SysState.timed_duel_selected) {
         retries++;
         if (retries > 10) retries = 10;
         TargetSelect.puzzle_retries = retries;

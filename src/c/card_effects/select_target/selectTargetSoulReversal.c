@@ -17,7 +17,7 @@ s32 SelectTargetSoulReversal(struct CardEffectArgs *args) {
             return 0;
         case 1:
             FusionSummonDialogue(args->player, 18, card_number_to_id[LOCATION_CARD(args->location).card],
-                                 EffectContext.unk_7C0_18);
+                                 EffectContext.select_target_value);
             EffectContext.select_target_step++;
             return 0;
     }

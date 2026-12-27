@@ -207,7 +207,7 @@ StateMachineDuelScreen:
     neg	r1, r1
     and	r0, r1
     strb	r0, [r5, #0]
-    ldr	r1, =Duelist_unk_2AEF_3
+    ldr	r1, =Duelist_piercing_damage
     add	r0, r4, r1
     ldrb	r1, [r0, #0]
     and	r2, r1

@@ -31,7 +31,7 @@ s32 SelectTargetMetamorphosis(struct CardEffectArgs *args) {
                 level = LOCATION_CARD(location).level;
                 if (CountEffectCandidates(args->player, card_number_to_id[LOCATION_CARD(args->location).card],
                                           level) > 0) {
-                    EffectContext.unk_7C0_18 = level;
+                    EffectContext.select_target_value = level;
                     TributeCard(args->player, location, LOCATION_CARD(args->location).card);
                     EffectContext.select_target_step++;
                 }
@@ -44,7 +44,7 @@ s32 SelectTargetMetamorphosis(struct CardEffectArgs *args) {
             return 0;
         case 3:
             FusionSummonDialogue(args->player, 18, card_number_to_id[LOCATION_CARD(args->location).card],
-                                 EffectContext.unk_7C0_18);
+                                 EffectContext.select_target_value);
             EffectContext.select_target_step++;
             return 0;
     }

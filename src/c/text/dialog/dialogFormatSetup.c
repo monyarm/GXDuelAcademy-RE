@@ -28,7 +28,7 @@ void DialogFormatSetup(u16 id, u16 position, u16 size) {
         dialog->column = 0;
         dialog->speed = 16;
         dialog->unk_198_1 = 0;
-        dialog->unk_198_2 = 0;
+        dialog->run_function_after_close = 0;
         dialog->unk_198_4 = 0;
         dialog->unk_198_5 = 0;
         dialog->text = GameUiStringById(id);

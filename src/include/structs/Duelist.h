@@ -85,7 +85,7 @@ struct Duelist
     u8 unk_2AEE_2:4;
     u8 unk_2AEE_6:1;
     u16 unk_2AEE_7:4 __attribute__((packed));
-    u8 unk_2AEF_3:1;
+    u8 piercing_damage:1;
     u16 countdown_turns:5 __attribute__((packed)); /* of Final Countdown; the duel is won at 20 */
     u16 countdown_active:1;   /* Final Countdown was played: countdown_turns goes up as each turn ends */
     u16 blue_eyes_attacked:1; /* rules out Burst Stream of Destruction */

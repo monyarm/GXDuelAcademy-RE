@@ -32,7 +32,7 @@ s32 CloseRoomTextBox(void) {
         ScrollTextBoxMap(moved);
         if (SCROLL_ROWS_LEFT(dialogue->countdown) != 0) goto open;
     }
-    if (dialogue->unk_198_2) dialogue->step = 7;
+    if (dialogue->run_function_after_close) dialogue->step = 7;
     else dialogue->step = 0;
     return 1;
 open:
