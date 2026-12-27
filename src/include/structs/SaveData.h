@@ -67,7 +67,7 @@ struct SaveCharacter
     u8 mail_unlocked:1;
     u8 met:1;
     u16 room:6 __attribute__((packed)); /* where they are, 0 for nowhere */
-    u8 unk_1_1:7;
+    u8 unused_1_1:7;
     u16 unk_2:16; /* 0xFFFF in a new game */
     u16 wins;
     u16 losses;
@@ -88,11 +88,11 @@ struct SaveCard
     u8 deck_in_use:5;
     u8 field_layout:2;
     u8 unk_2[2];
-    u16 unk_4_0:1;
+    u16 unused_4_0:1;
     u8 obtained:1;
     u16 password_used:1; /* bought at the password machine */
     u16 count:8;
-    u16 unk_4_11:5;
+    u16 unused_4_11:5;
     u8 unk_6[2];
     u32 effect_flags; /* its activation settings; set with the first copy */
 };
@@ -104,7 +104,7 @@ struct SaveCounter
     u16 daily:1;   /* counts down by the day */
     u16 keep:1;
     u16 count:13;
-    u16 unk_2;
+    u16 unused_2;
 };
 
 struct SaveDeck
@@ -113,14 +113,14 @@ struct SaveDeck
     u8 main_count:7; /* of the cards in SaveData.main_decks, .. */
     u16 side_count:4 __attribute__((packed));
     u16 fusion_count:7 __attribute__((packed));
-    u32 unk_20_18:14;
+    u32 unused_20_18:14;
 };
 
 struct SavePack
 {
-    u8 unk_0_0:1;
+    u8 unused_0_0:1;
     u8 stock:7; /* packs the shop has left, at most 99 */
-    u8 unk_1[3];
+    u8 unused_1[3];
 };
 
 struct SaveRoom
@@ -128,7 +128,7 @@ struct SaveRoom
     u8 open:1;      /* can be entered (the Ra dorm once Bastion can be met) */
     u8 closed:1;    /* for now, as at night */
     u8 character:6; /* who is there */
-    u8 unk_1[1];
+    u8 unused_1[1];
     u16 event; /* of talking to them */
 };
 
@@ -137,8 +137,8 @@ struct SaveTimedDuel
     u8 open:1; /* its tier is within reach (OpenTimedDuelsInReach) */
     u8 won:1;  /* a tier opens when 70% of the one before are (GetHighestOpenTimedDuelTier) */
     u8 played:1;
-    u8 unk_0_3:5;
-    u8 unk_1[3];
+    u8 unused_0_3:5;
+    u8 unused_1[3];
 };
 
 /* a question of the written exam (exam.json) */
@@ -147,8 +147,8 @@ struct SaveExamQuestion
     u8 asked:1;
     u8 right:1;  /* was answered right once */
     u8 picked:1; /* for the exam in progress */
-    u8 unk_0_3:5;
-    u8 unk_1[3];
+    u8 unused_0_3:5;
+    u8 unused_1[3];
 };
 
 /* Something that happened on a day. */
@@ -196,7 +196,7 @@ struct SavePlayer
     u16 normal_spells_used:3;
     u16 normal_traps_used:3;
     u16 duel_feats:11 __attribute__((packed)); /* DUEL_FEAT_*: what the shop sells the packs of kind 1 for */
-    u8 unk_4CEB_2:6;
+    u8 unused_4CEB_2:6;
 };
 
 /* The save data, at the EWRAM base: AgbMain reads it from SRAM at boot, the game plays in
@@ -205,7 +205,7 @@ struct SavePlayer
 struct SaveData
 {
     struct SaveCard cards[CARD_COUNT]; /* by card number - 1 */
-    u8 unk_3840[4];
+    u8 unused_3840[4];
     u32 today;
     u32 duel_points;
     enum Room room:12;
@@ -231,7 +231,7 @@ struct SaveData
     struct SaveTimedDuel puzzles[PUZZLE_COUNT];
     struct SaveCounter counters[COUNTER_COUNT]; /* enum Counter */
     u16 checksum;
-    u8 unk_6186[2];
+    u8 unused_6186[2];
 };
 
 extern struct SaveData SaveData;
