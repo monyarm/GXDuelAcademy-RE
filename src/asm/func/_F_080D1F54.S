@@ -136,7 +136,7 @@ F_080D1F54:
     ldrb	r3, [r1, #0]
     and	r0, r3
     strb	r0, [r1, #0]
-    ldr	r0, =PackOpening_unk_17AA
+    ldr	r0, =PackOpening_animation_timer
     add	r1, r2, r0
     movs	r0, #0
     strh	r0, [r1, #0]
@@ -236,7 +236,7 @@ F_080D1F54:
     cmp	r6, #0
     bge	.L_loop
     movs	r1, #0
-    ldr	r3, =PackOpening_unk_17AA
+    ldr	r3, =PackOpening_animation_timer
     add	r0, r4, r3
     strh	r1, [r0, #0]
     ldr	r0, =0x000017A7
@@ -258,7 +258,7 @@ F_080D1F54:
     b	.L_skip_9
     .ltorg
 .L_case_3:
-    ldr	r0, =PackOpening_unk_17AA
+    ldr	r0, =PackOpening_animation_timer
     add	r5, r4, r0
     ldrh	r2, [r5, #0]
     add	r3, r7, r2
@@ -335,7 +335,7 @@ F_080D1F54:
     b	.L_skip_9
     .ltorg
 .L_case_4:
-    ldr	r0, =PackOpening_unk_17AA
+    ldr	r0, =PackOpening_animation_timer
     add	r1, r4, r0
     ldrh	r2, [r1, #0]
     add	r0, r2, r7
@@ -375,7 +375,7 @@ F_080D1F54:
     sub	r6, #1
     cmp	r6, #0
     bgt	.L_loop_2
-    ldr	r3, =PackOpening_unk_17AA
+    ldr	r3, =PackOpening_animation_timer
     add	r0, r4, r3
     movs	r1, #0
     strh	r1, [r0, #0]
@@ -512,7 +512,7 @@ F_080D1F54:
     bl	F_080D1D14
     b	.L_skip_9
 .L_case_5:
-    ldr	r0, =PackOpening_unk_17AA
+    ldr	r0, =PackOpening_animation_timer
     add	r5, r4, r0
     ldrh	r0, [r5, #0]
     cmp	r0, #24

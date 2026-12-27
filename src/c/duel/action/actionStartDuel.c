@@ -11,7 +11,7 @@ void ActionStartDuel(void) {
             ActionQueue.step++;
             break;
         default:
-            DUEL_FIELD->select.unk_1E_0 = 1;
+            DUEL_FIELD->select.duel_music_enabled = 1;
             ForgetCurrentMusic();
             ActionQueue.running = 0;
             break;

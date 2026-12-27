@@ -472,7 +472,7 @@ EffectFusionFromGraveyard:
     ldrh	r0, [r0, #0]
     cmp	r0, #4
     bne	.L_next_step97
-    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_1E_0       @ tutorial message already shown (bit 1)
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_duel_music_enabled       @ tutorial message already shown (bit 1)
     add	r1, r3, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]

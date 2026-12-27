@@ -11,7 +11,7 @@ RefreshMonsterAttackFlags:
     str	r0, [sp, #0]
     movs	r2, #0
     ldr	r3, =Duelist
-    ldr	r0, =TargetSelect - Duelist + TargetSelect_unk_1E_0
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r1, r3, r0
     movs	r0, #28
     ldrb	r1, [r1, #0]

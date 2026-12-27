@@ -132,7 +132,7 @@ F_08030834:
     beq	.L_skip_8
     b	.L_case_2
 .L_skip_8:
-    ldr	r0, =TargetSelect - Duelist + TargetSelect_unk_1E_0
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r0, r9
     ldrb	r0, [r0, #0]
     lsl	r3, r0, #30
@@ -497,7 +497,7 @@ F_08030834:
     lsr	r0, r0, #17
     cmp	r0, #5
     beq	.L_skip_25
-    ldr	r0, =TargetSelect - Duelist + TargetSelect_unk_1E_0
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r0, r9
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -709,7 +709,7 @@ F_08030834:
 .L_skip_38:
     ldr	r3, =Duelist
     mov	ip, r3
-    ldr	r0, =TargetSelect - Duelist + TargetSelect_unk_1E_0
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r0, ip
     mov	sl, r0
     ldrb	r1, [r0, #0]
@@ -788,7 +788,7 @@ F_08030834:
     bne	.L_skip_36
 .L_skip_41:
     ldr	r1, =Duelist
-    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_1E_0
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r1, r1, r2
     movs	r0, #28
     ldrb	r1, [r1, #0]

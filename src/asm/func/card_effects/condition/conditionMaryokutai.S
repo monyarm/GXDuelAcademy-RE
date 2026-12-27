@@ -7,7 +7,7 @@ ConditionMaryokutai:
     mov	r8, r0
     add	r2, r1, #0
     ldr	r5, =Duelist
-    ldr	r1, =TargetSelect - Duelist + TargetSelect_unk_1E_0
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r0, r5, r1
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #30

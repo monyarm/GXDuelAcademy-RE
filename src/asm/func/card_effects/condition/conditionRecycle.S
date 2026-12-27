@@ -59,7 +59,7 @@ ConditionRecycle:
     lsl	r0, r1, #27
     cmp	r0, #0
     bge	.L_skip
-    ldr	r1, =TargetSelect - Duelist + TargetSelect_unk_1E_0
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r0, r6, r1
     ldrb	r2, [r0, #0]
     lsl	r0, r2, #30

@@ -849,7 +849,7 @@ DispatchDuelCommands:
     .ltorg
 .L_skip_112:
     ldr	r1, =Duelist
-    ldr	r3, =TargetSelect - Duelist + TargetSelect_unk_1E_0
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r1, r1, r3
     movs	r0, #32
     ldrb	r4, [r1, #0]
@@ -866,7 +866,7 @@ DispatchDuelCommands:
     .ltorg
 .L_skip_113:
     ldr	r1, =Duelist
-    ldr	r3, =TargetSelect - Duelist + TargetSelect_unk_1E_0
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r1, r1, r3
     movs	r0, #33
     neg	r0, r0

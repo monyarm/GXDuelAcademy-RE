@@ -549,7 +549,7 @@ EffectFusionSummon:
     ldrh	r0, [r0, #0]
     cmp	r0, #4
     bne	.L_skip_24
-    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_1E_0
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r1, r3, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]

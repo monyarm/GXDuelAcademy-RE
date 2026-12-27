@@ -47,9 +47,9 @@ s32 AdvanceCardEffectPipeline(void) {
         }
         return 1;
     }
-    if (DuelEngine.unk_351_7) {
+    if (DuelEngine.chain_hide_pending) {
         if (!IsChainShown()) {
-            DuelEngine.unk_351_7 = 0;
+            DuelEngine.chain_hide_pending = 0;
             QueueDuelCommandNoArgs(0xF065);
         }
         return 1;

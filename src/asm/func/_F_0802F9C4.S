@@ -30,7 +30,7 @@ F_0802F9C4:
     cmp	r0, #0
     beq	.L_skip
     ldr	r1, =Duelist
-    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_1E_0
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r1, r1, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]

@@ -8,7 +8,7 @@ RunEndPhase:
     push	{r5, r6, r7}
     sub	sp, #16
     ldr	r0, =Duelist
-    ldr	r1, =TargetSelect - Duelist + TargetSelect_unk_1E_0
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r7, r0, r1
     ldrb	r3, [r7, #0]
     lsl	r2, r3, #30
@@ -529,7 +529,7 @@ RunEndPhase:
     beq	.L_skip_87
     b	.L_skip_14
 .L_skip_87:
-    ldr	r1, =TargetSelect + TargetSelect_unk_1E_0
+    ldr	r1, =TargetSelect + TargetSelect_duel_music_enabled
     ldrb	r1, [r1, #0]
     lsl	r0, r1, #30
     lsr	r0, r0, #31
@@ -732,7 +732,7 @@ RunEndPhase:
     b	.L_skip_99
 .L_skip_98:
     ldr	r0, =Duelist
-    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_1E_0
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -806,7 +806,7 @@ RunEndPhase:
     movs	r3, #0
     mov	sl, r3
     ldr	r4, =Duelist
-    ldr	r0, =TargetSelect - Duelist + TargetSelect_unk_1E_0
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r5, r4, r0
     ldr	r7, =card_number_to_id
     ldr	r6, =0x000018FE
@@ -847,7 +847,7 @@ RunEndPhase:
     ble	.L_loop_5
 .L_skip_100:
     ldr	r5, =Duelist
-    ldr	r0, =TargetSelect - Duelist + TargetSelect_unk_1E_0
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r4, r5, r0
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #30

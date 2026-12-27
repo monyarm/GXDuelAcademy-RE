@@ -284,7 +284,7 @@ F_0801A600:
     cmp	r0, #0
     bne	.L_skip_11
     ldr	r0, =Duelist
-    ldr	r3, =TargetSelect - Duelist + TargetSelect_unk_1E_0
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30

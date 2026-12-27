@@ -35,7 +35,7 @@ struct PackOpening
     u16 unk_17A4_25:8 __attribute__((packed));
     u8 unk_17A8_1:7;
     u8 unk_17A9;
-    u16 unk_17AA;
+    u16 animation_timer; /* pack opening background animation timer */
     u8 card_action_step;
     u8 step;
     u8 unk_17AE[2];

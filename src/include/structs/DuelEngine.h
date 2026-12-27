@@ -62,7 +62,7 @@ struct DuelEngine
     u32 unk_351_4:1;
     u32 handler_asked:1;
     u32 handler_done:1; /* the effect handler of the resolving link, on either GBA */
-    u32 unk_351_7:1;
+    u32 chain_hide_pending:1; /* the chain has hidden and 0xF065 must be sent */
     u32 chain_shown:1; /* by the other GBA */
     u32 unk_352_1:7;
     u8 unk_353[0x245];

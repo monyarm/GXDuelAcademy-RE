@@ -7,7 +7,7 @@ RunStandbyPhase:
     mov	r5, r8
     push	{r5, r6, r7}
     ldr	r4, =Duelist
-    ldr	r0, =TargetSelect - Duelist + TargetSelect_unk_1E_0
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r6, r4, r0
     ldrb	r1, [r6, #0]
     lsl	r0, r1, #30
@@ -280,7 +280,7 @@ RunStandbyPhase:
     cmp	r0, #1
     bls	.L_skip_25
     ldr	r0, =Duelist
-    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_1E_0
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r1, r0, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]

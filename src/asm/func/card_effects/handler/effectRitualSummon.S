@@ -413,7 +413,7 @@ EffectRitualSummon:
     ldrh	r0, [r0, #0]
     cmp	r0, #5
     bne	.L_skip_14
-    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_1E_0
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r1, r4, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]

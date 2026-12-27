@@ -51,7 +51,7 @@ struct TargetSelect
     u8 unk_18_7:1;
     u8 unk_19[3];
     u16 turn; /* the screen shows one more */
-    u8 unk_1E_0:1;
+    u8 duel_music_enabled:1; /* whether a duel plays its music */
     u8 turn_player:1;
     enum Phase phase:3;
     u8 unk_1E_5:1;

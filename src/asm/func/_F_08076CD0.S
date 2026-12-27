@@ -48,7 +48,7 @@ F_08076CD0:
     bhi	.L_skip_6
     b	.L_skip_7
 .L_skip_6:
-    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_1E_0
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r0, r3, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -148,7 +148,7 @@ F_08076CD0:
     beq	.L_skip_3
     ldr	r1, =Duelist
     mov	r9, r1
-    ldr	r1, =TargetSelect - Duelist + TargetSelect_unk_1E_0
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r1, r9
     movs	r0, #2
     ldrb	r1, [r1, #0]

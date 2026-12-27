@@ -23,7 +23,7 @@ void RestartPuzzleDuel(void) {
     DUEL_FIELD->select.unk_28_15 = 0;
     DUEL_FIELD->select.unk_28_23 = 0;
     ClearDuel();
-    DUEL_FIELD->select.unk_1E_0 = 1;
+    DUEL_FIELD->select.duel_music_enabled = 1;
     SetUpTimedDuel(SysState.duel);
     Duelist[0].timer = seconds_0;
     Duelist[1].timer = seconds_1;

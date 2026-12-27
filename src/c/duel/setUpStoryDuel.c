@@ -19,7 +19,7 @@ u16 SetUpStoryDuel(void) {
         SetUpCharacterDuel(SysState.duel);
         F_0807A564(SysState.duel);
         TurnOffAnimationOptions();
-        DUEL_FIELD->select.unk_1E_0 = 1;
+        DUEL_FIELD->select.duel_music_enabled = 1;
         ForgetCurrentMusic();
         PlayDuelMusic();
         SysState.duel_substep++;

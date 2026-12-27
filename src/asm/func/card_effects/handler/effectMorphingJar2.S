@@ -174,7 +174,7 @@ EffectMorphingJar2:
     ble	.L_loop_3
     ldr	r0, =EffectContext
     ldr	r1, =Duelist
-    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_1E_0
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r1, r1, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #30
@@ -392,7 +392,7 @@ EffectMorphingJar2:
     ldr	r0, =0x000007C7
     add	r2, r3, r0
     ldr	r0, =Duelist
-    ldr	r1, =TargetSelect - Duelist + TargetSelect_unk_1E_0
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #30

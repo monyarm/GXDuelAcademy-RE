@@ -426,7 +426,7 @@ RunPdaDuelists:
     movs	r1, #0
     bl	DrawDuelAppointment
     movs	r0, #0
-    bl	F_080C2F38
+    bl	SetDuelAppointmentHighlight
     ldr	r0, [r6, #0]
     ldr	r1, =~PdaDuelistsScreen_cell_MASK
     and	r0, r1
@@ -488,7 +488,7 @@ RunPdaDuelists:
     cmp	r1, #0
     bne	.L_skip_29
     movs	r0, #0
-    bl	F_080C2F38
+    bl	SetDuelAppointmentHighlight
     b	.L_skip_30
     .ltorg
 .L_skip_29:
@@ -552,7 +552,7 @@ RunPdaDuelists:
     cmp	r0, r1
     bne	.L_skip_32
     movs	r0, #1
-    bl	F_080C2F38
+    bl	SetDuelAppointmentHighlight
     b	.L_skip_33
     .ltorg
 .L_skip_32:

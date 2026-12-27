@@ -8,7 +8,7 @@ void FadeOutMusic(void);
 
 /* the first of duel_phase_steps */
 s32 StartDuelPhases(void) {
-    if (!DUEL_FIELD->select.unk_1E_0) FadeOutMusic();
+    if (!DUEL_FIELD->select.duel_music_enabled) FadeOutMusic();
     switch (DuelState.starting_player) {
         case 1:
             DUEL_FIELD->select.turn_player = 0;

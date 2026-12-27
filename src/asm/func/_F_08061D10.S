@@ -37,7 +37,7 @@ F_08061D10:
     movs	r3, #0
     mov	ip, r5
     add	r2, r6, #0
-    ldr	r0, =TargetSelect - Duelist + TargetSelect_unk_1E_0
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r0, ip
     ldrb	r0, [r0, #0]
     lsl	r4, r0, #30
@@ -100,7 +100,7 @@ F_08061D10:
     b	.L_skip
     .ltorg
 .L_skip_2:
-    ldr	r0, =TargetSelect - Duelist + TargetSelect_unk_1E_0
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r0, ip
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30

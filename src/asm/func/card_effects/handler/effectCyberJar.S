@@ -75,7 +75,7 @@ EffectCyberJar:
     bl	ProcessCardActions
     ldr	r2, =EffectContext
     ldr	r3, =Duelist
-    ldr	r1, =TargetSelect - Duelist + TargetSelect_unk_1E_0
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r0, r3, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -284,7 +284,7 @@ EffectCyberJar:
     add	r1, r5, r4
     strb	r0, [r1, #0]
     strh	r7, [r6, #0]
-    ldr	r6, =TargetSelect - Duelist + TargetSelect_unk_1E_0
+    ldr	r6, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r2, r2, r6
     ldrb	r2, [r2, #0]
     lsl	r0, r2, #30

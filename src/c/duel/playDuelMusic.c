@@ -8,7 +8,7 @@ void PlayMusic(u32 song);
 s32 GetNearlyBeatenDuelist(void);
 
 void PlayDuelMusic(void) {
-    if (!DUEL_FIELD->select.unk_1E_0) return;
+    if (!DUEL_FIELD->select.duel_music_enabled) return;
     switch (SysState.duel_kind) {
         case DUEL_KIND_LINK:
             switch (GetNearlyBeatenDuelist()) {
