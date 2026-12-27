@@ -20,7 +20,7 @@ void StartCloseMiddleWindow(void);
 u16 CloseMiddleWindow(void);
 void ResetWindows(void);
 u16 ShiftRoomBack(void);
-void F_080BD478(void);
+void DrawDialogueWindow(void);
 
 s32 EventAsk(const u16 *args) {
     s32 done = 0;
@@ -81,7 +81,7 @@ s32 EventAsk(const u16 *args) {
             break;
         case 8:
             if (ShiftRoomBack() == 1) {
-                F_080BD478();
+                DrawDialogueWindow();
                 EventWork.step++;
             }
             break;

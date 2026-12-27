@@ -4,7 +4,7 @@
 #include "structs/Dialogue.h"
 
 const char *GameUiStringById(u32);
-void F_080BD478(void);
+void DrawDialogueWindow(void);
 
 /* starts a dialog with text `id` of the text pool; position and size as SCREEN_POSITION */
 void DialogFormatSetup(u16 id, u16 position, u16 size) {
@@ -32,6 +32,6 @@ void DialogFormatSetup(u16 id, u16 position, u16 size) {
         dialog->unk_198_4 = 0;
         dialog->unk_198_5 = 0;
         dialog->text = GameUiStringById(id);
-        F_080BD478();
+        DrawDialogueWindow();
     }
 }

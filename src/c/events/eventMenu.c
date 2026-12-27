@@ -23,7 +23,7 @@ void StartCloseMiddleWindow(void);
 u16 CloseMiddleWindow(void);
 void ResetWindows(void);
 u16 ShiftRoomBack(void);
-void F_080BD478(void);
+void DrawDialogueWindow(void);
 
 /* parameters: how many follow, the text to say or 0, the options' texts; the result is the option chosen, from 0 */
 s32 EventMenu(const u16 *args) {
@@ -89,7 +89,7 @@ s32 EventMenu(const u16 *args) {
             break;
         case 8:
             if (ShiftRoomBack() == 1) {
-                F_080BD478();
+                DrawDialogueWindow();
                 EventWork.step++;
             }
             break;

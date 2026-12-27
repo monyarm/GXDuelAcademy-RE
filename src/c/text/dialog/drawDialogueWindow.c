@@ -6,7 +6,7 @@ void F_080BB8C0(u32 position, u32, u32);
 
 #define LOW_BYTE(halfword) (*(u8 *)&(halfword))
 
-void F_080BD478(void) {
+void DrawDialogueWindow(void) {
     struct Dialogue *list = SysState.dialogue;
 
     if (list)

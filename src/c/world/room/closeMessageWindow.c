@@ -2,6 +2,6 @@
 #include "game/room.h"
 
 void CloseMessageWindow(void) {
-    F_080BD478();
+    DrawDialogueWindow();
     DrawMessageWindow(FULL_WINDOW, 1);
 }
