@@ -42,7 +42,7 @@ s32 RunMonsterRecord(void) {
                     break;
             }
         } else {
-            if (!DuelEngine.unk_350_0) return 1;
+            if (!DuelEngine.monster_record_pending) return 1;
         }
         MonsterRecord.active = 0;
         QueueActionParams(ACTION_FIX_CURSOR_INFO, LOCATION_NONE, 0);

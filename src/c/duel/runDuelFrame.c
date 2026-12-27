@@ -32,7 +32,7 @@ void ExamDialogueShow(const char *text);
 s32 RunDuelFrame(void) {
     if (duel_phase_steps[DuelProgress.phase_step] != NULL) {
         SysState.vblank_timer_on = 0;
-        if (SysState.duel_linked && DuelEngine.unk_350_1 && DuelEngine.action_step == 1 &&
+        if (SysState.duel_linked && DuelEngine.received_action_pending && DuelEngine.action_step == 1 &&
             ActionQueue.running < 0) {
             DuelEngine.action_frames++;
             if (!(DuelEngine.action_frames & 1)) QueueDuelCommandNoArgs(0xF042);
@@ -44,7 +44,7 @@ s32 RunDuelFrame(void) {
             return 0;
         }
         if (F_08022868()) return 0;
-        if (SysState.duel_linked && DuelEngine.unk_350_1 && RunReceivedAction()) return 0;
+        if (SysState.duel_linked && DuelEngine.received_action_pending && RunReceivedAction()) return 0;
         if (!RefreshCardStatsWhenDue()) return 0;
         SysState.vblank_timer_on = 1;
         RunDuelTimer();

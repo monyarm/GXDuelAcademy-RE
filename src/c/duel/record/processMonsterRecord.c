@@ -60,6 +60,6 @@ void ProcessMonsterRecord(void) {
     if (MonsterRecord.player && SysState.duel_linked) {
         MonsterRecord.from_link = 1;
         QueueDuelCommand(0xF05A, &MonsterRecord, sizeof(MonsterRecord));
-        DuelEngine.unk_350_0 = 0;
+        DuelEngine.monster_record_pending = 0;
     }
 }

@@ -101,7 +101,7 @@ void StartRequestedSfx(void) {
             slot->no_restart = no_restart;
             slot->attenuation = n;
             slot->flags = SFX_PLAYING;
-            slot->unk_21 = 0;
+            slot->echo_active = 0;
         }
     }
     driver->flags |= 0x40;

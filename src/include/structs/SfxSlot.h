@@ -21,7 +21,7 @@ struct SfxSlot
     u8 unk_1E;
     u8 flags;  /* SFX_* below */
     u8 volume; /* 0 to 16 */
-    u8 unk_21;
+    u8 echo_active; /* the echo has been enabled for this slot */
     u8 changed;     /* 1: the volume, 0x80: the pan */
     u8 no_restart;  /* the same sound does not start over it */
     u8 attenuation; /* 0 to 16 */

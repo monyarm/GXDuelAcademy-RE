@@ -47,11 +47,11 @@ struct DuelEngine
     u32 unk_34F_2:1;
     u32 unk_34F_3:1;
     u32 unk_34F_4:1;
-    u32 unk_34F_5:1;
-    u32 unk_34F_6:1;
+    u32 stats_refresh_requested:1;
+    u32 stats_refresh_acknowledged:1;
     u32 unk_34F_7:1;
-    u32 unk_350_0:1;
-    u32 unk_350_1:1;
+    u32 monster_record_pending:1;
+    u32 received_action_pending:1;
     u32 unk_350_2:1;
     u32 chain_response_asked:1; /* by the other GBA, as are the next ones */
     u32 unk_350_4:4;

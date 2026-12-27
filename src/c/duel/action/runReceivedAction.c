@@ -34,7 +34,7 @@ s32 RunReceivedAction(void) {
                     break;
             }
             QueueDuelCommandOneArg(0xF043, DuelEngine.action.id);
-            DuelEngine.unk_350_1 = 0;
+            DuelEngine.received_action_pending = 0;
             return 0;
     }
 }
