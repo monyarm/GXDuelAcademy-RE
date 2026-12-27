@@ -9,7 +9,7 @@ s32 ShowChain(struct CardChain *chain, u16 a1) {
     DuelState.chain = chain;
     DuelState.unk_428_4 = a1;
     F_08081E50();
-    DuelState.unk_428_5 = 1;
+    DuelState.field_covered = 1;
     DuelState.chain_line_height = 0;
     DuelState.unk_428_13 = 0;
     DuelState.chain_step = 0;

@@ -11,7 +11,7 @@ s32 FadeOutChainLines(void) {
 }
 
 s32 UncoverFieldAfterChain(void) {
-    DuelState.unk_428_5 = 0;
+    DuelState.field_covered = 0;
     DuelFieldState.flags &= ~FIELD_COVERED;
     return 1;
 }

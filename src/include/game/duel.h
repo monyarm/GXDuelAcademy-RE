@@ -248,9 +248,12 @@ enum Action
     ACTION_SET_SUMMON_FLAGS = 71, /* parameters: the card, enum SummonFlags */
     /* links between cards (DuelCard.link_target, linked_by); parameters: card, linked card, kind */
     ACTION_LINK_EQUIP = 72, /* kind 1 */
+    ACTION_LINK_EQUIP_CARD = 73, /* links a card with kind 2, or undoes it */
     ACTION_LINK_CARD = 74,
     ACTION_LINK_CARD_OR_ZONE = 75, /* the "linked card" of Ground Collapse and Ojama King is a blocked zone */
     ACTION_UNLINK_CARD = 76,
+    ACTION_UNLINK_CARD_WITH_TEMPORARY_LINKS = 77, /* removes reciprocal links after a temporary stat boost ends */
+    ACTION_CLEAR_LINKED_BY = 78,
     ACTION_SET_CARD_NEGATED = 79, /* parameters: the card, 1 to set CARD_FLAG_NEGATED or 0 to clear it */
     ACTION_NEGATE = 80,
     ACTION_SET_LIFETIME = 81,      /* DuelCard.lifetime */

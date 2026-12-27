@@ -1,6 +1,6 @@
-.file "_F_0800EC14.S"
+.file "unlinkCardWithTemporaryLinks.S"
 .thumb
-F_0800EC14:
+UnlinkCardWithTemporaryLinks:
     push	{r4, r5, r6, r7, lr}
     lsl	r0, r0, #16
     lsr	r7, r0, #16

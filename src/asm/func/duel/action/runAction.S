@@ -539,7 +539,7 @@ RunAction:
     movs	r4, #1
     b	.L_skip_2
 .L_case_77:
-    bl	F_0801C5B0
+    bl	ActionUnlinkCardWithTemporaryLinks
     movs	r4, #1
     b	.L_skip_2
 .L_case_78:

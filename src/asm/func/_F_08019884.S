@@ -316,7 +316,7 @@ F_08019884:
 .L_skip_12:
     add	r0, r5, #0
     add	r1, r6, #0
-    bl	F_08019870
+    bl	QueueUnlinkCardWithTemporaryLinks
 .L_case_5:
     mov	r0, sl
     cmp	r0, #0

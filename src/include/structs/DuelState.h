@@ -146,7 +146,7 @@ struct DuelState
     struct CardChain *chain; /* the one being shown */
     u8 chain_step:4;
     u8 unk_428_4:1;
-    u8 unk_428_5:1;
+    u8 field_covered:1;
     u16 chain_line_height:7;
     u32 unk_428_13:8;
     u32 unk_428_21:8;
