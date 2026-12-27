@@ -59,7 +59,7 @@ F_08023D6C:
 .L_skip_10:
     bl	.L_F_08024F4C
 .L_skip_11:
-    ldr	r5, =EffectContext_chain + CardChain_unk_241
+    ldr	r5, =EffectContext_chain + CardChain_initial_length
     add	r0, r6, r5
     ldrb	r0, [r0, #0]
     cmp	r0, #1
@@ -83,7 +83,7 @@ F_08023D6C:
     cmp	r0, #0
     beq	.L_skip_14
     ldr	r0, =0x0000F061
-    ldr	r1, =EffectContext_chain + CardChain_unk_240_0
+    ldr	r1, =EffectContext_chain + CardChain_last_link_player
     add	r4, r6, r1
     ldrb	r2, [r4, #0]
     lsr	r1, r2, #1
@@ -93,7 +93,7 @@ F_08023D6C:
     lsr	r0, r4, #1
     cmp	r7, r0
     bge	.L_skip_13
-    ldr	r3, =EffectContext_chain + CardChain_unk_240_0
+    ldr	r3, =EffectContext_chain + CardChain_last_link_player
     add	r5, r6, r3
     movs	r0, #193
     lsl	r0, r0, #2
@@ -118,7 +118,7 @@ F_08023D6C:
 .L_skip_13:
     ldr	r0, =0x0000F064
     ldr	r1, =EffectContext
-    ldr	r2, =EffectContext_chain + CardChain_unk_240_0
+    ldr	r2, =EffectContext_chain + CardChain_last_link_player
     add	r1, r1, r2
     ldrb	r1, [r1, #0]
     lsr	r1, r1, #1
@@ -214,7 +214,7 @@ F_08023D6C:
     add	r2, r6, r5
     bl	.L_F_08024716
 .L_skip_21:
-    ldr	r2, =EffectContext_chain + CardChain_unk_240_0
+    ldr	r2, =EffectContext_chain + CardChain_last_link_player
     add	r2, r2, r6
     mov	r8, r2
     ldrb	r5, [r2, #0]
@@ -543,7 +543,7 @@ F_08023D6C:
 .L_skip_27:
     ldr	r4, =Duelist
     ldr	r6, =EffectContext
-    ldr	r2, =EffectContext_chain + CardChain_unk_240_0
+    ldr	r2, =EffectContext_chain + CardChain_last_link_player
     add	r7, r6, r2
     ldrb	r3, [r7, #0]
     lsl	r5, r3, #24
@@ -645,7 +645,7 @@ F_08023D6C:
     .ltorg
 .L_skip_30:
     ldr	r2, =EffectContext
-    ldr	r3, =EffectContext_chain + CardChain_unk_240_0
+    ldr	r3, =EffectContext_chain + CardChain_last_link_player
     add	r0, r2, r3
     ldrb	r0, [r0, #0]
     lsl	r5, r0, #24
@@ -727,7 +727,7 @@ F_08023D6C:
     bne	.L_skip_33
 .L_skip_32:
     ldr	r2, =EffectContext
-    ldr	r3, =EffectContext_chain + CardChain_unk_240_0
+    ldr	r3, =EffectContext_chain + CardChain_last_link_player
     add	r0, r2, r3
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #1
@@ -865,7 +865,7 @@ F_08023D6C:
     add	r2, r6, r5
     b	.L_F_08024716
 .L_skip_38:
-    ldr	r2, =EffectContext_chain + CardChain_unk_240_0
+    ldr	r2, =EffectContext_chain + CardChain_last_link_player
     add	r7, r6, r2
     ldrb	r3, [r7, #0]
     lsr	r1, r3, #1
@@ -1030,11 +1030,11 @@ F_08023D6C:
     ldrb	r5, [r2, #0]
     and	r0, r5
     strb	r0, [r2, #0]
-    ldr	r0, =EffectContext_chain + CardChain_unk_241
+    ldr	r0, =EffectContext_chain + CardChain_initial_length
     add	r2, r6, r0
     movs	r0, #0
     strb	r0, [r2, #0]
-    ldr	r3, =EffectContext_chain + CardChain_unk_240_0
+    ldr	r3, =EffectContext_chain + CardChain_last_link_player
     add	r2, r6, r3
     add	r0, r1, #0
     ldrb	r5, [r2, #0]
@@ -1084,7 +1084,7 @@ F_08023D6C:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_48
-    ldr	r1, =EffectContext_chain + CardChain_unk_240_0
+    ldr	r1, =EffectContext_chain + CardChain_last_link_player
     add	r0, r6, r1
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #1
@@ -1128,11 +1128,11 @@ F_08023D6C:
     ldrb	r3, [r2, #0]
     and	r0, r3
     strb	r0, [r2, #0]
-    ldr	r5, =EffectContext_chain + CardChain_unk_241
+    ldr	r5, =EffectContext_chain + CardChain_initial_length
     add	r2, r6, r5
     movs	r0, #0
     strb	r0, [r2, #0]
-    ldr	r0, =EffectContext_chain + CardChain_unk_240_0
+    ldr	r0, =EffectContext_chain + CardChain_last_link_player
     add	r2, r6, r0
     add	r0, r1, #0
     ldrb	r3, [r2, #0]
@@ -1171,7 +1171,7 @@ F_08023D6C:
     bl	.L_F_08023F06
     .ltorg
 .L_skip_51:
-    ldr	r2, =EffectContext_chain + CardChain_unk_240_0
+    ldr	r2, =EffectContext_chain + CardChain_last_link_player
     add	r2, r2, r6
     mov	ip, r2
     ldrb	r3, [r2, #0]
@@ -1371,7 +1371,7 @@ F_08023D6C:
 .L_skip_64:
     ldr	r3, =Duelist
     ldr	r2, =EffectContext
-    ldr	r0, =EffectContext_chain + CardChain_unk_240_0
+    ldr	r0, =EffectContext_chain + CardChain_last_link_player
     add	r0, r0, r2
     mov	r9, r0
     ldrb	r1, [r0, #0]
@@ -1722,7 +1722,7 @@ F_08023D6C:
     b	.L_skip_81
 .L_skip_73:
     ldr	r2, =EffectContext
-    ldr	r1, =EffectContext_chain + CardChain_unk_240_0
+    ldr	r1, =EffectContext_chain + CardChain_last_link_player
     add	r0, r2, r1
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #1
@@ -2105,7 +2105,7 @@ F_08023D6C:
     strb	r0, [r1, #0]
     bl	CleanupCardActions
     movs	r7, #0
-    ldr	r5, =EffectContext_chain + CardChain_unk_241
+    ldr	r5, =EffectContext_chain + CardChain_initial_length
     add	r4, r4, r5
     ldrb	r4, [r4, #0]
     cmp	r7, r4
@@ -2183,7 +2183,7 @@ F_08023D6C:
     add	r8, r5
     add	r7, #1
     ldr	r0, =EffectContext
-    ldr	r1, =EffectContext_chain + CardChain_unk_241
+    ldr	r1, =EffectContext_chain + CardChain_initial_length
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     cmp	r7, r0

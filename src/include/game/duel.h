@@ -309,7 +309,7 @@ void QueueActionParam(u16 action, u16 param);
 /* no effect goes on, and the next phase step is the end of the duel */
 #define END_DUEL()                                   \
     EffectContext.pending_count = 0;                 \
-    EffectContext.chain.unk_241 = 0;                 \
+    EffectContext.chain.initial_length = 0;                 \
     EffectContext.chain.length = 0;                  \
     EffectContext.resolve_step = 0;                  \
     EffectContext.respond_step = 0;                  \

@@ -25,8 +25,8 @@ s32 RunChainBuilding(void) {
                 EffectContext.chain_step = 0;
                 return 0;
             }
-            EffectContext.chain.unk_241 = EffectContext.chain.length;
-            EffectContext.chain.unk_240_0 = EffectContext.chain.links[EffectContext.chain.length - 1].player;
+            EffectContext.chain.initial_length = EffectContext.chain.length;
+            EffectContext.chain.last_link_player = EffectContext.chain.links[EffectContext.chain.length - 1].player;
             EffectContext.unk_7CB = 0;
             EffectContext.chain_step++;
         case 2:
@@ -70,7 +70,7 @@ s32 RunChainBuilding(void) {
             if (!RunResponse(1)) EffectContext.chain_step++;
             return 1;
         case 8:
-            if (EffectContext.chain.length > EffectContext.chain.unk_241) {
+            if (EffectContext.chain.length > EffectContext.chain.initial_length) {
                 EffectContext.chain_step = 1;
                 return 1;
             }

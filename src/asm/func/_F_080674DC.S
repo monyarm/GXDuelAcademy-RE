@@ -1017,11 +1017,11 @@ F_080674DC:
     ldrb	r4, [r3, #0]
     and	r0, r4
     strb	r0, [r3, #0]
-    ldr	r0, =EffectContext_chain + CardChain_unk_241
+    ldr	r0, =EffectContext_chain + CardChain_initial_length
     add	r3, r2, r0
     movs	r0, #0
     strb	r0, [r3, #0]
-    ldr	r4, =EffectContext_chain + CardChain_unk_240_0
+    ldr	r4, =EffectContext_chain + CardChain_last_link_player
     add	r3, r2, r4
     add	r0, r1, #0
     ldrb	r4, [r3, #0]

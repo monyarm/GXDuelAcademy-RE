@@ -20,7 +20,7 @@ void ListPendingEffects(void) {
                     LoadDataInWordChuncks(&EffectContext.pending[k], &EffectContext.pending[k + 1],
                                           sizeof(struct CardEffectArgs));
                 EffectContext.pending_count--;
-                EffectContext.chain.unk_241--;
+                EffectContext.chain.initial_length--;
                 single = 0;
             }
         }
