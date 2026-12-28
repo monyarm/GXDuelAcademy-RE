@@ -501,6 +501,42 @@ end
         self.assertEqual(eventfile.format_evt(src), expected)
         self.assertEqual(eventfile.format_evt(expected), expected)
 
+    def test_format_evt_files(self):
+        import glob
+        files = sorted(p for p in glob.glob(os.path.join(paths.DATA_DIR, 'events', '*.evt'))
+                       if os.path.basename(p) != 'lib.evt')
+        if not files:
+            self.skipTest('no extracted event scripts')
+        formatted_files = []
+        for path in files:
+            with open(path, encoding='utf-8') as f:
+                src = f.read()
+            formatted = eventfile.format_evt(src)
+            self.assertEqual(eventfile.format_evt(formatted), formatted)
+            before = self.parse(src)
+            after = self.parse(formatted)
+            self.assertEqual(self._event_snapshot(before), self._event_snapshot(after))
+            formatted_files.append(after)
+        self.assertEqual(eventcheck.warnings(formatted_files), [])
+
+    def _event_snapshot(self, scripts):
+        ids = {id(s): i for i, s in enumerate(scripts)}
+
+        def value(p):
+            if isinstance(p, eventfile.Script):
+                return ('script', ids.get(id(p), p.path))
+            if isinstance(p, eventfile.Text):
+                return ('text', tuple(p.lines), p.speaker)
+            if isinstance(p, (list, tuple)):
+                return tuple(value(x) for x in p)
+            return p
+        out = []
+        for s in scripts:
+            out.append((s.path, s.event, s.falls, s.tail,
+                        tuple((name, tuple(value(x) for x in params)) for name, params in s.commands),
+                        tuple(value(t) for t in s.cut)))
+        return out
+
 class TestDuels(unittest.TestCase):
     def test_pairs(self):
         entries = [{}, {'opponent': 'jaden'}, {'same_as': 'exam_traps'}, {'exam': 'spells'}, {'exam': 'traps'},

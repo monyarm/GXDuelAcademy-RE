@@ -182,7 +182,7 @@ An event with a number above 1223 makes the table longer. When the ROM-derived `
 
 ## Formatting
 
-`tools/gxda/eventfile.py` has `format_evt`, and `python3 tools/format_evt.py [--check] [files...]` formats the `.evt` files in place (all `src/data/events/*.evt` by default). It normalizes indentation to four spaces, removes trailing spaces, collapses repeated blank lines, puts blank lines around stage blocks, dialogue paragraphs, branch blocks and top-level labels, keeps `#` comments, and folds a branch whose body is only a `jump` back onto one line (`win: jump won`). It does not add comments, align columns, or wrap long lines.
+`tools/gxda/eventfile.py` has `format_evt`, and `python3 tools/format_evt.py [--check] [--diff] [files...]` formats the `.evt` files in place (all `src/data/events/*.evt` by default; `--check` reports files that would change and `--diff` prints a unified diff without writing). It normalizes indentation to four spaces, removes trailing spaces, collapses repeated blank lines, puts blank lines around stage blocks, dialogue paragraphs, branch blocks and top-level labels, keeps `#` comments, and folds a branch whose body is only a `jump` back onto one line (`win: jump won`). It does not add comments, align columns, or wrap long lines. See `evt_cookbook.md` for examples.
 
 ## JP
 
