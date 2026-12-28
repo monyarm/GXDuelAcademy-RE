@@ -22,6 +22,10 @@ CONDITIONS = {'flag': ('if_flag', 'flag'), 'not flag': ('if_not_flag', 'flag'), 
               'rank_above': ('if_rank_above', 'rank'), 'has_gift_card': ('if_gift_card', None)}
 TOPIC = ('roll_exam_topic', 'by_exam_topic')
 LABELS = {'goto': 'done', 'win': 'won', 'lose': 'lost', 'yes': 'accepted', 'no': 'declined'}     # labels without a name in event_labels.jsonc
+PHRASES = {('edit', 'deck'): 'edit_deck', ('skill', 'exam'): 'skill_exam', ('show', 'test', 'results'): 'show_test_results',
+           ('check', 'rank', 'and', 'dorm'): 'rank_dorm_check', ('pick', 'gift', 'card'): 'pick_gift_card',
+           ('open', 'tutorial'): 'tutorial', ('enter', 'name'): 'enter_name'}
+PHRASES_OUT = {name: ' '.join(words) for words, name in PHRASES.items()}
 
 
 class Text:
@@ -202,6 +206,11 @@ class _Writer:
             elif name in ('set_rank', 'set_dorm'):
                 kind = 'rank' if name == 'set_rank' else 'dorm'
                 self.line(d, f'set {kind} {slug(kind, p[0])}')
+            elif name in PHRASES_OUT:
+                self.line(d, PHRASES_OUT[name])
+            elif name == '!background':
+                period = slug('period', p[0] & 255)
+                self.line(d, f'background {slug("room", p[0] >> 8 & 255)}' + ('' if period == 'current_period' else f' {period}'))
             elif name == 'set_counter':
                 kind, n = p[0] & 0xC000, slug('counter', p[0] & 0x3FFF)
                 assert kind in (0, STAY, STOP)
@@ -210,7 +219,9 @@ class _Writer:
                 self.line(d, f"{'add_to' if p[0] >> 15 else 'subtract_from'}_counter {slug('counter', p[0] & 0x7FFF)} {p[1]}")
             elif name == 'appointment':
                 event, day, kind, who = p[:4]
-                assert not (kind & 0xFFF or who & 15 or p[4])
+                if isinstance(event, Script):
+                    event = event.number
+                assert day >= 0 and not (kind & 0xFFF or who & 15 or p[4])
                 self.line(d, f"schedule {slug('schedule', kind >> 12)} {slug('character', who >> 9 & 31)} "
                           f"{slug('room', who >> 4 & 31)} {slug('period', who >> 14)} +{day} {slug('event', event)}")
             elif name == 'ask':
@@ -482,17 +493,35 @@ class _Reader:
         def take(count):
             if len(args) != count:
                 self.fail(node, f'"{w}" needs {count} values')
+
+        def packed(t, vals):
+            for f, v in zip(t['pack'], vals):
+                offset = f[3] if len(f) > 3 else 0
+                low, high = -offset, (1 << f[2]) - 1 - offset
+                if not low <= v <= high:
+                    self.fail(node, f'value {v} is outside {low}..{high} for {f[0]}')
+            return events.pack(t, vals)
         if node.block and not node.colon:
             self.fail(node, 'missing ":"')
         name, params, blocks = mode + w, None, False
-        if w == 'npc':
+        phrase = tuple([w, *args])
+        if phrase in PHRASES:
+            name, params, blocks = PHRASES[phrase], [], False
+        elif w == 'npc':
             extra = dict(zip(args[3::2], args[4::2]))
             if len(args) < 3 or len(args) % 2 == 0 or not set(extra) <= {'slot', 'facing'} or extra.get('facing', 'left') not in FACING:
                 self.fail(node, 'expected: npc <character> <expression> <position> [slot <n>] [facing left|right]')
             who, expr, pos = (number(k, v, at) for k, v in zip(('character', 'expression', 'position'), args))
             slot = int(extra.get('slot', stage.slot(who)))
             stage.place(who, slot)
-            params = [slot + 1 << 14 | pos << 8 | who, expr << 8 | FACING.index(extra.get('facing', 'left')) + 1]
+            t = spec(mode + w)['params']
+            params = [packed(t[0], [slot, pos, who]), packed(t[1], [expr, FACING.index(extra.get('facing', 'left'))])]
+        elif w == 'background' and mode:
+            if len(args) not in (1, 2):
+                self.fail(node, 'expected: background <room> [<period=current_period>]')
+            room = number('room', args[0], at)
+            period = number('period', args[1], at) if len(args) == 2 else number('period', 'current_period', at)
+            name, params = mode + 'background', [packed(spec(mode + 'background')['params'][0], [room, period])]
         elif w == 'move':
             wait = args[-1:] != ['together']
             args = args[:len(args) - (not wait)]
@@ -543,8 +572,8 @@ class _Reader:
             if len(args) == 2 and args[0] == 'out':
                 name, params = 'npc_fade_out', [number('character', args[1], at)]
             elif len(args) == 3 and args[0] == 'in':
-                name, params = 'npc_fade_in', [events.pack(spec('npc_fade_in')['params'][0],
-                                                               [number('character', args[1], at), int(args[2])])]
+                name, params = 'npc_fade_in', [packed(spec('npc_fade_in')['params'][0],
+                                                       [number('character', args[1], at), int(args[2])])]
             else:
                 self.fail(node, 'expected: fade out <who> | fade in <who> <frames>')
         elif w == 'mark':
@@ -573,7 +602,7 @@ class _Reader:
         elif w == 'schedule':
             take(6)
             kind, who, room, period = (number(k, v, at) for k, v in zip(('schedule', 'character', 'room', 'period'), args))
-            name, params = 'appointment', ['event ' + slug('event', number('event', args[5], at)), int(args[4]), kind << 12, period << 14 | who << 9 | room << 4, 0]
+            name, params = 'appointment', [number('event', args[5], at), int(args[4]), kind << 12, period << 14 | who << 9 | room << 4, 0]
         elif w == 'ask':
             take(1)
             params, blocks = [text(args[0]), *self.branches(node, BRANCHES[w], path)], True
@@ -624,7 +653,7 @@ class _Reader:
             take(len(fields))
             values = iter([number(k, v, at) for (k, _), v in zip(fields, args)])
             for t in types:
-                params.append(events.pack(t, [next(values) for _ in t['pack']]) if isinstance(t, dict) else next(values))
+                params.append(packed(t, [next(values) for _ in t['pack']]) if isinstance(t, dict) else next(values))
         else:
             self.fail(node, f'unknown command "{w}"')
         if (node.colon or node.block) and not blocks:

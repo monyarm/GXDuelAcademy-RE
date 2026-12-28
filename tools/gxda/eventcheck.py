@@ -12,11 +12,60 @@ NEW_SCREEN = {'goto_room', 'duel', 'give_pack', 'written_exam', 'skill_exam', 's
 
 
 def code_flags() -> set:
-    """Flags the game's own code sets: SetFlag calls with a constant."""
-    out = set()
+    """Flags the game's own code sets: SetFlag calls with a constant or a FLAG_ name, and calls of
+    macros (such as PLAN_DAY) whose body calls SetFlag with a parameter."""
+    names = events.enums()['flag'][1]
+
+    def value(token: str) -> int | None:
+        token = token.strip()
+        if re.fullmatch(r'0x[0-9A-Fa-f]+|\d+', token):
+            return int(token, 0)
+        if token.startswith('FLAG_'):
+            return names.get(token[5:].lower())
+        return None
+
+    sources = []
     for path in glob.glob(os.path.join(paths.ROOT, 'src/c/**/*.c'), recursive=True):
         with open(path, encoding='utf-8') as f:
-            out |= {int(n, 0) for n in re.findall(r'\bSetFlag\((0x[0-9A-Fa-f]+|\d+)\)', f.read())}
+            sources.append(f.read().replace('\\\n', ' '))
+    for path in glob.glob(os.path.join(paths.GENERATED_INCLUDE_DIR, '*.h')):
+        with open(path, encoding='utf-8') as f:
+            sources.append(f.read().replace('\\\n', ' '))
+    out, definitions = set(), {}
+    for src in sources:
+        for call in re.finditer(r'\bSetFlag\s*\(([^()]*)\)', src):
+            v = value(call.group(1))
+            if v is not None:
+                out.add(v)
+        for m in re.finditer(r'(?m)^[ \t]*#[ \t]*define[ \t]+(\w+)\(([^)]*)\)(.*)$', src):
+            definitions[m.group(1)] = ([p.strip() for p in m.group(2).split(',')], m.group(3))
+    setters = {}
+    changed = True
+    while changed:
+        changed = False
+        for macro, (params, body) in definitions.items():
+            found = set(setters.get(macro, ()))
+            for m in re.finditer(r'\bSetFlag(?:To)?\s*\(\s*(\w+)\s*[,)]', body):
+                if m.group(1) in params:
+                    found.add(params.index(m.group(1)))
+            for other, indices in setters.items():
+                if other == macro:
+                    continue
+                for call in re.finditer(rf'\b{other}\s*\(([^()]*)\)', body):
+                    args = [a.strip() for a in call.group(1).split(',')]
+                    for index in indices:
+                        if index < len(args) and args[index] in params:
+                            found.add(params.index(args[index]))
+            if found != setters.get(macro, set()):
+                setters[macro] = found
+                changed = True
+    for src in sources:
+        for macro, indices in setters.items():
+            for call in re.finditer(rf'\b{macro}\s*\(([^()]*)\)', src):
+                args = call.group(1).split(',')
+                for index in indices:
+                    if index < len(args) and (v := value(args[index])) is not None:
+                        out.add(v)
     for stem in paths.func_sources().values():
         with open(os.path.join(paths.FUNC_DIR, stem + '.S'), encoding='utf-8') as f:
             src, r0 = f.read(), None
@@ -60,4 +109,4 @@ def actors(scripts: list) -> list:
 def warnings(files: list) -> list:
     by_code = code_flags()
     every = [s for scripts in files for s in scripts]
-    return [f'event {scripts[0].event}: {m}' for scripts in files for m in actors(scripts)] + flags(every, by_code)
+    return [m for scripts in files for m in actors(scripts)] + flags(every, by_code)

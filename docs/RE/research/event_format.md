@@ -132,21 +132,32 @@ there `{place}` is the meeting place.
 | `enter <room>` | goes to a room |
 | `give card <card>`, `give pack <pack>` | |
 | `fade out <who>`, `fade in <who> <frames>` | fades a character out or in |
+| `background <room> [<period=current_period>]` | inside `stage:`: loads a room background (`period` defaults to `current_period`) |
+| `edit deck` | opens the deck editor and returns to the room |
+| `skill exam` | the timed-duel skill exam screen |
+| `show test results` | the exam results screen |
+| `check rank and dorm` | the exam result, rank and dorm check (`EventRankDormCheck`) |
+| `pick gift card` | chooses a Level 4-or-above monster to give as a present |
+| `open tutorial` | opens the tutorial/puzzle list |
+| `enter name` | starts the name entry screen |
 | `start_timer <counter> <days> [stay]` | counts down by the day; `stay`: stays on at 0 |
 | `set flag <flag>`, `clear flag <flag>` | flags of `src/data/flags.jsonc`, a list: the place is the number |
 | `mark met <who>`, `mark unmet <who>` | marks a character as met / not met |
 | `unlock mail <who>` | unlocks the player's mail to a character |
 | `set rank <rank>`, `set dorm <dorm>` | changes the player's rank or dorm |
 | `set_counter`, `add_to_counter`, `subtract_from_counter <counter> <n>` | |
-| `schedule <kind> <who> <room> <period> +<days> <event>` | plans an event; kinds: `enum ScheduleKind` |
+| `schedule <kind> <who> <room> <period> +<days> <event>` | plans an event; kinds: `enum ScheduleKind`; `<event>` may be any named event, also in another file |
 
 All others are a name and its values (`src/data/event_opcodes.jsonc`). The raw opcode names
-(`wait`, `window_open`, `music`, `goto_room`, ...) are accepted too.
+(`wait`, `window_open`, `music`, `goto_room`, `background`, `enter_name`, ...) are accepted too.
+Packed values are checked against their field widths by the parser (for example `slot` is
+`-1..2` and `fade in` takes `0..255` frames).
 
 ## Warnings
 
-The build warns about a flag that is tested but never set (the game's code counts), and about a
-character that moves, turns or changes the face without being on stage on any way through the event
+The build warns about a flag that is tested but never set (the game's code counts: `SetFlag` with a
+constant or a `FLAG_` name, directly or through a macro such as `PLAN_DAY`), and about a character
+that moves, turns or changes the face without being on stage on any way through the event
 (`tools/gxda/eventcheck.py`). The original's events have none of either.
 
 ## Numbers and text ids

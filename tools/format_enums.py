@@ -86,7 +86,8 @@ def header(name: str, enums: list, registry: dict, counts: dict) -> str:
         comments = enum_comments(key)
         out += [f'    {prefix}{fwd[v].upper()} = {v},' + (f' /* {comments[v]} */' if v in comments else '')
                 for v in sorted(fwd)]
-        if key in ('pack', 'flag', 'counter', 'character', 'room', 'period', 'song', 'sfx'):
+        if key in ('pack', 'flag', 'counter', 'character', 'room', 'period', 'schedule', 'exam_topic', 'expression',
+                   'event', 'command', 'song', 'sfx'):
             out.append(f'    {prefix}COUNT = {counts.get(key, max(fwd) + 1)},')
         if tag in TWO_BYTES:
             out.append(f'    {prefix}TWO_BYTES = 0xFFF, /* no value: gives the packed enum its size */')
@@ -249,6 +250,8 @@ def main() -> int:
         'room': locations.NUM_LOCATIONS,
         'character': len(characters.load()),
         'period': len([name for name in registry['period'][0].values() if name != 'current_period']),
+        'event': events.COUNT,
+        'command': max(op for immediate, op in events.registry() if not immediate) + 1,
     }
     files = {os.path.join(paths.GENERATED_INCLUDE_DIR, name): header(name, enums, registry, counts)
              for name, enums in HEADERS.items()}

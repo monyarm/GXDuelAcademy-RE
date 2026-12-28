@@ -69,3 +69,29 @@ Reports from `tools/format_string_header.py` use the file name stem for the
 generated `strings/<stem>.h` header, so renaming a misc file that owns `str_*`
 labels or a `c_snippet` requires updating the matching C `#include` and linker
 script object path.
+
+## Event data
+
+Event scripts themselves (`src/data/events/*.evt`) are ROM-derived; the committed files beside them
+are authored and validated by `tools/validate_data.py`:
+
+- `event_names.jsonc` — `{script number: name}` for named events.  Numbers are below
+  `events.COUNT` (the script table size) and names are unique slugs; unnamed events keep their
+  number as their file name.
+- `event_labels.jsonc` — `{script number: label name}` used when exporting `.evt` files.  Keys are
+  numbers, values are slugs; duplicate names are allowed because labels are local to an event.
+- `event_ids.jsonc` — the original's numbering exceptions (`tools/gxda/eventids.py`):
+  `first_text` (integer), `shared` and `next` (text id lists), `repeat` (`script`, `scripts`,
+  `texts`, `times`), `cut` (`{event: [text ids]}`), `unreachable`
+  (`{event or "none": [script numbers]}`), `numbers` (`{event: {place: script number}}`) and
+  `texts` (`{script: {place: text id}}`).  New events need none of it.
+- `event_opcodes.jsonc` — opcode registry: `enums` (value lists for the script params),
+  `enum_extra` (extra names for built-in enums), `step` and `immediate` maps from opcode number to
+  `{name, params?, rest?, note?}`, handler names and `position_x`.  Names are slugs, unique per map;
+  param types are `int`, `num`, `text`, `script`, `len` or an enum name; a packed param's
+  `[type, low_bit, bits(, stored_offset)]` fields must stay inside the 16-bit word.
+- `src/data/events/lib.evt` — shared `scene` definitions (see `event_format.md`); its syntax is
+  checked when `eventlib.library()` loads it.
+
+Script numbers in `.evt` files (`event <name>:`/`event <number>:`) and branch labels need not be
+listed in `event_ids.jsonc`; `export_events.py --ids` rewrites the exceptions from the ROMs.

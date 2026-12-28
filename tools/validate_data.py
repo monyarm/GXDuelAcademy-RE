@@ -14,7 +14,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import cards, characters, duels, events, flags, jsonc, locations, paths, shop  # noqa: E402
+from gxda import cards, characters, duels, eventlib, events, flags, jsonc, locations, paths, shop  # noqa: E402
 
 SLUG = re.compile(r'^[a-z0-9_]+$')
 
@@ -218,6 +218,88 @@ def validate() -> list:
                     err('npc_schedules.json', f'schedule {key!r} unknown character {character!r}')
                 if room not in room_names and not str(room).isdigit():
                     err('npc_schedules.json', f'schedule {key!r} unknown room {room!r}')
+
+    # event data
+    seen_event_names = set()
+    for name, value in jsonc.load_jsonc(os.path.join(paths.DATA_DIR, 'event_names.jsonc')).items():
+        if not re.fullmatch(r'\d+', name) or int(name) >= events.COUNT:
+            err('event_names.jsonc', f'bad event id {name!r}')
+        if not isinstance(value, str) or not SLUG.match(value):
+            err('event_names.jsonc', f'bad event name {value!r}')
+        elif value in seen_event_names:
+            err('event_names.jsonc', f'duplicate event name {value!r}')
+        seen_event_names.add(value)
+    for name, value in jsonc.load_jsonc(os.path.join(paths.DATA_DIR, 'event_labels.jsonc')).items():
+        if not re.fullmatch(r'\d+', name):
+            err('event_labels.jsonc', f'bad script number {name!r}')
+        if not isinstance(value, str) or not SLUG.match(value):
+            err('event_labels.jsonc', f'bad label name {value!r}')
+
+    ids = jsonc.load_jsonc(os.path.join(paths.DATA_DIR, 'event_ids.jsonc'))
+    ids_keys = {'first_text', 'shared', 'next', 'repeat', 'cut', 'unreachable', 'numbers', 'texts'}
+    if not isinstance(ids, dict) or set(ids) != ids_keys:
+        err('event_ids.jsonc', f'expected keys {sorted(ids_keys)}')
+    else:
+        if not isinstance(ids['first_text'], int):
+            err('event_ids.jsonc', 'first_text is not an integer')
+        for key, kind in (('shared', 'text ids'), ('next', 'text ids')):
+            if not isinstance(ids[key], list) or not all(isinstance(v, int) for v in ids[key]):
+                err('event_ids.jsonc', f'{key} is not a list of {kind}')
+        repeat = ids['repeat']
+        if not isinstance(repeat, dict) or set(repeat) != {'script', 'scripts', 'texts', 'times'} \
+                or not all(isinstance(v, int) for v in repeat.values()):
+            err('event_ids.jsonc', 'repeat needs integer script, scripts, texts and times')
+        if not isinstance(ids['cut'], dict) or not all(
+                re.fullmatch(r'\d+', k) and isinstance(v, list) and all(isinstance(x, int) for x in v)
+                for k, v in ids['cut'].items()):
+            err('event_ids.jsonc', 'cut is not {event: [text ids]}')
+        if not isinstance(ids['unreachable'], dict) or not all(
+                (re.fullmatch(r'\d+', k) or k == 'none') and isinstance(v, list) and all(isinstance(x, int) for x in v)
+                for k, v in ids['unreachable'].items()):
+            err('event_ids.jsonc', 'unreachable is not {event or "none": [script numbers]}')
+        for key in ('numbers', 'texts'):
+            if not isinstance(ids[key], dict) or not all(
+                    re.fullmatch(r'\d+', k) and isinstance(v, dict)
+                    and all(re.fullmatch(r'\d+', a) and isinstance(b, int) for a, b in v.items())
+                    for k, v in ids[key].items()):
+                err('event_ids.jsonc', f'{key} is not {{id: {{place: id}}}}')
+
+    raw_opcodes = jsonc.load_jsonc(os.path.join(paths.DATA_DIR, 'event_opcodes.jsonc'))
+    types = set(en) | {'int', 'num', 'text', 'script', 'len'}
+    for mode in ('step', 'immediate'):
+        seen_ops = set()
+        for op, spec in raw_opcodes.get(mode, {}).items():
+            if not re.fullmatch(r'\d+', op) or int(op) > 0x7FF:
+                err('event_opcodes.jsonc', f'{mode} opcode {op!r} is not a 11-bit number')
+            if not isinstance(spec, dict):
+                err('event_opcodes.jsonc', f'{mode} opcode {op} is not an object')
+                continue
+            name = spec.get('name')
+            if not isinstance(name, str) or not re.fullmatch(r'[a-z][a-z0-9_]*\??', name):
+                err('event_opcodes.jsonc', f'{mode} opcode {op} has bad name {name!r}')
+            elif name in seen_ops:
+                err('event_opcodes.jsonc', f'{mode} opcode name {name!r} is used twice')
+            seen_ops.add(name)
+            params = list(spec.get('params', [])) + ([spec['rest']] if 'rest' in spec else [])
+            for param in params:
+                fields = param['pack'] if isinstance(param, dict) else [param]
+                if not isinstance(fields, list) or not fields:
+                    err('event_opcodes.jsonc', f'{mode} {name}: bad param {param!r}')
+                    continue
+                for f in fields:
+                    if isinstance(param, dict):
+                        if not isinstance(f, list) or not 3 <= len(f) <= 4 or f[0] not in types \
+                                or not all(isinstance(x, int) for x in f[1:]):
+                            err('event_opcodes.jsonc', f'{mode} {name}: bad packed field {f!r}')
+                        elif not (0 <= f[1] < 16 and 1 <= f[2] <= 16 and f[1] + f[2] <= 16):
+                            err('event_opcodes.jsonc', f'{mode} {name}: bad packed field {f!r}')
+                    elif f not in types:
+                        err('event_opcodes.jsonc', f'{mode} {name}: unknown type {f!r}')
+
+    try:
+        eventlib.library()
+    except AssertionError as exc:
+        err('lib.evt', str(exc))
 
     # cards.json sanity
     try:

@@ -335,7 +335,49 @@ end
         src = 'event 1:\n    if flag {}: jump out\n    {}\n    move jaden left 30\nend\nlabel out:\n    end\n'
         self.assertEqual(eventcheck.warnings([self.parse(src.format('got_dorm', 'set_flag got_dorm\n    npc jaden happy center'))]), [])
         messages = eventcheck.warnings([self.parse(src.format('178', 'wait 3').replace('178', '177'))])
-        self.assertEqual([m for m in messages if 'on stage' in m], ['event 1: event 1: jaden is not on stage (move)'])
+        self.assertEqual([m for m in messages if 'on stage' in m], ['event 1: jaden is not on stage (move)'])
+
+    def test_code_flags_resolve_names_and_macros(self):
+        names = events.enums()['flag'][1]
+        flags_set = eventcheck.code_flags()
+        for flag in ('king_of_games_ceremony', 'new_packs_june_planned', 'became_king_of_games'):
+            self.assertIn(names[flag], flags_set)
+
+    def test_more_commands_sugar(self):
+        src = '''event 9001:
+    stage:
+        background duel_academy_classroom
+        background duel_academy_classroom night
+    edit deck
+    skill exam
+    show test results
+    check rank and dorm
+    pick gift card
+    open tutorial
+    enter name
+end
+'''
+        scripts = self.parse(src)
+        self.assertEqual([(name, p) for name, p in scripts[0].commands],
+                         [('!background', [1027]), ('!background', [1026]), ('edit_deck', []),
+                          ('skill_exam', []), ('show_test_results', []), ('rank_dorm_check', []),
+                          ('pick_gift_card', []), ('tutorial', []), ('enter_name', []), ('end', [])])
+        for n, s in enumerate(scripts, 9001):
+            s.number = n
+        self.assertEqual(eventfile.dump(scripts), src)
+
+    def test_schedule_round_trip(self):
+        src = 'event 9001:\n    schedule meet zane ocean_next_to_ocean night +0 entrance_ceremony\nend\n'
+        scripts = self.parse(src)
+        self.assertEqual(scripts[0].commands[0], ['appointment', [3, 0, 2 << 12, 36720, 0]])
+        self.assertEqual(scripts[0].branches(), [])
+        scripts[0].number = 9001
+        self.assertEqual(eventfile.dump(scripts), src)
+
+    def test_packed_ranges(self):
+        for src, message in (('event 1:\n    npc jaden happy center slot 5\n    end\n', 'outside'),
+                             ('event 1:\n    fade in jaden 300\n    end\n', 'outside')):
+            self.assertRaisesRegex(AssertionError, message, self.parse, src)
 
     def test_overlong(self):
         self.assertEqual(eventtext.overlong('a#nb#nc#nd#ke'), 0)
