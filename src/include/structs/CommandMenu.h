@@ -7,7 +7,7 @@ struct CommandMenu
     u8 closing_step; /* starts at 1, without the wait, when the player cancels */
     u8 open_frames;  /* how far it has opened */
     u8 wait;
-    u8 unk_3;
+    u8 unused_3;
     u16 width; /* of the longest text */
     u16 count;
 };

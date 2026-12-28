@@ -14,14 +14,14 @@ struct SpriteLayout
 struct SpriteSection
 {
     u16 count;
-    u16 unk_2;
+    u16 unused_2;
     u32 offsets[0];
 };
 
 struct SpritePalette
 {
     u16 count;
-    u16 unk_2;
+    u16 unused_2;
 };
 
 struct SpritePiece
@@ -41,7 +41,7 @@ struct SpritePiece
 struct SpritePattern
 {
     u8 count;
-    u8 unk_1[3];
+    u8 unused_1[3];
     struct SpritePiece pieces[0];
 };
 
@@ -49,13 +49,13 @@ struct SpriteStep
 {
     u16 pattern;
     u8 duration;
-    u8 unk_3;
+    u8 unused_3;
 };
 
 struct SpriteAnim
 {
     u8 count;
-    u8 unk_1[3];
+    u8 unused_1[3];
     struct SpriteStep steps[0];
 };
 

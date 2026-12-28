@@ -24,11 +24,11 @@ struct DuelProgress
 {
     u8 demo:1; /* a demo script plays the duel */
     enum DuelStep phase_step:8;
-    u16 unk_0_9:7;
-    u8 unk_2[2];
+    u16 unused_0_9:7;
+    u8 unused_2[2];
     u32 shown_life_points[2]; /* the numbers drawn, by player */
     s16 life_point_balance;
-    u8 unk_E[2];
+    u8 unused_E[2];
 };
 
 extern struct DuelProgress DuelProgress;

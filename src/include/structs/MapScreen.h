@@ -24,7 +24,7 @@ struct MapScreen
     u8 unk_2D[3];
     struct SpriteList sprites;
     ScreenFunc next_screen; /* NULL: the room */
-    u8 unk_153C[4];
+    u8 unused_153C[4];
     u32 unk_1540;
     u32 unk_1544;
     u16 unk_1548;
@@ -33,7 +33,7 @@ struct MapScreen
     u16 unk_154E;
     u16 unk_1550;
     u16 unk_1552;
-    u8 unk_1554[0xC];
+    u8 unused_1554[0xC];
     u32 unk_1560;
     u16 unk_1564;
     u16 unk_1566;
@@ -74,7 +74,7 @@ struct MapScreen
     u16 unk_162C;
     u16 unk_162E;
     u16 unk_1630;
-    u8 unk_1632[0xE];
+    u8 unused_1632[0xE];
     u32 unk_1640;
     u32 unk_1644;
     u32 unk_1648;
@@ -99,12 +99,12 @@ struct MapScreen
     u8 unk_17A8[0x19C];
     u8 unk_1944_0:1;
     u8 unk_1944_1:7;
-    u8 unk_1945[0xB];
+    u8 unused_1945[0xB];
     u16 unk_1950;
     u16 unk_1952;
     u32 unk_1954;
     u16 unk_1958;
-    u8 unk_195A[2];
+    u8 unused_195A[2];
 };
 ASSERT_SIZE(MapScreen, 0x195C);
 

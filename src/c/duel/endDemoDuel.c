@@ -7,7 +7,7 @@ extern struct
 {
     u8 unk_0;
     u8 show_cut_ins:1;
-    u8 unk_1_1:7;
+    u8 unused_1_1:7;
 } DemoDuel[];
 
 s32 FadeOutDuelDisplay(void);

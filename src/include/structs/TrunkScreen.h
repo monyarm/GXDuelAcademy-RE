@@ -11,8 +11,8 @@ struct TrunkScreen
     u8 unk_3_0:4;
     u16 step:8 __attribute__((packed));
     u16 box_step:8;
-    u16 unk_4_12:4;
-    u8 unk_6[2];
+    u16 unused_4_12:4;
+    u8 unused_6[2];
 };
 
 extern struct TrunkScreen TrunkScreen;

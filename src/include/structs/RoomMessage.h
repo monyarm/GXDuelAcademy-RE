@@ -10,7 +10,7 @@ struct RoomMessage
     s16 timer;
     const char *text;
     u16 text_size;
-    u8 unk_A[2];
+    u8 unused_A[2];
 };
 ASSERT_SIZE(RoomMessage, 0xC);
 

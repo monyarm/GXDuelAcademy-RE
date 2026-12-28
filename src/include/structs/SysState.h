@@ -95,7 +95,7 @@ struct SysState
     u16 key_log_next:6; /* only counts to 15 */
     u16 key_log[16];    /* the last keys pressed (IsKonamiCodeEntered) */
     u16 gfx_flags;
-    u8 unk_176[0x46];
+    u8 unused_176[0x46];
     struct ObjAffine *obj_affine; /* the OAM copy, seen as its affine parameters */
     struct LinkQueue *link_queue;
     struct CopyQueue *copy_queue; /* or NULL */
@@ -110,15 +110,15 @@ struct SysState
     void (*vblank_callback_2)(void);
     void (*frame_callback)(void); /* RunMainLoop's */
     u8 fade:6;                    /* 0 shown .. 31 black (FadeOut, FadeIn) */
-    u16 unk_1F0_6:8 __attribute__((packed));
+    u16 unused_1F0_6:8 __attribute__((packed));
     /* the steps of the screens running inside each other (game/steps.h), outermost first */
     u16 step_0:8 __attribute__((packed));
     u16 step_1:8 __attribute__((packed));
     u32 step_2:8 __attribute__((packed));
     u16 step_3:8 __attribute__((packed));
     u16 step_4:8 __attribute__((packed));
-    u16 unk_1F6_6:10;
-    u8 unk_1F8[2];
+    u16 unused_1F6_6:10;
+    u8 unused_1F8[2];
     u16 frame_count;
     u16 vblank_count;
     u16 vblank_timer:15; /* counts while the next bit is set */
@@ -127,8 +127,8 @@ struct SysState
     u8 new_game:1;
     u8 resume_day_music:1; /* a link error stopped it */
     u8 on_ds:1;
-    u8 unk_202_3:5;
-    u8 unk_203[1];
+    u8 unused_202_3:5;
+    u8 unused_203[1];
     u16 (*run_duel)(void); /* the duel StartDuel set up: a step until it returns 1 */
     u16 duel_kind:3;
     u16 duel_linked:1;
@@ -140,8 +140,8 @@ struct SysState
     u16 written_exam_correct:4; /* 10 points each */
     u16 timed_duel_score:7;
     u16 practical_exam_grade:9 __attribute__((packed));
-    u8 unk_210_4:4;
-    u8 unk_211[1];
+    u8 unused_210_4:4;
+    u8 unused_211[1];
     u16 event; /* the script the room screen starts with */
     u16 unk_214;
     u16 unk_216[4];
@@ -159,12 +159,12 @@ struct SysState
     u16 mail_character:8;
     u32 mail_room:8;
     u8 timed_duel_selected:1;
-    u8 unk_224_24:8;
-    u32 unk_228_0:10;
+    u8 unused_224_24:8;
+    u32 unused_228_0:10;
     u16 duel_step:8 __attribute__((packed));
     u16 duel_substep:8 __attribute__((packed));
-    u32 unk_228_26:6;
-    u8 unk_22C[4];
+    u32 unused_228_26:6;
+    u8 unused_22C[4];
 };
 ASSERT_SIZE(SysState, 0x230);
 

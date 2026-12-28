@@ -11,7 +11,7 @@ struct DeckCard
     u8 face_up:1;
     u8 defense_position:1;
     u8 unused_4_2:6;
-    u8 unk_5[3];
+    u8 unused_5[3];
 };
 ASSERT_SIZE(DeckCard, 0x8);
 

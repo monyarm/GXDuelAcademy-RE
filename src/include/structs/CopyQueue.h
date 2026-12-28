@@ -26,7 +26,7 @@ struct QueuedCopy
 struct CopyQueue
 {
     u16 current;
-    u16 unk_2;
+    u16 unused_2;
     struct QueuedCopy copies[8];
 };
 ASSERT_SIZE(CopyQueue, 0x84);

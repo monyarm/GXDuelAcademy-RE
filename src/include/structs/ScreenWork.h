@@ -17,7 +17,7 @@ struct ScreenWork
     u16 date_month:4;
     u16 date_day:6;
     u16 unk_6_0:9;
-    u16 unk_6_9:7;
+    u16 unused_6_9:7;
     u32 unk_8_0:12;
     u32 unk_8_12:4;
     u16 unk_A;
@@ -28,9 +28,9 @@ struct ScreenWork
     u32 unk_10_12:8;
     u32 unk_10_20:12;
     u16 unk_14_0:2;
-    u16 unk_14_2:4;
-    u16 unk_14_6:4;
-    u16 unk_14_10:6;
+    u16 unused_14_2:4;
+    u16 unused_14_6:4;
+    u16 unused_14_10:6;
     u16 unk_16;
     struct ObjAnime objects[3];
 };

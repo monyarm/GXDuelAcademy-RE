@@ -12,7 +12,7 @@ struct RankedStudent
     u16 character;
     u16 score;
     u16 rank; /* 0xFFFF until the player has met them */
-    u16 unk_6;
+    u16 unused_6;
 };
 
 /* the ranking after the exams */
@@ -21,9 +21,9 @@ struct StudentRankingScreen
     u8 step;
     u8 substep;
     u8 timer;
-    u8 unk_3;
+    u8 unused_3;
     u16 known; /* a bit for each of the students the player has met */
-    u16 unk_6;
+    u16 unused_6;
     struct RankedStudent students[NAMED_STUDENTS]; /* the player first; then sorted by rank */
     u16 scroll_y:9;
     u16 scroll_x:9 __attribute__((packed));

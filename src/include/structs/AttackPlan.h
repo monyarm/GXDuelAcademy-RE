@@ -18,7 +18,7 @@ struct AttackPlan
     u32 direct:1;
     enum AttackResult result:2;
     s32 score:21 __attribute__((packed)); /* damage to the player less damage to the AI */
-    u8 unk_5[3];
+    u8 unused_5[3];
 };
 
 #endif

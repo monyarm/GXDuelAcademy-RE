@@ -15,12 +15,12 @@ struct FieldView
     u16 scroll; /* 0, 48 or 80 */
     u16 frames; /* left */
     enum FieldViewPart view;
-    u8 unk_7;
+    u8 unused_7;
     u16 left; /* to scroll, negative up */
     u8 moving:1;
     u8 far:1; /* from one end to the other */
     u8 unused_A_2:6;
-    u8 unk_B;
+    u8 unused_B;
 };
 
 extern struct FieldView FieldView;

@@ -10,7 +10,7 @@ struct BanishCost
     u16 card;
     enum Attribute attributes[2];
     u8 count;
-    u8 unk_5[3];
+    u8 unused_5[3];
 };
 ASSERT_SIZE(BanishCost, 0x8);
 

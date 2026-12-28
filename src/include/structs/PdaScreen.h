@@ -22,7 +22,7 @@ struct PdaScreen
     u8 link_entry_running:1;
     enum PdaSlide slide:2;
     u16 slide_distance:6 __attribute__((packed));
-    u32 unk_0_21:11;
+    u32 unused_0_21:11;
     u16 slide_frames; /* since the last step */
     u16 wins;
     u16 losses;
@@ -31,16 +31,16 @@ struct PdaScreen
     u16 exam_questions_right; /* in 0.1% */
     u8 page_step:4;
     u8 link_duel_step:4;
-    u8 unk_11[1];
+    u8 unused_11[1];
     u16 substep;
     void (*page)(void); /* the open page, NULL in the menu */
-    u8 unk_18[8];
+    u8 unused_18[8];
     enum Dorm dorm:2; /* the player's; the colours are its */
-    u8 unk_20_2:6;
-    u8 unk_21[0xF];
+    u8 unused_20_2:6;
+    u8 unused_21[0xF];
     u8 unk_30_0:3;
-    u8 unk_30_3:5;
-    u8 unk_31[1];
+    u8 unused_30_3:5;
+    u8 unused_31[1];
     u16 unk_32;
     u16 unk_34;
     u8 unk_36[0xA];
@@ -52,19 +52,19 @@ struct PdaScreen
     u8 unk_57;
     u8 unk_58_0:2;
     u8 unk_58_2:6;
-    u8 unk_59[7];
+    u8 unused_59[7];
     u8 unk_60;
     u8 unk_61_0:1;
-    u8 unk_61_1:7;
+    u8 unused_61_1:7;
     u16 unk_62;
-    u8 unk_64[0xC];
+    u8 unused_64[0xC];
     u32 unk_70_0:3;
     u32 unk_70_3:14;
-    u32 unk_70_17:15;
+    u32 unused_70_17:15;
     u16 unk_74;
     u16 unk_76;
     u16 unk_78;
-    u8 unk_7A[2];
+    u8 unused_7A[2];
     u32 unk_7C;
     u32 unk_80;
     u32 unk_84;

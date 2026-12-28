@@ -42,7 +42,7 @@ struct SpriteList
 {
     u16 flags;           /* 1: draw nothing, 2: all with mosaic, 4: all blended */
     u16 depth_ends[SPRITE_COUNT]; /* counting sort by depth (DrawSprites) */
-    u8 unk_102[2];
+    u8 unused_102[2];
     u8 oam[0x404];
     struct Sprite sprites[SPRITE_COUNT];
     struct Sprite *sorted[SPRITE_COUNT];

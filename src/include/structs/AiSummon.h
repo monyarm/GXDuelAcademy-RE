@@ -9,7 +9,7 @@ struct AiSummon
     u8 target; /* the card whose effect summons it, 0xFF none */
     u8 zone:3; /* the column of the monster zone it goes to */
     u8 material_count:4;
-    u8 unk_3_7:1;
+    u8 unused_3_7:1;
     u16 materials[16]; /* AI_MATERIAL */
 };
 ASSERT_SIZE(AiSummon, 0x24);

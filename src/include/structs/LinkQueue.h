@@ -33,10 +33,10 @@ struct LinkQueue
     u16 received_number;
     u16 frames_without_record;
     u8 connection_lost:1;
-    u8 unk_4A4_1:1;
+    u8 unused_4A4_1:1;
     u8 exchanging:1;
     u8 reading:1;
-    u8 unk_4A4_4:1;
+    u8 unused_4A4_4:1;
     u8 packet_arrived:1;
     u16 received_size;
     u16 records_end;
@@ -45,7 +45,7 @@ struct LinkQueue
     u16 offered_card;      /* what the other player trades */
     u16 answered_card;     /* and for which card */
     void (*handler)(void); /* after each exchange (LinkTimerInterrupt) */
-    u16 unk_834[2];
+    u16 unused_834[2];
     s32 i;
     u16 sending[8];
 };

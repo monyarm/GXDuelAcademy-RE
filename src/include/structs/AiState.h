@@ -13,9 +13,9 @@ struct AiState
     u8 unk_4;
     u8 unk_5;
     u8 unk_6;
-    u8 unk_7[3];
+    u8 unused_7[3];
     u8 unk_A;
-    u8 unk_B;
+    u8 unused_B;
 };
 extern struct AiState AiState;
 

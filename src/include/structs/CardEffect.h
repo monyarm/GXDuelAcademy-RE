@@ -6,7 +6,7 @@
 struct CardEffect
 {
     u16 card;
-    u8 unk_2[2];
+    u8 unused_2[2];
     void *handler;
     u32 flags;
     void *can_target;

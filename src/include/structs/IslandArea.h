@@ -9,7 +9,7 @@ struct IslandArea
     u32 entrance;    /* location code (locations.jsonc) */
     const u16 *menu; /* location codes in menu order */
     u16 menu_count;
-    u16 unk_E;
+    u16 unused_E;
 };
 ASSERT_SIZE(IslandArea, 0x10);
 

@@ -18,7 +18,7 @@ struct PdaMail
     u16 character;              /* who tells it; CHARACTER_EVERYONE: nobody */
     enum Expression expression; /* their portrait */
     enum Room room;             /* where they tell it */
-    u16 unk_6;
+    u16 unused_6;
     const char *text;
 };
 extern const struct PdaMail pda_mails[];

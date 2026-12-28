@@ -12,7 +12,7 @@ struct MapAreaName
     s16 frames_left;
     u16 step;
     u16 area; /* 0xFFFF for none */
-    u8 unk_22[2];
+    u8 unused_22[2];
 };
 ASSERT_SIZE(MapAreaName, 0x24);
 

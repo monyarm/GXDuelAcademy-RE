@@ -32,15 +32,15 @@ struct CardListParams
     u8 marks_changed:1;
     u16 chosen_count:10; /* cards chosen so far, in DuelState.chosen */
     u16 required_count:10 __attribute__((packed));
-    u32 unk_0_21:11;
+    u32 unused_0_21:11;
     struct CardListEntry *chosen_entries;
     enum CardListPurpose purpose:12;
     u16 pile:5 __attribute__((packed)); /* LIST_SHOWN_PILE; the player in bit 4 */
-    u32 unk_8_17:15;
+    u32 unused_8_17:15;
     u16 counters[16];  /* by entry: to add or to remove */
     u8 prompt_shown:1; /* what to do is written above the list, not the name of the pile */
-    u8 unk_2C_1:7;
-    u8 unk_2D[3];
+    u8 unused_2C_1:7;
+    u8 unused_2D[3];
 };
 ASSERT_SIZE(CardListParams, 0x30);
 

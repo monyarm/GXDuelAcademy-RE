@@ -20,8 +20,8 @@ struct TextState
     u8 wrap:1;       /* break lines at wrap_width */
     u8 clip:1;       /* stop at wrap_height */
     u8 copying:1;    /* the canvas is being copied to tiles, a row of tiles at a time */
-    u8 unk_10_3:5;
-    u8 unk_11[3];
+    u8 unused_10_3:5;
+    u8 unused_11[3];
     u16 *copy_row_out; /* where the row of tiles in work starts */
     u16 *copy_out;
     u8 *copy_in;
@@ -32,9 +32,9 @@ struct TextState
     u16 copy_halfword; /* 0..15, in the tile */
     u16 copy_tile;
     u8 pixels_4bpp:1; /* the canvas holds 4-bit tiles, in the first half of each 64 bytes */
-    u8 unk_2C_1:7;
-    u8 unk_2D[2];
-    u8 unk_2F;
+    u8 unused_2C_1:7;
+    u8 unused_2D[2];
+    u8 unused_2F;
     u8 unk_30;
     u8 unk_31_0:1;
     u8 unk_31_1:7;
@@ -52,7 +52,7 @@ struct TextState
     u8 unk_F09_6:2;
     u8 unk_F0A[0x3126];
     u16 unk_4030;
-    u8 unk_4032[2];
+    u8 unused_4032[2];
 };
 ASSERT_SIZE(TextState, 0x4034);
 

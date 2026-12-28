@@ -33,7 +33,7 @@ struct OptionPicker
     u8 y;
     s16 timer; /* of the change */
     u16 flags; /* enum OptionPickerFlag */
-    u8 unk_E[2];
+    u8 unused_E[2];
     const char *const *texts;
     const void *const *icons; /* four tiles before each text, or NULL */
     enum OptionPickerStep step:4;

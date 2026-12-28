@@ -9,7 +9,7 @@ struct CardPosition
     u32 index:6;
     u32 defense_position:1;
     u32 face_up:1;
-    u32 unk_2:16;
+    u32 unused_2:16;
 };
 
 #endif

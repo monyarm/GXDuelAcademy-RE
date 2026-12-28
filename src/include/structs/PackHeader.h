@@ -20,7 +20,7 @@ struct PackHeader
     u16 restock_amount; /* packs that come in on a Monday (RestockPacks) */
     u16 restock_interval_weeks;
     u16 sold_per_day; /* to other students */
-    u16 unk_E;
+    u16 unused_E;
 };
 
 /* what a pack is, by its place in the shop (GetPackKind); each kind has its own rule for when it is for sale */

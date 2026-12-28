@@ -6,7 +6,7 @@ struct UnionPartners
 {
     u16 monster; /* a card id, as the partners */
     u16 partners[2];
-    u16 unk_6;
+    u16 unused_6;
 };
 ASSERT_SIZE(UnionPartners, 8);
 

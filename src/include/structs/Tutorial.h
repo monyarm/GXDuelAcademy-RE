@@ -12,8 +12,8 @@ struct Tutorial
     u8 text_over:1;
     u8 page_over:1;
     u8 clear_page:1; /* before the next one */
-    u8 unk_4_1:7;
-    u8 unk_5;
+    u8 unused_4_1:7;
+    u8 unused_5;
     u16 text_end; /* where the text ends: the column, the line in the upper byte */
     u16 revealed; /* up to where: x, y in the upper byte */
     u8 text_color:4;
@@ -41,7 +41,7 @@ extern struct Tutorial Tutorial;
 struct TutorialHandPosition
 {
     u32 mode:4;
-    u32 unk_0_4:28;
+    u32 unused_0_4:28;
     u32 position; /* x | y << 16 */
 };
 extern const struct TutorialHandPosition tutorial_hand_positions[];
@@ -60,8 +60,8 @@ enum TutorialStepKind
 struct TutorialStep
 {
     u8 kind:4;
-    u8 unk_0_4:4;
-    u8 unk_1;
+    u8 unused_0_4:4;
+    u8 unused_1;
     u16 what;
     u16 arg;
     u16 arg2;
@@ -71,12 +71,12 @@ extern const struct TutorialStep *const tutorial_scripts[];
 struct TutorialCard
 {
     u8 deck:4;
-    u8 unk_0_4:4;
-    u8 unk_1;
+    u8 unused_0_4:4;
+    u8 unused_1;
     u16 card; /* CARD_ */
     u8 in_side_deck:1;
-    u8 unk_4_1:7;
-    u8 unk_5[3];
+    u8 unused_4_1:7;
+    u8 unused_5[3];
 };
 extern const struct TutorialCard tutorial_cards[];
 

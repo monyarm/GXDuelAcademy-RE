@@ -11,7 +11,7 @@ struct RoomState
     u16 scroll_x;           /* of the background and the characters */
     u16 scroll_y;
     u16 frame_count;
-    u16 unk_A;
+    u16 unused_A;
     const u16 *script; /* the next command of the running event */
     u16 step;          /* of the script command that is running */
     s16 wait_frames;
