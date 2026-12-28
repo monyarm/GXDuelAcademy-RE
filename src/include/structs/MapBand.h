@@ -11,6 +11,7 @@ struct MapBand
     s16 frames_left;
     u16 text_count; /* sprites of `text` in use */
 };
+ASSERT_SIZE(MapBand, 0x24);
 
 extern struct MapBand MapBand;
 

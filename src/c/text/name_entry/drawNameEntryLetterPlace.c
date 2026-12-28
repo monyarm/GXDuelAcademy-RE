@@ -7,6 +7,6 @@ void DrawNameEntryLetterPlace(void) {
         u32 x = NAME_ENTRY_SCREEN->length * 8;
 
         x += 88;
-        ObjAnimeDraw(&ScreenWork.objects[0], POSITION(x, 4), 0, 2);
+        ObjAnimeDraw(&NAME_ENTRY_SCREEN->objects[0], POSITION(x, 4), 0, 2);
     }
 }

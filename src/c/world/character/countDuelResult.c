@@ -10,9 +10,9 @@
 void CountDuelResult(u32 character, enum DuelStat result) {
     character = CLAMP(character, 1, 35);
     switch (result) {
-        case DUEL_STAT_UNK_A:
-            COUNT_UP(SaveData.characters[character].unk_A, 9999);
-            COUNT_UP(SaveData.characters[0].unk_A, 49999);
+        case DUEL_STAT_UNUSED_A:
+            COUNT_UP(SaveData.characters[character].unused_A, 9999);
+            COUNT_UP(SaveData.characters[0].unused_A, 49999);
             break;
         case DUEL_STAT_WINS:
             COUNT_UP(SaveData.characters[character].wins, 9999);

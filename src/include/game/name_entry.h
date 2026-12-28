@@ -20,7 +20,7 @@ s32 IsNameUnsuitable(void);
 #define NAME_LENGTH          (sizeof(NAME_ENTRY_SCREEN->name))
 #define REMEMBER_NAME_PAGE() NAME_ENTRY_SCREEN->button_page = NAME_ENTRY_SCREEN->page
 
-#define NAME_CURSOR_OBJECT        (ScreenWork.objects[1])
+#define NAME_CURSOR_OBJECT        (NAME_ENTRY_SCREEN->objects[1])
 #define NAME_CURSOR_ON_WHEEL_ANIM 22
 
 /* on letters, words or buttons the cursor's animation has the number of its kind */

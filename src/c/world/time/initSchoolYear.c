@@ -38,7 +38,7 @@ void InitSchoolYear(void) {
         character->wins = 0;
         character->losses = 0;
         character->ties = 0;
-        character->unk_A = 0;
+        character->unused_A = 0;
         character++;
     }
     for (i = 0; i < ROOM_COUNT; i++) {

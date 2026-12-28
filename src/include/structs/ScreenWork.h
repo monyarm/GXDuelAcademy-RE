@@ -4,44 +4,7 @@
 #include "structs/Date.h"
 #include "structs/ObjAnime.h"
 
-struct ScreenWork
-{
-    u32 unk_0_0:4;
-    u8 unk_0_4:4;
-    u8 unk_1_0:7;
-    u8 text_box_open:1;
-    u8 unk_2_0:4;
-    u8 unk_2_4:4;
-    u8 unk_3;
-    u16 date_year:6; /* a struct Date without its padding */
-    u16 date_month:4;
-    u16 date_day:6;
-    u16 scroll:9;
-    u16 unused_6_9:7;
-    u32 unk_8_0:12;
-    u32 unk_8_12:4;
-    u16 unk_A;
-    u32 unk_C_0:17;
-    u32 unk_C_17:1;
-    u32 unk_C_18:14;
-    u32 unk_10_0:12;
-    u32 unk_10_12:8;
-    u32 unk_10_20:12;
-    u16 day_cycles:2;
-    u16 unused_14_2:4;
-    u16 unused_14_6:4;
-    u16 unused_14_10:6;
-    u16 menu_over_white;
-    struct ObjAnime objects[3];
-};
-ASSERT_SIZE(ScreenWork, 0x54);
-
-extern struct ScreenWork ScreenWork;
-
-/* the same memory: the BG offset of each screen line, which a handler of the HBlank interrupt sets */
-extern u16 LineScroll[240];
-
-/* the calendar's use of the same memory */
+/* the calendar's use of the shared work area */
 struct CalendarScreen
 {
     u32 today_day;
@@ -62,7 +25,6 @@ struct CalendarScreen
     u16 text_top;
     u8 unused_2E[2];
 };
-#define CALENDAR_SCREEN ((struct CalendarScreen *)&ScreenWork)
 
 /* what the name entry's cursor is on */
 enum NameEntryCursor
@@ -75,7 +37,7 @@ enum NameEntryCursor
     NAME_CURSOR_TURNING_WHEEL
 } __attribute__((packed));
 
-/* the name entry's use of it */
+/* the name entry's use of the shared work area */
 struct NameEntryScreen
 {
     u8 may_cancel:1;
@@ -97,11 +59,10 @@ struct NameEntryScreen
     u8 unused_16[2];
     struct ObjAnime objects[3];
 };
-#define NAME_ENTRY_SCREEN         ((struct NameEntryScreen *)&ScreenWork)
 #define IS_WORD_PAGE(page)        ((u32)(page) > 5)
 #define IS_WIDE_LETTER_PAGE(page) (1 << (page) & 0xFFFF & ~(1 << 3)) /* all keyboards but the fourth */
 
-/* that of the title screen */
+/* that of the title screen (0x58 bytes: it writes 4 past the work area) */
 struct TitleScreen
 {
     u16 has_save; /* the menu has a second entry */
@@ -125,7 +86,6 @@ struct TitleScreen
     struct ObjAnime objects[3];
 };
 ASSERT_SIZE(TitleScreen, 0x58);
-#define TITLE_SCREEN ((struct TitleScreen *)&ScreenWork)
 
 /* RunPasswordMessage's box: what follows when it is closed */
 enum PasswordBox
@@ -166,7 +126,6 @@ struct PasswordScreen
     u16 frames;
 };
 ASSERT_SIZE(PasswordScreen, 24);
-#define PASSWORD_SCREEN ((struct PasswordScreen *)&ScreenWork)
 
 enum ActivationSettingStep
 {
@@ -203,16 +162,34 @@ struct ActivationSettingScreen
     u8 unused_1A[2];
 };
 ASSERT_SIZE(ActivationSettingScreen, 0x1C);
+
+/* The work area's memory is laid out as one of these screens at a time; TitleScreen is also a view of it
+   but is 4 bytes longer than the 0x54-byte area. */
+union ScreenWorkScreens
+{
+    struct NameEntryScreen name_entry;
+    struct CalendarScreen calendar;
+    struct PasswordScreen password;
+    struct ActivationSettingScreen activation;
+    u8 bytes[0x54];
+};
+STATIC_ASSERT(sizeof(union ScreenWorkScreens) == 0x54, ScreenWorkScreens_has_another_size);
+
+struct ScreenWork
+{
+    union ScreenWorkScreens screens;
+};
+ASSERT_SIZE(ScreenWork, 0x54);
+
+extern struct ScreenWork ScreenWork;
+
+#define CALENDAR_SCREEN           ((struct CalendarScreen *)&ScreenWork)
+#define NAME_ENTRY_SCREEN         ((struct NameEntryScreen *)&ScreenWork)
+#define TITLE_SCREEN              ((struct TitleScreen *)&ScreenWork)
+#define PASSWORD_SCREEN           ((struct PasswordScreen *)&ScreenWork)
 #define ACTIVATION_SETTING_SCREEN ((struct ActivationSettingScreen *)&ScreenWork)
 
-/* and that of the list at 0x080BE000, whose map holds 18 of its rows */
-struct RowListScreen
-{
-    /* the calendar fields before top_row (same memory as CalendarScreen) */
-    u8 unk_0[0x2C];
-    u16 top_row;
-    u8 unused_2E[0x26];
-};
-#define ROW_LIST_SCREEN ((struct RowListScreen *)&ScreenWork)
+/* the same memory: the BG offset of each screen line, which a handler of the HBlank interrupt sets */
+extern u16 LineScroll[240];
 
 #endif

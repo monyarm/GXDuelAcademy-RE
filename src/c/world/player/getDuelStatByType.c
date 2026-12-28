@@ -5,8 +5,8 @@
 u32 GetDuelStatByType(u32 character, u32 kind) {
     if (character > CHARACTER_PROCTOR) character = CHARACTER_PROCTOR;
     switch (kind) {
-        case DUEL_STAT_UNK_A:
-            return SaveData.characters[character].unk_A;
+        case DUEL_STAT_UNUSED_A:
+            return SaveData.characters[character].unused_A;
         case DUEL_STAT_WINS:
             return SaveData.characters[character].wins;
         case DUEL_STAT_LOSSES:

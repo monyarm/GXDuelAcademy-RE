@@ -36,7 +36,7 @@ void LoadNameEntryGraphics(void) {
     ObjAnimeInit(cursor, ui_name_entry_menu_tabs_layout, OBJ_TILE_PALETTE(CURSOR_TILE, 3), 1);
     cursor->tiles_2d = 1;
     cursor->color_256 = 0;
-    LoadDataInWordChuncks(&ScreenWork.objects[2], cursor, sizeof(struct ObjAnime));
+    LoadDataInWordChuncks(&NAME_ENTRY_SCREEN->objects[2], cursor, sizeof(struct ObjAnime));
     cursor->obj_mode = 1;
     switch (NAME_ENTRY_SCREEN->cursor) {
         case NAME_CURSOR_WORD:
@@ -56,9 +56,9 @@ void LoadNameEntryGraphics(void) {
             ObjAnimeSetAnim(&NAME_CURSOR_OBJECT, 1, 0);
             break;
     }
-    LoadDataInWordChuncks(&ScreenWork.objects[0], &NAME_CURSOR_OBJECT, sizeof(struct ObjAnime));
+    LoadDataInWordChuncks(&NAME_ENTRY_SCREEN->objects[0], &NAME_CURSOR_OBJECT, sizeof(struct ObjAnime));
     if (IS_JAPANESE_ROM()) UpdateNameEntryLetterPlace();
-    else ObjAnimeSetAnim(&ScreenWork.objects[0], 0, 0);
+    else ObjAnimeSetAnim(&NAME_ENTRY_SCREEN->objects[0], 0, 0);
     {
         struct ObjAnime *object = &NAME_CURSOR_OBJECT;
 

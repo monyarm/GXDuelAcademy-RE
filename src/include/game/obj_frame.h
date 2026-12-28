@@ -15,7 +15,7 @@ struct ObjPiece
 struct ObjFrame
 {
     u8 count:4;
-    u8 unk_1[3];
+    u8 unused_1[3]; /* zero: a frame in the field tables is a word */
     struct ObjPiece pieces[4];
 };
 

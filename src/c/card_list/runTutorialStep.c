@@ -35,7 +35,7 @@ u32 RunTutorialStep(void) {
     const struct TutorialStep *script;
     u16 what, arg, arg2;
 
-    if (CardListQueue.unk_0_2) return 0;
+    if (CardListQueue.unused_0_2) return 0;
     script = tutorial_scripts[Tutorial.script];
     what = GetWhat(script, Tutorial.step);
     arg = GetArg(script, Tutorial.step);

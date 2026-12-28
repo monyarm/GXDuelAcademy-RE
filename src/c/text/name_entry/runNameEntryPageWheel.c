@@ -11,7 +11,7 @@ u16 RunNameEntryPageWheel(void) {
     u16 left = 0;
 
     if (NAME_ENTRY_SCREEN->cursor == NAME_CURSOR_TURNING_WHEEL) {
-        if (ObjAnimeUpdate(&ScreenWork.objects[1])) return 0;
+        if (ObjAnimeUpdate(&NAME_ENTRY_SCREEN->objects[1])) return 0;
         NAME_ENTRY_SCREEN->wheel_turn = 0;
         NAME_ENTRY_SCREEN->cursor = NAME_CURSOR_PAGE_WHEEL;
         ObjAnimeSetAnim(&NAME_CURSOR_OBJECT, 22, 0);
@@ -31,7 +31,7 @@ u16 RunNameEntryPageWheel(void) {
             NAME_ENTRY_SCREEN->wheel_turn = 2;
             NAME_ENTRY_SCREEN->cursor = NAME_CURSOR_TURNING_WHEEL;
             ObjAnimeSetAnim(&NAME_CURSOR_OBJECT, 5, 0);
-            ObjAnimeUpdate(&ScreenWork.objects[1]);
+            ObjAnimeUpdate(&NAME_ENTRY_SCREEN->objects[1]);
         }
         turned = 1;
     }
@@ -65,7 +65,7 @@ u16 RunNameEntryPageWheel(void) {
     if (left) {
         NAME_ENTRY_SCREEN->on_page_wheel = 0;
         SET_NAME_PANEL_CURSOR(words, wide) {
-            struct ObjAnime *cursor = &ScreenWork.objects[1];
+            struct ObjAnime *cursor = &NAME_ENTRY_SCREEN->objects[1];
 
             cursor->obj_mode = 1;
         }

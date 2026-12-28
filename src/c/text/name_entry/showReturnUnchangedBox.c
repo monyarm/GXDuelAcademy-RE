@@ -10,5 +10,5 @@ extern u8 NameEntryCanvas[];
 void ShowReturnUnchangedBox(void) {
     InitTextBox(&NameEntryTextBox, NameEntryCanvas, 0x220, 15, TEXT_BOX_LARGE_FONT);
     ShowTextBoxFitted(TEXT_BOX_SIZE(20, 10), 0, str_return_to_original_screen_without_changi);
-    ScreenWork.text_box_open = 1;
+    NAME_ENTRY_SCREEN->text_box_shown = 1;
 }

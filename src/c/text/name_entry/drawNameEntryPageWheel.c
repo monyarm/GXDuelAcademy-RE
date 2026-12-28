@@ -2,7 +2,7 @@
 #include "game/objanime.h"
 #include "structs/ScreenWork.h"
 
-#define WHEEL        (&ScreenWork.objects[2])
+#define WHEEL        (&NAME_ENTRY_SCREEN->objects[2])
 #define PAGE_ANIM(n) ((n) + 6)
 
 /* the anims of the pages above and below the shown one; after the last page comes the first */

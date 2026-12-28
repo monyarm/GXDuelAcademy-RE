@@ -15,7 +15,7 @@ void FindStrongestAttackTarget(void) {
     u32 best, location, atk;
 
     DuelState.shown_quotes = 0;
-    for (i = 0; i < 15; i++) DuelState.unk_63E[i] |= 0xFF;
+    for (i = 0; i < 15; i++) DuelState.quote_targets[i] |= 0xFF;
     best = 0;
     location = 0xFF;
     for (i = 0; i < 5; i++) {
@@ -31,5 +31,5 @@ void FindStrongestAttackTarget(void) {
         }
     }
     ((struct AiDuelState *)&DuelState)->unk_E3E = location;
-    DuelState.unk_63E[8] = location;
+    DuelState.quote_targets[8] = location;
 }

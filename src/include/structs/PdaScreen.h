@@ -1,7 +1,12 @@
 #ifndef PDA_SCREEN_H
 #define PDA_SCREEN_H
 
+#include "structs/CardDetailScreen.h"
+#include "structs/DebugMenu.h"
+#include "structs/DemoDuel.h"
+#include "structs/LaterScreen.h"
 #include "structs/SaveData.h"
+#include "structs/ScriptedDuel.h"
 
 /* the entries of the link page */
 enum PdaSlide
@@ -11,6 +16,13 @@ enum PdaSlide
     PDA_SLIDES_OUT,
     PDA_GONE,
 } __attribute__((packed));
+
+/* DemoDuel and LaterScreen share the same 4 bytes */
+union PdaDuelOverlay
+{
+    struct DemoDuel demo_duel;
+    struct LaterScreen later_screen;
+};
 
 struct PdaScreen
 {
@@ -38,43 +50,14 @@ struct PdaScreen
     enum Dorm dorm:2; /* the player's; the colours are its */
     u8 unused_20_2:6;
     u8 unused_21[0xF];
-    /* from +0x30 the memory is shared with the screens below (their own headers name the fields):
-       DebugMenu at +0x30, ScriptedDuel at +0x50, DemoDuel/LaterScreen at +0x60, CardDetailScreen at +0x70 */
-    u8 unk_30_0:3;
-    u8 unused_30_3:5;
-    u8 unused_31[1];
-    u16 unk_32;
-    u16 unk_34;
-    u8 unk_36[0xA];
-    u16 unk_40;
-    u8 unk_42[0xE];
-    u32 unk_50;
-    u16 unk_54;
-    u8 unk_56;
-    u8 unk_57;
-    u8 unk_58_0:2;
-    u8 unk_58_2:6;
-    u8 unused_59[7];
-    u8 unk_60;
-    u8 unk_61_0:1;
-    u8 unused_61_1:7;
-    u16 unk_62;
+    /* from +0x30 the memory is shared with other screens; each field sits at the same address as its globals */
+    struct DebugMenu debug_menu;         /* +0x30: DebugMenu */
+    u8 unused_44[0xC];
+    struct ScriptedDuel scripted_duel;   /* +0x50: ScriptedDuel */
+    u8 unused_5C[4];
+    union PdaDuelOverlay duel;           /* +0x60: DemoDuel / LaterScreen */
     u8 unused_64[0xC];
-    u32 unk_70_0:3;
-    u32 unk_70_3:14;
-    u32 unused_70_17:15;
-    u16 unk_74;
-    u16 unk_76;
-    u16 unk_78;
-    u8 unused_7A[2];
-    u32 unk_7C;
-    u32 unk_80;
-    u32 unk_84;
-    u32 unk_88;
-    u32 unk_8C;
-    u32 unk_90;
-    u32 unk_94;
-    u32 unk_98;
+    struct CardDetailScreen card_detail; /* +0x70: CardDetailScreen */
 };
 ASSERT_SIZE(PdaScreen, 0x9C);
 

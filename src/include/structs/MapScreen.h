@@ -1,14 +1,80 @@
 #ifndef MAP_SCREEN_H
 #define MAP_SCREEN_H
 
+#include "structs/EventWork.h"
 #include "structs/LayerManager.h"
+#include "structs/MapAreaName.h"
+#include "structs/MapArrows.h"
+#include "structs/MapBand.h"
+#include "structs/MapCursor.h"
 #include "structs/MapIcon.h"
 #include "structs/MapLocationPicture.h"
 #include "structs/PdaMail.h"
+#include "structs/RoomBackdrop.h"
 #include "structs/RoomDialog.h"
 #include "structs/RoomMessage.h"
 #include "structs/Sprite.h"
 #include "game/screen.h"
+
+/* The map screen and the room share the memory from +0x1588 to +0x17A0: their globals sit at these
+   offsets from the start of MapScreen.work.  Each arm is one global's layout, with the unused gaps
+   around it. */
+union MapScreenWork
+{
+    /* RoomBackdrop at +0x1588; MapCharacterIcons[5..6] start here too */
+    struct
+    {
+        struct RoomBackdrop backdrop;
+        u8 unused_8[0x210];
+    } room_backdrop;
+    struct
+    {
+        struct MapIcon icons[2]; /* MapCharacterIcons[5..6], the last two of the seven */
+        u8 unused_10[0x208];
+    } extra_icons;
+    /* EventWork at +0x1590: its picker is the first 0x20 bytes */
+    struct
+    {
+        u8 unused_0[8];
+        struct EventWork event;
+        u8 unused_34[0x1E4];
+    } event_work;
+    /* MapCursor at +0x15A0 */
+    struct
+    {
+        u8 unused_0[0x18];
+        struct MapCursor cursor;
+        u8 unused_4C[0x1CC];
+    } map_cursor;
+    /* RoomNpcs at +0x15C0: its manager, then its two slides */
+    struct
+    {
+        u8 unused_0[0x38];
+        struct RoomNpcs npcs;
+    } room_npcs;
+    /* MapBand at +0x15E0 */
+    struct
+    {
+        u8 unused_0[0x58];
+        struct MapBand band;
+        u8 unused_7C[0x19C];
+    } map_band;
+    /* MapAreaName at +0x1610 */
+    struct
+    {
+        u8 unused_0[0x88];
+        struct MapAreaName area_name;
+        u8 unused_AC[0x16C];
+    } map_area_name;
+    /* MapArrows at +0x1640 */
+    struct
+    {
+        u8 unused_0[0xB8];
+        struct MapArrows arrows;
+        u8 unused_CC[0x14C];
+    } map_arrows;
+};
+STATIC_ASSERT(sizeof(union MapScreenWork) == 0x218, MapScreenWork_has_another_size);
 
 struct MapScreen
 {
@@ -33,55 +99,8 @@ struct MapScreen
     /* the screens share the work area from here on; the fields below overlap other globals */
     struct MapLocationPicture location_picture;
     u8 unused_1554[0xC];
-    struct MapIcon character_icons[5]; /* the first 5 of MapCharacterIcons */
-    /* MapIcon[5..6] overlap RoomBackdrop and EventWork.picker */
-    u16 unk_1588;
-    u16 unk_158A;
-    u16 unk_158C;
-    u16 unk_158E;
-    u8 unk_1590[0x10];
-    /* MapCursor.sprite/x/y/arrows overlap EventWork */
-    u32 unk_15A0;
-    u32 unk_15A4_0:7;
-    u32 unk_15A4_7:25;
-    u32 unk_15A8_0:7;
-    u32 unk_15A8_7:25;
-    u32 unk_15AC;
-    u32 unk_15B0;
-    u32 unk_15B4;
-    u32 unk_15B8;
-    s16 cursor_frame;
-    u16 cursor_ways;
-    /* MapCursor.next_areas..unk_32 and MapBand overlap RoomNpcs */
-    u16 unk_15C0;
-    u16 unk_15C2;
-    u8 unk_15C4[2];
-    u16 unk_15C6;
-    u16 unk_15C8;
-    u16 unk_15CA;
-    u16 unk_15CC;
-    u16 unk_15CE;
-    u16 unk_15D0;
-    u8 unk_15D2[0xE];
-    u32 unk_15E0;
-    u8 unk_15E4[0x1C];
-    u16 unk_1600;
-    u16 unk_1602;
-    u8 unk_1604[0xC];
-    /* MapAreaName and MapArrows overlap RoomNpcs */
-    u32 unk_1610;
-    u8 unk_1614[0x18];
-    u16 unk_162C;
-    u16 unk_162E;
-    u16 unk_1630;
-    u8 unused_1632[0xE];
-    u32 unk_1640;
-    u32 unk_1644;
-    u32 unk_1648;
-    u32 unk_164C;
-    s16 unk_1650;
-    u8 unk_1652[0x126];
-    struct NpcSlide room_npc_slides[2];
+    struct MapIcon character_icons[5]; /* the first 5 of MapCharacterIcons; MapScreenWork.extra_icons has 5..6 */
+    union MapScreenWork work; /* the shared memory from +0x1588 to +0x17A0 */
     struct RoomDialog room_dialog;
     u8 unused_1948[8];
     struct RoomMessage room_message;

@@ -18,8 +18,9 @@ struct MapCursor
     s16 to_area;
     s16 frames_left; /* of `frames`, the length of the movement */
     s16 frames;
-    u8 unk_32[2]; /* RoomNpcs.manager.layers[0].x in the shared work area */
+    u8 unused_32[2]; /* tail padding to 4 bytes; in the shared work area this is RoomNpcs.manager.layers[0].x */
 };
+ASSERT_SIZE(MapCursor, 0x34);
 
 extern struct MapCursor MapCursor;
 

@@ -17,5 +17,5 @@ void DrawKeyboardCursor(void) {
             y = 121;
             break;
     }
-    ObjAnimeDraw(&ScreenWork.objects[1], POSITION(x, y), 0, 3);
+    ObjAnimeDraw(&NAME_ENTRY_SCREEN->objects[1], POSITION(x, y), 0, 3);
 }

@@ -53,7 +53,7 @@ enum Rank
 /* the numbers GetDuelStatByType gives of the duels against a character */
 enum DuelStat
 {
-    DUEL_STAT_UNK_A = 0,
+    DUEL_STAT_UNUSED_A = 0, /* result 0, which CountDuelResult is never given: always 0 */
     DUEL_STAT_WINS = 1,
     DUEL_STAT_LOSSES = 2,
     DUEL_STAT_DRAWS = 3,
@@ -72,7 +72,7 @@ struct SaveCharacter
     u16 wins;
     u16 losses;
     u16 ties;
-    u16 unk_A;
+    u16 unused_A; /* DUEL_STAT_UNUSED_A: never changed in a real duel */
 };
 
 /* A card's record (card number - 1). Card 1's first two bytes double as the game options
