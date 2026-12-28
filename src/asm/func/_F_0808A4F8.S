@@ -16,7 +16,7 @@ F_0808A4F8:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip
-    ldr	r0, =Duelist_unk_2AA8_0
+    ldr	r0, =Duelist_unused_2AA8_0
     add	r1, r2, r0
     movs	r0, #254
     lsl	r0, r0, #6
@@ -24,7 +24,7 @@ F_0808A4F8:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip
-    ldr	r0, =Duelist_unk_2AEB_0
+    ldr	r0, =Duelist_unused_2AEB_0
     add	r1, r2, r0
     movs	r0, #66
     ldrb	r1, [r1, #0]
@@ -81,7 +81,7 @@ F_0808A4F8:
     add	r7, #14
 .L_skip_3:
     movs	r4, #0
-    ldr	r0, =Duelist_unk_2AA8_0
+    ldr	r0, =Duelist_unused_2AA8_0
     add	r1, r5, r0
     ldrh	r2, [r1, #0]
     lsl	r0, r2, #18
@@ -122,7 +122,7 @@ F_0808A4F8:
     blt	.L_loop
 .L_skip_4:
     ldr	r6, =Duelist
-    ldr	r0, =Duelist_unk_2AEB_0
+    ldr	r0, =Duelist_unused_2AEB_0
     add	r4, r6, r0
     movs	r0, #2
     ldrb	r1, [r4, #0]

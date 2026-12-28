@@ -39,8 +39,8 @@ struct Duelist
     u16 graveyard_count:7 __attribute__((packed));
     u16 fusion_deck_count:7;
     u32 removed_count:7 __attribute__((packed));
-    u8 unk_20_2:6;
-    u8 unk_21[3];
+    u8 unused_20_2:6;
+    u8 unused_21[3];
     struct DuelCard cards[128];
     u8 hand[0x80];        /* zone 15, card-location bytes */
     u8 deck[0x80];        /* zone 12 */
@@ -60,30 +60,33 @@ struct Duelist
     u8 has_normal_summoned:1;
     u8 has_special_summoned:1;
     u8 end_battle_phase:1; /* the phase machine then asks to */
-    u8 unk_2AA5_6:2;
+    u8 unused_2AA5_6:2;
     u8 skip_turn:1;   /* the next one */
     u32 draw_skips:3; /* Draw Phases to skip, counted down by action 45 */
     u32 skip_standby:1;
     u32 skip_battle:1;
     u8 battle_phase_used:1;   /* this turn: over, or given up for Makiu */
     u8 has_used_spell_trap:1; /* this turn */
-    u8 unk_2AA7[1];
-    u16 unk_2AA8_0:7;
+    u8 unused_2AA7[1];
+    u16 unused_2AA8_0:7;
     u16 listed_location_count:7;
-    u16 unk_2AA8_14:2;
-    u8 listed_locations[0x40];  /* action 53 adds and removes one */
-    u8 blocked_monster_zones:5; /* a bit per zone (Ground Collapse, Ojama King), set by action 35 */
-    u8 unk_2AEA_5:3;
-    u8 unk_2AEB_0:1;
+    u16 unused_2AA8_14:2;
+    u8 listed_locations[0x40];   /* action 53 adds and removes one */
+    u8 blocked_monster_zones:5;  /* a bit per zone (Ground Collapse, Ojama King), set by action 35 */
+    u8 crush_card_virus_turns:3; /* cut card 4667 (Crush Card Virus)'s count shown by the status list */
+    u8 unused_2AEB_0:1;
     u8 waboku_active:1;
-    u8 unk_2AEB_2:4;
+    u8 unk_2AEB_2:3;            /* ActionCardEffect's value for cut card 5063 */
+    u8 dark_necrofear_active:1; /* set for cut card 5222 (Dark Necrofear) */
     u8 destruction_punch_active:1;
-    u8 unk_2AEB_7:1;
-    u8 unk_2AEC[2];
-    u8 hino_kagu_tsuchi_active:1; /* with drop_off_active, cleared by action 45 */
-    u8 drop_off_active:1; /* set by action 48 */
-    u8 unk_2AEE_2:4;
-    u8 d_tribe_active:1; /* D. Tribe */
+    u8 unused_2AEB_7:1;
+    u8 unk_2AEC[2];                    /* ActionCardEffect's 16-bit value for cut card 5312; never read */
+    u8 hino_kagu_tsuchi_active:1;      /* with drop_off_active, cleared by action 45 */
+    u8 drop_off_active:1;              /* set by action 48 */
+    u8 unk_2AEE_2:3;                   /* ActionCardEffect's value for cut card 5433 */
+    u8 hieroglyph_lithograph_active:1; /* cut card 5535 (Hieroglyph Lithograph); hand size limit 7 */
+    u8 d_tribe_active:1;               /* D. Tribe */
+    /* only cleared by ActionFinishTurn; no setter or reader found */
     u16 unk_2AEE_7:4 __attribute__((packed));
     u8 piercing_damage:1;
     u16 countdown_turns:5 __attribute__((packed)); /* of Final Countdown; the duel is won at 20 */
