@@ -36,8 +36,8 @@ struct RoomState
     u8 return_step:3; /* of ReturnToRoom */
     u8 return_layer:3;
     u8 name_entered:1; /* on the name entry screen (EventNameEntry) */
-    u8 unk_155_7:1;
-    u8 unk_156[2];
+    u8 unused_155_7:1;
+    u8 unused_156[2];
 };
 ASSERT_SIZE(RoomState, 0x158); /* room code reads up to +0x155 */
 

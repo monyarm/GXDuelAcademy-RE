@@ -23,8 +23,8 @@ struct Layer
     u8 in_use:1;
     u8 visible:1;
     u8 blinking:1;
-    u8 unk_AA_3:5;
-    u8 unk_AB[1];
+    u8 unused_AA_3:5;
+    u8 unused_AB[1];
 };
 
 /* where a character stands in the room, and its way there */
@@ -41,14 +41,14 @@ struct NpcSlide
     u32 speaking:1; /* moves the mouth */
     u32 moving:1;
     u32 was_visible:1; /* before another screen (LeaveRoomForScreen) */
-    u32 unk_10_3:29;
+    u32 unused_10_3:29;
 };
 
 /* tiles and a palette that a layer waits to have copied into VRAM; NULL for none */
 struct LayerUpload
 {
     u16 size; /* of the tiles */
-    u8 unk_2[2];
+    u8 unused_2[2];
     const void *tiles;
     const void *palette;
     void *tiles_dst;

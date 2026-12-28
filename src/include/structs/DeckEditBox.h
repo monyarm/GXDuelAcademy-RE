@@ -6,7 +6,7 @@ struct DeckEditBox
 {
     u8 count:4;
     u8 unk_0_4:4;
-    u8 unk_1[3];
+    u8 unused_1[3];
     struct
     {
         u32 tile:8;

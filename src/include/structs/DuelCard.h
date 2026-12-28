@@ -52,7 +52,7 @@ enum CardFlag
 struct DuelCard
 {
     u16 card:15;
-    u16 unk_0_15:1;
+    u16 unused_0_15:1;
     u8 unk_2[2];
     s32 atk;
     s32 def;
@@ -71,15 +71,15 @@ struct DuelCard
     u16 lifetime:4 __attribute__((packed));
     u8 attack_lock_turns:3; /* turns left unable to attack (Harpie Lady 3) */
     u32 battled_with:12; /* the location of the card it battled last; action 96 sets it for both */
-    u32 unk_12_1:15;
+    u32 unused_12_1:15;
     u16 effect_value; /* per-card effect memory: Homunculus's chosen attribute, 0xFFFF for Copycat */
     u8 turn_counter;
     u8 spell_counters;
     u8 link_target; /* card-location byte this card is linked to, 0xFF none (UnlinkCard) */
     u8 link_kind;   /* 1..15, the kind of that link (some readers mask it with 15) */
     u8 linked_by_count:4;
-    u8 unk_1A_4:4;
-    u8 unk_1B;
+    u8 unused_1A_4:4;
+    u8 unused_1B;
     u16 linked_by[16]; /* cards linked to this one: card-location byte | kind << 8 (BreakCardLinks) */
     u32 flags[5];
 };

@@ -6,7 +6,7 @@ struct PasswordCost
 {
     u8 blocked:1; /* the machine does not sell it */
     u8 unk_0_1:7;
-    u8 unk_1;
+    u8 unused_1;
     u16 id;
     u32 cost; /* in DP */
 };

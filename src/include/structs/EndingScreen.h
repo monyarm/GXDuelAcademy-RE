@@ -13,7 +13,7 @@ struct EndingScreen
     u8 scrolling:1;
     u8 last_card:1; /* the turning card is the Winged Kuriboh next */
     u8 last_card_shown:1;
-    u8 unk_5_3:5;
+    u8 unused_5_3:5;
     u16 turn_timer;
     u16 frame; /* of the turning card (DrawEndingTurningCard) */
     u8 line;   /* the next one of the block of credits */
@@ -23,7 +23,7 @@ struct EndingScreen
     u16 timer;      /* while scrolling, a quarter pixel a frame */
     u8 rows_after;  /* blank ones behind the last line */
     u8 order[70];
-    u8 unk_57;
+    u8 unused_57;
     struct ObjAnime objects[2]; /* the Winged Kuribohs of the card */
 };
 

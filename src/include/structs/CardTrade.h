@@ -20,8 +20,8 @@ struct CardTrade
     u8 text_scrolls:1;
     u16 text_width:8;                          /* in tiles */
     u16 next_column:8 __attribute__((packed)); /* of the text, to come in next */
-    u8 unk_C_5:3;
-    u8 unk_D[3];
+    u8 unused_C_5:3;
+    u8 unused_D[3];
     struct ObjAnime cursor;
     struct ObjAnime signal; /* a line with waves while the cards are sent */
 };

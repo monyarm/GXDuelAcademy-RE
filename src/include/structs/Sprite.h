@@ -32,7 +32,7 @@ struct Sprite
     u16 scale_y;
     u16 angle;
     u16 depth; /* bits 0-4: the order in the priority, 5-6: the priority */
-    u8 unk_16[2];
+    u8 unused_16[2];
     struct ObjAnime *anime; /* drawn instead of the tiles unless NULL */
 };
 ASSERT_SIZE(Sprite, 0x1C);

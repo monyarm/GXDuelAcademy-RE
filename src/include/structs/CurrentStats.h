@@ -10,7 +10,7 @@ struct CurrentStats
     u16 race:5; /* enum Type; as that type it changes RefreshCardStats */
     enum Attribute attribute:3;
     u8 level:4;
-    u8 unk_3_4:4;
+    u8 unused_3_4:4;
     s32 atk;
     s32 def;
 };

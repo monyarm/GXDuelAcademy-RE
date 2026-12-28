@@ -10,8 +10,8 @@ struct ScriptedDuel
     u8 frames;            /* since the script's end */
     u8 animation_speed:2; /* the player's options (RestoreAnimationOptions) */
     u8 simple_battle:1;
-    u8 unk_8_3:5;
-    u8 unk_9[3];
+    u8 unused_8_3:5;
+    u8 unused_9[3];
 };
 ASSERT_SIZE(ScriptedDuel, 0xC);
 

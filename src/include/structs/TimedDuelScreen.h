@@ -19,8 +19,8 @@ struct TimedDuelScreen
     u32 puzzle_step:4;
     u16 puzzle_substep:4 __attribute__((packed));
     u8 puzzle_screen_step:3;
-    u8 unk_1C_6:2;
-    u8 unk_1D[1];
+    u8 unused_1C_6:2;
+    u8 unused_1D[1];
     u16 slide;
     u16 (*run)(void);
     struct ObjAnime objects[2];

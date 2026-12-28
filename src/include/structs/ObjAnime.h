@@ -13,7 +13,7 @@ struct ObjAnime
     u8 wait;
     u8 frame;
     u8 speed; /* a step's duration is divided by it (fixed_wait: it is the duration) */
-    u8 unk_F;
+    u8 unused_F;
     u16 tile;
     u8 palette:4;
     u8 loop:1;
@@ -25,7 +25,7 @@ struct ObjAnime
     u8 reverse:1;
     u8 fixed_wait:1;
     u8 piece_palettes:1; /* each piece has its own palette */
-    u8 unk_13_6:2;
+    u8 unused_13_6:2;
 };
 ASSERT_SIZE(ObjAnime, 0x14);
 

@@ -55,8 +55,8 @@ struct CalendarScreen
     struct Date month;
     struct Date first;
     u8 text_shown:1; /* what happens on the day; it has the keys */
-    u8 unk_28_1:7;
-    u8 unk_29;
+    u8 unused_28_1:7;
+    u8 unused_29;
     u16 text_height;
     u16 text_top;
     u8 unk_2E[2];
@@ -92,7 +92,7 @@ struct NameEntryScreen
     u8 unk_C[8];
     u16 column:6;
     u16 row:4;
-    u16 unk_14_10:6;
+    u16 unused_14_10:6;
     u8 unk_16[0x3E];
 };
 #define NAME_ENTRY_SCREEN         ((struct NameEntryScreen *)&ScreenWork)
@@ -106,20 +106,20 @@ struct TitleScreen
     u16 choice;   /* of the menu: 0 or 1; before the menu: the pictures were skipped */
     u16 frames;   /* since the choice */
     u16 scroll:9;
-    u16 unk_6_9:7;
+    u16 unused_6_9:7;
     u16 menu_shown;
     u16 intro_part;
     u16 intro_frame;     /* of the part */
     u16 palette_running; /* the scenery changes to the next time of day */
     u8 palette:2;
     u8 palette_step:6;
-    u8 unk_11;
+    u8 unused_11;
     u16 palette_frames;
     u16 unk_14_0:2;
-    u16 unk_14_2:14;
-    u8 unk_16[2];
+    u16 unused_14_2:14;
+    u8 unused_16[2];
     u8 step; /* of the change to the menu */
-    u8 unk_19[3];
+    u8 unused_19[3];
     struct ObjAnime objects[3];
 };
 ASSERT_SIZE(TitleScreen, 0x58);
@@ -147,7 +147,7 @@ struct PasswordScreen
     u8 digits[8];
     u8 cursor:4;
     u8 last:4; /* the last one entered or chosen so far */
-    u8 unk_9;
+    u8 unused_9;
     u16 card;
     u32 price;
     u8 message:4;
@@ -159,8 +159,8 @@ struct PasswordScreen
     u32 screen_step:8 __attribute__((packed));
     u16 step:8 __attribute__((packed));
     u16 card_step:8 __attribute__((packed)); /* of ShowPasswordCard */
-    u8 unk_14_4:4;
-    u8 unk_15;
+    u8 unused_14_4:4;
+    u8 unused_15;
     u16 frames;
 };
 ASSERT_SIZE(PasswordScreen, 24);
@@ -180,13 +180,13 @@ struct ActivationSettingScreen
 {
     enum ActivationSettingStep step;
     u8 in_duel:1;
-    u8 unk_1_1:7;
+    u8 unused_1_1:7;
     u16 row;          /* chosen, of the list; DrawActivationSettingRow draws at it */
     u8 cursor_line:4; /* where the row is shown: 1 to 3 */
-    u8 unk_4_4:4;
+    u8 unused_4_4:4;
     u16 scroll_y;
     u16 card:12;
-    u16 unk_8_12:4;
+    u16 unused_8_12:4;
     u8 unk_A[2];
     u32 allowed;  /* a bit per enum CardEffectEvent: those the card's effects can answer */
     u32 settings; /* and those it asks at */
@@ -196,9 +196,9 @@ struct ActivationSettingScreen
     u8 name_column; /* the next one to draw */
     u8 name_runs:1;
     u8 limit:2; /* of the card, which the name blinks in the color of; 0 for none */
-    u8 unk_17_3:5;
+    u8 unused_17_3:5;
     u16 frames;
-    u8 unk_1A[2];
+    u8 unused_1A[2];
 };
 ASSERT_SIZE(ActivationSettingScreen, 0x1C);
 #define ACTIVATION_SETTING_SCREEN ((struct ActivationSettingScreen *)&ScreenWork)
@@ -208,7 +208,7 @@ struct RowListScreen
 {
     u8 unk_0[0x2C];
     u16 top_row;
-    u8 unk_2E[0x26];
+    u8 unused_2E[0x26];
 };
 #define ROW_LIST_SCREEN ((struct RowListScreen *)&ScreenWork)
 

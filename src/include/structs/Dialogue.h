@@ -16,10 +16,10 @@ struct Dialogue
     s16 step; /* in dialogue_steps; 2 while the text starts with a # */
     u16 substep;
     s16 countdown; /* the step's own: frames or 1/256 tiles to go, the arrow's frame */
-    u8 unk_1A[2];
+    u8 unused_1A[2];
     u32 variables[8]; /* shown in the text */
     u16 variable_count;
-    u8 unk_3E[2];
+    u8 unused_3E[2];
     const void *text;
     u8 unk_44[0x100];
     u16 text_color;  /* 1 to 4 (#C) */
@@ -27,7 +27,7 @@ struct Dialogue
     u16 line;        /* its place in the ring of lines drawn */
     u16 row;         /* where it goes in the box */
     u16 column;      /* of the next letter */
-    u8 unk_14E[2];
+    u8 unused_14E[2];
     u32 speed; /* TEXT_SPEED */
     s32 (*functions[10])(u16);
     u16 function_args[10];
@@ -41,7 +41,7 @@ struct Dialogue
     u8 unused_198_4:1;
     u8 unused_198_5:1;
     u8 unused_198_6:2;
-    u8 unk_199[3];
+    u8 unused_199[3];
 };
 ASSERT_SIZE(Dialogue, 0x19C);
 

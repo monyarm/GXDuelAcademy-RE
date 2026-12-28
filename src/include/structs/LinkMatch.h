@@ -10,8 +10,8 @@ struct LinkMatch
     u8 duel_count:2; /* played so far */
     u8 match_length:2;
     u8 time_limit:2; /* 0 for none */
-    u8 unk_6_6:2;
-    u8 unk_7;
+    u8 unused_6_6:2;
+    u8 unused_7;
 };
 ASSERT_SIZE(LinkMatch, 8);
 

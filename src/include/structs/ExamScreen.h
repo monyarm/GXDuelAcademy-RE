@@ -104,8 +104,8 @@ struct ExamScreen
     u8 step_started:1;
     u8 time_bar_shown:1;
     u8 expression:4;
-    u8 unk_545_4:4;
-    u8 unk_546[2];
+    u8 unused_545_4:4;
+    u8 unused_546[2];
 };
 ASSERT_SIZE(ExamScreen, 0x548);
 

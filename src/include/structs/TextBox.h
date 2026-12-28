@@ -24,7 +24,7 @@ struct TextBox
     u16 max_height;
     u16 width;
     u16 height;
-    u8 unk_12[2];
+    u8 unused_12[2];
     u32 flags; /* enum TextBoxFlag */
     void *canvas;
     enum TextBoxStep step;
@@ -32,8 +32,8 @@ struct TextBox
     s16 x; /* of its center */
     s16 y;
     u8 closing:1;
-    u8 unk_24_1:7;
-    u8 unk_25;
+    u8 unused_24_1:7;
+    u8 unused_25;
     u16 offset; /* added to y (low byte) and x (high byte), both signed */
 };
 ASSERT_SIZE(TextBox, 0x28);

@@ -19,7 +19,7 @@ struct FieldView
     u16 left; /* to scroll, negative up */
     u8 moving:1;
     u8 far:1; /* from one end to the other */
-    u8 unk_A_2:6;
+    u8 unused_A_2:6;
     u8 unk_B;
 };
 

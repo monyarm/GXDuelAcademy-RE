@@ -13,8 +13,8 @@ struct RoomDialog
     struct Dialogue dialogue;
     u8 open:1;
     u8 talking:1; /* its dialogue runs */
-    u8 unk_1A4_2:6;
-    u8 unk_1A5[3];
+    u8 unused_1A4_2:6;
+    u8 unused_1A5[3];
 };
 ASSERT_SIZE(RoomDialog, 0x1A8);
 

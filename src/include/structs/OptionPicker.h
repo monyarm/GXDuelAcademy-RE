@@ -41,8 +41,8 @@ struct OptionPicker
     u8 drawn:1; /* the BG's map is written */
     u8 changing:1;
     u8 moved_right:1;
-    u8 unk_19_5:3;
-    u8 unk_1A[2];
+    u8 unused_19_5:3;
+    u8 unused_1A[2];
     void *canvas;
 };
 ASSERT_SIZE(OptionPicker, 0x20);

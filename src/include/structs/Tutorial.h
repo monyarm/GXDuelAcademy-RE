@@ -17,13 +17,13 @@ struct Tutorial
     u16 text_end; /* where the text ends: the column, the line in the upper byte */
     u16 revealed; /* up to where: x, y in the upper byte */
     u8 text_color:4;
-    u8 unk_A_4:4;
-    u8 unk_B;
+    u8 unused_A_4:4;
+    u8 unused_B;
     const char *text; /* the rest of it */
     u8 state;
     u8 page_state;
     u8 frames;
-    u8 unk_13;
+    u8 unused_13;
 };
 
 extern struct Tutorial Tutorial;
