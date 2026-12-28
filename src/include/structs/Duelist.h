@@ -80,10 +80,10 @@ struct Duelist
     u8 destruction_punch_active:1;
     u8 unk_2AEB_7:1;
     u8 unk_2AEC[2];
-    u8 unk_2AEE_0:1; /* these two are cleared by action 45 */
+    u8 hino_kagu_tsuchi_active:1; /* with drop_off_active, cleared by action 45 */
     u8 drop_off_active:1; /* set by action 48 */
     u8 unk_2AEE_2:4;
-    u8 unk_2AEE_6:1;
+    u8 d_tribe_active:1; /* D. Tribe */
     u16 unk_2AEE_7:4 __attribute__((packed));
     u8 piercing_damage:1;
     u16 countdown_turns:5 __attribute__((packed)); /* of Final Countdown; the duel is won at 20 */
@@ -95,7 +95,7 @@ struct Duelist
     /* cleared as each turn ends (winged_kuriboh_active only for the duelist whose turn it was) */
     u16 mokey_mokey_smackdown_active:1;
     u16 threatening_roar_active:1;
-    u8 unk_2AF1_0:3;
+    u8 deck_devastation_virus_turns:3; /* turns left destroying drawn monsters of 1500 ATK or less */
     u8 winged_kuriboh_active:1;
     u8 kaminote_blow_active:1;
     /* the monsters Fusion Summoned with Power Bond, for its damage at the End Phase (EffectPowerBond);

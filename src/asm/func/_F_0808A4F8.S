@@ -31,7 +31,7 @@ F_0808A4F8:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip
-    ldr	r0, =Duelist_unk_2AEE_0
+    ldr	r0, =Duelist_hino_kagu_tsuchi_active
     add	r1, r2, r0
     movs	r0, #64
     ldrb	r1, [r1, #0]
@@ -159,7 +159,7 @@ F_0808A4F8:
     bl	DrawText
     add	r7, #14
 .L_skip_6:
-    ldr	r2, =Duelist_unk_2AEE_0
+    ldr	r2, =Duelist_hino_kagu_tsuchi_active
     add	r1, r6, r2
     add	r0, r5, #0
     ldrb	r1, [r1, #0]
@@ -231,7 +231,7 @@ F_0808A4F8:
     bl	DrawText
     add	r7, #14
 .L_skip_10:
-    ldr	r0, =Duelist_unk_2AF1_0
+    ldr	r0, =Duelist_deck_devastation_virus_turns
     add	r4, r6, r0
     movs	r0, #7
     ldrb	r1, [r4, #0]
