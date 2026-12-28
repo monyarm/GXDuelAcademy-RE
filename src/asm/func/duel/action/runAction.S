@@ -301,7 +301,7 @@ RunAction:
     bl	ActionShowSelectScreen
     b	.L_skip_2
 .L_case_7:
-    bl	F_0801EA68
+    bl	ActionPointToZone
     b	.L_skip_2
 .L_case_12:
     bl	ActionBeginTurn
