@@ -102,7 +102,7 @@ F_080D1D14:
     sub	r0, #56
     mov	r9, r0
     ldr	r0, =PackOpening
-    ldr	r2, =0x0000173E
+    ldr	r2, =PackOpening_glow_slots + 8
     add	r6, r0, r2
     ldrh	r3, [r6, #0]
     cmp	r3, #5

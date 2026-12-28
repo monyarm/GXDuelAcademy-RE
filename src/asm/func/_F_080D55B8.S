@@ -86,7 +86,7 @@ F_080D55B8:
     movs	r0, #217
     strh	r0, [r1, #0]
     ldr	r2, =REG_BG1HOFS
-    ldr	r1, =PackOpening_unk_17A4_25
+    ldr	r1, =PackOpening_animation_state
     add	r0, r4, r1
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #1

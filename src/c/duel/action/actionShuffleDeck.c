@@ -17,9 +17,9 @@ void ActionShuffleDeck(void) {
         case 0:
             if (Duelist[player].deck_count == 0) ActionQueue.running = 0;
             else {
-                ActionQueue.unk_90D_7 = 0;
-                ActionQueue.unk_90E_6 = 0;
-                ActionQueue.unk_90F_5 = 0;
+                ActionQueue.unused_90D_7 = 0;
+                ActionQueue.unused_90E_6 = 0;
+                ActionQueue.unused_90F_5 = 0;
                 ActionQueue.step++;
                 ShuffleDeck(player, 12);
                 StartCardAnimation(NULL, CARD_ANIMATION_SHUFFLE + player);

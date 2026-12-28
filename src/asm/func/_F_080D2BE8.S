@@ -10,7 +10,7 @@ F_080D2BE8:
     mov	ip, r0
     ldrb	r5, [r0, #0]
     lsr	r1, r5, #1
-    ldr	r3, =PackOpening_unk_17A8_1
+    ldr	r3, =PackOpening_unused_17A8_1
     add	r4, r2, r3
     movs	r7, #1
     add	r0, r7, #0

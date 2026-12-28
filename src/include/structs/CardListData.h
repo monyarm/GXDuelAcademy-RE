@@ -56,12 +56,12 @@ struct CardListHalf
     u16 groups[CARD_GROUPS][CARD_COUNT]; /* places in `entries` */
     u16 group_orders[CARD_GROUPS];       /* what each is sorted by (card_list_sorts) */
     enum CardListSource source:4;
-    u8 unk_70BC_4:4;
-    u8 unk_70BD[1];
+    u8 unused_70BC_4:4;
+    u8 unused_70BD[1];
     u16 count;
     u32 chosen:12;                                      /* place in `entries`, or NO_LIST_ENTRY */
     enum CardListGroup group:8 __attribute__((packed)); /* the one shown */
-    u32 unk_70C0_20:12;
+    u32 unused_70C0_20:12;
 };
 
 #define ADD_TO_GROUP(list, group, entry) (list)->groups[group][(list)->group_counts[group]++] = entry
@@ -86,14 +86,14 @@ struct CardListData
     enum CardListScreenKind screen:4;
     u16 active_list:4 __attribute__((packed));
     u16 deck:4;
-    u32 unk_E188_23:9;
+    u32 unused_E188_23:9;
     u16 sort_order_mask; /* available sort orders, a bit per order */
-    u8 unk_E18E[2];
+    u8 unused_E18E[2];
     u32 compare;
     u8 main_count; /* of the edited deck (CountListedCards) */
     u8 side_count;
     u8 fusion_count;
-    u8 unk_E197[1];
+    u8 unused_E197[1];
     /* when the side deck editor was opened */
     u16 main_count_before;
     u16 side_count_before;

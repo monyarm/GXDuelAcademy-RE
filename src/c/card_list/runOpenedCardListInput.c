@@ -8,7 +8,7 @@ void StartChoosingGroup(void);
 void PlaySfx(u32);
 
 void RunOpenedCardListInput(void) {
-    if (PackOpening.unk_17A4_25 == 0 && !F_080D2E50()) {
+    if (PackOpening.animation_state == 0 && !F_080D2E50()) {
         if (SysState.keys_pressed & (KEY_B | KEY_UP)) {
             StartChoosingGroup();
             PackOpening.list_step = 1;

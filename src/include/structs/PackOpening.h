@@ -21,24 +21,23 @@ struct PackOpening
 {
     struct OpenedCard cards[MAX_OPENED_CARDS];
     u16 card_count;
-    u16 unk_1736;
-    u8 unk_1738[8];
+    u16 glow_slots[5]; /* the glows each of the last five cards took, newest first; 5 = none */
     u16 percent_collected[PACK_COUNT]; /* of the cards of each opened pack */
     u8 pack;                   /* whose cards are listed, PACK_COUNT for all */
-    u8 unk_17A1[3];
+    u8 unused_17A1[3];
     u8 single_pack:1;
     u8 picture_set:1; /* the set of tiles the shown picture uses; the next one goes to the other */
-    u8 unk_17A4_2:6;
+    u8 unused_17A4_2:6;
     u8 settings_open:1;
     u16 list_step:8 __attribute__((packed));
     u32 scroll_x:8;
-    u16 unk_17A4_25:8 __attribute__((packed));
-    u8 unk_17A8_1:7;
-    u8 unk_17A9;
+    u16 animation_state:8 __attribute__((packed)); /* the pack opening animation or list scroll step */
+    u8 unused_17A8_1:7;
+    u8 unused_17A9;
     u16 animation_timer; /* pack opening background animation timer */
     u8 card_action_step;
     u8 step;
-    u8 unk_17AE[2];
+    u8 unused_17AE[2];
     struct ObjAnime glows[5];
 };
 

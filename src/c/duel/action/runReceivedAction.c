@@ -16,7 +16,7 @@ s32 RunReceivedAction(void) {
             LoadDataInWordChuncks(&ActionQueue.current, &DuelEngine.action, sizeof(ActionQueue.current));
             ActionQueue.running = 1;
             ActionQueue.step = 0;
-            ActionQueue.unk_90F_5 = 0;
+            ActionQueue.unused_90F_5 = 0;
             DuelEngine.action_step++;
             return 1;
         case 1:

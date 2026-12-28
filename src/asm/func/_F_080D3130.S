@@ -219,7 +219,7 @@ F_080D3130:
     add	r0, r6, r1
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #1
-    ldr	r3, =PackOpening_unk_17A8_1
+    ldr	r3, =PackOpening_unused_17A8_1
     add	r1, r6, r3
     movs	r4, #1
     add	r0, r4, #0

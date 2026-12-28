@@ -81,13 +81,13 @@ struct CardListScreen
     u8 r_pressed:1;
     u16 b_held_frames:7 __attribute__((packed));
     u16 r_held_frames:7 __attribute__((packed));
-    u32 unk_180C_25:7;
+    u32 unused_180C_25:7;
     void (*draw_entry)(s32 x, s32 y, struct CardListEntry *entry);
     void (*draw_empty_text)(u32);
     u8 rows_blended:1;
     u8 mode:5;
-    u8 unk_1818_6:2;
-    u8 unk_1819[3];
+    u8 unused_1818_6:2;
+    u8 unused_1819[3];
     u32 menu_entries; /* a bit per entry the menu shows, by its number */
     u8 menu_entry:5;
     u16 menu_entry_count:5 __attribute__((packed));
@@ -99,8 +99,8 @@ struct CardListScreen
     u8 deck:4;            /* the deck being edited */
     u8 deck_list_shown:1; /* the names of the decks instead of the first list */
     u16 copy_to:4;        /* the deck it is copied to (AskCopyDeck) */
-    u16 unk_1822_11:5;
-    u8 unk_1824[4];
+    u16 unused_1822_11:5;
+    u8 unused_1824[4];
     char deck_names[8][18]; /* those one can copy to */
     const char *deck_choices[8];
     /* a name longer than the screen moves past (ScrollLongName) */
@@ -111,39 +111,39 @@ struct CardListScreen
     u16 card:12 __attribute__((packed)); /* the one whose picture is shown */
     u16 motion_frame:8;
     s8 picture_place:1; /* in VRAM, one is for the card before */
-    u8 unk_18DC_13:3;
+    u8 unused_18DC_13:3;
     u16 card_motion; /* enum CardMotion, and CARD_FLYING */
     /* of the card that flies: eighths of a pixel in each frame (CARD_FLIGHT_SPEED), and CARD_FLIGHT_BACK */
     u16 flight_speed_x;
     u16 flight_speed_y;
     u8 text_drawn:1; /* the popup text is ready */
     u8 popup_shown:1;
-    u8 unk_18E4_2:6;
-    u8 unk_18E5[1];
+    u8 unused_18E4_2:6;
+    u8 unused_18E5[1];
     u16 text_lines;
     u16 text_line;
     u8 popup_darkness:4;
-    u8 unk_18EA_4:4;
-    u8 unk_18EB[1];
+    u8 unused_18EA_4:4;
+    u8 unused_18EB[1];
     u16 scroll_bar_entry;
     u16 text_box_shown:1;
     u16 option_picker_shown:1;
-    u16 unk_18EE_2:1;
+    u16 unused_18EE_2:1;
     u16 adding_related:1; /* one a frame (AddNextRelatedCard) */
     /* RELATED_CARD: the list they go to, whether to the side deck, the card whose related cards are added */
     u32 related_card:14 __attribute__((packed));
-    u8 unk_18F0_2:6;
-    u8 unk_18F1[3];
+    u8 unused_18F0_2:6;
+    u8 unused_18F1[3];
     struct RelatedCards *related;
     u8 related_index:4;
     u8 related_count:4;    /* those of them with cards in the list */
     u8 related_indices[5]; /* and which they are */
-    u8 unk_18FE[3];
+    u8 unused_18FE[3];
     u8 box_step;
     u8 box_frame;
     u8 dorm:2;
-    u8 unk_1903_2:6;
-    u8 unk_1904[4];
+    u8 unused_1903_2:6;
+    u8 unused_1904[4];
 };
 ASSERT_SIZE(CardListScreen, 0x1908);
 

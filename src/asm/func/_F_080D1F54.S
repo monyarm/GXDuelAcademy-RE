@@ -83,7 +83,7 @@ F_080D1F54:
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #1
-    ldr	r0, =PackOpening_unk_17A8_1
+    ldr	r0, =PackOpening_unused_17A8_1
     add	r1, r4, r0
     add	r0, r3, #0
     ldrb	r1, [r1, #0]
@@ -227,7 +227,7 @@ F_080D1F54:
     bl	RenderCardPackLayoutType1
     movs	r1, #5
     movs	r6, #4
-    ldr	r2, =0x0000173E
+    ldr	r2, =PackOpening_glow_slots + 8
     add	r0, r4, r2
 .L_loop:
     strh	r1, [r0, #0]
@@ -248,7 +248,7 @@ F_080D1F54:
 .L_loop_5:
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r2, =PackOpening_unk_17A8_1
+    ldr	r2, =PackOpening_unused_17A8_1
     add	r1, r4, r2
     movs	r0, #2
     neg	r0, r0
@@ -322,7 +322,7 @@ F_080D1F54:
     movs	r1, #6
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r2, =PackOpening_unk_17A8_1
+    ldr	r2, =PackOpening_unused_17A8_1
     add	r1, r4, r2
     movs	r0, #2
     neg	r0, r0
@@ -346,12 +346,12 @@ F_080D1F54:
     bhi	.L_skip_16
     b	.L_skip_17
 .L_skip_16:
-    ldr	r3, =0x0000173E
+    ldr	r3, =PackOpening_glow_slots + 8
     add	r0, r4, r3
     ldrh	r5, [r0, #0]
     cmp	r5, #5
     bne	.L_skip_18
-    ldr	r1, =PackOpening_unk_1736
+    ldr	r1, =PackOpening_glow_slots
     add	r0, r4, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #5
@@ -366,7 +366,7 @@ F_080D1F54:
 .L_skip_18:
     movs	r6, #4
     ldr	r0, =PackOpening
-    ldr	r2, =0x0000173C
+    ldr	r2, =PackOpening_glow_slots + 6
     add	r1, r0, r2
 .L_loop_2:
     ldrh	r0, [r1, #0]
@@ -435,7 +435,7 @@ F_080D1F54:
     movs	r2, #1
     bl	ObjAnimeSetAnim
 .L_skip_23:
-    ldr	r0, =PackOpening_unk_1736
+    ldr	r0, =PackOpening_glow_slots
     add	r0, r9
     strh	r5, [r0, #0]
     movs	r0, #1
@@ -446,7 +446,7 @@ F_080D1F54:
     orr	r0, r1
     mov	r3, sl
     strb	r0, [r3, #0]
-    ldr	r1, =PackOpening_unk_17A8_1
+    ldr	r1, =PackOpening_unused_17A8_1
     add	r1, r9
     movs	r2, #2
     neg	r2, r2
@@ -478,7 +478,7 @@ F_080D1F54:
     ldr	r3, =UnkRam_0203CDD2 - PackOpening
     add	r0, r4, r3
     strh	r1, [r0, #0]
-    ldr	r0, =PackOpening_unk_1736
+    ldr	r0, =PackOpening_glow_slots
     add	r5, r4, r0
     movs	r0, #5
     strh	r0, [r5, #0]
@@ -532,7 +532,7 @@ F_080D1F54:
     movs	r1, #6
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r2, =PackOpening_unk_17A8_1
+    ldr	r2, =PackOpening_unused_17A8_1
     add	r1, r4, r2
     movs	r0, #2
     neg	r0, r0
@@ -578,7 +578,7 @@ F_080D1F54:
     sub	r1, r1, r0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
-    ldr	r2, =PackOpening_unk_1736
+    ldr	r2, =PackOpening_glow_slots
     add	r0, r4, r2
     ldrh	r2, [r0, #0]
     movs	r0, #14

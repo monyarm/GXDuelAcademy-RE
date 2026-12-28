@@ -119,7 +119,7 @@ F_08022868:
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
-    ldr	r0, =ActionQueue_unk_90F_5
+    ldr	r0, =ActionQueue_unused_90F_5
     add	r1, r5, r0
     movs	r0, #31
     ldrb	r2, [r1, #0]
