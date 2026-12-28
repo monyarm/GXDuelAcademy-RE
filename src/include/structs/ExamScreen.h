@@ -36,8 +36,8 @@ struct ExamScreen
 {
     u16 result:2; /* 1 passed, 2 failed */
     u16 score:7;
-    u16 unk_0_9:7;
-    u8 unk_2[2];
+    u16 unused_0_9:7;
+    u8 unused_2[2];
     void (*previous_vblank_callback)(void);
     s16 timer;
     s16 frames;
@@ -66,7 +66,7 @@ struct ExamScreen
     s16 question_cards[3];
     u16 choice_count;
     u16 choice_order[4]; /* the right one is 0 */
-    u8 unk_26A[2];
+    u8 unused_26A[2];
     const char *choice_texts[4];
     s16 choice_cards[4]; /* when the choices are cards */
     char choice_text_buffers[4][0x80];
@@ -86,11 +86,11 @@ struct ExamScreen
     s16 card_name_scroll;
     u16 card_name_width;
     s16 card_name_wait; /* frames until it starts to scroll */
-    u8 unk_4FE[2];
+    u8 unused_4FE[2];
     struct Sprite *card_name_sprites[7];
     struct Sprite *picture_sprites[4];
     u16 picture_sprite_count;
-    u8 unk_52E[2];
+    u8 unused_52E[2];
     struct Sprite *points_sprites[3];
     u16 step;
     u16 sub_step;

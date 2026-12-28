@@ -18,7 +18,7 @@ struct PdaScreen
     u8 text_box_shown:1;
     u16 entry:8 __attribute__((packed)); /* chosen in the menu */
     u8 link_entry:1;
-    u8 unk_0_11:1;
+    u8 entry_bottom:1; /* the menu cursor is on the bottom icon of an outer column */
     u8 link_entry_running:1;
     enum PdaSlide slide:2;
     u16 slide_distance:6 __attribute__((packed));
@@ -38,6 +38,8 @@ struct PdaScreen
     enum Dorm dorm:2; /* the player's; the colours are its */
     u8 unused_20_2:6;
     u8 unused_21[0xF];
+    /* from +0x30 the memory is shared with the screens below (their own headers name the fields):
+       DebugMenu at +0x30, ScriptedDuel at +0x50, DemoDuel/LaterScreen at +0x60, CardDetailScreen at +0x70 */
     u8 unk_30_0:3;
     u8 unused_30_3:5;
     u8 unused_31[1];
