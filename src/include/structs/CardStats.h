@@ -24,7 +24,7 @@ ASSERT_SIZE(CardStats, 0x4);
 
 struct SpellTrapStats
 {
-    u32 unk_0_0:17;
+    u32 unused_0_0:17; /* Spell and Trap cards have no ATK or DEF */
     enum SpellTrapSubtype subtype:3;
     enum Type race:5;
     u32 unused_0_25:7;

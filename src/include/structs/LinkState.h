@@ -25,7 +25,7 @@ struct SioMulti
     u8 id:2;
     u8 error:1;
     u8 busy:1;
-    u8 unk_1_0:6;
+    u8 unused_1_0:6;
     u8 irq:1;
     u8 unused_1_7:1;
     u8 data[2]; /* REG_SIODATA8 */
@@ -62,7 +62,7 @@ struct LinkState
     u16 (*checking)[12];
     struct
     {
-        u16 unk_0;
+        u16 unused_0; /* a leading zero halfword, included in the checksum */
         u16 checksum; /* the complement of the sum of the first 10 halfwords, itself taken as 0 (FillLinkPacket) */
         u16 data[10];
     } packet;

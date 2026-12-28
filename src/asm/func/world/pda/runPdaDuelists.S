@@ -60,7 +60,7 @@ RunPdaDuelists:
     movs	r0, #3
     and	r1, r0
     lsl	r1, r1, #7
-    ldr	r0, =~PdaDuelistsScreen_unk_0_7_MASK
+    ldr	r0, =~PdaDuelistsScreen_center_row_MASK
     and	r0, r2
     orr	r0, r1
     strh	r0, [r6, #0]
@@ -131,7 +131,7 @@ RunPdaDuelists:
     movs	r0, #3
     and	r1, r0
     lsl	r1, r1, #7
-    ldr	r0, =~PdaDuelistsScreen_unk_0_7_MASK
+    ldr	r0, =~PdaDuelistsScreen_center_row_MASK
     and	r0, r2
     orr	r0, r1
     strh	r0, [r6, #0]
@@ -222,7 +222,7 @@ RunPdaDuelists:
     lsr	r0, r0, #30
     cmp	r1, r0
     beq	.L_skip_16
-    ldr	r0, =~PdaDuelistsScreen_unk_0_7_MASK
+    ldr	r0, =~PdaDuelistsScreen_center_row_MASK
     and	r0, r2
     movs	r1, #128
     orr	r0, r1
@@ -326,7 +326,7 @@ RunPdaDuelists:
     lsr	r0, r0, #30
     cmp	r1, r0
     beq	.L_skip_21
-    ldr	r0, =~PdaDuelistsScreen_unk_0_7_MASK
+    ldr	r0, =~PdaDuelistsScreen_center_row_MASK
     and	r0, r2
     movs	r1, #128
     orr	r0, r1

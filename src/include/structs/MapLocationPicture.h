@@ -10,7 +10,7 @@ struct MapLocationPicture
     u16 x;
     u16 y;
     s16 frames_left;
-    u16 unk_E;
+    u16 unused_E;
     u16 location;
     u16 step;
 };

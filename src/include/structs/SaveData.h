@@ -68,7 +68,7 @@ struct SaveCharacter
     u8 met:1;
     u16 room:6 __attribute__((packed)); /* where they are, 0 for nowhere */
     u8 unused_1_1:7;
-    u16 unk_2:16; /* 0xFFFF in a new game */
+    u16 unused_2:16; /* 0xFFFF in a new game; never read */
     u16 wins;
     u16 losses;
     u16 ties;
@@ -87,13 +87,13 @@ struct SaveCard
     u8 japanese_names:1;
     u8 deck_in_use:5;
     u8 field_layout:2;
-    u8 unk_2[2];
+    u8 unused_2[2];
     u16 unused_4_0:1;
     u8 obtained:1;
     u16 password_used:1; /* bought at the password machine */
     u16 count:8;
     u16 unused_4_11:5;
-    u8 unk_6[2];
+    u8 unused_6[2];
     u32 effect_flags; /* its activation settings; set with the first copy */
 };
 

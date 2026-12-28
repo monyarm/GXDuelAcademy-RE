@@ -5,7 +5,7 @@
 struct LaterScreen
 {
     u8 step;
-    u8 unk_1;
+    u8 unused_1;
     u16 frames;
 };
 ASSERT_SIZE(LaterScreen, 4);

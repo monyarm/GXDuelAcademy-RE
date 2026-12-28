@@ -19,8 +19,8 @@ void CreateCharacterIcons(void) {
         icon->sprite->flags |= SPRITE_8BPP;
         icon->sprite->origin_x = 16;
         icon->sprite->origin_y = 0;
-        icon->unk_6 = 0;
-        icon->unk_4 = 0;
+        icon->unused_6 = 0;
+        icon->unused_4 = 0;
     }
     CopyData(OBJ_PALETTE(0), ui_pda_duelist_icons_pal, 256);
 }

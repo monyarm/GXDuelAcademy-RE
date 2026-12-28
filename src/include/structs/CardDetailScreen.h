@@ -6,7 +6,7 @@
 /* the screen that shows one card with its text (OpenCardDetailScreen sets it up) */
 struct CardDetailScreen
 {
-    u8 unk_0_0:1;
+    u8 japanese_names:1; /* shows the Japanese card name */
     u8 is_token:1;
     u8 timer_shown:1;
     u32 card:14;

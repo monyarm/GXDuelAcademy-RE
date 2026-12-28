@@ -7,8 +7,8 @@
 struct MapIcon
 {
     struct Sprite *sprite;
-    u16 unk_4;
-    u16 unk_6;
+    u16 unused_4;
+    u16 unused_6;
 };
 
 extern struct MapIcon MapCharacterIcons[7];

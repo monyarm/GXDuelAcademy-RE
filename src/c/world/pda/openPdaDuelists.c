@@ -13,8 +13,8 @@ s32 OpenPdaDuelists(void) {
     switch (PdaScreen.substep) {
         case 0:
             FastClearMemory(&PdaDuelistsScreen, sizeof(PdaDuelistsScreen));
-            PdaDuelistsScreen.unk_0_4 = 1;
-            PdaDuelistsScreen.unk_0_7 = 1;
+            PdaDuelistsScreen.column = 1;
+            PdaDuelistsScreen.center_row = 1;
             FastClearMemory(BG_MAP(2), 0x800);
             F_080C29F4();
             PdaScreen.substep++;

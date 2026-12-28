@@ -6,11 +6,11 @@
 struct EventWork
 {
     struct OptionPicker picker;
-    u8 unk_20[4];
+    u8 unused_20[4];
     s16 result; /* of the last question or random number, for the switch command */
     s16 frames_left;
     u16 step; /* of the question */
-    u8 unk_2A[2];
+    u8 unused_2A[2];
 };
 ASSERT_SIZE(EventWork, 0x2C);
 

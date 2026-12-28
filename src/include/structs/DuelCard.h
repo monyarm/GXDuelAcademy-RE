@@ -53,7 +53,7 @@ struct DuelCard
 {
     u16 card:15;
     u16 unused_0_15:1;
-    u8 unk_2[2];
+    u8 unused_2[2];
     s32 atk;
     s32 def;
     enum Type race:5;

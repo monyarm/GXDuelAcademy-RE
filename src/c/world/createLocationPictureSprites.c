@@ -18,7 +18,7 @@ void CreateLocationPictureSprites(void) {
     picture->frames_left = 0;
     picture->x = 240;
     picture->y = 48;
-    picture->unk_E = 0;
+    picture->unused_E = 0;
     picture->location = 0;
     picture->step = 0;
 }

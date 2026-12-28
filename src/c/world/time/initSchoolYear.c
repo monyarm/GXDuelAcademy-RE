@@ -34,7 +34,7 @@ void InitSchoolYear(void) {
         character->mail_unlocked = 0;
         character->met = 0;
         character->room = 0;
-        character->unk_2 = 0xFFFF;
+        character->unused_2 = 0xFFFF;
         character->wins = 0;
         character->losses = 0;
         character->ties = 0;
