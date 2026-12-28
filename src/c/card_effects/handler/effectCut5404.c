@@ -8,9 +8,9 @@ s32 EffectCut5404(struct CardEffectArgs *args) {
     s32 action;
     if (!args->negated) {
         if (!args->player) {
-            action = ACTION_PLAYER_1 | ACTION_UNK_48;
+            action = ACTION_PLAYER_1 | ACTION_SET_DROP_OFF_ACTIVE;
         } else {
-            action = ACTION_UNK_48;
+            action = ACTION_SET_DROP_OFF_ACTIVE;
         }
         QueueActionParams(action, 1, 0);
     }

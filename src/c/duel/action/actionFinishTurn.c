@@ -29,18 +29,18 @@ void ActionFinishTurn(void) {
     DUEL_FIELD->select.phase = PHASE_BETWEEN_TURNS;
     Duelist[turn].listed_location_count = 0;
     for (i = 0; i < 64; i++) Duelist[turn].listed_locations[i] |= LOCATION_NONE;
-    Duelist[turn].unk_2AEB_1 = 0;
-    Duelist[turn].unk_2AF1_3 = 0;
+    Duelist[turn].waboku_active = 0;
+    Duelist[turn].winged_kuriboh_active = 0;
     for (i = 0; i < 2; i++) {
         Duelist[i].cannot_change_position = 0;
         Duelist[i].summon_limits = 0;
         if (Duelist[i].countdown_active) Duelist[i].countdown_turns++;
-        Duelist[i].unk_2AEB_6 = 0;
+        Duelist[i].destruction_punch_active = 0;
         Duelist[i].unk_2AEE_6 = 0;
         Duelist[i].unk_2AEE_7 = 0;
-        Duelist[i].unk_2AF0_6 = 0;
-        Duelist[i].unk_2AF0_7 = 0;
-        Duelist[i].unk_2AF1_4 = 0;
+        Duelist[i].mokey_mokey_smackdown_active = 0;
+        Duelist[i].threatening_roar_active = 0;
+        Duelist[i].kaminote_blow_active = 0;
         for (j = 0; j <= 4; j++) {
             location = DUEL_FIELD->select.field[i][j];
             if (location != LOCATION_NONE) {

@@ -394,7 +394,7 @@ RunAction:
     bl	ActionSkipTurn
     b	.L_skip_2
 .L_case_48:
-    bl	F_0801DDB4
+    bl	ActionSetDropOffActive
     b	.L_skip_2
 .L_case_45:
     bl	ActionSkipDraw

@@ -223,7 +223,7 @@ enum Action
     ACTION_SKIP_DRAW = 45,
     ACTION_SKIP_STANDBY = 46,
     ACTION_SKIP_BATTLE = 47,
-    ACTION_UNK_48 = 48, /* F_0801DDB4: sets Duelist+0x2AEE bit 1 */
+    ACTION_SET_DROP_OFF_ACTIVE = 48, /* sets drop_off_active on the player */
     ACTION_FORBID_POSITION_CHANGES = 50,
     ACTION_LIMIT_SUMMONS = 51,      /* parameters: the bits to set and to clear in Duelist.summon_limits */
     ACTION_LIMIT_NEXT_SUMMONS = 52, /* the same for the player's next turn */

@@ -12,7 +12,7 @@ void ActionSkipDraw(void) {
         if (Duelist[DUEL_FIELD->select.turn_player].draw_skips)
             Duelist[DUEL_FIELD->select.turn_player].draw_skips--;
         Duelist[DUEL_FIELD->select.turn_player].unk_2AEE_0 = 0;
-        Duelist[DUEL_FIELD->select.turn_player].unk_2AEE_1 = 0;
+        Duelist[DUEL_FIELD->select.turn_player].drop_off_active = 0;
     }
     ActionQueue.running = 0;
 }

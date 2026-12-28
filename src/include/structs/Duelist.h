@@ -75,13 +75,13 @@ struct Duelist
     u8 blocked_monster_zones:5; /* a bit per zone (Ground Collapse, Ojama King), set by action 35 */
     u8 unk_2AEA_5:3;
     u8 unk_2AEB_0:1;
-    u8 unk_2AEB_1:1;
+    u8 waboku_active:1;
     u8 unk_2AEB_2:4;
-    u8 unk_2AEB_6:1;
+    u8 destruction_punch_active:1;
     u8 unk_2AEB_7:1;
     u8 unk_2AEC[2];
     u8 unk_2AEE_0:1; /* these two are cleared by action 45 */
-    u8 unk_2AEE_1:1; /* set by action 48 */
+    u8 drop_off_active:1; /* set by action 48 */
     u8 unk_2AEE_2:4;
     u8 unk_2AEE_6:1;
     u16 unk_2AEE_7:4 __attribute__((packed));
@@ -92,12 +92,12 @@ struct Duelist
     u16 burst_stream_used:1;
     u16 red_eyes_attacked:1; /* rules out Inferno Fire Blast */
     u16 inferno_fire_blast_used:1;
-    /* cleared as each turn ends (unk_2AF1_3 only for the duelist whose turn it was) */
-    u16 unk_2AF0_6:1;
-    u16 unk_2AF0_7:1;
+    /* cleared as each turn ends (winged_kuriboh_active only for the duelist whose turn it was) */
+    u16 mokey_mokey_smackdown_active:1;
+    u16 threatening_roar_active:1;
     u8 unk_2AF1_0:3;
-    u8 unk_2AF1_3:1;
-    u8 unk_2AF1_4:1;
+    u8 winged_kuriboh_active:1;
+    u8 kaminote_blow_active:1;
     /* the monsters Fusion Summoned with Power Bond, for its damage at the End Phase (EffectPowerBond);
        the count crosses the halfword: packed for the modern gcc that writes the offsets */
     u32 power_bond_count:4 __attribute__((packed));
