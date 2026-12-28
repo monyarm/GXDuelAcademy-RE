@@ -24,7 +24,7 @@ void ScrollTradeText(void) {
             map[0] = 0;
             (BG_MAP_CELL(1, 0, 9))[column] = 0;
         } else {
-            map[0] = cell | 0x2000;
+            map[0] = MAP_TILE(cell, 2);
             (BG_MAP_CELL(1, 0, 9))[column] = MAP_TILE(cell + 64, 2);
         }
         if (++CardTrade.next_column >= CardTrade.text_width + 5) CardTrade.next_column = 0;

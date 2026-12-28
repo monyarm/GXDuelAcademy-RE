@@ -17,5 +17,5 @@ u8 GetCardAtPlace(u16 place) {
         case ZONE_FIELD:
             return DUEL_FIELD->select.field[player][zone + index];
     }
-    return 0xFF;
+    return LOCATION_NONE;
 }

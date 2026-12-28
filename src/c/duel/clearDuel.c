@@ -30,7 +30,7 @@ s32 ClearDuel(void) {
         FastClearMemory(&Duelist[player], sizeof(Duelist[player]));
         for (i = 0; i < 11; i++) DUEL_FIELD->select.field[player][i] |= LOCATION_NONE;
         for (i = TOKEN_SLOT_FIRST; i < TOKEN_SLOT_FIRST + TOKEN_SLOT_COUNT; i++) { /* the Tokens */
-            Duelist[player].cards[i].zone = 0xFF;
+            Duelist[player].cards[i].zone = LOCATION_NONE;
             Duelist[player].cards[i].card = 0;
         }
     }

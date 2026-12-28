@@ -55,13 +55,15 @@ u32 GetNormalSummonWays(u32 player, s32 location) {
             break;
         case 5:
         case 6:
-            if (CountOtherTributableMonsters(player, LOCATION_NONE, TRIBUTE_FOR_NORMAL_SUMMON, 255) > 0) {
+            if (CountOtherTributableMonsters(player, LOCATION_NONE, TRIBUTE_FOR_NORMAL_SUMMON,
+                                             LOCATION_NONE) > 0) {
                 if (!CanPlayerNormalSummon(player)) return NORMAL_SUMMON_ALLOWED;
                 return NORMAL_SUMMON_ALLOWED | NORMAL_SUMMON_WITH_TRIBUTE;
             }
             break;
         default:
-            if (CountOtherTributableMonsters(player, LOCATION_NONE, TRIBUTE_FOR_NORMAL_SUMMON, 255) > 1) {
+            if (CountOtherTributableMonsters(player, LOCATION_NONE, TRIBUTE_FOR_NORMAL_SUMMON,
+                                             LOCATION_NONE) > 1) {
                 if (!CanPlayerNormalSummon(player)) return NORMAL_SUMMON_ALLOWED;
                 return NORMAL_SUMMON_ALLOWED | NORMAL_SUMMON_WITH_TRIBUTE;
             }

@@ -13,7 +13,9 @@ s32 CanEquipUnionMonster(s32 player, s32 location, s32 target) {
     s32 i = FindUnionPartners(location);
 
     if (i == -1) return 0;
-    if ((LOCATION_CARD(location).zone & 128) != (LOCATION_CARD(target).zone & 128)) return 0;
+    if ((LOCATION_CARD(location).zone & LOCATION_PLAYER_BIT) !=
+        (LOCATION_CARD(target).zone & LOCATION_PLAYER_BIT))
+        return 0;
     if (card_number_to_id[LOCATION_CARD(target).card] != union_partners[i].partners[0] &&
         card_number_to_id[LOCATION_CARD(target).card] != union_partners[i].partners[1])
         return 0;

@@ -28,8 +28,7 @@ s32 BeginBattlePhaseStep(u32 player) {
             DUEL_FIELD->select.phase_substep++;
             return 0;
         case 1:
-            QueueAction(DUEL_FIELD->select.turn_player ? ACTION_PLAYER_1 | ACTION_ENTER_BATTLE_PHASE
-                                                       : ACTION_ENTER_BATTLE_PHASE);
+            QueueAction(PLAYER_ACTION(DUEL_FIELD->select.turn_player, ACTION_ENTER_BATTLE_PHASE));
             DUEL_FIELD->select.phase_substep++;
             return 0;
         default:

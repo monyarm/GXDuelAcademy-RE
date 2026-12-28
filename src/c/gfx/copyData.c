@@ -7,7 +7,7 @@ void CopyData(void *dst, const void *src, s32 size) {
     if (SysState.gfx_flags & 0x1000) {
         LoadDataInWordChuncks(dst, src, size);
     } else if (SysState.gfx_flags & 0x2000) {
-        CpuSet(src, dst, size / 2 & 0x1FFFFF);
+        CpuSet(src, dst, CPU_SET_COUNT(size / 2));
     } else {
         while (size > 0x3FF) {
             DmaCopy16(3, src, dst, 0x400);

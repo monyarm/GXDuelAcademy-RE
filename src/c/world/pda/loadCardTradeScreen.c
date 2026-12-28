@@ -29,10 +29,10 @@ void ShowTradeCard(u16 card);
         }                                                 \
         map += BG_MAP_WIDTH;                              \
     }
-#define PUT_TEXT_CELLS(width)                                   \
-    for (y = 0; y < 2; y++) {                                   \
-        for (x = 0; x < (width); x++) map[x] = tile++ | 0x2000; \
-        map += BG_MAP_WIDTH;                                    \
+#define PUT_TEXT_CELLS(width)                                       \
+    for (y = 0; y < 2; y++) {                                       \
+        for (x = 0; x < (width); x++) map[x] = MAP_TILE(tile++, 2); \
+        map += BG_MAP_WIDTH;                                        \
     }
 
 /* `traded`: after the trade, with the received card */

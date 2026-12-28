@@ -22,9 +22,9 @@ s32 EffectGamble(struct CardEffectArgs *args) {
                     DrawCards(args->player, 5 - Duelist[args->player].hand_count);
             } else {
                 if (args->player) {
-                    action = ACTION_PLAYER_1 | 44;
+                    action = ACTION_PLAYER_1 | ACTION_SKIP_TURN;
                 } else {
-                    action = 44;
+                    action = ACTION_SKIP_TURN;
                 }
                 QueueActionParams(action, 1, 0);
             }

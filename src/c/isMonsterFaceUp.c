@@ -7,5 +7,5 @@ u8 GetCardLocationAtSlot(u32 player, u32 row, u32 column);
 u32 IsMonsterFaceUp(u32 player, u32 column) {
     u8 location = GetCardLocationAtSlot(player, 0, column);
 
-    return location != 255 ? LOCATION_CARD(location).face_up : 0;
+    return location != LOCATION_NONE ? LOCATION_CARD(location).face_up : 0;
 }

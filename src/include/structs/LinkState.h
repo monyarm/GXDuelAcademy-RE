@@ -14,7 +14,7 @@ enum LinkPacketKind
 #define LINK_PACKET_SIZE(header) ((header) & 0x1FF)
 
 /* the number of this GBA, 0 or 1 */
-#define LINK_ID ((REG_SIOCNT & 0x30) >> 4)
+#define LINK_ID ((REG_SIOCNT & SIOCNT_MULTI_ID_MASK) >> SIOCNT_MULTI_ID_SHIFT)
 
 /* REG_SIOCNT in multi-player mode */
 struct SioMulti

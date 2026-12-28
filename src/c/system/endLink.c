@@ -7,6 +7,6 @@ void EndLink(void) {
     *LinkState.timer_handler = 0;
     *LinkState.serial_handler = 0;
     REG_IME = 1;
-    REG_SIOCNT = 0x2000;
+    REG_SIOCNT = SIOCNT_MODE_MULTI;
     REG_IF = IE_SERIAL | IE_TIMER3;
 }

@@ -8,8 +8,9 @@ void QueueActionParams(u32 action, u32 a, u32 b);
 
 s32 QueueUseOncePerTurnEffect(s32 location) {
     if (IsOncePerTurnEffectMonster(location)) {
-        QueueActionParams(PLAYER_ACTION(LOCATION_CARD(location).zone & 128, ACTION_CLEAR_CARD_FLAG),
-                          (u16)location, CARD_FLAG_ONCE_PER_TURN_EFFECT);
+        QueueActionParams(
+            PLAYER_ACTION(LOCATION_CARD(location).zone & LOCATION_PLAYER_BIT, ACTION_CLEAR_CARD_FLAG),
+            (u16)location, CARD_FLAG_ONCE_PER_TURN_EFFECT);
         return 1;
     }
     return 0;

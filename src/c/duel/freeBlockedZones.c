@@ -17,9 +17,9 @@ void FreeBlockedZones(s32 location) {
                 u32 kind = HIGH_BYTE(LOCATION_CARD(location).linked_by[i]);
                 u32 zone = (u8)LOCATION_CARD(location).linked_by[i];
                 if (kind == 3)
-                    QueueActionParams(
-                        PLAYER_ACTION(LOCATION_CARD(location).zone & 128, ACTION_BLOCK_MONSTER_ZONE), zone,
-                        0);
+                    QueueActionParams(PLAYER_ACTION(LOCATION_CARD(location).zone & LOCATION_PLAYER_BIT,
+                                                    ACTION_BLOCK_MONSTER_ZONE),
+                                      zone, 0);
             }
     }
 }

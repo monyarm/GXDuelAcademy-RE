@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelEngine.h"
 #include "structs/EffectContext.h"
@@ -61,7 +62,7 @@ s32 RunChainBuilding(void) {
             LoadDataInWordChuncks(&args, &EffectContext.chain.links[EffectContext.chain.length - 1],
                                   sizeof(args));
             args.player = 1 - args.player;
-            args.location = 0xFF;
+            args.location = LOCATION_NONE;
             SetPendingCardEffectArgs(&args, &EffectContext.chain.links[EffectContext.chain.length - 1]);
             EffectContext.respond_step = 1;
             EffectContext.chain_step++;

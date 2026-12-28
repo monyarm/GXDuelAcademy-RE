@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/duel.h"
 #include "sheets.h"
 #include "game/gfx.h"
 #include "structs/ActionQueue.h"
@@ -11,8 +12,10 @@ void LoadSmallBattleCard(u32 player, u8 location);
 void OpenBattleCardDisplay(u8 mine, u8 theirs) {
     LOAD_SHEET(OBJ_TILE_ADDRESS(512), ui_card_info_frame_small);
     LOAD_SHEET(OBJ_TILE_ADDRESS(448), ui_duel_lp_digits);
-    if (!(ActionQueue.current.id & 0x8000) || !BattleState.direct_attack) LoadSmallBattleCard(0, mine);
-    if ((ActionQueue.current.id & 0x8000) || !BattleState.direct_attack) LoadSmallBattleCard(1, theirs);
+    if (!(ActionQueue.current.id & ACTION_PLAYER_1) || !BattleState.direct_attack)
+        LoadSmallBattleCard(0, mine);
+    if ((ActionQueue.current.id & ACTION_PLAYER_1) || !BattleState.direct_attack)
+        LoadSmallBattleCard(1, theirs);
     DuelFieldState.show_step = 0;
     DuelFieldState.scratch = 0;
     REG_WIN0H = WINDOW_RANGE(0, 240);

@@ -19,7 +19,8 @@ void SetSummonedCardFlags(s32 location, u16 flags, u32 kind) {
     switch (card_number_to_id[LOCATION_CARD(location).card]) {
         case CARD_SATELLITE_CANNON:
         case CARD_BALLOON_LIZARD:
-            QueueActionParam(PLAYER_ACTION(location & 128, ACTION_RESET_TURN_COUNTER), (u16)location);
+            QueueActionParam(PLAYER_ACTION(location & LOCATION_PLAYER_BIT, ACTION_RESET_TURN_COUNTER),
+                             (u16)location);
             break;
         case CARD_BIG_CORE:
             QueueActionParams(PLAYER_ACTION(LOCATION_PLAYER(location), ACTION_SET_TURN_COUNTER),
@@ -42,8 +43,9 @@ void SetSummonedCardFlags(s32 location, u16 flags, u32 kind) {
 #if REGION_JP
         case CARD_INSECT_QUEEN:
 #endif
-            QueueActionParams(PLAYER_ACTION(LOCATION_CARD(location).zone & 128, ACTION_SET_CARD_FLAG),
-                              (u16)location, CARD_FLAG_ONCE_PER_TURN_EFFECT);
+            QueueActionParams(
+                PLAYER_ACTION(LOCATION_CARD(location).zone & LOCATION_PLAYER_BIT, ACTION_SET_CARD_FLAG),
+                (u16)location, CARD_FLAG_ONCE_PER_TURN_EFFECT);
             break;
 #if !REGION_JP
         case CARD_INSECT_QUEEN:
@@ -55,8 +57,8 @@ void SetSummonedCardFlags(s32 location, u16 flags, u32 kind) {
             break;
         default:
             if (!UseOncePerTurnEffect(location))
-                QueueActionParams(PLAYER_ACTION(location & 128, ACTION_CLEAR_CARD_FLAG), (u16)location,
-                                  CARD_FLAG_ONCE_PER_TURN_EFFECT);
+                QueueActionParams(PLAYER_ACTION(location & LOCATION_PLAYER_BIT, ACTION_CLEAR_CARD_FLAG),
+                                  (u16)location, CARD_FLAG_ONCE_PER_TURN_EFFECT);
             break;
     }
     if (flags & SUMMON_FROM_GRAVEYARD) {
@@ -77,6 +79,6 @@ void SetSummonedCardFlags(s32 location, u16 flags, u32 kind) {
         QueueActionParams(PLAYER_ACTION(LOCATION_PLAYER(location), ACTION_SET_CARD_FLAG), (u16)location,
                           CARD_FLAG_ONCE_PER_TURN_EFFECT_2);
     if (CanFlipFaceDownAtLocation(location) && kind != MONSTER_RECORD_FLIP_SUMMON)
-        QueueActionParams(PLAYER_ACTION(location & 128, ACTION_SET_CARD_FLAG), (u16)location,
+        QueueActionParams(PLAYER_ACTION(location & LOCATION_PLAYER_BIT, ACTION_SET_CARD_FLAG), (u16)location,
                           CARD_FLAG_ONCE_PER_TURN_EFFECT_2);
 }

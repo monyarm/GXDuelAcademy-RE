@@ -55,6 +55,10 @@ struct EventCommand
     u8 halfwords:4; /* of the whole command */
 };
 
+/* an immediate command has this bit of its opcode set; the rest indexes the handler table */
+#define ROOM_COMMAND_IMMEDIATE     0x800
+#define ROOM_COMMAND_INDEX(opcode) ((opcode) & 0x7FF)
+
 /* the size of the message window, in tiles, for DrawMessageWindow */
 #define WINDOW_SIZE(width, height) ((u16)(width) | (height) << 16)
 #define FULL_WINDOW                WINDOW_SIZE(30, 9)

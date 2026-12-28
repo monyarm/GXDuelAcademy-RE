@@ -18,7 +18,9 @@
     plan.unused_4_4 = 0;                    \
     plan.hidden = 1
 
-#define FREE_TIME_COUNT 16 /* slots in the free-time list of the next days */
+#define FREE_TIME_COUNT      16     /* slots in the free-time list of the next days */
+#define FREE_TIME_NONE       0xFFF  /* a slot with no free time */
+#define FREE_TIME_INDEX_NONE 0xFFFF /* no slot of the list */
 
 /* A free time of the next days (ListFreeTimes): day | period << 8. */
 #define FREE_DAY(time)    (*(u8 *)&(time))

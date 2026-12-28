@@ -28,7 +28,7 @@ void LinkSerialInterrupt(void) {
             control[1] = ((u16 *)&LinkState.packet)[LinkState.position];
         }
         if (LinkState.leader) {
-            REG_SIOCNT |= 0x80;
+            REG_SIOCNT |= SIOCNT_MULTI_ENABLE;
             REG_TM3CNT_H = 0xC0;
         }
     }

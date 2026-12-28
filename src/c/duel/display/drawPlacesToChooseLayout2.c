@@ -25,7 +25,7 @@ void DrawPlacesToChooseLayout2(void) {
                 break;
             case FIELD_VIEW_MIDDLE:
                 if ((u8)place == PLAYER_ZONE(1, ZONE_SPELL_TRAP)) break;
-                if ((place & 0x7F) == ZONE_SPELL_TRAP) y += 32;
+                if (PLACE_ZONE(place) == ZONE_SPELL_TRAP) y += 32;
                 DRAW_ARROW();
                 break;
             case FIELD_VIEW_UPPER:

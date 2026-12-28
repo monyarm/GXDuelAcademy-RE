@@ -8,7 +8,7 @@ u32 GetShownCardFlags(u32 location);
 /* LOCATION_NONE only forgets the last one */
 void ShowActivationSettingsAt(u16 location) {
     DuelState.settings_location = location;
-    if (location != 0xFF) {
+    if (location != LOCATION_NONE) {
         DuelState.settings_card = LOCATION_CARD(location).card;
         DuelState.settings_flags = GetShownCardFlags(location);
         DuelState.settings_open = 1;

@@ -31,7 +31,7 @@ s32 AskSummonWithoutTribute(s32 player) {
         if (PLACE_ZONE(LOCATION_CARD(DuelState.command_location).zone) == ZONE_HAND &&
             Duelist[player].hand_count == 1 && CountEmptyFieldSlots(player) > 0)
             ways = WITHOUT_TRIBUTE;
-        if (CountOtherTributableMonsters(player, 255, TRIBUTE_FOR_NORMAL_SUMMON, 255) > 1)
+        if (CountOtherTributableMonsters(player, LOCATION_NONE, TRIBUTE_FOR_NORMAL_SUMMON, LOCATION_NONE) > 1)
             ways |= TWO_TRIBUTES;
         switch (ways) {
             default:

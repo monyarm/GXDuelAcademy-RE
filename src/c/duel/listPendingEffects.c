@@ -36,8 +36,8 @@ void ListPendingEffects(void) {
     do {
         swapped = 0;
         for (i = 0; i < EffectContext.order_count - 1; i++) {
-            if ((LOCATION_CARD(EffectContext.order_locations[i]).zone & 0x80) >
-                (LOCATION_CARD(EffectContext.order_locations[i + 1]).zone & 0x80)) {
+            if ((LOCATION_CARD(EffectContext.order_locations[i]).zone & LOCATION_PLAYER_BIT) >
+                (LOCATION_CARD(EffectContext.order_locations[i + 1]).zone & LOCATION_PLAYER_BIT)) {
                 u8 old = EffectContext.order_locations[i];
 
                 EffectContext.order_locations[i] = EffectContext.order_locations[i + 1];

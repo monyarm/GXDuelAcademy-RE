@@ -9,8 +9,8 @@ s32 RoomScriptExecutor(void) {
     const struct EventCommand *command = (const struct EventCommand *)RoomState.script;
 
     RoomState.reload_background = 1;
-    while (command->opcode & 0x800) {
-        table_17D6F98[command->opcode & 0x7FF]((const u16 *)command + 1);
+    while (command->opcode & ROOM_COMMAND_IMMEDIATE) {
+        table_17D6F98[ROOM_COMMAND_INDEX(command->opcode)]((const u16 *)command + 1);
         RoomState.script += command->halfwords;
         command = (const struct EventCommand *)RoomState.script;
     }

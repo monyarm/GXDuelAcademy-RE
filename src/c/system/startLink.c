@@ -22,12 +22,12 @@ void StartLink(u32 *serial_handler, u32 *timer_handler) {
         LinkState.incoming_filled[i] = 0;
     }
     LinkState.unused_346 = 0;
-    REG_RCNT = 0xC000;
-    REG_SIOCNT = 0x1000;
+    REG_RCNT = RCNT_MODE_JOYBUS;
+    REG_SIOCNT = SIOCNT_MODE_32BIT;
     REG_SIOCNT = 0;
-    REG_SIOCNT = 3;
-    REG_SIOCNT |= 0x2000;
-    REG_RCNT = 0;
+    REG_SIOCNT = SIOCNT_MULTI_115200;
+    REG_SIOCNT |= SIOCNT_MODE_MULTI;
+    REG_RCNT = RCNT_MODE_NORMAL;
     LinkState.position = 12;
     LinkState.packet.data[0] = LINK_PACKET_EMPTY;
     LinkState.serial_handler = serial_handler;
@@ -36,7 +36,7 @@ void StartLink(u32 *serial_handler, u32 *timer_handler) {
     REG_IE |= IE_SERIAL;
     *serial_handler = (u32)LinkSerialInterrupt;
     *timer_handler = (u32)LinkSerialInterrupt;
-    REG_SIOCNT |= 0x4000;
+    REG_SIOCNT |= SIOCNT_IRQ;
     REG_IME = 1;
     LinkState.sio.word = *(vu32 *)&REG_SIOCNT;
     if (!LinkState.sio.multi.is_child) {

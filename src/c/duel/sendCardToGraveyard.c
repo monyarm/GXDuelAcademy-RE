@@ -9,10 +9,10 @@ void SendCardToGraveyard(u32 location, u16 flags, u16 by) {
     if (by != LOCATION_NONE) {
         switch (LOCATION_CARD(by).race) {
             case TYPE_SPELL:
-                flags |= 0x1000;
+                flags |= CARD_MOVE_SOURCE_SPELL;
                 break;
             case TYPE_TRAP:
-                flags |= 0x2000;
+                flags |= CARD_MOVE_SOURCE_TRAP;
                 break;
         }
     }

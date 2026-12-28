@@ -125,7 +125,7 @@ s32 PlanWeekEvents(void) {
         u16 *time;
         u32 first, second, i, k, done;
 
-        first = second = 0xFFFF;
+        first = second = FREE_TIME_INDEX_NONE;
         for (i = 0; i < count; i++) {
             if (FREE_PERIOD(free[i]) == PERIOD_NIGHT) {
                 first = i;
@@ -137,13 +137,13 @@ s32 PlanWeekEvents(void) {
                         break;
                     }
                 }
-                if (second != 0xFFFF) break;
+                if (second != FREE_TIME_INDEX_NONE) break;
                 first = second;
             }
         }
         time = &free[first];
         i = FREE_DAY(*time);
-        if (first != 0xFFFF && second != 0xFFFF) {
+        if (first != FREE_TIME_INDEX_NONE && second != FREE_TIME_INDEX_NONE) {
             event.day = i + TODAY;
             event.period = (u8)FREE_PERIOD(*time);
             SET_EVENT(event, CHARACTER_TORREY, ROOM_DUEL_ACADEMY_CLASSROOM, EVENT_OCCULT_TEST);
@@ -204,7 +204,7 @@ s32 PlanWeekEvents(void) {
             u16 *time;
             u32 first, second, i, k, done;
 
-            first = second = 0xFFFF;
+            first = second = FREE_TIME_INDEX_NONE;
             for (i = 0; i < count; i++) {
                 if (FREE_PERIOD(free[i]) == PERIOD_MORNING) {
                     first = i;
@@ -216,13 +216,13 @@ s32 PlanWeekEvents(void) {
                             break;
                         }
                     }
-                    if (second != 0xFFFF) break;
+                    if (second != FREE_TIME_INDEX_NONE) break;
                     first = second;
                 }
             }
             time = &free[first];
             i = FREE_DAY(*time);
-            if (first != 0xFFFF && second != 0xFFFF) {
+            if (first != FREE_TIME_INDEX_NONE && second != FREE_TIME_INDEX_NONE) {
                 event.day = i + TODAY;
                 event.period = (u8)FREE_PERIOD(*time);
                 SET_EVENT(event, CHARACTER_BASTION, ROOM_DUEL_ACADEMY_CLASSROOM, EVENT_CARD_THIEF_NEWS);

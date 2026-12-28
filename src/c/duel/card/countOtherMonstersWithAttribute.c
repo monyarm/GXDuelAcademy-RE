@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/duel.h"
 #include "card_types.h"
 #include "structs/DuelField.h"
 
@@ -13,7 +14,7 @@ s32 CountOtherMonstersWithAttribute(u32 player, u32 attribute, u32 location) {
     for (i = 0; i < 5; i++) {
         u32 other = DUEL_FIELD->select.field[player][i];
 
-        if (other != 255 && other != location && CardMatchesFilter(other, 0, 1, 14) &&
+        if (other != LOCATION_NONE && other != location && CardMatchesFilter(other, 0, 1, 14) &&
             CardHasAttribute(other, attribute))
             count++;
     }

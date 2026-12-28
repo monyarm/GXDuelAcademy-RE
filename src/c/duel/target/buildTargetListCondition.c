@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/duel.h"
 #include "structs/DuelField.h"
 #include "structs/Duelist.h"
 
@@ -19,7 +20,7 @@ s32 BuildTargetListCondition(s32 player, u8 mode, u8 *list) {
     for (i = 0; i <= 4; i++) {
         u8 location = DUEL_FIELD->select.field[player][i];
 
-        if (location != 255) {
+        if (location != LOCATION_NONE) {
             s32 found = TargetingModeFilter(location, mode, seen);
 
             if (found > 0) {

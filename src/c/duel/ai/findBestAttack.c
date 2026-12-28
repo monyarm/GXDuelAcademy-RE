@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/duel.h"
 #include "structs/AttackPlan.h"
 #include "structs/TargetSelect.h"
 #include "structs/DuelField.h"
@@ -26,7 +27,7 @@ s32 FindBestAttack(struct AttackPlan *best, u32 attacker) {
     for (i = 0, targets = TargetSelect.field[0]; i <= 4; i++) {
         u8 target = *(u8 *)((u32)i + (u32)targets);
 
-        if (target != 255) {
+        if (target != LOCATION_NONE) {
             PlanAttack(&plan, attacker, target, 0);
             if (IsBetterAttack(best, &plan)) {
                 *best = plan;

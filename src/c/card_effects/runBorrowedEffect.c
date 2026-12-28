@@ -18,13 +18,13 @@ u32 RunBorrowedEffect(struct CardEffectArgs *args, struct CardEffectArgs *other)
         EffectContext.borrowed_handler =
             card_effect_table[FindCardEffect(LOCATION_CARD(other->location).card)].handler;
         if (EffectContext.borrowed_handler == NULL) {
-            QueueActionParams(args->player ? 80 | 0x8000 : 80, 1, 0);
+            QueueActionParams(PLAYER_ACTION(args->player, ACTION_NEGATE), 1, 0);
             return 0;
         }
     }
     EffectContext.handler_step = EffectContext.borrowed_handler(&EffectContext.borrowed_effect, NULL);
     if (EffectContext.handler_step == 0) {
-        QueueActionParams(args->player ? 80 | 0x8000 : 80, 1, 0);
+        QueueActionParams(PLAYER_ACTION(args->player, ACTION_NEGATE), 1, 0);
         return 0;
     }
     return EffectContext.handler_step;

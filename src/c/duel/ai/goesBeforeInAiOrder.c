@@ -3,7 +3,7 @@
 #include "structs/Duelist.h"
 
 static inline u32 CardSide(s32 location) {
-    return LOCATION_CARD(location).zone & 128;
+    return LOCATION_CARD(location).zone & LOCATION_PLAYER_BIT;
 }
 
 /* whether monster `a` goes before `b` in the AI's order: the player's before its own (`reversed`: its own

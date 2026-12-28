@@ -9,7 +9,7 @@ u32 RemoveFreeTime(u16 *times, u32 index) {
 
     for (i = left; i < FREE_TIME_COUNT; i++) {
         time[0] = time[1];
-        if (time[0] == 0xFFF) break;
+        if (time[0] == FREE_TIME_NONE) break;
         time++;
         left++;
     }

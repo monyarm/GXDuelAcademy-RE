@@ -16,5 +16,5 @@ u32 GetPileCard(s32 player, s32 zone, s32 index) {
         case ZONE_REMOVED:
             return Duelist[player].removed[index];
     }
-    return 0xFF;
+    return LOCATION_NONE;
 }

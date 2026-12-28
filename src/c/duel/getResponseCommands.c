@@ -8,7 +8,7 @@ s32 CanActivateInResponse(struct CardEffectArgs *args, s32 location);
 extern const u32 card_stats[];
 
 s32 GetResponseCommands(struct CardEffectArgs *args, s32 location) {
-    if (LOCATION_CARD(location).zone & 0x80) {
+    if (LOCATION_CARD(location).zone & LOCATION_PLAYER_BIT) {
         switch ((s32)PLACE_ZONE(LOCATION_CARD(location).zone)) {
             case ZONE_MONSTER:
             case ZONE_SPELL_TRAP:

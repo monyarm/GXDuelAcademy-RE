@@ -10,17 +10,18 @@ void QueueActionParams(u32 action, u32 a, u32 b);
 /* 0 if the monster has none */
 s32 UseOncePerTurnEffect(s32 location) {
     if (IsOncePerTurnEffectMonster(location)) {
-        QueueActionParams(PLAYER_ACTION(LOCATION_CARD(location).zone & 128, ACTION_SET_CARD_FLAG),
-                          (u16)location, CARD_FLAG_ONCE_PER_TURN_EFFECT);
+        QueueActionParams(
+            PLAYER_ACTION(LOCATION_CARD(location).zone & LOCATION_PLAYER_BIT, ACTION_SET_CARD_FLAG),
+            (u16)location, CARD_FLAG_ONCE_PER_TURN_EFFECT);
         if (!(IS_TOKEN_SLOT_U32(LOCATION_SLOT(location))))
             switch (card_number_to_id[LOCATION_CARD(location).card]) {
                 case CARD_BAZOO_THE_SOUL_EATER:
-                    QueueActionParams(
-                        PLAYER_ACTION(LOCATION_CARD(location).zone & 128, ACTION_END_LINKS_OF_KIND),
-                        (u16)location, 13);
-                    QueueActionParam(
-                        PLAYER_ACTION(LOCATION_CARD(location).zone & 128, ACTION_REFRESH_CARD_STATS),
-                        (u16)location);
+                    QueueActionParams(PLAYER_ACTION(LOCATION_CARD(location).zone & LOCATION_PLAYER_BIT,
+                                                    ACTION_END_LINKS_OF_KIND),
+                                      (u16)location, 13);
+                    QueueActionParam(PLAYER_ACTION(LOCATION_CARD(location).zone & LOCATION_PLAYER_BIT,
+                                                   ACTION_REFRESH_CARD_STATS),
+                                     (u16)location);
             }
         return 1;
     }
