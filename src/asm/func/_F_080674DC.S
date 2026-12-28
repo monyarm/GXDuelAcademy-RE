@@ -1027,7 +1027,7 @@ F_080674DC:
     ldrb	r4, [r3, #0]
     and	r0, r4
     strb	r0, [r3, #0]
-    ldr	r3, =EffectContext_unk_7CC_0
+    ldr	r3, =EffectContext_unused_7CC_0
     add	r0, r2, r3
     ldrb	r4, [r0, #0]
     and	r1, r4

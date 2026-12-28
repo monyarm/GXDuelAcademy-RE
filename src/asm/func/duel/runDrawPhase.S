@@ -318,7 +318,7 @@ RunDrawPhase:
     and	r0, r1
     strb	r0, [r2, #0]
     ldr	r1, =DuelEngine
-    ldr	r2, =DuelEngine_unk_34F_0
+    ldr	r2, =DuelEngine_unused_34F_0
     add	r1, r1, r2
     movs	r0, #33
     neg	r0, r0

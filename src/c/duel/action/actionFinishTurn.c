@@ -37,7 +37,7 @@ void ActionFinishTurn(void) {
         if (Duelist[i].countdown_active) Duelist[i].countdown_turns++;
         Duelist[i].destruction_punch_active = 0;
         Duelist[i].d_tribe_active = 0;
-        Duelist[i].unk_2AEE_7 = 0;
+        Duelist[i].unused_2AEE_7 = 0;
         Duelist[i].mokey_mokey_smackdown_active = 0;
         Duelist[i].threatening_roar_active = 0;
         Duelist[i].kaminote_blow_active = 0;

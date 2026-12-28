@@ -45,7 +45,7 @@ struct TargetSelect
     u8 field[2][11]; /* per player: 5 monster, 5 spell/trap, 1 field zone; card-location bytes */
     u8 unused_16[2];
     u8 stats_refresh_pending:1;
-    u8 unk_18_1:1;
+    u8 unused_18_1:1; /* always set and cleared with stats_refresh_pending; never read */
     u8 unused_18_2:4;
     u8 duel_over:1;
     u8 unused_18_7:1;
@@ -54,7 +54,7 @@ struct TargetSelect
     u8 duel_music_enabled:1; /* whether a duel plays its music */
     u8 turn_player:1;
     enum Phase phase:3;
-    u8 unk_1E_5:1;
+    u8 link_phase_paused:1; /* 0xF006 pauses the linked duel's phase steps, 0xF007 resumes */
     u8 unused_1E_6:2;
     u8 unused_1F_0:5;
     enum DuelResult duel_result:3;
@@ -73,7 +73,7 @@ struct TargetSelect
     u16 unused_28_7:8;
     u32 unused_28_15:8;
     u16 unused_28_23:8 __attribute__((packed));
-    u8 unk_28_31:1;
+    u8 skip_main_phase_2:1; /* End Turn was chosen at the Battle Phase prompt: skip Main Phase 2 */
     u8 action_queue_step; /* state of the queued actions: 0 takes the next, 1 runs it, 2 finishes it */
     u8 unused_2D[3];
     u32 unused_30_0:8;

@@ -64,7 +64,7 @@ s32 RunDuelFrame(void) {
         }
         switch (DuelProgress.phase_step) {
             case 3 ... 6:
-                if (SysState.duel_linked && DUEL_FIELD->select.unk_1E_5) return 0;
+                if (SysState.duel_linked && DUEL_FIELD->select.link_phase_paused) return 0;
         }
         if (SysState.duel_kind == DUEL_KIND_EXAM && IsPracticalExamPassed() && Duelist[1].life_points != 0) {
             Duelist[1].life_points = 0;

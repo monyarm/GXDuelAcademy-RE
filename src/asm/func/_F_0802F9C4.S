@@ -40,7 +40,7 @@ F_0802F9C4:
     b	.L_skip_2
 .L_skip:
     ldr	r0, =EffectContext
-    ldr	r3, =EffectContext_unk_7CC_0
+    ldr	r3, =EffectContext_unused_7CC_0
     add	r0, r0, r3
     ldrb	r1, [r0, #0]
     movs	r0, #254

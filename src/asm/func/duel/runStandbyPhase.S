@@ -35,7 +35,7 @@ RunStandbyPhase:
     ldrb	r5, [r3, #0]
     and	r0, r5
     strb	r0, [r3, #0]
-    ldr	r3, =EffectContext_unk_7CC_0
+    ldr	r3, =EffectContext_unused_7CC_0
     add	r0, r2, r3
     ldrb	r5, [r0, #0]
     and	r1, r5

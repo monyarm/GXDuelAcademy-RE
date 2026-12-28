@@ -8,7 +8,7 @@ F_08023D6C:
     push	{r5, r6, r7}
     sub	sp, #308
     ldr	r6, =EffectContext
-    ldr	r0, =EffectContext_unk_7CC_0
+    ldr	r0, =EffectContext_unused_7CC_0
     add	r4, r6, r0
     ldrb	r3, [r4, #0]
     lsl	r2, r3, #24
@@ -133,7 +133,7 @@ F_08023D6C:
     strb	r0, [r1, #0]
 .L_skip_14:
     ldr	r2, =EffectContext
-    ldr	r5, =EffectContext_unk_7CC_0
+    ldr	r5, =EffectContext_unused_7CC_0
     add	r2, r2, r5
     ldrb	r3, [r2, #0]
     lsr	r1, r3, #1
@@ -750,7 +750,7 @@ F_08023D6C:
     bl	DestroyCard
 .L_skip_33:
     ldr	r0, =EffectContext
-    ldr	r1, =EffectContext_unk_7CC_0
+    ldr	r1, =EffectContext_unused_7CC_0
     add	r0, r0, r1
     movs	r1, #1
     ldrb	r2, [r0, #0]
@@ -940,7 +940,7 @@ F_08023D6C:
     and	r0, r3
     strb	r0, [r1, #0]
     ldr	r2, =EffectContext
-    ldr	r4, =EffectContext_unk_7CC_0
+    ldr	r4, =EffectContext_unused_7CC_0
     add	r2, r2, r4
     ldrb	r3, [r2, #0]
     lsr	r1, r3, #1
@@ -1007,7 +1007,7 @@ F_08023D6C:
     ldrb	r5, [r1, #0]
     orr	r0, r5
     strb	r0, [r1, #0]
-    ldr	r0, =EffectContext_unk_7CC_0
+    ldr	r0, =EffectContext_unused_7CC_0
     add	r2, r2, r0
     movs	r0, #1
     ldrb	r1, [r2, #0]
@@ -2058,7 +2058,7 @@ F_08023D6C:
     movs	r0, #1
     bl	GainFromSolemnWishes
 .L_skip_83:
-    ldr	r2, =EffectContext_unk_7CC_0
+    ldr	r2, =EffectContext_unused_7CC_0
     add	r0, r5, r2
     movs	r1, #1
     ldrb	r3, [r0, #0]
@@ -2097,7 +2097,7 @@ F_08023D6C:
     .ltorg
 .L_F_08024F4C:
     ldr	r4, =EffectContext
-    ldr	r2, =EffectContext_unk_7CC_0
+    ldr	r2, =EffectContext_unused_7CC_0
     add	r1, r4, r2
     movs	r0, #1
     ldrb	r3, [r1, #0]

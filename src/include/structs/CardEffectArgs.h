@@ -71,7 +71,7 @@ struct CardEffectArgs
     u8 unused_11_5:1;
     u8 unused_11_6:2;
     u8 unused_12[2];
-    u16 unk_14;
+    u16 unused_14; /* never written; F_08059434 and finishSummon test it (always 0) */
     u8 unused_16[2];
 };
 

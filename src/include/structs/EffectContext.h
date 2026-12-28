@@ -29,9 +29,9 @@ typedef u16 (*EffectHook)(struct CardEffectArgs *args, struct CardEffectArgs *ta
 
 struct EffectContext
 {
-    u8 unk_0;
-    u8 unk_1[0x2D3];
-    struct CardEffectArgs unk_2D4[2];
+    u8 unused_0; /* never accessed (the whole context is cleared by FastClearMemory) */
+    u8 unused_1[0x2D3];
+    struct CardEffectArgs unused_2D4[2]; /* never written; its [1].unused_14 tests below are always false */
     struct CardChain chain;
     struct CardEffectArgs pending[24]; /* the effects waiting for their turn */
     u8 unused_788_0:1;
@@ -58,7 +58,7 @@ struct EffectContext
     u16 handler_index:8;
     u8 chain_step; /* RunChainBuilding */
     u8 unused_7CB;
-    u8 unk_7CC_0:1;
+    u8 unused_7CC_0:1; /* never set; F_08059434 tests it */
     u8 resolve_step:7;
     u8 unused_7CD;
     u8 players_who_drew; /* a bit per player: during the resolving effect, for Solemn Wishes */

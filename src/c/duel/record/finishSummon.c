@@ -393,6 +393,6 @@ s32 FinishSummon(u32 player, s32 location, s32 kind, u16 flags) {
             TriggerCardEffectEventAtLocation(EFFECT_TRIGGER(player, event, ORIGIN_MONSTER, location),
                                              location);
     }
-    if (EffectContext.unk_2D4[1].unk_14 == 0) TriggerCardEffectEvent(player, event, location);
+    if (EffectContext.unused_2D4[1].unused_14 == 0) TriggerCardEffectEvent(player, event, location);
     return 1;
 }

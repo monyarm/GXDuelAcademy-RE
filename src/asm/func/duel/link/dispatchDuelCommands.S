@@ -684,7 +684,7 @@ DispatchDuelCommands:
     .ltorg
 .L_skip_97:
     ldr	r0, =DuelEngine
-    ldr	r3, =DuelEngine_unk_34F_0
+    ldr	r3, =DuelEngine_unused_34F_0
     add	r2, r0, r3
     movs	r1, #4
     ldrb	r4, [r2, #0]
@@ -795,7 +795,7 @@ DispatchDuelCommands:
     .ltorg
 .L_skip_108:
     ldr	r1, =DuelEngine
-    ldr	r6, =DuelEngine_unk_34F_0
+    ldr	r6, =DuelEngine_unused_34F_0
     add	r2, r1, r6
     movs	r0, #64
     ldrb	r3, [r2, #0]
@@ -874,7 +874,7 @@ DispatchDuelCommands:
     and	r0, r4
     strb	r0, [r1, #0]
     ldr	r1, =DuelEngine
-    ldr	r6, =DuelEngine_unk_34F_0
+    ldr	r6, =DuelEngine_unused_34F_0
     add	r2, r1, r6
     movs	r0, #127
     ldrb	r3, [r2, #0]
@@ -1544,7 +1544,7 @@ DispatchDuelCommands:
     ldrb	r2, [r1, #0]
     orr	r0, r2
     strb	r0, [r1, #0]
-    ldr	r3, =DuelEngine_unk_34F_0
+    ldr	r3, =DuelEngine_unused_34F_0
     add	r1, r4, r3
     movs	r0, #127
     ldrb	r6, [r1, #0]
@@ -2515,7 +2515,7 @@ DispatchDuelCommands:
     .ltorg
 .L_F_08029314:
     ldr	r1, =DuelEngine
-    ldr	r6, =DuelEngine_unk_34F_0
+    ldr	r6, =DuelEngine_unused_34F_0
     add	r2, r1, r6
     movs	r0, #1
     ldrb	r3, [r2, #0]
@@ -2532,7 +2532,7 @@ DispatchDuelCommands:
     .ltorg
 .L_F_0802933C:
     ldr	r1, =DuelEngine
-    ldr	r0, =DuelEngine_unk_34F_0
+    ldr	r0, =DuelEngine_unused_34F_0
     add	r2, r1, r0
     movs	r0, #1
     ldrb	r3, [r2, #0]

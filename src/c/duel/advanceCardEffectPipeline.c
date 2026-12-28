@@ -16,8 +16,8 @@ s32 AdvanceCardEffectPipeline(void) {
     if (DuelEngine.question_asked && !DuelEngine.end_duel_received) {
         if (PromptEffectQuestion()) {
             DuelEngine.question_asked = 0;
-            QueueDuelCommandThreeArgs(0xF058, DuelEngine.question_answer, DuelEngine.unk_59E,
-                                      DuelEngine.unk_5A0);
+            QueueDuelCommandThreeArgs(0xF058, DuelEngine.question_answer, DuelEngine.question_extra_1,
+                                      DuelEngine.question_extra_2);
         }
         return 1;
     }
