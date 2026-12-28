@@ -335,7 +335,7 @@ end
         src = 'event 1:\n    if flag {}: jump out\n    {}\n    move jaden left 30\nend\nlabel out:\n    end\n'
         self.assertEqual(eventcheck.warnings([self.parse(src.format('got_dorm', 'set_flag got_dorm\n    npc jaden happy center'))]), [])
         messages = eventcheck.warnings([self.parse(src.format('178', 'wait 3').replace('178', '177'))])
-        self.assertEqual([m for m in messages if 'on stage' in m], ['event 1: jaden is not on stage (move)'])
+        self.assertEqual([m for m in messages if 'on stage' in m], ['x:4: jaden is not on stage (move)'])
 
     def test_code_flags_resolve_names_and_macros(self):
         names = events.enums()['flag'][1]
@@ -383,6 +383,74 @@ end
         self.assertEqual(eventtext.overlong('a#nb#nc#nd#ke'), 0)
         self.assertEqual(eventtext.overlong('a#nb#nc#nd#ne'), 5)
 
+
+    def test_ending_and_timed_duel_sugar(self):
+        src = ('event 9001:\n'
+               '    ending\n'
+               '    ending stay_dark\n'
+               'end\n')
+        scripts = self.parse(src)
+        self.assertEqual(scripts[0].commands, [['ending', [0]], ['ending', [1]], ['end', []]])
+        scripts[0].number = 9001
+        with unittest.mock.patch.object(eventfile, 'slug', lambda kind, v: str(v)):
+            self.assertEqual(eventfile.dump(scripts), src)
+        src = ('event 9001:\n'
+               '    timed_duel 3:\n'
+               '        win: jump won\n'
+               '        lose: jump lost\n'
+               'label won:\n'
+               '    end\n'
+               'label lost:\n'
+               '    end\n')
+        scripts = self.parse(src)
+        root = scripts[0]
+        self.assertEqual(root.commands[0][0], 'timed_duel')
+        self.assertEqual(root.commands[0][1][0], 3)
+        self.assertIsInstance(root.commands[0][1][1], eventfile.Script)
+        self.assertIsInstance(root.commands[0][1][2], eventfile.Script)
+        src2 = ('event 9001:\n'
+                '    timed_duel 3:\n'
+                '        win:\n'
+                '            end\n'
+                '        otherwise:\n'
+                '            pause 4\n'
+                '            end\n')
+        scripts = self.parse(src2)
+        self.assertEqual(scripts[0].commands[0][0], 'timed_duel')
+        self.assertEqual(scripts[0].commands[0][1][2], 0)
+        scripts[0].number = 9001
+        with unittest.mock.patch.object(eventfile, 'slug', lambda kind, v: str(v)):
+            self.assertEqual(eventfile.dump([scripts[0]]), src2)
+
+    def test_schedule_target_range(self):
+        with self.assertRaisesRegex(AssertionError, 'outside 0..1223'):
+            self.parse('event 9001:\n    schedule meet zane ocean_next_to_ocean night +0 1224\nend\n')
+
+    def test_actor_branch_warnings(self):
+        src = ('event 1:\n'
+               '    npc jaden happy center slot 0\n'
+               '    npc syrus happy center slot 0\n'
+               'end\n')
+        warns = [m for m in eventcheck.warnings([self.parse(src)]) if 'on stage' in m]
+        self.assertEqual(warns, ['x:3: syrus is put on stage in slot 0, already used by jaden'])
+        src = ('event 1:\n'
+               '    npc jaden happy center slot 0\n'
+               '    fade out jaden\n'
+               '    npc syrus happy center slot 0\n'
+               '    expression jaden happy\n'
+               'end\n')
+        self.assertEqual(eventcheck.warnings([self.parse(src)]), [])
+        src = ('event 1:\n'
+               '    set_flag got_dorm\n'
+               '    set_flag 2\n'
+               '    if flag got_dorm:\n'
+               '        npc jaden happy center slot 0\n'
+               '        end\n'
+               '    if flag 2: \n'
+               '        npc syrus happy center slot 0\n'
+               '        end\n'
+               'end\n')
+        self.assertEqual(eventcheck.warnings([self.parse(src)]), [])
 
 class TestDuels(unittest.TestCase):
     def test_pairs(self):
@@ -1297,6 +1365,19 @@ class RegionFlagTest(unittest.TestCase):
 class TestDataValidation(unittest.TestCase):
     def test_committed_data_is_valid(self):
         self.assertEqual(validate_data.validate(), [])
+
+    def test_event_metadata_cross_refs(self):
+        load_jsonc = validate_data.jsonc.load_jsonc
+
+        def load(path):
+            data = load_jsonc(path)
+            if path.endswith('event_labels.jsonc'):
+                data = dict(data)
+                data['2'] = 'bad_label'
+            return data
+        with unittest.mock.patch.object(validate_data.jsonc, 'load_jsonc', side_effect=load):
+            errors = validate_data.validate()
+        self.assertTrue(any('event_labels.jsonc' in e and 'named event' in e for e in errors))
 
 
 if __name__ == '__main__':

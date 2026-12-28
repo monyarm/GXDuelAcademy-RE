@@ -119,6 +119,7 @@ there `{place}` is the meeting place.
 | `random:` with `1:` `2:` ... | one of them by chance |
 | `roll_exam_topic:`, `by_exam_topic:` with `battle:` `spells:` ... | picks the theme of the next practical exam; the one that was picked |
 | `duel <duel>:` `win:` `lose:` `draw:` `otherwise:` | a duel of `duels.json`; `otherwise:` is for the results without a branch |
+| `timed_duel <duel>:` `win:` `lose:` `otherwise:` | a timed duel of `duels.json`; `otherwise:` is for results without a branch |
 | `written_exam <n>:` `pass:` `fail:` | |
 | `by_dorm:` `slifer:` `ra:` `obelisk:` | |
 | `if [not] flag <flag>:`, `if not met <who>:`, `if rank_above <rank>:` | |
@@ -133,6 +134,7 @@ there `{place}` is the meeting place.
 | `give card <card>`, `give pack <pack>` | |
 | `fade out <who>`, `fade in <who> <frames>` | fades a character out or in |
 | `background <room> [<period=current_period>]` | inside `stage:`: loads a room background (`period` defaults to `current_period`) |
+| `ending [stay_dark]` | runs the ending and returns to the room; `stay_dark` keeps the screen dark while fading back in |
 | `edit deck` | opens the deck editor and returns to the room |
 | `skill exam` | the timed-duel skill exam screen |
 | `show test results` | the exam results screen |
@@ -146,7 +148,7 @@ there `{place}` is the meeting place.
 | `unlock mail <who>` | unlocks the player's mail to a character |
 | `set rank <rank>`, `set dorm <dorm>` | changes the player's rank or dorm |
 | `set_counter`, `add_to_counter`, `subtract_from_counter <counter> <n>` | |
-| `schedule <kind> <who> <room> <period> +<days> <event>` | plans an event; kinds: `enum ScheduleKind`; `<event>` may be any named event, also in another file |
+| `schedule <kind> <who> <room> <period> +<days> <event>` | plans an event; kinds: `enum ScheduleKind`; `<event>` may be a named event (also in another file) or the number of an existing event script |
 
 All others are a name and its values (`src/data/event_opcodes.jsonc`). The raw opcode names
 (`wait`, `window_open`, `music`, `goto_room`, `background`, `enter_name`, ...) are accepted too.
@@ -156,9 +158,12 @@ Packed values are checked against their field widths by the parser (for example 
 ## Warnings
 
 The build warns about a flag that is tested but never set (the game's code counts: `SetFlag` with a
-constant or a `FLAG_` name, directly or through a macro such as `PLAN_DAY`), and about a character
-that moves, turns or changes the face without being on stage on any way through the event
-(`tools/gxda/eventcheck.py`). The original's events have none of either.
+constant or a `FLAG_` name, directly or through a macro such as `PLAN_DAY`), about a character that
+moves, turns or changes the face without being put on stage on some way through the event, and
+about a character put on stage in a slot already used by another character on the same path. Fades
+and off-screen positions free the visible slot while keeping the character available to move,
+speak, turn or change face. Warnings identify the source line (`file.evt:line`), and
+`tools/gxda/eventcheck.py` produces none on the original events.
 
 ## Numbers and text ids
 
@@ -173,7 +178,7 @@ for all files together (`tools/gxda/eventids.py`):
 - Behind a jump, or branches for every case, the original has an `end` that is never reached. The build
   adds it; `unreachable` in the same file lists the scripts with nothing or a jump there.
 
-An event with a number above 1223 makes the table longer.
+An event with a number above 1223 makes the table longer. When the ROM-derived `.evt` files are present, `tools/validate_data.py` also checks that `event_labels.jsonc` and `event_ids.jsonc` agree with the derived script and text numbering.
 
 ## JP
 

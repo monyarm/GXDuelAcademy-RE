@@ -7,8 +7,8 @@ import re
 
 from gxda import eventfile, events, paths
 
-NEW_SCREEN = {'goto_room', 'duel', 'give_pack', 'written_exam', 'skill_exam', 'show_test_results', 'edit_deck', 'tutorial',
-              'enter_name', 'ask_name', 'graduation'}      # they leave no characters
+NEW_SCREEN = {'goto_room', 'duel', 'timed_duel', 'give_pack', 'written_exam', 'skill_exam', 'show_test_results',
+              'edit_deck', 'tutorial', 'enter_name', 'ask_name', 'graduation', 'ending'}      # they leave no characters
 
 
 def code_flags() -> set:
@@ -77,34 +77,122 @@ def code_flags() -> set:
     return out
 
 
+def _where(s, i):
+    at = s.command_at[i] if i < len(getattr(s, 'command_at', ())) else None
+    return at or s.path
+
+
 def flags(scripts: list, by_code: set) -> list:
     known = by_code | {p[0] for s in scripts for name, p in s.commands if name == 'set_flag'}
-    return [f'{s.path}: tests the flag {eventfile.slug("flag", p[0])}, which nothing sets'
-            for s in scripts for name, p in s.commands if name in ('if_flag', 'if_not_flag') and p[0] not in known]
+    out = []
+    for s in scripts:
+        for i, (name, p) in enumerate(s.commands):
+            if name in ('if_flag', 'if_not_flag') and p[0] not in known:
+                out.append(f'{_where(s, i)}: tests the flag {eventfile.slug("flag", p[0])}, which nothing sets')
+    return out
 
 
 def actors(scripts: list) -> list:
-    """Characters told to move, turn or change their face although no way through the event puts them on
-    stage before."""
-    before, todo, out = {}, [(s, frozenset()) for s in scripts if s.event is not None], {}
+    """Characters moved, turned or given a face although no way through the event puts them on stage
+    first, and characters put on stage in a slot another character on stage uses."""
+    out, todo, seen = {}, [(s, ((), ())) for s in scripts if s.event is not None], set()
+
+    def freeze(present, flags):
+        actors = tuple(sorted((who, slot, int(on)) for who, (slot, on) in present.items()))
+        facts = tuple(sorted((flag, int(value)) for flag, value in flags.items()))
+        return actors, facts
+
+    def enqueue(todo, script, present, flags):
+        todo.append((script, freeze(present, flags)))
+
     while todo:
-        s, there = todo.pop()
-        if id(s) in before and there <= before[id(s)]:
+        s, state = todo.pop()
+        key = (id(s), state)
+        if key in seen:
             continue
-        there = before[id(s)] = before.get(id(s), frozenset()) | there
+        seen.add(key)
+        present = {who: (slot, bool(on)) for who, slot, on in state[0]}
+        flags = {flag: bool(value) for flag, value in state[1]}
+
+        def warn(i, message):
+            out.setdefault((id(s), i), message)
+
+        def user_of(slot):
+            return next((who for who, (who_slot, on) in present.items() if on and who_slot == slot), None)
+
         for i, (name, p) in enumerate(s.commands):
-            who = p[0] & 255 if name in ('npc', '!npc', 'npc_move') else p[0] >> 8 if name in ('npc_expression', 'npc_part') else None
             if name in ('npc', '!npc'):
-                there |= {who}
-            elif who is not None:
-                out[id(s), i] = None if who in there else f'{s.path}: {eventfile.slug("character", who)} is not on stage ({name[4:]})'
+                who, pos, slot = p[0] & 255, p[0] >> 8 & 63, (p[0] >> 14) - 1
+                on = eventfile.slug('position', pos) not in eventfile.OFF_STAGE
+                if on:
+                    other = user_of(slot)
+                    if other is not None and other != who:
+                        warn(i, f'{_where(s, i)}: {eventfile.slug("character", who)} is put on stage in slot {slot}, already used by {eventfile.slug("character", other)}')
+                        present.pop(other, None)
+                    present[who] = (slot, True)
+                else:
+                    present[who] = (slot, False)
+            elif name == 'npc_move':
+                who, pos = p[0] & 255, p[0] >> 8 & 127
+                if who not in present:
+                    warn(i, f'{_where(s, i)}: {eventfile.slug("character", who)} is not on stage (move)')
+                else:
+                    slot = present[who][0]
+                    on = eventfile.slug('position', pos) not in eventfile.OFF_STAGE
+                    if on:
+                        other = user_of(slot)
+                        if other is not None and other != who:
+                            warn(i, f'{_where(s, i)}: {eventfile.slug("character", who)} is put on stage in slot {slot}, already used by {eventfile.slug("character", other)}')
+                            present.pop(other, None)
+                    present[who] = (slot, on)
+            elif name in ('npc_expression', 'npc_part'):
+                who = p[0] >> 8
+                if who not in present:
+                    warn(i, f'{_where(s, i)}: {eventfile.slug("character", who)} is not on stage ({name[4:]})')
+            elif name == 'npc_fade_out':
+                who = p[0]
+                if who in present:
+                    present[who] = (present[who][0], False)
+            elif name == 'npc_fade_in':
+                who = p[0] & 255
+                if who in present:
+                    slot = present[who][0]
+                    other = user_of(slot)
+                    if other is not None and other != who:
+                        warn(i, f'{_where(s, i)}: {eventfile.slug("character", who)} is put on stage in slot {slot}, already used by {eventfile.slug("character", other)}')
+                        present.pop(other, None)
+                    present[who] = (slot, True)
+            elif name == 'set_flag':
+                flags[p[0]] = True
+            elif name == 'clear_flag':
+                flags[p[0]] = False
+
+            if name in ('if_flag', 'if_not_flag') and len(p) > 1 and isinstance(p[1], eventfile.Script):
+                flag, target = p[0], p[1]
+                wanted = name == 'if_flag'
+                known = flags.get(flag)
+                if known is not False:
+                    branch_present = {} if name in NEW_SCREEN else present.copy()
+                    branch_flags = flags.copy()
+                    branch_flags[flag] = wanted
+                    enqueue(todo, target, branch_present, branch_flags)
+                if known is not True:
+                    flags[flag] = not wanted
+                    if name in NEW_SCREEN:
+                        present.clear()
+                    continue
+                break
+
             if name in NEW_SCREEN:
-                there = frozenset()
-            todo += [(q, there) for q in p if isinstance(q, eventfile.Script)]
+                present.clear()
+            branch_present = present.copy()
+            branch_flags = flags.copy()
+            for param in p:
+                if isinstance(param, eventfile.Script):
+                    enqueue(todo, param, branch_present, branch_flags)
             if eventfile._ends(name, p):
                 break
     return [m for m in out.values() if m]
-
 
 def warnings(files: list) -> list:
     by_code = code_flags()

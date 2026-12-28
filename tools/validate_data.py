@@ -8,13 +8,14 @@ generators' full logic.
 """
 
 import json
+import glob
 import os
 import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import cards, characters, duels, eventlib, events, flags, jsonc, locations, paths, shop  # noqa: E402
+from gxda import cards, characters, duels, eventids, eventlib, events, flags, jsonc, locations, paths, shop  # noqa: E402
 
 SLUG = re.compile(r'^[a-z0-9_]+$')
 
@@ -220,49 +221,87 @@ def validate() -> list:
                     err('npc_schedules.json', f'schedule {key!r} unknown room {room!r}')
 
     # event data
+    event_names = jsonc.load_jsonc(os.path.join(paths.DATA_DIR, 'event_names.jsonc'))
     seen_event_names = set()
-    for name, value in jsonc.load_jsonc(os.path.join(paths.DATA_DIR, 'event_names.jsonc')).items():
+    named_event_ids = set()
+    for name, value in event_names.items():
         if not re.fullmatch(r'\d+', name) or int(name) >= events.COUNT:
             err('event_names.jsonc', f'bad event id {name!r}')
+        else:
+            named_event_ids.add(int(name))
         if not isinstance(value, str) or not SLUG.match(value):
             err('event_names.jsonc', f'bad event name {value!r}')
         elif value in seen_event_names:
             err('event_names.jsonc', f'duplicate event name {value!r}')
         seen_event_names.add(value)
-    for name, value in jsonc.load_jsonc(os.path.join(paths.DATA_DIR, 'event_labels.jsonc')).items():
+
+    labels = jsonc.load_jsonc(os.path.join(paths.DATA_DIR, 'event_labels.jsonc'))
+    for name, value in labels.items():
         if not re.fullmatch(r'\d+', name):
             err('event_labels.jsonc', f'bad script number {name!r}')
+        elif int(name) in named_event_ids:
+            err('event_labels.jsonc', f'script number {name} is a named event')
         if not isinstance(value, str) or not SLUG.match(value):
             err('event_labels.jsonc', f'bad label name {value!r}')
 
     ids = jsonc.load_jsonc(os.path.join(paths.DATA_DIR, 'event_ids.jsonc'))
     ids_keys = {'first_text', 'shared', 'next', 'repeat', 'cut', 'unreachable', 'numbers', 'texts'}
-    if not isinstance(ids, dict) or set(ids) != ids_keys:
+    ids_ok = isinstance(ids, dict) and set(ids) == ids_keys
+    if not ids_ok:
         err('event_ids.jsonc', f'expected keys {sorted(ids_keys)}')
     else:
-        if not isinstance(ids['first_text'], int):
+        if not isinstance(ids['first_text'], int) or ids['first_text'] < 0:
             err('event_ids.jsonc', 'first_text is not an integer')
+            ids_ok = False
         for key, kind in (('shared', 'text ids'), ('next', 'text ids')):
-            if not isinstance(ids[key], list) or not all(isinstance(v, int) for v in ids[key]):
+            v = ids[key]
+            if not isinstance(v, list) or not all(isinstance(x, int) and x >= 0 for x in v):
                 err('event_ids.jsonc', f'{key} is not a list of {kind}')
+                ids_ok = False
         repeat = ids['repeat']
         if not isinstance(repeat, dict) or set(repeat) != {'script', 'scripts', 'texts', 'times'} \
                 or not all(isinstance(v, int) for v in repeat.values()):
             err('event_ids.jsonc', 'repeat needs integer script, scripts, texts and times')
-        if not isinstance(ids['cut'], dict) or not all(
-                re.fullmatch(r'\d+', k) and isinstance(v, list) and all(isinstance(x, int) for x in v)
-                for k, v in ids['cut'].items()):
+            ids_ok = False
+        elif repeat['script'] < 0 or repeat['scripts'] <= 0 or repeat['texts'] < 0 or repeat['times'] <= 0:
+            err('event_ids.jsonc', 'repeat values are out of range')
+            ids_ok = False
+        cut = ids['cut']
+        if not isinstance(cut, dict) or not all(
+                re.fullmatch(r'\d+', k) and isinstance(v, list) and all(isinstance(x, int) and x >= 0 for x in v)
+                for k, v in cut.items()):
             err('event_ids.jsonc', 'cut is not {event: [text ids]}')
-        if not isinstance(ids['unreachable'], dict) or not all(
-                (re.fullmatch(r'\d+', k) or k == 'none') and isinstance(v, list) and all(isinstance(x, int) for x in v)
-                for k, v in ids['unreachable'].items()):
+            ids_ok = False
+        else:
+            for k in cut:
+                if int(k) >= events.COUNT:
+                    err('event_ids.jsonc', f'cut event {k} is outside 0..{events.COUNT - 1}')
+                    ids_ok = False
+        unreach = ids['unreachable']
+        if not isinstance(unreach, dict) or not all(
+                (re.fullmatch(r'\d+', k) or k == 'none') and isinstance(v, list)
+                and all(isinstance(x, int) and x >= 0 for x in v)
+                for k, v in unreach.items()):
             err('event_ids.jsonc', 'unreachable is not {event or "none": [script numbers]}')
+            ids_ok = False
         for key in ('numbers', 'texts'):
-            if not isinstance(ids[key], dict) or not all(
-                    re.fullmatch(r'\d+', k) and isinstance(v, dict)
-                    and all(re.fullmatch(r'\d+', a) and isinstance(b, int) for a, b in v.items())
-                    for k, v in ids[key].items()):
+            v = ids[key]
+            if not isinstance(v, dict) or not all(
+                    re.fullmatch(r'\d+', k) and isinstance(x, dict)
+                    and all(re.fullmatch(r'\d+', a) and isinstance(b, int) for a, b in x.items())
+                    for k, x in v.items()):
                 err('event_ids.jsonc', f'{key} is not {{id: {{place: id}}}}')
+                ids_ok = False
+            elif key == 'numbers' and any(int(k) >= events.COUNT for k in v):
+                err('event_ids.jsonc', f'numbers event is outside 0..{events.COUNT - 1}')
+                ids_ok = False
+        if ids_ok:
+            numbers_given, texts_given = eventids._repeated(ids)
+            if len(set(numbers_given.values())) != len(numbers_given):
+                err('event_ids.jsonc', 'numbers assigns one script number twice')
+            for num in numbers_given.values():
+                if num in named_event_ids:
+                    err('event_ids.jsonc', f'numbers script number {num} is a named event')
 
     raw_opcodes = jsonc.load_jsonc(os.path.join(paths.DATA_DIR, 'event_opcodes.jsonc'))
     types = set(en) | {'int', 'num', 'text', 'script', 'len'}
@@ -300,6 +339,50 @@ def validate() -> list:
         eventlib.library()
     except AssertionError as exc:
         err('lib.evt', str(exc))
+
+    event_files = sorted(p for p in glob.glob(os.path.join(paths.DATA_DIR, 'events', '*.evt'))
+                         if os.path.basename(p) != 'lib.evt')
+    if event_files and ids_ok:
+        try:
+            files = eventids.read('us')
+            numbers_given, texts_given = eventids._repeated(ids)
+            numbers = eventids.number(files, numbers_given)
+            by_id = eventids.identify(numbers, texts_given, ids, set(), 'us')
+        except BaseException as exc:
+            err('events', str(exc))
+        else:
+            roots = {s.event for scripts in files for s in scripts if s.event is not None}
+            for name in labels:
+                if re.fullmatch(r'\d+', name):
+                    n = int(name)
+                    if n not in numbers:
+                        err('event_labels.jsonc', f'script {n} is not an assigned script number')
+                    elif numbers[n].event is not None:
+                        err('event_labels.jsonc', f'script {n} is a root event')
+            for (ev, place), num in numbers_given.items():
+                if num not in numbers:
+                    err('event_ids.jsonc', f'numbers script number {num} is not assigned')
+                elif numbers[num].event is not None:
+                    err('event_ids.jsonc', f'numbers script number {num} is a root event')
+            for (num, place), tid in texts_given.items():
+                if num not in numbers:
+                    err('event_ids.jsonc', f'texts script number {num} is not assigned')
+                if tid not in by_id:
+                    err('event_ids.jsonc', f'texts id {tid} is not assigned')
+            for k in cut:
+                if int(k) not in roots:
+                    err('event_ids.jsonc', f'cut event {k} is not an event script')
+            for k, row in unreach.items():
+                if k != 'none' and int(k) not in numbers:
+                    err('event_ids.jsonc', f'unreachable target {k} is not an assigned script number')
+                for n in row:
+                    if n not in numbers:
+                        err('event_ids.jsonc', f'unreachable script {n} is not assigned')
+            for scripts in files:
+                for s in scripts:
+                    for name, params in s.commands:
+                        if name == 'appointment' and params[0] not in roots:
+                            err('events', f'{s.path}: schedule target event {params[0]} is not an event script')
 
     # cards.json sanity
     try:
