@@ -2955,7 +2955,7 @@ ChooseDuelSettings:
     .ltorg
 .L_skip_168:
     ldr	r0, =DuelEngine
-    ldr	r1, =DuelEngine_unk_34D_0
+    ldr	r1, =DuelEngine_unused_34D_0
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27

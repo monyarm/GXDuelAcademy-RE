@@ -11,9 +11,9 @@ void FlushTargetSelectRequest(void) {
 
     DUEL_FIELD->select.asking = 1;
     DUEL_FIELD->select.action_step = 0;
-    DUEL_FIELD->select.unk_45 = 0;
+    DUEL_FIELD->select.unused_45 = 0;
     DUEL_FIELD->select.linked = 0;
-    DUEL_FIELD->select.unk_30_11 = 0;
+    DUEL_FIELD->select.unused_30_11 = 0;
     if (DUEL_FIELD->select.request_player && SysState.duel_linked) {
         u32 request = DUEL_FIELD->select.request;
 

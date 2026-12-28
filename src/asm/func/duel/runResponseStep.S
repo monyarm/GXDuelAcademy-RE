@@ -7,7 +7,7 @@ RunResponseStep:
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     ldr	r1, =EffectContext
-    ldr	r0, =EffectContext_unk_7BC_0
+    ldr	r0, =EffectContext_unused_7BC_0
     add	r3, r1, r0
     ldr	r2, [r3, #0]
     lsl	r0, r2, #14
@@ -343,7 +343,7 @@ RunResponseStep:
     mov	r0, sp
     bl	AskYesOrNoQuestion
     ldr	r2, =EffectContext
-    ldr	r3, =EffectContext_unk_7BC_0
+    ldr	r3, =EffectContext_unused_7BC_0
     add	r2, r2, r3
     b	.L_skip_50
     .ltorg
@@ -404,7 +404,7 @@ RunResponseStep:
     ldr	r0, =str_select_spell_trap_card_to_activate
     bl	AskQuestion
     ldr	r2, =EffectContext
-    ldr	r3, =EffectContext_unk_7BC_0
+    ldr	r3, =EffectContext_unused_7BC_0
     add	r2, r2, r3
     b	.L_skip_50
 .ifndef REGION_JP
@@ -456,7 +456,7 @@ RunResponseStep:
     and	r0, r1
     strh	r0, [r2, #0]
     ldr	r2, =EffectContext
-    ldr	r3, =EffectContext_unk_7BC_0
+    ldr	r3, =EffectContext_unused_7BC_0
     add	r2, r2, r3
     ldr	r3, [r2, #0]
     lsl	r1, r3, #14
@@ -487,7 +487,7 @@ RunResponseStep:
     .ltorg
 .L_skip_57:
     ldr	r2, =EffectContext
-    ldr	r0, =EffectContext_unk_7BC_0
+    ldr	r0, =EffectContext_unused_7BC_0
     add	r2, r2, r0
     ldr	r3, [r2, #0]
     lsr	r0, r3, #10
@@ -571,7 +571,7 @@ RunResponseStep:
     and	r0, r3
     strb	r0, [r1, #0]
     ldr	r2, =EffectContext
-    ldr	r0, =EffectContext_unk_7BC_0
+    ldr	r0, =EffectContext_unused_7BC_0
     add	r2, r2, r0
 .L_skip_50:
     ldr	r3, [r2, #0]
@@ -653,7 +653,7 @@ RunResponseStep:
     .ltorg
 .L_skip_67:
     ldr	r3, =EffectContext
-    ldr	r2, =EffectContext_unk_7BC_0
+    ldr	r2, =EffectContext_unused_7BC_0
     add	r4, r3, r2
     ldr	r2, [r4, #0]
     movs	r0, #255

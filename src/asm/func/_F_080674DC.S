@@ -1032,7 +1032,7 @@ F_080674DC:
     ldrb	r4, [r0, #0]
     and	r1, r4
     strb	r1, [r0, #0]
-    ldr	r0, =EffectContext_unk_7BC_0
+    ldr	r0, =EffectContext_unused_7BC_0
     add	r2, r2, r0
     ldr	r0, [r2, #0]
     ldr	r1, =~EffectContext_respond_step_MASK

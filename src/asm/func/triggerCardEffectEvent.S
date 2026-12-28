@@ -24,7 +24,7 @@ TriggerCardEffectEvent:
     beq	.L_skip
     b	.L_skip_2
 .L_skip:
-    ldr	r1, =EffectContext_unk_7BC_0
+    ldr	r1, =EffectContext_unused_7BC_0
     add	r0, r3, r1
     ldr	r1, [r0, #0]
     movs	r0, #255
@@ -130,7 +130,7 @@ TriggerCardEffectEvent:
     movs	r1, #0
     bl	SetPendingCardEffectArgs
     ldr	r2, =EffectContext
-    ldr	r0, =EffectContext_unk_7BC_0
+    ldr	r0, =EffectContext_unused_7BC_0
     add	r2, r2, r0
     ldr	r0, [r2, #0]
     ldr	r1, =~EffectContext_respond_step_MASK

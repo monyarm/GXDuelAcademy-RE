@@ -927,7 +927,7 @@ DispatchDuelCommands:
     .ltorg
 .L_skip_116:
     ldr	r1, =DuelEngine
-    ldr	r0, =DuelEngine_unk_34D_0
+    ldr	r0, =DuelEngine_unused_34D_0
     add	r2, r1, r0
     movs	r0, #16
     ldrb	r3, [r2, #0]
@@ -960,7 +960,7 @@ DispatchDuelCommands:
     .ltorg
 .L_skip_118:
     ldr	r1, =DuelEngine
-    ldr	r6, =DuelEngine_unk_34D_0
+    ldr	r6, =DuelEngine_unused_34D_0
     add	r2, r1, r6
     movs	r0, #64
     ldrb	r3, [r2, #0]

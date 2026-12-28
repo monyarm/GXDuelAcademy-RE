@@ -27,7 +27,7 @@ s32 RunChainBuilding(void) {
             }
             EffectContext.chain.initial_length = EffectContext.chain.length;
             EffectContext.chain.last_link_player = EffectContext.chain.links[EffectContext.chain.length - 1].player;
-            EffectContext.unk_7CB = 0;
+            EffectContext.unused_7CB = 0;
             EffectContext.chain_step++;
         case 2:
             if (EffectContext.chain.length <= 1u) {
@@ -77,7 +77,7 @@ s32 RunChainBuilding(void) {
             EffectContext.chain_step = 0;
             F_0802F9C4();
             EffectContext.resolve_step = 1;
-            EffectContext.unk_7CD = 0;
+            EffectContext.unused_7CD = 0;
             return 1;
         default:
             if (EffectContext.chain.length && !EffectContext.resolve_step) {

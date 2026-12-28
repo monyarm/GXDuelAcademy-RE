@@ -34,13 +34,13 @@ struct EffectContext
     struct CardEffectArgs unk_2D4[2];
     struct CardChain chain;
     struct CardEffectArgs pending[24]; /* the effects waiting for their turn */
-    u8 unk_788_0:1;
+    u8 unused_788_0:1;
     u8 pending_count:7;
     u8 unused_789[3];
     struct CardEffectArgs respond_to[2];
-    u32 unk_7BC_0:1;
+    u32 unused_7BC_0:1;
     u16 pending_step:8; /* RunPendingEffects */
-    u32 unk_7BC_9:1;
+    u32 unused_7BC_9:1;
     u16 respond_step:8 __attribute__((packed));
     u32 prompt_step:7;    /* PromptChainResponse */
     u8 prompt_in_chain:1; /* about respond_to[1], the last effect of the chain, not the event respond_to[0] */
@@ -50,17 +50,17 @@ struct EffectContext
     u32 cost_step:8;
     u16 select_target_step:8 __attribute__((packed));
     u16 select_target_value:8 __attribute__((packed));
-    u32 unk_7C0_26:6;
+    u32 unused_7C0_26:6;
     u8 unused_7C4[2];
     EffectHandlerStep16 handler_step:8;
     u8 handler_counter;     /* what is left to do, or done, over the handler's steps */
     u16 handler_location:8; /* the card the handler asked about */
     u16 handler_index:8;
     u8 chain_step; /* RunChainBuilding */
-    u8 unk_7CB;
+    u8 unused_7CB;
     u8 unk_7CC_0:1;
     u8 resolve_step:7;
-    u8 unk_7CD;
+    u8 unused_7CD;
     u8 players_who_drew; /* a bit per player: during the resolving effect, for Solemn Wishes */
     u8 unused_7CF;
     s16 effect_index;
@@ -86,7 +86,7 @@ struct EffectContext
        order */
     u8 order_locations[128];
     u8 order_count;
-    u8 unk_915;
+    u8 unused_915;
     u16 order_counts[2]; /* by player */
     u8 unused_91A[6];
     u16 handler_value;   /* kept by a handler between its steps: the Fusion Monster De-Fusion sent back, the

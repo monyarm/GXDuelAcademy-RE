@@ -40,7 +40,7 @@ RunStandbyPhase:
     ldrb	r5, [r0, #0]
     and	r1, r5
     strb	r1, [r0, #0]
-    ldr	r0, =EffectContext_unk_7BC_0
+    ldr	r0, =EffectContext_unused_7BC_0
     add	r2, r2, r0
     ldr	r0, [r2, #0]
     ldr	r1, =~EffectContext_respond_step_MASK
@@ -310,7 +310,7 @@ RunStandbyPhase:
     ldr	r2, =EffectContext_order_count
     add	r3, r1, r2
     ldrb	r2, [r3, #0]
-    ldr	r5, =EffectContext_unk_915
+    ldr	r5, =EffectContext_unused_915
     add	r0, r1, r5
     strb	r2, [r0, #0]
     movs	r5, #0

@@ -31,10 +31,10 @@ struct DuelEngine
     u32 unused_344_20:12;
     u32 options_set; /* a bit per option_results entry */
     u32 unk_34C_0:2;
-    u32 unk_34C_2:1;
+    u32 command_in_progress:1; /* a command is being dispatched */
     u32 unk_34C_3:5;
     /* the piles still to send, cleared by SendPlayerDeck, .. */
-    u32 unk_34D_0:4;
+    u32 unused_34D_0:4;
     u32 send_monsters:1;
     u32 send_hand:1;
     u32 send_deck:1;

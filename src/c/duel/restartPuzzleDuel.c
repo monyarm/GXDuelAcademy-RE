@@ -18,10 +18,10 @@ void RestartPuzzleDuel(void) {
     SysState.duel_substep = 1;
     DUEL_FIELD->select.phase_state = 0;
     DUEL_FIELD->select.phase_frames = 0;
-    DUEL_FIELD->select.unk_24_31 = 0;
-    DUEL_FIELD->select.unk_28_7 = 0;
-    DUEL_FIELD->select.unk_28_15 = 0;
-    DUEL_FIELD->select.unk_28_23 = 0;
+    DUEL_FIELD->select.upkeep_step = 0;
+    DUEL_FIELD->select.unused_28_7 = 0;
+    DUEL_FIELD->select.unused_28_15 = 0;
+    DUEL_FIELD->select.unused_28_23 = 0;
     ClearDuel();
     DUEL_FIELD->select.duel_music_enabled = 1;
     SetUpTimedDuel(SysState.duel);

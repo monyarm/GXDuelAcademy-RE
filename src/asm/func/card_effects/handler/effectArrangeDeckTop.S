@@ -201,7 +201,7 @@ EffectArrangeDeckTop:
     .ltorg
 .L_skip_10:
     ldr	r0, =DuelEngine
-    ldr	r4, =DuelEngine_unk_34D_0
+    ldr	r4, =DuelEngine_unused_34D_0
     add	r0, r0, r4
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #25

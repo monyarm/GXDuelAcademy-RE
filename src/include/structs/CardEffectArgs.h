@@ -59,20 +59,20 @@ struct CardEffectArgs
     u8 negated:1; /* queued action 80 (NegateChainLink) sets it on the chain link that EffectNegateActivation
                      negates; its handler then does nothing */
     u8 goes_to_graveyard:1; /* negated link still goes to the graveyard after the chain */
-    u8 unk_2_5:3;
-    u8 unk_3;
+    u8 unused_2_5:3;
+    u8 unused_3;
     u16 event_value; /* event-dependent payload: location for DestroySummoned, LP amount for GainLpOnBattleDamage,
                   packed [player, slot] for Cut4657, or the first operand for the event's trigger */
     u16 event_value_2; /* second event-dependent payload: location for SasukeSamurai4 and MechaDogMarron */
     u8 target_count:4;
-    u8 unk_8_4:4;
+    u8 unused_8_4:4;
     u8 targets[8]; /* their locations */
-    u8 unk_11_0:5;
-    u8 unk_11_5:1;
-    u8 unk_11_6:2;
-    u8 unk_12[2];
+    u8 unused_11_0:5;
+    u8 unused_11_5:1;
+    u8 unused_11_6:2;
+    u8 unused_12[2];
     u16 unk_14;
-    u8 unk_16[2];
+    u8 unused_16[2];
 };
 
 /* the effects waiting to resolve, the last one first */

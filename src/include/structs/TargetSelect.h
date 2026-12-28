@@ -43,50 +43,50 @@ enum TargetRequest
 struct TargetSelect
 {
     u8 field[2][11]; /* per player: 5 monster, 5 spell/trap, 1 field zone; card-location bytes */
-    u8 unk_16[2];
+    u8 unused_16[2];
     u8 stats_refresh_pending:1;
     u8 unk_18_1:1;
-    u8 unk_18_2:4;
+    u8 unused_18_2:4;
     u8 duel_over:1;
-    u8 unk_18_7:1;
-    u8 unk_19[3];
+    u8 unused_18_7:1;
+    u8 unused_19[3];
     u16 turn; /* the screen shows one more */
     u8 duel_music_enabled:1; /* whether a duel plays its music */
     u8 turn_player:1;
     enum Phase phase:3;
     u8 unk_1E_5:1;
-    u8 unk_1E_6:2;
-    u8 unk_1F_0:5;
+    u8 unused_1E_6:2;
+    u8 unused_1F_0:5;
     enum DuelResult duel_result:3;
     u8 link_lost:1;
     u8 setup_done:1;
-    u8 unk_20_2:1;
-    u32 unk_20_3:8;
+    u8 unused_20_2:1;
+    u32 unused_20_3:8;
     u32 puzzle_retries:4; /* left, 9 at first */
     u16 phase_step:8 __attribute__((packed));
     u16 phase_substep:8 __attribute__((packed));
-    u16 unk_20_31:1;
-    u32 unk_24_0:15;
+    u16 unused_20_31:1;
+    u32 unused_24_0:15;
     u16 phase_state:8 __attribute__((packed)); /* where the running duel_phase_steps entry is */
     u16 phase_frames:8 __attribute__((packed));
-    u16 unk_24_31:8 __attribute__((packed));
-    u16 unk_28_7:8;
-    u32 unk_28_15:8;
-    u16 unk_28_23:8 __attribute__((packed));
+    u16 upkeep_step:8 __attribute__((packed)); /* state of the card upkeep cost, RunUpkeepCost */
+    u16 unused_28_7:8;
+    u32 unused_28_15:8;
+    u16 unused_28_23:8 __attribute__((packed));
     u8 unk_28_31:1;
-    u8 unk_2C;
-    u8 unk_2D[3];
-    u32 unk_30_0:8;
+    u8 action_queue_step; /* state of the queued actions: 0 takes the next, 1 runs it, 2 finishes it */
+    u8 unused_2D[3];
+    u32 unused_30_0:8;
     u8 linked:1; /* the player with the other GBA is asked: answer comes over the link */
     u8 asking:1; /* until the answer has come */
     /* asked of the player (SetTargetSelectRequest, FlushTargetSelectRequest) */
     u8 request_player:1;
-    u8 unk_30_11:1;
+    u8 unused_30_11:1;
     u16 request:6 __attribute__((packed));
-    u32 unk_30_18:14;
+    u32 unused_30_18:14;
     u16 request_args[8]; /* or a list behind its length (RequestTargetSelectList) */
     u8 action_step;      /* where the action being carried out is */
-    u8 unk_45;
+    u8 unused_45;
     u16 answers[8];     /* a location, yes or no, ... by request */
     u16 picked_place;   /* where the cursor was; PickFieldLocation only sets it where it found no card */
     u8 picked_location; /* card-location byte PickFieldLocation put here, LOCATION_NONE for none */
@@ -95,9 +95,9 @@ struct TargetSelect
     /* what the player gives for a Special Summon from the hand */
     u8 summon_cost_step:4;
     u16 summon_cost_paid:4 __attribute__((packed)); /* how many cards so far */
-    u8 unk_5B_1:7;
+    u8 unused_5B_1:7;
     u16 summon_cost_cards; /* the first two locations */
-    u8 unk_5E[6];
+    u8 unused_5E[6];
 };
 ASSERT_SIZE(TargetSelect, 0x64);
 

@@ -36,7 +36,7 @@ s32 FinishDuel(void) {
             DUEL_FIELD->select.phase_state++;
             return 0;
         case 1:
-            DUEL_FIELD->select.unk_20_2 = 0;
+            DUEL_FIELD->select.unused_20_2 = 0;
             switch (SysState.win_reason) {
                 case WIN_REASON_EXODIA:
                     QueueAction(ACTION_SHOW_EXODIA);

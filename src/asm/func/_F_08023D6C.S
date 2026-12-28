@@ -1043,7 +1043,7 @@ F_08023D6C:
     ldrb	r0, [r4, #0]
     and	r1, r0
     strb	r1, [r4, #0]
-    ldr	r1, =EffectContext_unk_7BC_0
+    ldr	r1, =EffectContext_unused_7BC_0
     add	r2, r6, r1
     ldr	r0, [r2, #0]
     ldr	r1, =~EffectContext_respond_step_MASK
@@ -1141,7 +1141,7 @@ F_08023D6C:
     ldrb	r5, [r4, #0]
     and	r1, r5
     strb	r1, [r4, #0]
-    ldr	r0, =EffectContext_unk_7BC_0
+    ldr	r0, =EffectContext_unused_7BC_0
     add	r2, r6, r0
     ldr	r0, [r2, #0]
     ldr	r1, =~EffectContext_respond_step_MASK
