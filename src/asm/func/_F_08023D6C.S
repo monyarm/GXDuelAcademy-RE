@@ -932,7 +932,7 @@ F_08023D6C:
     movs	r2, #52
     bl	QueueDuelCommand
     ldr	r1, =DuelEngine
-    ldr	r2, =DuelEngine_unk_351_0
+    ldr	r2, =DuelEngine_target_request_answered
     add	r1, r1, r2
     movs	r0, #65
     neg	r0, r0
@@ -1001,7 +1001,7 @@ F_08023D6C:
     b	.L_F_08023F06
 .L_skip_44:
     ldr	r1, =DuelEngine
-    ldr	r4, =DuelEngine_unk_351_0
+    ldr	r4, =DuelEngine_target_request_answered
     add	r1, r1, r4
     movs	r0, #64
     ldrb	r5, [r1, #0]
@@ -1057,7 +1057,7 @@ F_08023D6C:
     .ltorg
 .L_skip_46:
     ldr	r0, =DuelEngine
-    ldr	r2, =DuelEngine_unk_351_0
+    ldr	r2, =DuelEngine_target_request_answered
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #25

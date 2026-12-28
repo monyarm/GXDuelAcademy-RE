@@ -24,18 +24,18 @@ struct MonsterRecord
     u32 face_up:1;
     u32 defense_position:1;
     u32 tributes:25 __attribute__((packed)); /* up to three locations, LOCATION_NONE where there is none */
-    u8 unk_8_4:4;
-    u8 unk_9[0x53];
+    u8 unused_8_4:4;
+    u8 unused_9[0x53];
     u16 flags;
     u8 active:1;
     u8 from_link:1; /* the other GBA carries it out */
     enum MonsterRecordKind kind:4;
     u16 step:7;
     u16 finish_step:7 __attribute__((packed)); /* of FinishSummon */
-    u16 unk_60_4:8;
-    u32 unk_60_12:8;
-    u32 unk_60_20:12;
-    u8 unk_64[4];
+    u16 unused_60_4:8;
+    u32 unused_60_12:8;
+    u32 unused_60_20:12;
+    u8 unused_64[4];
 };
 ASSERT_SIZE(MonsterRecord, 0x68);
 

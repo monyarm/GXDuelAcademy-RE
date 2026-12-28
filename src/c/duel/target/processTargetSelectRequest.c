@@ -32,7 +32,7 @@ s32 ProcessTargetSelectRequest(void) {
 
     if (!DUEL_FIELD->select.asking) return 0;
     if (DUEL_FIELD->select.linked && DUEL_FIELD->select.request_player) {
-        done = DuelEngine.unk_351_0;
+        done = DuelEngine.target_request_answered;
     } else {
         switch (DUEL_FIELD->select.request) {
             case REQUEST_DISCARD:

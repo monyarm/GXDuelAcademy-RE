@@ -218,7 +218,7 @@ F_080595CC:
     movs	r2, #52
     bl	QueueDuelCommand
     ldr	r1, =DuelEngine
-    ldr	r2, =DuelEngine_unk_351_0
+    ldr	r2, =DuelEngine_target_request_answered
     add	r1, r1, r2
     movs	r0, #17
     neg	r0, r0
@@ -262,7 +262,7 @@ F_080595CC:
     cmp	r0, #0
     beq	.L_loop
     ldr	r1, =DuelEngine
-    ldr	r3, =DuelEngine_unk_351_0
+    ldr	r3, =DuelEngine_target_request_answered
     add	r1, r1, r3
     movs	r0, #16
     ldrb	r7, [r1, #0]
@@ -315,7 +315,7 @@ F_080595CC:
     .ltorg
 .L_skip_2:
     ldr	r0, =DuelEngine
-    ldr	r3, =DuelEngine_unk_351_0
+    ldr	r3, =DuelEngine_target_request_answered
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -391,7 +391,7 @@ F_080595CC:
     movs	r2, #52
     bl	QueueDuelCommand
     ldr	r1, =DuelEngine
-    ldr	r2, =DuelEngine_unk_351_0
+    ldr	r2, =DuelEngine_target_request_answered
     add	r1, r1, r2
     movs	r0, #5
     neg	r0, r0
@@ -438,7 +438,7 @@ F_080595CC:
     b	.L_loop
 .L_skip_29:
     ldr	r1, =DuelEngine
-    ldr	r3, =DuelEngine_unk_351_0
+    ldr	r3, =DuelEngine_target_request_answered
     add	r1, r1, r3
     movs	r0, #4
     ldrb	r7, [r1, #0]
@@ -466,7 +466,7 @@ F_080595CC:
     .ltorg
 .L_skip_9:
     ldr	r0, =DuelEngine
-    ldr	r1, =DuelEngine_unk_351_0
+    ldr	r1, =DuelEngine_target_request_answered
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #29

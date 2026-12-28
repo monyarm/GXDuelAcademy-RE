@@ -20,15 +20,15 @@ struct DuelPacket
 struct DuelEngine
 {
     u16 received[256]; /* the packet the other side sent last: command and arguments */
-    u16 unk_200;
+    u16 unused_200;
     u16 wait_frames; /* spent waiting for the other side, which is given up after 959 */
     struct DuelPacket packet;
     u16 option_results[DUEL_OPTION_COUNT];
-    u8 unk_32C[0x18];
+    u8 unused_32C[0x18];
     u16 action_frames:8; /* waited for the other side's action to end */
     u32 idle_frames
         :12; /* without a command: a sign of life goes out every 5, the link is given up after 900 */
-    u32 unk_344_20:12;
+    u32 unused_344_20:12;
     u32 options_set; /* a bit per option_results entry */
     u32 unk_34C_0:2;
     u32 unk_34C_2:1;
@@ -43,31 +43,34 @@ struct DuelEngine
     u32 send_removed:1;
     u32 unk_34E_2:6;
     u32 unk_34F_0:1;
-    u32 unk_34F_1:1;
-    u32 unk_34F_2:1;
-    u32 unk_34F_3:1;
-    u32 unk_34F_4:1;
+    u32 opponent_turn_finished:1;
+    u32 duel_result_received:1;
+    u32 unused_34F_3:1;
+    u32 end_duel_received:1;
     u32 stats_refresh_requested:1;
     u32 stats_refresh_acknowledged:1;
     u32 unk_34F_7:1;
     u32 monster_record_pending:1;
     u32 received_action_pending:1;
-    u32 unk_350_2:1;
+    u32 action_done:1; /* the other GBA finished the action sent to it (0xF043) */
     u32 chain_response_asked:1; /* by the other GBA, as are the next ones */
-    u32 unk_350_4:4;
-    u32 unk_351_0:1;
+    u32 response_done:1; /* the other GBA answered the response (0xF053/0xF055/0xF056) */
+    u32 unused_350_5:3;
+    u32 target_request_answered:1; /* the other GBA answered the target select request (0xF0A2) */
     u32 select_target_asked:1;
-    u32 unk_351_2:1;
+    u32 select_target_done:1; /* the effect target selection is ready */
     u32 cost_asked:1;
-    u32 unk_351_4:1;
+    u32 cost_done:1; /* the cost result came back (0xF092) */
     u32 handler_asked:1;
     u32 handler_done:1; /* the effect handler of the resolving link, on either GBA */
     u32 chain_hide_pending:1; /* the chain has hidden and 0xF065 must be sent */
     u32 chain_shown:1; /* by the other GBA */
-    u32 unk_352_1:7;
-    u8 unk_353[0x245];
+    u32 unused_352_1:7;
+    u8 unused_353;
+    struct CardChain chain; /* the chain the other GBA built */
     u32 question_asked:1;
-    u32 unk_598_1:15;
+    u32 question_answered:1; /* the other GBA answered the question (0xF058) */
+    u32 unused_598_2:14;
     u16 question_step; /* PromptEffectQuestion */
     u16 question_card;
     u16 unk_59E;
@@ -82,7 +85,7 @@ struct DuelEngine
     u8 handler_step;
     u8 has_effect_target:1;
     u8 unk_5E0_1:7;
-    u8 unk_5E1[3];
+    u8 unused_5E1[3];
 };
 ASSERT_SIZE(DuelEngine, 0x5E4);
 

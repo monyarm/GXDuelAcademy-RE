@@ -34,8 +34,8 @@ void ProcessMonsterRecord(void) {
     }
     MonsterRecord.step = 0;
     MonsterRecord.finish_step = 0;
-    MonsterRecord.unk_60_4 = 0;
-    MonsterRecord.unk_60_12 = 0;
+    MonsterRecord.unused_60_4 = 0;
+    MonsterRecord.unused_60_12 = 0;
     MonsterRecord.active = 1;
     MonsterRecord.from_link = 0;
     if (LOCATION_SLOT(LOCATION_CARD(MonsterRecord.location).zone) == ZONE_GRAVEYARD)

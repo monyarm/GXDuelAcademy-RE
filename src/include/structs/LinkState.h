@@ -40,10 +40,10 @@ struct LinkState
     u16 outgoing_header;
     u16 outgoing[81];
     u16 incoming[2][2][81]; /* two buffers that take turns, for each player */
-    u8 unk_334[4];
+    u8 unused_334[4];
     u8 incoming_read[2]; /* which of the two */
     u8 incoming_filled[2];
-    u8 unk_33C[2];
+    u8 unused_33C[2];
     u8 leader;       /* 8 for the player whose GBA times the transfers, else 0 */
     u8 step;         /* 0 connecting, 1 connected */
     u8 packets_seen; /* packets_checked of every frame so far */
@@ -51,9 +51,9 @@ struct LinkState
     u16 packets_checked; /* bits 0 and 1: the player's packet is whole; 4 and 5: it is not */
     u8 sync_enabled; /* the leader sends the sync marker */
     u8 unused_345;
-    u16 unk_346;
-    u8 unk_348[2];
-    u8 unk_34A[2];
+    u16 unused_346;
+    u8 unused_348[2];
+    u8 unused_34A[2];
     s32 position; /* halfwords of the packet received, 10 in all */
     /* the packets of both players, in three buffers that take turns: the one being received, the last one received and
        the one ReceiveLinkPackets reads */
@@ -68,7 +68,7 @@ struct LinkState
     } packet;
     u16 buffers[3][2][12]; /* what the three point at */
     u32 serial_data;       /* REG_SIODATA32 and the next register, as the interrupt read them */
-    u32 unk_408;
+    u32 unused_408;
     u16 (*swapped)[12];
     u16 packet_count[2];  /* that the record being sent takes */
     u16 packet_index[2];  /* of them */
@@ -76,7 +76,7 @@ struct LinkState
     /* the counters and pointers of the loops over the packets */
     s32 player;
     u32 halfword;
-    u8 unk_424[4];
+    u8 unused_424[4];
     u16 *packet_read;
     union
     {
@@ -88,7 +88,7 @@ struct LinkState
     u16 sum;
     u16 status;        /* packets_checked, bit 7 for the leader */
     u16 packets[2][8]; /* the last ones that came, of each player */
-    u8 unk_456[2];
+    u8 unused_456[2];
 };
 ASSERT_SIZE(LinkState, 0x458);
 

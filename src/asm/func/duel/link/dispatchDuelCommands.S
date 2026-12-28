@@ -1538,7 +1538,7 @@ DispatchDuelCommands:
     .ltorg
 .L_F_08028A6C:
     ldr	r4, =DuelEngine
-    ldr	r0, =DuelEngine_unk_351_0
+    ldr	r0, =DuelEngine_target_request_answered
     add	r1, r4, r0
     movs	r0, #16
     ldrb	r2, [r1, #0]

@@ -13,7 +13,7 @@ s32 IsChainShown(void);
 
 /* runs what the other GBA asked for and answers when it is done; 0 if there is nothing to do */
 s32 AdvanceCardEffectPipeline(void) {
-    if (DuelEngine.question_asked && !DuelEngine.unk_34F_4) {
+    if (DuelEngine.question_asked && !DuelEngine.end_duel_received) {
         if (PromptEffectQuestion()) {
             DuelEngine.question_asked = 0;
             QueueDuelCommandThreeArgs(0xF058, DuelEngine.question_answer, DuelEngine.unk_59E,
@@ -36,7 +36,7 @@ s32 AdvanceCardEffectPipeline(void) {
         }
         return 1;
     }
-    if (DuelEngine.chain_response_asked && !DuelEngine.unk_34F_4) {
+    if (DuelEngine.chain_response_asked && !DuelEngine.end_duel_received) {
         if (PromptChainResponse()) DuelEngine.chain_response_asked = 0;
         return 1;
     }

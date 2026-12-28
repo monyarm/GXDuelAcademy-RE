@@ -22,7 +22,7 @@ void FlushTargetSelectRequest(void) {
             LoadDataInWordChuncks(&data[1], DUEL_FIELD->select.request_args,
                                   sizeof(DUEL_FIELD->select.request_args));
             QueueDuelCommand(0xF0A1, data, sizeof(data));
-            DuelEngine.unk_351_0 = 0;
+            DuelEngine.target_request_answered = 0;
             DUEL_FIELD->select.linked = 1;
         }
     }

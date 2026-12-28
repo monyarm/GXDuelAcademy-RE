@@ -66,7 +66,7 @@ TriggerCardEffectEvent:
     lsr	r0, r5, #16
     strh	r0, [r1, #6]
     ldr	r3, =DuelEngine
-    ldr	r2, =DuelEngine_unk_351_0
+    ldr	r2, =DuelEngine_target_request_answered
     add	r0, r3, r2
     ldrb	r2, [r0, #0]
     lsl	r0, r2, #28

@@ -11,16 +11,16 @@ s32 RunAiTurn(void);
 s32 RunOpponentTurn(void) {
     DUEL_FIELD->select.turn_player = 1;
     if (SysState.duel_linked) {
-        if (DuelEngine.unk_34F_2) {
+        if (DuelEngine.duel_result_received) {
             DUEL_FIELD->select.phase_state = 10;
             DUEL_FIELD->select.phase_frames = 0;
             DuelProgress.phase_step++;
             return 0;
         }
-        if (DuelEngine.unk_34F_4) return 0;
+        if (DuelEngine.end_duel_received) return 0;
         if (AdvanceCardEffectPipeline()) return 0;
-        if (!DuelEngine.unk_34F_1) return 0;
-        DuelEngine.unk_34F_1 = 0;
+        if (!DuelEngine.opponent_turn_finished) return 0;
+        DuelEngine.opponent_turn_finished = 0;
     } else {
         if (!RunAiTurn()) return 0;
     }

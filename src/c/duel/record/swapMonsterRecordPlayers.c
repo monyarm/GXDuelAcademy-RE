@@ -8,8 +8,8 @@ void SwapMonsterRecordPlayers(void) {
     MonsterRecord.player = 0;
     MonsterRecord.step = 0;
     MonsterRecord.finish_step = 0;
-    MonsterRecord.unk_60_4 = 0;
-    MonsterRecord.unk_60_12 = 0;
+    MonsterRecord.unused_60_4 = 0;
+    MonsterRecord.unused_60_12 = 0;
     MonsterRecord.active = 1;
     MonsterRecord.from_link = 1;
     switch ((s32)MonsterRecord.kind) {

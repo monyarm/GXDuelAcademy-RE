@@ -17,11 +17,11 @@ void StartLink(u32 *serial_handler, u32 *timer_handler) {
     LinkState.received = LinkState.buffers[1];
     LinkState.checking = LinkState.buffers[2];
     for (i = 0; i < 2; i++) {
-        LinkState.unk_348[i] |= 0xFF;
+        LinkState.unused_348[i] |= 0xFF;
         LinkState.incoming_read[i] = 0;
         LinkState.incoming_filled[i] = 0;
     }
-    LinkState.unk_346 = 0;
+    LinkState.unused_346 = 0;
     REG_RCNT = 0xC000;
     REG_SIOCNT = 0x1000;
     REG_SIOCNT = 0;
