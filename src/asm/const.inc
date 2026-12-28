@@ -71,7 +71,7 @@
 .equ DuelEngine, 0x02020630   @ the duel command queue's state and results
 .equ CommandMenu, 0x020281F8
 .equ DuelEndScreen, 0x02028210   @ steps of the end of a duel (duel_end_steps)
-.equ ChainBanner, 0x0202822C   @ the "Chain activating" / "resolving" display (F_08081E50)
+.equ ChainBanner, 0x0202822C   @ the "Chain activating" / "resolving" display (InitChainBanner)
 .equ CurrentDeckScreen, 0x0202824C   @ the deck_screen_records entry in use (DrawDebugMenuSprites)
 .equ SpecialWinScreen, 0x0202B4D0   @ Exodia, Destiny Board and Final Countdown displays; other screens have their text canvas here
 .equ PasswordTextBox, 0x0202B510   @ a TextBox

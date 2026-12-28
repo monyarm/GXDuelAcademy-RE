@@ -2,7 +2,7 @@
 #include "game/duel.h"
 #include "structs/AiWork.h"
 
-void F_08076660(void);
+void UpdateAiBestMonsters(void);
 u32 F_0807685C(u32, u32, u32 kind);
 u32 F_08076A7C(u32, u32, u32 kind);
 void JustReturnsToo(void);
@@ -11,7 +11,7 @@ void JustReturnsToo(void);
 u32 FindAiTargetOfThreeKinds(void) {
     s32 i = 0;
 
-    F_08076660();
+    UpdateAiBestMonsters();
     for (;; i++) {
         u32 found, kind;
         s32 ok = 1;

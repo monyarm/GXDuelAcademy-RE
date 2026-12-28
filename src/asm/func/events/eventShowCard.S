@@ -89,7 +89,7 @@ EventShowCard:
     add	r0, r4, #0
     movs	r1, #0
     movs	r2, #0
-    bl	F_0809CE64
+    bl	LoadCardInfoGraphics
     b	.L_skip_5
 .L_case_4:
     movs	r1, #144

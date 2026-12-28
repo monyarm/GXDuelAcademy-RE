@@ -6,7 +6,7 @@ extern struct SpriteList PasswordSprites;
 u16 FadeOutPasswordScreen(void);
 void OpenCardDetailScreen(u16 card, u16 frames_left, struct SpriteList *sprites, void *text_canvas);
 u16 RunCardDetailScreen(void);
-void F_080D6EDC(void);
+void LoadPasswordScreenGraphics(void);
 void DrawPasswordCardDetails(u16 card);
 u16 FadeInPasswordScreen(void);
 void AskToBuyPasswordCard(void);
@@ -22,7 +22,7 @@ void ShowPasswordCard(void) {
             break;
         case 1:
             if (RunCardDetailScreen()) {
-                F_080D6EDC();
+                LoadPasswordScreenGraphics();
                 DrawPasswordCardDetails(PASSWORD_SCREEN->card);
                 REG_DISPCNT |= DISPCNT_BG2;
                 PASSWORD_SCREEN->card_step++;

@@ -3,12 +3,12 @@
 #include "structs/PackOpening.h"
 #include "structs/SysState.h"
 
-u16 F_080D2E50(void);
+u16 SwitchOpenedPack(void);
 void StartChoosingGroup(void);
 void PlaySfx(u32);
 
 void RunOpenedCardListInput(void) {
-    if (PackOpening.animation_state == 0 && !F_080D2E50()) {
+    if (PackOpening.animation_state == 0 && !SwitchOpenedPack()) {
         if (SysState.keys_pressed & (KEY_B | KEY_UP)) {
             StartChoosingGroup();
             PackOpening.list_step = 1;

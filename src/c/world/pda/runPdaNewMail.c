@@ -2,7 +2,7 @@
 #include "game/pda.h"
 #include "structs/SysState.h"
 
-s32 F_080C23E4(u32 mail, u32 character, u32 kind, u32 value);
+s32 OpenNewMail(u32 mail, u32 character, u32 kind, u32 value);
 s32 RunMailProgressBar(void);
 s32 ScrollDuelistBio(void);
 s32 ReadNewMail(void);
@@ -15,8 +15,8 @@ void RunPdaNewMail(void) {
             if (DrawPdaMenu()) PdaScreen.page_step = 1;
             break;
         case 1:
-            if (F_080C23E4(SysState.mail, SysState.mail_character, SysState.mail_expression,
-                           SysState.mail_room)) {
+            if (OpenNewMail(SysState.mail, SysState.mail_character, SysState.mail_expression,
+                            SysState.mail_room)) {
                 PdaScreen.substep = 0;
                 PdaScreen.page_step = 2;
             }

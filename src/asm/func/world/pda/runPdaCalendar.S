@@ -460,7 +460,7 @@ RunPdaCalendar:
     cmp	r0, #4
     bhi	.L_skip_24
     ldr	r0, [r1, #24]
-    bl	F_080BEC70
+    bl	DrawPdaCalendarDayRecord
 .L_skip_24:
     bl	DrawPdaCalendar
     ldr	r0, =SysState

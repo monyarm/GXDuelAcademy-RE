@@ -2,7 +2,7 @@
 #include "structs/DuelState.h"
 
 void ResetDuelTextBox(void);
-s32 F_08098FA4(u32 text, u16 character, u16 picture);
+s32 RunDuelistSpeech(u32 text, u16 character, u16 picture);
 
 void RunDuelistSpeakingScreen(void) {
     u8 character = LOW_BYTE(DuelState.screen_duelist);
@@ -16,7 +16,7 @@ void RunDuelistSpeakingScreen(void) {
                 DuelState.screen_step++;
                 return;
             case 1:
-                if (F_08098FA4(text, character, picture)) DuelState.screen_step++;
+                if (RunDuelistSpeech(text, character, picture)) DuelState.screen_step++;
                 return;
         }
     }

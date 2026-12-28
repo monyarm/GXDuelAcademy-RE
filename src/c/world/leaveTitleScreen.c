@@ -3,14 +3,14 @@
 #include "structs/ScreenWork.h"
 #include "structs/SysState.h"
 u16 FadeOut(u32 speed);
-void F_080E84C0(void);
+void UpdateTitleScreen(void);
 void FadeOutMusic(void);
 
 /* fades out and picks the next step by what was chosen */
 u32 LeaveTitleScreen(void) {
     u16 done = FadeOut(SAVE_ANIMATION_SPEED + 1);
 
-    F_080E84C0();
+    UpdateTitleScreen();
     FadeOutMusic();
     if (done == 1) {
         REG_DISPCNT &= (u16) ~(DISPCNT_BG0 | DISPCNT_BG1 | DISPCNT_BG2 | DISPCNT_BG3);

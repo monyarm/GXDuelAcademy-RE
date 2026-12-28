@@ -5,7 +5,7 @@
 
 extern const s32 font_desc_height[2][2];
 extern const s32 font_desc_width[2][2];
-void F_080DEA2C(u32 *tiles, s32 x, s32 shift, const u16 *glyph, u32 color);
+void DrawGlyphRowOnTiles(u32 *tiles, s32 x, s32 shift, const u16 *glyph, u32 color);
 
 /* where a character goes, in pixels from the first tile */
 #define GLYPH_POSITION(x, y) ((u8)(x) | (u8)(y) << 8)
@@ -35,7 +35,7 @@ void DrawSjisGlyphOnMap(u16 tile, u16 position, u32 color, u32 character);
         y -= row * 8;                                                                             \
         line = top + y;                                                                           \
         for (i = 0; i < height; i++) {                                                            \
-            F_080DEA2C(line, x, shift, glyph, color);                                             \
+            DrawGlyphRowOnTiles(line, x, shift, glyph, color);                                    \
             y++;                                                                                  \
             if (y > 7) {                                                                          \
                 line = MAP_TILE(tile + column + (row + 1) * TextState.width);                     \

@@ -225,7 +225,7 @@ DrawSprites:
     orr	r0, r4
     str	r0, [sp, #0]
     add	r0, r5, #0
-    bl	F_080E4C20
+    bl	DrawAffineSprite
     b	.L_skip_18
 .L_skip_9:
     ldrh	r1, [r5, #12]

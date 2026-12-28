@@ -1,10 +1,10 @@
 {
  "domain": "pda_duelist_characters",
  "description": "Character id of each PDA duelist entry.",
- "rom_consumer": "PDA duelist screens and _F_080C29F4",
+ "rom_consumer": "PDA duelist screens and LoadPdaDuelistIcons",
  "entries": [
   {
-   "comment": "the character id of each PDA duelist entry; used by _F_080C29F4, _F_080C2D40, _F_080C2E00, _F_080C3140"
+   "comment": "the character id of each PDA duelist entry; used by LoadPdaDuelistIcons, _F_080C2D40, _F_080C2E00, _F_080C3140"
   },
   {
    "label": "pda_duelist_characters",

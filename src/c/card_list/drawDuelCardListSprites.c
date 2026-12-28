@@ -11,7 +11,7 @@ void DrawOpenSortBox(void);
 void DrawListScrollPointer(u32 entry, u32 count);
 void DrawPopupSprites(void);
 void DrawListScrollArrows(u32 top, u32 cursor, u16 count);
-void F_080861E8(u16 seconds);
+void DrawTurnTimer(u16 seconds);
 void DrawCardListBase(void);
 
 /* by what the list is doing */
@@ -49,6 +49,6 @@ void DrawDuelCardListSprites(void) {
                 break;
         }
     }
-    F_080861E8(Duelist[0].timer);
+    DrawTurnTimer(Duelist[0].timer);
     DrawCardListBase();
 }

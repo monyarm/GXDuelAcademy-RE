@@ -151,7 +151,7 @@ ShowMatchResult:
     lsl	r0, r0, #16
     asr	r0, r0, #16
     add	r1, r3, #0
-    bl	F_080903E0
+    bl	DrawMatchResultSprites
     ldrh	r0, [r4, #6]
     add	r0, #1
     strh	r0, [r4, #6]
@@ -163,7 +163,7 @@ ShowMatchResult:
 .L_case_4:
     movs	r0, #0
     add	r1, r3, #0
-    bl	F_080903E0
+    bl	DrawMatchResultSprites
     ldr	r3, =DuelFieldState
     ldrh	r0, [r3, #6]
     add	r0, #1
@@ -193,7 +193,7 @@ ShowMatchResult:
     lsl	r0, r1, #19
     asr	r0, r0, #16
     add	r1, r3, #0
-    bl	F_080903E0
+    bl	DrawMatchResultSprites
     ldrh	r0, [r4, #6]
     add	r0, #1
     strh	r0, [r4, #6]

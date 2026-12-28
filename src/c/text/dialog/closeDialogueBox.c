@@ -3,7 +3,7 @@
 #include "structs/Dialogue.h"
 
 s32 Div(s32 a, s32 b);
-void F_080BB8C0(u32 position, u32, u32);
+void DrawDialogueBoxRect(u32 position, u32, u32);
 
 /* shrinking to the middle for 10 frames where its settings say so */
 u16 CloseDialogueBox(void) {
@@ -32,10 +32,12 @@ u16 CloseDialogueBox(void) {
                 u32 right = left + width;
 
                 if (width < LOW_BYTE(text->size)) {
-                    F_080BB8C0((x | y << 8) | ((u8)(left - x) | height << 8) << 16, 0, 0);
-                    F_080BB8C0(((u8)right | y << 8) | ((u8)(x + full - right) | height << 8) << 16, 0, 0);
+                    DrawDialogueBoxRect((x | y << 8) | ((u8)(left - x) | height << 8) << 16, 0, 0);
+                    DrawDialogueBoxRect(((u8)right | y << 8) | ((u8)(x + full - right) | height << 8) << 16,
+                                        0, 0);
                 }
-                if (width != 0) F_080BB8C0(((u8)left | y << 8) | ((u8)width | height << 8) << 16, 2, 0);
+                if (width != 0)
+                    DrawDialogueBoxRect(((u8)left | y << 8) | ((u8)width | height << 8) << 16, 2, 0);
             }
         }
         if (text->countdown != 0) return 0;

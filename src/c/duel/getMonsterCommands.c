@@ -15,7 +15,7 @@ s32 CanActivateOutsideChain(u32 player, u32 location);
 s32 CanActivateOnEvent(u32 player, u32 location, u16 event);
 s32 CanActivateAsCard(struct CardEffectArgs *event, struct CardEffectArgs *link, u32 player, u32 location);
 u16 CanChangePosition(u32 location);
-u16 F_08079200(u32 player, u32 location);
+u16 CanActivateMonsterEffect(u32 player, u32 location);
 s32 CanFlipFaceDownAtLocation(s32 location);
 u16 TestCardFlagAt(u32 location, u32 flag);
 s32 CountLinkedCardsNamed(u32 location, u32 card, u32 check_negated, u32 zones);
@@ -61,7 +61,7 @@ u32 GetMonsterCommands(s32 location, u16 timing) {
                 }
             }
             if (!LOCATION_CARD(location).face_up) break;
-            if (F_08079200(0, location)) {
+            if (CanActivateMonsterEffect(0, location)) {
                 if (timing & TIMING_IN_CHAIN && CanActivateInResponse(&EffectContext.respond_to[1], location))
                     ALLOW_COMMAND(COMMAND_ACTIVATE);
                 if (timing & TIMING_AFTER_EVENT && F_0803123C(0, location, &EffectContext.respond_to[0]))

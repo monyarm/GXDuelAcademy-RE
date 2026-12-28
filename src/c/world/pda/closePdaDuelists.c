@@ -4,7 +4,7 @@
 void LoadDebugFont(void);
 void LoadPdaIcons(void);
 void ShowPdaScreen(void);
-void F_080C4BDC(void);
+void DrawPdaPageHeader(void);
 void CardPileBackgroundLoad(void *map, u32, u32, u32, u32, const void *scene);
 extern const u8 scene_pda_ui_2[];
 
@@ -26,7 +26,7 @@ s32 ClosePdaDuelists(void) {
             PdaScreen.substep++;
             break;
         case 3:
-            F_080C4BDC();
+            DrawPdaPageHeader();
             PdaScreen.substep = 0;
             return 1;
     }

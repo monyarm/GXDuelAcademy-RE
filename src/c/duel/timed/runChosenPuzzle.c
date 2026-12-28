@@ -19,7 +19,7 @@ u16 RunDeckEditStepsByIndex(void);
 void StartDuel(u32 kind, u32 duel);
 void UpdatePuzzleUnlocks(void);
 u16 CountPuzzleLevels(void);
-void F_080EB160(void);
+void LoadPuzzleScreenGraphics(void);
 void LoadChosenTitle(s32 level);
 void CountPuzzlesSolved(void);
 
@@ -46,7 +46,7 @@ void RunChosenPuzzle(void) {
                 UpdatePuzzleUnlocks();
                 TimedDuelScreen.entry_count = CountPuzzleLevels();
                 CountPuzzlesSolved();
-                F_080EB160();
+                LoadPuzzleScreenGraphics();
                 LoadChosenTitle(PUZZLE_LEVEL);
                 LoadPuzzlePlates(PUZZLE_LEVEL, TimedDuelScreen.puzzle_count);
                 REG_BG2VOFS = 0;

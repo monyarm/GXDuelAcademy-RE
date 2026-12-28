@@ -3,10 +3,10 @@
 #include "structs/PackOpening.h"
 
 u16 ChooseOpenedCardsGroup(void);
-void F_080D3130(void);
-u16 F_080D3D58(void);
-void F_080D3850(void);
-void F_080D40A8(void);
+void RunOpenedCardListNavigation(void);
+u16 RunOpenedCardMenu(void);
+void RunOpenedCardDetail(void);
+void RunOpenedCardSortBox(void);
 void RunOpenedCardText(void);
 void OpenedCardsScrollBarKeys(void);
 void RunOpenedCardListInput(void);
@@ -17,13 +17,13 @@ s32 RunOpenedCardListStep(void) {
         case 1:
             return ChooseOpenedCardsGroup();
         case 0:
-            F_080D3130();
+            RunOpenedCardListNavigation();
             break;
         case 3:
-            F_080D3850();
+            RunOpenedCardDetail();
             break;
         case 4:
-            F_080D40A8();
+            RunOpenedCardSortBox();
             break;
         case 7:
             RunOpenedCardText();
@@ -32,7 +32,7 @@ s32 RunOpenedCardListStep(void) {
             RunOpenedCardListInput();
             break;
         case 2:
-            if (!CHOSEN_CARD_MOVES) return F_080D3D58();
+            if (!CHOSEN_CARD_MOVES) return RunOpenedCardMenu();
             break;
         case 8:
             if (!CHOSEN_CARD_MOVES) OpenedCardsScrollBarKeys();

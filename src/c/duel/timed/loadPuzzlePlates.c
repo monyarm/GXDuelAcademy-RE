@@ -2,7 +2,7 @@
 #include "structs/TextState.h"
 extern const u8 *const puzzle_plate_palettes[];
 extern const u8 *const puzzle_plate_tiles[];
-void F_080EA8BC(u16 index);
+void DrawPuzzlePlateNumber(u16 index);
 void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
 void FastClearMemory(void *dst, u32 size);
 
@@ -34,5 +34,5 @@ void LoadPuzzlePlates(u16 level, u16 count) {
             dst += 0x400;
         }
     }
-    for (i = 0; i < count; i++) F_080EA8BC(i);
+    for (i = 0; i < count; i++) DrawPuzzlePlateNumber(i);
 }

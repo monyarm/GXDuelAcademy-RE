@@ -4,12 +4,12 @@
 #include "structs/ScreenWork.h"
 
 s32 FadeIn(u32 speed);
-void F_080E84C0(void);
+void UpdateTitleScreen(void);
 void PlayMusic(u32);
 
 /* then starts its music */
 s32 FadeInTitleScreen(void) {
-    F_080E84C0();
+    UpdateTitleScreen();
     if (FadeIn(SAVE_ANIMATION_SPEED + 1)) {
         if (TITLE_SCREEN->menu_shown) PlayMusic(MUSIC_TITLE);
         else PlayMusic(MUSIC_TITLE_INTRO);

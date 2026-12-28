@@ -14,7 +14,7 @@ s32 SelectTargetOverpoweringEye(struct CardEffectArgs *args) {
         case 0:
             args->target_count = 0;
             if (args->player) {
-                u32 location = F_08072AD8(args, 1, -1);
+                u32 location = FindAiEffectTarget(args, 1, -1);
                 args->target_count = 0;
                 if (location != LOCATION_NONE) SelectEffectTarget(args, location);
                 return 1;

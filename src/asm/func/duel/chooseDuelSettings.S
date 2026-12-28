@@ -373,7 +373,7 @@ ChooseDuelSettings:
     lsl	r2, r2, #13
     lsr	r1, r2, #31
     add	r2, r1, #0
-    bl	F_0808E630
+    bl	RunCoinCall
     cmp	r0, #0
     bne	.L_skip_21
     bl	.L_F_0800D766
@@ -2153,7 +2153,7 @@ ChooseDuelSettings:
     lsl	r2, r2, #13
     lsr	r1, r2, #31
     add	r2, r1, #0
-    bl	F_0808E630
+    bl	RunCoinCall
     cmp	r0, #0
     bne	.L_skip_123
     b	.L_F_0800D766
@@ -2421,7 +2421,7 @@ ChooseDuelSettings:
     lsl	r2, r2, #13
     lsr	r1, r2, #31
     add	r2, r1, #0
-    bl	F_0808E630
+    bl	RunCoinCall
     cmp	r0, #0
     bne	.L_skip_139
     b	.L_F_0800D766

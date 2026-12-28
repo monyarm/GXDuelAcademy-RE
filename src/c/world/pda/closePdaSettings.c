@@ -1,7 +1,7 @@
 #include "global.h"
 void LoadPdaIcons(void);
 void ShowPdaScreen(void);
-void F_080C4BDC(void);
+void DrawPdaPageHeader(void);
 
 /* one step per call; 1 once the PDA is back */
 s32 ClosePdaSettings(u16 *step) {
@@ -21,7 +21,7 @@ s32 ClosePdaSettings(u16 *step) {
             break;
         case 2:
             REG_DISPCNT |= DISPCNT_BG1;
-            F_080C4BDC();
+            DrawPdaPageHeader();
             *step = 0;
             return 1;
     }

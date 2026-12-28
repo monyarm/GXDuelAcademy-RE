@@ -8,7 +8,7 @@ File offsets (each list ends where the next starts):
   magnet_warriors     0x17DFF3C  Alpha/Beta/Gamma + 0 (_F_0806FA30)
   exodia_pieces       0x17E1444  the five Exodia pieces
   recycling_monsters  0x17E144E  return themselves to hand/deck (_F_0807303C)
-  spell_priority_a    0x17E1454  spells the AI tries in order (_F_0807414C,
+  spell_priority_a    0x17E1454  spells the AI tries in order (RunAiSpellActivation,
   spell_priority_b    0x17E14CA  59 / 56 entries, picked by its argument)
   flip_monsters       0x17E153A  flip-effect monsters (_F_08073C64)
   ignition_monsters   0x17E1540  monsters with activated effects (_F_08073C64)

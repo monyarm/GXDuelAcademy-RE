@@ -681,7 +681,7 @@ PrepareAiSummon:
     movs	r1, #0
     movs	r2, #1
     mov	r3, sp
-    bl	F_080731B8
+    bl	FindAiActivatableCards
     add	r5, r0, #0
     movs	r6, #0
     cmp	r6, r5

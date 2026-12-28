@@ -15,7 +15,7 @@ s32 SelectTargetFaceUpMonster(struct CardEffectArgs *args) {
         case 0:
             args->target_count = 0;
             if (args->player) {
-                s32 location = F_08072AD8(args, 1, -1);
+                s32 location = FindAiEffectTarget(args, 1, -1);
                 args->target_count = 0;
                 if (location != LOCATION_NONE) SelectEffectTarget(args, location);
                 return 1;

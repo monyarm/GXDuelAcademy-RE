@@ -18,7 +18,7 @@ F_080E8E2C:
     movs	r0, #1
     strh	r0, [r2, #22]
 .L_skip:
-    bl	F_080E84C0
+    bl	UpdateTitleScreen
     ldr	r4, =ScreenWork
     ldrh	r0, [r4, #22]
     cmp	r0, #0

@@ -2,18 +2,18 @@
 #include "structs/CardListScreen.h"
 #include "structs/TrunkScreen.h"
 
-u16 F_080BFB2C(void);
+u16 RunTrunkCardList(void);
 void ShowTrunkCardDetail(void);
 void ScrollTrunkBox(void);
-u16 F_080C10B0(void);
+u16 RunTrunkDeckMenu(void);
 void TrunkScrollBarKeys(void);
-void F_080C0D10(void);
+void RunTrunkDeckEditor(void);
 
 /* 1 when it is left */
 u32 RunTrunkStep(void) {
     switch (TrunkScreen.step) {
         case 0:
-            return F_080BFB2C();
+            return RunTrunkCardList();
         case 3:
             ShowTrunkCardDetail();
             break;
@@ -21,13 +21,13 @@ u32 RunTrunkStep(void) {
             ScrollTrunkBox();
             break;
         case 2:
-            if (CardListScreen.card_motion <= CARD_MOTION_SHOWN) return F_080C10B0();
+            if (CardListScreen.card_motion <= CARD_MOTION_SHOWN) return RunTrunkDeckMenu();
             break;
         case 8:
             if (CardListScreen.card_motion <= CARD_MOTION_SHOWN) TrunkScrollBarKeys();
             break;
         case 12:
-            F_080C0D10();
+            RunTrunkDeckEditor();
             break;
         default:
             return 1;

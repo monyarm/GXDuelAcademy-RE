@@ -5,7 +5,7 @@
 #include "game/gfx.h"
 #include "structs/PdaDuelistsScreen.h"
 #include "structs/PdaScreen.h"
-void F_080C29F4(void);
+void LoadPdaDuelistIcons(void);
 void DrawDuelistBio(u32 duelist);
 extern const u16 ui_pda_schedule_panels_pal[];
 
@@ -16,7 +16,7 @@ s32 OpenPdaDuelists(void) {
             PdaDuelistsScreen.column = 1;
             PdaDuelistsScreen.center_row = 1;
             FastClearMemory(BG_MAP(2), 0x800);
-            F_080C29F4();
+            LoadPdaDuelistIcons();
             PdaScreen.substep++;
             break;
         case 1:

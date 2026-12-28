@@ -3,7 +3,7 @@
 
 s32 InitPasswordScreen(void) {
     FastClearMemory(PASSWORD_SCREEN, sizeof(struct PasswordScreen));
-    F_080D6EDC();
+    LoadPasswordScreenGraphics();
     PASSWORD_SCREEN->screen_step = 1;
     return 1;
 }

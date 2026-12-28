@@ -2,7 +2,7 @@
 #include "structs/PdaScreen.h"
 
 s32 ClosePdaDuelRecord(void) {
-    F_080C4BDC();
+    DrawPdaPageHeader();
     PdaScreen.substep = 0;
     return 1;
 }

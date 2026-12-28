@@ -11,7 +11,7 @@ void SetCollectedPercents(void);
 s32 CountPacksToOpen(void);
 u32 GetNextPackInBasket(u16 pack);
 void ListOpenedCards(void);
-void F_080D55B8(void);
+void LoadOpenedCardListGraphics(void);
 void DrawPackCardName(s32 x, s32 y, struct CardListEntry *entry);
 void DrawOpenedCardsEmptyMessage(u32);
 
@@ -29,6 +29,6 @@ s32 InitOpenedCardList(void) {
     CardListScreen.draw_empty_text = DrawOpenedCardsEmptyMessage;
     CardListData.screen = LIST_SCREEN_OPENED_CARDS;
     PackOpening.list_step = 1;
-    F_080D55B8();
+    LoadOpenedCardListGraphics();
     return 1;
 }

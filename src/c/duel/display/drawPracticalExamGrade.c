@@ -6,7 +6,7 @@ s32 DrawPracticalExamGrade(void) {
     u32 grade;
 
     InitResultTextCanvas(0);
-    grade = F_080899DC(2);
+    grade = DrawPracticalExamDetails(2);
     CopyResultCanvasToBg();
     InitResultLinesCanvas();
     DrawText(2, 9, TEXT_OUTLINE | TEXT_BLUE, str_practical_exam_grade);

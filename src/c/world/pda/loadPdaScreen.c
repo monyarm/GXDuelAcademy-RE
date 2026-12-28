@@ -13,7 +13,7 @@ void LoadDebugFont(void);
 void LoadPdaBackgrounds(void);
 void LoadPdaIcons(void);
 void ShowPdaScreen(void);
-void F_080C4BDC(void);
+void DrawPdaPageHeader(void);
 
 void LoadPdaScreen(void) {
     SysState.gfx_flags = 1;
@@ -31,7 +31,7 @@ void LoadPdaScreen(void) {
     LoadDataInWordChuncks(BG_PALETTE(14), ui_pda_dp_digits_pal_slifer + PdaScreen.dorm * 32, 32);
     LoadPdaIcons();
     ShowPdaScreen();
-    F_080C4BDC();
+    DrawPdaPageHeader();
     PDA_SLIDE_IN(15);
     REG_DISPCNT |= DISPCNT_BG0 | DISPCNT_BG2 | DISPCNT_OBJ;
     if (!SysState.mail_waiting) REG_DISPCNT |= DISPCNT_BG1;

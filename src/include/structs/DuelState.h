@@ -145,7 +145,7 @@ struct DuelState
     struct CardListEntry chosen[256];
     struct CardChain *chain; /* the one being shown */
     u8 chain_step:4;
-    u8 chain_resolving:1; /* the chain banner says "resolving" (ShowChain, F_08081E50) */
+    u8 chain_resolving:1; /* the chain banner says "resolving" (ShowChain, InitChainBanner) */
     u8 field_covered:1;
     u16 chain_line_height:7;
     u32 unused_428_13:8;

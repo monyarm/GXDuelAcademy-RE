@@ -64,8 +64,8 @@
     "palettes": [{"at": "0x1522048", "colors": 16, "bank": 1}],
     "view_palettes": [{"at": "0x144D1CC", "colors": 16, "bank": 0}]},
   // Tile sets whose 30x20 maps are copied by a code loop that adds a fixed
-  // value to each entry (so tile 0 is drawn): card spread (_F_080D4558,
-  // +0x1002), deck editor (_F_080D48F8, +0x1000), gradient (_F_080D6EDC,
+  // value to each entry (so tile 0 is drawn): card spread (LoadPackOpeningGraphics,
+  // +0x1002), deck editor (_F_080D48F8, +0x1000), gradient (LoadPasswordScreenGraphics,
   // |0x1002)
   "card_spread": {"run": "card_spread", "dir": "ui/bg", "tiles": "0x152B138", "tiles_size": "0x2000", "first_tile": 0,
     "maps": [{"at": "0x152AC88", "width": 30, "rows": 20, "bank_offset": 1, "zero_is_blank": false}],

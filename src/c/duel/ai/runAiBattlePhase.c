@@ -10,8 +10,8 @@
 #include "structs/SysState.h"
 
 u16 CanChangePosition(u32 location);
-void F_08076660(void);
-s32 F_08079200(u32 player, u32 location);
+void UpdateAiBestMonsters(void);
+s32 CanActivateMonsterEffect(u32 player, u32 location);
 s32 CanActivateOutsideChain(u32 player, u32 location);
 s32 CanEnterBattlePhase(u32 player);
 void ClearShownQuote(u32);
@@ -35,7 +35,7 @@ u16 RunAiBattlePhase(void) {
                 if (location != LOCATION_NONE && CanChangePosition(location)) {
                     s32 atk = LOCATION_U8_CARD(location).atk;
 
-                    F_08076660();
+                    UpdateAiBestMonsters();
                     if (LOCATION_U8_CARD(location).defense_position) {
                         if ((s32)HIGH_HALF(AiWork.best_attacker[0]) < atk) {
                             if (!LOCATION_U8_CARD(location).face_up) {
@@ -84,7 +84,7 @@ u16 RunAiBattlePhase(void) {
             for (i = 0; i <= 4; i++) {
                 location = DUEL_FIELD->select.field[1][i];
 
-                if (location != LOCATION_NONE && F_08079200(1, location)) {
+                if (location != LOCATION_NONE && CanActivateMonsterEffect(1, location)) {
                     switch (card_number_to_id[LOCATION_U8_CARD(location).card]) {
                         case CARD_BARREL_DRAGON:
                         case CARD_BLOWBACK_DRAGON:

@@ -6,7 +6,7 @@ void FastClearMemory(void *dst, s32 size);
 void BgResetOffsets(void);
 void F_080C45E0(void *map, u32, u32, u32, u32, const void *scene);
 void LoadPdaIcons(void);
-void F_080C4BDC(void);
+void DrawPdaPageHeader(void);
 void ShowPdaScreen(void);
 
 /* one step per call; 1 once the page is back */
@@ -33,7 +33,7 @@ s32 ClosePdaCalendar(void) {
             PdaScreen.substep++;
             break;
         case 3:
-            F_080C4BDC();
+            DrawPdaPageHeader();
             PdaScreen.substep = 0;
             return 1;
     }

@@ -54,7 +54,7 @@ RunAiSummon:
     ldr	r4, =AiSummonList
     movs	r0, #1
     add	r1, r4, #0
-    bl	F_08074C20
+    bl	BuildAiSummonList
     strh	r0, [r4, #32]
     movs	r6, #0
     cmp	r6, r0

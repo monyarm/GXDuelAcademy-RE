@@ -4,7 +4,7 @@
 u16 OpenDialogueBox(void);
 u16 FormatTextProcessor(void);
 u16 ShowNextLetters(void);
-u16 F_080BCCB4(void);
+u16 ProcessDialogueFormatCodes(void);
 u16 ScrollDialogue(void);
 u16 F_080BCF3C(void);
 u16 CloseRoomTextBox(void);
@@ -18,8 +18,17 @@ const u8 *const D_097F0D94 = table_17D738C + 0xC;
 
 /* DialogUpdateAndCheckBusy */
 const StepFunc dialogue_steps[] = {
-    OpenDialogueBox,  FormatTextProcessor, ShowNextLetters,  F_080BCCB4,     ScrollDialogue, F_080BCF3C,
-    CloseRoomTextBox, RunTextFunction,     CloseDialogueBox, FinishDialogue, NULL,
+    OpenDialogueBox,
+    FormatTextProcessor,
+    ShowNextLetters,
+    ProcessDialogueFormatCodes,
+    ScrollDialogue,
+    F_080BCF3C,
+    CloseRoomTextBox,
+    RunTextFunction,
+    CloseDialogueBox,
+    FinishDialogue,
+    NULL,
 };
 
 const u16 thresholds_17F0DC4[] = {112, 450, 1800, 16200};

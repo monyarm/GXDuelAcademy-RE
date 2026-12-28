@@ -4,7 +4,7 @@
 
 void LoadPdaIcons(void);
 void ShowPdaScreen(void);
-void F_080C4BDC(void);
+void DrawPdaPageHeader(void);
 
 s32 ClosePdaLinkPage(void) {
     switch (PdaScreen.substep) {
@@ -18,7 +18,7 @@ s32 ClosePdaLinkPage(void) {
             PdaScreen.substep++;
             break;
         case 2:
-            F_080C4BDC();
+            DrawPdaPageHeader();
             PdaScreen.substep = 0;
             return 1;
     }

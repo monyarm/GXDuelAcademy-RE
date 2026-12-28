@@ -39,7 +39,7 @@
   // bytes with a row stride of 116 tiles (CopyTilesToObjColumns), index from GetMapCharacterIcon
   "ui/pda/duelist_icons": {"run": "ui_pda_duelist_icons", "tiles": "0x14F5A78", "count": 928, "width": 116, "bpp": 8, "palette": "0x1504278", "colors": 128, "transparent": true},
   // ... and 7 grayed-out faces (LoadDuelistIcon, 7 per row; pixels + 32 drawn
-  // from OBJ color 32, the palette loaded there by F_080C29F4)
+  // from OBJ color 32, the palette loaded there by LoadPdaDuelistIcons)
   "ui/pda/duelist_icons_gray": {"run": "ui_pda_duelist_icons_gray", "tiles": "0x15045B8", "count": 224, "width": 28, "bpp": 8, "palette": "0x1507DB8", "colors": 256, "transparent": true},
   // Duel puzzle plates (empty + ticked) in 5 colors (_F_080C9820: tiles from
   // the table at 0x151A100, palette from the one at 0x151D594)

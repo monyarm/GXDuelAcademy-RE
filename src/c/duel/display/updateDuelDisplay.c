@@ -4,7 +4,7 @@
 void UpdateDuelDisplay(void) {
     if (DuelFieldState.shown) {
         RunDuelScreenState();
-        F_0809A588();
+        RunFieldActivity();
         DrawCursorInfo();
         if (!(DuelFieldState.flags & (FIELD_COVERED | FIELD_CHANGING_LAYOUT))) {
             DrawDuelFieldMarks();

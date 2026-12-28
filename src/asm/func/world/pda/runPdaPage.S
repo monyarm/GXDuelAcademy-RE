@@ -349,7 +349,7 @@ RunPdaPage:
     and	r0, r1
     strb	r0, [r6, #1]
 .L_skip_22:
-    bl	F_080C4BDC
+    bl	DrawPdaPageHeader
     movs	r0, #0
     bl	PlaySfx
 .L_skip_21:
@@ -402,7 +402,7 @@ RunPdaPage:
     ldrb	r0, [r0, #1]
     lsl	r0, r0, #26
     lsr	r0, r0, #27
-    bl	F_080C52D4
+    bl	DeckExceedsCardLimits
     lsl	r0, r0, #16
     lsr	r3, r0, #16
     cmp	r3, #0

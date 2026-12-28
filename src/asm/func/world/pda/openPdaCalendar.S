@@ -203,7 +203,7 @@ OpenPdaCalendar:
     strh	r0, [r1, #0]
     ldr	r0, =ScreenWork
     ldr	r0, [r0, #24]
-    bl	F_080BEC70
+    bl	DrawPdaCalendarDayRecord
     ldr	r1, =REG_WIN0H
     ldr	r2, =0x000078F0
     add	r0, r2, #0

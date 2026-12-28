@@ -2,13 +2,13 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelState.h"
 
-void F_08081E50(void);
+void InitChainBanner(void);
 s32 ClearCursorInfo(void);
 
 s32 ShowChain(struct CardChain *chain, u16 resolving) {
     DuelState.chain = chain;
     DuelState.chain_resolving = resolving;
-    F_08081E50();
+    InitChainBanner();
     DuelState.field_covered = 1;
     DuelState.chain_line_height = 0;
     DuelState.unused_428_13 = 0;

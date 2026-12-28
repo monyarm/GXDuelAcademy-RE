@@ -12,7 +12,7 @@ s32 FadeInActivationSettings(void);
 s32 RunActivationSettings(void);
 s32 CloseActivationSettings(s32 a);
 void SetListRowHBlank(u16 on, u16 name_width);
-void F_080D55B8(void);
+void LoadOpenedCardListGraphics(void);
 s32 FadeInOpenedPack(void);
 void DarkenOtherRows(void);
 void DrawPackOpeningList(void);
@@ -44,7 +44,7 @@ void RunOpenedCardSettings(void) {
         case 3:
             if (CloseActivationSettings(0)) {
                 if (CardListScreen.name_scrolls) SetListRowHBlank(1, CardListScreen.name_width);
-                F_080D55B8();
+                LoadOpenedCardListGraphics();
                 SetCardMotion(CARD_MOTION_HIDDEN);
                 PackOpening.card_action_step = 4;
             }

@@ -3,7 +3,7 @@
 F_080E8FD4:
     push	{r4, r5, lr}
     movs	r5, #0
-    bl	F_080E84C0
+    bl	UpdateTitleScreen
     ldr	r4, =ScreenWork
     ldrb	r1, [r4, #20]
     lsl	r0, r1, #30

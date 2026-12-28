@@ -22,7 +22,7 @@ void LoadListCornerTiles(u32);
 void CopyPdaMap(u16 screen);
 void DrawFirstListPictures(void);
 void ShowFirstListNames(void);
-void F_080C1508(u16 all);
+void DrawBanlistHeaders(u16 all);
 void DrawChosenCardInfo(struct CardListEntry *entry);
 void DrawCopiesOfRow(u16 row);
 void LoadChosenCardPicture(struct CardListEntry *entry);
@@ -53,7 +53,7 @@ void LoadBanlistScreen(void) {
     CopyPdaMap(CardListData.lists[0].group);
     if (CardListScreen.scroll[0].as_pictures) DrawFirstListPictures();
     else ShowFirstListNames();
-    F_080C1508(1);
+    DrawBanlistHeaders(1);
     if (CardListData.lists[0].group_counts[CardListData.lists[0].group]) {
         struct CardListEntry *entry = &CardListData.lists[0].entries[CardListData.lists[0].chosen];
 

@@ -55,7 +55,7 @@ struct CalendarScreen
     struct Date month;
     struct Date first;
     u8 text_shown:1; /* what happens on the day; it has the keys */
-    u8 text_step:4;  /* of the day record text; see _F_080BEC70 */
+    u8 text_step:4;  /* of the day record text; see DrawPdaCalendarDayRecord */
     u8 unused_28_5:3;
     u8 unused_29;
     u16 text_height;

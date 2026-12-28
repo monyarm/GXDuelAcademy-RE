@@ -7,7 +7,7 @@ void UpdatePuzzleUnlocks(void);
 u16 CountPuzzleLevels(void);
 void CountPuzzlesSolved(void);
 void PlayMusic(u32 song);
-void F_080EB160(void);
+void LoadPuzzleScreenGraphics(void);
 void DrawPuzzleLevelMaps(void);
 void StartLineScroll(u32);
 
@@ -18,7 +18,7 @@ s32 InitPuzzleScreen(void) {
     TimedDuelScreen.entry_count = CountPuzzleLevels();
     CountPuzzlesSolved();
     PlayMusic(MUSIC_DUEL_PUZZLE);
-    F_080EB160();
+    LoadPuzzleScreenGraphics();
     DrawPuzzleLevelMaps();
     StartLineScroll(272);
     TimedDuelScreen.chosen_entry = 5;

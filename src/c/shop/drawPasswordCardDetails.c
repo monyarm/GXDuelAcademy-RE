@@ -1,11 +1,11 @@
 #include "global.h"
 
 void DrawPasswordCardFrame(u16);
-void F_080D6688(u16);
+void DrawPasswordCardPicture(u16);
 void LoadAttributeIcon(u16);
 void DrawPasswordCardName(u16);
 void DrawCardLevelOrSubtype(u16);
-void F_080D688C(u16);
+void DrawPasswordCardStats(u16);
 
 void DrawPasswordCardDetails(u16 card) {
     u16 *map;
@@ -14,11 +14,11 @@ void DrawPasswordCardDetails(u16 card) {
 
     if (card == 0) return;
     DrawPasswordCardFrame(card);
-    F_080D6688(card);
+    DrawPasswordCardPicture(card);
     LoadAttributeIcon(card);
     DrawPasswordCardName(card);
     DrawCardLevelOrSubtype(card);
-    F_080D688C(card);
+    DrawPasswordCardStats(card);
     map = BG_MAP_CELL(2, 0, 1);
     tile = 1;
     for (row = 0; row < 18; row++) {

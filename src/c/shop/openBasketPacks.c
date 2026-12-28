@@ -3,7 +3,7 @@
 #include "structs/PackOpening.h"
 #include "structs/ShopState.h"
 
-void F_080D4558(void);
+void LoadPackOpeningGraphics(void);
 void OpenPacks(s32 pack, u16 count);
 
 s32 OpenBasketPacks(void) {
@@ -18,7 +18,7 @@ s32 OpenBasketPacks(void) {
         ShopState.slide_position = 144;
         ShopState.slide = SHOP_WINDOW_SHOWN;
     }
-    F_080D4558();
+    LoadPackOpeningGraphics();
     for (pack = 0; pack < PACK_COUNT; pack++) {
         u16 count = ShopState.basket[pack];
 

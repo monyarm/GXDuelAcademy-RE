@@ -8,7 +8,7 @@ void LoadDebugFont(void);
 void BgResetOffsets(void);
 void LoadPdaIcons(void);
 void ShowPdaScreen(void);
-void F_080C4BDC(void);
+void DrawPdaPageHeader(void);
 
 /* one step per call; 1 once the page is back */
 s32 CloseNewMail(void) {
@@ -38,7 +38,7 @@ s32 CloseNewMail(void) {
             break;
         case 4:
             REG_DISPCNT |= DISPCNT_BG1;
-            F_080C4BDC();
+            DrawPdaPageHeader();
             PdaScreen.substep = 0;
             return 1;
     }

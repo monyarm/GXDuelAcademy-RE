@@ -58,7 +58,7 @@ struct DuelFieldState
     u8 text_color:4; /* of the speaking duelist's text */
     u8 unused_22_4:4;
     u8 unused_23[1];
-    const char *text_pos; /* where formatting the speech continues (F_08098AAC) */
+    const char *text_pos; /* where formatting the speech continues (FormatSpeechText) */
     u8 cursor_column;      /* 0..8, in the hands the card */
     u8 cursor_row;         /* 0 (own hand) to 5 (opponent's) */
     u8 cursor_hand_card;   /* of those shown */

@@ -20,8 +20,8 @@ void ClearSprites(void *sprites);
 void CopyScreenMap(u16 *map, const u16 *cells, u16 size, u8 bank, u16 first_tile);
 void DrawResultTitle(const char *text);
 s32 CalculateDP(void);
-s32 F_0808A4F8(void);
-s32 F_0808B51C(void);
+s32 DrawMidDuelProgress(void);
+s32 DrawTimedDuelResults(void);
 s32 DrawPracticalExamGrade(void);
 s32 DrawPracticalExamResult(void);
 
@@ -58,12 +58,12 @@ s32 LoadDuelResults(u16 final) {
                 DuelEndScreen.height = CalculateDP();
             } else {
                 DrawResultTitle(str_mid_duel_progress);
-                DuelEndScreen.height = F_0808A4F8();
+                DuelEndScreen.height = DrawMidDuelProgress();
             }
             break;
         case DUEL_KIND_POOL:
             DrawResultTitle(str_timed_duel_results);
-            DuelEndScreen.height = F_0808B51C();
+            DuelEndScreen.height = DrawTimedDuelResults();
             break;
         case DUEL_KIND_EXAM:
             if (final) {

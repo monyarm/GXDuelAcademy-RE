@@ -5,7 +5,7 @@
 s32 RunOpenedCardListStep(void);
 void RunListNameDrawing(void);
 void ScrollLongName(void);
-void F_080D2BE8(void);
+void UpdatePackListScroll(void);
 void DrawPackOpeningList(void);
 
 /* the list of the opened cards; 1 when it is closed */
@@ -19,7 +19,7 @@ s32 RunOpenedCardList(void) {
     if (PackOpening.settings_open) return done;
     RunListNameDrawing();
     ScrollLongName();
-    F_080D2BE8();
+    UpdatePackListScroll();
     DrawPackOpeningList();
     return done;
 }
