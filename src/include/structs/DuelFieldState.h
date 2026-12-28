@@ -26,11 +26,11 @@ enum DuelFieldFlag
 struct DuelFieldState
 {
     u8 shown:1; /* the duel field is what the screen shows */
-    u16 unk_0_1:8 __attribute__((packed));
+    u16 mode:8 __attribute__((packed)); /* 0 while it takes the cursor, else what covers it (RunFieldActivity) */
     u16 step:8 __attribute__((packed));
     u16 show_step:8; /* of what the screen shows, once `step` has loaded it (battles, cut-ins) */
     u8 layout:2;     /* of the duel field, 0..2 (duel_field_maps) */
-    u32 unk_0_27:5;
+    u32 unused_0_27:5;
     u16 flags;
     u16 frames;  /* of the transition being shown */
     u16 mat;     /* the field mat shown, or to change to (FIELD_MAT_CASES) */
@@ -39,15 +39,15 @@ struct DuelFieldState
     u16 scratch_3;
     u16 time_warning_start[2]; /* the time left then, by player */
     u8 info_card;
-    u8 unk_15[1];
+    u8 unused_15[1];
     u16 info_width; /* of the text about a pile */
     u8 info_kept:1; /* the fixed card's info is loaded: it does not change with the cursor */
-    u8 unk_18_1:7;
-    u8 unk_19;
-    u8 unk_1A_0:4;
-    u8 unk_1A_4:4;
+    u8 unused_18_1:7;
+    u8 box_rows; /* middle rows of the question box, in tiles */
+    u8 box_priority:4;
+    u8 unused_1A_4:4;
     u8 prompt_line_x; /* x of the wrapped prompt line */
-    u16 unk_1C_0:12;
+    u16 speaker:12; /* the duelist in bits 0-6, the portrait shown flag in bit 7, its picture in bits 8-11 */
     u16 unk_1C_12:1;
     u16 unk_1C_13:1;
     u16 unk_1C_14:1;
@@ -55,32 +55,31 @@ struct DuelFieldState
     u16 text_width; /* shown so far of a text over the full screen */
     u8 box_x;
     u8 box_y; /* the duel text box position */
-    u8 unk_22_0:4;
-    u8 unk_22_4:4;
-    u8 unk_23[1];
-    u32 unk_24;
+    u8 text_color:4; /* of the speaking duelist's text */
+    u8 unused_22_4:4;
+    u8 unused_23[1];
+    const char *text_pos; /* where formatting the speech continues (F_08098AAC) */
     u8 cursor_column;      /* 0..8, in the hands the card */
     u8 cursor_row;         /* 0 (own hand) to 5 (opponent's) */
     u8 cursor_hand_card;   /* of those shown */
     u8 first_hand_card[2]; /* shown, by player: of a hand of more than 10 cards */
     u8 text_row;           /* the row of tiles its first line is in, of 14 */
-    u16 unk_2E;
+    u16 text_location; /* the card whose text ShowCardText shows */
     u8 text_top; /* first line shown of a card's text (ShowCardText) */
     s8 text_scroll;
-    u8 unk_32[2];
+    u8 unused_32[2];
     s32 text_lines;
     struct ObjAnime objects[2]; /* of the current duel screen state: most have only the second */
     u16 text_step:8;            /* of the text that slides through a cut-in */
     u16 text_wait:8;
     u8 place_count;
-    u8 unk_63[1];
-    u16 places[16];
-    u8 unk_84[0xC];
+    u8 unused_63[1];
+    u16 places[22]; /* 11 places for each player, by RunHighlightScreen */
     u32 marked_places; /* 11 bits for each player (RunHighlightScreen) */
-    u8 unk_94_0:1;
-    u8 unk_94_1:7;
+    u8 jump_on_field:1; /* JumpFieldCursor alternates between the hand and the first card on the field */
+    u8 unused_94_1:7;
     u8 battle_cards[2]; /* locations, by player */
-    u8 unk_97[1];
+    u8 unused_97[1];
 };
 ASSERT_SIZE(DuelFieldState, 0x98);
 

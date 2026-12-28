@@ -16,7 +16,7 @@ DrawQuestionSprites:
     cmp	r0, #0
     beq	.L_skip
     ldr	r4, =PromptState
-    ldr	r0, =PromptState_unk_805
+    ldr	r0, =PromptState_box_height
     add	r4, r4, r0
     ldrb	r1, [r4, #0]
     sub	r0, r7, r1
@@ -80,7 +80,7 @@ DrawQuestionSprites:
     ldrb	r0, [r1, #27]
     add	r0, #18
     ldr	r3, =PromptState
-    ldr	r4, =PromptState_unk_805
+    ldr	r4, =PromptState_box_height
     add	r2, r3, r4
     movs	r1, #128
     ldrb	r2, [r2, #0]
@@ -88,7 +88,7 @@ DrawQuestionSprites:
     lsr	r2, r1, #31
     add	r1, r1, r2
     asr	r1, r1, #1
-    ldr	r2, =PromptState_unk_808
+    ldr	r2, =PromptState_choice_y
     add	r3, r3, r2
     ldrh	r2, [r3, #0]
     add	r2, #8
@@ -119,7 +119,7 @@ DrawQuestionSprites:
     b	.L_case_6
 .L_skip_4:
     ldr	r2, =PromptState
-    ldr	r4, =PromptState_unk_805
+    ldr	r4, =PromptState_box_height
     add	r1, r2, r4
     movs	r0, #128
     ldrb	r1, [r1, #0]
@@ -147,7 +147,7 @@ DrawQuestionSprites:
     .ltorg
 .L_case_3:
     ldr	r2, =PromptState
-    ldr	r0, =PromptState_unk_805
+    ldr	r0, =PromptState_box_height
     add	r1, r2, r0
     movs	r0, #128
     ldrb	r1, [r1, #0]
@@ -155,7 +155,7 @@ DrawQuestionSprites:
     lsr	r1, r0, #31
     add	r0, r0, r1
     asr	r0, r0, #1
-    ldr	r3, =PromptState_unk_808
+    ldr	r3, =PromptState_choice_y
     add	r1, r2, r3
     ldrh	r1, [r1, #0]
     add	r1, #8
@@ -197,7 +197,7 @@ DrawQuestionSprites:
     movs	r1, #64
     bl	AddOamEntry
     ldr	r2, =PromptState
-    ldr	r3, =PromptState_unk_805
+    ldr	r3, =PromptState_box_height
     add	r0, r2, r3
     movs	r3, #128
     ldrb	r0, [r0, #0]
@@ -205,7 +205,7 @@ DrawQuestionSprites:
     lsr	r1, r0, #31
     add	r0, r0, r1
     asr	r0, r0, #1
-    ldr	r4, =PromptState_unk_808
+    ldr	r4, =PromptState_choice_y
     add	r1, r2, r4
     ldrh	r1, [r1, #0]
     add	r1, #8
@@ -268,7 +268,7 @@ DrawQuestionSprites:
     b	.L_case_6
 .L_skip_10:
     ldr	r2, =PromptState
-    ldr	r3, =PromptState_unk_805
+    ldr	r3, =PromptState_box_height
     add	r0, r2, r3
     movs	r3, #128
     ldrb	r0, [r0, #0]
@@ -276,7 +276,7 @@ DrawQuestionSprites:
     lsr	r1, r0, #31
     add	r0, r0, r1
     asr	r0, r0, #1
-    ldr	r4, =PromptState_unk_808
+    ldr	r4, =PromptState_choice_y
     add	r1, r2, r4
     ldrh	r1, [r1, #0]
     add	r0, r1, r0
@@ -441,7 +441,7 @@ DrawQuestionSprites:
     bl	DrawTextBoxObjs
 .L_case_6:
     ldr	r0, =PromptState
-    ldr	r4, =PromptState_unk_805
+    ldr	r4, =PromptState_box_height
     add	r0, r0, r4
     ldrb	r2, [r0, #0]
     movs	r1, #128

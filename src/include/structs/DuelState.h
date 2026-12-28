@@ -114,12 +114,12 @@ enum SetupPrompt
 struct DuelState
 {
     enum DuelOverlay overlay:4;
-    u32 unk_0_4:8;
+    u32 unused_0_4:8;
     u8 screen_running:1; /* until the screen state has ended */
     u32 screen_state:7;
-    u32 unk_0_20:12;
+    u32 unused_0_20:12;
     u16 screen_duelist; /* whose portrait or cut-in it shows, 0 for none; which picture << 8 */
-    u8 unk_6[2];
+    u8 unused_6[2];
     u32 screen_param;
     u16 screen_card;
     u16 screen_step:8; /* these two start at 0 in each state */
@@ -138,38 +138,39 @@ struct DuelState
     u16 details_location:8;
     u8 looking_at_field:1; /* while a card list waits */
     u32 list_step:4 __attribute__((packed));
-    u16 unk_20_2:4;
+    u16 effect_list_source:4; /* enum EffectListSource, what StartEffectCardList fills the list with */
     u16 later_step:8;
-    u16 unk_20_14:2;
-    u8 unk_22[2];
+    u16 unused_20_14:2;
+    u8 unused_22[2];
     struct CardListEntry chosen[256];
     struct CardChain *chain; /* the one being shown */
     u8 chain_step:4;
-    u8 unk_428_4:1;
+    u8 chain_resolving:1; /* the chain banner says "resolving" (ShowChain, F_08081E50) */
     u8 field_covered:1;
     u16 chain_line_height:7;
-    u32 unk_428_13:8;
-    u32 unk_428_21:8;
+    u32 unused_428_13:8;
+    u32 unused_428_21:8;
     u16 settings_location:8
         __attribute__((packed)); /* the card whose activation settings are shown, or LOCATION_NONE */
     u32 settings_card:12;
-    u32 unk_42C_17:15;
+    u32 unused_42C_17:15;
     u32 settings_flags;
     u32 settings_step:4;
     u32 settings_open:1;
-    u32 unk_434_5:7;
-    u32 unk_434_12:8;
+    u32 unused_434_5:7;
+    u32 unused_434_12:8;
     u32 options_step:4;
     u8 setup_step:4;
     enum SetupPrompt setup_prompt:4;
     u8 starting_player:2;
     u8 results_step:4;
     u16 link_error_step:4;
-    u16 unk_438_10:6;
-    u8 unk_43A;
+    u16 unused_438_10:6;
+    u8 unused_43A;
     char message[0x201]; /* what a duelist says (ReplaceMonsterOrSpellInTemplate) */
-    u16 unk_63C;
-    u8 unk_63E[0x12];
+    u16 shown_quotes; /* one bit per duel quote situation already shown (ShowEffectActivationDialogue) */
+    u8 unk_63E[15];
+    u8 unused_64D[3];
 };
 ASSERT_SIZE(DuelState, 0x650);
 

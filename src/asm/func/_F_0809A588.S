@@ -390,7 +390,7 @@ F_0809A588:
     bl	ShowCardText
     cmp	r0, #0
     beq	.L_return
-    ldr	r0, =~DuelFieldState_unk_0_1_MASK
+    ldr	r0, =~DuelFieldState_mode_MASK
     ldrh	r1, [r7, #0]
     and	r0, r1
     strh	r0, [r7, #0]
@@ -402,7 +402,7 @@ F_0809A588:
     cmp	r0, #0
     beq	.L_return
 .L_skip_19:
-    ldr	r0, =~DuelFieldState_unk_0_1_MASK
+    ldr	r0, =~DuelFieldState_mode_MASK
     ldrh	r2, [r7, #0]
     and	r0, r2
     strh	r0, [r7, #0]
@@ -416,7 +416,7 @@ F_0809A588:
     cmp	r0, #0
     beq	.L_return
     ldr	r1, =DuelFieldState
-    ldr	r0, =~DuelFieldState_unk_0_1_MASK
+    ldr	r0, =~DuelFieldState_mode_MASK
     ldrh	r2, [r1, #0]
     and	r0, r2
     b	.L_skip_39
@@ -428,7 +428,7 @@ F_0809A588:
     beq	.L_return
 .L_skip_27:
     ldr	r1, =DuelFieldState
-    ldr	r0, =~DuelFieldState_unk_0_1_MASK
+    ldr	r0, =~DuelFieldState_mode_MASK
     ldrh	r4, [r1, #0]
     and	r0, r4
 .L_skip_39:

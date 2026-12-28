@@ -254,7 +254,7 @@ HandleQuestionInput:
     b	.L_skip_2
     .ltorg
 .L_case_6:
-    ldr	r0, =0x00000808
+    ldr	r0, =PromptState_choice_y
     add	r7, r4, r0
     ldrh	r0, [r7, #0]
     cmp	r0, #1
@@ -383,7 +383,7 @@ HandleQuestionInput:
     sub	r0, #10
 .L_skip_38:
     strh	r0, [r1, #0]
-    ldr	r0, =0x00000808
+    ldr	r0, =PromptState_choice_y
     add	r1, r4, r0
     movs	r0, #1
     strh	r0, [r1, #0]
@@ -411,7 +411,7 @@ HandleQuestionInput:
     .ltorg
 .L_case_7:
     add	r3, r4, #0
-    ldr	r0, =0x00000808
+    ldr	r0, =PromptState_choice_y
     add	r5, r3, r0
     ldrh	r0, [r5, #0]
     cmp	r0, #1

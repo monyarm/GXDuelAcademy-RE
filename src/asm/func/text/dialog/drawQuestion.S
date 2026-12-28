@@ -43,7 +43,7 @@ DrawQuestion:
 .L_case:
     ldr	r0, =PromptState
     sub	r1, r7, #3
-    ldr	r2, =PromptState_unk_808
+    ldr	r2, =PromptState_choice_y
     add	r0, r0, r2
     strh	r1, [r0, #0]
     b	.L_case_8
@@ -52,7 +52,7 @@ DrawQuestion:
     ldr	r4, =PromptState
     add	r1, r7, #0
     add	r1, #11
-    ldr	r3, =PromptState_unk_808
+    ldr	r3, =PromptState_choice_y
     add	r0, r4, r3
     strh	r1, [r0, #0]
     add	r1, r7, #1
@@ -64,7 +64,7 @@ DrawQuestion:
     lsr	r7, r0, #16
     add	r1, r7, #0
     add	r1, #11
-    ldr	r2, =PromptState_unk_80A
+    ldr	r2, =PromptState_choice_y + 2
     add	r0, r4, r2
     strh	r1, [r0, #0]
     add	r1, r7, #1
@@ -75,7 +75,7 @@ DrawQuestion:
     ldr	r4, =PromptState
     add	r1, r7, #0
     add	r1, #11
-    ldr	r2, =PromptState_unk_808
+    ldr	r2, =PromptState_choice_y
     add	r0, r4, r2
     strh	r1, [r0, #0]
     add	r1, r7, #1
@@ -88,7 +88,7 @@ DrawQuestion:
     add	r7, #8
     add	r1, r7, #0
     add	r1, #11
-    ldr	r2, =PromptState_unk_80A
+    ldr	r2, =PromptState_choice_y + 2
     add	r0, r4, r2
     strh	r1, [r0, #0]
     add	r1, r7, #1
@@ -99,7 +99,7 @@ DrawQuestion:
     ldr	r4, =PromptState
     add	r1, r7, #0
     add	r1, #11
-    ldr	r2, =PromptState_unk_808
+    ldr	r2, =PromptState_choice_y
     add	r0, r4, r2
     strh	r1, [r0, #0]
     add	r1, r7, #1
@@ -111,7 +111,7 @@ DrawQuestion:
     lsr	r7, r0, #16
     add	r1, r7, #0
     add	r1, #11
-    ldr	r2, =PromptState_unk_80A
+    ldr	r2, =PromptState_choice_y + 2
     add	r0, r4, r2
     strh	r1, [r0, #0]
     add	r1, r7, #1
@@ -123,7 +123,7 @@ DrawQuestion:
     lsr	r7, r0, #16
     add	r1, r7, #0
     add	r1, #11
-    ldr	r2, =PromptState_unk_80C
+    ldr	r2, =PromptState_choice_y + 4
     add	r0, r4, r2
     strh	r1, [r0, #0]
     add	r1, r7, #1
@@ -141,7 +141,7 @@ DrawQuestion:
     ldr	r4, =PromptState
     add	r1, r7, #0
     add	r1, #14
-    ldr	r2, =PromptState_unk_808
+    ldr	r2, =PromptState_choice_y
     add	r0, r4, r2
     strh	r1, [r0, #0]
     add	r7, #28
@@ -191,7 +191,7 @@ DrawQuestion:
     .ltorg
 .L_case_6:
     ldr	r4, =PromptState
-    ldr	r0, =PromptState_unk_808
+    ldr	r0, =PromptState_choice_y
     add	r1, r4, r0
     movs	r0, #0
     strh	r0, [r1, #0]
@@ -261,7 +261,7 @@ DrawQuestion:
     .ltorg
 .L_case_7:
     ldr	r4, =PromptState
-    ldr	r0, =PromptState_unk_808
+    ldr	r0, =PromptState_choice_y
     add	r1, r4, r0
     movs	r0, #0
     strh	r0, [r1, #0]
@@ -526,7 +526,7 @@ DrawQuestion:
 .L_skip_20:
     ldr	r0, =PromptState
     lsl	r1, r7, #3
-    ldr	r2, =PromptState_unk_805
+    ldr	r2, =PromptState_box_height
     add	r0, r0, r2
     strb	r1, [r0, #0]
     add	sp, #4

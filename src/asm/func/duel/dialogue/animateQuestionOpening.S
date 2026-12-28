@@ -70,7 +70,7 @@ AnimateQuestionOpening:
     .ltorg
 .L_case_2:
     ldr	r0, =PromptState
-    ldr	r1, =PromptState_unk_805
+    ldr	r1, =PromptState_box_height
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #3
@@ -113,7 +113,7 @@ AnimateQuestionOpening:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldr	r5, =PromptState
-    ldr	r1, =PromptState_unk_805
+    ldr	r1, =PromptState_box_height
     add	r5, r5, r1
     ldrb	r3, [r5, #0]
     movs	r4, #128
@@ -186,7 +186,7 @@ AnimateQuestionOpening:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldr	r5, =PromptState
-    ldr	r1, =PromptState_unk_805
+    ldr	r1, =PromptState_box_height
     add	r5, r5, r1
     ldrb	r3, [r5, #0]
     movs	r4, #128
@@ -237,7 +237,7 @@ AnimateQuestionOpening:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldr	r5, =PromptState
-    ldr	r1, =PromptState_unk_805
+    ldr	r1, =PromptState_box_height
     add	r5, r5, r1
     ldrb	r3, [r5, #0]
     movs	r4, #128
@@ -289,7 +289,7 @@ AnimateQuestionOpening:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldr	r5, =PromptState
-    ldr	r2, =PromptState_unk_805
+    ldr	r2, =PromptState_box_height
     add	r5, r5, r2
     ldrb	r3, [r5, #0]
     movs	r4, #128
@@ -347,7 +347,7 @@ AnimateQuestionOpening:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldr	r5, =PromptState
-    ldr	r2, =PromptState_unk_805
+    ldr	r2, =PromptState_box_height
     add	r5, r5, r2
     ldrb	r3, [r5, #0]
     movs	r4, #128
@@ -423,7 +423,7 @@ AnimateQuestionOpening:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldr	r5, =PromptState
-    ldr	r2, =PromptState_unk_805
+    ldr	r2, =PromptState_box_height
     add	r5, r5, r2
     ldrb	r3, [r5, #0]
     movs	r4, #128
@@ -549,7 +549,7 @@ AnimateQuestionOpening:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldr	r5, =PromptState
-    ldr	r2, =PromptState_unk_805
+    ldr	r2, =PromptState_box_height
     add	r5, r5, r2
     ldrb	r3, [r5, #0]
     movs	r4, #128

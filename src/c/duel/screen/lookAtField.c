@@ -9,7 +9,7 @@ void UpdateDuelDisplay(void);
 s32 LookAtField(void) {
     s32 done = 0;
 
-    if (DuelFieldState.unk_0_1 == 0) {
+    if (DuelFieldState.mode == 0) {
         MoveFieldCursor();
         done = (SysState.keys_pressed & (KEY_A | KEY_B)) != 0;
     }

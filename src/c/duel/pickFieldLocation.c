@@ -11,7 +11,7 @@ u32 GetCardAtPlace(u32 place);
 s32 PickFieldLocation(u32 mask) {
     u16 keys = SysState.keys_pressed;
 
-    if (DuelFieldState.unk_0_1 == 0) {
+    if (DuelFieldState.mode == 0) {
         DuelFieldState.flags |= FIELD_CURSOR_SHOWN;
         MoveFieldCursorWithin(mask);
         if (keys & KEY_A) {

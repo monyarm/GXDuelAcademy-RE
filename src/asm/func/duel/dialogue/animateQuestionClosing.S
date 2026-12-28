@@ -110,7 +110,7 @@ AnimateQuestionClosing:
     lsr	r0, r0, #20
     ldr	r1, =0x00000F7F
     and	r1, r0
-    ldr	r0, =~DuelFieldState_unk_1C_0_MASK
+    ldr	r0, =~DuelFieldState_speaker_MASK
     and	r0, r2
     orr	r0, r1
     strh	r0, [r4, #28]
@@ -133,7 +133,7 @@ AnimateQuestionClosing:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldr	r5, =PromptState
-    ldr	r2, =PromptState_unk_805
+    ldr	r2, =PromptState_box_height
     add	r5, r5, r2
     ldrb	r3, [r5, #0]
     movs	r4, #128
@@ -208,7 +208,7 @@ AnimateQuestionClosing:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldr	r5, =PromptState
-    ldr	r2, =PromptState_unk_805
+    ldr	r2, =PromptState_box_height
     add	r5, r5, r2
     ldrb	r3, [r5, #0]
     movs	r4, #128
@@ -259,7 +259,7 @@ AnimateQuestionClosing:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldr	r5, =PromptState
-    ldr	r1, =PromptState_unk_805
+    ldr	r1, =PromptState_box_height
     add	r5, r5, r1
     ldrb	r3, [r5, #0]
     movs	r4, #128
@@ -311,7 +311,7 @@ AnimateQuestionClosing:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldr	r5, =PromptState
-    ldr	r1, =PromptState_unk_805
+    ldr	r1, =PromptState_box_height
     add	r5, r5, r1
     ldrb	r3, [r5, #0]
     movs	r4, #128
@@ -368,7 +368,7 @@ AnimateQuestionClosing:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldr	r5, =PromptState
-    ldr	r1, =PromptState_unk_805
+    ldr	r1, =PromptState_box_height
     add	r5, r5, r1
     ldrb	r3, [r5, #0]
     movs	r4, #128
@@ -444,7 +444,7 @@ AnimateQuestionClosing:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldr	r5, =PromptState
-    ldr	r1, =PromptState_unk_805
+    ldr	r1, =PromptState_box_height
     add	r5, r5, r1
     ldrb	r3, [r5, #0]
     movs	r4, #128
@@ -570,7 +570,7 @@ AnimateQuestionClosing:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldr	r5, =PromptState
-    ldr	r1, =PromptState_unk_805
+    ldr	r1, =PromptState_box_height
     add	r5, r5, r1
     ldrb	r3, [r5, #0]
     movs	r4, #128

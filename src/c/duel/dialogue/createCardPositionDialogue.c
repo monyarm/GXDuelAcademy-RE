@@ -13,6 +13,6 @@ void CreateCardPositionDialogue(const char *question, u16 card, u16 player) {
 
 void F_08079EA4(const char *question, u32 a1, u32 a2, u16 a3) {
     CreateQuestion(question);
-    PromptState.unk_802 = a3;
+    PromptState.unused_802 = a3;
     PromptState.kind = PROMPT_UNUSED;
 }

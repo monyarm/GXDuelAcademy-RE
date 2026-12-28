@@ -9,9 +9,9 @@ void CreateQuestion(const char *question) {
     PromptState.lines[1][0] = 0;
     PromptState.lines[2][0] = 0;
     PromptState.lines[3][0] = 0;
-    PromptState.unk_802 = 7;
+    PromptState.unused_802 = 7;
     PromptState.kind = PROMPT_MESSAGE;
-    PromptState.unk_806[0] = 0;
+    PromptState.unused_806[0] = 0;
     PromptState.step = 0;
     PromptState.answer = 0;
     PromptState.cursor = 0;

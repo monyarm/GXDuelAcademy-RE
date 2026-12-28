@@ -14,7 +14,7 @@ void FindStrongestAttackTarget(void) {
     s32 i;
     u32 best, location, atk;
 
-    DuelState.unk_63C = 0;
+    DuelState.shown_quotes = 0;
     for (i = 0; i < 15; i++) DuelState.unk_63E[i] |= 0xFF;
     best = 0;
     location = 0xFF;
