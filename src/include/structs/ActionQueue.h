@@ -8,7 +8,7 @@ struct QueuedAction
     u16 params[3];
 };
 
-/* The duel's action queue: QueueAction / QueueActionParam(s) append to it, _F_08022868 takes the
+/* The duel's action queue: QueueAction / QueueActionParam(s) append to it, RunActionQueue takes the
    actions out one by one and calls RunAction every frame until the action clears `running`.
    Behind it lie the card moves SendCardToGraveyard collects for ProcessCardActions. */
 struct ActionQueue

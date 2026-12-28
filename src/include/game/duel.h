@@ -231,7 +231,7 @@ enum Action
     ACTION_HIGHLIGHT_ZONE =
         55, /* the zone of the card that is the parameter; 1 as the second for one more bit */
     ACTION_CHANGE_POSITION = 57,
-    ACTION_UNK_58 = 58,        /* F_0801C320: updates the selected card's display state */
+    ACTION_UNK_58 = 58,        /* ActionFlipCard: updates the selected card's display state */
     ACTION_SET_CARD_FLAG = 59, /* parameters: the card, enum CardFlag */
     ACTION_CLEAR_CARD_FLAG = 60,
     ACTION_SET_EFFECT_VALUE = 61,       /* DuelCard.effect_value */

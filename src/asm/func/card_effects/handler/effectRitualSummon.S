@@ -87,7 +87,7 @@ EffectRitualSummon:
     lsl	r1, r6, #23
     lsr	r1, r1, #24
     mov	r2, sp
-    bl	F_0805A5EC
+    bl	ListRitualCandidates
     ldr	r2, =0x0000080A
     add	r1, r5, r2
     strb	r0, [r1, #0]

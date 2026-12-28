@@ -4,7 +4,7 @@
 #include "structs/DuelField.h"
 
 void FastClearMemory(void *dst, s32 size);
-s32 F_0801F980(s32 player, u32 attacker);
+s32 CanAttackDirectly(s32 player, u32 attacker);
 s32 CountMonsters(s32 player);
 void PlanAttack(struct AttackPlan *plan, u32 attacker, s32 target, s32 direct);
 s16 IsBetterAttack(struct AttackPlan *best, struct AttackPlan *plan);
@@ -19,7 +19,7 @@ s32 FindBestAttack(struct AttackPlan *best, u32 attacker) {
     FastClearMemory(best, sizeof(*best));
     best->score = -1;
     best->result = ATTACK_DESTROYS_ATTACKER;
-    if (F_0801F980(1, attacker) || CountMonsters(0) == 0) {
+    if (CanAttackDirectly(1, attacker) || CountMonsters(0) == 0) {
         PlanAttack(best, attacker, -1, 1);
         found = 1;
     }

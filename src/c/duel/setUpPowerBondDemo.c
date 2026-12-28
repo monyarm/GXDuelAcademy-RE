@@ -5,7 +5,7 @@
 
 extern const u8 demo_power_bond_setup[];
 
-void F_08007F58(const void *setup, u32 count);
+void LoadDemoDuelSetup(const void *setup, u32 count);
 
 void SetUpPowerBondDemo(void) {
     struct DuelField *field = DUEL_FIELD;
@@ -20,6 +20,6 @@ void SetUpPowerBondDemo(void) {
             field->select.turn += 14;
             break;
     }
-    F_08007F58(demo_power_bond_setup, 15);
+    LoadDemoDuelSetup(demo_power_bond_setup, 15);
     DUEL_FIELD->select.turn_player = 1;
 }

@@ -169,7 +169,7 @@
   "counter_boxes": {"run": "number_glyphs_2", "dir": "ui/duel", "tiles": "0x1113E88", "size": "0x200", "width": 4, "palettes_from": "number_glyphs/normal"},
   "lp_digits": {"run": "number_glyphs_2", "dir": "ui/duel", "tiles": "0x1114188", "size": "0x680", "width": 26, "palettes_from": "number_glyphs/spell"},
   "command_icons": {"run": "number_glyphs_2", "dir": "ui/duel", "tiles": "0x1114808", "size": "0x680", "width": 26, "palettes_from": "number_glyphs/normal"},
-  // Spell/Trap subtype marks, one 8x8 tile per subtype 1-6 (_F_08002E18);
+  // Spell/Trap subtype marks, one 8x8 tile per subtype 1-6 (DrawCardDetailCard);
   // the 5 palettes before the tiles are unreferenced copies of the one after
   "subtype_marks": {"run": "subtype_marks", "dir": "ui/duel", "tiles": "0x10BDB78", "size": "0xC0", "width": 6,
     "palettes": ["0x10BDC38", "0x10BDAD8", "0x10BDAF8", "0x10BDB18", "0x10BDB38", "0x10BDB58"],

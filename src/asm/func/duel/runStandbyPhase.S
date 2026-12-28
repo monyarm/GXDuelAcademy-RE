@@ -956,7 +956,7 @@ RunStandbyPhase:
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
-    bl	F_08051298
+    bl	RunUpkeepCost
     cmp	r0, #0
     bne	.L_skip_53
     bl	.L_F_08065342

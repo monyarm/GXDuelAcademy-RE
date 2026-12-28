@@ -11,7 +11,7 @@ void ShowChain(struct CardChain *chain, u32);
 s32 IsChainShown(void);
 void SetPendingCardEffectArgs(struct CardEffectArgs *args, struct CardEffectArgs *target);
 s32 RunResponse(u16);
-void F_0802F9C4(void);
+void UpdateNegatedCards(void);
 
 /* one frame of building the chain: shows it and asks the other duelist to add a link; 0 when there is nothing to do */
 s32 RunChainBuilding(void) {
@@ -75,7 +75,7 @@ s32 RunChainBuilding(void) {
                 return 1;
             }
             EffectContext.chain_step = 0;
-            F_0802F9C4();
+            UpdateNegatedCards();
             EffectContext.resolve_step = 1;
             EffectContext.unused_7CD = 0;
             return 1;

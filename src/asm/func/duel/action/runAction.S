@@ -360,7 +360,7 @@ RunAction:
     bl	RefreshAllCardStats
     b	.L_skip_2
 .L_case_33:
-    bl	F_0801CE1C
+    bl	ActionPlaceToken
     b	.L_skip_2
 .L_case_34:
     bl	ActionChangeField
@@ -456,7 +456,7 @@ RunAction:
 .L_case_55:
     bl	ActionHighlightZone
 .L_case_56:
-    bl	F_0801BDB4
+    bl	ActionShowCardMove
     movs	r4, #1
     b	.L_skip_2
 .L_case_57:
@@ -464,7 +464,7 @@ RunAction:
     movs	r4, #1
     b	.L_skip_2
 .L_case_58:
-    bl	F_0801C320
+    bl	ActionFlipCard
     movs	r4, #1
     b	.L_skip_2
 .L_case_59:

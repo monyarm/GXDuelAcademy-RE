@@ -31,7 +31,7 @@ struct DuelEngine
     u32 unused_344_20:12;
     u32 options_set; /* a bit per option_results entry */
     u32 unused_34C_0:1;
-    u32 received_f001:1; /* 0xF001 handshake received: _F_08004A24 then sends its own and the monster zones */
+    u32 received_f001:1; /* 0xF001 handshake received: SetUpLinkDuel then sends its own and the monster zones */
     u32 command_in_progress:1; /* a command is being dispatched */
     u32 unused_34C_3:2;
     u32 received_f00a:1; /* screenRouterDispatch waits for 0xF00A before the side-deck step */
@@ -45,7 +45,7 @@ struct DuelEngine
     u32 send_graveyard:1;
     u32 send_fusion_deck:1;
     u32 send_removed:1;
-    u32 received_monster_zones:1;     /* 0xF021 arrived; _F_08004A24 waits for it */
+    u32 received_monster_zones:1;     /* 0xF021 arrived; SetUpLinkDuel waits for it */
     u32 received_hand:1;              /* 0xF022 arrived; never read */
     u32 received_deck:1;              /* 0xF023 arrived; never read */
     u32 received_graveyard:1;         /* 0xF024 arrived; never read */

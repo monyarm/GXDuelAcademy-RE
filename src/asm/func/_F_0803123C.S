@@ -250,7 +250,7 @@ F_0803123C:
     strh	r0, [r2, #0]
     mov	r0, sp
     movs	r1, #0
-    bl	F_08030834
+    bl	CanActivateCardEffect
     lsl	r0, r0, #16
     lsr	r0, r0, #16
 .L_skip_9:

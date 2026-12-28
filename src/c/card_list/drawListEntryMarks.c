@@ -3,7 +3,7 @@
 #include "structs/Duelist.h"
 #include "game/duel.h"
 
-s32 F_0805AC58(s32 player, s32 location);
+s32 CanSpecialSummonFromGraveyard(s32 player, s32 location);
 #define MAP ((u16 *)CardListScreen.bg_maps[1])
 u16 TestCardFlag(u32 player, u32 slot, u32 flag);
 
@@ -12,7 +12,7 @@ u16 DrawListEntryMarks(u16 place, u16 location) {
     u16 count = 0;
     s32 i;
 
-    if (PLACE_ZONE(LOCATION_CARD(location).zone) == ZONE_GRAVEYARD && !F_0805AC58(0, location)) {
+    if (PLACE_ZONE(LOCATION_CARD(location).zone) == ZONE_GRAVEYARD && !CanSpecialSummonFromGraveyard(0, location)) {
         for (i = 0; i <= 1; i++) {
             CardListScreen.bg_maps[1][0][place + i] = MAP_TILE(i + 0x2DE, 14);
             CardListScreen.bg_maps[1][0][place + 32 + i] = MAP_TILE(i + 0x2E0, 14);

@@ -134,7 +134,7 @@ RunResponseStep:
     lsr	r1, r1, #31
     add	r0, r4, #0
     movs	r2, #1
-    bl	F_080315DC
+    bl	HasCardThatCanRespond
     cmp	r0, #0
     beq	.L_skip_37
     ldr	r2, [r4, #24]
@@ -163,7 +163,7 @@ RunResponseStep:
     lsr	r1, r1, #31
     add	r0, r4, #0
     movs	r2, #0
-    bl	F_080315DC
+    bl	HasCardThatCanRespond
     cmp	r0, #0
     beq	.L_skip_37
     ldr	r2, [r4, #48]

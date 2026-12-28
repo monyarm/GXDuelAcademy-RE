@@ -310,7 +310,7 @@ BuildAiSummonList:
     movs	r0, #1
     add	r1, r4, #0
     add	r2, sp, #48
-    bl	F_0805A5EC
+    bl	ListRitualCandidates
     add	r5, r0, #0
     movs	r4, #0
     add	r7, sp, #48

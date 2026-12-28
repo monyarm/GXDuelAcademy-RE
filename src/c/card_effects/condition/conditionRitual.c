@@ -9,7 +9,7 @@ s32 ConditionRitual(struct CardEffectArgs *args, u32 target) {
         if (IsTributingAllowed() == 0) {
             return 0;
         } else {
-            if ((s32)F_0805A5EC(args->player, args->location, candidates) > 0) {
+            if ((s32)ListRitualCandidates(args->player, args->location, candidates) > 0) {
                 return 1;
             } else {
                 return 0;

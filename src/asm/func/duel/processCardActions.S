@@ -150,7 +150,7 @@ ProcessCardActions:
     ldr	r5, =ActionQueue + ActionQueue_move_count
 .L_loop_3:
     ldrb	r4, [r5, #0]
-    bl	F_08015E78
+    bl	ProcessMovedCardEffects
     ldrb	r1, [r5, #0]
     cmp	r1, r4
     bne	.L_loop_3
@@ -956,7 +956,7 @@ ProcessCardActions:
     ldr	r5, =ActionQueue + ActionQueue_move_count
 .L_loop_4:
     ldrb	r4, [r5, #0]
-    bl	F_08015E78
+    bl	ProcessMovedCardEffects
     ldrb	r3, [r5, #0]
     cmp	r3, r4
     bne	.L_loop_4
@@ -2960,7 +2960,7 @@ ProcessCardActions:
     cmp	r3, #0
     beq	.L_skip_165
     ldr	r0, [sp, #52]
-    bl	F_0802D23C
+    bl	TriggerMajiGirePandaEffect
 .L_skip_165:
     ldr	r0, =ActionQueue
     ldr	r4, =ActionQueue_move_count

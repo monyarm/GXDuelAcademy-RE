@@ -4,7 +4,7 @@
 void QueueActionParams(u32 action, u32 a, u32 b);
 void TriggerCardEffectEvent(s32 player, s32 event, s32 location);
 void QueueShowDeckTopCard(s32 player, s32 location);
-void F_08019BDC(s32 player, s32 location, s32 face_down, u16 activate_flip_effect);
+void ApplyCardFaceChange(s32 player, s32 location, s32 face_down, u16 activate_flip_effect);
 
 void FlipFieldCard(s32 player, s32 location, u16 activate_flip_effect) {
     s32 face_down;
@@ -14,5 +14,5 @@ void FlipFieldCard(s32 player, s32 location, u16 activate_flip_effect) {
     else TriggerCardEffectEvent(DUEL_FIELD->select.turn_player, 9, location);
     face_down = 0;
     if (!LOCATION_CARD(location).face_up) face_down = 1;
-    F_08019BDC(player, location, face_down, activate_flip_effect);
+    ApplyCardFaceChange(player, location, face_down, activate_flip_effect);
 }

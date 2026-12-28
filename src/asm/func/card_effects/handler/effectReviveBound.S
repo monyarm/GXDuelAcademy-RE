@@ -309,7 +309,7 @@ EffectReviveBound:
     lsl	r1, r3, #23
     lsr	r1, r1, #24
     ldrb	r2, [r6, #9]
-    bl	F_0801A600
+    bl	EquipCard
     b	.L_skip_2
     .ltorg
 .L_skip_25:

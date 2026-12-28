@@ -820,7 +820,7 @@ F_08066B24:
     lsl	r2, r2, #11
     lsr	r2, r2, #24
     add	r0, r5, #0
-    bl	F_0801A600
+    bl	EquipCard
     movs	r0, #2
     mov	r1, sl
     ldrb	r1, [r1, #0]

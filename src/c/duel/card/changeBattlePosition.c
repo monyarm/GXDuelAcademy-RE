@@ -11,7 +11,7 @@ void QueueShowDeckTopCard(u32 player, u32 location);
 void TriggerCardEffectEvent(u32 player, u32 event, u32 location);
 s32 TryTriggerCardEffect(u32 trigger, u32 value);
 s32 CanActivateOutsideChain(u32 player, u32 location);
-u16 F_08019BDC(u32 player, u32 location, u32 face_down, u16 activate_flip_effect);
+u16 ApplyCardFaceChange(u32 player, u32 location, u32 face_down, u16 activate_flip_effect);
 
 #define TRIGGER EFFECT_TRIGGER(LOCATION_PLAYER(LOCATION_CARD(location).zone), event, ORIGIN_MONSTER, location)
 
@@ -29,7 +29,7 @@ void ChangeBattlePosition(u32 player, u16 location, u16 turns, u16 activate_flip
         u32 face_down = 0;
 
         if (!LOCATION_CARD(location).face_up) face_down = 1;
-        done = F_08019BDC(player, location, face_down, activate_flip_effect);
+        done = ApplyCardFaceChange(player, location, face_down, activate_flip_effect);
     }
     if (LOCATION_CARD(location).defense_position) {
         switch (card_number_to_id[LOCATION_CARD(location).card]) {

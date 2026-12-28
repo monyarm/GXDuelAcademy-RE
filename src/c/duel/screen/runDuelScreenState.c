@@ -2,7 +2,7 @@
 #include "structs/DuelState.h"
 
 void RunSelectScreen(void);
-void F_0800AA3C(void);
+void RunPointingHandScreen(void);
 void RunHighlightScreen(void);
 void RunCardMoveScreen(void);
 void RunCardAnimationScreen(void);
@@ -35,7 +35,7 @@ s32 RunDuelScreenState(void) {
                 RunSelectScreen();
                 break;
             case DUEL_SCREEN_UNK_2:
-                F_0800AA3C();
+                RunPointingHandScreen();
                 break;
             case DUEL_SCREEN_HIGHLIGHT:
                 RunHighlightScreen();

@@ -2,7 +2,7 @@
 #include "structs/DuelState.h"
 #include "structs/ScriptedDuel.h"
 
-s32 F_08022868(void);
+s32 RunActionQueue(void);
 s32 RefreshCardStatsWhenDue(void);
 u16 RunMessageOverDuel(void);
 s32 ProcessTargetSelectRequest(void);
@@ -15,7 +15,7 @@ void QueueActionParam(u32 action, u32 param);
 s32 RunScriptedDuel(void) {
     if (DuelState.screen_running) return 0;
     if (DuelState.overlay) return 0;
-    if (F_08022868()) return 0;
+    if (RunActionQueue()) return 0;
     if (!RefreshCardStatsWhenDue()) return 0;
     if (RunMessageOverDuel()) return 0;
     if (ProcessTargetSelectRequest()) return 0;

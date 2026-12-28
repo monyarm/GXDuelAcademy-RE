@@ -6,7 +6,7 @@ extern s32 card_stats[];
 void DrawPasswordCardName(u16 card) {
     s32 colors;
     InitTextCanvas(14, 2);
-    F_080026DC(card);
+    DrawCardName(card);
     if (CARD_STATS_IS_MONSTER(card_stats[card])) {
         colors = 2056;
     } else {

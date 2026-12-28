@@ -16,7 +16,7 @@ extern const StepFunc duel_phase_steps[];
 
 s32 QueueDuelCommandNoArgs(u16 command);
 void RunDuelTimer(void);
-s32 F_08022868(void);
+s32 RunActionQueue(void);
 s32 RunReceivedAction(void);
 u16 RefreshCardStatsWhenDue(void);
 u16 RunMessageOverDuel(void);
@@ -43,7 +43,7 @@ s32 RunDuelFrame(void) {
             RunDuelTimer();
             return 0;
         }
-        if (F_08022868()) return 0;
+        if (RunActionQueue()) return 0;
         if (SysState.duel_linked && DuelEngine.received_action_pending && RunReceivedAction()) return 0;
         if (!RefreshCardStatsWhenDue()) return 0;
         SysState.vblank_timer_on = 1;

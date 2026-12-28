@@ -5,13 +5,13 @@ s32 RunDemoDuelScript(void) {
     u16 result;
     switch (SysState.duel) {
         case 65:
-            result = F_08006F44();
+            result = RunPowerBondDemoScript();
             return result;
         case 80:
             result = StateMachineDuelScreen();
             return result;
         case 129:
-            result = F_08007A08();
+            result = RunCyberEndDemoScript();
             return result;
         default:
             return 1;

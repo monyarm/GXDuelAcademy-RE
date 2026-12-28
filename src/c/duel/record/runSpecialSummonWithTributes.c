@@ -9,7 +9,7 @@ void ActionMoveCard(u32 location, u32 settings);
 void CleanupCardActions(void);
 void ProcessCardActions(void);
 void SendCardToGraveyard(u32 location, u32 reason, u32 source);
-void F_080185D4(void);
+void CheckExodiaNecross(void);
 s32 FinishSummon(u32 player, u32 location, u32 kind, u32 flags);
 void QueueActionParams(u16 action, u16 a, u16 b);
 void TriggerCardEffectEvent(u32 player, u16 event, u32 cards);
@@ -40,7 +40,7 @@ s32 RunSpecialSummonWithTributes(void) {
             MonsterRecord.step++;
             return 0;
         case 1:
-            F_080185D4();
+            CheckExodiaNecross();
             MonsterRecord.step++;
             return 0;
         case 2:

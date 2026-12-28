@@ -5,7 +5,7 @@
 #include "structs/MonsterRecord.h"
 
 void ActionMoveCard(u32 location, u32 settings);
-void F_080185D4(void);
+void CheckExodiaNecross(void);
 s32 FinishSummon(u32 player, u32 location, u32 kind, u32 flags);
 void QueueActionParams(u16 action, u16 a, u16 b);
 
@@ -21,7 +21,7 @@ s32 RunSpecialSummon(void) {
             MonsterRecord.step++;
             return 0;
         case 1:
-            F_080185D4();
+            CheckExodiaNecross();
             MonsterRecord.step++;
             return 0;
         case 2:

@@ -9,7 +9,7 @@ void DrawLevelOrSubtype(u32 card);
 void DrawScrolledCardText(s32 y);
 void ScrollCardDetailBackground(void);
 u16 FadeInCardDetail(void);
-u16 F_080039E8(void);
+u16 UpdateCardDetailScreen(void);
 u16 FadeOutCardDetail(void);
 
 /* 1 once it is closed */
@@ -37,7 +37,7 @@ u16 RunCardDetailScreen(void) {
             DrawLevelOrSubtype(CardDetailScreen.card);
             DrawScrolledCardText(CardDetailScreen.text_scroll);
             ScrollCardDetailBackground();
-            if (F_080039E8() || time_up) CardDetailScreen.step++;
+            if (UpdateCardDetailScreen() || time_up) CardDetailScreen.step++;
             return 0;
         case 3:
             if (CardDetailScreen.timer_shown && IsDuelTimed()) DrawDuelTimer(Duelist[0].timer);

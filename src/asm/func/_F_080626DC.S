@@ -216,7 +216,7 @@ F_080626DC:
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     add	r0, r7, #0
-    bl	F_0801F980
+    bl	CanAttackDirectly
     cmp	r0, #0
     beq	.L_skip_10
     ldr	r0, =Duelist

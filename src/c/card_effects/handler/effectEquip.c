@@ -26,7 +26,7 @@ s32 EffectEquip(struct CardEffectArgs *args, s32 target, s32 unused1, s32 unused
                 QueueActionParam(PLAYER_ACTION(args->player, ACTION_RESET_TURN_COUNTER), args->location);
                 break;
         }
-        F_0801A600(args->player, args->location, args->targets[0]);
+        EquipCard(args->player, args->location, args->targets[0]);
     }
     return 0;
 }

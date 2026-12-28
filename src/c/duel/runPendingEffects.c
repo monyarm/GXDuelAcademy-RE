@@ -7,10 +7,10 @@
 #include "structs/DuelProgress.h"
 
 void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
-s32 F_080595CC(void);
+s32 RunEffectActivation(void);
 void ListPendingEffects(void);
 u16 RunChainBuilding(void);
-u16 F_08023D6C(void);
+u16 RunChainResolution(void);
 s32 RunResponse(u32);
 void RequestTargetSelectList(u32 player, const u8 *locations, u32 count);
 void CopyTargetSelectResult(u8 *locations, s32 count);
@@ -24,7 +24,7 @@ s32 RunPendingEffects(void) {
             return 0;
     }
     if (!MonsterRecord.active && !DUEL_FIELD->select.command_running && DUEL_FIELD->select.phase_step != 3) {
-        if (F_080595CC()) return 1;
+        if (RunEffectActivation()) return 1;
         if (EffectContext.pending_count && !EffectContext.chain_step && !EffectContext.resolve_step) {
             switch (EffectContext.pending_step) {
                 case 0:
@@ -74,7 +74,7 @@ s32 RunPendingEffects(void) {
             }
         }
         if (RunChainBuilding()) return 1;
-        if (F_08023D6C()) return 1;
+        if (RunChainResolution()) return 1;
     }
     if (RunResponse(0)) return 1;
     return 0;

@@ -6,7 +6,7 @@
 #include "structs/SysState.h"
 #include "structs/DuelProgress.h"
 
-s32 F_0802F9C4(void);
+s32 UpdateNegatedCards(void);
 void RefreshAllCardStats(void);
 void QueueDuelCommandNoArgs(u16 command);
 
@@ -19,7 +19,7 @@ s32 RefreshCardStatsWhenDue(void) {
             case 4:
             case 5:
             case 6:
-                if (EffectContext.chain_step == 0 && EffectContext.respond_step == 0 && F_0802F9C4())
+                if (EffectContext.chain_step == 0 && EffectContext.respond_step == 0 && UpdateNegatedCards())
                     return 0;
                 if (DUEL_FIELD->select.stats_refresh_pending) {
                     if (SysState.duel_linked) {

@@ -5,7 +5,7 @@
 #include "structs/BattleState.h"
 #include "structs/Duelist.h"
 
-void F_080205E0(struct BattleState *battle, u32 player, u16 zero_atk);
+void CalculateBattle(struct BattleState *battle, u32 player, u16 zero_atk);
 
 /* tries out an attack; a monster that removes the one it fights counts as destroying it, but the test takes a
    card's number for its id and never succeeds */
@@ -15,7 +15,7 @@ void WeighAttack(struct AttackPlan *plan) {
     battle->attacker = plan->attacker;
     battle->target = plan->target;
     battle->direct_attack = plan->direct;
-    F_080205E0(battle, 1, 0);
+    CalculateBattle(battle, 1, 0);
     plan->score = battle->sides[0].damage - battle->sides[1].damage;
     plan->result = battle->sides[0].destroyed;
     plan->result = (s32)plan->result | (battle->sides[1].destroyed ? ATTACK_DESTROYS_ATTACKER : 0);

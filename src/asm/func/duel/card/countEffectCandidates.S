@@ -2344,7 +2344,7 @@ CountEffectCandidates:
     bhi	.L_F_0805C204_skip_2
     mov	r0, r8
     add	r1, r4, #0
-    bl	F_0805AC58
+    bl	CanSpecialSummonFromGraveyard
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_F_0805C204_skip_2
@@ -3263,7 +3263,7 @@ CountEffectCandidates:
     bhi	.L_F_0805C9E4_skip_2
     mov	r0, r8
     add	r1, r4, #0
-    bl	F_0805AC58
+    bl	CanSpecialSummonFromGraveyard
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_F_0805C9E4_skip_2
@@ -3331,7 +3331,7 @@ CountEffectCandidates:
     bhi	.L_F_0805CA7C_skip_2
     mov	r0, r8
     add	r1, r4, #0
-    bl	F_0805AC58
+    bl	CanSpecialSummonFromGraveyard
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_F_0805CA7C_skip_2
@@ -5333,7 +5333,7 @@ CountEffectCandidates:
     bne	.L_F_0805DB9C_skip_2
     mov	r0, r8
     add	r1, r5, #0
-    bl	F_0805AC58
+    bl	CanSpecialSummonFromGraveyard
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_F_0805DB9C_skip_2
@@ -6331,7 +6331,7 @@ CountEffectCandidates:
     bhi	.L_F_0805E414_skip_2
     mov	r0, r8
     add	r1, r4, #0
-    bl	F_0805AC58
+    bl	CanSpecialSummonFromGraveyard
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_F_0805E414_skip_2
@@ -7767,7 +7767,7 @@ CountEffectCandidates:
     bhi	.L_F_0805F034_skip_2
     mov	r0, r8
     add	r1, r4, #0
-    bl	F_0805AC58
+    bl	CanSpecialSummonFromGraveyard
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_F_0805F034_skip_2
@@ -8867,7 +8867,7 @@ CountEffectCandidates:
     bhi	.L_F_0805F954_skip_2
     add	r1, r4, #0
     mov	r0, r8
-    bl	F_0805AC58
+    bl	CanSpecialSummonFromGraveyard
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_F_0805F954_skip_2
@@ -10195,7 +10195,7 @@ CountEffectCandidates:
     beq	.L_F_080604CC_skip_2
     mov	r0, r8
     add	r1, r4, #0
-    bl	F_0805AC58
+    bl	CanSpecialSummonFromGraveyard
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_F_080604CC_skip_2
@@ -10257,7 +10257,7 @@ CountEffectCandidates:
     beq	.L_F_08060554_skip_2
     mov	r0, r8
     add	r1, r4, #0
-    bl	F_0805AC58
+    bl	CanSpecialSummonFromGraveyard
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_F_08060554_skip_2
@@ -11678,7 +11678,7 @@ CountEffectCandidates:
     beq	.L_F_08061124_skip_2
     add	r1, r4, #0
     mov	r0, r8
-    bl	F_0805AC58
+    bl	CanSpecialSummonFromGraveyard
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_F_08061124_skip_2

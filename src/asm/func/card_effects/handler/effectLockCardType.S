@@ -567,7 +567,7 @@ EffectLockCardType:
     b	.L_skip_8
     .ltorg
 .L_skip_6:
-    bl	F_0802F9C4
+    bl	UpdateNegatedCards
 .L_skip_2:
     movs	r0, #0
 .L_skip_8:

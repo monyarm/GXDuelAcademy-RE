@@ -5,7 +5,7 @@
 
 extern const u8 demo_cyber_end_setup[];
 
-void F_08007F58(const void *setup, u32 count);
+void LoadDemoDuelSetup(const void *setup, u32 count);
 
 void SetUpCyberEndDemo(void) {
     struct DuelField *field = DUEL_FIELD;
@@ -20,6 +20,6 @@ void SetUpCyberEndDemo(void) {
             field->select.turn += 14;
             break;
     }
-    F_08007F58(demo_cyber_end_setup, 17);
+    LoadDemoDuelSetup(demo_cyber_end_setup, 17);
     DUEL_FIELD->select.turn_player = 1;
 }

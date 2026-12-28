@@ -5,7 +5,7 @@
 #include "structs/Duelist.h"
 
 u16 TestCardFlagAt(u32 location, u32 flag);
-u16 F_08030834(struct CardEffectArgs *, struct CardEffectArgs *);
+u16 CanActivateCardEffect(struct CardEffectArgs *, struct CardEffectArgs *);
 void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
 
 u32 CanActivateInResponse(struct CardEffectArgs *link, s32 location) {
@@ -15,7 +15,7 @@ u32 CanActivateInResponse(struct CardEffectArgs *link, s32 location) {
         LoadDataInWordChuncks(&own, link, sizeof(own));
         own.player = LOCATION_PLAYER(LOCATION_CARD(location).zone);
         own.location = location;
-        return F_08030834(&own, link);
+        return CanActivateCardEffect(&own, link);
     }
     return 0;
 }

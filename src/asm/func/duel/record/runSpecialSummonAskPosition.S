@@ -313,7 +313,7 @@ RunSpecialSummonAskPosition:
     b	.L_skip_13
     .ltorg
 .L_case_4:
-    bl	F_080185D4
+    bl	CheckExodiaNecross
 .L_skip_7:
     ldr	r2, =MonsterRecord
     add	r2, #94

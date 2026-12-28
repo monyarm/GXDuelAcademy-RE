@@ -170,7 +170,7 @@ F_08063358:
     b	.L_skip_7
     .ltorg
 .L_skip_3:
-    bl	F_08061D10
+    bl	IsBattleInvalid
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_8

@@ -7,7 +7,7 @@ void DrawCardNameOnBg(u16 card) {
     s32 row, column;
 
     InitTextCanvas(14, 2);
-    F_080026DC(card);
+    DrawCardName(card);
     CopyTextToBg(BG_TILE_ADDRESS(2, 2), 0);
     for (row = 0; row <= 1; row++) {
         for (column = 0; column <= 13; column++) map[column] = tile++;

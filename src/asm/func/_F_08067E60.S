@@ -109,7 +109,7 @@ F_08067E60:
     lsl	r3, r3, #11
     lsr	r3, r3, #24
     add	r0, r7, #0
-    bl	F_0801AE7C
+    bl	InflictBattleDamage
     movs	r0, #1
     sub	r4, r0, r7
     ldr	r1, [r5, #0]
@@ -120,7 +120,7 @@ F_08067E60:
     lsl	r3, r3, #11
     lsr	r3, r3, #24
     add	r0, r4, #0
-    bl	F_0801AE7C
+    bl	InflictBattleDamage
     mov	r0, r8
     mul	r0, r7
     add	r0, r9
@@ -150,7 +150,7 @@ F_08067E60:
     lsl	r3, r3, #11
     lsr	r3, r3, #24
     add	r0, r7, #0
-    bl	F_0801AE7C
+    bl	InflictBattleDamage
     mov	r0, r8
     mul	r0, r7
     add	r0, r9
@@ -175,7 +175,7 @@ F_08067E60:
     lsl	r3, r3, #11
     lsr	r3, r3, #24
     add	r0, r4, #0
-    bl	F_0801AE7C
+    bl	InflictBattleDamage
     mov	r0, r8
     mul	r0, r4
     add	r0, r9
@@ -210,7 +210,7 @@ F_08067E60:
     lsl	r3, r3, #11
     lsr	r3, r3, #24
     add	r0, r7, #0
-    bl	F_0801AE7C
+    bl	InflictBattleDamage
     ldr	r1, =Duelist
     ldr	r0, =DUELIST_SIZE
     mul	r0, r7
@@ -687,7 +687,7 @@ F_08067E60:
     lsl	r3, r4, #19
     lsr	r3, r3, #24
     add	r0, r7, #0
-    bl	F_0801AE7C
+    bl	InflictBattleDamage
     mov	r0, r9
     mul	r0, r7
     add	r0, sl
@@ -724,7 +724,7 @@ F_08067E60:
     lsl	r3, r4, #19
     lsr	r3, r3, #24
     add	r0, r5, #0
-    bl	F_0801AE7C
+    bl	InflictBattleDamage
     mov	r0, r8
     ldr	r1, [r0, #0]
     ldr	r2, [r6, #0]
@@ -734,7 +734,7 @@ F_08067E60:
     lsl	r3, r4, #19
     lsr	r3, r3, #24
     add	r0, r7, #0
-    bl	F_0801AE7C
+    bl	InflictBattleDamage
     mov	r0, r9
     mul	r0, r5
     add	r0, sl
@@ -768,7 +768,7 @@ F_08067E60:
     lsl	r3, r4, #19
     lsr	r3, r3, #24
     add	r0, r5, #0
-    bl	F_0801AE7C
+    bl	InflictBattleDamage
     mov	r0, r9
     mul	r0, r5
     add	r0, sl
@@ -799,7 +799,7 @@ F_08067E60:
     lsl	r3, r0, #19
     lsr	r3, r3, #24
     add	r0, r5, #0
-    bl	F_0801AE7C
+    bl	InflictBattleDamage
     ldr	r1, =Duelist
     ldr	r0, =DUELIST_SIZE
     mul	r0, r5
@@ -821,7 +821,7 @@ F_08067E60:
     movs	r3, #1
     neg	r3, r3
     add	r0, r5, #0
-    bl	F_0801AE7C
+    bl	InflictBattleDamage
     ldr	r1, =Duelist
     mov	r9, r1
     ldr	r0, =DUELIST_SIZE
