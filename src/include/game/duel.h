@@ -270,7 +270,7 @@ enum Action
     ACTION_ATTACK_MONSTER = 96, /* parameters: the attacker, the attacked monster */
     ACTION_ATTACK_DIRECTLY = 97,
     ACTION_END_BATTLE = 100,
-    ACTION_UNK_101 = 101,       /* sets bit 3 of 0x02020C21 */
+    ACTION_ZERO_ATTACKER_ATK = 101, /* Fairy Box: the attacker's ATK becomes 0 for this battle */
     ACTION_NEGATE_ATTACK = 102, /* parameter: the attacker; the battle goes to its last step */
     /* parameters: who speaks and, in the high byte, with which picture; the address of the text */
     ACTION_SHOW_CUT_IN = 256,

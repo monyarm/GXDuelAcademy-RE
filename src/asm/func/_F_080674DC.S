@@ -61,7 +61,7 @@ F_080674DC:
     bl	.L_F_08067E18
     .ltorg
 .L_skip_3:
-    bl	F_08066668
+    bl	RewindBattleIfInvalid
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_4
@@ -553,7 +553,7 @@ F_080674DC:
     b	.L_skip_59
     .ltorg
 .L_case_2:
-    bl	F_08066668
+    bl	RewindBattleIfInvalid
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_58
@@ -577,7 +577,7 @@ F_080674DC:
 .L_skip_58:
     add	r0, r7, #0
     movs	r1, #0
-    bl	F_08021A78
+    bl	EvaluateBattle
     ldr	r4, =BattleState
     mov	r8, r4
     movs	r0, #1
@@ -997,7 +997,7 @@ F_080674DC:
 .L_case_9:
     add	r0, r7, #0
     movs	r1, #1
-    bl	F_08021A78
+    bl	EvaluateBattle
     ldr	r1, =BattleState
     movs	r0, #2
 .L_skip_87:

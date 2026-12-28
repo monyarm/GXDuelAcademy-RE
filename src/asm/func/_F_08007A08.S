@@ -406,7 +406,7 @@ F_08007A08:
     bl	QueueActionParams3
     movs	r0, #0
     movs	r1, #0
-    bl	F_08021A78
+    bl	EvaluateBattle
     ldr	r2, =Duelist
     ldr	r4, =0x00005634
     add	r2, r2, r4

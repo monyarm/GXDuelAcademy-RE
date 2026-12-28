@@ -14,37 +14,49 @@ enum BattleShown
 /* one player's side of a battle */
 struct BattleSide
 {
-    s32 damage;            /* to the player */
-    u8 destroyed:1;        /* the monster */
-    u8 defense_position:1; /* its card was in defense position when the attack was declared */
-    u8 unk_4_2:6;
-    u8 unk_5[7];
-    s32 values[2]; /* only of the second: what the battle compares, by player */
-    u16 shown;     /* and this too: enum BattleShown */
-    u8 unused_16[2];
+    u8 location;       /* the card being compared, LOCATION_NONE if there is none */
+    u8 race_attribute; /* the card's race (bits 0..4) and attribute (bits 5..7), as DuelCard stores them */
+    u8 unused_2[2];
+    s32 atk;          /* its ATK when the attack was declared */
+    s32 def;          /* its DEF when the attack was declared */
+    s32 battle_value; /* what the battle compares: the attacker's ATK, the defender's ATK or DEF */
+    s32 damage;       /* the battle damage to its player */
+    u8 destroyed:1;   /* by this battle */
+    u8 defense_position:1;
+    /* destroyed at the end of the Damage Step by Sword of Dragon's Soul */
+    u8 destroy_after_battle:1;
+    u8 unused_4_3:5;
+    u8 unused_15[3];
 };
+ASSERT_SIZE(BattleSide, 0x18);
 
 /* the attack being carried out (the battle steps _F_08062E78, _F_08067E60, ... run) */
 struct BattleState
 {
     u8 direct_attack:1;
-    u8 attack_negated:1;
-    u8 unk_0_2:3;
-    u16 unk_0_5:5 __attribute__((packed));
-    u8 unk_1_2:1;
-    u8 unk_1_3:1;
+    u8 attack_negated:1; /* set when Kiseitai or Blast Sphere calls the battle off */
+    u8 attack_again:1;   /* another attack of the same monster (Black Luster Soldier - Envoy, Element Dragon) */
+    u8 unk_0_3:1;        /* set for a target with a flip or special battle effect */
+    u8 unused_0_4:1;
+    u16 unused_0_5:5 __attribute__((packed));
+    u8 unused_1_2:1;
+    u8 attacker_atk_zeroed:1; /* Fairy Box: the battle treats the attacker's ATK as 0 */
     u8 ended:1;
     u16 attacker:8 __attribute__((packed));
     u16 target:8 __attribute__((packed)); /* the location of the attacked monster, 0xFF none */
     u16 target_defense_position:1;        /* the target card's position when the attack was declared */
     u16 target_face_up:1;
     u16 unused_3_7:1;
-    u8 unk_4[6];
+    u8 unused_4[6];
     u8 step;
     u8 substep;
-    u8 unk_C[0x14];
+    u8 unused_C[4]; /* cleared with step and substep, never read */
     struct BattleSide sides[2];
-    u8 unk_50[0xC];
+    u8 unused_40[4];
+    s32 values[2]; /* what the battle picture compares, by player */
+    u16 shown;     /* enum BattleShown */
+    u8 unused_4E[2];
+    u8 unused_50[0xC];
     u8 monsters[5]; /* the attacked player's when the attack was declared, LOCATION_NONE for an empty zone */
     u8 unused_61[3];
 };

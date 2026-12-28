@@ -26,7 +26,7 @@ void DrawAtkDefValue(s32 player, s32 value, s32 defense);
 void DrawDamage(s32 player, s32 number, u16 animated);
 void DrawTextMaskOnTiles(void *dst, u32 colors);
 
-#define VALUES      (BattleState.sides[1].values)
+#define VALUES      (BattleState.values)
 #define NEXT_STEP() DuelFieldState.show_step++
 #define BG_HOFS(bg) (*(u16 *)((u8 *)&REG_BG0HOFS + (bg) * 4))
 #define BG_VOFS(bg) (*(u16 *)((u8 *)&REG_BG0VOFS + (bg) * 4))
@@ -41,7 +41,7 @@ s32 RunBattlePicture(u16 value, u16 value2, u16 shown) {
             if (FadeIn(SAVE_ANIMATION_SPEED + 1)) {
                 VALUES[0] = value;
                 VALUES[1] = value2;
-                BattleState.sides[1].shown = shown;
+                BattleState.shown = shown;
                 for (player = 0; player < 2; player++) {
                     InitTextCanvas8bpp(14, 2);
                     if (SHOWN(BATTLE_SHOWS_DEF)) DrawAtkDefValue(player, VALUES[player], 1);

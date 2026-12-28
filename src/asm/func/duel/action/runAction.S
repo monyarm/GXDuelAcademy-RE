@@ -614,7 +614,7 @@ RunAction:
     bl	ActionEndBattle
     b	.L_skip_2
 .L_case_101:
-    bl	F_0801B9A0
+    bl	ActionZeroAttackerAtk
     b	.L_skip_2
 .L_case_102:
     bl	ActionNegateAttack

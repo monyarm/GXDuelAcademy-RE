@@ -33,7 +33,7 @@ s32 BeginBattlePhaseStep(u32 player) {
             DUEL_FIELD->select.phase_substep++;
             return 0;
         default:
-            BattleState.unk_0_5 = 0;
+            BattleState.unused_0_5 = 0;
             BattleState.ended = 0;
             break;
     }

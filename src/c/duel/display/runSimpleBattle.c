@@ -7,7 +7,7 @@
 
 void DrawSimpleBattle(u16 step, u16 shown);
 
-#define VALUES      (BattleState.sides[1])
+#define VALUES      (BattleState)
 #define NEXT_STEP() DuelFieldState.show_step++
 
 /* the battle without its picture: shows the values of both monsters and the damage; 1 at the end */

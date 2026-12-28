@@ -371,7 +371,7 @@ F_08066B24:
     add	r0, #1
     strb	r0, [r1, #11]
 .L_case_2:
-    bl	F_08066668
+    bl	RewindBattleIfInvalid
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_19
@@ -514,7 +514,7 @@ F_08066B24:
     b	.L_skip_25
     .ltorg
 .L_case_3:
-    bl	F_08066668
+    bl	RewindBattleIfInvalid
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_26
@@ -866,7 +866,7 @@ F_08066B24:
     b	.L_return
     .ltorg
 .L_case_4:
-    bl	F_08066668
+    bl	RewindBattleIfInvalid
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_39

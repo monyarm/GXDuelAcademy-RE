@@ -7,7 +7,7 @@ extern const s8 battle_shake[2][10];
 void AddOamEntry8bpp(u32 position, u32 shape, u16 tile);
 void DrawDamage(s32 player, s32 number, u16 animated);
 
-#define VALUES (BattleState.sides[1].values)
+#define VALUES (BattleState.values)
 
 /* the cards of a battle, one that was hit shaking; `shown`: enum BattleShown */
 void DrawSimpleBattle(u16 step, u16 shown) {

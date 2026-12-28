@@ -16,8 +16,8 @@ s32 RunBattleSteps(void *work) {
         if (((s16 (*)(void *))battle_steps[BattleState.step])(work)) {
             BattleState.step++;
             BattleState.substep = 0;
-            BattleState.unk_C[0] = 0;
-            BattleState.unk_C[1] = 0;
+            BattleState.unused_C[0] = 0;
+            BattleState.unused_C[1] = 0;
             if (HandleWinCondition()) {
                 END_DUEL();
                 return 1;
