@@ -21,12 +21,12 @@ struct Dialogue
     u16 variable_count;
     u8 unused_3E[2];
     const void *text;
-    u8 unk_44[0x100];
-    u16 text_color;  /* 1 to 4 (#C) */
-    u16 line_length; /* of the line being shown, in letters */
-    u16 line;        /* its place in the ring of lines drawn */
-    u16 row;         /* where it goes in the box */
-    u16 column;      /* of the next letter */
+    char formatted_text[0x100]; /* the text FormatTextProcessor draws, after its format codes */
+    u16 text_color;             /* 1 to 4 (#C) */
+    u16 line_length;            /* of the line being shown, in letters */
+    u16 line;                   /* its place in the ring of lines drawn */
+    u16 row;                    /* where it goes in the box */
+    u16 column;                 /* of the next letter */
     u8 unused_14E[2];
     u32 speed; /* TEXT_SPEED */
     s32 (*functions[10])(u16);

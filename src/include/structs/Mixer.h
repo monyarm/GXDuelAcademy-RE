@@ -16,9 +16,9 @@ struct MixerVoice
     s32 left; /* bytes until the end or the loop */
     u16 step; /* of the phase per output sample; 4096: one byte */
     u16 phase;
-    u16 sample; /* bit 15: of the direct bank, else of the archive */
-    u8 flags;   /* enum MixerVoiceFlag */
-    u8 unk_F;
+    u16 sample;      /* bit 15: of the direct bank, else of the archive */
+    u8 flags;        /* enum MixerVoiceFlag */
+    u8 volume;       /* of the note, before the pan */
     u8 volume_right; /* 128: full */
     u8 volume_left;
     s8 packed_value;
@@ -32,12 +32,12 @@ ASSERT_SIZE(MixerVoice, 0x18);
 /* plays what was mixed again later; the voices of EchoUnits[n] are the bit pairs of EchoVoices holding n + 1 */
 struct EchoUnit
 {
-    s8 *buffer; /* 256 blocks of 16 (left, right) samples; NULL: unit not in use */
-    u32 unk_4;
-    u8 delay;      /* blocks, for the rate of the mixer */
-    u8 base_delay; /* for the highest rate */
-    u8 position;   /* the block played now */
-    u8 volume;     /* of the repeats; the voice itself is not changed */
+    s8 *buffer;        /* 256 blocks of 16 (left, right) samples; NULL: unit not in use */
+    u32 active_voices; /* voices that echo now (from voices, minus those the SFX slots take); bit 30: on */
+    u8 delay;          /* blocks, for the rate of the mixer */
+    u8 base_delay;     /* for the highest rate */
+    u8 position;       /* the block played now */
+    u8 volume;         /* of the repeats; the voice itself is not changed */
     union
     {
         u32 all;
@@ -49,7 +49,8 @@ struct EchoUnit
     } voices;
     u8 next_volume;
     u8 next_delay;
-    u8 unk_12[2];
+    s8 clear_countdown; /* from 60, while the volume is 0, until ClearEchoBuffer */
+    u8 unused_13;
 };
 ASSERT_SIZE(EchoUnit, 0x14);
 

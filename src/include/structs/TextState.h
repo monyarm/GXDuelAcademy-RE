@@ -35,23 +35,8 @@ struct TextState
     u8 unused_2C_1:7;
     u8 unused_2D[2];
     u8 unused_2F;
-    u8 unk_30;
-    u8 unk_31_0:1;
-    u8 unk_31_1:7;
-    u8 unk_32[4];
-    u8 unk_36;
-    u8 unk_37[1];
-    u8 unk_38;
-    u8 unk_39[3];
-    u8 unk_3C;
-    u8 unk_3D[0xEC3];
-    u32 unk_F00;
-    u8 unk_F04[5];
-    u8 unk_F09_0:4;
-    u8 unk_F09_4:2;
-    u8 unk_F09_6:2;
-    u8 unk_F0A[0x3126];
-    u16 unk_4030;
+    s8 echo_buffer[0x4000]; /* the two echo units' buffers (InitSoundWithTwoEchoUnits) */
+    u16 current_music;      /* the global CurrentMusic, at the same address */
     u8 unused_4032[2];
 };
 ASSERT_SIZE(TextState, 0x4034);

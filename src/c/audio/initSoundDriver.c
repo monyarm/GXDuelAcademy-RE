@@ -24,7 +24,7 @@ void InitSoundDriver(u8 **code) {
         unit->next_volume = 0;
         unit->volume = 0;
         unit->voices.all = 0;
-        unit->unk_4 = 0;
+        unit->active_voices = 0;
         unit->next_delay = 127;
         unit->base_delay = 127;
     }

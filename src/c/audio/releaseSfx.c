@@ -11,7 +11,7 @@ void ReleaseSfx(s32 sound) {
         if (slot->flags & SFX_PLAYING && slot->sound == sound) {
             slot->flags |= 4;
             if (slot->flags & 1) {
-                slot->unk_C = 1;
+                slot->delay = 1;
                 slot->flags &= ~1;
             }
         }

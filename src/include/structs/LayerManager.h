@@ -16,7 +16,7 @@ struct Layer
     struct ObjAnime body;
     struct ObjAnime eyes;
     struct ObjAnime mouth;
-    u8 unk_4C[0x58];
+    u8 unused_4C[0x58];
     u16 first_tile; /* of its OBJ tiles and colors */
     u16 first_color;
     u16 priority; /* of its OBJs */
@@ -74,7 +74,7 @@ enum LayerAnim
 /* what SysState.layers points at (InitLayers sets it up) */
 struct LayerManager
 {
-    u8 unk_0[4];
+    u8 unused_0[4];
     u16 count;     /* 1 or 2 */
     u16 flags;     /* enum LayersFlag */
     u16 load_step; /* of LoadLayer: body, face, animations */

@@ -9,7 +9,7 @@ void SetVoiceEcho(s32 index, s32 voice, s32 on) {
     if (voice >= MIXER_VOICE_COUNT) return;
     unit = &EchoUnits[index];
     if (unit->buffer == NULL || voice < 0) {
-        unit->unk_4 = 0;
+        unit->active_voices = 0;
         unit->voices.all = 0;
         return;
     }
