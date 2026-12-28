@@ -1,7 +1,7 @@
 {
  "domain": "versus_text",
  "description": "Two-byte prefix followed by the versus marker text.",
- "rom_consumer": "src/asm/func/_F_080E7A70.S",
+ "rom_consumer": "src/asm/func/system/runDebugMenu.S",
  "entries": [
   {
    "comment": "two-byte padding before the versus marker text",

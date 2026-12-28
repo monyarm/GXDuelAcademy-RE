@@ -100,7 +100,7 @@ EffectUnion:
     ldrh	r5, [r5, #0]
     lsl	r0, r5, #23
     lsr	r0, r0, #24
-    bl	F_08019884
+    bl	CleanupCardLinks
     movs	r0, #127
     b	.L_skip_13
     .ltorg

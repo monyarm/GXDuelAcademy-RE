@@ -451,7 +451,7 @@ DrawQuestionSprites:
     asr	r1, r1, #1
     add	r1, #8
     movs	r0, #8
-    bl	F_08095730
+    bl	DrawQuestionBoxBackground
     pop	{r3, r4, r5}
     mov	r8, r3
     mov	r9, r4

@@ -147,7 +147,7 @@ AnimateQuestionClosing:
     movs	r2, #6
     str	r2, [sp, #0]
     movs	r2, #1
-    bl	F_08095898
+    bl	DrawQuestionBoxColumn
     movs	r0, #128
     ldrh	r1, [r6, #6]
     sub	r0, r0, r1
@@ -164,7 +164,7 @@ AnimateQuestionClosing:
     movs	r2, #11
     str	r2, [sp, #0]
     movs	r2, #1
-    bl	F_08095898
+    bl	DrawQuestionBoxColumn
     ldrb	r3, [r5, #0]
     sub	r4, r4, r3
     lsr	r0, r4, #31
@@ -178,7 +178,7 @@ AnimateQuestionClosing:
     movs	r0, #112
     add	r1, r4, #0
     movs	r2, #2
-    bl	F_08095898
+    bl	DrawQuestionBoxColumn
     ldrh	r0, [r6, #6]
     cmp	r0, #7
     bls	.L_skip_10
@@ -222,7 +222,7 @@ AnimateQuestionClosing:
     movs	r2, #6
     str	r2, [sp, #0]
     movs	r2, #2
-    bl	F_08095898
+    bl	DrawQuestionBoxColumn
     movs	r0, #136
     ldrh	r6, [r6, #6]
     sub	r0, r0, r6
@@ -239,7 +239,7 @@ AnimateQuestionClosing:
     movs	r2, #10
     str	r2, [sp, #0]
     movs	r2, #2
-    bl	F_08095898
+    bl	DrawQuestionBoxColumn
     ldrb	r3, [r5, #0]
     sub	r4, r4, r3
     lsr	r0, r4, #31
@@ -273,7 +273,7 @@ AnimateQuestionClosing:
     movs	r2, #6
     str	r2, [sp, #0]
     movs	r2, #4
-    bl	F_08095898
+    bl	DrawQuestionBoxColumn
     movs	r0, #136
     ldrh	r6, [r6, #6]
     sub	r0, r0, r6
@@ -290,7 +290,7 @@ AnimateQuestionClosing:
     movs	r2, #8
     str	r2, [sp, #0]
     movs	r2, #4
-    bl	F_08095898
+    bl	DrawQuestionBoxColumn
     ldrb	r3, [r5, #0]
     sub	r4, r4, r3
     lsr	r0, r4, #31
@@ -325,7 +325,7 @@ AnimateQuestionClosing:
     movs	r2, #6
     str	r2, [sp, #0]
     movs	r2, #4
-    bl	F_08095898
+    bl	DrawQuestionBoxColumn
     movs	r0, #152
     mov	r2, r8
     ldrh	r2, [r2, #6]
@@ -343,7 +343,7 @@ AnimateQuestionClosing:
     movs	r2, #8
     str	r2, [sp, #0]
     movs	r2, #4
-    bl	F_08095898
+    bl	DrawQuestionBoxColumn
     mov	r1, r8
     ldrh	r0, [r1, #6]
     add	r0, #88
@@ -382,7 +382,7 @@ AnimateQuestionClosing:
     movs	r2, #6
     str	r2, [sp, #0]
     movs	r2, #4
-    bl	F_08095898
+    bl	DrawQuestionBoxColumn
     movs	r0, #168
     mov	r2, r8
     ldrh	r2, [r2, #6]
@@ -400,7 +400,7 @@ AnimateQuestionClosing:
     movs	r2, #8
     str	r2, [sp, #0]
     movs	r2, #4
-    bl	F_08095898
+    bl	DrawQuestionBoxColumn
     mov	r1, r8
     ldrh	r0, [r1, #6]
     add	r0, #72
@@ -417,7 +417,7 @@ AnimateQuestionClosing:
     movs	r6, #7
     str	r6, [sp, #0]
     movs	r2, #4
-    bl	F_08095898
+    bl	DrawQuestionBoxColumn
     movs	r0, #136
     mov	r2, r8
     ldrh	r2, [r2, #6]
@@ -458,7 +458,7 @@ AnimateQuestionClosing:
     movs	r2, #6
     str	r2, [sp, #0]
     movs	r2, #4
-    bl	F_08095898
+    bl	DrawQuestionBoxColumn
     movs	r0, #184
     mov	r2, r8
     ldrh	r2, [r2, #6]
@@ -476,7 +476,7 @@ AnimateQuestionClosing:
     movs	r2, #8
     str	r2, [sp, #0]
     movs	r2, #4
-    bl	F_08095898
+    bl	DrawQuestionBoxColumn
     mov	r1, r8
     ldrh	r0, [r1, #6]
     add	r0, #56
@@ -493,7 +493,7 @@ AnimateQuestionClosing:
     movs	r6, #7
     str	r6, [sp, #0]
     movs	r2, #4
-    bl	F_08095898
+    bl	DrawQuestionBoxColumn
     movs	r0, #152
     mov	r2, r8
     ldrh	r2, [r2, #6]
@@ -510,7 +510,7 @@ AnimateQuestionClosing:
     lsr	r1, r1, #16
     str	r6, [sp, #0]
     movs	r2, #4
-    bl	F_08095898
+    bl	DrawQuestionBoxColumn
     mov	r1, r8
     ldrh	r0, [r1, #6]
     add	r0, #88
@@ -527,7 +527,7 @@ AnimateQuestionClosing:
 .L_skip_12:
     str	r6, [sp, #0]
     movs	r2, #2
-    bl	F_08095898
+    bl	DrawQuestionBoxColumn
     movs	r0, #136
     mov	r2, r8
     ldrh	r2, [r2, #6]
@@ -545,7 +545,7 @@ AnimateQuestionClosing:
     str	r6, [sp, #0]
     movs	r2, #2
 .L_skip_13:
-    bl	F_08095898
+    bl	DrawQuestionBoxColumn
     ldrb	r3, [r5, #0]
     sub	r4, r4, r3
     lsr	r0, r4, #31
@@ -559,7 +559,7 @@ AnimateQuestionClosing:
     movs	r0, #104
     add	r1, r4, #0
     movs	r2, #4
-    bl	F_08095898
+    bl	DrawQuestionBoxColumn
     b	.L_skip_8
     .ltorg
 .L_case:
@@ -584,7 +584,7 @@ AnimateQuestionClosing:
     movs	r2, #6
     str	r2, [sp, #0]
     movs	r2, #4
-    bl	F_08095898
+    bl	DrawQuestionBoxColumn
     movs	r0, #200
     mov	r2, r8
     ldrh	r2, [r2, #6]
@@ -602,7 +602,7 @@ AnimateQuestionClosing:
     movs	r2, #8
     str	r2, [sp, #0]
     movs	r2, #4
-    bl	F_08095898
+    bl	DrawQuestionBoxColumn
     mov	r1, r8
     ldrh	r0, [r1, #6]
     add	r0, #40
@@ -619,7 +619,7 @@ AnimateQuestionClosing:
     movs	r6, #7
     str	r6, [sp, #0]
     movs	r2, #4
-    bl	F_08095898
+    bl	DrawQuestionBoxColumn
     movs	r0, #168
     mov	r2, r8
     ldrh	r2, [r2, #6]
@@ -636,7 +636,7 @@ AnimateQuestionClosing:
     lsr	r1, r1, #16
     str	r6, [sp, #0]
     movs	r2, #4
-    bl	F_08095898
+    bl	DrawQuestionBoxColumn
     mov	r1, r8
     ldrh	r0, [r1, #6]
     add	r0, #72
@@ -652,7 +652,7 @@ AnimateQuestionClosing:
     lsr	r1, r1, #16
     str	r6, [sp, #0]
     movs	r2, #4
-    bl	F_08095898
+    bl	DrawQuestionBoxColumn
     movs	r0, #136
     mov	r2, r8
     ldrh	r2, [r2, #6]
@@ -669,7 +669,7 @@ AnimateQuestionClosing:
     lsr	r1, r1, #16
     str	r6, [sp, #0]
     movs	r2, #4
-    bl	F_08095898
+    bl	DrawQuestionBoxColumn
     ldrb	r3, [r5, #0]
     sub	r4, r4, r3
     lsr	r0, r4, #31
@@ -682,7 +682,7 @@ AnimateQuestionClosing:
     movs	r0, #104
     add	r1, r4, #0
     movs	r2, #4
-    bl	F_08095898
+    bl	DrawQuestionBoxColumn
 .L_skip_8:
     ldr	r2, =DuelFieldState
     ldr	r3, [r2, #0]

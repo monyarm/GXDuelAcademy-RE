@@ -3,8 +3,8 @@
 #include "structs/AiWork.h"
 
 void UpdateAiBestMonsters(void);
-u32 F_0807685C(u32, u32, u32 kind);
-u32 F_08076A7C(u32, u32, u32 kind);
+u32 FindBestAiHandMonster(u32, u32, u32 kind);
+u32 FindWeakestAiHandMonster(u32, u32, u32 kind);
 void JustReturnsToo(void);
 
 /* the first location found for one of three kinds, LOCATION_NONE for none */
@@ -29,9 +29,10 @@ u32 FindAiTargetOfThreeKinds(void) {
             default:
                 return LOCATION_NONE;
         }
-        found = F_0807685C(1, 1, kind);
+        found = FindBestAiHandMonster(1, 1, kind);
         if ((u16)found == LOCATION_NONE) ok = 0;
-        if (HIGH_HALF(AiWork.best_attacker[0]) > HIGH_HALF(found)) found = F_08076A7C(1, 1, kind);
+        if (HIGH_HALF(AiWork.best_attacker[0]) > HIGH_HALF(found))
+            found = FindWeakestAiHandMonster(1, 1, kind);
         kind = (u16)found;
         if (kind == LOCATION_NONE) {
             ok = 0;

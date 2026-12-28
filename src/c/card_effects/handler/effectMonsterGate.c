@@ -8,7 +8,7 @@
 #include "game/duel.h"
 
 u32 CannotBeSpecialSummoned(u32 card);
-u32 F_0806DCC0(u32 player, u32 location);
+u32 CanBeSpecialSummonedByEffect(u32 player, u32 location);
 void AddEffectTarget(struct CardEffectArgs *args, u32 target);
 void SendCardToGraveyard(u32 location, u32 reason, u32 source);
 void CleanupCardActions(void);
@@ -29,7 +29,8 @@ s32 EffectMonsterGate(struct CardEffectArgs *args) {
             for (i = 0; i < Duelist[args->player].deck_count; i++) {
                 u32 location = Duelist[args->player].deck[i];
                 if (!CannotBeSpecialSummoned(LOCATION_U8_CARD(location).card) &&
-                    !IsSpiritMonster(LOCATION_U8_CARD(location).card) && F_0806DCC0(args->player, location)) {
+                    !IsSpiritMonster(LOCATION_U8_CARD(location).card) &&
+                    CanBeSpecialSummonedByEffect(args->player, location)) {
                     AddEffectTarget(args, location);
                     return 127;
                 }

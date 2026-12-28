@@ -480,7 +480,7 @@ FormatTextProcessor:
     movs	r0, #0
     movs	r1, #2
     ldr	r3, [sp, #48]
-    bl	F_080E00C4
+    bl	MeasureTextWithClip
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     str	r0, [sp, #44]

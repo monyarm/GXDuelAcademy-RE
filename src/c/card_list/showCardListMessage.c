@@ -41,7 +41,7 @@ void ShowCardListMessage(u16 message) {
         default:
             return;
     }
-    size = F_080B9C80(text, 20, 10, 1);
+    size = MeasureWrappedText(text, 20, 10, 1);
     DebugPrintf(str_dbgprint_d_n, HIGH_HALF(size));
     DebugPrintf(str_dbgprint2_d_n, (u16)size);
     JustReturnsToo();

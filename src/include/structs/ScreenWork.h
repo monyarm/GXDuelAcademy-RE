@@ -80,7 +80,7 @@ struct TitleScreen
     u16 palette_frames;
     u16 day_cycles:2; /* completed scenery cycles (morning to night) */
     u16 unused_14_2:14;
-    u16 menu_over_white; /* the title intro skips to the menu over white (F_080E8E2C) */
+    u16 menu_over_white; /* the title intro skips to the menu over white (RunTitleIntro) */
     u8 step; /* of the change to the menu */
     u8 unused_19[3];
     struct ObjAnime objects[3];

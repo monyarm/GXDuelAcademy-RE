@@ -10,10 +10,10 @@ File offsets (each list ends where the next starts):
   recycling_monsters  0x17E144E  return themselves to hand/deck (_F_0807303C)
   spell_priority_a    0x17E1454  spells the AI tries in order (RunAiSpellActivation,
   spell_priority_b    0x17E14CA  59 / 56 entries, picked by its argument)
-  flip_monsters       0x17E153A  flip-effect monsters (_F_08073C64)
-  ignition_monsters   0x17E1540  monsters with activated effects (_F_08073C64)
+  flip_monsters       0x17E153A  flip-effect monsters (RunAiMonsterActions)
+  ignition_monsters   0x17E1540  monsters with activated effects (RunAiMonsterActions)
   (0x17E154C          the AI's step functions, src/c/data/ai_steps.c)
-  trap_priority       0x17E156C  traps, 54 entries (_F_080772A4)
+  trap_priority       0x17E156C  traps, 54 entries (RunAiTrapResponse)
   chain_responses     0x17E15D8  chain/negate responses (_F_08077414)
 Labels: ai_group_<name>."""
 

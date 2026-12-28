@@ -168,7 +168,7 @@ PrepareAiSummon:
 .L_case_7:
     add	r0, r5, #0
     add	r1, r7, #0
-    bl	F_08076098
+    bl	PrepareAiBanishSummon
     b	.L_skip_9
 .L_case_4:
     movs	r6, #0
@@ -233,7 +233,7 @@ PrepareAiSummon:
     add	r0, r5, #0
     add	r1, r7, #0
     add	r2, r4, #0
-    bl	F_08075E6C
+    bl	PrepareAiRitualSummon
     cmp	r0, #0
     beq	.L_skip_11
     b	.L_skip_12
@@ -312,7 +312,7 @@ PrepareAiSummon:
     add	r0, r5, #0
     add	r1, r7, #0
     add	r2, r4, #0
-    bl	F_08075E6C
+    bl	PrepareAiRitualSummon
     cmp	r0, #0
     beq	.L_skip_13
     b	.L_skip_12

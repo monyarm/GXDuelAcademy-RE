@@ -642,7 +642,7 @@ RunResponseStep:
     ldr	r4, =EffectContext + EffectContext_respond_to
     add	r0, r4, #0
     movs	r1, #0
-    bl	F_080772A4
+    bl	RunAiTrapResponse
     cmp	r0, #0
     beq	.L_skip_67
     ldr	r0, [r4, #0]

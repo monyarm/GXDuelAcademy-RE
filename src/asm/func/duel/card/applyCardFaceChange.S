@@ -17,7 +17,7 @@ ApplyCardFaceChange:
     b	.L_skip_2
 .L_skip:
     add	r0, r7, #0
-    bl	F_08019884
+    bl	CleanupCardLinks
     ldr	r4, =card_number_to_id
     ldr	r3, =Duelist
     movs	r0, #127

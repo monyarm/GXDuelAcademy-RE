@@ -183,7 +183,7 @@ EffectCyberJar:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     add	r1, r5, #0
-    bl	F_0806DCC0
+    bl	CanBeSpecialSummonedByEffect
     cmp	r0, #0
     beq	.L_skip_11
     movs	r0, #146

@@ -111,7 +111,7 @@ ListRitualCandidates:
     mov	r0, r9
     lsr	r2, r2, #24
     mov	r3, sp
-    bl	F_0805A2E0
+    bl	FindRitualTributes
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     cmp	r0, #0

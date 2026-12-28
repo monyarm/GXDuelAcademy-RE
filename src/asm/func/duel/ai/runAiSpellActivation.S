@@ -97,7 +97,7 @@ RunAiSpellActivation:
     add	r0, r8
     ldrh	r1, [r0, #0]
     movs	r0, #1
-    bl	F_08073B68
+    bl	FindAiActivatableFieldCard
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     cmp	r4, #255

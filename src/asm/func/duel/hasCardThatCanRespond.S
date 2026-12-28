@@ -33,7 +33,7 @@ HasCardThatCanRespond:
 .L_skip_2:
     add	r0, r5, #0
     mov	r2, sl
-    bl	F_0803123C
+    bl	CanActivateAfterEvent
 .L_skip_3:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
@@ -83,7 +83,7 @@ HasCardThatCanRespond:
 .L_skip_8:
     add	r0, r5, #0
     mov	r2, sl
-    bl	F_0803123C
+    bl	CanActivateAfterEvent
 .L_skip_9:
     lsl	r0, r0, #16
     lsr	r0, r0, #16

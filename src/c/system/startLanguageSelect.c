@@ -12,7 +12,7 @@ void BgResetOffsets(void);
 void ClearScreenFade(void);
 void *SetTextCanvas(void *pixels);
 void DrawPushSelectButton(void);
-void F_080E6F5C(u16 choice);
+void DrawLanguageSelectCard(u16 choice);
 void FillLanguageSelectTileMap(void);
 u16 FadeIn(s32 speed);
 
@@ -30,7 +30,7 @@ u32 StartLanguageSelect(void) {
             ClearScreenFade();
             SetTextCanvas(MenuTextCanvas);
             DrawPushSelectButton();
-            F_080E6F5C(*(u16 *)&ScreenWork);
+            DrawLanguageSelectCard(*(u16 *)&ScreenWork);
             FillLanguageSelectTileMap();
             SysState.step_3++;
             break;

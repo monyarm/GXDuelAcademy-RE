@@ -30,7 +30,7 @@ struct BattleSide
 };
 ASSERT_SIZE(BattleSide, 0x18);
 
-/* the attack being carried out (the battle steps _F_08062E78, _F_08067E60, ... run) */
+/* the attack being carried out (the battle steps ResolveAttackDeclaration, ResolveBattleDamage, ... run) */
 struct BattleState
 {
     u8 direct_attack:1;

@@ -59,7 +59,7 @@ RunAiMainPhase1Step:
     movs	r0, #0
     b	.L_return
 .L_skip_4:
-    bl	F_08073C64
+    bl	RunAiMonsterActions
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_17
@@ -78,7 +78,7 @@ RunAiMainPhase1Step:
     strb	r0, [r5, #3]
     b	.L_skip_17
 .L_skip_9:
-    bl	F_08073534
+    bl	RunAiNormalSummon
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_7
@@ -89,7 +89,7 @@ RunAiMainPhase1Step:
     strb	r0, [r5, #2]
     b	.L_skip_17
 .L_skip_12:
-    bl	F_08073534
+    bl	RunAiNormalSummon
     lsl	r0, r0, #16
     b	.L_skip_7
 .L_skip_10:

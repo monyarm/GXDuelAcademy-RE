@@ -6,7 +6,7 @@ u16 FormatTextProcessor(void);
 u16 ShowNextLetters(void);
 u16 ProcessDialogueFormatCodes(void);
 u16 ScrollDialogue(void);
-u16 F_080BCF3C(void);
+u16 WaitForDialogueAdvance(void);
 u16 CloseRoomTextBox(void);
 u16 RunTextFunction(void);
 u16 CloseDialogueBox(void);
@@ -23,7 +23,7 @@ const StepFunc dialogue_steps[] = {
     ShowNextLetters,
     ProcessDialogueFormatCodes,
     ScrollDialogue,
-    F_080BCF3C,
+    WaitForDialogueAdvance,
     CloseRoomTextBox,
     RunTextFunction,
     CloseDialogueBox,

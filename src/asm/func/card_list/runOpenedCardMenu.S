@@ -50,7 +50,7 @@ RunOpenedCardMenu:
     strb	r1, [r0, #0]
     strb	r2, [r3, #0]
 .L_loop:
-    bl	F_080B0FB4
+    bl	DrawListMenu
     b	.L_skip_2
     .ltorg
 .L_skip_3:

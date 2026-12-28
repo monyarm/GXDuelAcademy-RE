@@ -11729,7 +11729,7 @@ CountEffectCandidates:
     mov	r0, r8
     add	r1, r4, #0
     str	r3, [sp, #152]
-    bl	F_0806DCC0
+    bl	CanBeSpecialSummonedByEffect
     ldr	r3, [sp, #152]
     cmp	r0, #0
     beq	.L_F_080611D0_skip_2

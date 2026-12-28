@@ -6,7 +6,7 @@
 #include "structs/Duelist.h"
 
 extern const u16 ai_group_chain_responses[];
-u16 F_08077078(struct CardEffectArgs *response, struct CardEffectArgs *args, u16 card);
+u16 TryActivateChainResponse(struct CardEffectArgs *response, struct CardEffectArgs *args, u16 card);
 
 s32 AiNegatesEffect(struct CardEffectArgs *args) {
     struct CardEffectArgs response = *args;
@@ -36,7 +36,7 @@ s32 AiNegatesEffect(struct CardEffectArgs *args) {
                     }
                     break;
             }
-            if (wanted && F_08077078(&response, args, ai_group_chain_responses[i])) return 1;
+            if (wanted && TryActivateChainResponse(&response, args, ai_group_chain_responses[i])) return 1;
         }
     }
     return 0;

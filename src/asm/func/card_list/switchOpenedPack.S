@@ -179,7 +179,7 @@ SwitchOpenedPack:
 .L_skip_7:
     ldr	r1, =0x000002BB
     add	r0, r1, #0
-    bl	F_080E2B1C
+    bl	HideOamEntriesInTileRange
     bl	ListOpenedCards
     bl	DrawSortIcon
     ldr	r1, =CardListScreen

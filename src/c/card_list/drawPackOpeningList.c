@@ -9,10 +9,10 @@ void UpdateDeckSlotBlink(void);
 void DrawChosenColumnName(void);
 void DrawListScrollPointer(u16 entry, u16 count);
 void DrawPopupSprites(void);
-void F_080B86A8(u32);
+void DrawChosenColumnBox(u32);
 void DrawColumnCounts(void);
 void DrawCardListGroupIcon(void);
-void F_080D51D8(void);
+void DrawPackListInfo(void);
 void AnimateChosenCard(void);
 void DrawListScrollBar(void);
 void DrawPackListCursorBar(u32 row);
@@ -41,10 +41,10 @@ void DrawPackOpeningList(void) {
             if (CardListScreen.popup_shown) DrawPopupSprites();
             break;
     }
-    F_080B86A8(PackOpening.list_step == 1);
+    DrawChosenColumnBox(PackOpening.list_step == 1);
     DrawColumnCounts();
     DrawCardListGroupIcon();
-    F_080D51D8();
+    DrawPackListInfo();
     AnimateChosenCard();
     DrawListScrollBar();
     if (cursor) DrawPackListCursorBar(CardListScreen.scroll[CardListData.active_list].cursor);

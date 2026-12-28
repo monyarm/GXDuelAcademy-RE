@@ -9,7 +9,7 @@
 #include "structs/EffectContext.h"
 #include "structs/DuelField.h"
 
-s32 F_0803123C(u32 player, s32 location, struct CardEffectArgs *event);
+s32 CanActivateAfterEvent(u32 player, s32 location, struct CardEffectArgs *event);
 s32 CanActivateInResponse(struct CardEffectArgs *link, s32 location);
 s32 CanActivateOutsideChain(u32 player, u32 location);
 s32 CanActivateOnEvent(u32 player, u32 location, u16 event);
@@ -64,7 +64,8 @@ u32 GetMonsterCommands(s32 location, u16 timing) {
             if (CanActivateMonsterEffect(0, location)) {
                 if (timing & TIMING_IN_CHAIN && CanActivateInResponse(&EffectContext.respond_to[1], location))
                     ALLOW_COMMAND(COMMAND_ACTIVATE);
-                if (timing & TIMING_AFTER_EVENT && F_0803123C(0, location, &EffectContext.respond_to[0]))
+                if (timing & TIMING_AFTER_EVENT &&
+                    CanActivateAfterEvent(0, location, &EffectContext.respond_to[0]))
                     ALLOW_COMMAND(COMMAND_ACTIVATE);
                 if (timing & TIMING_FREE) {
                     if (CanActivateOutsideChain(0, location)) ALLOW_COMMAND(COMMAND_ACTIVATE);
@@ -99,7 +100,8 @@ u32 GetMonsterCommands(s32 location, u16 timing) {
                     if (timing & TIMING_IN_CHAIN &&
                         CanActivateInResponse(&EffectContext.respond_to[1], location))
                         ALLOW_COMMAND(COMMAND_ACTIVATE);
-                    if (timing & TIMING_AFTER_EVENT && F_0803123C(0, location, &EffectContext.respond_to[0]))
+                    if (timing & TIMING_AFTER_EVENT &&
+                        CanActivateAfterEvent(0, location, &EffectContext.respond_to[0]))
                         ALLOW_COMMAND(COMMAND_ACTIVATE);
             }
             if (EffectContext.respond_step != 0) {

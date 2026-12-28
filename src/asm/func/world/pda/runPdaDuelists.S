@@ -634,7 +634,7 @@ RunPdaDuelists:
     movs	r0, #2
     bl	PlaySfx
 .L_skip_35:
-    bl	F_080C2F80
+    bl	DrawPdaSchedulePanels
     b	.L_skip_5
     .ltorg
 .L_skip_7:

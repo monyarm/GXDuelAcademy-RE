@@ -3,15 +3,15 @@
 
 u16 SetUpDebugMenu(void);
 u16 LoadDebugMenu(void);
-u16 F_080E7A70(void);
+u16 RunDebugMenu(void);
 u16 RunDebugDuel(void);
 u16 FadeOutDebugDuel(void);
 u16 InitTitleScreen(void);
 u16 SetUpTitleScreenGraphics(void);
 u16 ShowTitleMenu(void);
 u16 FadeInTitleScreen(void);
-u16 F_080E8E2C(void);
-u16 F_080E8FD4(void);
+u16 RunTitleIntro(void);
+u16 RunTitleMenu(void);
 u16 ShowTitleChoice(void);
 u16 LeaveTitleScreen(void);
 u16 ShowEraseDataWarning(void);
@@ -24,14 +24,14 @@ u16 FadeOutTitleScreen(void);
 
 /* RunDebugDuelMenu */
 const StepFunc debug_duel_steps[] = {
-    SetUpDebugMenu, LoadDebugMenu, F_080E7A70, RunDebugDuel, FadeOutDebugDuel, NULL,
+    SetUpDebugMenu, LoadDebugMenu, RunDebugMenu, RunDebugDuel, FadeOutDebugDuel, NULL,
 };
 
 /* RunTitleScreen */
 const StepFunc title_steps[] = {
     InitTitleScreen,      SetUpTitleScreenGraphics,
     ShowTitleMenu,        FadeInTitleScreen,
-    F_080E8E2C,           F_080E8FD4,
+    RunTitleIntro,        RunTitleMenu,
     ShowTitleChoice,      LeaveTitleScreen,
     ShowEraseDataWarning, FadeInEraseDataWarning,
     ChooseEraseData,      FadeOutTitlePicture,

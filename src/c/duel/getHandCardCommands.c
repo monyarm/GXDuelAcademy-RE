@@ -9,7 +9,7 @@
 #include "structs/EffectContext.h"
 #include "structs/DuelField.h"
 
-s32 F_0803123C(u32 player, s32 location, struct CardEffectArgs *event);
+s32 CanActivateAfterEvent(u32 player, s32 location, struct CardEffectArgs *event);
 s32 CanActivateInResponse(struct CardEffectArgs *link, s32 location);
 s32 CanActivateOutsideChain(u32 player, u32 location);
 u16 HasZoneForSpellTrap(u32 player, u32 card);
@@ -29,7 +29,8 @@ u32 GetHandCardCommands(s32 location, u16 timing) {
     u16 ways;
 
     if (timing & TIMING_AFTER_EVENT) {
-        if (F_0803123C(0, location, &EffectContext.respond_to[0])) return MASK_BIT(COMMAND_ACTIVATE);
+        if (CanActivateAfterEvent(0, location, &EffectContext.respond_to[0]))
+            return MASK_BIT(COMMAND_ACTIVATE);
         return 0;
     }
     if (timing & TIMING_IN_CHAIN) {

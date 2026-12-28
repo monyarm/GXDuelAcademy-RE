@@ -458,7 +458,7 @@ RunStandbyPhase:
     bge	.L_skip_32
     lsr	r0, r3, #31
     add	r1, r4, #0
-    bl	F_08064FA8
+    bl	CanActivateInStandbyPhase
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_32
@@ -639,7 +639,7 @@ RunStandbyPhase:
     mov	r3, r8
     sub	r0, r3, r0
     add	r1, r4, #0
-    bl	F_08064FA8
+    bl	CanActivateInStandbyPhase
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_38

@@ -3,30 +3,36 @@
 
 u16 BeginBattlePhaseStep(void);
 u16 StateMachineDuelPhases(void);
-u16 F_080626DC(void);
-u16 F_08062E78(void);
-u16 F_08063358(void);
+u16 DeclareAttack(void);
+u16 ResolveAttackDeclaration(void);
+u16 StartBattle(void);
 u16 RunBattle(void);
-u16 F_0806359C(void);
+u16 HandleAttackAgain(void);
 u16 TriggerBattlePhaseEvent(void);
-u16 F_08063B18(void);
-u16 F_08066B24(void);
-u16 F_080674DC(void);
-u16 F_08067E60(void);
-u16 F_08069334(void);
-u16 F_0806948C(void);
-u16 F_08069E50(void);
+u16 FinishBattle(void);
+u16 ResolveBattleStart(void);
+u16 ResolveBeforeDamageCalculation(void);
+u16 ResolveBattleDamage(void);
+u16 ResolveAfterDamageCalculation(void);
+u16 ResolveBattleDestruction(void);
+u16 ResolveEndOfBattle(void);
 
 /* RunBattlePhaseSteps */
 const StepFunc battle_phase_steps[] = {
     BeginBattlePhaseStep, StateMachineDuelPhases,
-    F_080626DC,           F_08062E78,
-    F_08063358,           RunBattle,
-    F_0806359C,           TriggerBattlePhaseEvent,
-    F_08063B18,           NULL,
+    DeclareAttack,        ResolveAttackDeclaration,
+    StartBattle,          RunBattle,
+    HandleAttackAgain,    TriggerBattlePhaseEvent,
+    FinishBattle,         NULL,
 };
 
 /* RunBattleSteps */
 const StepFunc battle_steps[] = {
-    F_08066B24, F_080674DC, F_08067E60, F_08069334, F_0806948C, F_08069E50, NULL,
+    ResolveBattleStart,
+    ResolveBeforeDamageCalculation,
+    ResolveBattleDamage,
+    ResolveAfterDamageCalculation,
+    ResolveBattleDestruction,
+    ResolveEndOfBattle,
+    NULL,
 };
