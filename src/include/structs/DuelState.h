@@ -169,7 +169,7 @@ struct DuelState
     u8 unused_43A;
     char message[0x201]; /* what a duelist says (ReplaceMonsterOrSpellInTemplate) */
     u16 shown_quotes; /* one bit per duel quote situation already shown (ShowEffectActivationDialogue) */
-    u8 unk_63E[15];
+    u8 unk_63E[15]; /* set to 0xFF and [8] = the strongest attack target location (FindStrongestAttackTarget) */
     u8 unused_64D[3];
 };
 ASSERT_SIZE(DuelState, 0x650);

@@ -48,10 +48,10 @@ struct DuelFieldState
     u8 unused_1A_4:4;
     u8 prompt_line_x; /* x of the wrapped prompt line */
     u16 speaker:12; /* the duelist in bits 0-6, the portrait shown flag in bit 7, its picture in bits 8-11 */
-    u16 unk_1C_12:1;
-    u16 unk_1C_13:1;
-    u16 unk_1C_14:1;
-    u16 unk_1C_15:1;
+    u16 text_revealing:1; /* the text box window is still opening */
+    u16 text_ended:1;     /* no more text after this page */
+    u16 text_page_done:1; /* a page is done: wait, then continue */
+    u16 text_break:1;     /* clear the box before the next page (#r or overlong text) */
     u16 text_width; /* shown so far of a text over the full screen */
     u8 box_x;
     u8 box_y; /* the duel text box position */

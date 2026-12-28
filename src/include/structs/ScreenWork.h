@@ -16,7 +16,7 @@ struct ScreenWork
     u16 date_year:6; /* a struct Date without its padding */
     u16 date_month:4;
     u16 date_day:6;
-    u16 unk_6_0:9;
+    u16 scroll:9;
     u16 unused_6_9:7;
     u32 unk_8_0:12;
     u32 unk_8_12:4;
@@ -27,11 +27,11 @@ struct ScreenWork
     u32 unk_10_0:12;
     u32 unk_10_12:8;
     u32 unk_10_20:12;
-    u16 unk_14_0:2;
+    u16 day_cycles:2;
     u16 unused_14_2:4;
     u16 unused_14_6:4;
     u16 unused_14_10:6;
-    u16 unk_16;
+    u16 menu_over_white;
     struct ObjAnime objects[3];
 };
 ASSERT_SIZE(ScreenWork, 0x54);
@@ -44,22 +44,23 @@ extern u16 LineScroll[240];
 /* the calendar's use of the same memory */
 struct CalendarScreen
 {
-    u8 unk_0[4];
+    u32 today_day;
     struct Date today;
     u32 first_shown;
-    u32 unk_C;
+    struct Date first_shown_date;
     u32 last_shown;
-    u8 unk_14[4];
+    u8 unused_14[4];
     u32 day;
     u32 first_day;
     struct Date month;
     struct Date first;
     u8 text_shown:1; /* what happens on the day; it has the keys */
-    u8 unused_28_1:7;
+    u8 text_step:4;  /* of the day record text; see _F_080BEC70 */
+    u8 unused_28_5:3;
     u8 unused_29;
     u16 text_height;
     u16 text_top;
-    u8 unk_2E[2];
+    u8 unused_2E[2];
 };
 #define CALENDAR_SCREEN ((struct CalendarScreen *)&ScreenWork)
 
@@ -87,13 +88,14 @@ struct NameEntryScreen
     u8 text_box_shown:1;
     enum NameEntryCursor cursor:4;
     u16 length:4;
-    u8 unk_3;
+    u8 unused_3;
     u8 name[8];
-    u8 unk_C[8];
+    u8 unused_C[8];
     u16 column:6;
     u16 row:4;
     u16 unused_14_10:6;
-    u8 unk_16[0x3E];
+    u8 unused_16[2];
+    struct ObjAnime objects[3];
 };
 #define NAME_ENTRY_SCREEN         ((struct NameEntryScreen *)&ScreenWork)
 #define IS_WORD_PAGE(page)        ((u32)(page) > 5)
@@ -115,9 +117,9 @@ struct TitleScreen
     u8 palette_step:6;
     u8 unused_11;
     u16 palette_frames;
-    u16 unk_14_0:2;
+    u16 day_cycles:2; /* completed scenery cycles (morning to night) */
     u16 unused_14_2:14;
-    u8 unused_16[2];
+    u16 menu_over_white; /* the title intro skips to the menu over white (F_080E8E2C) */
     u8 step; /* of the change to the menu */
     u8 unused_19[3];
     struct ObjAnime objects[3];
@@ -187,7 +189,7 @@ struct ActivationSettingScreen
     u16 scroll_y;
     u16 card:12;
     u16 unused_8_12:4;
-    u8 unk_A[2];
+    u8 unused_A[2];
     u32 allowed;  /* a bit per enum CardEffectEvent: those the card's effects can answer */
     u32 settings; /* and those it asks at */
     /* a name too long for its line runs through it (ScrollRunningText) */
@@ -206,6 +208,7 @@ ASSERT_SIZE(ActivationSettingScreen, 0x1C);
 /* and that of the list at 0x080BE000, whose map holds 18 of its rows */
 struct RowListScreen
 {
+    /* the calendar fields before top_row (same memory as CalendarScreen) */
     u8 unk_0[0x2C];
     u16 top_row;
     u8 unused_2E[0x26];

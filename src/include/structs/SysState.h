@@ -143,8 +143,8 @@ struct SysState
     u8 unused_210_4:4;
     u8 unused_211[1];
     u16 event; /* the script the room screen starts with */
-    u16 unk_214;
-    u16 unk_216[4];
+    u16 unused_214;   /* cleared on map entry and each day; never read */
+    u16 unused_216[4]; /* likewise */
     u16 days_passed; /* since the date was last shown (AdvanceTime) */
     u16 map_area;    /* the map cursor starts there; 0xFFFF: where the player is */
     u8 date_shown:1; /* today's, on a black screen (ShowDate) */

@@ -27,6 +27,6 @@ s32 SetUpTitleScreenGraphics(void) {
     REG_BG3CNT = BGCNT_PRIO(3) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(30) | BGCNT_REG_32x64;
     REG_DISPCNT = 0;
     *BG_COLOR(0) = 15;
-    TITLE_SCREEN->unk_14_0 = 0;
+    TITLE_SCREEN->day_cycles = 0;
     return 1;
 }

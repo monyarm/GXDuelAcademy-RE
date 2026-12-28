@@ -57,7 +57,7 @@ s32 EnterMapPlace(void) {
                     MapScreen.next_screen = RunRoomAtNight;
                 } else {
                     SysState.event = event;
-                    SysState.unk_214 = 0;
+                    SysState.unused_214 = 0;
                     MapScreen.menu_frame = 0;
                     if (GetFlag(FLAG_DAY_OVER) == 1) {
                         MapScreen.next_screen = RunRoomAtNight;
@@ -71,7 +71,7 @@ s32 EnterMapPlace(void) {
                         MapScreen.next_screen = NULL;
                     }
                 }
-                for (i = 0; i < 4; i++) SysState.unk_216[i] = 0;
+                for (i = 0; i < 4; i++) SysState.unused_216[i] = 0;
                 NEXT_MAP_STEP(MAP_STEP_LEAVE);
             }
             done = 1;
