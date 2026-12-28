@@ -14,12 +14,12 @@
                                               \
         if (step) {                           \
             if (step()) {                     \
-                AiState.unk_2 = 0;            \
-                AiState.unk_3 = 0;            \
-                AiState.unk_4 = 0;            \
-                AiState.unk_5 = 0;            \
-                AiState.unk_A = 0;            \
-                AiState.unk_6 = 0;            \
+                AiState.action_state = 0;     \
+                AiState.action_substep = 0;   \
+                AiState.action_location = 0;  \
+                AiState.unused_5 = 0;         \
+                AiState.unused_A = 0;         \
+                AiState.unused_6 = 0;         \
                 AiState.step++;               \
             }                                 \
             return 0;                         \

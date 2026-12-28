@@ -35,8 +35,9 @@ struct BattleState
 {
     u8 direct_attack:1;
     u8 attack_negated:1; /* set when Kiseitai or Blast Sphere calls the battle off */
-    u8 attack_again:1;   /* another attack of the same monster (Black Luster Soldier - Envoy, Element Dragon) */
-    u8 unk_0_3:1;        /* set for a target with a flip or special battle effect */
+    u8 attack_again:1; /* another attack of the same monster (Black Luster Soldier - Envoy, Element Dragon) */
+    /* the attacked monster is a Flip Effect Monster or has a special battle effect */
+    u8 target_battle_effect:1;
     u8 unused_0_4:1;
     u16 unused_0_5:5 __attribute__((packed));
     u8 unused_1_2:1;

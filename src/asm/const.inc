@@ -65,7 +65,7 @@
 .equ DemoDuel, 0x0200A230   @ the scripted demo duel: the cut-in option it changes, put back at its end
 .equ LaterScreen, 0x0200A230   @ the same memory: "After a few turns."
 .equ StudentRankingScreen, 0x02019DB0   @ the ranking after the exams (LoadStudentRanking)
-.equ AiState, 0x02019EF0   @ where the AI is in its turn: phase, step, substep
+.equ AiState, 0x02019EF0   @ where the AI is in its turn: phase, step, action state
 .equ AiWork, 0x0201A550   @ the AI's lists: candidates, chosen materials
 .equ AiSavedDuelists, 0x0201A664   @ copy of both Duelists while the AI tries something out (RestoreDuelistsForAi puts it back)
 .equ DuelEngine, 0x02020630   @ the duel command queue's state and results
