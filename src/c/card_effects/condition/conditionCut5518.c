@@ -6,15 +6,15 @@
 extern u16 card_total_number;
 
 s32 ConditionCut5518(struct CardEffectArgs *args) {
-    s32 v0;
+    s32 one;
     s32 slot;
     s32 result;
     slot = 0;
-    v0 = 1;
+    one = 1;
     do {
-        if ((s32)GetMonsterCardNumber(v0 - (args->player), slot) <= (s32)card_total_number) {
-            if (GetMonsterCardNumber(v0 - (args->player), slot) != 0) {
-                if (IsMonsterFaceUp(v0 - (args->player), slot) == 0) {
+        if ((s32)GetMonsterCardNumber(one - (args->player), slot) <= (s32)card_total_number) {
+            if (GetMonsterCardNumber(one - (args->player), slot) != 0) {
+                if (IsMonsterFaceUp(one - (args->player), slot) == 0) {
                     result = 1;
                     return result;
                 }

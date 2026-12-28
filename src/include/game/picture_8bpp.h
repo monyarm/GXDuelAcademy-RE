@@ -17,9 +17,6 @@ u32 SwapInTallPicture8bpp(u16 place, u32 color, u16 tile, const u8 *picture, u8 
 #define CELL_ROW(at)         ((at) & 0xFF00)
 #define CELL_ROW_OFFSET(row) ((row) >> 3) /* 32 map entries each */
 #define CELL_TILE(entry)     ((entry) & 0xFFF)
-/* the count of CpuSet and CpuFastSet */
-#define CPU_SET_COUNT(count) ((count) & 0x1FFFFF)
-
 /* the bodies share their locals */
 #define PICTURE_8BPP_LOCALS(tile_type, out_type)                                   \
     u8 *tile_block = BG_TILE_ADDRESS(char_block & 3, 0);                           \

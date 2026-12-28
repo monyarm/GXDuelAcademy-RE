@@ -12,6 +12,10 @@ void CpuFastSet(const void *src, void *dst, u32 ctrl);
 
 /* swi 0x0B: ctrl bits 0-20 unit count, bit 24 fill, bit 26 32-bit units (else 16-bit). */
 void CpuSet(const void *src, void *dst, u32 ctrl);
+/* CpuSet/CpuFastSet ctrl words */
+#define CPU_SET_COUNT(count) ((count) & 0x1FFFFF)
+#define CPU_SET_FILL         (1 << 24)
+#define CPU_SET_32BIT        (1 << 26)
 
 /* swi 0x06: num / den (the BIOS also leaves num % den in r1 and |quotient| in r3). */
 s32 Div(s32 num, s32 den);

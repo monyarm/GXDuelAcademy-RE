@@ -12,7 +12,7 @@ void StartLink(u32 *serial_handler, u32 *timer_handler) {
     REG_IE &= ~(IE_SERIAL | IE_TIMER3);
     REG_IME = 1;
     zero = 0;
-    CpuSet(&zero, &LinkState, 0x5000000 | sizeof(LinkState) / 4);
+    CpuSet(&zero, &LinkState, CPU_SET_FILL | CPU_SET_32BIT | CPU_SET_COUNT(sizeof(LinkState) / 4));
     LinkState.receiving = LinkState.buffers[0];
     LinkState.received = LinkState.buffers[1];
     LinkState.checking = LinkState.buffers[2];

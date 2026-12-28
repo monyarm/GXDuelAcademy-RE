@@ -7,7 +7,7 @@
 #include "structs/Duelist.h"
 #include "structs/EffectContext.h"
 
-s32 EffectEquip(struct CardEffectArgs *args, s32 target, s32 a2, s32 a3) {
+s32 EffectEquip(struct CardEffectArgs *args, s32 target, s32 unused1, s32 unused2) {
 
     if (LOCATION_SLOT(LOCATION_CARD(args->location).zone) != ZONE_SPELL_TRAP) return 0;
     if (!LOCATION_CARD(args->location).face_up) return 0;

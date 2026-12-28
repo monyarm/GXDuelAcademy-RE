@@ -4,7 +4,7 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/EffectContext.h"
 
-s32 EffectCut5011(struct CardEffectArgs *args, s32 target, s32 a2, s32 a3) {
+s32 EffectCut5011(struct CardEffectArgs *args, s32 target, s32 unused1, s32 unused2) {
 
     s32 slot;
     s32 action;

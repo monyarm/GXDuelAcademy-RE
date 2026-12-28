@@ -15,7 +15,7 @@ void RunQueuedCopies(void) {
                 case COPY_BY_CPU_SET:
                 default:
                     if (*copy->status & COPY_WORDS)
-                        CpuSet(copy->src, copy->dst, copy->size / 4 & 0x1FFFFF | 0x4000000);
+                        CpuSet(copy->src, copy->dst, CPU_SET_COUNT(copy->size / 4) | CPU_SET_32BIT);
                     else CpuSet(copy->src, copy->dst, copy->size / 2 & 0x1FFFFF);
                     break;
                 case COPY_BY_CPU_FAST_SET:

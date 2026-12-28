@@ -4,7 +4,7 @@
 
 // used only by cut card 4894 (Curse of Fiend); names from the Konami card id (YGOPRODeck)
 
-s32 EffectCut4894(struct CardEffectArgs *args, s32 target, s32 a2, s32 a3) {
+s32 EffectCut4894(struct CardEffectArgs *args, s32 target, s32 unused1, s32 unused2) {
     s32 player;
     s32 slot;
     s32 action;

@@ -27,7 +27,7 @@ u16 ReceiveLinkPackets(u16 (*received)[8]) {
                 LinkState.packets_checked |= MASK_BIT(LinkState.player + 4);
             }
             zero = 0;
-            CpuSet(&zero, LinkState.packet_read + 2, 0x5000004);
+            CpuSet(&zero, LinkState.packet_read + 2, CPU_SET_FILL | CPU_SET_32BIT | CPU_SET_COUNT(4));
         }
     }
     LinkState.packets_seen |= LinkState.packets_checked;

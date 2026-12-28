@@ -4,7 +4,7 @@ src/data/characters.json ("pda_icon"; 0..26 face slots, 28 = "?").
 
 Output: tmp/generated/include/character_pda_icons.inc with two macros:
   PDA_ICON_CASES       full mapping (GetMapCharacterIcon, direct return)
-  PDA_ICON_SLOT_CASES  first seven face slots (GetPdaIconSlot, assign v0)
+  PDA_ICON_SLOT_CASES  first seven face slots (GetPdaIconSlot, assign slot)
 """
 
 import json
@@ -49,7 +49,7 @@ def main() -> int:
     full = _macro('PDA_ICON_CASES', groups, lambda icon: [f'return {icon};'])
     first = {k: v for k, v in groups.items() if k < 7}
     slot = _macro('PDA_ICON_SLOT_CASES', first,
-                  lambda icon: [f'v0 = {icon};', 'break;'])
+                  lambda icon: [f'slot = {icon};', 'break;'])
     text = BANNER + full + '\n' + slot
     os.makedirs(os.path.dirname(OUTPUT), exist_ok=True)
     try:
