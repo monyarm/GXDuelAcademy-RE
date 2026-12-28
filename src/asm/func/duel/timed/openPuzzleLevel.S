@@ -153,7 +153,7 @@ OpenPuzzleLevel:
     movs	r1, #255
     and	r1, r0
     lsl	r1, r1, #4
-    ldr	r0, =0xFFFFF00F
+    ldr	r0, =~TimedDuelScreen_puzzle_count_MASK
     ldrh	r2, [r6, #24]
     and	r0, r2
     orr	r0, r1

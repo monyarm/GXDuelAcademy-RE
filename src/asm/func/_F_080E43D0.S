@@ -44,7 +44,7 @@ F_080E43D0:
     blt	.L_skip_3
     b	.L_skip_4
 .L_skip_3:
-    ldr	r1, =0x000001FF
+    ldr	r1, =OBJ_ATTR1_X_MASK
     add	r0, r1, #0
     mov	sl, r4
     mov	r2, sl
@@ -68,7 +68,7 @@ F_080E43D0:
     ldr	r7, =SysState + SysState_obj_affine
     ldr	r1, [r7, #0]
     add	r1, r1, r2
-    ldr	r0, =0xFFFFFE00
+    ldr	r0, =~OBJ_ATTR1_X_MASK
     ldrh	r3, [r1, #2]
     and	r0, r3
     mov	r7, sl
@@ -113,10 +113,10 @@ F_080E43D0:
     mul	r1, r3
     ldrh	r0, [r6, #8]
     add	r1, r0, r1
-    ldr	r3, =0x000003FF
+    ldr	r3, =OBJ_ATTR2_ID_MASK
     add	r0, r3, #0
     and	r1, r0
-    ldr	r0, =0xFFFFFC00
+    ldr	r0, =~OBJ_ATTR2_ID_MASK
     ldrh	r7, [r2, #4]
     and	r0, r7
     orr	r0, r1

@@ -42,7 +42,7 @@ RunDuelistSpeech:
     and	r3, r0
     movs	r0, #128
     orr	r3, r0
-    ldr	r4, =0xFFFFF000
+    ldr	r4, =~DuelFieldState_speaker_MASK
     add	r2, r4, #0
     and	r2, r1
     orr	r2, r3

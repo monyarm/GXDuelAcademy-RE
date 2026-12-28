@@ -37,13 +37,13 @@ RunTrunkDeckMenu:
     b	.L_skip_2
     .ltorg
 .L_case_2:
-    ldr	r0, =0x00001902
+    ldr	r0, =CardListScreen_box_frame
     add	r3, r2, r0
     ldrb	r0, [r3, #0]
     add	r1, r0, #0
     cmp	r1, #8
     bls	.L_skip_3
-    ldr	r1, =0x00001901
+    ldr	r1, =CardListScreen_box_step
     add	r0, r2, r1
     movs	r2, #0
     movs	r1, #2
@@ -127,7 +127,7 @@ RunTrunkDeckMenu:
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #27
     lsr	r1, r1, #25
-    ldr	r0, =0xFFFFFC03
+    ldr	r0, =~TrunkScreen_menu_choice_MASK
     ldrh	r4, [r3, #0]
     and	r0, r4
     orr	r0, r1
@@ -148,7 +148,7 @@ RunTrunkDeckMenu:
     cmp	r0, #0
     beq	.L_loop
     ldr	r2, =TrunkScreen
-    ldr	r0, =0xFFFFFC03
+    ldr	r0, =~TrunkScreen_menu_choice_MASK
     ldrh	r4, [r2, #0]
     and	r0, r4
     movs	r1, #12
@@ -165,14 +165,14 @@ RunTrunkDeckMenu:
     b	.L_loop
     .ltorg
 .L_case_4:
-    ldr	r0, =0x00001902
+    ldr	r0, =CardListScreen_box_frame
     add	r4, r2, r0
     ldrb	r1, [r4, #0]
     cmp	r1, #8
     bls	.L_skip_7
     movs	r0, #0
     strb	r0, [r4, #0]
-    ldr	r3, =0x00001901
+    ldr	r3, =CardListScreen_box_step
     add	r1, r2, r3
     movs	r0, #4
     strb	r0, [r1, #0]
@@ -188,7 +188,7 @@ RunTrunkDeckMenu:
     strb	r0, [r4, #0]
     b	.L_skip_2
 .L_case_5:
-    ldr	r3, =0x00001901
+    ldr	r3, =CardListScreen_box_step
     add	r1, r2, r3
     movs	r0, #0
     strb	r0, [r1, #0]

@@ -263,7 +263,7 @@ EffectFuhRinKaZan:
     ldr	r1, =PromptState
     ldr	r2, =PromptState_answer
     add	r1, r1, r2
-    ldr	r5, =0x000007C7
+    ldr	r5, =EffectContext_handler_counter
     add	r2, r4, r5
     ldrb	r5, [r2, #0]
     lsl	r0, r5, #2
@@ -278,7 +278,7 @@ EffectFuhRinKaZan:
     lsl	r2, r2, #3
     add	r0, r4, r2
     strb	r1, [r0, #0]
-    ldr	r3, =0x000007C6
+    ldr	r3, =EffectContext_handler_step
     add	r1, r4, r3
     movs	r0, #100
     strb	r0, [r1, #0]

@@ -22,7 +22,7 @@ DrawTimedDuelResults:
     movs	r0, #1
     bl	InitResultTextCanvas
     ldr	r5, =Duelist
-    ldr	r1, =0x0000562F
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_unused_1F_0
     add	r0, r5, r1
     ldrb	r0, [r0, #0]
     lsr	r0, r0, #5
@@ -58,7 +58,7 @@ DrawTimedDuelResults:
     sub	r5, r5, r0
     add	r0, r5, #0
     movs	r1, #24
-    ldr	r2, =0x00002007
+    ldr	r2, =TEXT_OUTLINE | TEXT_WHITE
     mov	r3, r8
     bl	DrawText
     add	r0, r5, #0
@@ -107,7 +107,7 @@ DrawTimedDuelResults:
     str	r0, [sp, #8]
     add	r0, r5, #0
     movs	r1, #48
-    ldr	r2, =0x00002007
+    ldr	r2, =TEXT_OUTLINE | TEXT_WHITE
     add	r3, r4, #0
     bl	DrawText
     add	r0, r5, #0
@@ -132,7 +132,7 @@ DrawTimedDuelResults:
     add	r5, r5, r0
     add	r0, r5, #0
     movs	r1, #48
-    ldr	r2, =0x00002007
+    ldr	r2, =TEXT_OUTLINE | TEXT_WHITE
     mov	r3, sp
     bl	DrawText
     add	r0, r5, #0
@@ -175,7 +175,7 @@ DrawTimedDuelResults:
     str	r0, [sp, #8]
     add	r0, r5, #0
     movs	r1, #64
-    ldr	r2, =0x00002007
+    ldr	r2, =TEXT_OUTLINE | TEXT_WHITE
     add	r3, r4, #0
     bl	DrawText
     add	r0, r5, #0
@@ -200,7 +200,7 @@ DrawTimedDuelResults:
     lsr	r3, r3, #28
     add	r0, r5, #0
     movs	r1, #64
-    ldr	r2, =0x00002007
+    ldr	r2, =TEXT_OUTLINE | TEXT_WHITE
     bl	DrawSjisNumber
     ldrb	r1, [r7, #0]
     lsl	r3, r1, #25
@@ -241,7 +241,7 @@ DrawTimedDuelResults:
     sub	r5, r1, r0
     movs	r2, #36
     str	r2, [sp, #8]
-    ldr	r2, =0x00002007
+    ldr	r2, =TEXT_OUTLINE | TEXT_WHITE
     add	r0, r5, #0
     movs	r1, #36
     add	r3, r4, #0
@@ -259,7 +259,7 @@ DrawTimedDuelResults:
     str	r3, [sp, #8]
     bl	CopyResultCanvasToBg
     bl	InitResultLinesCanvas
-    ldr	r2, =0x00002001
+    ldr	r2, =TEXT_OUTLINE | TEXT_BLUE
     ldr	r4, =str_timed_duel_score
     movs	r0, #2
     movs	r1, #9
@@ -270,7 +270,7 @@ DrawTimedDuelResults:
     movs	r2, #7
     add	r3, r4, #0
     bl	DrawText
-    ldr	r2, =0x00002007
+    ldr	r2, =TEXT_OUTLINE | TEXT_WHITE
     movs	r0, #192
     movs	r1, #21
     add	r3, r6, #0

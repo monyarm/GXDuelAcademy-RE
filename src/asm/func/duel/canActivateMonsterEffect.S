@@ -126,7 +126,7 @@ CanActivateMonsterEffect:
     b	.L_skip_15
     .ltorg
 .L_skip_24:
-    ldr	r0, =0x00001284
+    ldr	r0, =CARD_THOUSAND_EYES_RESTRICT
     b	.L_skip_15
     .ltorg
 .L_skip_21:
@@ -141,7 +141,7 @@ CanActivateMonsterEffect:
     b	.L_skip_15
     .ltorg
 .L_skip_26:
-    ldr	r0, =0x0000138A
+    ldr	r0, =CARD_VALKYRION_THE_MAGNA_WARRIOR
     b	.L_skip_15
     .ltorg
 .L_skip_6:
@@ -170,7 +170,7 @@ CanActivateMonsterEffect:
     b	.L_skip_15
     .ltorg
 .L_skip_32:
-    ldr	r0, =0x00001457
+    ldr	r0, =CARD_THE_FORGIVING_MAIDEN
     b	.L_skip_15
     .ltorg
 .L_skip_30:
@@ -314,7 +314,7 @@ CanActivateMonsterEffect:
     b	.L_skip_15
     .ltorg
 .L_skip_59:
-    ldr	r0, =0x000016E4
+    ldr	r0, =CARD_CHAOS_EMPEROR_DRAGON_ENVOY_OF_THE_END
     b	.L_skip_15
     .ltorg
 .L_skip_57:
@@ -364,7 +364,7 @@ CanActivateMonsterEffect:
     b	.L_skip_15
     .ltorg
 .L_skip_68:
-    ldr	r0, =0x000017E1
+    ldr	r0, =CARD_ULTIMATE_BASEBALL_KID
     b	.L_skip_15
     .ltorg
 .L_skip_65:
@@ -379,7 +379,7 @@ CanActivateMonsterEffect:
     b	.L_skip_15
     .ltorg
 .L_skip_70:
-    ldr	r0, =0x0000186A
+    ldr	r0, =CARD_BLAST_MAGICIAN
     b	.L_skip_15
     .ltorg
 .L_skip_64:
@@ -461,18 +461,18 @@ CanActivateMonsterEffect:
     b	.L_skip_84
     .ltorg
 .L_skip_81:
-    ldr	r7, =0x00001117
-    ldr	r4, =0x00001232
+    ldr	r7, =CARD_ORD_4375
+    ldr	r4, =CARD_ORD_4658
     b	.L_skip_84
     .ltorg
 .L_skip_83:
-    ldr	r7, =0x0000128C
+    ldr	r7, =CARD_RED_EYES_BLACK_METAL_DRAGON
     b	.L_skip_86
     .ltorg
 .L_skip_85:
-    ldr	r7, =0x0000112E
+    ldr	r7, =CARD_METALZOA
 .L_skip_86:
-    ldr	r4, =0x00001238
+    ldr	r4, =CARD_METALMORPH
 .L_skip_84:
     cmp	r7, #0
     beq	.L_skip_19
@@ -508,7 +508,7 @@ CanActivateMonsterEffect:
     add	r6, r3, #0
     mov	ip, r5
     add	r5, r1, #0
-    ldr	r1, =0x000028A4
+    ldr	r1, =Duelist_deck
     add	r0, r6, r1
     add	r3, r2, r0
 .L_loop:

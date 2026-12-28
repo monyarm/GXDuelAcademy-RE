@@ -104,7 +104,7 @@ TriggerCardEffectEvent:
     and	r1, r6
     lsl	r1, r1, #13
     ldr	r0, [sp, #0]
-    ldr	r2, =0xFFF81FFF
+    ldr	r2, =~CardEffectArgs_event_MASK
     and	r0, r2
     orr	r0, r1
     str	r0, [sp, #0]

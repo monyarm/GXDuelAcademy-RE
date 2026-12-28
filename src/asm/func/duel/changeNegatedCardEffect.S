@@ -193,7 +193,7 @@ ChangeNegatedCardEffect:
     movs	r0, #35
     cmp	r1, #0
     beq	.L_skip_19
-    ldr	r0, =0x00008023
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_BLOCK_MONSTER_ZONE
 .L_skip_19:
     movs	r2, #0
     mov	r1, r9

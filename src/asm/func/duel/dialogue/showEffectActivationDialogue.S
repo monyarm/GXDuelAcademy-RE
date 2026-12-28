@@ -11,7 +11,7 @@ ShowEffectActivationDialogue:
     add	r7, r1, #0
     mov	r9, r2
     mov	sl, r3
-    ldr	r0, =0x00000101
+    ldr	r0, =ACTION_DUELIST_SPEAKS
     str	r0, [sp, #0]
     movs	r4, #1
     add	r0, r4, #0

@@ -25,7 +25,7 @@ PickExamQuestions:
     lsl	r0, r7, #24
     str	r0, [sp, #8]
     ldr	r0, =SaveData
-    ldr	r3, =0x00005B24
+    ldr	r3, =SaveData_exam_questions + 0x4
     add	r2, r0, r3
 .L_loop:
     ldrb	r3, [r2, #0]
@@ -56,7 +56,7 @@ PickExamQuestions:
     ldr	r1, =SaveData
     lsl	r0, r5, #2
     add	r0, r0, r1
-    ldr	r1, =0x00005B20
+    ldr	r1, =SaveData_exam_questions
     add	r3, r0, r1
     ldrb	r1, [r3, #0]
     lsl	r0, r1, #29
@@ -100,7 +100,7 @@ PickExamQuestions:
     ldr	r0, =SaveData
     add	r3, r0, #4
 .L_loop_2:
-    ldr	r0, =0x00005B20
+    ldr	r0, =SaveData_exam_questions
     add	r2, r3, r0
     ldrb	r1, [r2, #0]
     lsl	r0, r1, #29
@@ -135,7 +135,7 @@ PickExamQuestions:
     movs	r5, #1
     ldr	r0, =SaveData
     add	r2, r0, #4
-    ldr	r6, =0x00005B20
+    ldr	r6, =SaveData_exam_questions
 .L_loop_3:
     add	r0, r2, r6
     ldrb	r1, [r0, #0]
@@ -174,7 +174,7 @@ PickExamQuestions:
     ldr	r1, =SaveData
     lsl	r0, r5, #2
     add	r0, r0, r1
-    ldr	r1, =0x00005B20
+    ldr	r1, =SaveData_exam_questions
     add	r3, r0, r1
     ldrb	r1, [r3, #0]
     lsl	r0, r1, #29
@@ -218,7 +218,7 @@ PickExamQuestions:
     ldr	r0, =SaveData
     add	r3, r0, #4
 .L_loop_4:
-    ldr	r0, =0x00005B20
+    ldr	r0, =SaveData_exam_questions
     add	r2, r3, r0
     ldrb	r1, [r2, #0]
     lsl	r0, r1, #29
@@ -254,7 +254,7 @@ PickExamQuestions:
     movs	r5, #1
     ldr	r0, =SaveData
     add	r2, r0, #4
-    ldr	r3, =0x00005B20
+    ldr	r3, =SaveData_exam_questions
 .L_loop_5:
     add	r0, r2, r3
     ldrb	r1, [r0, #0]
@@ -296,7 +296,7 @@ PickExamQuestions:
     ldr	r1, =SaveData
     lsl	r0, r6, #2
     add	r0, r0, r1
-    ldr	r1, =0x00005B20
+    ldr	r1, =SaveData_exam_questions
     add	r3, r0, r1
     ldrb	r1, [r3, #0]
     lsl	r0, r1, #29
@@ -335,7 +335,7 @@ PickExamQuestions:
     bcs	.L_skip_4
     movs	r5, #1
     ldr	r0, =SaveData
-    ldr	r1, =0x00005B24
+    ldr	r1, =SaveData_exam_questions + 0x4
     add	r2, r0, r1
 .L_loop_7:
     ldrb	r3, [r2, #0]
@@ -364,7 +364,7 @@ PickExamQuestions:
     ldr	r0, =SaveData
     movs	r2, #5
     neg	r2, r2
-    ldr	r3, =0x00005B24
+    ldr	r3, =SaveData_exam_questions + 0x4
     add	r1, r0, r3
 .L_loop_8:
     add	r0, r2, #0

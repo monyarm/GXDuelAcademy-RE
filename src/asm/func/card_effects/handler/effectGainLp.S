@@ -215,7 +215,7 @@ EffectGainLp:
     movs	r0, #41
     cmp	r4, #0
     beq	.L_skip_25
-    ldr	r0, =0x00008029
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_GAIN_LP
 .L_skip_25:
     movs	r1, #250
     lsl	r1, r1, #2

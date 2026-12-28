@@ -26,7 +26,7 @@ DrawChosenMarks:
     lsl	r0, r1, #4
     sub	r0, r0, r1
     lsl	r0, r0, #5
-    ldr	r1, =0x000012E8
+    ldr	r1, =CardListHalf_groups
     add	r0, r0, r1
     add	r0, r8
     mov	sl, r0
@@ -43,7 +43,7 @@ DrawChosenMarks:
     lsr	r0, r0, #28
     lsl	r0, r0, #2
     add	r0, r0, r1
-    ldr	r3, =0x00001804
+    ldr	r3, =CardListScreen_scroll
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26
@@ -82,7 +82,7 @@ DrawChosenMarks:
     lsr	r0, r0, #28
     lsl	r0, r0, #2
     add	r0, r0, r2
-    ldr	r6, =0x00001804
+    ldr	r6, =CardListScreen_scroll
     add	r0, r0, r6
     ldr	r0, [r0, #0]
     lsl	r0, r0, #14
@@ -126,7 +126,7 @@ DrawChosenMarks:
     lsr	r0, r0, #28
     lsl	r0, r0, #2
     add	r0, r0, r6
-    ldr	r1, =0x00001804
+    ldr	r1, =CardListScreen_scroll
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #14
@@ -151,7 +151,7 @@ DrawChosenMarks:
     lsr	r0, r0, #28
     lsl	r0, r0, #2
     add	r0, ip
-    ldr	r1, =0x00001804
+    ldr	r1, =CardListScreen_scroll
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #14

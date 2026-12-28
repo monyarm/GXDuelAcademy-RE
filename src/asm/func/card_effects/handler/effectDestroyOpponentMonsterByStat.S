@@ -324,7 +324,7 @@ EffectDestroyOpponentMonsterByStat:
     beq	.L_loop_2
     ldr	r0, =Duelist
     mov	r9, r0
-    ldr	r0, =0x00005668
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_picked_location
     add	r0, r9
     ldrb	r5, [r0, #0]
     mov	r0, r8

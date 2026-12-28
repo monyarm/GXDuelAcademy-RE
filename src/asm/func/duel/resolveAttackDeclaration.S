@@ -9,7 +9,7 @@ ResolveAttackDeclaration:
     sub	sp, #8
     add	r5, r0, #0
     ldr	r7, =Duelist
-    ldr	r1, =0x00005632
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r0, r7, r1
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #17
@@ -36,7 +36,7 @@ ResolveAttackDeclaration:
     bl	QueueHighlightCard
     b	.L_skip_8
 .L_skip_4:
-    ldr	r2, =0x0000131D
+    ldr	r2, =CARD_GRAVEKEEPERS_SERVANT
     mov	r8, r2
     movs	r2, #1
     sub	r0, r2, r5
@@ -111,16 +111,16 @@ ResolveAttackDeclaration:
     lsr	r1, r1, #24
     add	r0, r2, #0
     bl	QueueActionParam
-    ldr	r0, =0x00005630
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_link_lost
     add	r2, r4, r0
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFF807FFF
+    ldr	r1, =~TargetSelect_phase_step_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #8
     orr	r0, r1
     str	r0, [r2, #0]
-    ldr	r2, =0x00005632
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r1, r4, r2
     b	.L_skip_13
     .ltorg
@@ -213,16 +213,16 @@ ResolveAttackDeclaration:
     lsr	r1, r1, #24
     add	r0, r2, #0
     bl	QueueActionParam
-    ldr	r0, =0x00005630
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_link_lost
     add	r2, r4, r0
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFF807FFF
+    ldr	r1, =~TargetSelect_phase_step_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #8
     orr	r0, r1
     str	r0, [r2, #0]
-    ldr	r2, =0x00005632
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r1, r4, r2
     b	.L_skip_13
     .ltorg
@@ -325,18 +325,18 @@ ResolveAttackDeclaration:
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     bl	QueueActionParam
-    ldr	r3, =0x00005630
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_link_lost
     add	r2, r4, r3
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFF807FFF
+    ldr	r1, =~TargetSelect_phase_step_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #8
     orr	r0, r1
     str	r0, [r2, #0]
-    ldr	r0, =0x00005632
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r1, r4, r0
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_substep_MASK
     ldrh	r2, [r1, #0]
     and	r0, r2
     b	.L_skip_32
@@ -379,16 +379,16 @@ ResolveAttackDeclaration:
     ldr	r2, =0x00005630
     add	r2, r8
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFF807FFF
+    ldr	r1, =~TargetSelect_phase_step_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #8
     orr	r0, r1
     str	r0, [r2, #0]
-    ldr	r1, =0x00005632
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r1, r8
 .L_skip_13:
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_substep_MASK
     ldrh	r3, [r1, #0]
     and	r0, r3
 .L_skip_32:
@@ -438,18 +438,18 @@ ResolveAttackDeclaration:
     lsr	r1, r1, #24
     bl	QueueActionParam
     ldr	r2, =Duelist
-    ldr	r0, =0x00005630
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_link_lost
     add	r3, r2, r0
     ldr	r0, [r3, #0]
-    ldr	r1, =0xFF807FFF
+    ldr	r1, =~TargetSelect_phase_step_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #8
     orr	r0, r1
     str	r0, [r3, #0]
-    ldr	r1, =0x00005632
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r2, r2, r1
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_substep_MASK
     ldrh	r3, [r2, #0]
     and	r0, r3
     b	.L_skip_40
@@ -488,9 +488,9 @@ ResolveAttackDeclaration:
     movs	r0, #59
     movs	r2, #13
     bl	QueueActionParams
-    ldr	r2, =0x00005632
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r2, r8
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_substep_MASK
     ldrh	r1, [r2, #0]
     and	r0, r1
     movs	r3, #160
@@ -508,7 +508,7 @@ ResolveAttackDeclaration:
     b	.L_loop_5
     .ltorg
 .L_skip_7:
-    ldr	r1, =0x00005656
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_answers
     add	r0, r7, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0

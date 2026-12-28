@@ -675,7 +675,7 @@ PrepareAiSummon:
 .L_case_9:
     add	r0, sp, #24
     ldr	r1, [sp, #24]
-    ldr	r2, =0xFFF81FFF
+    ldr	r2, =~CardEffectArgs_event_MASK
     and	r1, r2
     str	r1, [sp, #24]
     movs	r1, #0
@@ -728,7 +728,7 @@ PrepareAiSummon:
     b	.L_skip_39
     .ltorg
 .L_skip_38:
-    ldr	r0, =0x0000137D
+    ldr	r0, =CARD_CALL_OF_THE_HAUNTED
     b	.L_skip_39
     .ltorg
 .L_skip_37:

@@ -65,7 +65,7 @@ EffectUnion:
     movs	r2, #60
     cmp	r0, #0
     beq	.L_skip_12
-    ldr	r2, =0x0000803C
+    ldr	r2, =ACTION_PLAYER_1 | ACTION_CLEAR_CARD_FLAG
 .L_skip_12:
     ldrh	r0, [r5, #0]
     lsl	r1, r0, #23
@@ -112,7 +112,7 @@ EffectUnion:
     movs	r2, #3
     cmp	r0, #0
     beq	.L_skip_14
-    ldr	r2, =0x00008003
+    ldr	r2, =ACTION_PLAYER_1 | ACTION_REFRESH_CARD_STATS
 .L_skip_14:
     ldrh	r0, [r5, #0]
     lsl	r1, r0, #23
@@ -125,7 +125,7 @@ EffectUnion:
     movs	r3, #73
     cmp	r0, #0
     beq	.L_skip_15
-    ldr	r3, =0x00008049
+    ldr	r3, =ACTION_PLAYER_1 | ACTION_LINK_EQUIP_CARD
 .L_skip_15:
     ldrh	r2, [r5, #0]
     lsl	r1, r2, #23
@@ -140,7 +140,7 @@ EffectUnion:
     movs	r2, #3
     cmp	r0, #0
     beq	.L_skip_16
-    ldr	r2, =0x00008003
+    ldr	r2, =ACTION_PLAYER_1 | ACTION_REFRESH_CARD_STATS
 .L_skip_16:
     ldrb	r1, [r5, #9]
     add	r0, r2, #0
@@ -156,7 +156,7 @@ EffectUnion:
     bl	QueueHighlightCard
     b	.L_skip_17
 .L_skip_8:
-    ldr	r6, =0x00001666
+    ldr	r6, =CARD_MORALE_BOOST
     movs	r0, #0
     add	r1, r6, #0
     movs	r2, #255
@@ -274,7 +274,7 @@ EffectUnion:
     movs	r2, #76
     cmp	r0, #0
     beq	.L_skip_23
-    ldr	r2, =0x0000804C
+    ldr	r2, =ACTION_PLAYER_1 | ACTION_UNLINK_CARD
 .L_skip_23:
     ldrh	r5, [r5, #0]
     lsl	r1, r5, #23
@@ -304,7 +304,7 @@ EffectUnion:
     movs	r2, #60
     cmp	r0, #0
     beq	.L_skip_24
-    ldr	r2, =0x0000803C
+    ldr	r2, =ACTION_PLAYER_1 | ACTION_CLEAR_CARD_FLAG
 .L_skip_24:
     ldrh	r5, [r5, #0]
     lsl	r1, r5, #23

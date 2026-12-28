@@ -109,7 +109,7 @@ EffectCyberJar:
 .L_skip_3:
     movs	r6, #0
     ldr	r3, =Duelist
-    ldr	r2, =0x000007C7
+    ldr	r2, =EffectContext_handler_counter
     add	r0, r5, r2
     ldr	r1, =DUELIST_SIZE
     ldrb	r0, [r0, #0]
@@ -220,7 +220,7 @@ EffectCyberJar:
     cmp	r6, #4
     bgt	.L_skip_10
     ldr	r3, =Duelist
-    ldr	r2, =0x000007C7
+    ldr	r2, =EffectContext_handler_counter
     mov	r4, r9
     add	r0, r4, r2
     ldr	r1, =DUELIST_SIZE
@@ -244,10 +244,10 @@ EffectCyberJar:
     beq	.L_skip_13
     sub	r0, #1
     strh	r0, [r6, #0]
-    ldr	r1, =0x000007C7
+    ldr	r1, =EffectContext_handler_counter
     add	r0, r5, r1
     ldrb	r0, [r0, #0]
-    ldr	r2, =0x00000922
+    ldr	r2, =EffectContext_handler_cards
     add	r1, r5, r2
     ldrh	r6, [r6, #0]
     add	r1, r6, r1
@@ -260,7 +260,7 @@ EffectCyberJar:
     b	.L_return
     .ltorg
 .L_skip_13:
-    ldr	r4, =0x000007C7
+    ldr	r4, =EffectContext_handler_counter
     add	r3, r5, r4
     movs	r0, #1
     ldrb	r1, [r3, #0]

@@ -48,7 +48,7 @@ DrawMidDuelProgress:
     bne	.L_skip
     b	.L_skip_2
 .L_skip:
-    ldr	r2, =0x00002007
+    ldr	r2, =TEXT_OUTLINE | TEXT_WHITE
     ldr	r4, =str_effects_that_can_be_used_during_turn
     movs	r0, #10
     add	r1, r7, #0
@@ -293,7 +293,7 @@ DrawMidDuelProgress:
     ldr	r0, [r6, #0]
     cmp	r0, #0
     beq	.L_skip_14
-    ldr	r5, =0x00002007
+    ldr	r5, =TEXT_OUTLINE | TEXT_WHITE
     ldr	r4, =str_total_damage_dealt_to_opponent
     movs	r0, #10
     add	r1, r7, #0
@@ -323,7 +323,7 @@ DrawMidDuelProgress:
     ldr	r0, [r6, #0]
     cmp	r0, #0
     beq	.L_skip_15
-    ldr	r5, =0x00002007
+    ldr	r5, =TEXT_OUTLINE | TEXT_WHITE
     ldr	r4, =str_total_damage_dealt_in_battle
     movs	r0, #10
     add	r1, r7, #0
@@ -353,7 +353,7 @@ DrawMidDuelProgress:
     ldrh	r0, [r6, #0]
     cmp	r0, #0
     beq	.L_skip_16
-    ldr	r5, =0x00002007
+    ldr	r5, =TEXT_OUTLINE | TEXT_WHITE
     ldr	r4, =str_of_opponents_monsters_destroyed
     movs	r0, #10
     add	r1, r7, #0
@@ -383,7 +383,7 @@ DrawMidDuelProgress:
     ldrh	r0, [r6, #0]
     cmp	r0, #0
     beq	.L_skip_17
-    ldr	r5, =0x00002007
+    ldr	r5, =TEXT_OUTLINE | TEXT_WHITE
     ldr	r4, =str_of_monsters_destroyed_in_battle
     movs	r0, #10
     add	r1, r7, #0
@@ -469,7 +469,7 @@ DrawMidDuelProgress:
     ldr	r1, =str_item_11
     mov	r0, sp
     bl	StrCat
-    ldr	r6, =0x00002007
+    ldr	r6, =TEXT_OUTLINE | TEXT_WHITE
     movs	r0, #10
     add	r1, r7, #0
     add	r2, r6, #0
@@ -553,7 +553,7 @@ DrawMidDuelProgress:
     sub	r2, r2, r0
     mov	r8, r2
 .L_skip_24:
-    ldr	r2, =0x00002007
+    ldr	r2, =TEXT_OUTLINE | TEXT_WHITE
     ldr	r5, =Duelist
     ldr	r0, =Duelist_piercing_damage
     add	r6, r5, r0
@@ -642,7 +642,7 @@ DrawMidDuelProgress:
     ldr	r1, =str_item_11
     mov	r0, sp
     bl	StrCat
-    ldr	r6, =0x00002007
+    ldr	r6, =TEXT_OUTLINE | TEXT_WHITE
     movs	r0, #10
     add	r1, r7, #0
     add	r2, r6, #0
@@ -726,7 +726,7 @@ DrawMidDuelProgress:
     sub	r2, r2, r0
     mov	r8, r2
 .L_skip_30:
-    ldr	r2, =0x00002007
+    ldr	r2, =TEXT_OUTLINE | TEXT_WHITE
     ldr	r5, =Duelist
     ldr	r0, =DUELIST_SIZE + Duelist_piercing_damage
     add	r6, r5, r0
@@ -815,7 +815,7 @@ DrawMidDuelProgress:
     ldr	r1, =str_item_11
     mov	r0, sp
     bl	StrCat
-    ldr	r6, =0x00002007
+    ldr	r6, =TEXT_OUTLINE | TEXT_WHITE
     movs	r0, #10
     add	r1, r7, #0
     add	r2, r6, #0
@@ -892,7 +892,7 @@ DrawMidDuelProgress:
     sub	r1, r1, r0
     mov	r8, r1
 .L_skip_36:
-    ldr	r2, =0x00002007
+    ldr	r2, =TEXT_OUTLINE | TEXT_WHITE
     ldr	r4, =Duelist
     ldr	r0, =Duelist_blocked_monster_zones
     add	r4, r4, r0
@@ -968,7 +968,7 @@ DrawMidDuelProgress:
     ldr	r1, =str_item_11
     mov	r0, sp
     bl	StrCat
-    ldr	r6, =0x00002007
+    ldr	r6, =TEXT_OUTLINE | TEXT_WHITE
     movs	r0, #10
     add	r1, r7, #0
     add	r2, r6, #0
@@ -1045,7 +1045,7 @@ DrawMidDuelProgress:
     sub	r1, r1, r0
     mov	r8, r1
 .L_skip_42:
-    ldr	r2, =0x00002007
+    ldr	r2, =TEXT_OUTLINE | TEXT_WHITE
     ldr	r4, =Duelist
     ldr	r0, =DUELIST_SIZE + Duelist_blocked_monster_zones
     add	r4, r4, r0

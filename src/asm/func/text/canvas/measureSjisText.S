@@ -160,10 +160,10 @@ MeasureSjisText:
     lsr	r0, r0, #22
     cmp	r0, r5
     bge	.L_skip_12
-    ldr	r2, =0x000003FF
+    ldr	r2, =TextState_bottom_MASK
     add	r0, r2, #0
     and	r5, r0
-    ldr	r6, =0xFFFFFC00
+    ldr	r6, =~TextState_bottom_MASK
     add	r0, r6, #0
     and	r0, r1
     orr	r0, r5

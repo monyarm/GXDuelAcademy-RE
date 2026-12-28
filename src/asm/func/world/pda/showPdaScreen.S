@@ -58,7 +58,7 @@ ShowPdaScreen:
     add	r3, sp, #8
     bl	DrawCenteredText
     add	r7, #18
-    ldr	r2, =0x00002008
+    ldr	r2, =TEXT_OUTLINE | TEXT_DARK_GRAY
     ldr	r0, =str_name
     mov	sl, r0
     movs	r0, #16
@@ -70,7 +70,7 @@ ShowPdaScreen:
     movs	r2, #7
     mov	r3, sl
     bl	DrawText
-    ldr	r2, =0x00002007
+    ldr	r2, =TEXT_OUTLINE | TEXT_WHITE
     ldr	r1, =SaveData + SaveData_player
     mov	r9, r1
     movs	r0, #60

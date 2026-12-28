@@ -498,7 +498,7 @@ DrawAffineSprite:
     orr	r2, r1
     ldr	r1, [sp, #24]
     add	r0, r3, r1
-    ldr	r3, =0x000001FF
+    ldr	r3, =OBJ_ATTR1_X_MASK
     add	r1, r3, #0
     and	r0, r1
     orr	r2, r0
@@ -827,7 +827,7 @@ DrawAffineSprite:
     orr	r2, r0
     ldr	r3, [sp, #24]
     add	r0, r4, r3
-    ldr	r4, =0x000001FF
+    ldr	r4, =OBJ_ATTR1_X_MASK
     add	r1, r4, #0
     and	r0, r1
     orr	r2, r0

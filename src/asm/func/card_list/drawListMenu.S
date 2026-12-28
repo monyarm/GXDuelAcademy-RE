@@ -37,14 +37,14 @@ DrawListMenu:
     add	r1, r0, #0
     cmp	r0, #1
     bhi	.L_skip_2
-    ldr	r4, =0x00008040
+    ldr	r4, =OBJ_8x32
     movs	r7, #1
     b	.L_skip_3
     .ltorg
 .L_skip_2:
     cmp	r0, #3
     bhi	.L_skip_4
-    ldr	r4, =0x00008080
+    ldr	r4, =OBJ_16x32
     movs	r7, #2
     b	.L_skip_3
     .ltorg
@@ -55,7 +55,7 @@ DrawListMenu:
     movs	r7, #4
     b	.L_skip_3
 .L_skip_5:
-    ldr	r4, =0x000040C0
+    ldr	r4, =OBJ_64x32
     movs	r7, #8
 .L_skip_3:
     lsl	r0, r5, #19
@@ -92,14 +92,14 @@ DrawListMenu:
     movs	r3, #184
     lsl	r3, r3, #15
     orr	r0, r3
-    ldr	r1, =0x00008080
+    ldr	r1, =OBJ_16x32
     ldr	r2, =0x000034BD
     bl	AddOamEntry
     movs	r0, #40
     movs	r1, #184
     lsl	r1, r1, #15
     orr	r0, r1
-    ldr	r1, =0x00008040
+    ldr	r1, =OBJ_8x32
     ldr	r2, =0x000034BF
     bl	AddOamEntry
     movs	r0, #16
@@ -111,7 +111,7 @@ DrawListMenu:
     movs	r0, #48
     mov	r3, r9
     orr	r0, r3
-    ldr	r1, =0x00008040
+    ldr	r1, =OBJ_8x32
     ldr	r2, =0x00004430
     bl	AddOamEntry
 .L_skip_6:
@@ -135,7 +135,7 @@ DrawListMenu:
     lsl	r4, r3, #16
     movs	r0, #16
     orr	r0, r4
-    ldr	r5, =0x00008040
+    ldr	r5, =OBJ_8x32
     ldr	r2, =0x00004420
     add	r1, r5, #0
     bl	AddOamEntry

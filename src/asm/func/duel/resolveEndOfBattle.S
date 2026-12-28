@@ -120,7 +120,7 @@ ResolveEndOfBattle:
     movs	r0, #60
     cmp	r7, #0
     beq	.L_skip_20_3c
-    ldr	r0, =0x0000803C
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_CLEAR_CARD_FLAG
 .L_skip_20_3c:
     ldr	r1, [r4, #0]
     lsl	r1, r1, #11
@@ -130,7 +130,7 @@ ResolveEndOfBattle:
     movs	r0, #1
     cmp	r7, #0
     beq	.L_skip_21_3c
-    ldr	r0, =0x00008001
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_REFRESH_SELECTED_CARD
 .L_skip_21_3c:
     ldr	r1, [r4, #0]
     b	.L_skip_22_3c
@@ -383,7 +383,7 @@ ResolveEndOfBattle:
     add	r0, r7, #0
     mul	r0, r4
     add	r0, r0, r5
-    ldr	r2, =0x00002AF1
+    ldr	r2, =Duelist_deck_devastation_virus_turns
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -420,7 +420,7 @@ ResolveEndOfBattle:
     ldr	r3, =card_number_to_id
     mov	r8, r3
     add	r6, r5, #0
-    ldr	r5, =0x000018CD
+    ldr	r5, =CARD_KAMINOTE_BLOW
 .L_loop_2_3c:
     add	r0, r7, #0
     movs	r1, #5
@@ -521,14 +521,14 @@ ResolveEndOfBattle:
     movs	r0, #65
     cmp	r7, #0
     beq	.L_skip_41_3c
-    ldr	r0, =0x00008041
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_DECREMENT_TURN_COUNTER
 .L_skip_41_3c:
     lsr	r1, r3, #24
     bl	QueueActionParam
     movs	r0, #1
     cmp	r7, #0
     beq	.L_skip_42_3c
-    ldr	r0, =0x00008001
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_REFRESH_SELECTED_CARD
 .L_skip_42_3c:
     mov	r2, r9
     ldr	r1, [r2, #0]
@@ -553,7 +553,7 @@ ResolveEndOfBattle:
     movs	r0, #60
     cmp	r7, #0
     beq	.L_skip_43_3c
-    ldr	r0, =0x0000803C
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_CLEAR_CARD_FLAG
 .L_skip_43_3c:
     lsr	r1, r4, #24
     movs	r2, #27
@@ -561,7 +561,7 @@ ResolveEndOfBattle:
     movs	r0, #1
     cmp	r7, #0
     beq	.L_skip_44_3c
-    ldr	r0, =0x00008001
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_REFRESH_SELECTED_CARD
 .L_skip_44_3c:
     mov	r3, r9
     ldr	r1, [r3, #0]
@@ -696,7 +696,7 @@ ResolveEndOfBattle:
     movs	r0, #60
     cmp	r7, #1
     beq	.L_skip_68_3c
-    ldr	r0, =0x0000803C
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_CLEAR_CARD_FLAG
 .L_skip_68_3c:
     mov	r4, sl
     ldrh	r4, [r4, #2]
@@ -707,7 +707,7 @@ ResolveEndOfBattle:
     movs	r0, #1
     cmp	r7, #1
     beq	.L_skip_69_3c
-    ldr	r0, =0x00008001
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_REFRESH_SELECTED_CARD
 .L_skip_69_3c:
     mov	r2, sl
     ldrh	r2, [r2, #2]
@@ -960,14 +960,14 @@ ResolveEndOfBattle:
     movs	r0, #65
     cmp	r7, #1
     beq	.L_skip_81_3c
-    ldr	r0, =0x00008041
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_DECREMENT_TURN_COUNTER
 .L_skip_81_3c:
     lsr	r1, r3, #24
     bl	QueueActionParam
     movs	r0, #1
     cmp	r7, #1
     beq	.L_skip_82_3c
-    ldr	r0, =0x00008001
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_REFRESH_SELECTED_CARD
 .L_skip_82_3c:
     mov	r2, sl
     ldrh	r2, [r2, #2]
@@ -994,7 +994,7 @@ ResolveEndOfBattle:
     ldr	r4, =DUELIST_SIZE
     mul	r0, r4
     add	r0, r0, r6
-    ldr	r3, =0x00002AF1
+    ldr	r3, =Duelist_deck_devastation_virus_turns
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -1031,7 +1031,7 @@ ResolveEndOfBattle:
     movs	r4, #0
     ldr	r1, =card_number_to_id
     mov	r8, r1
-    ldr	r5, =0x000018CD
+    ldr	r5, =CARD_KAMINOTE_BLOW
 .L_loop_4_3c:
     add	r0, r7, #0
     movs	r1, #5
@@ -1083,7 +1083,7 @@ ResolveEndOfBattle:
     movs	r0, #60
     cmp	r7, #1
     beq	.L_skip_88_3c
-    ldr	r0, =0x0000803C
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_CLEAR_CARD_FLAG
 .L_skip_88_3c:
     mov	r2, r8
     lsr	r1, r2, #24
@@ -1092,7 +1092,7 @@ ResolveEndOfBattle:
     movs	r0, #1
     cmp	r7, #1
     beq	.L_skip_89_3c
-    ldr	r0, =0x00008001
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_REFRESH_SELECTED_CARD
 .L_skip_89_3c:
     mov	r3, sl
     ldrh	r3, [r3, #2]

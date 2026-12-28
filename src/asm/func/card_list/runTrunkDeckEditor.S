@@ -72,7 +72,7 @@ RunTrunkDeckEditor:
     lsr	r0, r3, #28
     lsl	r0, r0, #2
     add	r0, r0, r4
-    ldr	r2, =0x00001804
+    ldr	r2, =CardListScreen_scroll
     add	r0, r0, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #14
@@ -86,7 +86,7 @@ RunTrunkDeckEditor:
     lsr	r3, r3, #28
     lsl	r3, r3, #2
     add	r3, r3, r4
-    ldr	r0, =0x00001806
+    ldr	r0, =CardListScreen_scroll + CardListScroll_cursor
     add	r3, r3, r0
     movs	r0, #15
     ldrh	r3, [r3, #0]
@@ -114,7 +114,7 @@ RunTrunkDeckEditor:
     bne	.L_skip_7
     b	.L_return
 .L_skip_7:
-    ldr	r5, =0xFFFFF00F
+    ldr	r5, =~TrunkScreen_box_step_MASK
     add	r0, r5, #0
     ldrh	r1, [r7, #4]
     and	r0, r1
@@ -122,11 +122,11 @@ RunTrunkDeckEditor:
     orr	r0, r2
     strh	r0, [r7, #4]
     bl	CloseCardList
-    ldr	r1, =0x0000E19C
+    ldr	r1, =CardListData_SIZE
     ldr	r0, =CardListData
     bl	FastClearMemory
     ldr	r6, =CardListScreen
-    ldr	r1, =0x00001908
+    ldr	r1, =CardListScreen_SIZE
     add	r0, r6, #0
     bl	FastClearMemory
     bl	ListBanlistCards
@@ -135,7 +135,7 @@ RunTrunkDeckEditor:
     ldr	r0, =DrawTrunkCardName+1
     str	r0, [r1, #0]
     ldr	r0, =CardListData
-    ldr	r1, =0x0000E189
+    ldr	r1, =CardListData_tutorial + 0x1
     add	r2, r0, r1
     movs	r0, #121
     neg	r0, r0
@@ -153,7 +153,7 @@ RunTrunkDeckEditor:
     lsr	r2, r2, #30
     lsl	r2, r2, #12
     ldr	r0, [r1, #0]
-    ldr	r1, =0xFFF00FFF
+    ldr	r1, =~CardListHalf_group_MASK
     and	r0, r1
     orr	r0, r2
     mov	r1, r8
@@ -168,7 +168,7 @@ RunTrunkDeckEditor:
     add	r1, r1, r6
     ldr	r2, [r7, #0]
     lsl	r2, r2, #8
-    ldr	r0, =0x00001804
+    ldr	r0, =CardListScreen_scroll
     mov	sl, r0
     add	r1, sl
     ldr	r3, =0x00000FFF
@@ -176,7 +176,7 @@ RunTrunkDeckEditor:
     lsr	r2, r2, #20
     lsl	r2, r2, #6
     ldr	r0, [r1, #0]
-    ldr	r3, =0xFFFC003F
+    ldr	r3, =~CardListScroll_top_MASK
     and	r0, r3
     orr	r0, r2
     str	r0, [r1, #0]
@@ -187,11 +187,11 @@ RunTrunkDeckEditor:
     add	r1, r1, r6
     ldrb	r0, [r7, #3]
     lsl	r2, r0, #28
-    ldr	r3, =0x00001806
+    ldr	r3, =CardListScreen_scroll + CardListScroll_cursor
     add	r1, r1, r3
     lsr	r2, r2, #26
     mov	ip, r2
-    ldr	r0, =0xFFFFFC03
+    ldr	r0, =~CardListScroll_cursor_MASK
     ldrh	r2, [r1, #0]
     and	r0, r2
     mov	r2, ip
@@ -232,7 +232,7 @@ RunTrunkDeckEditor:
     ldrh	r2, [r2, #0]
     mov	r0, r9
     and	r2, r0
-    ldr	r0, =0xFFFFF000
+    ldr	r0, =~CardListHalf_chosen_MASK
     mov	r1, r8
     ldrh	r1, [r1, #0]
     and	r0, r1

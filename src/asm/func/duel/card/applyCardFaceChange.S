@@ -92,7 +92,7 @@ ApplyCardFaceChange:
     movs	r1, #11
     mul	r0, r1
     add	r0, r8
-    ldr	r4, =0x00005615
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_field + 5
     add	r1, r0, r4
 .L_loop:
     ldrb	r0, [r1, #0]
@@ -349,7 +349,7 @@ ApplyCardFaceChange:
     movs	r0, #59
     cmp	r4, #0
     beq	.L_skip_20
-    ldr	r0, =0x0000803B
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SET_CARD_FLAG
 .L_skip_20:
     lsl	r1, r7, #16
     lsr	r1, r1, #16
@@ -382,7 +382,7 @@ ApplyCardFaceChange:
     movs	r0, #59
     cmp	r4, #0
     beq	.L_skip_23
-    ldr	r0, =0x0000803B
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SET_CARD_FLAG
 .L_skip_23:
     lsl	r1, r7, #16
     lsr	r1, r1, #16
@@ -413,7 +413,7 @@ ApplyCardFaceChange:
     bl	IsFlipEffectMonster
     cmp	r0, #0
     beq	.L_skip_24
-    ldr	r0, =0x0000148E
+    ldr	r0, =CARD_ROYAL_COMMAND
     movs	r1, #135
     lsl	r1, r1, #1
     str	r1, [sp, #0]
@@ -466,7 +466,7 @@ ApplyCardFaceChange:
     b	.L_skip_30
     .ltorg
 .L_skip_29:
-    ldr	r0, =0x00001526
+    ldr	r0, =CARD_DARK_DUST_SPIRIT
     b	.L_skip_30
     .ltorg
 .L_skip_27:
@@ -475,7 +475,7 @@ ApplyCardFaceChange:
     beq	.L_skip_28
     cmp	r4, r0
     bgt	.L_skip_31
-    ldr	r0, =0x00001694
+    ldr	r0, =CARD_TSUKUYOMI
 .L_skip_30:
     cmp	r4, r0
     beq	.L_skip_28

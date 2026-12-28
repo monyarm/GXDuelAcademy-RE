@@ -63,7 +63,7 @@ CanActivateAfterEvent:
     beq	.L_skip_6
     cmp	r0, #22
     bne	.L_skip_7
-    ldr	r1, =0x0000562E
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r0, r7, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -109,11 +109,11 @@ CanActivateAfterEvent:
 .L_skip_11:
     cmp	r1, r0
     bgt	.L_skip_12
-    ldr	r0, =0x00001147
+    ldr	r0, =CARD_BLAST_JUGGLER
     b	.L_skip_10
     .ltorg
 .L_skip_12:
-    ldr	r0, =0x00001906
+    ldr	r0, =CARD_WINGED_KURIBOH_LV10
 .L_skip_10:
     cmp	r1, r0
     beq	.L_skip_4
@@ -162,7 +162,7 @@ CanActivateAfterEvent:
     cmp	r0, #2
     bne	.L_skip_16
 .L_skip_15:
-    ldr	r2, =0x0000562E
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r1, r7, r2
     movs	r0, #28
     ldrb	r1, [r1, #0]

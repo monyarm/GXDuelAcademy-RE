@@ -164,7 +164,7 @@ CheckExodiaNecross:
     movs	r0, #11
     mul	r0, r7
     add	r0, r4, r0
-    ldr	r2, =0x00005615
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_field + 5
     add	r3, r0, r2
     movs	r0, #5
     mov	r8, r0

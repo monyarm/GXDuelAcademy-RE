@@ -29,7 +29,7 @@ DeckExceedsCardLimits:
     mul	r1, r0
     mov	r9, r1
 .L_loop:
-    ldr	r3, =0x00003858
+    ldr	r3, =SaveData_main_decks
     add	r0, r2, r3
     add	r0, r9
     ldrh	r6, [r0, #0]

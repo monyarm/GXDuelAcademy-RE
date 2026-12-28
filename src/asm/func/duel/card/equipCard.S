@@ -56,7 +56,7 @@ EquipCard:
     mov	r2, r8
     cmp	r2, #0
     beq	.L_skip
-    ldr	r0, =0x00008003
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_REFRESH_CARD_STATS
 .L_skip:
     add	r1, r6, #0
     bl	QueueActionParam
@@ -64,7 +64,7 @@ EquipCard:
     mov	r3, r8
     cmp	r3, #0
     beq	.L_skip_2
-    ldr	r0, =0x00008048
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_LINK_EQUIP
 .L_skip_2:
     add	r1, r6, #0
     add	r2, r5, #0
@@ -73,7 +73,7 @@ EquipCard:
     mov	r1, r8
     cmp	r1, #0
     beq	.L_skip_3
-    ldr	r0, =0x00008003
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_REFRESH_CARD_STATS
 .L_skip_3:
     add	r1, r5, #0
     bl	QueueActionParam
@@ -111,7 +111,7 @@ EquipCard:
     movs	r1, #255
     add	r0, sp, #12
     strb	r1, [r0, #0]
-    ldr	r0, =0x00001666
+    ldr	r0, =CARD_MORALE_BOOST
     add	r1, #7
     str	r1, [sp, #0]
     movs	r1, #0
@@ -165,7 +165,7 @@ EquipCard:
     mov	r3, r8
     cmp	r3, #0
     beq	.L_skip_8
-    ldr	r0, =0x00008057
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_HIGHLIGHT_CARD
 .L_skip_8:
     add	r1, r5, #0
     movs	r2, #1

@@ -230,7 +230,7 @@ RunPdaPage:
     movs	r0, #255
     and	r4, r0
     lsl	r4, r4, #2
-    ldr	r0, =0xFFFFFC03
+    ldr	r0, =~PdaScreen_entry_MASK
     mov	r1, r8
     and	r0, r1
     orr	r0, r4
@@ -293,7 +293,7 @@ RunPdaPage:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #2
-    ldr	r0, =0xFFFFFC03
+    ldr	r0, =~PdaScreen_entry_MASK
     and	r0, r2
     orr	r0, r1
     b	.L_skip_20

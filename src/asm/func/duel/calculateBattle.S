@@ -222,7 +222,7 @@ CalculateBattle:
     str	r1, [sp, #36]
     cmp	r0, #0
     beq	.L_skip_10
-    ldr	r1, =0x000013F7
+    ldr	r1, =CARD_ORD_5111
     mov	r0, ip
     movs	r2, #255
     bl	CountCardInEffect
@@ -301,7 +301,7 @@ CalculateBattle:
     ldr	r0, [r7, #0]
     lsl	r0, r0, #11
     lsr	r0, r0, #24
-    ldr	r1, =0x00001663
+    ldr	r1, =CARD_ROD_OF_THE_MINDS_EYE
     movs	r2, #1
     movs	r3, #2
     bl	CountLinkedCardsNamed
@@ -329,7 +329,7 @@ CalculateBattle:
     add	r0, r4, #0
     mul	r0, r5
     add	r0, r0, r6
-    ldr	r1, =0x00002AEB
+    ldr	r1, =Duelist_unused_2AEB_0
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -382,7 +382,7 @@ CalculateBattle:
     ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r0, r0, r1
-    ldr	r1, =0x00002AF1
+    ldr	r1, =Duelist_deck_devastation_virus_turns
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #28
@@ -594,7 +594,7 @@ CalculateBattle:
     ldr	r0, [r7, #0]
     lsl	r0, r0, #11
     lsr	r0, r0, #24
-    ldr	r1, =0x0000159E
+    ldr	r1, =CARD_ORD_5534
     movs	r2, #1
     movs	r3, #2
     bl	CountLinkedCardsNamed
@@ -880,7 +880,7 @@ CalculateBattle:
     ldr	r0, [r7, #0]
     lsl	r0, r0, #11
     lsr	r0, r0, #24
-    ldr	r1, =0x00001238
+    ldr	r1, =CARD_METALMORPH
     movs	r2, #1
     movs	r3, #2
     bl	CountLinkedCardsNamed
@@ -896,7 +896,7 @@ CalculateBattle:
     ldr	r0, [r7, #0]
     lsl	r0, r0, #11
     lsr	r0, r0, #24
-    ldr	r1, =0x0000159E
+    ldr	r1, =CARD_ORD_5534
     movs	r2, #1
     movs	r3, #2
     bl	CountLinkedCardsNamed
@@ -936,7 +936,7 @@ CalculateBattle:
     ldrh	r5, [r7, #2]
     lsl	r0, r5, #19
     lsr	r0, r0, #24
-    ldr	r1, =0x0000159E
+    ldr	r1, =CARD_ORD_5534
     movs	r2, #1
     movs	r3, #2
     bl	CountLinkedCardsNamed
@@ -1114,7 +1114,7 @@ CalculateBattle:
     and	r0, r1
     strb	r0, [r6, #0]
 .L_skip_53:
-    ldr	r5, =0x000015EC
+    ldr	r5, =CARD_KISHIDO_SPIRIT
     ldr	r0, [sp, #12]
     add	r1, r5, #0
     movs	r2, #255
@@ -1501,7 +1501,7 @@ CalculateBattle:
     ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r0, r0, r2
-    ldr	r4, =0x00002AEB
+    ldr	r4, =Duelist_unused_2AEB_0
     add	r0, r0, r4
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #25
@@ -1602,7 +1602,7 @@ CalculateBattle:
     bne	.L_skip_95
     b	.L_skip_93
 .L_skip_95:
-    ldr	r0, =0x00001770
+    ldr	r0, =CARD_MARSHMALLON
     b	.L_skip_96
     .ltorg
 .L_skip_94:
@@ -1617,7 +1617,7 @@ CalculateBattle:
     b	.L_skip_96
     .ltorg
 .L_skip_99:
-    ldr	r0, =0x00001913
+    ldr	r0, =CARD_B_E_S_CRYSTAL_CORE
 .L_skip_96:
     cmp	r1, r0
     bne	.L_skip_100
@@ -1830,7 +1830,7 @@ CalculateBattle:
     movs	r0, #60
     cmp	r4, #0
     beq	.L_skip_107
-    ldr	r0, =0x0000803C
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_CLEAR_CARD_FLAG
 .L_skip_107:
     ldr	r1, [r7, #0]
     lsl	r1, r1, #11
@@ -1865,7 +1865,7 @@ CalculateBattle:
     ldr	r0, [r7, #0]
     lsl	r0, r0, #11
     lsr	r0, r0, #24
-    ldr	r1, =0x00001392
+    ldr	r1, =CARD_ORD_5010
     movs	r2, #1
     movs	r3, #2
     bl	CountLinkedCardsNamed
@@ -1903,7 +1903,7 @@ CalculateBattle:
     ldrh	r2, [r7, #2]
     lsl	r0, r2, #19
     lsr	r0, r0, #24
-    ldr	r1, =0x00001392
+    ldr	r1, =CARD_ORD_5010
     movs	r2, #1
     movs	r3, #2
     bl	CountLinkedCardsNamed
@@ -2032,7 +2032,7 @@ CalculateBattle:
     bne	.L_skip_129
     b	.L_skip_127
 .L_skip_129:
-    ldr	r0, =0x00001770
+    ldr	r0, =CARD_MARSHMALLON
     b	.L_skip_130
     .ltorg
 .L_skip_128:
@@ -2047,7 +2047,7 @@ CalculateBattle:
     b	.L_skip_130
     .ltorg
 .L_skip_133:
-    ldr	r0, =0x00001913
+    ldr	r0, =CARD_B_E_S_CRYSTAL_CORE
 .L_skip_130:
     cmp	r1, r0
     bne	.L_skip_134
@@ -2268,7 +2268,7 @@ CalculateBattle:
     movs	r0, #60
     cmp	r3, #1
     beq	.L_skip_140
-    ldr	r0, =0x0000803C
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_CLEAR_CARD_FLAG
 .L_skip_140:
     ldrh	r4, [r7, #2]
     lsl	r1, r4, #19
@@ -2290,7 +2290,7 @@ CalculateBattle:
     ldr	r0, [r7, #0]
     lsl	r0, r0, #11
     lsr	r0, r0, #24
-    ldr	r1, =0x00001663
+    ldr	r1, =CARD_ROD_OF_THE_MINDS_EYE
     movs	r2, #1
     movs	r3, #2
     bl	CountLinkedCardsNamed
@@ -2312,7 +2312,7 @@ CalculateBattle:
     ldrh	r5, [r7, #2]
     lsl	r0, r5, #19
     lsr	r0, r0, #24
-    ldr	r1, =0x00001663
+    ldr	r1, =CARD_ROD_OF_THE_MINDS_EYE
     movs	r2, #1
     movs	r3, #2
     bl	CountLinkedCardsNamed
@@ -2330,7 +2330,7 @@ CalculateBattle:
     add	r0, r4, #0
     mul	r0, r5
     add	r0, r0, r6
-    ldr	r2, =0x00002AEB
+    ldr	r2, =Duelist_unused_2AEB_0
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -2381,7 +2381,7 @@ CalculateBattle:
     ldrh	r5, [r7, #2]
     lsl	r0, r5, #19
     lsr	r0, r0, #24
-    ldr	r4, =0x000017FF
+    ldr	r4, =CARD_NINJITSU_ART_OF_DECOY
     add	r1, r4, #0
     movs	r2, #1
     movs	r3, #8
@@ -2430,7 +2430,7 @@ CalculateBattle:
     ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r0, r0, r1
-    ldr	r4, =0x00002AF1
+    ldr	r4, =Duelist_deck_devastation_virus_turns
     add	r0, r0, r4
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #28
@@ -2452,7 +2452,7 @@ CalculateBattle:
     ldr	r0, [r4, #0]
     cmp	r0, #0
     beq	.L_skip_147
-    ldr	r1, =0x000013F7
+    ldr	r1, =CARD_ORD_5111
     add	r0, r2, #0
     movs	r2, #255
     bl	CountCardInEffect
@@ -2479,7 +2479,7 @@ CalculateBattle:
     ldr	r0, [r4, #0]
     cmp	r0, #0
     beq	.L_skip_149
-    ldr	r1, =0x000013F7
+    ldr	r1, =CARD_ORD_5111
     add	r0, r3, #0
     movs	r2, #255
     bl	CountCardInEffect

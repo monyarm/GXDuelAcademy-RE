@@ -29,7 +29,7 @@ DrawListMenuBox:
     lsl	r1, r1, #16
     mov	sl, r1
     orr	r0, r1
-    ldr	r1, =0x00008040
+    ldr	r1, =OBJ_8x32
     mov	r9, r1
     ldr	r2, =0x0000442B
     bl	AddOamEntry
@@ -59,7 +59,7 @@ DrawListMenuBox:
     orr	r2, r1
     lsl	r2, r2, #16
     lsr	r2, r2, #16
-    ldr	r1, =0x00008080
+    ldr	r1, =OBJ_16x32
     bl	AddOamEntry
     add	r4, r6, #0
     add	r4, #16
@@ -73,18 +73,18 @@ DrawListMenuBox:
     orr	r2, r1
     lsl	r2, r2, #16
     lsr	r2, r2, #16
-    ldr	r1, =0x00008040
+    ldr	r1, =OBJ_8x32
     bl	AddOamEntry
     add	r0, r6, #0
     mov	r1, sl
     orr	r0, r1
-    ldr	r1, =0x00008080
+    ldr	r1, =OBJ_16x32
     mov	r2, r9
     bl	AddOamEntry
     mov	r0, sl
     orr	r4, r0
     add	r0, r4, #0
-    ldr	r1, =0x00008040
+    ldr	r1, =OBJ_8x32
     mov	r2, r9
     bl	AddOamEntry
     ldr	r1, [sp, #0]
@@ -101,7 +101,7 @@ DrawListMenuBox:
     lsl	r0, r1, #16
     movs	r1, #16
     orr	r0, r1
-    ldr	r1, =0x00008040
+    ldr	r1, =OBJ_8x32
     ldr	r2, =0x00004420
     bl	AddOamEntry
     add	sp, #4

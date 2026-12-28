@@ -22,7 +22,7 @@ EnqueueDuelCommand:
     lsl	r1, r1, #1
     add	r4, r0, r1
     ldr	r2, [r4, #0]
-    ldr	r5, =0x0000038E
+    ldr	r5, =LinkQueue_waiting_count
     add	r1, r2, r5
     mov	r8, r0
     ldrh	r3, [r1, #0]
@@ -84,7 +84,7 @@ EnqueueDuelCommand:
     lsl	r0, r0, #1
     add	r0, r8
     ldr	r0, [r0, #0]
-    ldr	r6, =0x0000038E
+    ldr	r6, =LinkQueue_waiting_count
     add	r0, r0, r6
     b	.L_skip_7
     .ltorg

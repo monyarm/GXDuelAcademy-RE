@@ -152,7 +152,7 @@ DrawCursorCardCounter:
     ldr	r0, =CARD_BALLOON_LIZARD
     cmp	r2, r0
     beq	.L_skip_16
-    ldr	r0, =0x00001837
+    ldr	r0, =CARD_BIG_CORE
     b	.L_skip_17
     .ltorg
 .L_skip_26:

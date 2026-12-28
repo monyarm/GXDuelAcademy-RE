@@ -97,7 +97,7 @@ EffectFusionFromGraveyard:
     ldrb	r0, [r0, #0]
     lsl	r2, r0, #11
     ldr	r0, [r3, #36]
-    ldr	r1, =0xFFF807FF
+    ldr	r1, =~CardListEntry_location_MASK
     and	r0, r1
     orr	r0, r2
     str	r0, [r3, #36]
@@ -148,7 +148,7 @@ EffectFusionFromGraveyard:
     mov	r8, r0
     ldr	r0, [r0, #36]
     lsr	r0, r0, #11
-    ldr	r1, =0x00000808       @ EffectContext+0x808: the picked Fusion Monster
+    ldr	r1, =EffectContext_monster_to_summon          @ EffectContext+0x808: the picked Fusion Monster
     add	r4, r5, r1
     strb	r0, [r4, #0]
     ldrb	r0, [r4, #0]
@@ -157,17 +157,17 @@ EffectFusionFromGraveyard:
     bge	.L_step126_have_record
     b	.L_fail
 .L_step126_have_record:
-    ldr	r2, =0x00000809       @ +0x809: fusion record index
+    ldr	r2, =EffectContext_summon_record_index          @ +0x809: fusion record index
     add	r7, r5, r2
     strb	r0, [r7, #0]
     ldrb	r3, [r6, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
     ldrb	r1, [r4, #0]
-    ldr	r3, =0x00000812       @ +0x812: material candidates
+    ldr	r3, =EffectContext_candidate_locations          @ +0x812: material candidates
     add	r2, r5, r3
     bl	BuildTargetListCondition
-    ldr	r2, =0x0000080A       @ +0x80A: candidate count
+    ldr	r2, =EffectContext_candidate_count          @ +0x80A: candidate count
     add	r1, r5, r2
     strb	r0, [r1, #0]
     lsl	r0, r0, #24
@@ -197,7 +197,7 @@ EffectFusionFromGraveyard:
     add	r2, #232
     movs	r7, #255
     mov	r8, r7
-    ldr	r6, =0xFFF807FF
+    ldr	r6, =~CardListEntry_location_MASK
 .L_step126_ai_material_loop:
     mov	r1, r8
     ldrh	r0, [r2, #0]
@@ -299,7 +299,7 @@ EffectFusionFromGraveyard:
     .ltorg
 .L_step124_remove_materials:
     ldr	r1, =card_type_category_lut
-    ldr	r2, =0x00000809
+    ldr	r2, =EffectContext_summon_record_index
     add	r0, r5, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #4
@@ -328,7 +328,7 @@ EffectFusionFromGraveyard:
     bl	CleanupCardActions
     ldr	r2, =card_type_category_lut
     ldr	r0, =EffectContext
-    ldr	r3, =0x00000809
+    ldr	r3, =EffectContext_summon_record_index
     add	r1, r0, r3
     ldrb	r7, [r1, #0]
     lsl	r0, r7, #4
@@ -368,7 +368,7 @@ EffectFusionFromGraveyard:
     ldrb	r2, [r6, #0]
     lsl	r0, r2, #31
     lsr	r0, r0, #31
-    ldr	r3, =0x00000808
+    ldr	r3, =EffectContext_monster_to_summon
     add	r7, r5, r3
     ldrb	r1, [r7, #0]
     movs	r2, #1
@@ -404,13 +404,13 @@ EffectFusionFromGraveyard:
     movs	r4, #62
     cmp	r0, #0
     beq	.L_step99_have_text_id
-    ldr	r4, =0x0000803E
+    ldr	r4, =ACTION_PLAYER_1 | ACTION_SET_EFFECT_VALUE_BYTES
 .L_step99_have_text_id:
     ldrb	r1, [r7, #0]
-    ldr	r2, =0x00000812
+    ldr	r2, =EffectContext_candidate_locations
     add	r0, r5, r2
     ldrb	r2, [r0, #0]
-    ldr	r3, =0x00000813
+    ldr	r3, =EffectContext_candidate_locations + 0x1
     add	r0, r5, r3
     ldrb	r3, [r0, #0]
     add	r0, r4, #0
@@ -429,7 +429,7 @@ EffectFusionFromGraveyard:
     lsl	r4, r0, #22
     lsr	r4, r4, #26
     ldr	r0, =EffectContext
-    ldr	r1, =0x00000808
+    ldr	r1, =EffectContext_monster_to_summon
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     bl	GetCardName

@@ -46,7 +46,7 @@ SetUpLinkDuel:
     movs	r1, #8
     bl	FastClearMemory
     ldr	r2, =SysState
-    ldr	r3, =0x000001FF
+    ldr	r3, =SysState_vblank_timer + 0x1
     add	r1, r2, r3
     movs	r0, #127
     ldrb	r4, [r1, #0]
@@ -55,7 +55,7 @@ SetUpLinkDuel:
     movs	r0, #255
     lsl	r0, r0, #1
     add	r1, r2, r0
-    ldr	r0, =0xFFFF8000
+    ldr	r0, =~SysState_vblank_timer_MASK
     ldrh	r3, [r1, #0]
     and	r0, r3
     strh	r0, [r1, #0]
@@ -68,7 +68,7 @@ SetUpLinkDuel:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #2
-    ldr	r0, =0xFFFFFC03
+    ldr	r0, =~SysState_duel_substep_MASK
     and	r0, r3
     orr	r0, r1
     strh	r0, [r2, #0]
@@ -105,13 +105,13 @@ SetUpLinkDuel:
     bl	ChooseDuelSettings
 .ifdef REGION_JP
     ldr	r2, =SysState
-    ldr	r0, =0x0000022A
+    ldr	r0, =SysState_duel_substep
 .else
     ldr	r2, =SysState
     ldr	r0, =SysState_duel_substep
 .endif
     add	r2, r2, r0
-    ldr	r0, =0xFFFFFC03
+    ldr	r0, =~SysState_duel_substep_MASK
     ldrh	r1, [r2, #0]
     and	r0, r1
     movs	r1, #16
@@ -192,7 +192,7 @@ SetUpLinkDuel:
     ldr	r0, =SysState
     ldr	r1, =SysState_duel_substep
     add	r0, r0, r1
-    ldr	r1, =0xFFFFFC03
+    ldr	r1, =~SysState_duel_substep_MASK
     ldrh	r2, [r0, #0]
     and	r1, r2
     movs	r2, #40
@@ -202,7 +202,7 @@ SetUpLinkDuel:
     ldr	r0, =SysState
     ldr	r3, =SysState_duel_substep
     add	r0, r0, r3
-    ldr	r1, =0xFFFFFC03
+    ldr	r1, =~SysState_duel_substep_MASK
     ldrh	r4, [r0, #0]
     and	r1, r4
     movs	r2, #80
@@ -505,11 +505,11 @@ SetUpLinkDuel:
     add	r0, r4, r1
     ldr	r1, [r0, #0]
 .ifdef REGION_JP
-    ldr	r2, =0x000004A4
+    ldr	r2, =LinkQueue_connection_lost
     add	r1, r1, r2
     movs	r0, #1
 .else
-    ldr	r2, =0x000004A4
+    ldr	r2, =LinkQueue_connection_lost
     add	r1, r1, r2
     movs	r5, #1
     add	r0, r5, #0
@@ -535,7 +535,7 @@ SetUpLinkDuel:
     .ltorg
 .L_skip_23:
     ldr	r1, =Duelist
-    ldr	r0, =0x00005630
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_link_lost
     add	r1, r1, r0
     add	r0, r5, #0
     ldrb	r1, [r1, #0]
@@ -553,7 +553,7 @@ SetUpLinkDuel:
 .endif
 .L_skip_24:
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFFC03FF
+    ldr	r1, =~SysState_duel_step_MASK
     and	r0, r1
     movs	r1, #192
     lsl	r1, r1, #4

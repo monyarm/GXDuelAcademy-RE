@@ -67,7 +67,7 @@ ResolveBattleStart:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =DUELIST_SIZE
     mov	ip, r2
     mov	r2, ip
     mul	r2, r0
@@ -108,7 +108,7 @@ ResolveBattleStart:
     b	.L_skip_11
     .ltorg
 .L_skip_10:
-    ldr	r0, =0x00001823
+    ldr	r0, =CARD_ORD_6179
 .L_skip_11:
     cmp	r1, r0
     beq	.L_skip_4
@@ -195,7 +195,7 @@ ResolveBattleStart:
     movs	r0, #59
     cmp	r6, #0
     beq	.L_skip_15
-    ldr	r0, =0x0000803B
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SET_CARD_FLAG
 .L_skip_15:
     mov	r3, sl
     ldr	r1, [r3, #0]
@@ -223,7 +223,7 @@ ResolveBattleStart:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r7, =0x00002B08
+    ldr	r7, =DUELIST_SIZE
     mul	r0, r7
     add	r1, r1, r0
     add	r1, r9
@@ -396,7 +396,7 @@ ResolveBattleStart:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r7, =0x00002B08
+    ldr	r7, =DUELIST_SIZE
     mul	r0, r7
     add	r1, r1, r0
     add	r1, sl
@@ -539,7 +539,7 @@ ResolveBattleStart:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r7, =0x00002B08
+    ldr	r7, =DUELIST_SIZE
     mul	r0, r7
     add	r1, r1, r0
     add	r1, sl
@@ -557,7 +557,7 @@ ResolveBattleStart:
     and	r1, r2
     orr	r1, r0
     strb	r1, [r5, #0]
-    ldr	r0, =0x0000148E
+    ldr	r0, =CARD_ROYAL_COMMAND
     movs	r1, #135
     lsl	r1, r1, #1
     str	r1, [sp, #0]
@@ -647,7 +647,7 @@ ResolveBattleStart:
     movs	r0, #59
     cmp	r6, #0
     beq	.L_skip_30
-    ldr	r0, =0x0000803B
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SET_CARD_FLAG
 .L_skip_30:
     ldr	r1, [r5, #0]
     lsl	r1, r1, #11
@@ -675,7 +675,7 @@ ResolveBattleStart:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -702,7 +702,7 @@ ResolveBattleStart:
     b	.L_skip_35
     .ltorg
 .L_skip_34:
-    ldr	r0, =0x000014FD
+    ldr	r0, =CARD_ORD_5373
     b	.L_skip_36
     .ltorg
 .L_skip_32:
@@ -711,7 +711,7 @@ ResolveBattleStart:
     beq	.L_skip_31
     cmp	r1, r0
     bgt	.L_skip_37
-    ldr	r0, =0x00001526
+    ldr	r0, =CARD_DARK_DUST_SPIRIT
 .L_skip_36:
     cmp	r1, r0
     beq	.L_skip_31
@@ -752,7 +752,7 @@ ResolveBattleStart:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r7, =0x00002B08
+    ldr	r7, =DUELIST_SIZE
     mul	r0, r7
     add	r1, r1, r0
     add	r1, r9
@@ -898,7 +898,7 @@ ResolveBattleStart:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r5, =0x00002B08
+    ldr	r5, =DUELIST_SIZE
     mul	r0, r5
     add	r1, r1, r0
     add	r1, r1, r7
@@ -1024,7 +1024,7 @@ ResolveBattleStart:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r5, =0x00002B08
+    ldr	r5, =DUELIST_SIZE
     mul	r0, r5
     add	r1, r1, r0
     add	r1, r9
@@ -1104,7 +1104,7 @@ ResolveBattleStart:
     movs	r0, #59
     cmp	r6, #0
     beq	.L_skip_43
-    ldr	r0, =0x0000803B
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SET_CARD_FLAG
 .L_skip_43:
     mov	r3, sl
     ldr	r1, [r3, #0]
@@ -1137,7 +1137,7 @@ ResolveBattleStart:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4

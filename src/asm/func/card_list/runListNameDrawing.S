@@ -93,7 +93,7 @@ RunListNameDrawing:
     cmp	r0, #1
     bne	.L_skip_5
     ldr	r0, =CardListData
-    ldr	r1, =0x0000E189
+    ldr	r1, =CardListData_tutorial + 0x1
     add	r0, r0, r1
     movs	r1, #120
     ldrb	r0, [r0, #0]
@@ -104,7 +104,7 @@ RunListNameDrawing:
     bne	.L_skip_5
 .L_skip_6:
     ldr	r6, =CardListData + 0x70C4
-    ldr	r2, =0x000070C0
+    ldr	r2, =CardListHalf_chosen
     add	r0, r6, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12
@@ -130,7 +130,7 @@ RunListNameDrawing:
     sub	r0, r0, r1
     lsl	r0, r0, #5
     add	r2, r2, r0
-    ldr	r1, =0x000012E8
+    ldr	r1, =CardListHalf_groups
     add	r0, r6, r1
     add	r2, r2, r0
     ldrh	r2, [r2, #0]

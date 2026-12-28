@@ -99,13 +99,13 @@ ActionPlaceToken:
     and	r0, r4
     lsl	r0, r0, #12
     ldr	r1, [r3, #48]
-    ldr	r2, =0xFFF00FFF
+    ldr	r2, =~DuelCard_zone_MASK
     and	r1, r2
     orr	r1, r0
     str	r1, [r3, #48]
     and	r5, r4
     lsl	r1, r5, #4
-    ldr	r0, =0xFFFFF00F
+    ldr	r0, =~DuelCard_zone_index_MASK
     ldrh	r4, [r3, #50]
     and	r0, r4
     orr	r0, r1

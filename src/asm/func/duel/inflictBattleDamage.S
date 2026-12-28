@@ -49,7 +49,7 @@ InflictBattleDamage:
     movs	r0, #87
     cmp	r6, #1
     beq	.L_skip_4
-    ldr	r0, =0x00008057
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_HIGHLIGHT_CARD
 .L_skip_4:
     mov	r1, r9
     movs	r2, #1
@@ -109,7 +109,7 @@ InflictBattleDamage:
     movs	r0, #42
     cmp	r6, #0
     beq	.L_skip_10
-    ldr	r0, =0x0000802A
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_DAMAGE
 .L_skip_10:
     mov	r2, r8
     lsl	r1, r2, #16
@@ -181,7 +181,7 @@ InflictBattleDamage:
     bhi	.L_skip_13
     b	.L_skip_2
 .L_skip_13:
-    ldr	r0, =0x0000130C
+    ldr	r0, =CARD_ROBBIN_GOBLIN
     movs	r2, #1
     sub	r1, r2, r6
     lsl	r2, r1
@@ -207,7 +207,7 @@ InflictBattleDamage:
     movs	r2, #87
     cmp	r6, #1
     beq	.L_skip_15
-    ldr	r2, =0x00008057
+    ldr	r2, =ACTION_PLAYER_1 | ACTION_HIGHLIGHT_CARD
 .L_skip_15:
     add	r0, sp, #12
     ldrb	r1, [r0, #0]
@@ -219,7 +219,7 @@ InflictBattleDamage:
     add	r2, r4, #0
     bl	RequestRandomDiscard
 .L_skip_14:
-    ldr	r0, =0x0000171E
+    ldr	r0, =CARD_BEGONE_KNAVE
     movs	r1, #135
     lsl	r1, r1, #1
     str	r1, [sp, #0]
@@ -241,7 +241,7 @@ InflictBattleDamage:
     movs	r2, #87
     cmp	r6, #0
     beq	.L_skip_17
-    ldr	r2, =0x00008057
+    ldr	r2, =ACTION_PLAYER_1 | ACTION_HIGHLIGHT_CARD
 .L_skip_17:
     add	r0, sp, #12
     ldrb	r1, [r0, #0]
@@ -282,7 +282,7 @@ InflictBattleDamage:
     movs	r2, #87
     cmp	r6, #1
     beq	.L_skip_19
-    ldr	r2, =0x00008057
+    ldr	r2, =ACTION_PLAYER_1 | ACTION_HIGHLIGHT_CARD
 .L_skip_19:
     add	r0, sp, #12
     ldrb	r1, [r0, #0]
@@ -294,7 +294,7 @@ InflictBattleDamage:
     movs	r2, #1
     bl	MillCards
 .L_skip_18:
-    ldr	r7, =0x000014ED
+    ldr	r7, =CARD_CESTUS_OF_DAGLA
     mov	r0, r9
     add	r1, r7, #0
     movs	r2, #1
@@ -338,7 +338,7 @@ InflictBattleDamage:
     movs	r0, #87
     cmp	r6, #1
     beq	.L_skip_22
-    ldr	r0, =0x00008057
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_HIGHLIGHT_CARD
 .L_skip_22:
     lsl	r1, r3, #16
     lsr	r1, r1, #16
@@ -383,7 +383,7 @@ InflictBattleDamage:
     lsr	r0, r0, #27
     cmp	r0, #11
     bne	.L_skip_24
-    ldr	r0, =0x0000187B
+    ldr	r0, =CARD_POISON_FANGS
     movs	r2, #1
     sub	r1, r2, r6
     lsl	r2, r1
@@ -409,7 +409,7 @@ InflictBattleDamage:
     movs	r2, #87
     cmp	r6, #0
     beq	.L_skip_25
-    ldr	r2, =0x00008057
+    ldr	r2, =ACTION_PLAYER_1 | ACTION_HIGHLIGHT_CARD
 .L_skip_25:
     add	r0, sp, #12
     ldrb	r1, [r0, #0]
@@ -452,7 +452,7 @@ InflictBattleDamage:
     movs	r0, #87
     cmp	r6, #0
     beq	.L_skip_26
-    ldr	r0, =0x00008057
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_HIGHLIGHT_CARD
 .L_skip_26:
     mov	r1, r9
     movs	r2, #1

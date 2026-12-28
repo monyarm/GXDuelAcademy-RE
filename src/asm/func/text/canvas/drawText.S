@@ -408,10 +408,10 @@ DrawText:
     add	r1, r9
     cmp	r0, r1
     bge	.L_1e8
-    ldr	r6, =0x000003FF
+    ldr	r6, =TextState_bottom_MASK
     add	r0, r6, #0
     and	r1, r0
-    ldr	r6, =0xFFFFFC00
+    ldr	r6, =~TextState_bottom_MASK
     add	r0, r6, #0
     and	r0, r2
     orr	r0, r1

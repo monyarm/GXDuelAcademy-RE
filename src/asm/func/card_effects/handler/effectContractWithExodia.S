@@ -43,7 +43,7 @@ EffectContractWithExodia:
     add	r3, r7, #0
     ldr	r2, =card_number_to_id
     mov	ip, r2
-    ldr	r0, =0x00002824
+    ldr	r0, =Duelist_hand
     add	r7, r6, r0
 .L_loop:
     lsr	r0, r4, #31

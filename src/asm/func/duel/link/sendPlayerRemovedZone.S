@@ -43,7 +43,7 @@ SendPlayerRemovedZone:
     lsl	r0, r6, #24
     lsr	r0, r0, #16
     orr	r1, r0
-    ldr	r0, =0x00000206
+    ldr	r0, =DuelEngine_packet + DuelPacket_arg
     add	r0, r9
     strh	r1, [r0, #0]
     movs	r6, #0
@@ -61,7 +61,7 @@ SendPlayerRemovedZone:
     lsl	r4, r4, #2
     add	r4, r9
     add	r2, r3, #0
-    ldr	r1, =0x00002A24
+    ldr	r1, =Duelist_removed
     add	r0, r2, r1
     movs	r7, #128
     mov	r2, sl

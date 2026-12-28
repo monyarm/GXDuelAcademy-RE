@@ -386,7 +386,7 @@ ProcessCardActions:
     b	.L_skip_17
     .ltorg
 .L_skip_16:
-    ldr	r0, =0x000015D0
+    ldr	r0, =CARD_DECAYED_COMMANDER
     b	.L_skip_17
     .ltorg
 .L_skip_11:
@@ -420,7 +420,7 @@ ProcessCardActions:
     b	.L_skip_8
     .ltorg
 .L_skip_19:
-    ldr	r0, =0x00001915
+    ldr	r0, =CARD_INDOMITABLE_FIGHTER_LEI_LEI
 .L_skip_17:
     cmp	r1, r0
     beq	.L_skip_10
@@ -1516,7 +1516,7 @@ ProcessCardActions:
     b	.L_skip_73
     .ltorg
 .L_skip_83:
-    ldr	r0, =0x00001616
+    ldr	r0, =CARD_ORD_5654
     b	.L_skip_73
     .ltorg
 .L_skip_82:
@@ -1526,7 +1526,7 @@ ProcessCardActions:
     add	r0, #1
     cmp	r1, r0
     ble	.L_skip_67
-    ldr	r0, =0x000017D6
+    ldr	r0, =CARD_ORD_6102
     b	.L_skip_73
     .ltorg
 .L_skip_81:
@@ -1544,7 +1544,7 @@ ProcessCardActions:
     b	.L_skip_73
     .ltorg
 .L_skip_85:
-    ldr	r0, =0x000018B7
+    ldr	r0, =CARD_MINE_GOLEM
     b	.L_skip_73
     .ltorg
 .L_skip_84:
@@ -1685,7 +1685,7 @@ ProcessCardActions:
     b	.L_skip_97
     .ltorg
 .L_skip_96:
-    ldr	r0, =0x000014E9
+    ldr	r0, =CARD_KAISER_GLIDER
     b	.L_skip_97
     .ltorg
 .L_skip_93:
@@ -2402,7 +2402,7 @@ ProcessCardActions:
     ldr	r2, [sp, #88]
     mul	r1, r2
     add	r0, r0, r1
-    ldr	r3, =0x00005615
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_field + 5
     add	r5, r0, r3
 .L_loop_5:
     ldrb	r4, [r5, #0]
@@ -2415,7 +2415,7 @@ ProcessCardActions:
     cmp	r0, #26
     bls	.L_skip_136
     add	r0, r4, #0
-    ldr	r1, =0x00001843
+    ldr	r1, =CARD_MOKEY_MOKEY_SMACKDOWN
     movs	r2, #32
     movs	r3, #131
     lsl	r3, r3, #1
@@ -2457,9 +2457,9 @@ ProcessCardActions:
     movs	r0, #54
     cmp	r4, #0
     beq	.L_skip_138
-    ldr	r0, =0x00008036
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_CARD_EFFECT
 .L_skip_138:
-    ldr	r1, =0x00001843
+    ldr	r1, =CARD_MOKEY_MOKEY_SMACKDOWN
     movs	r2, #1
     bl	QueueActionParams
 .L_skip_88:
@@ -2872,7 +2872,7 @@ ProcessCardActions:
     mov	r0, sl
     mul	r0, r3
     add	r0, r6, r0
-    ldr	r4, =0x000028A4
+    ldr	r4, =Duelist_deck
     add	r1, r7, r4
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

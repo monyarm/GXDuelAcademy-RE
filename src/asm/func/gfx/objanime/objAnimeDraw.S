@@ -339,7 +339,7 @@ ObjAnimeDraw:
     orr	r1, r0
     ldr	r2, [sp, #24]
     add	r4, r4, r2
-    ldr	r3, =0x000001FF
+    ldr	r3, =OBJ_ATTR1_X_MASK
     add	r0, r3, #0
     and	r4, r0
     orr	r1, r4
@@ -457,7 +457,7 @@ ObjAnimeDraw:
     orr	r2, r0
     ldr	r1, [sp, #24]
     add	r0, r6, r1
-    ldr	r3, =0x000001FF
+    ldr	r3, =OBJ_ATTR1_X_MASK
     add	r1, r3, #0
     and	r0, r1
     orr	r2, r0

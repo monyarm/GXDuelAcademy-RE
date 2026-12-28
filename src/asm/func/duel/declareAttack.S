@@ -42,7 +42,7 @@ DeclareAttack:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =DUELIST_SIZE
     mov	r8, r2
     mov	r2, r8
     mul	r2, r0
@@ -78,7 +78,7 @@ DeclareAttack:
     beq	.L_skip_4
     movs	r3, #0
     ldr	r0, =DuelState
-    ldr	r1, =0x00000646
+    ldr	r1, =DuelState_quote_targets + 0x8
     add	r0, r0, r1
     ldr	r1, [r6, #0]
     lsl	r5, r1, #11
@@ -160,7 +160,7 @@ DeclareAttack:
     movs	r2, #97
     cmp	r7, #0
     beq	.L_skip_8
-    ldr	r2, =0x00008061
+    ldr	r2, =ACTION_PLAYER_1 | ACTION_ATTACK_DIRECTLY
 .L_skip_8:
     ldr	r0, =BattleState
     ldr	r1, [r0, #0]
@@ -173,7 +173,7 @@ DeclareAttack:
     b	.L_case_6
     .ltorg
 .L_skip_3:
-    ldr	r1, =0x00005632
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r0, r4, r1
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #17
@@ -220,9 +220,9 @@ DeclareAttack:
     cmp	r0, #0
     beq	.L_skip_10
     ldr	r0, =Duelist
-    ldr	r2, =0x00005632
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r0, r0, r2
-    ldr	r1, =0xFFFF807F
+    ldr	r1, =~TargetSelect_phase_substep_MASK
     ldrh	r3, [r0, #0]
     and	r1, r3
     movs	r4, #160
@@ -238,7 +238,7 @@ DeclareAttack:
 .L_skip_10:
     movs	r0, #1
     sub	r5, r0, r7
-    ldr	r6, =0x00001318
+    ldr	r6, =CARD_ORD_4888
     add	r0, r5, #0
     add	r1, r6, #0
     bl	CountMonstersLinkedTo
@@ -267,7 +267,7 @@ DeclareAttack:
     movs	r0, #128
     and	r0, r3
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r8
@@ -285,7 +285,7 @@ DeclareAttack:
 .L_skip_12:
     movs	r0, #1
     sub	r4, r0, r7
-    ldr	r5, =0x00001318
+    ldr	r5, =CARD_ORD_4888
     add	r0, r4, #0
     add	r1, r5, #0
     bl	CountMonstersLinkedTo
@@ -304,7 +304,7 @@ DeclareAttack:
     orr	r1, r0
     strh	r1, [r2, #2]
     ldr	r2, =Duelist
-    ldr	r4, =0x00005632
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r2, r2, r4
     b	.L_skip_17
     .ltorg
@@ -324,10 +324,10 @@ DeclareAttack:
     orr	r1, r0
     strh	r1, [r2, #2]
     ldr	r2, =Duelist
-    ldr	r0, =0x00005632
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r2, r2, r0
 .L_skip_17:
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_substep_MASK
     ldrh	r1, [r2, #0]
     and	r0, r1
     movs	r3, #128
@@ -339,9 +339,9 @@ DeclareAttack:
     .ltorg
 .L_skip_18:
     ldr	r0, =Duelist
-    ldr	r4, =0x00005632
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r0, r0, r4
-    ldr	r1, =0xFFFF807F
+    ldr	r1, =~TargetSelect_phase_substep_MASK
     ldrh	r2, [r0, #0]
     and	r1, r2
     movs	r3, #160
@@ -350,7 +350,7 @@ DeclareAttack:
     .ltorg
 .L_skip_14:
     ldr	r2, =Duelist
-    ldr	r4, =0x00005632
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r2, r2, r4
     ldrh	r3, [r2, #0]
     lsl	r1, r3, #17
@@ -359,7 +359,7 @@ DeclareAttack:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #7
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_substep_MASK
     and	r0, r3
     orr	r0, r1
     strh	r0, [r2, #0]
@@ -383,9 +383,9 @@ DeclareAttack:
     cmp	r0, #0
     beq	.L_skip_23
     ldr	r0, =Duelist
-    ldr	r1, =0x00005632
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r0, r0, r1
-    ldr	r1, =0xFFFF807F
+    ldr	r1, =~TargetSelect_phase_substep_MASK
     ldrh	r2, [r0, #0]
     and	r1, r2
     movs	r3, #192
@@ -405,18 +405,18 @@ DeclareAttack:
     add	r0, r2, #0
     bl	QueueActionParam
     ldr	r2, =Duelist
-    ldr	r4, =0x00005630
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_link_lost
     add	r3, r2, r4
     ldr	r0, [r3, #0]
-    ldr	r1, =0xFF807FFF
+    ldr	r1, =~TargetSelect_phase_step_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #8
     orr	r0, r1
     str	r0, [r3, #0]
-    ldr	r0, =0x00005632
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r2, r2, r0
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_substep_MASK
     ldrh	r1, [r2, #0]
     and	r0, r1
     b	.L_skip_25
@@ -425,11 +425,11 @@ DeclareAttack:
 .ifdef REGION_JP
     ldr	r0, =str_its_the_damage_step + 0x18
 .else
-    ldr	r0, =0x0946A180
+    ldr	r0, =str_select_opponents_monster_to_attack
 .endif
     bl	AskQuestion
     ldr	r2, =Duelist
-    ldr	r3, =0x00005632
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r2, r2, r3
     ldrh	r3, [r2, #0]
     lsl	r1, r3, #17
@@ -438,7 +438,7 @@ DeclareAttack:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #7
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_substep_MASK
     and	r0, r3
     b	.L_skip_26
     .ltorg
@@ -450,7 +450,7 @@ DeclareAttack:
     beq	.L_skip_27
     ldr	r4, =Duelist
     mov	r8, r4
-    ldr	r0, =0x00005668
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_picked_location
     add	r0, r8
     ldrb	r5, [r0, #0]
     ldr	r6, =BattleState
@@ -470,7 +470,7 @@ DeclareAttack:
     and	r0, r2
     orr	r0, r1
     strh	r0, [r6, #2]
-    ldr	r3, =0x00005632
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r3, r8
     ldrh	r2, [r3, #0]
     lsl	r0, r2, #17
@@ -478,7 +478,7 @@ DeclareAttack:
     add	r0, #1
     and	r0, r4
     lsl	r0, r0, #7
-    ldr	r1, =0xFFFF807F
+    ldr	r1, =~TargetSelect_phase_substep_MASK
     and	r1, r2
     orr	r1, r0
     strh	r1, [r3, #0]
@@ -508,9 +508,9 @@ DeclareAttack:
     movs	r0, #2
     bl	PlaySfx
     ldr	r2, =Duelist
-    ldr	r0, =0x00005632
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r3, r2, r0
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_substep_MASK
     ldrh	r1, [r3, #0]
     and	r0, r1
     movs	r4, #192
@@ -518,10 +518,10 @@ DeclareAttack:
     add	r1, r4, #0
     orr	r0, r1
     strh	r0, [r3, #0]
-    ldr	r0, =0x00005630
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_link_lost
     add	r2, r2, r0
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFF807FFF
+    ldr	r1, =~TargetSelect_phase_step_MASK
     and	r0, r1
     movs	r1, #192
     lsl	r1, r1, #10
@@ -531,7 +531,7 @@ DeclareAttack:
     movs	r0, #3
     cmp	r7, #0
     beq	.L_skip_32
-    ldr	r0, =0x00008003
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_REFRESH_CARD_STATS
 .L_skip_32:
     ldr	r1, [r1, #0]
     lsl	r1, r1, #11
@@ -540,16 +540,16 @@ DeclareAttack:
     movs	r0, #2
     bl	PlaySfx
     ldr	r2, =Duelist
-    ldr	r3, =0x00005632
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r1, r2, r3
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_substep_MASK
     ldrh	r4, [r1, #0]
     and	r0, r4
     strh	r0, [r1, #0]
-    ldr	r0, =0x00005630
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_link_lost
     add	r2, r2, r0
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFF807FFF
+    ldr	r1, =~TargetSelect_phase_step_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #8
@@ -567,7 +567,7 @@ DeclareAttack:
     movs	r0, #1
     cmp	r7, #0
     beq	.L_skip_34
-    ldr	r0, =0x00008001
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_REFRESH_SELECTED_CARD
 .L_skip_34:
     ldrh	r2, [r6, #2]
     lsl	r1, r2, #19
@@ -590,7 +590,7 @@ DeclareAttack:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -622,7 +622,7 @@ DeclareAttack:
     bl	ShowEffectActivationDialogue
 .L_skip_33:
     ldr	r2, =Duelist
-    ldr	r3, =0x00005632
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r2, r2, r3
     ldrh	r3, [r2, #0]
     lsl	r1, r3, #17
@@ -631,7 +631,7 @@ DeclareAttack:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #7
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_substep_MASK
     and	r0, r3
     b	.L_skip_26
     .ltorg
@@ -639,7 +639,7 @@ DeclareAttack:
     movs	r0, #96
     cmp	r7, #0
     beq	.L_skip_35
-    ldr	r0, =0x00008060
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_ATTACK_MONSTER
 .L_skip_35:
     ldr	r1, [r6, #0]
     lsl	r1, r1, #11
@@ -679,7 +679,7 @@ DeclareAttack:
     add	r0, r0, r1
     strh	r2, [r0, #0]
 .L_skip_37:
-    ldr	r2, =0x00005632
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r3, r4, r2
     ldrh	r2, [r3, #0]
     lsl	r1, r2, #17
@@ -688,7 +688,7 @@ DeclareAttack:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #7
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_substep_MASK
     and	r0, r2
     orr	r0, r1
     strh	r0, [r3, #0]
@@ -696,13 +696,13 @@ DeclareAttack:
     .ltorg
 .L_skip_38:
 .ifdef REGION_JP
-    ldr	r0, =0x0949C330
+    ldr	r0, =str_this_monster_can_attack_opponents_lp_directly
 .else
-    ldr	r0, =0x0946A1AA
+    ldr	r0, =str_this_monster_can_attack_opponents_lp_directly
 .endif
     bl	AskYesOrNoQuestion
     ldr	r2, =Duelist
-    ldr	r3, =0x00005632
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r2, r2, r3
     ldrh	r3, [r2, #0]
     lsl	r1, r3, #17
@@ -711,7 +711,7 @@ DeclareAttack:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #7
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_substep_MASK
     and	r0, r3
     b	.L_skip_26
     .ltorg
@@ -729,7 +729,7 @@ DeclareAttack:
     movs	r0, #97
     cmp	r7, #0
     beq	.L_skip_40
-    ldr	r0, =0x00008061
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_ATTACK_DIRECTLY
 .L_skip_40:
     ldr	r1, [r6, #0]
     lsl	r1, r1, #11
@@ -737,9 +737,9 @@ DeclareAttack:
     b	.L_loop_3
     .ltorg
 .L_skip_39:
-    ldr	r3, =0x00005632
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r0, r4, r3
-    ldr	r1, =0xFFFF807F
+    ldr	r1, =~TargetSelect_phase_substep_MASK
     ldrh	r4, [r0, #0]
     and	r1, r4
     movs	r3, #128
@@ -759,7 +759,7 @@ DeclareAttack:
     movs	r3, #0
     bl	SetTargetSelectRequest
     ldr	r2, =Duelist
-    ldr	r4, =0x00005632
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r2, r2, r4
     ldrh	r3, [r2, #0]
     lsl	r1, r3, #17
@@ -768,23 +768,23 @@ DeclareAttack:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #7
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_substep_MASK
     and	r0, r3
     b	.L_skip_26
     .ltorg
 .L_case_10:
-    ldr	r1, =0x00005656
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_answers
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #5
-    ldr	r0, =0xFFFFE01F
+    ldr	r0, =~BattleState_target_MASK
     ldrh	r2, [r6, #2]
     and	r0, r2
     orr	r0, r1
     strh	r0, [r6, #2]
-    ldr	r3, =0x00005632
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r2, r4, r3
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_substep_MASK
     ldrh	r4, [r2, #0]
     and	r0, r4
     movs	r3, #192

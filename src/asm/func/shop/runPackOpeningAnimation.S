@@ -79,7 +79,7 @@ RunPackOpeningAnimation:
     ldr	r4, =PackOpening
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r1, =0x000017A7
+    ldr	r1, =PackOpening_animation_state + 0x1
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #1
@@ -121,7 +121,7 @@ RunPackOpeningAnimation:
     strh	r0, [r1, #0]
 .L_skip_7:
     ldr	r2, =PackOpening
-    ldr	r0, =0x000017A7
+    ldr	r0, =PackOpening_animation_state + 0x1
     add	r3, r2, r0
     movs	r0, #1
     ldrb	r1, [r3, #0]
@@ -129,7 +129,7 @@ RunPackOpeningAnimation:
     movs	r1, #2
     orr	r0, r1
     strb	r0, [r3, #0]
-    ldr	r3, =0x000017A8
+    ldr	r3, =PackOpening_unused_17A8_1
     add	r1, r2, r3
     movs	r0, #2
     neg	r0, r0
@@ -142,11 +142,11 @@ RunPackOpeningAnimation:
     strh	r0, [r1, #0]
     add	r4, r2, #0
 .L_skip_5:
-    ldr	r1, =0x000017A7
+    ldr	r1, =PackOpening_animation_state + 0x1
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #1
-    ldr	r3, =0x000017A8
+    ldr	r3, =PackOpening_unused_17A8_1
     add	r1, r4, r3
     movs	r0, #1
     ldrb	r1, [r1, #0]
@@ -171,7 +171,7 @@ RunPackOpeningAnimation:
     .word .L_case_5
     .word .L_case_6
 .L_case:
-    ldr	r0, =0x000017AA
+    ldr	r0, =PackOpening_animation_timer
     add	r2, r4, r0
     ldrh	r3, [r2, #0]
     add	r1, r3, r7
@@ -182,7 +182,7 @@ RunPackOpeningAnimation:
     bls	.L_skip_10
     movs	r0, #0
     strh	r0, [r2, #0]
-    ldr	r0, =0x000017A7
+    ldr	r0, =PackOpening_animation_state + 0x1
     add	r2, r4, r0
     movs	r0, #1
     ldrb	r1, [r2, #0]
@@ -190,7 +190,7 @@ RunPackOpeningAnimation:
     movs	r1, #2
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r2, =0x000017A8
+    ldr	r2, =PackOpening_unused_17A8_1
     add	r1, r4, r2
     movs	r0, #2
     neg	r0, r0
@@ -239,7 +239,7 @@ RunPackOpeningAnimation:
     ldr	r3, =PackOpening_animation_timer
     add	r0, r4, r3
     strh	r1, [r0, #0]
-    ldr	r0, =0x000017A7
+    ldr	r0, =PackOpening_animation_state + 0x1
     add	r2, r4, r0
     movs	r0, #1
     ldrb	r1, [r2, #0]
@@ -314,7 +314,7 @@ RunPackOpeningAnimation:
     strh	r0, [r1, #0]
     movs	r0, #0
     strh	r0, [r5, #0]
-    ldr	r3, =0x000017A7
+    ldr	r3, =PackOpening_animation_state + 0x1
     add	r2, r4, r3
     movs	r0, #1
     ldrb	r1, [r2, #0]
@@ -397,7 +397,7 @@ RunPackOpeningAnimation:
     add	r7, r0, r3
     lsl	r0, r6, #2
     add	r2, r0, r4
-    ldr	r0, =0x000017A7
+    ldr	r0, =PackOpening_animation_state + 0x1
     add	r0, r0, r4
     mov	sl, r0
 .L_loop_3:
@@ -465,14 +465,14 @@ RunPackOpeningAnimation:
 .L_skip_21:
     add	r2, #4
     add	r6, #1
-    ldr	r1, =0x00001734
+    ldr	r1, =PackOpening_card_count
     add	r0, r4, r1
     ldrh	r0, [r0, #0]
     cmp	r6, r0
     blt	.L_loop_3
 .L_skip_20:
     ldr	r4, =PackOpening
-    ldr	r2, =0x00001734
+    ldr	r2, =PackOpening_card_count
     add	r0, r4, r2
     ldrh	r1, [r0, #0]
     ldr	r3, =PackOpening_current_card
@@ -497,7 +497,7 @@ RunPackOpeningAnimation:
     add	r6, #1
     cmp	r6, #4
     ble	.L_loop_4
-    ldr	r3, =0x000017A7
+    ldr	r3, =PackOpening_animation_state + 0x1
     add	r2, r4, r3
     movs	r0, #1
     ldrb	r1, [r2, #0]
@@ -524,7 +524,7 @@ RunPackOpeningAnimation:
     ldrh	r0, [r1, #0]
     add	r0, #1
     strh	r0, [r1, #0]
-    ldr	r3, =0x000017A7
+    ldr	r3, =PackOpening_animation_state + 0x1
     add	r2, r4, r3
     movs	r0, #1
     ldrb	r1, [r2, #0]
@@ -587,7 +587,7 @@ RunPackOpeningAnimation:
     .ltorg
 .L_case_6:
     add	r5, r4, #0
-    ldr	r3, =0x000017AA
+    ldr	r3, =PackOpening_animation_timer
     add	r1, r5, r3
     ldrh	r0, [r1, #0]
     cmp	r0, #4
@@ -607,7 +607,7 @@ RunPackOpeningAnimation:
     bhi	.L_skip_28
     b	.L_loop_7
 .L_skip_28:
-    ldr	r0, =0x000017A7
+    ldr	r0, =PackOpening_animation_state + 0x1
     add	r2, r4, r0
     movs	r0, #1
     ldrb	r1, [r2, #0]

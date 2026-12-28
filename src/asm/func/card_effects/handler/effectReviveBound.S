@@ -138,7 +138,7 @@ EffectReviveBound:
     ldr	r0, =CARD_CATHEDRAL_OF_NOBLES
     cmp	r2, r0
     beq	.L_skip_12
-    ldr	r0, =0x000015E6
+    ldr	r0, =CARD_AUTONOMOUS_ACTION_UNIT
 .L_skip_16:
     cmp	r2, r0
     beq	.L_skip_14
@@ -319,7 +319,7 @@ EffectReviveBound:
     movs	r4, #74
     cmp	r0, #0
     beq	.L_skip_26
-    ldr	r4, =0x0000804A
+    ldr	r4, =ACTION_PLAYER_1 | ACTION_LINK_CARD
 .L_skip_26:
     lsl	r1, r3, #23
     lsr	r1, r1, #24

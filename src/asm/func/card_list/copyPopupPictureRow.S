@@ -6,7 +6,7 @@ CopyPopupPictureRow:
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     ldr	r1, =CardListData
-    ldr	r0, =0x0000E189
+    ldr	r0, =CardListData_tutorial + 0x1
     add	r1, r1, r0
     movs	r0, #120
     ldrb	r1, [r1, #0]

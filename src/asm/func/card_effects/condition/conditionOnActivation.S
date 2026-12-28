@@ -156,7 +156,7 @@ ConditionOnActivation:
     lsr	r0, r0, #16
     ldr	r7, =card_number_to_id
     add	r0, r0, r7
-    ldr	r1, =0x000010F6
+    ldr	r1, =CARD_DARK_HOLE
     b	.L_skip_29
     .ltorg
 .L_skip_7:
@@ -182,7 +182,7 @@ ConditionOnActivation:
     lsr	r0, r0, #16
     ldr	r1, =card_number_to_id
     add	r0, r0, r1
-    ldr	r1, =0x000012EA
+    ldr	r1, =CARD_MONSTER_REBORN
     b	.L_skip_29
     .ltorg
 .L_skip_12:
@@ -208,7 +208,7 @@ ConditionOnActivation:
     lsr	r0, r0, #16
     ldr	r2, =card_number_to_id
     add	r0, r0, r2
-    ldr	r1, =0x000010F7
+    ldr	r1, =CARD_RAIGEKI
     b	.L_skip_29
     .ltorg
 .L_skip_14:
@@ -234,7 +234,7 @@ ConditionOnActivation:
     lsr	r0, r0, #16
     ldr	r7, =card_number_to_id
     add	r0, r0, r7
-    ldr	r1, =0x00001246
+    ldr	r1, =CARD_HARPIES_FEATHER_DUSTER
 .L_skip_29:
     ldrh	r0, [r0, #0]
     cmp	r0, r1
@@ -291,7 +291,7 @@ ConditionOnActivation:
     b	.L_skip_38
     .ltorg
 .L_skip_36:
-    ldr	r0, =0x000012E9
+    ldr	r0, =CARD_RAIMEI
 .L_loop_2:
     cmp	r1, r0
     ble	.L_skip_39
@@ -328,7 +328,7 @@ ConditionOnActivation:
     b	.L_skip_2
     .ltorg
 .L_skip_41:
-    ldr	r0, =0x0000132F
+    ldr	r0, =CARD_PAINFUL_CHOICE
     b	.L_loop
     .ltorg
 .L_skip_5:
@@ -460,7 +460,7 @@ ConditionOnActivation:
     b	.L_loop
     .ltorg
 .L_skip_61:
-    ldr	r0, =0x0000130A
+    ldr	r0, =CARD_BLOCK_ATTACK
     b	.L_loop_2
     .ltorg
 .L_skip_58:
@@ -475,7 +475,7 @@ ConditionOnActivation:
     b	.L_loop
     .ltorg
 .L_skip_63:
-    ldr	r0, =0x00001322
+    ldr	r0, =CARD_SNATCH_STEAL
     b	.L_loop
     .ltorg
 .L_skip_47:
@@ -504,7 +504,7 @@ ConditionOnActivation:
     b	.L_loop_2
     .ltorg
 .L_skip_69:
-    ldr	r0, =0x00001366
+    ldr	r0, =CARD_PREMATURE_BURIAL
     b	.L_loop
     .ltorg
 .L_skip_67:
@@ -520,7 +520,7 @@ ConditionOnActivation:
     b	.L_loop
     .ltorg
 .L_skip_70:
-    ldr	r0, =0x000013F6
+    ldr	r0, =CARD_LIGHTNING_BLADE
     b	.L_loop
     .ltorg
 .L_skip_65:
@@ -572,7 +572,7 @@ ConditionOnActivation:
     bne	.L_skip_80
     b	.L_skip_33
 .L_skip_80:
-    ldr	r0, =0x0000192D
+    ldr	r0, =CARD_RISING_ENERGY
     b	.L_loop
     .ltorg
 .L_skip_21:

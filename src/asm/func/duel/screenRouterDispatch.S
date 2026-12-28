@@ -3,7 +3,7 @@
 ScreenRouterDispatch:
     push	{r4, r5, r6, lr}
     ldr	r1, =Duelist
-    ldr	r0, =0x00005630
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_link_lost
     add	r1, r1, r0
     movs	r0, #2
     ldrb	r1, [r1, #0]
@@ -67,7 +67,7 @@ ScreenRouterDispatch:
     cmp	r4, r0
     blt	.L_loop
 .L_skip_4:
-    ldr	r0, =0x00000209
+    ldr	r0, =SysState_duel_kind + 0x1
     add	r3, r6, r0
     movs	r4, #31
     add	r1, r4, #0
@@ -121,7 +121,7 @@ ScreenRouterDispatch:
 .L_skip_13:
     ldr	r0, =0x0000F00A
     bl	QueueDuelCommandNoArgs
-    ldr	r2, =0x0000022A
+    ldr	r2, =SysState_duel_substep
     add	r3, r6, r2
     ldrh	r2, [r3, #0]
     lsl	r1, r2, #22
@@ -340,7 +340,7 @@ ScreenRouterDispatch:
 .L_case_7:
     bl	ChooseDuelSettings
     ldr	r0, =Duelist
-    ldr	r1, =0x0000562F
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_unused_1F_0
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsr	r0, r0, #5
@@ -408,12 +408,12 @@ ScreenRouterDispatch:
     lsl	r0, r0, #2
     add	r3, r2, r0
     ldr	r0, [r3, #0]
-    ldr	r1, =0xFFFC03FF
+    ldr	r1, =~SysState_duel_step_MASK
     and	r0, r1
     str	r0, [r3, #0]
     ldr	r1, =SysState_duel_substep
     add	r2, r2, r1
-    ldr	r0, =0xFFFFFC03
+    ldr	r0, =~SysState_duel_substep_MASK
     ldrh	r3, [r2, #0]
     and	r0, r3
     movs	r1, #4

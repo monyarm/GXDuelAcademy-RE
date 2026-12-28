@@ -22,7 +22,7 @@ DrawPackListInfo:
     lsr	r0, r0, #28
     lsl	r0, r0, #2
     add	r0, r0, r1
-    ldr	r1, =0x00001804
+    ldr	r1, =CardListScreen_scroll
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #14
@@ -110,7 +110,7 @@ DrawPackListInfo:
     cmp	r0, #0
     bne	.L_return
     ldr	r0, =CardListScreen
-    ldr	r1, =0x00001804
+    ldr	r1, =CardListScreen_scroll
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     movs	r0, #1

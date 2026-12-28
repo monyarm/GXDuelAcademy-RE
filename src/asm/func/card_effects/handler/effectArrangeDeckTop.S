@@ -113,7 +113,7 @@ EffectArrangeDeckTop:
     ldr	r3, [sp, #0]
     cmp	r4, r5
     bge	.L_skip_15
-    ldr	r0, =0x000028A4
+    ldr	r0, =Duelist_deck
     add	r7, r3, r0
 .L_loop:
     ldrb	r1, [r6, #0]
@@ -164,7 +164,7 @@ EffectArrangeDeckTop:
     cmp	r4, r5
     bge	.L_skip_16
     add	r7, r2, #0
-    ldr	r1, =0x000028A4
+    ldr	r1, =Duelist_deck
     add	r3, r3, r1
     ldr	r2, =DuelState
 .L_loop_2:

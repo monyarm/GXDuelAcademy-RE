@@ -199,7 +199,7 @@ DrawCardDetailName:
     add	r0, r4, #0
     add	r1, r7, #0
     mov	r2, r9
-    ldr	r3, =0x00002008
+    ldr	r3, =TEXT_OUTLINE | TEXT_DARK_GRAY
     bl	DrawSjisGlyph
     add	r0, r4, #0
     add	r1, r7, #0
@@ -308,7 +308,7 @@ DrawCardDetailName:
     add	r0, r5, #0
     add	r1, r7, #0
     mov	r2, r9
-    ldr	r3, =0x00002008
+    ldr	r3, =TEXT_OUTLINE | TEXT_DARK_GRAY
     bl	DrawAsciiGlyph
     add	r0, r5, #0
     add	r1, r7, #0
@@ -632,7 +632,7 @@ DrawCardDetailName:
     add	r0, r4, #0
     add	r1, r7, #0
     mov	r2, sl
-    ldr	r3, =0x00002008
+    ldr	r3, =TEXT_OUTLINE | TEXT_DARK_GRAY
     bl	DrawSjisGlyph
     add	r0, r4, #0
     add	r1, r7, #0
@@ -728,7 +728,7 @@ DrawCardDetailName:
     add	r0, r4, #0
     add	r1, r7, #0
     mov	r2, sl
-    ldr	r3, =0x00002008
+    ldr	r3, =TEXT_OUTLINE | TEXT_DARK_GRAY
     bl	DrawSjisGlyph
     add	r0, r4, #0
     add	r1, r7, #0
@@ -789,7 +789,7 @@ DrawCardDetailName:
     add	r0, r5, #0
     add	r1, r7, #0
     mov	r2, sl
-    ldr	r3, =0x00002008
+    ldr	r3, =TEXT_OUTLINE | TEXT_DARK_GRAY
     bl	DrawAsciiGlyph
     add	r0, r5, #0
     add	r1, r7, #0

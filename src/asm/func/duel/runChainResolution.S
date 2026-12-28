@@ -193,7 +193,7 @@ RunChainResolution:
     bl	.L_F_08025022
     .ltorg
 .L_skip_19:
-    ldr	r4, =0x000007CC
+    ldr	r4, =EffectContext_unused_7CC_0
     add	r3, r7, r4
     ldrb	r2, [r3, #0]
     lsr	r1, r2, #1
@@ -358,7 +358,7 @@ RunChainResolution:
     add	r1, r1, r0
     lsl	r1, r1, #3
     add	r1, r1, r6
-    ldr	r4, =0x00000305
+    ldr	r4, =EffectContext_chain + 0x1
     add	r1, r1, r4
     ldrb	r1, [r1, #0]
     lsl	r0, r1, #27
@@ -598,7 +598,7 @@ RunChainResolution:
     add	r1, r1, r0
     lsl	r1, r1, #3
     add	r1, r1, r6
-    ldr	r5, =0x00000306
+    ldr	r5, =EffectContext_chain + CardEffectArgs_negated
     add	r1, r1, r5
     movs	r0, #9
     neg	r0, r0
@@ -616,7 +616,7 @@ RunChainResolution:
     add	r1, r1, r0
     lsl	r1, r1, #3
     add	r1, r1, r6
-    ldr	r4, =0x00000306
+    ldr	r4, =EffectContext_chain + CardEffectArgs_negated
     add	r1, r1, r4
     movs	r0, #8
     ldrb	r5, [r1, #0]
@@ -631,7 +631,7 @@ RunChainResolution:
     add	r1, r1, r0
     lsl	r1, r1, #3
     add	r1, r1, r6
-    ldr	r0, =0x00000306
+    ldr	r0, =EffectContext_chain + CardEffectArgs_negated
     add	r1, r1, r0
     ldrb	r1, [r1, #0]
     lsl	r0, r1, #28
@@ -675,7 +675,7 @@ RunChainResolution:
     add	r0, r0, r1
     lsl	r0, r0, #3
     add	r0, r0, r2
-    ldr	r1, =0x00000306
+    ldr	r1, =EffectContext_chain + CardEffectArgs_negated
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -688,7 +688,7 @@ RunChainResolution:
     add	r1, r1, r0
     lsl	r1, r1, #3
     add	r1, r1, r7
-    ldr	r2, =0x00000306
+    ldr	r2, =EffectContext_chain + CardEffectArgs_negated
     add	r1, r1, r2
     ldrb	r1, [r1, #0]
     lsl	r0, r1, #28
@@ -761,15 +761,15 @@ RunChainResolution:
     bl	.L_F_08025020
     .ltorg
 .L_skip_34:
-    ldr	r3, =0x000007C6
+    ldr	r3, =EffectContext_handler_step
     add	r0, r7, r3
     movs	r1, #0
     movs	r3, #128
     strb	r3, [r0, #0]
-    ldr	r4, =0x000007C7
+    ldr	r4, =EffectContext_handler_counter
     add	r0, r7, r4
     strb	r1, [r0, #0]
-    ldr	r5, =0x000007CC
+    ldr	r5, =EffectContext_unused_7CC_0
     add	r4, r7, r5
     ldrb	r2, [r4, #0]
     lsr	r1, r2, #1
@@ -780,7 +780,7 @@ RunChainResolution:
     orr	r0, r1
     strb	r0, [r4, #0]
     ldr	r6, =Duelist
-    ldr	r1, =0x00000544
+    ldr	r1, =EffectContext_chain + CardChain_last_link_player
     add	r0, r7, r1
     ldrb	r0, [r0, #0]
     lsl	r2, r0, #24
@@ -836,7 +836,7 @@ RunChainResolution:
     beq	.L_skip_36
     b	.L_F_08023F06
 .L_skip_36:
-    ldr	r2, =0x00000544
+    ldr	r2, =EffectContext_chain + CardChain_last_link_player
     add	r0, r7, r2
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #1
@@ -988,12 +988,12 @@ RunChainResolution:
     ldr	r2, [r2, #0]
     movs	r1, #0
     bl	_call_via_r2
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_handler_step
     add	r1, r6, r2
 .L_skip_43:
     strb	r0, [r1, #0]
     ldr	r2, =EffectContext
-    ldr	r3, =0x000007C6
+    ldr	r3, =EffectContext_handler_step
     add	r0, r2, r3
     ldrb	r0, [r0, #0]
     cmp	r0, #0
@@ -1156,15 +1156,15 @@ RunChainResolution:
     orr	r0, r1
     strh	r0, [r2, #0]
     ldr	r2, =Duelist
-    ldr	r4, =0x00005634
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r3, r2, r4
     ldr	r0, [r3, #0]
-    ldr	r1, =0xFF807FFF
+    ldr	r1, =~TargetSelect_phase_state_MASK
     and	r0, r1
     str	r0, [r3, #0]
-    ldr	r5, =0x00005636
+    ldr	r5, =TargetSelect - Duelist + TargetSelect_phase_frames
     add	r2, r2, r5
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_frames_MASK
     ldrh	r1, [r2, #0]
     and	r0, r1
     strh	r0, [r2, #0]
@@ -1182,7 +1182,7 @@ RunChainResolution:
     add	r1, r1, r0
     lsl	r1, r1, #3
     add	r1, r1, r6
-    ldr	r4, =0x00000306
+    ldr	r4, =EffectContext_chain + CardEffectArgs_negated
     add	r1, r1, r4
     ldrb	r1, [r1, #0]
     lsl	r0, r1, #28
@@ -1196,7 +1196,7 @@ RunChainResolution:
     add	r1, r1, r0
     lsl	r1, r1, #3
     add	r1, r1, r6
-    ldr	r0, =0x00000305
+    ldr	r0, =EffectContext_chain + 0x1
     add	r1, r1, r0
     ldrb	r1, [r1, #0]
     lsl	r0, r1, #27
@@ -1485,7 +1485,7 @@ RunChainResolution:
     .word .L_case_4
     .word .L_case_2
 .L_case:
-    ldr	r2, =0x00000544
+    ldr	r2, =EffectContext_chain + CardChain_last_link_player
     add	r0, r7, r2
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #1
@@ -1510,7 +1510,7 @@ RunChainResolution:
     b	.L_skip_69
     .ltorg
 .L_case_2:
-    ldr	r1, =0x00000544
+    ldr	r1, =EffectContext_chain + CardChain_last_link_player
     add	r0, r7, r1
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #1
@@ -1535,7 +1535,7 @@ RunChainResolution:
     b	.L_skip_69
     .ltorg
 .L_case_3:
-    ldr	r5, =0x00000544
+    ldr	r5, =EffectContext_chain + CardChain_last_link_player
     add	r0, r7, r5
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #1
@@ -1557,7 +1557,7 @@ RunChainResolution:
     b	.L_skip_67
     .ltorg
 .L_case_4:
-    ldr	r3, =0x00000544
+    ldr	r3, =EffectContext_chain + CardChain_last_link_player
     add	r0, r7, r3
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #1
@@ -1583,7 +1583,7 @@ RunChainResolution:
     b	.L_skip_69
     .ltorg
 .L_case_5:
-    ldr	r3, =0x00000544
+    ldr	r3, =EffectContext_chain + CardChain_last_link_player
     add	r0, r7, r3
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #1
@@ -1747,7 +1747,7 @@ RunChainResolution:
     b	.L_skip_81
     .ltorg
 .L_skip_74:
-    ldr	r5, =0x00000544
+    ldr	r5, =EffectContext_chain + CardChain_last_link_player
     add	r0, r7, r5
     ldrb	r0, [r0, #0]
     lsl	r3, r0, #24
@@ -1757,7 +1757,7 @@ RunChainResolution:
     add	r0, r0, r1
     lsl	r0, r0, #3
     add	r0, r0, r7
-    ldr	r1, =0x00000305
+    ldr	r1, =EffectContext_chain + 0x1
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -2071,7 +2071,7 @@ RunChainResolution:
 .L_F_08024F14:
     movs	r0, #32
     bl	QueueAction
-    ldr	r5, =0x00000544
+    ldr	r5, =EffectContext_chain + CardChain_last_link_player
     add	r3, r6, r5
     ldrb	r2, [r3, #0]
     lsr	r1, r2, #1

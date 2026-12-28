@@ -188,7 +188,7 @@ EffectSpecialSummonTarget:
     beq	.L_skip_30
     b	.L_skip_2
 .L_skip_30:
-    ldr	r0, =0x000012FB
+    ldr	r0, =CARD_CALL_OF_THE_DARK
     movs	r3, #132
     lsl	r3, r3, #3
     movs	r1, #131
@@ -369,7 +369,7 @@ EffectSpecialSummonTarget:
     movs	r1, #36
     cmp	r0, #0
     beq	.L_skip_37
-    ldr	r1, =0x00008024
+    ldr	r1, =ACTION_PLAYER_1 | ACTION_SHUFFLE_DECK
 .L_skip_37:
     add	r0, r1, #0
     bl	QueueAction

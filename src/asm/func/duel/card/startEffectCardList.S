@@ -22,7 +22,7 @@ StartEffectCardList:
     orr	r0, r1
     strb	r0, [r2, #0]
     ldr	r0, =CardListData
-    ldr	r1, =0x0000E19C
+    ldr	r1, =CardListData_SIZE
     bl	FastClearMemory
     sub	r0, r4, #1
     cmp	r0, #5
@@ -61,7 +61,7 @@ StartEffectCardList:
     add	r5, r2, #0
 .L_loop:
     add	r0, r4, r6
-    ldr	r2, =0x000029A4
+    ldr	r2, =Duelist_fusion_deck
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -93,7 +93,7 @@ StartEffectCardList:
     add	r5, r2, #0
 .L_loop_2:
     add	r0, r4, r6
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -127,7 +127,7 @@ StartEffectCardList:
     lsr	r0, r0, #25
     sub	r0, r0, r4
     add	r0, r0, r6
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -211,7 +211,7 @@ StartEffectCardList:
     add	r5, r2, #0
 .L_loop_5:
     add	r0, r4, r6
-    ldr	r2, =0x00002824
+    ldr	r2, =Duelist_hand
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

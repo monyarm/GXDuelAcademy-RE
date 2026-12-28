@@ -1128,7 +1128,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -1177,11 +1177,11 @@ CountEffectCandidates:
     beq	.L_F_0805B7D8_skip_2
     cmp	r1, r0
     bgt	.L_F_0805B7D8_skip_4
-    ldr	r0, =0x000014FC
+    ldr	r0, =CARD_GRADIUS_OPTION
     b	.L_F_0805B7D8_skip_5
     .ltorg
 .L_F_0805B7D8_skip_4:
-    ldr	r0, =0x000016CA
+    ldr	r0, =CARD_GREN_MAJU_DA_EIZA
     b	.L_F_0805B7D8_skip_5
     .ltorg
 .L_F_0805B7D8_skip_3:
@@ -1194,7 +1194,7 @@ CountEffectCandidates:
     b	.L_F_0805B7D8_skip_5
     .ltorg
 .L_F_0805B7D8_skip_6:
-    ldr	r0, =0x0000191B
+    ldr	r0, =CARD_TYRANNO_INFINITY
 .L_F_0805B7D8_skip_5:
     cmp	r1, r0
     beq	.L_F_0805B7D8_skip_2
@@ -1231,7 +1231,7 @@ CountEffectCandidates:
     add	r4, r3, #0
 .L_F_0805B8CC_loop:
     add	r0, r6, r7
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -1296,7 +1296,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r2, =0x00002824
+    ldr	r2, =Duelist_hand
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -1372,7 +1372,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -1448,7 +1448,7 @@ CountEffectCandidates:
     add	r4, r3, #0
 .L_F_0805BAA8_loop:
     add	r0, r6, r7
-    ldr	r2, =0x00002824
+    ldr	r2, =Duelist_hand
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -1567,7 +1567,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -1631,7 +1631,7 @@ CountEffectCandidates:
     add	r4, r3, #0
 .L_F_0805BC34_loop:
     add	r0, r6, r7
-    ldr	r2, =0x000029A4
+    ldr	r2, =Duelist_fusion_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -1689,7 +1689,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r2, =0x000029A4
+    ldr	r2, =Duelist_fusion_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -1736,7 +1736,7 @@ CountEffectCandidates:
     b	.L_F_0805BCAC_skip_2
     .ltorg
 .L_F_0805BCAC_skip_4:
-    ldr	r0, =0x000015B4
+    ldr	r0, =CARD_XYZ_DRAGON_CANNON
     b	.L_F_0805BCAC_skip_6
     .ltorg
 .L_F_0805BCAC_skip_3:
@@ -1746,11 +1746,11 @@ CountEffectCandidates:
     sub	r0, #1
     cmp	r1, r0
     bge	.L_F_0805BCAC_skip_2
-    ldr	r0, =0x000015FC
+    ldr	r0, =CARD_DARK_PALADIN
     b	.L_F_0805BCAC_skip_6
     .ltorg
 .L_F_0805BCAC_skip_7:
-    ldr	r0, =0x00001943
+    ldr	r0, =CARD_ELEMENTAL_HERO_SHINING_FLARE_WINGMAN
 .L_F_0805BCAC_skip_6:
     cmp	r1, r0
     beq	.L_F_0805BCAC_skip_2
@@ -1787,7 +1787,7 @@ CountEffectCandidates:
     add	r4, r3, #0
 .L_F_0805BD84_loop:
     add	r0, r6, r7
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -1846,7 +1846,7 @@ CountEffectCandidates:
     add	r4, r3, #0
 .L_F_0805BE08_loop:
     add	r0, r6, r7
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -1909,7 +1909,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -1982,7 +1982,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -2031,7 +2031,7 @@ CountEffectCandidates:
     ldr	r0, =CARD_GRADIUS_OPTION
     cmp	r1, r0
     beq	.L_F_0805BF28_skip_2
-    ldr	r0, =0x000016CA
+    ldr	r0, =CARD_GREN_MAJU_DA_EIZA
     b	.L_F_0805BF28_skip_4
     .ltorg
 .L_F_0805BF28_skip_3:
@@ -2178,7 +2178,7 @@ CountEffectCandidates:
     add	r4, r2, #0
 .L_F_0805C0E0_loop:
     add	r0, r6, r7
-    ldr	r2, =0x00002824
+    ldr	r2, =Duelist_hand
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -2247,7 +2247,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r2, =0x000029A4
+    ldr	r2, =Duelist_fusion_deck
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -2389,7 +2389,7 @@ CountEffectCandidates:
     add	r4, r3, #0
 .L_F_0805C2A4_loop:
     add	r0, r6, r7
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -2450,7 +2450,7 @@ CountEffectCandidates:
     add	r4, r3, #0
 .L_F_0805C334_loop:
     add	r0, r6, r5
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -2482,7 +2482,7 @@ CountEffectCandidates:
     add	r4, r2, #0
 .L_F_0805C334_loop_2:
     add	r0, r6, r5
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -2517,7 +2517,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -2650,7 +2650,7 @@ CountEffectCandidates:
     add	r4, r3, #0
 .L_F_0805C4D8_loop:
     add	r0, r6, r7
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -2867,7 +2867,7 @@ CountEffectCandidates:
     b	.L_F_0805C564_skip_8
     .ltorg
 .L_F_0805C564_skip_10:
-    ldr	r0, =0x00001654
+    ldr	r0, =CARD_ORD_5716
     b	.L_F_0805C564_skip_12
     .ltorg
 .L_F_0805C564_skip_9:
@@ -2879,7 +2879,7 @@ CountEffectCandidates:
     ldr	r0, =CARD_GREN_MAJU_DA_EIZA
     cmp	r1, r0
     beq	.L_F_0805C564_skip_8
-    ldr	r0, =0x000018B4
+    ldr	r0, =CARD_MEGAROCK_DRAGON
 .L_F_0805C564_skip_12:
     cmp	r1, r0
     beq	.L_F_0805C564_skip_8
@@ -2994,7 +2994,7 @@ CountEffectCandidates:
     ldr	r0, =CARD_GRADIUS_OPTION
     cmp	r1, r0
     beq	.L_F_0805C758_skip_2
-    ldr	r0, =0x000016CA
+    ldr	r0, =CARD_GREN_MAJU_DA_EIZA
     b	.L_F_0805C758_skip_4
     .ltorg
 .L_F_0805C758_skip_3:
@@ -3039,7 +3039,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -3106,7 +3106,7 @@ CountEffectCandidates:
 .L_F_0805C8D4_loop:
     mov	r1, r9
     add	r0, r6, r1
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -3165,7 +3165,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -3234,7 +3234,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -3301,7 +3301,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r4, =0x00002924
+    ldr	r4, =Duelist_graveyard
     add	r1, r7, r4
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -3373,7 +3373,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r3, =0x00002924
+    ldr	r3, =Duelist_graveyard
     add	r1, r7, r3
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -3447,7 +3447,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -3519,7 +3519,7 @@ CountEffectCandidates:
     add	r4, r3, #0
 .L_F_0805CC60_loop:
     add	r0, r6, r7
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -3584,7 +3584,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -3653,7 +3653,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -3720,7 +3720,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -3782,7 +3782,7 @@ CountEffectCandidates:
     add	r4, r3, #0
 .L_F_0805CEA0_loop:
     add	r0, r6, r7
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -3842,7 +3842,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -3912,7 +3912,7 @@ CountEffectCandidates:
     add	r4, r2, #0
 .L_F_0805CFB0_loop:
     add	r0, r6, r5
-    ldr	r2, =0x00002824
+    ldr	r2, =Duelist_hand
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -4051,7 +4051,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -4202,7 +4202,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -4274,7 +4274,7 @@ CountEffectCandidates:
     add	r4, r3, #0
 .L_F_0805D2D8_loop:
     add	r0, r6, r7
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -4338,7 +4338,7 @@ CountEffectCandidates:
     add	r4, r3, #0
 .L_F_0805D364_loop:
     add	r0, r6, r7
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -4400,7 +4400,7 @@ CountEffectCandidates:
     add	r4, r3, #0
 .L_F_0805D3F0_loop:
     add	r0, r6, r7
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -4463,7 +4463,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r4, =0x00002924
+    ldr	r4, =Duelist_graveyard
     add	r1, r7, r4
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -4571,7 +4571,7 @@ CountEffectCandidates:
     add	r4, r3, #0
 .L_F_0805D568_loop:
     add	r0, r6, r7
-    ldr	r3, =0x00002924
+    ldr	r3, =Duelist_graveyard
     add	r1, r5, r3
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -4630,7 +4630,7 @@ CountEffectCandidates:
     add	r7, r3, #0
 .L_F_0805D5F0_loop:
     add	r0, r6, r7
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -4756,7 +4756,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r1
     add	r0, r6, r0
-    ldr	r1, =0x00002824
+    ldr	r1, =Duelist_hand
     add	r1, sl
     add	r0, r0, r1
     ldrb	r5, [r0, #0]
@@ -4938,7 +4938,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r2, =0x000029A4
+    ldr	r2, =Duelist_fusion_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -4979,7 +4979,7 @@ CountEffectCandidates:
     b	.L_F_0805D6E8_skip_11
     .ltorg
 .L_F_0805D6E8_skip_12:
-    ldr	r0, =0x000015B4
+    ldr	r0, =CARD_XYZ_DRAGON_CANNON
     b	.L_F_0805D6E8_skip_14
     .ltorg
 .L_F_0805D6E8_skip_10:
@@ -4989,11 +4989,11 @@ CountEffectCandidates:
     sub	r0, #1
     cmp	r1, r0
     bge	.L_F_0805D6E8_skip_11
-    ldr	r0, =0x000015FC
+    ldr	r0, =CARD_DARK_PALADIN
     b	.L_F_0805D6E8_skip_14
     .ltorg
 .L_F_0805D6E8_skip_15:
-    ldr	r0, =0x00001943
+    ldr	r0, =CARD_ELEMENTAL_HERO_SHINING_FLARE_WINGMAN
 .L_F_0805D6E8_skip_14:
     cmp	r1, r0
     beq	.L_F_0805D6E8_skip_11
@@ -5032,7 +5032,7 @@ CountEffectCandidates:
     add	r4, r3, #0
 .L_F_0805D950_loop:
     add	r0, r6, r7
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -5168,7 +5168,7 @@ CountEffectCandidates:
 .L_F_0805DA78_loop:
     mov	r1, r9
     add	r0, r6, r1
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -5229,7 +5229,7 @@ CountEffectCandidates:
     add	r4, r2, #0
 .L_F_0805DAF8_loop:
     add	r0, r6, r5
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -5264,7 +5264,7 @@ CountEffectCandidates:
     add	r4, r3, #0
 .L_F_0805DB4C_loop:
     add	r0, r6, r5
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -5353,9 +5353,9 @@ CountEffectCandidates:
 .L_F_0805DB9C_pool:
     .word Duelist
 .L_F_0805DB9C_pool_2:
-    .word 0x00002B08
+    .word DUELIST_SIZE
 .L_F_0805DB9C_pool_3:
-    .word 0x00002924
+    .word Duelist_graveyard
 .L_F_0805DB9C_pool_4:
     .word card_stats
 .L_F_0805DB9C_skip_3:
@@ -5401,7 +5401,7 @@ CountEffectCandidates:
     add	r4, r2, #0
 .L_F_0805DC62_loop:
     add	r0, r6, r5
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -5435,7 +5435,7 @@ CountEffectCandidates:
     add	r4, r3, #0
 .L_F_0805DCB4_loop:
     add	r0, r6, r7
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -5500,7 +5500,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -5679,7 +5679,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -5750,7 +5750,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -5880,7 +5880,7 @@ CountEffectCandidates:
     b	.L_F_0805E000_skip_2
     .ltorg
 .L_F_0805E000_skip_4:
-    ldr	r0, =0x000015B4
+    ldr	r0, =CARD_XYZ_DRAGON_CANNON
     b	.L_F_0805E000_skip_6
     .ltorg
 .L_F_0805E000_skip_3:
@@ -5890,11 +5890,11 @@ CountEffectCandidates:
     sub	r0, #1
     cmp	r1, r0
     bge	.L_F_0805E000_skip_2
-    ldr	r0, =0x000015FC
+    ldr	r0, =CARD_DARK_PALADIN
     b	.L_F_0805E000_skip_6
     .ltorg
 .L_F_0805E000_skip_7:
-    ldr	r0, =0x00001943
+    ldr	r0, =CARD_ELEMENTAL_HERO_SHINING_FLARE_WINGMAN
 .L_F_0805E000_skip_6:
     cmp	r1, r0
     beq	.L_F_0805E000_skip_2
@@ -5935,7 +5935,7 @@ CountEffectCandidates:
 .L_F_0805E0FC_loop:
     mov	r1, r9
     add	r0, r6, r1
-    ldr	r2, =0x000029A4
+    ldr	r2, =Duelist_fusion_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -5994,7 +5994,7 @@ CountEffectCandidates:
     add	r4, r3, #0
 .L_F_0805E17C_loop:
     add	r0, r6, r7
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -6055,7 +6055,7 @@ CountEffectCandidates:
     add	r4, r2, #0
 .L_F_0805E1FC_loop:
     add	r0, r6, r7
-    ldr	r2, =0x00002824
+    ldr	r2, =Duelist_hand
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -6120,7 +6120,7 @@ CountEffectCandidates:
     add	r4, r2, #0
 .L_F_0805E28C_loop:
     add	r0, r6, r7
-    ldr	r2, =0x00002824
+    ldr	r2, =Duelist_hand
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -6178,7 +6178,7 @@ CountEffectCandidates:
     mov	r9, r0
 .L_F_0805E31C_loop:
     add	r0, r6, r7
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -6299,7 +6299,7 @@ CountEffectCandidates:
 .L_F_0805E414_loop:
     mov	r4, r9
     add	r0, r6, r4
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -6373,7 +6373,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r7
     add	r0, r6, r0
-    ldr	r1, =0x00002824
+    ldr	r1, =Duelist_hand
     add	r1, r9
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -6402,11 +6402,11 @@ CountEffectCandidates:
     beq	.L_F_0805E4B0_skip_3
     cmp	r1, r0
     bgt	.L_F_0805E4B0_skip_4
-    ldr	r0, =0x00000FC9
+    ldr	r0, =CARD_DARK_MAGICIAN
     b	.L_F_0805E4B0_skip_5
     .ltorg
 .L_F_0805E4B0_skip_4:
-    ldr	r0, =0x0000142D
+    ldr	r0, =CARD_ORD_5165
 .L_F_0805E4B0_skip_5:
     cmp	r1, r0
     beq	.L_F_0805E4B0_skip_6
@@ -6460,7 +6460,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r3, =0x000028A4
+    ldr	r3, =Duelist_deck
     add	r1, r7, r3
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -6489,11 +6489,11 @@ CountEffectCandidates:
     beq	.L_F_0805E4B0_skip_9
     cmp	r1, r0
     bgt	.L_F_0805E4B0_skip_10
-    ldr	r0, =0x00000FC9
+    ldr	r0, =CARD_DARK_MAGICIAN
     b	.L_F_0805E4B0_skip_11
     .ltorg
 .L_F_0805E4B0_skip_10:
-    ldr	r0, =0x0000142D
+    ldr	r0, =CARD_ORD_5165
 .L_F_0805E4B0_skip_11:
     cmp	r1, r0
     beq	.L_F_0805E4B0_skip_12
@@ -6544,7 +6544,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -6573,11 +6573,11 @@ CountEffectCandidates:
     beq	.L_F_0805E4B0_skip_15
     cmp	r1, r0
     bgt	.L_F_0805E4B0_skip_16
-    ldr	r0, =0x00000FC9
+    ldr	r0, =CARD_DARK_MAGICIAN
     b	.L_F_0805E4B0_skip_17
     .ltorg
 .L_F_0805E4B0_skip_16:
-    ldr	r0, =0x0000142D
+    ldr	r0, =CARD_ORD_5165
 .L_F_0805E4B0_skip_17:
     cmp	r1, r0
     beq	.L_F_0805E4B0_skip_18
@@ -6629,7 +6629,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -6699,7 +6699,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r2, =0x000029A4
+    ldr	r2, =Duelist_fusion_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -6751,7 +6751,7 @@ CountEffectCandidates:
     b	.L_F_0805E794_skip_2
     .ltorg
 .L_F_0805E794_skip_4:
-    ldr	r0, =0x000015B4
+    ldr	r0, =CARD_XYZ_DRAGON_CANNON
     b	.L_F_0805E794_skip_6
     .ltorg
 .L_F_0805E794_skip_3:
@@ -6761,11 +6761,11 @@ CountEffectCandidates:
     sub	r0, #1
     cmp	r1, r0
     bge	.L_F_0805E794_skip_2
-    ldr	r0, =0x000015FC
+    ldr	r0, =CARD_DARK_PALADIN
     b	.L_F_0805E794_skip_6
     .ltorg
 .L_F_0805E794_skip_7:
-    ldr	r0, =0x00001943
+    ldr	r0, =CARD_ELEMENTAL_HERO_SHINING_FLARE_WINGMAN
 .L_F_0805E794_skip_6:
     cmp	r1, r0
     beq	.L_F_0805E794_skip_2
@@ -6797,11 +6797,11 @@ CountEffectCandidates:
     add	r5, r1, #0
     mov	sl, r2
     add	r7, r3, #0
-    ldr	r0, =0x00001377
+    ldr	r0, =CARD_BUSTER_BLADER
     mov	r9, r0
 .L_F_0805E878_loop:
     add	r0, r6, r7
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -6853,7 +6853,7 @@ CountEffectCandidates:
     mov	sl, r3
     add	r7, r1, #0
     add	r5, r2, #0
-    ldr	r0, =0x00001377
+    ldr	r0, =CARD_BUSTER_BLADER
     mov	r9, r0
 .L_F_0805E878_loop_2:
     add	r0, r6, r7
@@ -6918,7 +6918,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -6981,11 +6981,11 @@ CountEffectCandidates:
     add	r5, r1, #0
     mov	sl, r2
     add	r7, r3, #0
-    ldr	r0, =0x00001643
+    ldr	r0, =CARD_MIRAGE_KNIGHT
     mov	r9, r0
 .L_F_0805EA08_loop:
     add	r0, r6, r7
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -7042,7 +7042,7 @@ CountEffectCandidates:
     mov	sl, r4
     add	r7, r3, #0
     add	r4, r2, #0
-    ldr	r0, =0x00001643
+    ldr	r0, =CARD_MIRAGE_KNIGHT
     mov	r9, r0
 .L_F_0805EA08_loop_2:
     add	r0, r6, r7
@@ -7108,11 +7108,11 @@ CountEffectCandidates:
     mov	sl, r7
     add	r7, r4, #0
     add	r4, r3, #0
-    ldr	r0, =0x0000167C
+    ldr	r0, =CARD_DARK_MAGICIAN_KNIGHT
     mov	r9, r0
 .L_F_0805EB0C_loop:
     add	r0, r6, r7
-    ldr	r2, =0x00002824
+    ldr	r2, =Duelist_hand
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -7166,7 +7166,7 @@ CountEffectCandidates:
     mov	sl, r3
     add	r7, r1, #0
     add	r5, r2, #0
-    ldr	r0, =0x0000167C
+    ldr	r0, =CARD_DARK_MAGICIAN_KNIGHT
     mov	r9, r0
 .L_F_0805EB0C_loop_2:
     add	r0, r6, r7
@@ -7222,7 +7222,7 @@ CountEffectCandidates:
     mov	sl, r3
     add	r7, r1, #0
     add	r5, r2, #0
-    ldr	r0, =0x0000167C
+    ldr	r0, =CARD_DARK_MAGICIAN_KNIGHT
     mov	r9, r0
 .L_F_0805EB0C_loop_3:
     add	r0, r6, r7
@@ -7285,7 +7285,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -7350,7 +7350,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r2, =0x00002824
+    ldr	r2, =Duelist_hand
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -7416,7 +7416,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -7484,7 +7484,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -7552,7 +7552,7 @@ CountEffectCandidates:
 .L_F_0805EEB8_loop:
     mov	r1, r9
     add	r0, r5, r1
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r6, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -7619,7 +7619,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -7737,7 +7737,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r2, =0x00002A24
+    ldr	r2, =Duelist_removed
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -7907,7 +7907,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -7997,11 +7997,11 @@ CountEffectCandidates:
     mov	sl, r7
     add	r7, r4, #0
     add	r4, r3, #0
-    ldr	r0, =0x000016F8
+    ldr	r0, =CARD_DARK_MAGICIAN_OF_CHAOS
     mov	r9, r0
 .L_F_0805F270_loop:
     add	r0, r6, r7
-    ldr	r2, =0x00002824
+    ldr	r2, =Duelist_hand
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -8055,7 +8055,7 @@ CountEffectCandidates:
     mov	sl, r3
     add	r7, r1, #0
     add	r5, r2, #0
-    ldr	r0, =0x000016F8
+    ldr	r0, =CARD_DARK_MAGICIAN_OF_CHAOS
     mov	r9, r0
 .L_F_0805F270_loop_2:
     add	r0, r6, r7
@@ -8111,7 +8111,7 @@ CountEffectCandidates:
     mov	sl, r3
     add	r7, r1, #0
     add	r5, r2, #0
-    ldr	r0, =0x000016F8
+    ldr	r0, =CARD_DARK_MAGICIAN_OF_CHAOS
     mov	r9, r0
 .L_F_0805F270_loop_3:
     add	r0, r6, r7
@@ -8176,7 +8176,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r3, =0x00002924
+    ldr	r3, =Duelist_graveyard
     add	r1, r5, r3
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -8250,7 +8250,7 @@ CountEffectCandidates:
     add	r4, r2, #0
 .L_F_0805F480_loop:
     add	r0, r6, r7
-    ldr	r2, =0x00002824
+    ldr	r2, =Duelist_hand
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -8340,7 +8340,7 @@ CountEffectCandidates:
     add	r4, r2, #0
 .L_F_0805F518_loop_2:
     add	r0, r6, r5
-    ldr	r2, =0x00002824
+    ldr	r2, =Duelist_hand
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -8623,7 +8623,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -8696,7 +8696,7 @@ CountEffectCandidates:
     add	r4, r3, #0
 .L_F_0805F83C_loop:
     add	r0, r6, r7
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -8756,7 +8756,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -8905,7 +8905,7 @@ CountEffectCandidates:
 .L_F_0805FA04_loop:
     mov	r1, r9
     add	r0, r6, r1
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -8955,7 +8955,7 @@ CountEffectCandidates:
     add	r7, r3, #0
 .L_F_0805FA78_loop:
     add	r0, r6, r7
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -9077,7 +9077,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r3, =0x00002924
+    ldr	r3, =Duelist_graveyard
     add	r1, r5, r3
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -9267,7 +9267,7 @@ CountEffectCandidates:
     add	r4, r3, #0
 .L_F_0805FD00_loop:
     add	r0, r6, r7
-    ldr	r2, =0x00002824
+    ldr	r2, =Duelist_hand
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -9389,7 +9389,7 @@ CountEffectCandidates:
     add	r4, r3, #0
 .L_F_0805FE04_loop:
     add	r0, r6, r7
-    ldr	r2, =0x00002824
+    ldr	r2, =Duelist_hand
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -9565,11 +9565,11 @@ CountEffectCandidates:
     beq	.L_F_0805FF08_skip_2
     cmp	r1, r0
     bgt	.L_F_0805FF08_skip_4
-    ldr	r0, =0x000014FC
+    ldr	r0, =CARD_GRADIUS_OPTION
     b	.L_F_0805FF08_skip_5
     .ltorg
 .L_F_0805FF08_skip_4:
-    ldr	r0, =0x000016CA
+    ldr	r0, =CARD_GREN_MAJU_DA_EIZA
     b	.L_F_0805FF08_skip_5
     .ltorg
 .L_F_0805FF08_skip_3:
@@ -9582,7 +9582,7 @@ CountEffectCandidates:
     b	.L_F_0805FF08_skip_5
     .ltorg
 .L_F_0805FF08_skip_6:
-    ldr	r0, =0x0000191B
+    ldr	r0, =CARD_TYRANNO_INFINITY
 .L_F_0805FF08_skip_5:
     cmp	r1, r0
     beq	.L_F_0805FF08_skip_2
@@ -9677,11 +9677,11 @@ CountEffectCandidates:
     beq	.L_F_0806000C_skip_2
     cmp	r1, r0
     bgt	.L_F_0806000C_skip_4
-    ldr	r0, =0x000014FC
+    ldr	r0, =CARD_GRADIUS_OPTION
     b	.L_F_0806000C_skip_5
     .ltorg
 .L_F_0806000C_skip_4:
-    ldr	r0, =0x000016CA
+    ldr	r0, =CARD_GREN_MAJU_DA_EIZA
     b	.L_F_0806000C_skip_5
     .ltorg
 .L_F_0806000C_skip_3:
@@ -9694,7 +9694,7 @@ CountEffectCandidates:
     b	.L_F_0806000C_skip_5
     .ltorg
 .L_F_0806000C_skip_6:
-    ldr	r0, =0x0000191B
+    ldr	r0, =CARD_TYRANNO_INFINITY
 .L_F_0806000C_skip_5:
     cmp	r1, r0
     beq	.L_F_0806000C_skip_2
@@ -9734,7 +9734,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -9833,7 +9833,7 @@ CountEffectCandidates:
     add	r4, r3, #0
 .L_F_080601E8_loop:
     add	r0, r6, r7
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -9892,7 +9892,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -9963,7 +9963,7 @@ CountEffectCandidates:
     add	r4, r3, #0
 .L_F_08060300_loop:
     add	r0, r6, r7
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -10020,7 +10020,7 @@ CountEffectCandidates:
     add	r4, r3, #0
 .L_F_08060388_loop:
     add	r0, r6, r5
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -10053,7 +10053,7 @@ CountEffectCandidates:
     mov	r9, r0
 .L_F_080603D4_loop:
     add	r0, r6, r7
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -10171,7 +10171,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r3, =0x00002924
+    ldr	r3, =Duelist_graveyard
     add	r1, r7, r3
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -10233,7 +10233,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -10294,7 +10294,7 @@ CountEffectCandidates:
     add	r5, r3, #0
 .L_F_080605DC_loop:
     add	r0, r6, r7
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r4, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -10417,7 +10417,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -10483,7 +10483,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r2, =0x00002824
+    ldr	r2, =Duelist_hand
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -10580,7 +10580,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -10675,7 +10675,7 @@ CountEffectCandidates:
     add	r4, r3, #0
 .L_F_08060914_loop:
     add	r0, r6, r7
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -10794,11 +10794,11 @@ CountEffectCandidates:
     beq	.L_F_0806099C_skip_2
     cmp	r1, r0
     bgt	.L_F_0806099C_skip_4
-    ldr	r0, =0x000014FC
+    ldr	r0, =CARD_GRADIUS_OPTION
     b	.L_F_0806099C_skip_5
     .ltorg
 .L_F_0806099C_skip_4:
-    ldr	r0, =0x000016CA
+    ldr	r0, =CARD_GREN_MAJU_DA_EIZA
     b	.L_F_0806099C_skip_5
     .ltorg
 .L_F_0806099C_skip_3:
@@ -10811,7 +10811,7 @@ CountEffectCandidates:
     b	.L_F_0806099C_skip_5
     .ltorg
 .L_F_0806099C_skip_6:
-    ldr	r0, =0x0000191B
+    ldr	r0, =CARD_TYRANNO_INFINITY
 .L_F_0806099C_skip_5:
     cmp	r1, r0
     beq	.L_F_0806099C_skip_2
@@ -10851,7 +10851,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -10952,7 +10952,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r2, =0x000029A4
+    ldr	r2, =Duelist_fusion_deck
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -11017,7 +11017,7 @@ CountEffectCandidates:
     add	r4, r3, #0
 .L_F_08060C04_loop:
     add	r0, r6, r7
-    ldr	r2, =0x00002824
+    ldr	r2, =Duelist_hand
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -11142,7 +11142,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r2, =0x00002824
+    ldr	r2, =Duelist_hand
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -11225,7 +11225,7 @@ CountEffectCandidates:
     add	r4, r3, #0
 .L_F_08060DB8_loop:
     add	r0, r6, r7
-    ldr	r2, =0x00002824
+    ldr	r2, =Duelist_hand
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -11345,7 +11345,7 @@ CountEffectCandidates:
     add	r4, r3, #0
 .L_F_08060EB8_loop:
     add	r0, r6, r7
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -11491,7 +11491,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r2, =0x000029A4
+    ldr	r2, =Duelist_fusion_deck
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -11574,7 +11574,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r2, =0x000029A4
+    ldr	r2, =Duelist_fusion_deck
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -11636,7 +11636,7 @@ CountEffectCandidates:
     mov	r0, r8
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r4, =0x00002924
+    ldr	r4, =Duelist_graveyard
     add	r1, r7, r4
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -11864,11 +11864,11 @@ CountEffectCandidates:
     beq	.L_F_08061288_skip
     cmp	r1, r0
     bgt	.L_F_08061288_skip_3
-    ldr	r0, =0x000014FC
+    ldr	r0, =CARD_GRADIUS_OPTION
     b	.L_F_08061288_skip_4
     .ltorg
 .L_F_08061288_skip_3:
-    ldr	r0, =0x000016CA
+    ldr	r0, =CARD_GREN_MAJU_DA_EIZA
     b	.L_F_08061288_skip_4
     .ltorg
 .L_F_08061288_skip_2:
@@ -11881,7 +11881,7 @@ CountEffectCandidates:
     b	.L_F_08061288_skip_4
     .ltorg
 .L_F_08061288_skip_5:
-    ldr	r0, =0x0000191B
+    ldr	r0, =CARD_TYRANNO_INFINITY
 .L_F_08061288_skip_4:
     cmp	r1, r0
     beq	.L_F_08061288_skip
@@ -11903,7 +11903,7 @@ CountEffectCandidates:
     b	.L_F_0806148A
     .ltorg
 .L_F_08061288_skip_6:
-    ldr	r1, =0x000012BE
+    ldr	r1, =CARD_TOON_WORLD
     mov	r0, r8
     movs	r2, #255
     bl	CountFaceUpCards

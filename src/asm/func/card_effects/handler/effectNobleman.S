@@ -94,7 +94,7 @@ EffectNobleman:
     movs	r2, #58
     cmp	r0, #0
     beq	.L_skip_15
-    ldr	r2, =0x0000803A
+    ldr	r2, =ACTION_PLAYER_1 | ACTION_UNK_58
 .L_skip_15:
     ldrb	r1, [r7, #9]
     add	r0, r2, #0
@@ -222,7 +222,7 @@ EffectNobleman:
     movs	r2, #3
     cmp	r0, #0
     beq	.L_skip_19
-    ldr	r2, =0x00008003
+    ldr	r2, =ACTION_PLAYER_1 | ACTION_REFRESH_CARD_STATS
 .L_skip_19:
     ldr	r5, =Duelist
     lsl	r0, r1, #31
@@ -230,7 +230,7 @@ EffectNobleman:
     ldr	r4, =DUELIST_SIZE
     mul	r0, r4
     add	r0, r0, r5
-    ldr	r1, =0x000028A4
+    ldr	r1, =Duelist_deck
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     add	r0, r2, #0
@@ -266,7 +266,7 @@ EffectNobleman:
     movs	r2, #3
     cmp	r0, #0
     beq	.L_skip_20
-    ldr	r2, =0x00008003
+    ldr	r2, =ACTION_PLAYER_1 | ACTION_REFRESH_CARD_STATS
 .L_skip_20:
     ldr	r5, =Duelist
     lsl	r0, r1, #31
@@ -275,7 +275,7 @@ EffectNobleman:
     ldr	r4, =DUELIST_SIZE
     mul	r0, r4
     add	r0, r0, r5
-    ldr	r1, =0x000028A4
+    ldr	r1, =Duelist_deck
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     add	r0, r2, #0
@@ -323,12 +323,12 @@ EffectNobleman:
     movs	r3, #3
     cmp	r0, #0
     beq	.L_skip_22
-    ldr	r3, =0x00008003
+    ldr	r3, =ACTION_PLAYER_1 | ACTION_REFRESH_CARD_STATS
 .L_skip_22:
     lsr	r0, r2, #31
     mul	r0, r4
     add	r0, r0, r6
-    ldr	r1, =0x000028A4
+    ldr	r1, =Duelist_deck
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     add	r0, r3, #0
@@ -339,7 +339,7 @@ EffectNobleman:
     movs	r1, #36
     cmp	r0, #0
     beq	.L_skip_23
-    ldr	r1, =0x00008024
+    ldr	r1, =ACTION_PLAYER_1 | ACTION_SHUFFLE_DECK
 .L_skip_23:
     add	r0, r1, #0
     bl	QueueAction
@@ -363,13 +363,13 @@ EffectNobleman:
     movs	r3, #3
     cmp	r0, #0
     bne	.L_skip_25
-    ldr	r3, =0x00008003
+    ldr	r3, =ACTION_PLAYER_1 | ACTION_REFRESH_CARD_STATS
 .L_skip_25:
     lsr	r0, r2, #31
     sub	r0, r4, r0
     mul	r0, r5
     add	r0, r0, r6
-    ldr	r1, =0x000028A4
+    ldr	r1, =Duelist_deck
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     add	r0, r3, #0
@@ -380,7 +380,7 @@ EffectNobleman:
     movs	r1, #36
     cmp	r0, #0
     bne	.L_skip_26
-    ldr	r1, =0x00008024
+    ldr	r1, =ACTION_PLAYER_1 | ACTION_SHUFFLE_DECK
 .L_skip_26:
     add	r0, r1, #0
     bl	QueueAction

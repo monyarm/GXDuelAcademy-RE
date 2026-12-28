@@ -65,7 +65,7 @@ EffectRitualSummon:
     .word .L_case_8
     .word .L_case_9
 .L_case_9:
-    ldr	r0, =0x000007C7
+    ldr	r0, =EffectContext_handler_counter
     add	r1, r5, r0
     movs	r0, #0
     strb	r0, [r1, #0]
@@ -88,7 +88,7 @@ EffectRitualSummon:
     lsr	r1, r1, #24
     mov	r2, sp
     bl	ListRitualCandidates
-    ldr	r2, =0x0000080A
+    ldr	r2, =EffectContext_candidate_count
     add	r1, r5, r2
     strb	r0, [r1, #0]
     lsl	r0, r0, #24
@@ -100,7 +100,7 @@ EffectRitualSummon:
     ldrb	r0, [r0, #0]
     lsl	r2, r0, #11
     ldr	r0, [r3, #36]
-    ldr	r1, =0xFFF807FF
+    ldr	r1, =~CardListEntry_location_MASK
     and	r0, r1
     orr	r0, r2
     str	r0, [r3, #36]
@@ -162,7 +162,7 @@ EffectRitualSummon:
     ldr	r2, [r0, #36]
     lsl	r2, r2, #13
     lsr	r2, r2, #24
-    ldr	r1, =0x00000808
+    ldr	r1, =EffectContext_monster_to_summon
     add	r0, r5, r1
     strb	r2, [r0, #0]
     ldr	r3, =Duelist
@@ -180,7 +180,7 @@ EffectRitualSummon:
     lsl	r0, r0, #17
     lsr	r0, r0, #17
     bl	FindRitualEntry
-    ldr	r2, =0x00000809
+    ldr	r2, =EffectContext_summon_record_index
     add	r1, r5, r2
     strb	r0, [r1, #0]
     movs	r0, #1
@@ -361,7 +361,7 @@ EffectRitualSummon:
     ldrb	r6, [r6, #0]
     lsl	r0, r6, #31
     lsr	r0, r0, #31
-    ldr	r2, =0x00000808
+    ldr	r2, =EffectContext_monster_to_summon
     add	r1, r5, r2
     ldrb	r1, [r1, #0]
     movs	r2, #1
@@ -464,7 +464,7 @@ EffectRitualSummon:
     bne	.L_case_3
     add	r1, r4, #0
     add	r1, #229
-    ldr	r2, =0x00000808
+    ldr	r2, =EffectContext_monster_to_summon
     add	r0, r5, r2
     ldrb	r1, [r1, #0]
     ldrb	r0, [r0, #0]

@@ -5,7 +5,7 @@ RunActionQueue:
     mov	r7, r8
     push	{r7}
     ldr	r0, =Duelist
-    ldr	r1, =0x0000563C
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_action_queue_step
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     cmp	r0, #1
@@ -108,7 +108,7 @@ RunActionQueue:
     add	r0, r7, r1
     movs	r1, #0
     strh	r1, [r0, #0]
-    ldr	r2, =0x00000202
+    ldr	r2, =DuelEngine_wait_frames
     add	r0, r7, r2
     strh	r1, [r0, #0]
 .L_skip_9:
@@ -131,7 +131,7 @@ RunActionQueue:
     and	r0, r1
     strb	r0, [r6, #0]
     ldr	r0, =Duelist
-    ldr	r2, =0x0000563C
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_action_queue_step
     add	r0, r0, r2
     ldrb	r1, [r0, #0]
     add	r1, #1
@@ -147,7 +147,7 @@ RunActionQueue:
     cmp	r0, #0
     blt	.L_skip_10
     ldr	r0, =Duelist
-    ldr	r2, =0x0000563C
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_action_queue_step
     add	r0, r0, r2
     ldrb	r1, [r0, #0]
     add	r1, #1
@@ -175,7 +175,7 @@ RunActionQueue:
     lsr	r3, r0, #31
     cmp	r3, #0
     bne	.L_skip_11
-    ldr	r1, =0x00000202
+    ldr	r1, =DuelEngine_wait_frames
     add	r2, r4, r1
     ldrh	r0, [r2, #0]
     add	r0, #1
@@ -190,7 +190,7 @@ RunActionQueue:
     bl	QueueDuelCommandNoArgs
     bl	FadeOutMusic
     ldr	r1, =Duelist
-    ldr	r2, =0x00005630
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_link_lost
     add	r1, r1, r2
     movs	r0, #1
     ldrb	r2, [r1, #0]
@@ -199,7 +199,7 @@ RunActionQueue:
     b	.L_skip_4
     .ltorg
 .L_skip_11:
-    ldr	r1, =0x00000202
+    ldr	r1, =DuelEngine_wait_frames
     add	r0, r4, r1
     movs	r1, #0
     strh	r1, [r0, #0]
@@ -225,7 +225,7 @@ RunActionQueue:
     cmp	r0, #0
     beq	.L_skip_4
     ldr	r0, =Duelist
-    ldr	r1, =0x0000563C
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_action_queue_step
     add	r0, r0, r1
     movs	r1, #0
     strb	r1, [r0, #0]

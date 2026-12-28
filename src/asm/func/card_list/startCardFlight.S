@@ -25,7 +25,7 @@ StartCardFlight:
     add	r4, r7, #0
     mul	r4, r2
     add	r4, r4, r1
-    ldr	r5, =0x000070C0
+    ldr	r5, =CardListHalf_chosen
     add	r0, r0, r5
     ldr	r1, [r0, #0]
     lsl	r1, r1, #12
@@ -137,7 +137,7 @@ StartCardFlight:
     lsr	r0, r0, #28
     lsl	r0, r0, #2
     add	r0, r0, r1
-    ldr	r3, =0x00001804
+    ldr	r3, =CardListScreen_scroll
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26
@@ -172,7 +172,7 @@ StartCardFlight:
     mov	r3, r8
     lsl	r0, r3, #2
     add	r0, sl
-    ldr	r3, =0x00001804
+    ldr	r3, =CardListScreen_scroll
     add	r0, r0, r3
     ldr	r0, [r0, #0]
     lsl	r0, r0, #14
@@ -190,7 +190,7 @@ StartCardFlight:
     mov	r1, r8
     lsl	r0, r1, #2
     add	r0, sl
-    ldr	r3, =0x00001804
+    ldr	r3, =CardListScreen_scroll
     add	r0, r0, r3
     ldr	r0, [r0, #0]
     lsl	r0, r0, #14
@@ -363,7 +363,7 @@ StartCardFlight:
     blt	.L_skip_28
     lsl	r0, r7, #2
     add	r0, sl
-    ldr	r3, =0x00001804
+    ldr	r3, =CardListScreen_scroll
     add	r0, r0, r3
     ldr	r0, [r0, #0]
     lsl	r0, r0, #14

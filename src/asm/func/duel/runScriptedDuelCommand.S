@@ -16,7 +16,7 @@ RunScriptedDuelCommand:
     ldrh	r6, [r0, #4]
     ldrh	r0, [r0, #6]
     mov	ip, r0
-    ldr	r0, =0x00000101
+    ldr	r0, =ACTION_DUELIST_SPEAKS
     cmp	r1, r0
     beq	.L_skip_2
     cmp	r1, r0

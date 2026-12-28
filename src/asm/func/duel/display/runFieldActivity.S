@@ -80,7 +80,7 @@ RunFieldActivity:
     beq	.L_skip_5
     movs	r0, #0
     strh	r0, [r1, #0]
-    ldr	r0, =0xFFFFFE01
+    ldr	r0, =~DuelFieldState_mode_MASK
     ldrh	r4, [r7, #0]
     and	r0, r4
     movs	r1, #8
@@ -127,7 +127,7 @@ RunFieldActivity:
     cmp	r0, #0
     bne	.L_skip_9
     ldr	r0, =DuelFieldState
-    ldr	r1, =0xFFFFFE01
+    ldr	r1, =~DuelFieldState_mode_MASK
     ldrh	r2, [r0, #0]
     and	r1, r2
     movs	r2, #2
@@ -170,7 +170,7 @@ RunFieldActivity:
     bne	.L_skip_16
 .L_skip_15:
     ldr	r0, =DuelFieldState
-    ldr	r1, =0xFFFFFE01
+    ldr	r1, =~DuelFieldState_mode_MASK
     ldrh	r2, [r0, #0]
     and	r1, r2
     movs	r2, #10
@@ -178,7 +178,7 @@ RunFieldActivity:
     .ltorg
 .L_skip_13:
     ldr	r0, =DuelFieldState
-    ldr	r1, =0xFFFFFE01
+    ldr	r1, =~DuelFieldState_mode_MASK
     ldrh	r4, [r0, #0]
     and	r1, r4
     movs	r2, #12
@@ -246,7 +246,7 @@ RunFieldActivity:
     bls	.L_skip_23
     strh	r2, [r7, #10]
 .L_skip_23:
-    ldr	r0, =0xFFFFFE01
+    ldr	r0, =~DuelFieldState_mode_MASK
     ldrh	r2, [r7, #0]
     and	r0, r2
     movs	r1, #6
@@ -328,7 +328,7 @@ RunFieldActivity:
 .L_skip_31:
     ldr	r0, =DuelFieldState
     strh	r5, [r0, #46]
-    ldr	r1, =0xFFFFFE01
+    ldr	r1, =~DuelFieldState_mode_MASK
     ldrh	r4, [r0, #0]
     and	r1, r4
     b	.L_skip_34
@@ -375,7 +375,7 @@ RunFieldActivity:
 .L_skip_35:
     ldr	r0, =DuelFieldState
     strh	r5, [r0, #46]
-    ldr	r1, =0xFFFFFE01
+    ldr	r1, =~DuelFieldState_mode_MASK
     ldrh	r2, [r0, #0]
     and	r1, r2
 .L_skip_34:

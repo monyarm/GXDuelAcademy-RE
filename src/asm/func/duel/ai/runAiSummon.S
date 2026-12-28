@@ -541,7 +541,7 @@ RunAiSummon:
     movs	r1, #7
     movs	r3, #0
     bl	ShowEffectActivationDialogue
-    ldr	r0, =0x0000803A
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_UNK_58
     ldrb	r1, [r5, #0]
     bl	QueueActionParam
 .L_skip_35:
@@ -626,7 +626,7 @@ RunAiSummon:
     b	.L_skip_40
     .ltorg
 .L_skip_38:
-    ldr	r0, =0x0000803A
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_UNK_58
     add	r1, r5, #0
     bl	QueueActionParam
     movs	r0, #7

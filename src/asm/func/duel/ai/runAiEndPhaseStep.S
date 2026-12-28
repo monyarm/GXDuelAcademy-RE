@@ -141,17 +141,17 @@ RunAiEndPhaseStep:
     b	.L_skip_18
 .L_skip_17:
     movs	r0, #0
-    ldr	r1, =0x000010F6
+    ldr	r1, =CARD_DARK_HOLE
     b	.L_skip_26
     .ltorg
 .L_skip_15:
     movs	r0, #0
-    ldr	r1, =0x000010F7
+    ldr	r1, =CARD_RAIGEKI
     b	.L_skip_26
     .ltorg
 .L_skip_19:
     movs	r0, #0
-    ldr	r1, =0x000012EA
+    ldr	r1, =CARD_MONSTER_REBORN
 .L_skip_26:
     bl	CountCardInHand
     movs	r1, #0

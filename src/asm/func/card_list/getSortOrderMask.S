@@ -20,7 +20,7 @@ GetSortOrderMask:
     mov	r8, r3
     mov	r9, r3
     movs	r4, #3
-    ldr	r0, =0x0000E189
+    ldr	r0, =CardListData_tutorial + 0x1
     add	r2, r2, r0
     movs	r0, #120
     ldrb	r2, [r2, #0]
@@ -32,7 +32,7 @@ GetSortOrderMask:
     add	r0, r1, #0
     orr	r4, r0
 .L_skip:
-    ldr	r2, =0x000070C0
+    ldr	r2, =CardListHalf_chosen
     add	r0, r5, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12
@@ -45,7 +45,7 @@ GetSortOrderMask:
     orr	r4, r0
 .L_skip_2:
     movs	r6, #0
-    ldr	r2, =0x000070C0
+    ldr	r2, =CardListHalf_chosen
     add	r0, r5, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12
@@ -76,7 +76,7 @@ GetSortOrderMask:
     sub	r1, r1, r2
     lsl	r1, r1, #5
     add	r3, r3, r1
-    ldr	r2, =0x000012E8
+    ldr	r2, =CardListHalf_groups
     add	r1, r5, r2
     add	r1, r1, r3
     ldrh	r1, [r1, #0]
@@ -106,7 +106,7 @@ GetSortOrderMask:
     add	r8, r0
 .L_skip_6:
     add	r6, #1
-    ldr	r2, =0x000070C0
+    ldr	r2, =CardListHalf_chosen
     add	r0, r5, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12

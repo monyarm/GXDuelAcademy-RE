@@ -51,7 +51,7 @@ ResolveBeforeDamageCalculation:
     movs	r0, #59
     cmp	r7, #0
     beq	.L_skip_2
-    ldr	r0, =0x0000803B
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SET_CARD_FLAG
 .L_skip_2:
     ldr	r1, [r5, #0]
     lsl	r1, r1, #11
@@ -123,7 +123,7 @@ ResolveBeforeDamageCalculation:
     bne	.L_skip_8
     b	.L_skip_32
 .L_skip_8:
-    ldr	r0, =0x00001566
+    ldr	r0, =CARD_TOON_GOBLIN_ATTACK_FORCE
     b	.L_skip_14
     .ltorg
 .L_skip_9:
@@ -156,7 +156,7 @@ ResolveBeforeDamageCalculation:
     b	.L_skip_36
     .ltorg
 .L_skip_13:
-    ldr	r0, =0x00001915
+    ldr	r0, =CARD_INDOMITABLE_FIGHTER_LEI_LEI
 .L_skip_14:
     cmp	r1, r0
     bne	.L_skip_15
@@ -185,7 +185,7 @@ ResolveBeforeDamageCalculation:
     movs	r0, #59
     cmp	r7, #0
     beq	.L_skip_19
-    ldr	r0, =0x0000803B
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SET_CARD_FLAG
 .L_skip_19:
     ldr	r1, [r5, #0]
     lsl	r1, r1, #11
@@ -212,7 +212,7 @@ ResolveBeforeDamageCalculation:
     movs	r0, #59
     cmp	r7, #0
     beq	.L_skip_22
-    ldr	r0, =0x0000803B
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SET_CARD_FLAG
 .L_skip_22:
     ldr	r1, [r5, #0]
     lsl	r1, r1, #11
@@ -237,7 +237,7 @@ ResolveBeforeDamageCalculation:
     movs	r0, #59
     cmp	r7, #0
     beq	.L_skip_25
-    ldr	r0, =0x0000803B
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SET_CARD_FLAG
 .L_skip_25:
     lsr	r1, r6, #24
     b	.L_skip_34
@@ -259,7 +259,7 @@ ResolveBeforeDamageCalculation:
     movs	r0, #59
     cmp	r7, #0
     beq	.L_skip_27
-    ldr	r0, =0x0000803B
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SET_CARD_FLAG
 .L_skip_27:
     ldr	r1, [r5, #0]
     lsl	r1, r1, #11
@@ -276,7 +276,7 @@ ResolveBeforeDamageCalculation:
     movs	r0, #59
     cmp	r7, #0
     beq	.L_skip_29
-    ldr	r0, =0x0000803B
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SET_CARD_FLAG
 .L_skip_29:
     lsr	r1, r6, #24
     movs	r2, #27
@@ -285,7 +285,7 @@ ResolveBeforeDamageCalculation:
     movs	r0, #1
     cmp	r7, #0
     beq	.L_skip_31
-    ldr	r0, =0x00008001
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_REFRESH_SELECTED_CARD
 .L_skip_31:
     ldr	r1, [r5, #0]
     lsl	r1, r1, #11
@@ -297,7 +297,7 @@ ResolveBeforeDamageCalculation:
     movs	r2, #59
     cmp	r7, #0
     beq	.L_skip_33
-    ldr	r2, =0x0000803B
+    ldr	r2, =ACTION_PLAYER_1 | ACTION_SET_CARD_FLAG
 .L_skip_33:
     ldr	r0, =BattleState
     ldr	r1, [r0, #0]
@@ -326,7 +326,7 @@ ResolveBeforeDamageCalculation:
     movs	r0, #3
     cmp	r7, #0
     beq	.L_skip_37
-    ldr	r0, =0x00008003
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_REFRESH_CARD_STATS
 .L_skip_37:
     ldr	r5, =BattleState
     ldr	r1, [r5, #0]
@@ -418,7 +418,7 @@ ResolveBeforeDamageCalculation:
     movs	r0, #59
     cmp	r7, #1
     beq	.L_skip_44
-    ldr	r0, =0x0000803B
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SET_CARD_FLAG
 .L_skip_44:
     ldrh	r3, [r5, #2]
     lsl	r1, r3, #19
@@ -441,7 +441,7 @@ ResolveBeforeDamageCalculation:
     movs	r0, #59
     cmp	r7, #1
     beq	.L_skip_47
-    ldr	r0, =0x0000803B
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SET_CARD_FLAG
 .L_skip_47:
     lsr	r1, r4, #24
     movs	r2, #14
@@ -460,7 +460,7 @@ ResolveBeforeDamageCalculation:
     movs	r0, #59
     cmp	r7, #1
     beq	.L_skip_49
-    ldr	r0, =0x0000803B
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SET_CARD_FLAG
 .L_skip_49:
     ldrh	r4, [r5, #2]
     lsl	r1, r4, #19
@@ -471,7 +471,7 @@ ResolveBeforeDamageCalculation:
     movs	r0, #1
     cmp	r7, #1
     beq	.L_skip_51
-    ldr	r0, =0x00008001
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_REFRESH_SELECTED_CARD
 .L_skip_51:
     ldrh	r5, [r5, #2]
     lsl	r1, r5, #19
@@ -523,7 +523,7 @@ ResolveBeforeDamageCalculation:
     movs	r0, #59
     cmp	r7, #1
     beq	.L_skip_54
-    ldr	r0, =0x0000803B
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SET_CARD_FLAG
 .L_skip_54:
     lsr	r1, r4, #24
     movs	r2, #28
@@ -531,7 +531,7 @@ ResolveBeforeDamageCalculation:
     movs	r0, #1
     cmp	r7, #1
     beq	.L_skip_55
-    ldr	r0, =0x00008001
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_REFRESH_SELECTED_CARD
 .L_skip_55:
     ldrh	r5, [r5, #2]
     lsl	r1, r5, #19
@@ -541,7 +541,7 @@ ResolveBeforeDamageCalculation:
     movs	r0, #3
     cmp	r7, #0
     beq	.L_skip_57
-    ldr	r0, =0x00008003
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_REFRESH_CARD_STATS
 .L_skip_57:
     ldr	r4, =BattleState
     ldrh	r3, [r4, #2]
@@ -558,9 +558,9 @@ ResolveBeforeDamageCalculation:
     cmp	r0, #0
     beq	.L_skip_58
     ldr	r2, =Duelist
-    ldr	r4, =0x00005632
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r2, r2, r4
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_substep_MASK
     ldrh	r1, [r2, #0]
     and	r0, r1
     movs	r3, #240
@@ -774,7 +774,7 @@ ResolveBeforeDamageCalculation:
     movs	r0, #59
     cmp	r7, #0
     beq	.L_skip_73
-    ldr	r0, =0x0000803B
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SET_CARD_FLAG
 .L_skip_73:
     ldr	r1, [r5, #0]
     lsl	r1, r1, #11
@@ -843,7 +843,7 @@ ResolveBeforeDamageCalculation:
     movs	r0, #66
     cmp	r7, #0
     beq	.L_skip_77
-    ldr	r0, =0x00008042
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_RESET_TURN_COUNTER
 .L_skip_77:
     lsr	r1, r5, #24
     bl	QueueActionParam
@@ -972,7 +972,7 @@ ResolveBeforeDamageCalculation:
     movs	r0, #60
     cmp	r7, #1
     beq	.L_skip_83
-    ldr	r0, =0x0000803C
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_CLEAR_CARD_FLAG
 .L_skip_83:
     ldrh	r2, [r5, #2]
     lsl	r1, r2, #19
@@ -982,7 +982,7 @@ ResolveBeforeDamageCalculation:
     movs	r0, #101
     cmp	r7, #0
     beq	.L_skip_84
-    ldr	r0, =0x00008065
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_ZERO_ATTACKER_ATK
 .L_skip_84:
     bl	QueueAction
     ldrb	r0, [r5, #11]
@@ -1046,15 +1046,15 @@ ResolveBeforeDamageCalculation:
     orr	r0, r1
     strh	r0, [r2, #0]
     ldr	r2, =Duelist
-    ldr	r4, =0x00005634
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r3, r2, r4
     ldr	r0, [r3, #0]
-    ldr	r1, =0xFF807FFF
+    ldr	r1, =~TargetSelect_phase_state_MASK
     and	r0, r1
     str	r0, [r3, #0]
-    ldr	r0, =0x00005636
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_phase_frames
     add	r2, r2, r0
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_frames_MASK
     ldrh	r1, [r2, #0]
     and	r0, r1
     strh	r0, [r2, #0]

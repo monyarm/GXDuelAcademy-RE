@@ -45,7 +45,7 @@ TriggerBattleDestroyEffects:
 .L_skip_2:
     cmp	r2, r0
     bgt	.L_skip_3
-    ldr	r0, =0x00001472
+    ldr	r0, =CARD_EMBODIMENT_OF_APOPHIS
     b	.L_skip_4
     .ltorg
 .L_skip_3:
@@ -164,7 +164,7 @@ TriggerBattleDestroyEffects:
     b	.L_return
     .ltorg
 .L_skip_13:
-    ldr	r7, =0x000018D0
+    ldr	r7, =CARD_LEGENDARY_BLACK_BELT
     add	r0, r5, #0
     add	r1, r7, #0
     movs	r2, #1
@@ -208,7 +208,7 @@ TriggerBattleDestroyEffects:
     movs	r0, #87
     cmp	r6, #0
     beq	.L_skip_16
-    ldr	r0, =0x00008057
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_HIGHLIGHT_CARD
 .L_skip_16:
     lsl	r1, r3, #16
     lsr	r1, r1, #16

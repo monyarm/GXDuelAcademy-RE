@@ -39,13 +39,13 @@ RunOpenedCardSortBox:
     b	.L_return
     .ltorg
 .L_case_2:
-    ldr	r5, =0x00001902
+    ldr	r5, =CardListScreen_box_frame
     add	r3, r2, r5
     ldrb	r0, [r3, #0]
     add	r1, r0, #0
     cmp	r1, #8
     bls	.L_skip_2
-    ldr	r1, =0x00001901
+    ldr	r1, =CardListScreen_box_step
     add	r0, r2, r1
     movs	r2, #0
     movs	r1, #2
@@ -209,14 +209,14 @@ RunOpenedCardSortBox:
     b	.L_loop
     .ltorg
 .L_case_4:
-    ldr	r5, =0x00001902
+    ldr	r5, =CardListScreen_box_frame
     add	r4, r2, r5
     ldrb	r0, [r4, #0]
     cmp	r0, #8
     bls	.L_skip_9
     movs	r0, #0
     strb	r0, [r4, #0]
-    ldr	r3, =0x00001901
+    ldr	r3, =CardListScreen_box_step
     add	r1, r2, r3
     movs	r0, #4
     strb	r0, [r1, #0]
@@ -262,7 +262,7 @@ RunOpenedCardSortBox:
     lsr	r1, r1, #31
     bl	SortShownList
     ldr	r0, =CardListData
-    ldr	r3, =0x000070C0
+    ldr	r3, =CardListData_lists + CardListHalf_chosen
     add	r0, r0, r3
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #20

@@ -304,7 +304,7 @@ RunSpecialSummonAskPosition:
     movs	r2, #59
     cmp	r0, #0
     beq	.L_skip_17
-    ldr	r2, =0x0000803B
+    ldr	r2, =ACTION_PLAYER_1 | ACTION_SET_CARD_FLAG
 .L_skip_17:
     ldrb	r1, [r4, #2]
     add	r0, r2, #0

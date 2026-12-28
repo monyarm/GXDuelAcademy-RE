@@ -8,7 +8,7 @@ SendLinkRecord:
     lsl	r2, r2, #1
     add	r4, r0, r2
     ldr	r0, [r4, #0]
-    ldr	r5, =0x0000083C
+    ldr	r5, =LinkQueue_sending
     add	r0, r0, r5
     movs	r2, #14
     bl	LoadDataInWordChuncks
@@ -20,7 +20,7 @@ SendLinkRecord:
     strh	r0, [r1, #0]
     ldr	r0, [r4, #0]
     add	r1, r0, r5
-    ldr	r6, =0x0000049E
+    ldr	r6, =LinkQueue_sent_number
     add	r0, r0, r6
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #8

@@ -27,7 +27,7 @@ HasPiercingDamage:
     add	r0, r2, #0
     mul	r0, r4
     add	r0, r0, r3
-    ldr	r1, =0x00002AEF
+    ldr	r1, =Duelist_piercing_damage
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #28
@@ -99,7 +99,7 @@ HasPiercingDamage:
 .L_skip_14:
     cmp	r1, r0
     bgt	.L_skip_15
-    ldr	r0, =0x000016FF
+    ldr	r0, =CARD_DARK_DRICERATOPS
 .L_skip_13:
     cmp	r1, r0
     bne	.L_skip_16
@@ -114,7 +114,7 @@ HasPiercingDamage:
     b	.L_skip_2
     .ltorg
 .L_skip_8:
-    ldr	r0, =0x0000187D
+    ldr	r0, =CARD_SPIRAL_SPEAR_STRIKE
     movs	r1, #127
     and	r1, r5
     lsl	r2, r1, #2
@@ -180,7 +180,7 @@ HasPiercingDamage:
     cmp	r0, #16
     bne	.L_skip_21
 .L_skip_19:
-    ldr	r0, =0x000016FC
+    ldr	r0, =CARD_ENRAGED_BATTLE_OX
     movs	r1, #127
     and	r1, r5
     lsl	r2, r1, #2
@@ -220,7 +220,7 @@ HasPiercingDamage:
     and	r0, r1
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =0x000014E3
+    ldr	r1, =CARD_DRAGONS_RAGE
     movs	r2, #255
     bl	CountCardInEffect
 .L_skip_22:

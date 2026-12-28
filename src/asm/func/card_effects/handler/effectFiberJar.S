@@ -97,7 +97,7 @@ EffectFiberJar:
     add	r5, r2, r1
 .L_loop_2:
     add	r0, r6, r2
-    ldr	r1, =0x00002824
+    ldr	r1, =Duelist_hand
     add	r1, sl
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -213,7 +213,7 @@ EffectFiberJar:
     movs	r0, #36
     cmp	r4, #0
     beq	.L_skip_17
-    ldr	r0, =0x00008024
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SHUFFLE_DECK
 .L_skip_17:
     bl	QueueAction
     add	r0, r4, #0

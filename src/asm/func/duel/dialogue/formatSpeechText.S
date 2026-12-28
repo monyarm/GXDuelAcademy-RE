@@ -184,7 +184,7 @@ FormatSpeechText:
     add	r0, r1, #0
     ldr	r2, =0x00000F7F
     and	r2, r0
-    ldr	r3, =0xFFFFF000
+    ldr	r3, =~DuelFieldState_speaker_MASK
     add	r0, r3, #0
     and	r0, r4
     orr	r0, r2
@@ -219,7 +219,7 @@ FormatSpeechText:
     lsr	r0, r0, #20
     ldr	r1, =0x00000F7F
     and	r1, r0
-    ldr	r4, =0xFFFFF000
+    ldr	r4, =~DuelFieldState_speaker_MASK
     add	r2, r4, #0
     and	r2, r3
     orr	r2, r1
@@ -278,7 +278,7 @@ FormatSpeechText:
     lsr	r0, r1, #20
     ldr	r2, =0x00000F7F
     and	r2, r0
-    ldr	r3, =0xFFFFF000
+    ldr	r3, =~DuelFieldState_speaker_MASK
     add	r1, r3, #0
     and	r1, r4
     orr	r1, r2

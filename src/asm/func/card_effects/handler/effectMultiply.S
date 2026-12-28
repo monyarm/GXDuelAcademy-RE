@@ -113,11 +113,11 @@ EffectMultiply:
     .word .L_case_4
     .word .L_case_5
 .L_case_5:
-    ldr	r0, =0x000007C7
+    ldr	r0, =EffectContext_handler_counter
     add	r1, r2, r0
     movs	r0, #0
     strb	r0, [r1, #0]
-    ldr	r0, =0x000007C6
+    ldr	r0, =EffectContext_handler_step
     add	r1, r2, r0
     ldrb	r0, [r1, #0]
     sub	r0, #1
@@ -182,7 +182,7 @@ EffectMultiply:
     bl	PlaySfx
     b	.L_skip_13
 .L_case_2:
-    ldr	r0, =0x000007C7
+    ldr	r0, =EffectContext_handler_counter
     add	r1, r2, r0
     ldrb	r0, [r1, #0]
     add	r0, #1
@@ -222,7 +222,7 @@ EffectMultiply:
     mov	r8, r1
     mov	ip, r7
     add	r3, r6, #0
-    ldr	r2, =0x00002824
+    ldr	r2, =Duelist_hand
     add	r6, r7, r2
 .L_loop:
     lsr	r0, r4, #31

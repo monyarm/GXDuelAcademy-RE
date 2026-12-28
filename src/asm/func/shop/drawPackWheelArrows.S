@@ -85,7 +85,7 @@ DrawPackWheelArrows:
     lsr	r0, r2, #26
     lsl	r0, r0, #2
     add	r0, r0, r3
-    ldr	r5, =0x00004C08
+    ldr	r5, =SaveData_packs
     add	r0, r0, r5
     ldrb	r0, [r0, #0]
     lsr	r0, r0, #1

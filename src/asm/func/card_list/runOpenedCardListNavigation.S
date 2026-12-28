@@ -40,7 +40,7 @@ RunOpenedCardListNavigation:
     ldr	r2, =CardListScreen_no_groups
     add	r2, r8
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFFC07FF
+    ldr	r1, =~CardListScreen_b_held_frames_MASK
     and	r0, r1
     str	r0, [r2, #0]
     movs	r0, #2
@@ -73,7 +73,7 @@ RunOpenedCardListNavigation:
     ldr	r2, =CardListScreen_no_groups
     add	r2, r8
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFFC07FF
+    ldr	r1, =~CardListScreen_b_held_frames_MASK
     and	r0, r1
     str	r0, [r2, #0]
     movs	r0, #4
@@ -105,7 +105,7 @@ RunOpenedCardListNavigation:
     movs	r0, #127
     and	r1, r0
     lsl	r1, r1, #11
-    ldr	r6, =0xFFFC07FF
+    ldr	r6, =~CardListScreen_b_held_frames_MASK
     add	r0, r6, #0
     and	r0, r3
     orr	r0, r1
@@ -215,7 +215,7 @@ RunOpenedCardListNavigation:
     b	.L_return
 .L_skip_6:
     ldr	r6, =PackOpening
-    ldr	r1, =0x000017A7
+    ldr	r1, =PackOpening_animation_state + 0x1
     add	r0, r6, r1
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #1
@@ -272,7 +272,7 @@ RunOpenedCardListNavigation:
     lsr	r0, r4, #28
     lsl	r0, r0, #2
     add	r0, r0, r5
-    ldr	r3, =0x00001806
+    ldr	r3, =CardListScreen_scroll + CardListScroll_cursor
     add	r0, r0, r3
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #22
@@ -298,7 +298,7 @@ RunOpenedCardListNavigation:
     sub	r3, #1
     add	r2, r5, r3
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFFC07FF
+    ldr	r1, =~CardListScreen_b_held_frames_MASK
     and	r0, r1
     str	r0, [r2, #0]
     bl	StartChoosingGroup
@@ -320,7 +320,7 @@ RunOpenedCardListNavigation:
     lsr	r0, r4, #28
     lsl	r0, r0, #2
     add	r0, r0, r5
-    ldr	r1, =0x00001806
+    ldr	r1, =CardListScreen_scroll + CardListScroll_cursor
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #22
@@ -342,7 +342,7 @@ RunOpenedCardListNavigation:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #2
-    ldr	r0, =0xFFFFFC03
+    ldr	r0, =~CardListScroll_cursor_MASK
     ldrh	r3, [r2, #0]
     and	r0, r3
     orr	r0, r1
@@ -365,7 +365,7 @@ RunOpenedCardListNavigation:
     lsl	r0, r0, #20
     lsr	r0, r0, #14
     ldr	r1, [r3, #0]
-    ldr	r2, =0xFFFC003F
+    ldr	r2, =~CardListScroll_top_MASK
     and	r1, r2
     orr	r1, r0
     str	r1, [r3, #0]
@@ -394,7 +394,7 @@ RunOpenedCardListNavigation:
     lsr	r0, r4, #28
     lsl	r0, r0, #2
     add	r0, r0, r5
-    ldr	r6, =0x00001804
+    ldr	r6, =CardListScreen_scroll
     add	r0, r0, r6
     ldr	r1, [r0, #0]
     lsl	r1, r1, #14
@@ -402,7 +402,7 @@ RunOpenedCardListNavigation:
     lsr	r0, r4, #28
     lsl	r0, r0, #2
     add	r0, r0, r5
-    ldr	r3, =0x00001806
+    ldr	r3, =CardListScreen_scroll + CardListScroll_cursor
     add	r0, r0, r3
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #22
@@ -446,7 +446,7 @@ RunOpenedCardListNavigation:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #2
-    ldr	r0, =0xFFFFFC03
+    ldr	r0, =~CardListScroll_cursor_MASK
     ldrh	r3, [r2, #0]
     and	r0, r3
     orr	r0, r1
@@ -470,7 +470,7 @@ RunOpenedCardListNavigation:
     and	r0, r1
     lsl	r0, r0, #6
     ldr	r1, [r3, #0]
-    ldr	r2, =0xFFFC003F
+    ldr	r2, =~CardListScroll_top_MASK
     and	r1, r2
     orr	r1, r0
     str	r1, [r3, #0]
@@ -569,7 +569,7 @@ RunOpenedCardListNavigation:
     sub	r7, #1
     add	r2, r2, r7
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFFC07FF
+    ldr	r1, =~CardListScreen_b_held_frames_MASK
     and	r0, r1
     str	r0, [r2, #0]
     bl	StartChoosingGroup

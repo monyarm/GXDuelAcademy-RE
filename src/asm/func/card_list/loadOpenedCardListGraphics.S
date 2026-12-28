@@ -119,7 +119,7 @@ LoadOpenedCardListGraphics:
     ldr	r1, =CardListHalf_SIZE
     mul	r0, r1
     add	r0, r0, r2
-    ldr	r2, =0x000070C0
+    ldr	r2, =CardListHalf_chosen
     add	r0, r0, r2
     ldr	r1, [r0, #0]
     lsl	r1, r1, #12
@@ -141,7 +141,7 @@ LoadOpenedCardListGraphics:
     add	r0, r1, #0
     mul	r0, r2
     add	r0, r0, r4
-    ldr	r6, =0x000070C0
+    ldr	r6, =CardListData_lists + CardListHalf_chosen
     add	r0, r0, r6
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #20

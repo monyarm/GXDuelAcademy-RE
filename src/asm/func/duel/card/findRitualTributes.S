@@ -59,7 +59,7 @@ FindRitualTributes:
     add	r0, r2, #0
     mul	r0, r3
     add	r0, r5, r0
-    ldr	r2, =0x00002824
+    ldr	r2, =Duelist_hand
     add	r1, r4, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

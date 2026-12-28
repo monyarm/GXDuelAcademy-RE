@@ -723,7 +723,7 @@ ChooseDuelSettings:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_44
-    ldr	r0, =0x0000EC04
+    ldr	r0, =DUEL_OPTION_COMMAND + 4
     movs	r1, #1
     ldrh	r2, [r6, #2]
     and	r1, r2
@@ -750,7 +750,7 @@ ChooseDuelSettings:
     bne	.L_skip_45
     bl	.L_F_0800D766
 .L_skip_45:
-    ldr	r0, =0x0000EC02
+    ldr	r0, =DUEL_OPTION_COMMAND + 2
     bl	QueueDuelCommandNoArgs
 .L_loop:
     movs	r0, #2
@@ -758,7 +758,7 @@ ChooseDuelSettings:
     bl	.L_F_0800DAFE
     .ltorg
 .L_skip_46:
-    ldr	r4, =0x0000EC04
+    ldr	r4, =DUEL_OPTION_COMMAND + 4
     add	r0, r4, #0
     bl	TestDuelOptionResult
     cmp	r0, #0
@@ -790,7 +790,7 @@ ChooseDuelSettings:
     bl	.L_F_0800D760
     .ltorg
 .L_skip_47:
-    ldr	r0, =0x0000EC02
+    ldr	r0, =DUEL_OPTION_COMMAND + 2
     bl	TestDuelOptionResult
     cmp	r0, #0
     bne	.L_loop
@@ -905,7 +905,7 @@ ChooseDuelSettings:
     lsr	r5, r0, #24
     cmp	r5, #0
     bne	.L_skip_53
-    ldr	r4, =0x0000EC01
+    ldr	r4, =DUEL_OPTION_COMMAND + 1
     add	r0, r4, #0
     bl	TestDuelOptionResult
     cmp	r0, #0
@@ -914,9 +914,9 @@ ChooseDuelSettings:
 .L_skip_52:
     add	r0, r4, #0
     bl	ClearDuelOptionResult
-    ldr	r0, =0x0000EC06
+    ldr	r0, =DUEL_OPTION_COMMAND + 6
     bl	ClearDuelOptionResult
-    ldr	r0, =0x0000EC07
+    ldr	r0, =DUEL_OPTION_COMMAND + 7
     bl	ClearDuelOptionResult
     ldr	r2, =DuelState
     ldr	r0, =DuelState_setup_step
@@ -932,11 +932,11 @@ ChooseDuelSettings:
     bl	.L_F_0800D766
     .ltorg
 .L_skip_53:
-    ldr	r0, =0x0000EC01
+    ldr	r0, =DUEL_OPTION_COMMAND + 1
     bl	QueueDuelCommandNoArgs
-    ldr	r0, =0x0000EC06
+    ldr	r0, =DUEL_OPTION_COMMAND + 6
     bl	ClearDuelOptionResult
-    ldr	r0, =0x0000EC07
+    ldr	r0, =DUEL_OPTION_COMMAND + 7
     bl	ClearDuelOptionResult
     ldr	r2, =DuelState
     ldr	r3, =DuelState_setup_step
@@ -992,7 +992,7 @@ ChooseDuelSettings:
     and	r4, r1
     cmp	r4, #0
     beq	.L_skip_55
-    ldr	r0, =0x0000EC06
+    ldr	r0, =DUEL_OPTION_COMMAND + 6
     ldr	r1, [r6, #0]
     lsl	r1, r1, #10
     lsr	r1, r1, #30
@@ -1012,7 +1012,7 @@ ChooseDuelSettings:
     ldrb	r2, [r6, #2]
     orr	r0, r2
     strb	r0, [r6, #2]
-    ldr	r0, =0x0000EC07
+    ldr	r0, =DUEL_OPTION_COMMAND + 7
     ldr	r1, [r6, #0]
     lsl	r1, r1, #9
     lsr	r1, r1, #31
@@ -1086,7 +1086,7 @@ ChooseDuelSettings:
     movs	r0, #0
     bl	.L_F_0800D762
 .L_skip_62:
-    ldr	r4, =0x0000EC06
+    ldr	r4, =DUEL_OPTION_COMMAND + 6
     add	r0, r4, #0
     bl	TestDuelOptionResult
     add	r5, r0, #0
@@ -1112,7 +1112,7 @@ ChooseDuelSettings:
     bl	.L_F_0800D760
     .ltorg
 .L_skip_63:
-    ldr	r4, =0x0000EC07
+    ldr	r4, =DUEL_OPTION_COMMAND + 7
     add	r0, r4, #0
     bl	TestDuelOptionResult
     cmp	r0, #0
@@ -1334,7 +1334,7 @@ ChooseDuelSettings:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_80
-    ldr	r4, =0x0000EC01
+    ldr	r4, =DUEL_OPTION_COMMAND + 1
     add	r0, r4, #0
     bl	TestDuelOptionResult
     cmp	r0, #0
@@ -1379,7 +1379,7 @@ ChooseDuelSettings:
     b	.L_skip_83
     .ltorg
 .L_skip_80:
-    ldr	r0, =0x0000EC01
+    ldr	r0, =DUEL_OPTION_COMMAND + 1
     bl	QueueDuelCommandNoArgs
     ldr	r3, =DuelSettings
     ldrb	r1, [r3, #2]
@@ -1409,7 +1409,7 @@ ChooseDuelSettings:
     movs	r1, #80
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r0, =0x0000EC04
+    ldr	r0, =DUEL_OPTION_COMMAND + 4
     bl	ClearDuelOptionResult
     b	.L_skip_84
     .ltorg
@@ -1424,9 +1424,9 @@ ChooseDuelSettings:
     movs	r1, #112
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r0, =0x0000EC08
+    ldr	r0, =DUEL_OPTION_COMMAND + 8
     bl	ClearDuelOptionResult
-    ldr	r0, =0x0000EC09
+    ldr	r0, =DUEL_OPTION_COMMAND + 9
     bl	ClearDuelOptionResult
 .L_skip_84:
     ldr	r1, =DuelSettings
@@ -1510,7 +1510,7 @@ ChooseDuelSettings:
     beq	.L_skip_92
     b	.L_skip_93
 .L_skip_88:
-    ldr	r0, =0x0000EC08
+    ldr	r0, =DUEL_OPTION_COMMAND + 8
     lsr	r1, r1, #31
     bl	QueueDuelCommandOneArg
     ldrb	r2, [r6, #2]
@@ -1583,7 +1583,7 @@ ChooseDuelSettings:
     ldrb	r3, [r6, #2]
     orr	r0, r3
     strb	r0, [r6, #2]
-    ldr	r0, =0x0000EC09
+    ldr	r0, =DUEL_OPTION_COMMAND + 9
     ldr	r1, [r6, #0]
     lsl	r1, r1, #9
     lsr	r1, r1, #31
@@ -1612,7 +1612,7 @@ ChooseDuelSettings:
     movs	r1, #64
     orr	r0, r1
     strb	r0, [r6, #2]
-    ldr	r0, =0x0000EC09
+    ldr	r0, =DUEL_OPTION_COMMAND + 9
     ldr	r1, [r6, #0]
     lsl	r1, r1, #9
     lsr	r1, r1, #31
@@ -1626,7 +1626,7 @@ ChooseDuelSettings:
     bl	.L_F_0800D762
     .ltorg
 .L_skip_95:
-    ldr	r4, =0x0000EC08
+    ldr	r4, =DUEL_OPTION_COMMAND + 8
     add	r0, r4, #0
     bl	TestDuelOptionResult
     add	r5, r0, #0
@@ -1710,7 +1710,7 @@ ChooseDuelSettings:
     bl	.L_F_0800D760
     .ltorg
 .L_skip_99:
-    ldr	r4, =0x0000EC09
+    ldr	r4, =DUEL_OPTION_COMMAND + 9
     add	r0, r4, #0
     bl	TestDuelOptionResult
     cmp	r0, #0
@@ -1931,7 +1931,7 @@ ChooseDuelSettings:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_112
-    ldr	r4, =0x0000EC01
+    ldr	r4, =DUEL_OPTION_COMMAND + 1
     add	r0, r4, #0
     bl	TestDuelOptionResult
     cmp	r0, #0
@@ -1969,7 +1969,7 @@ ChooseDuelSettings:
     b	.L_skip_115
     .ltorg
 .L_skip_112:
-    ldr	r0, =0x0000EC01
+    ldr	r0, =DUEL_OPTION_COMMAND + 1
     bl	QueueDuelCommandNoArgs
     ldr	r2, =DuelSettings
     ldrb	r1, [r2, #2]
@@ -1991,9 +1991,9 @@ ChooseDuelSettings:
     movs	r1, #96
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r0, =0x0000EC06
+    ldr	r0, =DUEL_OPTION_COMMAND + 6
     bl	ClearDuelOptionResult
-    ldr	r0, =0x0000EC07
+    ldr	r0, =DUEL_OPTION_COMMAND + 7
     bl	ClearDuelOptionResult
     b	.L_skip_116
     .ltorg
@@ -2036,7 +2036,7 @@ ChooseDuelSettings:
     .word .L_case_44
     .word .L_case_45
 .L_case_40:
-    ldr	r6, =0x0000EC0A
+    ldr	r6, =DUEL_OPTION_COMMAND + 10
     add	r0, r6, #0
     bl	TestDuelOptionResult
     cmp	r0, #0
@@ -2081,7 +2081,7 @@ ChooseDuelSettings:
     and	r2, r0
 .L_skip_120:
     strb	r2, [r5, #2]
-    ldr	r0, =0x0000EC0B
+    ldr	r0, =DUEL_OPTION_COMMAND + 11
     ldr	r4, =DuelSettings
     ldr	r2, [r4, #0]
     lsl	r1, r2, #14
@@ -2168,7 +2168,7 @@ ChooseDuelSettings:
     strb	r0, [r6, #0]
     b	.L_F_0800D766
 .L_case_44:
-    ldr	r0, =0x0000EC0C
+    ldr	r0, =DUEL_OPTION_COMMAND + 12
     bl	TestDuelOptionResult
     cmp	r0, #0
     bne	.L_skip_124
@@ -2317,7 +2317,7 @@ ChooseDuelSettings:
     bne	.L_skip_135
     b	.L_F_0800D766
 .L_skip_135:
-    ldr	r0, =0x0000EC0A
+    ldr	r0, =DUEL_OPTION_COMMAND + 10
     movs	r1, #1
     ldrh	r3, [r6, #2]
     and	r1, r3
@@ -2329,7 +2329,7 @@ ChooseDuelSettings:
     b	.L_F_0800D760
     .ltorg
 .L_case_48:
-    ldr	r6, =0x0000EC0B
+    ldr	r6, =DUEL_OPTION_COMMAND + 11
     add	r0, r6, #0
     bl	TestDuelOptionResult
     cmp	r0, #0
@@ -2426,7 +2426,7 @@ ChooseDuelSettings:
     bne	.L_skip_139
     b	.L_F_0800D766
 .L_skip_139:
-    ldr	r0, =0x0000EC0C
+    ldr	r0, =DUEL_OPTION_COMMAND + 12
     bl	QueueDuelCommandNoArgs
     ldr	r0, [r6, #0]
     lsl	r0, r0, #13
@@ -2613,7 +2613,7 @@ ChooseDuelSettings:
     ldrb	r0, [r2, #0]
     add	r0, #1
     strb	r0, [r2, #0]
-    ldr	r0, =0x0000EC0D
+    ldr	r0, =DUEL_OPTION_COMMAND + 13
     movs	r1, #1
     ldrh	r2, [r2, #2]
     and	r1, r2
@@ -2718,11 +2718,11 @@ ChooseDuelSettings:
     b	.L_F_0800D766
     .ltorg
 .L_case_59:
-    ldr	r0, =0x0000EC0E
+    ldr	r0, =DUEL_OPTION_COMMAND + 14
     bl	TestDuelOptionResult
     cmp	r0, #0
     beq	.L_F_0800D766
-    ldr	r0, =0x0000EC0F
+    ldr	r0, =DUEL_OPTION_COMMAND + 15
     bl	QueueDuelCommandNoArgs
     b	.L_F_0800DAFE
     .ltorg
@@ -2748,7 +2748,7 @@ ChooseDuelSettings:
     .word .L_case_65
     .word .L_case_66
 .L_case_61:
-    ldr	r4, =0x0000EC0D
+    ldr	r4, =DUEL_OPTION_COMMAND + 13
     add	r0, r4, #0
     bl	TestDuelOptionResult
     cmp	r0, #0
@@ -2903,7 +2903,7 @@ ChooseDuelSettings:
     bgt	.L_skip_164
     b	.L_F_0800D766
 .L_skip_164:
-    ldr	r0, =0x0000EC0E
+    ldr	r0, =DUEL_OPTION_COMMAND + 14
     bl	QueueDuelCommandNoArgs
     ldrb	r0, [r6, #0]
     add	r0, #1
@@ -2911,7 +2911,7 @@ ChooseDuelSettings:
     b	.L_F_0800D766
     .ltorg
 .L_case_66:
-    ldr	r0, =0x0000EC0F
+    ldr	r0, =DUEL_OPTION_COMMAND + 15
     bl	TestDuelOptionResult
     cmp	r0, #0
     beq	.L_skip_165
@@ -3004,7 +3004,7 @@ ChooseDuelSettings:
     lsr	r4, r0, #24
     cmp	r4, #0
     bne	.L_skip_177
-    ldr	r5, =0x0000EC01
+    ldr	r5, =DUEL_OPTION_COMMAND + 1
     add	r0, r5, #0
     bl	TestDuelOptionResult
     cmp	r0, #0
@@ -3018,7 +3018,7 @@ ChooseDuelSettings:
     b	.L_F_0800DAFE
     .ltorg
 .L_skip_177:
-    ldr	r0, =0x0000EC01
+    ldr	r0, =DUEL_OPTION_COMMAND + 1
     bl	QueueDuelCommandNoArgs
     movs	r0, #0
     strb	r0, [r6, #0]

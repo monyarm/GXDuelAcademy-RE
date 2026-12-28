@@ -49,7 +49,7 @@ EffectRedEyesBChick:
     add	r3, r7, #0
     ldr	r1, =card_number_to_id
     mov	ip, r1
-    ldr	r2, =0x00002824
+    ldr	r2, =Duelist_hand
     add	r7, r6, r2
 .L_loop:
     lsr	r0, r4, #31

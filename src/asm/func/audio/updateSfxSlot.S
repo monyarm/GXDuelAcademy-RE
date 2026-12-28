@@ -65,7 +65,7 @@ UpdateSfxSlot:
     movs	r0, #64
     orr	r0, r1
     strb	r0, [r5, #31]
-    ldr	r2, =0x0000037A
+    ldr	r2, =SoundDriver_echo_volume
     add	r2, r9
     movs	r1, #0
     ldrsh	r0, [r2, r1]
@@ -347,7 +347,7 @@ UpdateSfxSlot:
     add	r0, r0, r3
     lsl	r0, r0, #3
     add	r0, r9
-    ldr	r1, =0x00000242
+    ldr	r1, =SoundDriver_sfx_slots + SfxSlot_loop_count
     add	r0, r0, r1
     movs	r1, #1
     strb	r1, [r0, #0]
@@ -995,7 +995,7 @@ UpdateSfxSlot:
     and	r0, r1
     cmp	r0, #0
     beq	.L_return
-    ldr	r2, =0x00000382
+    ldr	r2, =SoundDriver_playing_slots
     add	r2, r9
     mov	r3, r8
     lsl	r1, r3, #1

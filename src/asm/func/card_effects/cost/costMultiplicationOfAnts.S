@@ -37,7 +37,7 @@ CostMultiplicationOfAnts:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #2
-    ldr	r0, =0xFFFFFC03
+    ldr	r0, =~EffectContext_cost_step_MASK
     and	r0, r2
     orr	r0, r1
     strh	r0, [r5, #0]
@@ -49,7 +49,7 @@ CostMultiplicationOfAnts:
     cmp	r0, #0
     beq	.L_jp_4
     ldr	r0, =Duelist
-    ldr	r1, =0x00005668
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_picked_location
     add	r0, r0, r1
     ldrb	r5, [r0, #0]
     add	r0, r4, #0
@@ -140,7 +140,7 @@ CostMultiplicationOfAnts:
     movs	r1, #255
     and	r0, r1
     lsl	r0, r0, #2
-    ldr	r3, =0xFFFFFC03
+    ldr	r3, =~EffectContext_cost_step_MASK
     add	r1, r3, #0
     and	r2, r1
     orr	r2, r0
@@ -160,7 +160,7 @@ CostMultiplicationOfAnts:
     cmp	r0, #0
     beq	.L_skip_4
     ldr	r0, =Duelist
-    ldr	r1, =0x00005668
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_picked_location
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
     add	r0, r5, #0

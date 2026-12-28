@@ -27,7 +27,7 @@ DrawQuestionSprites:
     lsl	r0, r0, #16
     movs	r5, #16
     orr	r0, r5
-    ldr	r6, =0x000040C0
+    ldr	r6, =OBJ_64x32
     movs	r2, #224
     lsl	r2, r2, #1
     add	r1, r6, #0
@@ -70,7 +70,7 @@ DrawQuestionSprites:
     .word .L_case_6
 .L_case:
     ldr	r1, =DuelFieldState
-    ldr	r0, =0x00000FFF
+    ldr	r0, =DuelFieldState_speaker_MASK
     ldrh	r3, [r1, #28]
     and	r0, r3
     cmp	r0, #0

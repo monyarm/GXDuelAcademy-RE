@@ -55,11 +55,11 @@ CanSpecialSummonFromGraveyard:
 .L_skip_9:
     cmp	r1, r0
     bgt	.L_skip_10
-    ldr	r0, =0x00001117
+    ldr	r0, =CARD_ORD_4375
     b	.L_skip_11
     .ltorg
 .L_skip_10:
-    ldr	r0, =0x000014B5
+    ldr	r0, =CARD_ORD_5301
     b	.L_skip_12
     .ltorg
 .L_skip_7:
@@ -79,7 +79,7 @@ CanSpecialSummonFromGraveyard:
     b	.L_skip_12
     .ltorg
 .L_skip_15:
-    ldr	r0, =0x0000157E
+    ldr	r0, =CARD_F_G_D
     b	.L_skip_17
     .ltorg
 .L_skip_6:
@@ -108,7 +108,7 @@ CanSpecialSummonFromGraveyard:
     b	.L_skip_23
     .ltorg
 .L_skip_20:
-    ldr	r0, =0x000015FC
+    ldr	r0, =CARD_DARK_PALADIN
     b	.L_skip_11
     .ltorg
 .L_skip_18:
@@ -205,7 +205,7 @@ CanSpecialSummonFromGraveyard:
     b	.L_skip_2
     .ltorg
 .L_skip_33:
-    ldr	r0, =0x000018B9
+    ldr	r0, =CARD_MASTER_MONK
     b	.L_skip_11
     .ltorg
 .L_skip_32:
@@ -258,7 +258,7 @@ CanSpecialSummonFromGraveyard:
     add	r0, r5, #0
     mul	r0, r3
     add	r0, r0, r6
-    ldr	r1, =0x00002AA5
+    ldr	r1, =Duelist_normal_summon_used
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #29

@@ -223,7 +223,7 @@ DrawMatchResultSprites:
     lsl	r4, r4, #16
     movs	r0, #88
     orr	r0, r4
-    ldr	r5, =0x000080C0
+    ldr	r5, =OBJ_32x64
     movs	r6, #160
     lsl	r6, r6, #2
     add	r1, r5, #0
@@ -237,7 +237,7 @@ DrawMatchResultSprites:
     add	r1, r5, #0
     add	r2, r6, #0
     bl	AddFlippedOamEntry
-    ldr	r0, =0x00008080
+    ldr	r0, =OBJ_16x32
     mov	r8, r0
     movs	r7, #128
     lsl	r7, r7, #2

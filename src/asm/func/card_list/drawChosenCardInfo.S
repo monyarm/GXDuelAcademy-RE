@@ -57,7 +57,7 @@ DrawChosenCardInfo:
     add	r0, r2, #0
     bl	DrawEntryName
     ldr	r0, =CardListData
-    ldr	r4, =0x0000E189
+    ldr	r4, =CardListData_tutorial + 0x1
     add	r0, r0, r4
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #25
@@ -370,7 +370,7 @@ DrawChosenCardInfo:
     add	r6, #2
 .L_skip_25:
     ldr	r1, =CardListData
-    ldr	r0, =0x0000E189
+    ldr	r0, =CardListData_tutorial + 0x1
     add	r1, r1, r0
     movs	r0, #120
     ldrb	r1, [r1, #0]

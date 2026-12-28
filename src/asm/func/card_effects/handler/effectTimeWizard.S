@@ -251,7 +251,7 @@ EffectTimeWizard:
     movs	r0, #11
     mul	r0, r1
     add	r0, r5, r0
-    ldr	r1, =0x00005610
+    ldr	r1, =TargetSelect - Duelist
     add	r1, r8
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -382,7 +382,7 @@ EffectTimeWizard:
     cmp	r0, #0
     beq	.L_loop_4
     ldr	r4, =Duelist
-    ldr	r1, =0x00005668
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_picked_location
     add	r0, r4, r1
     ldrb	r5, [r0, #0]
     cmp	r5, #255

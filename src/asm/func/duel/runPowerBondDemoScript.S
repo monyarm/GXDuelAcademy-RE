@@ -3,7 +3,7 @@
 RunPowerBondDemoScript:
     push	{r4, r5, r6, r7, lr}
     ldr	r1, =Duelist
-    ldr	r2, =0x00005634
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r0, r1, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #9
@@ -42,15 +42,15 @@ RunPowerBondDemoScript:
     b	.L_skip_3
     .ltorg
 .L_case_2:
-    ldr	r0, =0x00008015
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_ENTER_DRAW_PHASE
     bl	QueueAction
     movs	r0, #1
     movs	r1, #1
     bl	DrawCards
     ldr	r2, =Duelist
-    ldr	r7, =0x00005636
+    ldr	r7, =TargetSelect - Duelist + TargetSelect_phase_frames
     add	r3, r2, r7
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_frames_MASK
     ldrh	r1, [r3, #0]
     and	r0, r1
     movs	r1, #128
@@ -59,7 +59,7 @@ RunPowerBondDemoScript:
     b	.L_skip_4
     .ltorg
 .L_case_3:
-    ldr	r7, =0x00005636
+    ldr	r7, =TargetSelect - Duelist + TargetSelect_phase_frames
     add	r5, r4, r7
     ldrh	r0, [r5, #0]
     lsl	r1, r0, #17
@@ -75,7 +75,7 @@ RunPowerBondDemoScript:
     lsr	r0, r0, #24
     cmp	r0, #1
     bne	.L_skip_5
-    ldr	r2, =0x0000562E
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r1, r4, r2
     movs	r0, #2
     neg	r0, r0
@@ -92,7 +92,7 @@ RunPowerBondDemoScript:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #7
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_frames_MASK
     and	r0, r2
     orr	r0, r1
     strh	r0, [r5, #0]
@@ -105,18 +105,18 @@ RunPowerBondDemoScript:
     b	.L_return
     .ltorg
 .L_skip_6:
-    ldr	r7, =0x00005634
+    ldr	r7, =TargetSelect - Duelist + TargetSelect_unused_24_0
     b	.L_skip_7
     .ltorg
 .L_case_4:
-    ldr	r0, =0x00008016
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_ENTER_STANDBY_PHASE
     bl	QueueAction
-    ldr	r0, =0x00008017
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_ENTER_MAIN_PHASE_1
     bl	QueueAction
     ldr	r0, =demo_power_bond_lines_8
     bl	AnnounceMove
     ldr	r2, =Duelist
-    ldr	r0, =0x00005634
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r0
     b	.L_skip_8
     .ltorg
@@ -124,7 +124,7 @@ RunPowerBondDemoScript:
     ldr	r0, =demo_power_bond_lines_9
     bl	AnnounceMove
     ldr	r2, =Duelist
-    ldr	r1, =0x00005634
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r1
     b	.L_skip_8
     .ltorg
@@ -141,7 +141,7 @@ RunPowerBondDemoScript:
     b	.L_skip_3
     .ltorg
 .L_case_7:
-    ldr	r7, =0x0000562E
+    ldr	r7, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r1, r4, r7
     movs	r0, #1
     ldrb	r2, [r1, #0]
@@ -167,13 +167,13 @@ RunPowerBondDemoScript:
     ldr	r1, =AiState
     movs	r0, #0
     strb	r0, [r1, #1]
-    ldr	r0, =0x00005636
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_phase_frames
     add	r1, r4, r0
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_frames_MASK
     ldrh	r2, [r1, #0]
     and	r0, r2
     strh	r0, [r1, #0]
-    ldr	r7, =0x00005634
+    ldr	r7, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r3, r4, r7
     ldr	r2, [r3, #0]
     lsl	r1, r2, #9
@@ -182,7 +182,7 @@ RunPowerBondDemoScript:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #15
-    ldr	r0, =0xFF807FFF
+    ldr	r0, =~TargetSelect_phase_state_MASK
     and	r0, r2
     orr	r0, r1
     str	r0, [r3, #0]
@@ -193,7 +193,7 @@ RunPowerBondDemoScript:
     b	.L_loop
 .L_skip_10:
     ldr	r2, =Duelist
-    ldr	r0, =0x00005634
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r0
     ldr	r3, [r2, #0]
     lsl	r1, r3, #9
@@ -202,21 +202,21 @@ RunPowerBondDemoScript:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #15
-    ldr	r0, =0xFF807FFF
+    ldr	r0, =~TargetSelect_phase_state_MASK
     and	r0, r3
     orr	r0, r1
     str	r0, [r2, #0]
     b	.L_loop
     .ltorg
 .L_case_10:
-    ldr	r0, =0x0000801A
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_ENTER_END_PHASE
     bl	QueueAction
-    ldr	r0, =0x0000800D
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_FINISH_TURN
     bl	QueueAction
-    ldr	r0, =0x0000800E
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SHOW_TURN_PASS
     bl	QueueAction
     ldr	r2, =Duelist
-    ldr	r1, =0x00005634
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r1
     b	.L_skip_8
     .ltorg
@@ -228,14 +228,14 @@ RunPowerBondDemoScript:
     bl	ShowEffectActivationDialogue
     b	.L_skip_3
 .L_case_12:
-    ldr	r7, =0x0000562E
+    ldr	r7, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r1, r4, r7
     movs	r0, #3
     neg	r0, r0
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
-    ldr	r3, =0x0000562C
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_turn
     add	r1, r4, r3
     ldrh	r0, [r1, #0]
     add	r0, #1
@@ -253,7 +253,7 @@ RunPowerBondDemoScript:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #15
-    ldr	r0, =0xFF807FFF
+    ldr	r0, =~TargetSelect_phase_state_MASK
     and	r0, r2
     orr	r0, r1
     str	r0, [r3, #0]
@@ -265,9 +265,9 @@ RunPowerBondDemoScript:
     movs	r0, #0
     movs	r1, #1
     bl	DrawCards
-    ldr	r0, =0x00008016
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_ENTER_STANDBY_PHASE
     bl	QueueAction
-    ldr	r0, =0x00008017
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_ENTER_MAIN_PHASE_1
     bl	QueueAction
     ldr	r4, =Duelist
     ldr	r0, =Duelist_skip_turn
@@ -313,7 +313,7 @@ RunPowerBondDemoScript:
     movs	r0, #128
     orr	r3, r0
     strb	r3, [r6, #0]
-    ldr	r1, =0x00005634
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r4, r4, r1
     ldr	r2, [r4, #0]
     lsl	r1, r2, #9
@@ -322,14 +322,14 @@ RunPowerBondDemoScript:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #15
-    ldr	r0, =0xFF807FFF
+    ldr	r0, =~TargetSelect_phase_state_MASK
     and	r0, r2
     orr	r0, r1
     str	r0, [r4, #0]
     b	.L_loop
     .ltorg
 .L_case_14:
-    ldr	r2, =0x00005669
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_command_running
     add	r5, r4, r2
     movs	r0, #1
     ldrb	r3, [r5, #0]
@@ -355,20 +355,20 @@ RunPowerBondDemoScript:
     ldrb	r7, [r5, #0]
     orr	r0, r7
     strb	r0, [r5, #0]
-    ldr	r0, =0x00005668
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_picked_location
     add	r2, r4, r0
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFFE01FF
+    ldr	r1, =~TargetSelect_command_step_MASK
     and	r0, r1
     str	r0, [r2, #0]
-    ldr	r2, =0x0000566A
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_summon_cost_step
     add	r1, r4, r2
     movs	r0, #31
     neg	r0, r0
     ldrb	r3, [r1, #0]
     and	r0, r3
     strb	r0, [r1, #0]
-    ldr	r0, =0xFFFFFE1F
+    ldr	r0, =~TargetSelect_summon_cost_paid_MASK
     ldrh	r7, [r1, #0]
     and	r0, r7
     strh	r0, [r1, #0]
@@ -403,7 +403,7 @@ RunPowerBondDemoScript:
     movs	r1, #63
     and	r1, r0
     lsl	r1, r1, #4
-    ldr	r0, =0x00001408
+    ldr	r0, =CARD_FAIRY_METEOR_CRUSH
     orr	r1, r0
     movs	r0, #4
     bl	ActionMoveCard
@@ -437,19 +437,19 @@ RunPowerBondDemoScript:
     b	.L_loop
     .ltorg
 .L_skip_18:
-    ldr	r0, =0x00005630
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_link_lost
     add	r1, r4, r0
     ldr	r0, [r1, #0]
-    ldr	r2, =0xFF807FFF
+    ldr	r2, =~TargetSelect_phase_step_MASK
     and	r0, r2
     str	r0, [r1, #0]
-    ldr	r3, =0x00005632
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r1, r4, r3
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_substep_MASK
     ldrh	r7, [r1, #0]
     and	r0, r7
     strh	r0, [r1, #0]
-    ldr	r0, =0x00005634
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r4, r4, r0
     ldr	r3, [r4, #0]
     lsl	r0, r3, #9
@@ -499,7 +499,7 @@ RunPowerBondDemoScript:
 .L_skip_3:
     ldr	r2, =Duelist
 .L_skip_4:
-    ldr	r3, =0x00005634
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r3
 .L_skip_8:
     ldr	r3, [r2, #0]
@@ -509,14 +509,14 @@ RunPowerBondDemoScript:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #15
-    ldr	r0, =0xFF807FFF
+    ldr	r0, =~TargetSelect_phase_state_MASK
     and	r0, r3
     orr	r0, r1
     str	r0, [r2, #0]
     b	.L_loop
     .ltorg
 .L_case_16:
-    ldr	r7, =0x0000562E
+    ldr	r7, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r0, r4, r7
     movs	r1, #2
     neg	r1, r1

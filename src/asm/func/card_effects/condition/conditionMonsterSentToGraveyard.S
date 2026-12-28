@@ -311,7 +311,7 @@ ConditionMonsterSentToGraveyard:
     lsr	r1, r1, #31
     movs	r0, #1
     sub	r0, r0, r1
-    ldr	r1, =0x00001353
+    ldr	r1, =CARD_ORD_4947
     movs	r2, #255
     bl	CountCardInEffect
     cmp	r0, #0
@@ -327,7 +327,7 @@ ConditionMonsterSentToGraveyard:
     lsr	r1, r1, #31
     movs	r0, #1
     sub	r0, r0, r1
-    ldr	r1, =0x00001354
+    ldr	r1, =CARD_ORD_4948
     movs	r2, #255
     bl	CountCardInEffect
     cmp	r0, #0

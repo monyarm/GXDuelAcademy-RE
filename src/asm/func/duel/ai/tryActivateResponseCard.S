@@ -41,7 +41,7 @@ TryActivateResponseCard:
     b	.L_skip_3
 .L_skip_2:
     ldr	r3, =Duelist
-    ldr	r1, =0x0000562C
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_turn
     add	r0, r3, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #1
@@ -332,7 +332,7 @@ TryActivateResponseCard:
     mov	r2, sl
     cmp	r2, #0
     beq	.L_skip_22
-    ldr	r0, =0x00008026
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SHOW_CHAIN
     bl	QueueAction
 .L_skip_22:
     add	r0, r5, #0
@@ -356,7 +356,7 @@ TryActivateResponseCard:
     cmp	r1, #5
     bne	.L_skip_24
     add	r1, r5, #0
-    ldr	r0, =0x0000803A
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_UNK_58
     bl	QueueActionParam
     movs	r0, #7
     bl	ClearShownQuote
@@ -375,7 +375,7 @@ TryActivateResponseCard:
     .ltorg
 .L_skip_23:
     add	r1, r5, #0
-    ldr	r0, =0x00008001
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_REFRESH_SELECTED_CARD
     bl	QueueActionParam
     movs	r0, #6
     bl	ClearShownQuote

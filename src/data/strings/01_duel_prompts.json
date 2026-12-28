@@ -1037,10 +1037,12 @@
    "jp": "ダメージステップです。"
   },
   {
+   "label": "str_select_opponents_monster_to_attack",
    "en": "Select your opponent's monster to attack.",
    "jp": "攻撃する相手のモンスターを選んでください。"
   },
   {
+   "label": "str_this_monster_can_attack_opponents_lp_directly",
    "en": "This monster can attack your opponent's LP directly.  Will you attack your opponent's LP directly?",
    "jp": "このモンスターは相手のＬＰに直接攻撃をすることができます。相手のＬＰに直接攻撃しますか？"
   },
@@ -1070,6 +1072,7 @@
    "jp": "最初からやり直す"
   },
   {
+   "label": "str_will_you_end_the_main_phase",
    "en": "Will you end the Main Phase?",
    "jp": "メインフェイズを終了しますか？"
   },

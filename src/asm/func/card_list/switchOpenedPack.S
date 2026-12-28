@@ -70,7 +70,7 @@ SwitchOpenedPack:
     bl	RenderCardPackTiles
     movs	r0, #0
     bl	MapPackCardPicture
-    ldr	r1, =0x000017A7
+    ldr	r1, =PackOpening_animation_state + 0x1
     add	r2, r5, r1
     movs	r0, #1
     ldrb	r3, [r2, #0]
@@ -78,14 +78,14 @@ SwitchOpenedPack:
     movs	r1, #2
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r0, =0x000017A8
+    ldr	r0, =PackOpening_unused_17A8_1
     add	r1, r5, r0
     movs	r0, #2
     neg	r0, r0
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
-    ldr	r3, =0x000017AA
+    ldr	r3, =PackOpening_animation_timer
     add	r0, r5, r3
     strh	r4, [r0, #0]
     movs	r7, #1
@@ -153,7 +153,7 @@ SwitchOpenedPack:
     bl	RenderCardPackTiles
     movs	r0, #2
     bl	MapPackCardPicture
-    ldr	r1, =0x000017A7
+    ldr	r1, =PackOpening_animation_state + 0x1
     add	r2, r5, r1
     movs	r0, #1
     ldrb	r3, [r2, #0]
@@ -161,14 +161,14 @@ SwitchOpenedPack:
     movs	r1, #4
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r0, =0x000017A8
+    ldr	r0, =PackOpening_unused_17A8_1
     add	r1, r5, r0
     movs	r0, #2
     neg	r0, r0
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
-    ldr	r3, =0x000017AA
+    ldr	r3, =PackOpening_animation_timer
     add	r0, r5, r3
     strh	r4, [r0, #0]
     movs	r7, #1
@@ -231,7 +231,7 @@ SwitchOpenedPack:
     lsr	r0, r1, #28
     lsl	r0, r0, #2
     add	r0, r0, r6
-    ldr	r2, =0x00001804
+    ldr	r2, =CardListScreen_scroll
     add	r0, r0, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #14
@@ -246,7 +246,7 @@ SwitchOpenedPack:
     add	r0, r0, r6
     add	r0, r0, r2
     ldr	r1, [r0, #0]
-    ldr	r2, =0xFFFC003F
+    ldr	r2, =~CardListScroll_top_MASK
     and	r1, r2
     str	r1, [r0, #0]
     ldr	r0, [r5, #0]
@@ -254,7 +254,7 @@ SwitchOpenedPack:
     lsr	r0, r1, #28
     lsl	r0, r0, #2
     add	r0, r0, r6
-    ldr	r2, =0x00001806
+    ldr	r2, =CardListScreen_scroll + CardListScroll_cursor
     add	r0, r0, r2
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #22
@@ -265,12 +265,12 @@ SwitchOpenedPack:
     lsl	r1, r1, #2
     add	r1, r1, r6
     sub	r2, r4, #1
-    ldr	r3, =0x00001806
+    ldr	r3, =CardListScreen_scroll + CardListScroll_cursor
     add	r1, r1, r3
     movs	r0, #255
     and	r2, r0
     lsl	r2, r2, #2
-    ldr	r0, =0xFFFFFC03
+    ldr	r0, =~CardListScroll_cursor_MASK
     ldrh	r3, [r1, #0]
     and	r0, r3
     orr	r0, r2
@@ -285,7 +285,7 @@ SwitchOpenedPack:
     lsl	r3, r3, #20
     lsr	r3, r3, #14
     ldr	r0, [r1, #0]
-    ldr	r2, =0xFFFC003F
+    ldr	r2, =~CardListScroll_top_MASK
     and	r0, r2
     orr	r0, r3
     str	r0, [r1, #0]

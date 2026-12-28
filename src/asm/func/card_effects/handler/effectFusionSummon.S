@@ -90,7 +90,7 @@ EffectFusionSummon:
     ldrb	r0, [r0, #0]
     lsl	r2, r0, #11
     ldr	r0, [r3, #36]
-    ldr	r1, =0xFFF807FF
+    ldr	r1, =~CardListEntry_location_MASK
     and	r0, r1
     orr	r0, r2
     str	r0, [r3, #36]
@@ -142,7 +142,7 @@ EffectFusionSummon:
     mov	r8, r0
     ldr	r0, [r0, #36]
     lsr	r0, r0, #11
-    ldr	r1, =0x00000808
+    ldr	r1, =EffectContext_monster_to_summon
     add	r4, r5, r1
     strb	r0, [r4, #0]
     ldrb	r0, [r4, #0]
@@ -151,17 +151,17 @@ EffectFusionSummon:
     bge	.L_skip_7
     b	.L_case_3
 .L_skip_7:
-    ldr	r2, =0x00000809
+    ldr	r2, =EffectContext_summon_record_index
     add	r6, r5, r2
     strb	r0, [r6, #0]
     ldrb	r3, [r7, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
     ldrb	r1, [r4, #0]
-    ldr	r3, =0x00000812
+    ldr	r3, =EffectContext_candidate_locations
     add	r2, r5, r3
     bl	BuildTargetListExec
-    ldr	r2, =0x0000080A
+    ldr	r2, =EffectContext_candidate_count
     add	r1, r5, r2
     strb	r0, [r1, #0]
     lsl	r0, r0, #24
@@ -191,7 +191,7 @@ EffectFusionSummon:
     add	r2, #232
     movs	r7, #255
     mov	r8, r7
-    ldr	r6, =0xFFF807FF
+    ldr	r6, =~CardListEntry_location_MASK
 .L_loop:
     mov	r1, r8
     ldrh	r0, [r2, #0]
@@ -293,7 +293,7 @@ EffectFusionSummon:
     .ltorg
 .L_case_4:
     ldr	r1, =card_type_category_lut
-    ldr	r2, =0x00000809
+    ldr	r2, =EffectContext_summon_record_index
     add	r0, r5, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #4
@@ -323,7 +323,7 @@ EffectFusionSummon:
     bl	CleanupCardActions
     ldr	r1, =card_type_category_lut
     ldr	r0, =EffectContext
-    ldr	r2, =0x00000809
+    ldr	r2, =EffectContext_summon_record_index
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #4
@@ -450,7 +450,7 @@ EffectFusionSummon:
     movs	r4, #62
     cmp	r0, #0
     beq	.L_skip_19
-    ldr	r4, =0x0000803E
+    ldr	r4, =ACTION_PLAYER_1 | ACTION_SET_EFFECT_VALUE_BYTES
 .L_skip_19:
     ldrb	r1, [r5, #0]
     add	r0, sp, #4
@@ -473,7 +473,7 @@ EffectFusionSummon:
     ldrb	r3, [r7, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r3, =0x00000808
+    ldr	r3, =EffectContext_monster_to_summon
     add	r1, r5, r3
     ldrb	r1, [r1, #0]
     str	r2, [sp, #0]
@@ -486,7 +486,7 @@ EffectFusionSummon:
     ldrb	r1, [r7, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r2, =0x00000808
+    ldr	r2, =EffectContext_monster_to_summon
     add	r1, r5, r2
     ldrb	r1, [r1, #0]
     movs	r2, #1
@@ -506,7 +506,7 @@ EffectFusionSummon:
     lsl	r4, r0, #22
     lsr	r4, r4, #26
     ldr	r0, =EffectContext
-    ldr	r7, =0x00000808
+    ldr	r7, =EffectContext_monster_to_summon
     add	r0, r0, r7
     ldrb	r0, [r0, #0]
     bl	GetCardName

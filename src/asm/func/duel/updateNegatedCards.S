@@ -861,7 +861,7 @@ UpdateNegatedCards:
     .ltorg
 .L_skip_55:
     ldr	r0, =Duelist
-    ldr	r1, =0x00005628
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_stats_refresh_pending
     add	r0, r0, r1
     movs	r1, #2
     ldrb	r2, [r0, #0]
@@ -945,7 +945,7 @@ UpdateNegatedCards:
     b	.L_skip_60
     .ltorg
 .L_skip_63:
-    ldr	r0, =0x000010DE
+    ldr	r0, =CARD_SILVER_BOW_AND_ARROW
     b	.L_skip_60
     .ltorg
 .L_skip_62:
@@ -959,7 +959,7 @@ UpdateNegatedCards:
     b	.L_skip_60
     .ltorg
 .L_skip_64:
-    ldr	r0, =0x00001232
+    ldr	r0, =CARD_ORD_4658
     b	.L_skip_60
     .ltorg
 .L_skip_61:
@@ -1006,7 +1006,7 @@ UpdateNegatedCards:
     b	.L_skip_60
     .ltorg
 .L_skip_68:
-    ldr	r0, =0x000014ED
+    ldr	r0, =CARD_CESTUS_OF_DAGLA
     b	.L_skip_60
     .ltorg
 .L_skip_58:

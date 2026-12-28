@@ -244,7 +244,7 @@ SelectTargetDestroyAndDamage:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #10
-    ldr	r0, =0xFFFC03FF
+    ldr	r0, =~EffectContext_select_target_step_MASK
     and	r0, r3
     orr	r0, r1
     str	r0, [r2, #0]
@@ -265,7 +265,7 @@ SelectTargetDestroyAndDamage:
     cmp	r0, #0
     beq	.L_skip_13
     ldr	r0, =Duelist
-    ldr	r1, =0x00005668
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_picked_location
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     add	r0, r7, #0
@@ -275,7 +275,7 @@ SelectTargetDestroyAndDamage:
     b	.L_skip_5
     .ltorg
 .L_skip_14:
-    ldr	r0, =0xFFFC03FF
+    ldr	r0, =~EffectContext_select_target_step_MASK
     and	r2, r0
     str	r2, [r3, #0]
 .L_skip_13:

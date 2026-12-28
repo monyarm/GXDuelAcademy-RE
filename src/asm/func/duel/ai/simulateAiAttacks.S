@@ -193,7 +193,7 @@ SimulateAiAttacks:
     add	r2, r2, r0
     add	r2, r2, r5
     ldr	r1, [r2, #48]
-    ldr	r0, =0xFFF00FFF
+    ldr	r0, =~DuelCard_zone_MASK
     and	r1, r0
     movs	r0, #208
     lsl	r0, r0, #8
@@ -270,7 +270,7 @@ SimulateAiAttacks:
     add	r2, r2, r0
     add	r2, r2, r5
     ldr	r1, [r2, #48]
-    ldr	r0, =0xFFF00FFF
+    ldr	r0, =~DuelCard_zone_MASK
     and	r1, r0
     movs	r0, #208
     lsl	r0, r0, #8

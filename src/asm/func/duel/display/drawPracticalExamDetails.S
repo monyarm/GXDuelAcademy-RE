@@ -33,7 +33,7 @@ DrawPracticalExamDetails:
     .word .L_case_6
     .word .L_case_7
 .L_case:
-    ldr	r2, =0x00002007
+    ldr	r2, =TEXT_OUTLINE | TEXT_WHITE
     mov	r9, r2
     movs	r0, #10
     add	r1, r7, #0
@@ -296,7 +296,7 @@ DrawPracticalExamDetails:
     b	.L_F_0808A40A
     .ltorg
 .L_case_2:
-    ldr	r3, =0x00002007
+    ldr	r3, =TEXT_OUTLINE | TEXT_WHITE
     mov	sl, r3
     ldr	r4, =str_practical_exam_2_spells
     movs	r0, #10
@@ -414,7 +414,7 @@ DrawPracticalExamDetails:
     b	.L_skip_5
     .ltorg
 .L_case_3:
-    ldr	r4, =0x00002007
+    ldr	r4, =TEXT_OUTLINE | TEXT_WHITE
     mov	sl, r4
     ldr	r4, =str_practical_exam_3_traps
     movs	r0, #10
@@ -532,7 +532,7 @@ DrawPracticalExamDetails:
     b	.L_skip_5
     .ltorg
 .L_case_4:
-    ldr	r4, =0x00002007
+    ldr	r4, =TEXT_OUTLINE | TEXT_WHITE
     mov	sl, r4
     ldr	r4, =str_practical_exam_4_damage
     movs	r0, #10
@@ -658,7 +658,7 @@ DrawPracticalExamDetails:
     b	.L_skip_9
     .ltorg
 .L_case_5:
-    ldr	r4, =0x00002007
+    ldr	r4, =TEXT_OUTLINE | TEXT_WHITE
     mov	sl, r4
     ldr	r4, =str_practical_exam_5_fusion
     movs	r0, #10
@@ -817,7 +817,7 @@ DrawPracticalExamDetails:
     b	.L_F_0808A40A
     .ltorg
 .L_case_6:
-    ldr	r4, =0x00002007
+    ldr	r4, =TEXT_OUTLINE | TEXT_WHITE
     mov	sl, r4
     ldr	r4, =str_practical_exam_6_ritual
     movs	r0, #10
@@ -940,7 +940,7 @@ DrawPracticalExamDetails:
     b	.L_skip_12
     .ltorg
 .L_case_7:
-    ldr	r1, =0x00002007
+    ldr	r1, =TEXT_OUTLINE | TEXT_WHITE
     mov	sl, r1
     ldr	r4, =str_practical_exam_7_special_summon
     movs	r0, #10

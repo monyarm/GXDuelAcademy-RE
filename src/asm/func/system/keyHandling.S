@@ -110,7 +110,7 @@ KeyHandling:
     ldrh	r2, [r0, #0]
     cmp	r2, #0
     beq	.L_return
-    ldr	r5, =0x00000153
+    ldr	r5, =SysState_repeat_timer + 0x1
     add	r4, r3, r5
     ldrb	r7, [r4, #0]
     lsr	r0, r7, #2

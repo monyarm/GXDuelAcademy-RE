@@ -4,7 +4,7 @@ RunCyberEndDemoScript:
     push	{r4, r5, lr}
     sub	sp, #4
     ldr	r1, =Duelist
-    ldr	r2, =0x00005634
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r0, r1, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #9
@@ -50,7 +50,7 @@ RunCyberEndDemoScript:
     b	.L_skip_4
 .L_skip_3:
     ldr	r2, =Duelist
-    ldr	r3, =0x00005634
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r3
     b	.L_skip_5
     .ltorg
@@ -61,18 +61,18 @@ RunCyberEndDemoScript:
     b	.L_skip_4
 .L_skip_6:
     ldr	r2, =Duelist
-    ldr	r4, =0x00005634
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r4
     b	.L_skip_5
     .ltorg
 .L_case_3:
-    ldr	r0, =0x0000562E
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r1, r5, r0
     movs	r0, #2
     ldrb	r2, [r1, #0]
     orr	r0, r2
     strb	r0, [r1, #0]
-    ldr	r0, =0x00008025
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_DRAW
     movs	r1, #0
     movs	r2, #5
     bl	QueueActionParams
@@ -82,12 +82,12 @@ RunCyberEndDemoScript:
     bl	QueueActionParams
     movs	r0, #30
     bl	QueueAction
-    ldr	r4, =0x00005634
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r3, r5, r4
     b	.L_skip_7
     .ltorg
 .L_case_4:
-    ldr	r0, =0x00008015
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_ENTER_DRAW_PHASE
     bl	QueueAction
     ldr	r0, =demo_cyber_end_lines_0
     bl	AnnounceMove
@@ -95,40 +95,40 @@ RunCyberEndDemoScript:
     movs	r1, #1
     bl	DrawCards
     ldr	r2, =Duelist
-    ldr	r0, =0x00005634
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r0
     b	.L_skip_5
     .ltorg
 .L_case_5:
-    ldr	r0, =0x00008016
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_ENTER_STANDBY_PHASE
     bl	QueueAction
-    ldr	r0, =0x00008017
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_ENTER_MAIN_PHASE_1
     bl	QueueAction
     ldr	r0, =demo_cyber_end_lines_1
     bl	AnnounceMove
     b	.L_skip_8
     .ltorg
 .L_case_6:
-    ldr	r0, =0x0000801A
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_ENTER_END_PHASE
     bl	QueueAction
-    ldr	r0, =0x0000800D
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_FINISH_TURN
     bl	QueueAction
-    ldr	r0, =0x0000800E
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SHOW_TURN_PASS
     bl	QueueAction
     ldr	r2, =Duelist
-    ldr	r3, =0x00005634
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r3
     b	.L_skip_5
     .ltorg
 .L_case_7:
-    ldr	r4, =0x0000562E
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r1, r5, r4
     movs	r0, #3
     neg	r0, r0
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
-    ldr	r3, =0x0000562C
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_turn
     add	r1, r5, r3
     ldrh	r0, [r1, #0]
     add	r0, #1
@@ -148,14 +148,14 @@ RunCyberEndDemoScript:
     movs	r1, #1
     bl	DrawCards
     ldr	r2, =Duelist
-    ldr	r0, =0x00005634
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r0
     b	.L_skip_5
     .ltorg
 .L_case_9:
-    ldr	r0, =0x00008016
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_ENTER_STANDBY_PHASE
     bl	QueueAction
-    ldr	r0, =0x00008017
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_ENTER_MAIN_PHASE_1
     bl	QueueAction
     ldr	r2, =Duelist
     ldr	r3, =Duelist_skip_turn
@@ -164,12 +164,12 @@ RunCyberEndDemoScript:
     ldrb	r4, [r1, #0]
     orr	r0, r4
     strb	r0, [r1, #0]
-    ldr	r0, =0x00005634
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r0
     b	.L_skip_5
     .ltorg
 .L_case_10:
-    ldr	r2, =0x0000562E
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r1, r5, r2
     movs	r0, #1
     ldrb	r3, [r1, #0]
@@ -180,7 +180,7 @@ RunCyberEndDemoScript:
     movs	r1, #63
     and	r1, r0
     lsl	r1, r1, #4
-    ldr	r0, =0x00001408
+    ldr	r0, =CARD_FAIRY_METEOR_CRUSH
     orr	r1, r0
     movs	r0, #4
     bl	ActionMoveCard
@@ -193,7 +193,7 @@ RunCyberEndDemoScript:
     movs	r0, #0
     movs	r1, #4
     bl	QueueShowSummonFromHand
-    ldr	r4, =0x00005634
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r3, r5, r4
     b	.L_skip_7
     .ltorg
@@ -215,7 +215,7 @@ RunCyberEndDemoScript:
     bl	SendCardToGraveyard
     bl	ProcessCardActions
     ldr	r2, =Duelist
-    ldr	r0, =0x00005634
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r0
     b	.L_skip_5
     .ltorg
@@ -233,7 +233,7 @@ RunCyberEndDemoScript:
     movs	r3, #1
     bl	RecordSpecialSummon
     ldr	r2, =Duelist
-    ldr	r3, =0x00005634
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r3
     b	.L_skip_5
     .ltorg
@@ -254,9 +254,9 @@ RunCyberEndDemoScript:
     movs	r2, #1
     bl	QueueActionParams
     ldr	r2, =Duelist
-    ldr	r4, =0x00005636
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_phase_frames
     add	r3, r2, r4
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_frames_MASK
     ldrh	r1, [r3, #0]
     and	r0, r1
     movs	r4, #192
@@ -264,12 +264,12 @@ RunCyberEndDemoScript:
     add	r1, r4, #0
     orr	r0, r1
     strh	r0, [r3, #0]
-    ldr	r0, =0x00005634
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r0
     b	.L_skip_5
     .ltorg
 .L_case_15:
-    ldr	r1, =0x00005636
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_phase_frames
     add	r4, r5, r1
     ldrh	r2, [r4, #0]
     lsl	r1, r2, #17
@@ -287,7 +287,7 @@ RunCyberEndDemoScript:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #7
-    ldr	r3, =0xFFFF807F
+    ldr	r3, =~TargetSelect_phase_substep_MASK
     add	r0, r3, #0
     and	r0, r2
     orr	r0, r1
@@ -301,19 +301,19 @@ RunCyberEndDemoScript:
     b	.L_skip_10
     .ltorg
 .L_skip_9:
-    ldr	r4, =0x00005630
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_link_lost
     add	r1, r5, r4
     ldr	r0, [r1, #0]
-    ldr	r2, =0xFF807FFF
+    ldr	r2, =~TargetSelect_phase_step_MASK
     and	r0, r2
     str	r0, [r1, #0]
-    ldr	r0, =0x00005632
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r1, r5, r0
     add	r0, r3, #0
     ldrh	r3, [r1, #0]
     and	r0, r3
     strh	r0, [r1, #0]
-    ldr	r0, =0x00005634
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r4, r5, r0
     ldr	r3, [r4, #0]
     lsl	r0, r3, #9
@@ -334,19 +334,19 @@ RunCyberEndDemoScript:
     cmp	r0, #0
     beq	.L_skip_4
     ldr	r3, =Duelist
-    ldr	r1, =0x00005632
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r2, r3, r1
-    ldr	r1, =0xFFFF807F
+    ldr	r1, =~TargetSelect_phase_frames_MASK
     add	r0, r1, #0
     ldrh	r4, [r2, #0]
     and	r0, r4
     strh	r0, [r2, #0]
-    ldr	r2, =0x00005636
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_phase_frames
     add	r0, r3, r2
     ldrh	r4, [r0, #0]
     and	r1, r4
     strh	r1, [r0, #0]
-    ldr	r0, =0x00005634
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r3, r3, r0
     ldr	r2, [r3, #0]
     lsl	r1, r2, #9
@@ -355,7 +355,7 @@ RunCyberEndDemoScript:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #15
-    ldr	r0, =0xFF807FFF
+    ldr	r0, =~TargetSelect_phase_state_MASK
     and	r0, r2
     orr	r0, r1
     str	r0, [r3, #0]
@@ -385,7 +385,7 @@ RunCyberEndDemoScript:
     movs	r2, #1
     bl	QueueActionParams
     ldr	r2, =Duelist
-    ldr	r3, =0x00005634
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r3
     b	.L_skip_5
     .ltorg
@@ -408,7 +408,7 @@ RunCyberEndDemoScript:
     movs	r1, #0
     bl	EvaluateBattle
     ldr	r2, =Duelist
-    ldr	r4, =0x00005634
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r4
     b	.L_skip_5
     .ltorg
@@ -423,7 +423,7 @@ RunCyberEndDemoScript:
     movs	r0, #92
     bl	QueueActionParams
     ldr	r2, =Duelist
-    ldr	r0, =0x00005634
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r0
     b	.L_skip_5
     .ltorg
@@ -436,7 +436,7 @@ RunCyberEndDemoScript:
     bl	QueueActionParams3
 .L_skip_8:
     ldr	r2, =Duelist
-    ldr	r1, =0x00005634
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r1
 .L_skip_5:
     ldr	r3, [r2, #0]
@@ -446,14 +446,14 @@ RunCyberEndDemoScript:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #15
-    ldr	r0, =0xFF807FFF
+    ldr	r0, =~TargetSelect_phase_state_MASK
     and	r0, r3
     orr	r0, r1
     str	r0, [r2, #0]
     b	.L_skip_4
     .ltorg
 .L_case_21:
-    ldr	r2, =0x0000562E
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r1, r5, r2
     movs	r0, #2
     neg	r0, r0
@@ -462,17 +462,17 @@ RunCyberEndDemoScript:
     strb	r0, [r1, #0]
     ldr	r0, =demo_cyber_end_lines_12
     bl	AnnounceMove
-    ldr	r0, =0x0000802A
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_DAMAGE
     movs	r1, #250
     lsl	r1, r1, #5
     movs	r2, #0
     bl	QueueActionParams
-    ldr	r4, =0x00005634
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r3, r5, r4
     b	.L_skip_7
     .ltorg
 .L_case_22:
-    ldr	r0, =0x00005634
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r3, r5, r0
 .L_skip_7:
     ldr	r2, [r3, #0]
@@ -482,7 +482,7 @@ RunCyberEndDemoScript:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #15
-    ldr	r0, =0xFF807FFF
+    ldr	r0, =~TargetSelect_phase_state_MASK
     and	r0, r2
     orr	r0, r1
     str	r0, [r3, #0]

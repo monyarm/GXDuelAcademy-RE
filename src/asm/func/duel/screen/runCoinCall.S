@@ -130,7 +130,7 @@ RunCoinCall:
     lsr	r1, r0, #31
     add	r0, r0, r1
     asr	r4, r0, #1
-    ldr	r2, =0x00002003
+    ldr	r2, =TEXT_OUTLINE | TEXT_MAGENTA
     cmp	r6, #0
     bne	.L_skip_4
     add	r2, #5

@@ -294,7 +294,7 @@ ResolveBattleDamage:
     b	.L_skip_18
     .ltorg
 .L_skip_19:
-    ldr	r0, =0x00001502
+    ldr	r0, =CARD_GREAT_LONG_NOSE
     b	.L_skip_20
     .ltorg
 .L_skip_15:
@@ -371,7 +371,7 @@ ResolveBattleDamage:
     movs	r1, #255
     add	r0, sp, #12
     strb	r1, [r0, #0]
-    ldr	r0, =0x0000162E
+    ldr	r0, =CARD_CONTINUOUS_DESTRUCTION_PUNCH
     add	r2, r4, #0
     lsl	r2, r3
     lsl	r2, r2, #16
@@ -842,7 +842,7 @@ ResolveBattleDamage:
     bl	QueueShowSummonFromHand
     b	.L_skip_47
 .L_skip_46:
-    ldr	r5, =0x000017B5
+    ldr	r5, =CARD_DES_COUNTERBLOW
     movs	r0, #135
     lsl	r0, r0, #1
     str	r0, [sp, #0]
@@ -963,7 +963,7 @@ ResolveBattleDamage:
     movs	r0, #64
     cmp	r7, #0
     beq	.L_skip_52
-    ldr	r0, =0x00008040
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_INCREMENT_TURN_COUNTER
 .L_skip_52:
     ldr	r1, [r5, #0]
     lsl	r1, r1, #11
@@ -972,7 +972,7 @@ ResolveBattleDamage:
     movs	r0, #1
     cmp	r7, #0
     beq	.L_skip_53
-    ldr	r0, =0x00008001
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_REFRESH_SELECTED_CARD
 .L_skip_53:
     ldr	r1, [r5, #0]
     lsl	r1, r1, #11
@@ -1041,7 +1041,7 @@ ResolveBattleDamage:
     bne	.L_skip_63
     b	.L_skip_56
 .L_skip_63:
-    ldr	r0, =0x000011B1
+    ldr	r0, =CARD_THE_BISTRO_BUTCHER
 .L_loop_4:
     cmp	r1, r0
     bne	.L_skip_64
@@ -1753,7 +1753,7 @@ ResolveBattleDamage:
     movs	r0, #60
     cmp	r7, #0
     beq	.L_8c8c_skip_17
-    ldr	r0, =0x0000803C
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_CLEAR_CARD_FLAG
 .L_8c8c_skip_17:
     ldr	r1, [r5, #0]
     lsl	r1, r1, #11
@@ -1905,7 +1905,7 @@ ResolveBattleDamage:
     movs	r0, #1
     cmp	r7, #0
     beq	.L_8c8c_skip_20
-    ldr	r0, =0x00008001
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_REFRESH_SELECTED_CARD
 .L_8c8c_skip_20:
     ldr	r1, [r5, #0]
     lsl	r1, r1, #11
@@ -2078,7 +2078,7 @@ ResolveBattleDamage:
     movs	r0, #60
     cmp	r7, #1
     beq	.L_8c8c_skip_43
-    ldr	r0, =0x0000803C
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_CLEAR_CARD_FLAG
 .L_8c8c_skip_43:
     mov	r3, r8
     ldrh	r3, [r3, #2]
@@ -2310,7 +2310,7 @@ ResolveBattleDamage:
     movs	r0, #1
     cmp	r7, #1
     beq	.L_8c8c_skip_50
-    ldr	r0, =0x00008001
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_REFRESH_SELECTED_CARD
 .L_8c8c_skip_50:
     mov	r2, r8
     ldrh	r2, [r2, #2]
@@ -2352,7 +2352,7 @@ ResolveBattleDamage:
     movs	r0, #1
     cmp	r7, #1
     beq	.L_8c8c_skip_52
-    ldr	r0, =0x00008001
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_REFRESH_SELECTED_CARD
 .L_8c8c_skip_52:
     mov	r7, r8
     ldrh	r7, [r7, #2]

@@ -19,7 +19,7 @@ DispatchDuelCommands:
     cmp	r0, #16
     bls	.L_skip
     ldr	r1, =Duelist
-    ldr	r0, =0x00005630
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_link_lost
     add	r1, r1, r0
     movs	r0, #1
     ldrb	r2, [r1, #0]
@@ -84,7 +84,7 @@ DispatchDuelCommands:
     lsl	r2, r2, #1
     add	r0, r4, r2
     ldr	r0, [r0, #0]
-    ldr	r3, =0x000004A4
+    ldr	r3, =LinkQueue_connection_lost
     add	r0, r0, r3
     movs	r4, #1
     mov	r8, r4
@@ -99,7 +99,7 @@ DispatchDuelCommands:
     lsl	r0, r0, #8
     bl	QueueDuelCommandNoArgs
     ldr	r0, =Duelist
-    ldr	r3, =0x00005630
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_link_lost
     add	r0, r0, r3
     mov	r1, r8
     ldrb	r4, [r0, #0]
@@ -154,7 +154,7 @@ DispatchDuelCommands:
     lsl	r0, r0, #8
     bl	QueueDuelCommandNoArgs
     ldr	r0, =Duelist
-    ldr	r1, =0x00005630
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_link_lost
     add	r0, r0, r1
     mov	r1, r8
     ldrb	r2, [r0, #0]
@@ -284,7 +284,7 @@ DispatchDuelCommands:
     ble	.L_skip_24
     b	.L_skip_113
 .L_skip_24:
-    ldr	r3, =0x0000034F
+    ldr	r3, =DuelEngine_unused_34F_0
     add	r0, r6, r3
     movs	r1, #128
     ldrb	r4, [r0, #0]
@@ -496,7 +496,7 @@ DispatchDuelCommands:
     ldrb	r4, [r1, #0]
     orr	r0, r4
     strb	r0, [r1, #0]
-    ldr	r1, =0x0000059A
+    ldr	r1, =DuelEngine_question_step
     add	r0, r6, r1
     strh	r3, [r0, #0]
     ldrh	r1, [r6, #2]
@@ -504,7 +504,7 @@ DispatchDuelCommands:
     add	r0, r6, r2
     strh	r1, [r0, #0]
     ldrh	r1, [r6, #4]
-    ldr	r3, =0x0000059E
+    ldr	r3, =DuelEngine_question_extra_1
     add	r0, r6, r3
     strh	r1, [r0, #0]
     ldrh	r1, [r6, #6]
@@ -667,7 +667,7 @@ DispatchDuelCommands:
     and	r0, r2
     bl	.L_F_0802938C
 .L_skip_96:
-    ldr	r3, =0x0000034F
+    ldr	r3, =DuelEngine_unused_34F_0
     add	r1, r6, r3
     movs	r0, #2
     ldrb	r4, [r1, #0]
@@ -706,7 +706,7 @@ DispatchDuelCommands:
     b	.L_skip_103
 .L_skip_99:
     ldr	r0, =Duelist
-    ldr	r6, =0x0000562F
+    ldr	r6, =TargetSelect - Duelist + TargetSelect_unused_1F_0
     add	r0, r0, r6
     movs	r1, #31
     ldrb	r2, [r0, #0]
@@ -716,7 +716,7 @@ DispatchDuelCommands:
     .ltorg
 .L_skip_100:
     ldr	r0, =Duelist
-    ldr	r4, =0x0000562F
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_unused_1F_0
     add	r0, r0, r4
     movs	r1, #31
     ldrb	r6, [r0, #0]
@@ -726,7 +726,7 @@ DispatchDuelCommands:
     .ltorg
 .L_skip_101:
     ldr	r0, =Duelist
-    ldr	r1, =0x0000562F
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_unused_1F_0
     add	r0, r0, r1
     movs	r1, #31
     ldrb	r2, [r0, #0]
@@ -943,7 +943,7 @@ DispatchDuelCommands:
     bl	.L_F_0802938C
     .ltorg
 .L_skip_117:
-    ldr	r0, =0x0000034D
+    ldr	r0, =DuelEngine_unused_34D_0
     add	r1, r6, r0
     movs	r0, #32
     ldrb	r2, [r1, #0]
@@ -976,7 +976,7 @@ DispatchDuelCommands:
     bl	.L_F_0802938C
     .ltorg
 .L_skip_119:
-    ldr	r0, =0x0000034D
+    ldr	r0, =DuelEngine_unused_34D_0
     add	r1, r6, r0
     movs	r0, #128
     ldrb	r2, [r1, #0]
@@ -1063,7 +1063,7 @@ DispatchDuelCommands:
     orr	r0, r4
     strb	r0, [r1, #0]
     ldrh	r1, [r6, #2]
-    ldr	r2, =0x000005A2
+    ldr	r2, =DuelEngine_question_answer
     add	r0, r6, r2
     strh	r1, [r0, #0]
     movs	r3, #211
@@ -1076,7 +1076,7 @@ DispatchDuelCommands:
     bl	.L_F_0802938C
     .ltorg
 .L_skip_125:
-    ldr	r0, =0x00000351
+    ldr	r0, =DuelEngine_target_request_answered
     add	r1, r6, r0
     movs	r0, #64
     ldrb	r2, [r1, #0]
@@ -1129,7 +1129,7 @@ DispatchDuelCommands:
     .ltorg
 .L_skip_128:
     ldr	r1, =Duelist
-    ldr	r3, =0x00005630
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_link_lost
     add	r1, r1, r3
     movs	r0, #1
     ldrb	r4, [r1, #0]
@@ -1157,7 +1157,7 @@ DispatchDuelCommands:
     bl	.L_F_080293C4
     .ltorg
 .L_F_080286E8:
-    ldr	r0, =0x0000034F
+    ldr	r0, =DuelEngine_unused_34F_0
     add	r2, r6, r0
     ldrb	r1, [r2, #0]
     lsl	r0, r1, #26
@@ -1285,7 +1285,7 @@ DispatchDuelCommands:
     and	r1, r6
     lsl	r1, r1, #13
     ldr	r0, [sp, #0]
-    ldr	r2, =0xFFF81FFF
+    ldr	r2, =~CardEffectArgs_event_MASK
     and	r0, r2
     orr	r0, r1
     str	r0, [sp, #0]
@@ -1373,7 +1373,7 @@ DispatchDuelCommands:
     movs	r0, #128
     lsl	r0, r0, #24
     orr	r4, r0
-    ldr	r3, =0x0000078D
+    ldr	r3, =EffectContext_respond_to + 0x1
     add	r0, r1, r3
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -1408,7 +1408,7 @@ DispatchDuelCommands:
     movs	r0, #242
     lsl	r0, r0, #3
     add	r2, r5, r0
-    ldr	r1, =0x00000792
+    ldr	r1, =EffectContext_respond_to + CardEffectArgs_event_value_2
     add	r0, r5, r1
     ldrh	r0, [r0, #0]
     lsl	r1, r0, #16
@@ -1416,9 +1416,9 @@ DispatchDuelCommands:
     orr	r1, r2
     add	r0, r3, #0
     bl	TriggerCardEffectEventAtLocation
-    ldr	r2, =0x000007A4
+    ldr	r2, =EffectContext_respond_to + CardEffectArgs_SIZE
     add	r0, r5, r2
-    ldr	r3, =0x0000078C
+    ldr	r3, =EffectContext_respond_to
     add	r1, r5, r3
     movs	r2, #24
     bl	LoadDataInWordChuncks
@@ -1461,7 +1461,7 @@ DispatchDuelCommands:
     movs	r3, #8
     bl	ApplyTargetSelectRequest
     ldr	r0, =Duelist
-    ldr	r3, =0x00005641
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_linked
     add	r0, r0, r3
     mov	r1, r8
     ldrb	r4, [r0, #0]
@@ -1479,19 +1479,19 @@ DispatchDuelCommands:
     add	r1, r4, #0
     movs	r2, #16
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x0000034F
+    ldr	r0, =DuelEngine_target_request_answered - 2
     add	r1, r4, r0
     movs	r0, #1
     ldrb	r2, [r1, #0]
     orr	r0, r2
     strb	r0, [r1, #0]
-    ldr	r3, =0x0000034D
+    ldr	r3, =DuelEngine_unused_34F_0 - 2
     add	r1, r4, r3
     movs	r0, #127
     ldrb	r6, [r1, #0]
     and	r0, r6
     strb	r0, [r1, #0]
-    ldr	r0, =0x0000034A
+    ldr	r0, =DuelEngine_unused_34C_0 - 2
     add	r4, r4, r0
     bl	.L_F_080293A0
     .ltorg
@@ -1616,13 +1616,13 @@ DispatchDuelCommands:
     bl	.L_F_080293A8
     .ltorg
 .L_F_08028B38:
-    ldr	r0, =0x00000351
+    ldr	r0, =DuelEngine_target_request_answered
     add	r1, r6, r0
     movs	r0, #4
     ldrb	r2, [r1, #0]
     orr	r0, r2
     strb	r0, [r1, #0]
-    ldr	r3, =0x0000034F
+    ldr	r3, =DuelEngine_unused_34F_0
     add	r1, r6, r3
     movs	r0, #127
     ldrb	r4, [r1, #0]
@@ -1645,7 +1645,7 @@ DispatchDuelCommands:
     bl	.L_F_0802938C
     .ltorg
 .L_F_08028B80:
-    ldr	r3, =0x000005A4
+    ldr	r3, =DuelEngine_effect
     add	r4, r6, r3
     add	r1, r6, #6
     add	r0, r4, #0
@@ -1667,7 +1667,7 @@ DispatchDuelCommands:
     add	r1, r6, r4
     movs	r0, #0
     strb	r0, [r1, #0]
-    ldr	r0, =0x00000351
+    ldr	r0, =DuelEngine_target_request_answered
     add	r1, r6, r0
     movs	r0, #32
     ldrb	r2, [r1, #0]
@@ -1730,7 +1730,7 @@ DispatchDuelCommands:
     and	r3, r0
     lsr	r3, r3, #12
     ldr	r0, [sp, #24]
-    ldr	r1, =0xFFF81FFF
+    ldr	r1, =~CardEffectArgs_event_MASK
     and	r0, r1
     orr	r0, r3
     str	r0, [sp, #24]
@@ -1831,7 +1831,7 @@ DispatchDuelCommands:
     add	r0, r6, r4
     movs	r1, #1
     bl	ShowChain
-    ldr	r0, =0x00000351
+    ldr	r0, =DuelEngine_target_request_answered
     add	r1, r6, r0
     movs	r0, #128
     ldrb	r2, [r1, #0]
@@ -2020,7 +2020,7 @@ DispatchDuelCommands:
     and	r0, r1
     lsl	r0, r0, #12
     ldr	r1, [r3, #48]
-    ldr	r2, =0xFFF00FFF
+    ldr	r2, =~DuelCard_zone_MASK
     and	r1, r2
     orr	r1, r0
     str	r1, [r3, #48]
@@ -2028,7 +2028,7 @@ DispatchDuelCommands:
     mov	r2, ip
     and	r1, r2
     lsl	r1, r1, #4
-    ldr	r0, =0xFFFFF00F
+    ldr	r0, =~DuelCard_zone_index_MASK
     ldrh	r2, [r3, #50]
     and	r0, r2
     orr	r0, r1
@@ -2133,7 +2133,7 @@ DispatchDuelCommands:
     and	r0, r1
     lsl	r0, r0, #12
     ldr	r1, [r3, #48]
-    ldr	r2, =0xFFF00FFF
+    ldr	r2, =~DuelCard_zone_MASK
     and	r1, r2
     orr	r1, r0
     str	r1, [r3, #48]
@@ -2141,7 +2141,7 @@ DispatchDuelCommands:
     mov	r2, ip
     and	r1, r2
     lsl	r1, r1, #4
-    ldr	r0, =0xFFFFF00F
+    ldr	r0, =~DuelCard_zone_index_MASK
     ldrh	r2, [r3, #50]
     and	r0, r2
     orr	r0, r1
@@ -2234,7 +2234,7 @@ DispatchDuelCommands:
     and	r0, r2
     lsl	r0, r0, #12
     ldr	r1, [r3, #48]
-    ldr	r2, =0xFFF00FFF
+    ldr	r2, =~DuelCard_zone_MASK
     and	r1, r2
     orr	r1, r0
     str	r1, [r3, #48]
@@ -2242,7 +2242,7 @@ DispatchDuelCommands:
     mov	r0, ip
     and	r1, r0
     lsl	r1, r1, #4
-    ldr	r0, =0xFFFFF00F
+    ldr	r0, =~DuelCard_zone_index_MASK
     ldrh	r2, [r3, #50]
     and	r0, r2
     orr	r0, r1
@@ -2337,7 +2337,7 @@ DispatchDuelCommands:
     and	r0, r1
     lsl	r0, r0, #12
     ldr	r1, [r3, #48]
-    ldr	r2, =0xFFF00FFF
+    ldr	r2, =~DuelCard_zone_MASK
     and	r1, r2
     orr	r1, r0
     str	r1, [r3, #48]
@@ -2345,7 +2345,7 @@ DispatchDuelCommands:
     mov	r2, ip
     and	r1, r2
     lsl	r1, r1, #4
-    ldr	r0, =0xFFFFF00F
+    ldr	r0, =~DuelCard_zone_index_MASK
     ldrh	r2, [r3, #50]
     and	r0, r2
     orr	r0, r1
@@ -2439,7 +2439,7 @@ DispatchDuelCommands:
     and	r0, r2
     lsl	r0, r0, #12
     ldr	r1, [r3, #48]
-    ldr	r2, =0xFFF00FFF
+    ldr	r2, =~DuelCard_zone_MASK
     and	r1, r2
     orr	r1, r0
     str	r1, [r3, #48]
@@ -2447,7 +2447,7 @@ DispatchDuelCommands:
     mov	r0, ip
     and	r1, r0
     lsl	r1, r1, #4
-    ldr	r0, =0xFFFFF00F
+    ldr	r0, =~DuelCard_zone_index_MASK
     ldrh	r2, [r3, #50]
     and	r0, r2
     orr	r0, r1
@@ -2498,7 +2498,7 @@ DispatchDuelCommands:
     b	.L_F_0802938C
     .ltorg
 .L_F_080292F4:
-    ldr	r0, =0x0000034F
+    ldr	r0, =DuelEngine_unused_34F_0
     add	r1, r6, r0
     movs	r0, #1
     ldrb	r2, [r1, #0]

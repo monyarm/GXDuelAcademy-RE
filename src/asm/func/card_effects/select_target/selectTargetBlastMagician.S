@@ -39,7 +39,7 @@ SelectTargetBlastMagician:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #10
-    ldr	r0, =0xFFFC03FF
+    ldr	r0, =~EffectContext_select_target_step_MASK
     and	r0, r2
     orr	r0, r1
     str	r0, [r6, #0]
@@ -55,7 +55,7 @@ SelectTargetBlastMagician:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r0, =0xFFFC03FF
+    ldr	r0, =~EffectContext_select_target_step_MASK
     and	r2, r0
     str	r2, [r6, #0]
     b	.L_skip_4
@@ -68,7 +68,7 @@ SelectTargetBlastMagician:
     b	.L_skip_4
 .L_skip_7:
     ldr	r7, =Duelist
-    ldr	r1, =0x00005668
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_picked_location
     add	r0, r7, r1
     ldrb	r4, [r0, #0]
     add	r0, r5, #0
@@ -113,7 +113,7 @@ SelectTargetBlastMagician:
     cmp	r0, #0
     beq	.L_skip_9
     ldr	r4, =Duelist
-    ldr	r1, =0x00005668
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_picked_location
     add	r0, r4, r1
     ldrb	r6, [r0, #0]
     add	r0, r5, #0
@@ -159,7 +159,7 @@ SelectTargetBlastMagician:
     lsl	r1, r1, #3
     add	r0, r0, r1
     ldr	r1, [r0, #0]
-    ldr	r2, =0xFFFC03FF
+    ldr	r2, =~EffectContext_select_target_step_MASK
     and	r1, r2
     str	r1, [r0, #0]
 .L_skip_4:

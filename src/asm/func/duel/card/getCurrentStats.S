@@ -705,7 +705,7 @@ GetCurrentStats:
     mul	r0, r6
     ldr	r2, =Duelist
     add	r0, r0, r2
-    ldr	r3, =0x00002AF0
+    ldr	r3, =Duelist_countdown_active
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #25
@@ -2454,7 +2454,7 @@ GetCurrentStats:
     mul	r0, r4
     ldr	r6, =Duelist
     add	r0, r6, r0
-    ldr	r3, =0x00005615
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_field + 5
     add	r1, r0, r3
     movs	r6, #5
 .L_loop_7:
@@ -2782,7 +2782,7 @@ GetCurrentStats:
     sub	r0, #1
     cmp	r1, r0
     bge	.L_skip_298
-    ldr	r0, =0x0000117B
+    ldr	r0, =CARD_ARMED_NINJA
     b	.L_skip_296
     .ltorg
 .L_skip_295:
@@ -3962,7 +3962,7 @@ GetCurrentStats:
     bne	.L_skip_436
     bl	.L_F_080152B0
 .L_skip_436:
-    ldr	r0, =0x000011D0
+    ldr	r0, =CARD_LAVA_BATTLEGUARD
     ldr	r3, [sp, #56]
     lsl	r2, r3
     lsl	r2, r2, #16
@@ -3990,7 +3990,7 @@ GetCurrentStats:
     bne	.L_skip_438
     bl	.L_F_080152B0
 .L_skip_438:
-    ldr	r0, =0x00000FB2
+    ldr	r0, =CARD_SWAMP_BATTLEGUARD
     ldr	r4, [sp, #56]
     lsl	r2, r4
     lsl	r2, r2, #16
@@ -4345,7 +4345,7 @@ GetCurrentStats:
     ldr	r0, =Duelist_graveyard
     add	r0, r0, r3
     mov	ip, r0
-    ldr	r4, =0x00001278
+    ldr	r4, =CARD_MAGICIAN_OF_BLACK_CHAOS
     add	r1, r1, r3
     mov	sl, r1
 .L_loop_11:
@@ -4462,7 +4462,7 @@ GetCurrentStats:
     ldr	r0, =card_stats
     mov	ip, r0
     add	r1, r4, #0
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r0, r1, r2
     add	r8, r0
 .L_loop_13:
@@ -4934,7 +4934,7 @@ GetCurrentStats:
     add	r4, r6, #0
     mov	r8, r3
     add	r6, r1, #0
-    ldr	r1, =0x00002924
+    ldr	r1, =Duelist_graveyard
     add	r0, r4, r1
     add	r3, r2, r0
 .L_loop_18:
@@ -5328,7 +5328,7 @@ GetCurrentStats:
     ldr	r6, [sp, #56]
     mul	r0, r6
     add	r0, r3, r0
-    ldr	r3, =0x00005615
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_field + 5
     add	r1, r0, r3
 .L_loop_20:
     ldrb	r0, [r1, #0]
@@ -5673,7 +5673,7 @@ GetCurrentStats:
     add	r4, r6, #0
     mov	r8, r3
     add	r6, r1, #0
-    ldr	r1, =0x00002924
+    ldr	r1, =Duelist_graveyard
     add	r0, r4, r1
     add	r3, r2, r0
 .L_loop_25:
@@ -5924,7 +5924,7 @@ GetCurrentStats:
     and	r0, r4
     cmp	r0, #0
     beq	.L_skip_557
-    ldr	r1, =0x0000191C
+    ldr	r1, =CARD_BATTERYMAN_C
     ldr	r0, [sp, #56]
     bl	CountCopiesInOnePosition
     add	r2, r0, #0
@@ -5991,7 +5991,7 @@ GetCurrentStats:
     bne	.L_skip_556
     b	.L_skip_564
 .L_skip_556:
-    ldr	r4, =0x000014CF
+    ldr	r4, =CARD_ORD_5327
     movs	r0, #0
     add	r1, r4, #0
     movs	r2, #255
@@ -6598,7 +6598,7 @@ GetCurrentStats:
     and	r0, r1
     cmp	r0, #12
     bne	.L_skip_590
-    ldr	r0, =0x00001483
+    ldr	r0, =CARD_SOUL_OF_PURITY_AND_LIGHT
     sub	r1, r2, r6
     lsl	r2, r1
     lsl	r2, r2, #16
@@ -6617,7 +6617,7 @@ GetCurrentStats:
     add	r0, r0, r1
     str	r0, [r7, #4]
 .L_skip_589:
-    ldr	r1, =0x000015A2
+    ldr	r1, =CARD_BANNER_OF_COURAGE
     ldr	r0, [sp, #56]
     movs	r2, #255
     bl	CountCardInEffect
@@ -6637,7 +6637,7 @@ GetCurrentStats:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_591
-    ldr	r0, =0x0000138E
+    ldr	r0, =CARD_AQUA_CHORUS
     movs	r1, #131
     lsl	r1, r1, #1
     str	r1, [sp, #0]
@@ -6667,7 +6667,7 @@ GetCurrentStats:
     and	r0, r3
     cmp	r0, #0
     beq	.L_skip_592
-    ldr	r1, =0x00001429
+    ldr	r1, =CARD_YELLOW_LUSTER_SHIELD
     ldr	r0, [sp, #56]
     movs	r2, #255
     bl	CountCardInEffect

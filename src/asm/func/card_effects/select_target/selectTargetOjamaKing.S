@@ -48,7 +48,7 @@ SelectTargetOjamaKing:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #10
-    ldr	r0, =0xFFFC03FF
+    ldr	r0, =~EffectContext_select_target_step_MASK
     and	r0, r3
     orr	r0, r1
     str	r0, [r4, #0]
@@ -61,7 +61,7 @@ SelectTargetOjamaKing:
     movs	r1, #255
     and	r0, r1
     lsl	r0, r0, #2
-    ldr	r3, =0xFFFFFC03
+    ldr	r3, =~EffectContext_select_target_value_MASK
     add	r1, r3, #0
     ldrh	r6, [r2, #0]
     and	r1, r6
@@ -111,7 +111,7 @@ SelectTargetOjamaKing:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #10
-    ldr	r0, =0xFFFC03FF
+    ldr	r0, =~EffectContext_select_target_step_MASK
     and	r0, r3
     b	.L_skip_12
     .ltorg
@@ -133,7 +133,7 @@ SelectTargetOjamaKing:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #10
-    ldr	r0, =0xFFFC03FF
+    ldr	r0, =~EffectContext_select_target_step_MASK
     and	r0, r2
     orr	r0, r1
     str	r0, [r4, #0]
@@ -146,7 +146,7 @@ SelectTargetOjamaKing:
     cmp	r0, #0
     beq	.L_loop
     ldr	r3, =Duelist
-    ldr	r4, =0x00005666
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_picked_place
     add	r0, r3, r4
     ldrh	r2, [r0, #0]
     movs	r1, #128
@@ -189,7 +189,7 @@ SelectTargetOjamaKing:
     mul	r1, r0
     add	r0, r1, #0
     add	r0, r0, r3
-    ldr	r4, =0x00002AEA
+    ldr	r4, =Duelist_blocked_monster_zones
     add	r0, r0, r4
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -245,7 +245,7 @@ SelectTargetOjamaKing:
     movs	r2, #7
     cmp	r4, #0
     beq	.L_skip_18
-    ldr	r2, =0x00008007
+    ldr	r2, =ACTION_PLAYER_1 | ACTION_POINT_TO_ZONE
 .L_skip_18:
     lsl	r1, r6, #24
     lsr	r1, r1, #24
@@ -271,7 +271,7 @@ SelectTargetOjamaKing:
     lsl	r4, r4, #3
     add	r2, r2, r4
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFFC03FF
+    ldr	r1, =~EffectContext_select_target_step_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #3

@@ -40,7 +40,7 @@ CanAttackDirectly:
     bne	.L_skip_2
     b	.L_skip_3
 .L_skip_2:
-    ldr	r1, =0x00001619
+    ldr	r1, =CARD_MAGICAL_SCIENTIST
     add	r0, r6, #0
     movs	r2, #1
     movs	r3, #16
@@ -203,7 +203,7 @@ CanAttackDirectly:
     sub	r0, r0, r7
     b	.L_skip_28
 .L_skip_27:
-    ldr	r0, =0x000012BE
+    ldr	r0, =CARD_TOON_WORLD
     movs	r4, #1
     add	r2, r4, #0
     lsl	r2, r7

@@ -113,7 +113,7 @@ CanTriggerCardEffect:
     beq	.L_skip_9
     b	.L_skip_6
 .L_skip_9:
-    ldr	r0, =0x00001833
+    ldr	r0, =CARD_PITCH_BLACK_WARWOLF
     mov	r2, r8
     ldrb	r2, [r2, #0]
     lsl	r1, r2, #31
@@ -132,7 +132,7 @@ CanTriggerCardEffect:
     bl	CountCardInZones
     cmp	r0, #0
     bne	.L_skip_2
-    ldr	r0, =0x00001834
+    ldr	r0, =CARD_MIRAGE_DRAGON
     mov	r3, r8
     ldrb	r3, [r3, #0]
     lsl	r1, r3, #31
@@ -149,7 +149,7 @@ CanTriggerCardEffect:
     bl	CountCardInZones
     cmp	r0, #0
     bne	.L_skip_2
-    ldr	r1, =0x00005630
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_link_lost
     add	r0, r6, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #9
@@ -220,7 +220,7 @@ CanTriggerCardEffect:
     bl	CountCardInZones
     cmp	r0, #0
     bne	.L_skip_2
-    ldr	r0, =0x00001910
+    ldr	r0, =CARD_MECHANICAL_HOUND
     mov	r3, r8
     ldrb	r3, [r3, #0]
     lsl	r1, r3, #31
@@ -264,7 +264,7 @@ CanTriggerCardEffect:
     lsr	r0, r0, #17
     cmp	r0, #5
     bne	.L_skip_6
-    ldr	r0, =0x00001722
+    ldr	r0, =CARD_INVADER_OF_DARKNESS
     mov	r2, r8
     ldrb	r2, [r2, #0]
     lsl	r1, r2, #31

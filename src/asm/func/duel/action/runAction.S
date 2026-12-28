@@ -657,7 +657,7 @@ RunAction:
     cmp	r4, #0
     beq	.L_return
     ldr	r0, =Duelist
-    ldr	r1, =0x00005628
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_stats_refresh_pending
     add	r0, r0, r1
     movs	r1, #1
     ldrb	r2, [r0, #0]

@@ -135,7 +135,7 @@ EffectWidespreadRuin:
     beq	.L_loop_2
     ldr	r5, =Duelist
     mov	r9, r5
-    ldr	r0, =0x00005668
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_picked_location
     add	r0, r9
     ldrb	r4, [r0, #0]
     movs	r3, #127
@@ -192,7 +192,7 @@ EffectWidespreadRuin:
     movs	r1, #1
     cmp	r0, #0
     beq	.L_skip_12
-    ldr	r1, =0x00008001
+    ldr	r1, =ACTION_PLAYER_1 | ACTION_REFRESH_SELECTED_CARD
 .L_skip_12:
     add	r0, r1, #0
     add	r1, r4, #0

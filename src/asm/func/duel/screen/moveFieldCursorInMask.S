@@ -222,7 +222,7 @@ MoveFieldCursorInMask:
 .L_skip_9:
     movs	r4, #0
     mov	r8, r4
-    ldr	r5, =0x00002B23
+    ldr	r5, =Duelist_power_bond_monsters + 0x30
     add	r0, r7, r5
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7
@@ -270,7 +270,7 @@ MoveFieldCursorInMask:
     strb	r3, [r5, #0]
     movs	r0, #1
     add	r8, r0
-    ldr	r1, =0x00002B23
+    ldr	r1, =Duelist_power_bond_monsters + 0x30
     add	r0, r6, r1
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7
@@ -470,7 +470,7 @@ MoveFieldCursorInMask:
 .L_skip_27:
     movs	r4, #0
     mov	r8, r4
-    ldr	r5, =0x00002B23
+    ldr	r5, =Duelist_power_bond_monsters + 0x30
     add	r0, r7, r5
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7
@@ -518,7 +518,7 @@ MoveFieldCursorInMask:
     strb	r3, [r5, #0]
     movs	r0, #1
     add	r8, r0
-    ldr	r1, =0x00002B23
+    ldr	r1, =Duelist_power_bond_monsters + 0x30
     add	r0, r6, r1
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7

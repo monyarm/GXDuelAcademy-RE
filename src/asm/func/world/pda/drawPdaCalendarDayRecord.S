@@ -62,7 +62,7 @@ DrawPdaCalendarDayRecord:
     movs	r2, #0
     bl	PdaFormatTime
 .L_skip_4:
-    ldr	r2, =0x00002007
+    ldr	r2, =TEXT_OUTLINE | TEXT_WHITE
     movs	r0, #0
     movs	r1, #4
     mov	r3, sp
@@ -121,7 +121,7 @@ DrawPdaCalendarDayRecord:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r2, =0x00002007
+    ldr	r2, =TEXT_OUTLINE | TEXT_WHITE
     movs	r0, #3
     movs	r1, #14
     add	r3, r4, #0
@@ -175,7 +175,7 @@ DrawPdaCalendarDayRecord:
     ldrb	r3, [r7, #8]
     and	r0, r3
     strb	r0, [r7, #8]
-    ldr	r0, =0x00002007
+    ldr	r0, =TEXT_OUTLINE | TEXT_WHITE
     mov	r9, r0
     ldr	r5, =ui_am
     movs	r0, #1
@@ -258,7 +258,7 @@ DrawPdaCalendarDayRecord:
     ldrb	r3, [r7, #8]
     and	r0, r3
     strb	r0, [r7, #8]
-    ldr	r0, =0x00002007
+    ldr	r0, =TEXT_OUTLINE | TEXT_WHITE
     mov	r9, r0
     ldr	r5, =ui_pm
     movs	r0, #1
@@ -344,7 +344,7 @@ DrawPdaCalendarDayRecord:
     ldrb	r3, [r7, #8]
     and	r0, r3
     strb	r0, [r7, #8]
-    ldr	r0, =0x00002007
+    ldr	r0, =TEXT_OUTLINE | TEXT_WHITE
     mov	r9, r0
     ldr	r5, =ui_night
     movs	r0, #1

@@ -56,7 +56,7 @@ EffectCut5541:
     add	r1, r0, #0
     mul	r1, r4
     add	r1, r1, r6
-    ldr	r5, =0x000028A4
+    ldr	r5, =Duelist_deck
     add	r1, r1, r5
     movs	r0, #127
     ldrb	r1, [r1, #0]
@@ -123,7 +123,7 @@ EffectCut5541:
     ldr	r4, =DUELIST_SIZE
     mul	r1, r4
     add	r1, r1, r6
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r1, r2
     ldrb	r1, [r1, #0]
     bl	QueueShowDeckTopCard
@@ -151,7 +151,7 @@ EffectCut5541:
     movs	r1, #42
     cmp	r0, #0
     beq	.L_skip_10
-    ldr	r1, =0x0000802A
+    ldr	r1, =ACTION_PLAYER_1 | ACTION_DAMAGE
 .L_skip_10:
     lsl	r0, r6, #16
     lsr	r5, r0, #16
@@ -167,7 +167,7 @@ EffectCut5541:
     movs	r1, #41
     cmp	r0, #0
     bne	.L_skip_11
-    ldr	r1, =0x00008029
+    ldr	r1, =ACTION_PLAYER_1 | ACTION_GAIN_LP
 .L_skip_11:
     add	r0, r1, #0
     add	r1, r5, #0
@@ -185,7 +185,7 @@ EffectCut5541:
     movs	r1, #41
     cmp	r0, #0
     beq	.L_skip_12
-    ldr	r1, =0x00008029
+    ldr	r1, =ACTION_PLAYER_1 | ACTION_GAIN_LP
 .L_skip_12:
     lsl	r0, r6, #16
     lsr	r4, r0, #16
@@ -201,7 +201,7 @@ EffectCut5541:
     movs	r1, #42
     cmp	r0, #0
     bne	.L_skip_13
-    ldr	r1, =0x0000802A
+    ldr	r1, =ACTION_PLAYER_1 | ACTION_DAMAGE
 .L_skip_13:
     add	r0, r1, #0
     add	r1, r4, #0

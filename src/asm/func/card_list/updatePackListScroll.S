@@ -5,7 +5,7 @@ UpdatePackListScroll:
     mov	r7, r8
     push	{r7}
     ldr	r2, =PackOpening
-    ldr	r0, =0x000017A7
+    ldr	r0, =PackOpening_animation_state + 0x1
     add	r0, r0, r2
     mov	ip, r0
     ldrb	r5, [r0, #0]
@@ -38,12 +38,12 @@ UpdatePackListScroll:
     b	.L_return
     .ltorg
 .L_skip_2:
-    ldr	r3, =0x000017AA
+    ldr	r3, =PackOpening_animation_timer
     add	r1, r2, r3
     ldrh	r0, [r1, #0]
     add	r0, #8
     strh	r0, [r1, #0]
-    ldr	r6, =0x000017A6
+    ldr	r6, =PackOpening_animation_state
     add	r6, r6, r2
     mov	r8, r6
     ldrh	r2, [r6, #0]
@@ -79,12 +79,12 @@ UpdatePackListScroll:
     b	.L_skip_5
     .ltorg
 .L_skip_3:
-    ldr	r6, =0x000017AA
+    ldr	r6, =PackOpening_animation_timer
     add	r1, r2, r6
     ldrh	r0, [r1, #0]
     add	r0, #8
     strh	r0, [r1, #0]
-    ldr	r0, =0x000017A6
+    ldr	r0, =PackOpening_animation_state
     add	r0, r0, r2
     mov	r8, r0
     ldrh	r2, [r0, #0]

@@ -148,7 +148,7 @@ EffectChainDisappearance:
 .L_loop_2:
     mov	r1, sl
     add	r0, r6, r1
-    ldr	r2, =0x000028A4
+    ldr	r2, =Duelist_deck
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -263,7 +263,7 @@ EffectChainDisappearance:
     ldr	r7, [sp, #0]
     cmp	r7, #0
     beq	.L_skip_10
-    ldr	r0, =0x00008024
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SHUFFLE_DECK
 .L_skip_10:
     bl	QueueAction
 .L_skip_2:

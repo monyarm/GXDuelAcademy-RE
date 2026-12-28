@@ -15,7 +15,7 @@ RunTitleMenu:
     movs	r3, #249
     lsl	r3, r3, #1
     add	r2, r0, r3
-    ldr	r0, =0xFFFFC03F
+    ldr	r0, =~SysState_step_1_MASK
     ldrh	r1, [r2, #0]
     and	r0, r1
     movs	r3, #208

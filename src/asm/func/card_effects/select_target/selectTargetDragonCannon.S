@@ -65,7 +65,7 @@ SelectTargetDragonCannon:
     ldr	r0, =CARD_YZ_TANK_DRAGON
     cmp	r1, r0
     beq	.L_skip_11
-    ldr	r0, =0x0000174C
+    ldr	r0, =CARD_BLOWBACK_DRAGON
 .L_skip_10:
     cmp	r1, r0
     beq	.L_skip_12
@@ -133,7 +133,7 @@ SelectTargetDragonCannon:
     .ltorg
 .L_skip_11:
     movs	r5, #0
-    ldr	r1, =0x00005610
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_field
     add	r7, r4, r1
 .L_loop_3:
     add	r0, r5, r7
@@ -201,7 +201,7 @@ SelectTargetDragonCannon:
     ldr	r0, =CARD_YZ_TANK_DRAGON
     cmp	r1, r0
     beq	.L_skip_20
-    ldr	r0, =0x0000174C
+    ldr	r0, =CARD_BLOWBACK_DRAGON
 .L_skip_19:
     cmp	r1, r0
     beq	.L_skip_21
@@ -230,7 +230,7 @@ SelectTargetDragonCannon:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #10
-    ldr	r0, =0xFFFC03FF
+    ldr	r0, =~EffectContext_select_target_step_MASK
     and	r0, r3
     orr	r0, r1
     str	r0, [r2, #0]
@@ -246,7 +246,7 @@ SelectTargetDragonCannon:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_24
-    ldr	r0, =0xFFFC03FF
+    ldr	r0, =~EffectContext_select_target_step_MASK
     and	r2, r0
     str	r2, [r3, #0]
     b	.L_skip_23
@@ -291,7 +291,7 @@ SelectTargetDragonCannon:
     ldr	r0, =CARD_YZ_TANK_DRAGON
     cmp	r1, r0
     beq	.L_skip_29
-    ldr	r0, =0x0000174C
+    ldr	r0, =CARD_BLOWBACK_DRAGON
 .L_skip_28:
     cmp	r1, r0
     beq	.L_skip_30
@@ -314,7 +314,7 @@ SelectTargetDragonCannon:
     cmp	r0, #0
     beq	.L_skip_23
     ldr	r0, =Duelist
-    ldr	r1, =0x00005668
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_picked_location
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
     add	r0, r6, #0

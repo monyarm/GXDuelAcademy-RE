@@ -54,17 +54,17 @@ UpdateLanguageSelect:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #6
-    ldr	r0, =0xFFFFC03F
+    ldr	r0, =~SysState_step_3_MASK
     and	r0, r2
     orr	r0, r1
     strh	r0, [r5, #0]
     b	.L_skip_7
     .ltorg
 .L_skip_5:
-    ldr	r0, =0xFFFFC03F
+    ldr	r0, =~SysState_step_3_MASK
     and	r0, r1
     strh	r0, [r5, #0]
-    ldr	r1, =0x000001F3
+    ldr	r1, =SysState_step_1 + 0x1
     add	r1, r1, r3
     mov	ip, r1
     ldrb	r4, [r1, #0]
@@ -310,14 +310,14 @@ UpdateLanguageSelect:
     movs	r2, #250
     lsl	r2, r2, #1
     add	r0, r4, r2
-    ldr	r1, =0xFFFFC03F
+    ldr	r1, =~SysState_step_3_MASK
     ldrh	r6, [r0, #0]
     and	r1, r6
 .else
     movs	r6, #250
     lsl	r6, r6, #1
     add	r0, r2, r6
-    ldr	r1, =0xFFFFC03F
+    ldr	r1, =~SysState_step_3_MASK
     ldrh	r2, [r0, #0]
     and	r1, r2
 .endif

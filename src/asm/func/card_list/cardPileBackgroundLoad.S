@@ -111,7 +111,7 @@ CardPileBackgroundLoad:
     ldr	r1, [sp, #8]
     lsl	r0, r1, #12
     add	r0, r6, r0
-    ldr	r5, =0xFFFFF000
+    ldr	r5, =~CardListHalf_chosen_MASK
     add	r1, r5, #0
     and	r0, r1
     lsl	r0, r0, #16

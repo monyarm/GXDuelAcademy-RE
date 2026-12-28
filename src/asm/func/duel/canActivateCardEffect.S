@@ -261,7 +261,7 @@ CanActivateCardEffect:
     ldr	r0, =CARD_SEBEKS_BLESSING
     cmp	r1, r0
     beq	.L_skip_11
-    ldr	r0, =0x000017CA
+    ldr	r0, =CARD_INFERNO_TEMPEST
     b	.L_skip_14
     .ltorg
 .L_skip_9:
@@ -280,7 +280,7 @@ CanActivateCardEffect:
     ldr	r0, =CARD_INJECTION_FAIRY_LILY
     cmp	r1, r0
     beq	.L_skip_11
-    ldr	r0, =0x00001524
+    ldr	r0, =CARD_SASUKE_SAMURAI
 .L_skip_14:
     cmp	r1, r0
     bne	.L_case_2
@@ -406,7 +406,7 @@ CanActivateCardEffect:
     b	.L_skip_22
     .ltorg
 .L_skip_21:
-    ldr	r0, =0x000017C9
+    ldr	r0, =CARD_THEINEN_THE_GREAT_SPHINX
 .L_skip_22:
     cmp	r1, r0
     bne	.L_skip_23
@@ -554,7 +554,7 @@ CanActivateCardEffect:
     lsr	r0, r0, #20
     cmp	r0, #21
     bne	.L_skip_26
-    ldr	r0, =0x0000146F
+    ldr	r0, =CARD_CATHEDRAL_OF_NOBLES
     lsr	r2, r4, #24
     mov	r1, r9
     and	r1, r2
@@ -807,7 +807,7 @@ CanActivateCardEffect:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_36
-    ldr	r0, =0x0000562E
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r0, r9
     ldrb	r5, [r0, #0]
     lsl	r3, r5, #30
@@ -933,7 +933,7 @@ CanActivateCardEffect:
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r0, r3
-    ldr	r1, =0x00001775
+    ldr	r1, =CARD_RETURN_ZOMBIE
     b	.L_skip_44
     .ltorg
 .L_case_4:
@@ -958,7 +958,7 @@ CanActivateCardEffect:
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r0, r3
-    ldr	r1, =0x000017C9
+    ldr	r1, =CARD_THEINEN_THE_GREAT_SPHINX
 .L_skip_44:
     ldrh	r0, [r0, #0]
     cmp	r0, r1

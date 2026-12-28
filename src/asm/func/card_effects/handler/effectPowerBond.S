@@ -75,7 +75,7 @@ EffectPowerBond:
     ldr	r6, =DUELIST_SIZE
     mul	r0, r6
     add	r0, r0, r5
-    ldr	r2, =0x00002AF0
+    ldr	r2, =Duelist_countdown_active
     add	r0, r0, r2
     ldr	r3, [r0, #0]
     lsl	r3, r3, #15

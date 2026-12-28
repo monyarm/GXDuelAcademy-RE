@@ -179,7 +179,7 @@ CostTranscendentWings:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #2
-    ldr	r0, =0xFFFFFC03
+    ldr	r0, =~EffectContext_cost_step_MASK
     and	r0, r3
     orr	r0, r1
     strh	r0, [r2, #0]
@@ -253,7 +253,7 @@ CostTranscendentWings:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #2
-    ldr	r0, =0xFFFFFC03
+    ldr	r0, =~EffectContext_cost_step_MASK
     and	r0, r2
     orr	r0, r1
     strh	r0, [r5, #0]
@@ -265,7 +265,7 @@ CostTranscendentWings:
     cmp	r0, #0
     beq	.L_skip_5
     ldr	r3, =Duelist
-    ldr	r1, =0x00005668
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_picked_location
     add	r0, r3, r1
     ldrb	r5, [r0, #0]
     ldr	r4, =card_number_to_id

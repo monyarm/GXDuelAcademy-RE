@@ -119,12 +119,12 @@ RunEffectActivation:
     movs	r3, #248
     lsl	r3, r3, #3
     add	r3, r9
-    ldr	r0, =0xFFFFFC03
+    ldr	r0, =~EffectContext_cost_step_MASK
     ldrh	r2, [r3, #0]
     and	r0, r2
     strh	r0, [r3, #0]
     ldr	r0, [r3, #0]
-    ldr	r1, =0xFFFC03FF
+    ldr	r1, =~EffectContext_select_target_step_MASK
     and	r0, r1
     str	r0, [r3, #0]
     ldr	r5, =EffectContext_prompt_in_chain
@@ -193,7 +193,7 @@ RunEffectActivation:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_22
-    ldr	r1, =0x0000078C
+    ldr	r1, =EffectContext_respond_to
     add	r3, r5, r1
     movs	r0, #1
     ldrb	r2, [r3, #0]
@@ -201,7 +201,7 @@ RunEffectActivation:
     cmp	r0, #0
     beq	.L_skip_22
     add	r2, sp, #12
-    ldr	r1, =0x00000544
+    ldr	r1, =EffectContext_chain + CardChain_last_link_player
     add	r0, r5, r1
     ldrb	r1, [r0, #0]
     lsr	r0, r1, #1
@@ -251,9 +251,9 @@ RunEffectActivation:
     b	.L_skip_23
     .ltorg
 .L_skip_22:
-    ldr	r0, =0x000007DC
+    ldr	r0, =EffectContext_cost_hook
     add	r1, r4, r0
-    ldr	r2, =0x0000078C
+    ldr	r2, =EffectContext_respond_to
     add	r0, r4, r2
     ldr	r2, [r1, #0]
     movs	r1, #0
@@ -274,7 +274,7 @@ RunEffectActivation:
     ldr	r0, [r0, #0]
     cmp	r0, #0
     bne	.L_skip_24
-    ldr	r3, =0x000007BF
+    ldr	r3, =EffectContext_prompt_in_chain
     add	r2, r4, r3
     movs	r0, #3
     ldrb	r7, [r2, #0]
@@ -295,7 +295,7 @@ RunEffectActivation:
     b	.L_loop
     .ltorg
 .L_skip_24:
-    ldr	r3, =0x000007BF
+    ldr	r3, =EffectContext_prompt_in_chain
     add	r2, r4, r3
     movs	r0, #3
     ldrb	r7, [r2, #0]
@@ -367,7 +367,7 @@ RunEffectActivation:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_28
-    ldr	r3, =0x0000078C
+    ldr	r3, =EffectContext_respond_to
     add	r2, r5, r3
     movs	r0, #1
     ldrb	r1, [r2, #0]
@@ -375,7 +375,7 @@ RunEffectActivation:
     cmp	r0, #0
     beq	.L_skip_28
     add	r4, sp, #64
-    ldr	r3, =0x00000544
+    ldr	r3, =EffectContext_chain + CardChain_last_link_player
     add	r0, r5, r3
     ldrb	r1, [r0, #0]
     lsr	r0, r1, #1
@@ -427,7 +427,7 @@ RunEffectActivation:
     movs	r0, #252
     lsl	r0, r0, #3
     add	r1, r4, r0
-    ldr	r2, =0x0000078C
+    ldr	r2, =EffectContext_respond_to
     add	r0, r4, r2
     ldr	r2, [r1, #0]
     movs	r1, #0
@@ -444,7 +444,7 @@ RunEffectActivation:
     ldrb	r7, [r1, #0]
     orr	r0, r7
     strb	r0, [r1, #0]
-    ldr	r0, =0x000007BF
+    ldr	r0, =EffectContext_prompt_in_chain
     add	r2, r4, r0
     movs	r0, #3
     ldrb	r1, [r2, #0]
@@ -491,7 +491,7 @@ RunEffectActivation:
     b	.L_loop
     .ltorg
 .L_skip_14:
-    ldr	r7, =0x00000544
+    ldr	r7, =EffectContext_chain + CardChain_last_link_player
     add	r4, r5, r7
     ldrb	r3, [r4, #0]
     lsl	r2, r3, #24
@@ -510,7 +510,7 @@ RunEffectActivation:
     lsl	r2, r2, #2
     add	r1, r5, r2
     add	r0, r0, r1
-    ldr	r3, =0x0000078C
+    ldr	r3, =EffectContext_respond_to
     add	r6, r5, r3
     add	r1, r6, #0
     movs	r2, #24
@@ -553,7 +553,7 @@ RunEffectActivation:
     beq	.L_skip_31
     cmp	r0, #22
     bne	.L_skip_7
-    ldr	r0, =0x0000171D
+    ldr	r0, =CARD_CURSE_OF_DARKNESS
     movs	r1, #135
     lsl	r1, r1, #1
     str	r1, [sp, #0]
@@ -588,7 +588,7 @@ RunEffectActivation:
     b	.L_skip_7
     .ltorg
 .L_skip_31:
-    ldr	r0, =0x0000184F
+    ldr	r0, =CARD_CHAIN_BURST
     movs	r1, #135
     lsl	r1, r1, #1
     str	r1, [sp, #0]

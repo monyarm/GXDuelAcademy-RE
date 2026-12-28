@@ -48,7 +48,7 @@ DrawCardLinkMarksLayout2:
     ldr	r5, [sp, #20]
     mul	r0, r5
     add	r0, r0, r1
-    ldr	r1, =0x00002AEA
+    ldr	r1, =Duelist_blocked_monster_zones
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27

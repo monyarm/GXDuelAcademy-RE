@@ -257,7 +257,7 @@ RunTokenSummonAskPosition:
     movs	r2, #3
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r2, =0x00008003
+    ldr	r2, =ACTION_PLAYER_1 | ACTION_REFRESH_CARD_STATS
 .L_skip_6:
     ldrb	r1, [r7, #2]
     add	r0, r2, #0
@@ -271,7 +271,7 @@ RunTokenSummonAskPosition:
     movs	r0, #127
     and	r1, r0
     lsl	r1, r1, #6
-    ldr	r0, =0xFFFFE03F
+    ldr	r0, =~MonsterRecord_step_MASK
     and	r0, r2
     orr	r0, r1
     strh	r0, [r3, #0]

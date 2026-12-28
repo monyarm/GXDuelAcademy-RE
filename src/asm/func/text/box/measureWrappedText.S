@@ -58,7 +58,7 @@ MeasureWrappedText:
     mov	r3, r8
     and	r1, r3
     lsl	r1, r1, #2
-    ldr	r4, =0xFFFFF003
+    ldr	r4, =~TextState_wrap_width_MASK
     add	r0, r4, #0
     and	r0, r2
     orr	r0, r1

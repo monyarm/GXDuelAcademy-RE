@@ -689,7 +689,7 @@ RunPdaDuelists:
     lsr	r1, r2, #16
     movs	r0, #1
     and	r1, r0
-    ldr	r7, =0x00000223
+    ldr	r7, =SysState_date_shown + 0x1
     add	r3, r5, r7
     lsl	r1, r1, #7
     movs	r4, #127
@@ -750,7 +750,7 @@ RunPdaDuelists:
     ldrb	r3, [r2, #0]
     orr	r0, r3
     strb	r0, [r2, #0]
-    ldr	r1, =0xFFFF807F
+    ldr	r1, =~SysState_mail_MASK
     add	r0, r1, #0
     ldrh	r3, [r2, #0]
     and	r0, r3
@@ -764,7 +764,7 @@ RunPdaDuelists:
     ldrb	r1, [r3, #0]
     orr	r0, r1
     strb	r0, [r3, #0]
-    ldr	r1, =0xFFFF807F
+    ldr	r1, =~SysState_mail_MASK
     add	r0, r1, #0
     ldrh	r2, [r3, #0]
     and	r0, r2
@@ -788,7 +788,7 @@ RunPdaDuelists:
     and	r0, r1
     lsl	r0, r0, #15
     ldr	r1, [r3, #0]
-    ldr	r2, =0xFF807FFF
+    ldr	r2, =~SysState_mail_room_MASK
     and	r1, r2
     orr	r1, r0
     str	r1, [r3, #0]

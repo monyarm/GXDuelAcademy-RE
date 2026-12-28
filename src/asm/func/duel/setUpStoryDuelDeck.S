@@ -132,14 +132,14 @@ SetUpStoryDuelDeck:
     lsr	r2, r2, #24
     lsl	r2, r2, #12
     ldr	r0, [r3, #48]
-    ldr	r1, =0xFFF00FFF
+    ldr	r1, =~DuelCard_zone_MASK
     and	r0, r1
     orr	r0, r2
     str	r0, [r3, #48]
     ldrb	r0, [r5, #3]
     lsr	r1, r0, #1
     lsl	r1, r1, #4
-    ldr	r0, =0xFFFFF00F
+    ldr	r0, =~DuelCard_zone_index_MASK
     ldrh	r2, [r3, #50]
     and	r0, r2
     orr	r0, r1
@@ -219,14 +219,14 @@ SetUpStoryDuelDeck:
     lsr	r2, r2, #24
     lsl	r2, r2, #12
     ldr	r0, [r4, #48]
-    ldr	r1, =0xFFF00FFF
+    ldr	r1, =~DuelCard_zone_MASK
     and	r0, r1
     orr	r0, r2
     str	r0, [r4, #48]
     ldrb	r3, [r3, #3]
     lsr	r0, r3, #1
     lsl	r0, r0, #4
-    ldr	r2, =0xFFFFF00F
+    ldr	r2, =~DuelCard_zone_index_MASK
     ldrh	r1, [r4, #50]
     and	r2, r1
     orr	r2, r0

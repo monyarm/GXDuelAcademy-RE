@@ -18,7 +18,7 @@ DrawBanlistHeaders:
     movs	r0, #32
     movs	r1, #2
     bl	InitTextCanvas
-    ldr	r2, =0x0000200A
+    ldr	r2, =TEXT_OUTLINE | TEXT_DARK_RED
     ldr	r4, =str_current_forbidden_limited_card_list
     movs	r0, #10
     movs	r1, #3
@@ -96,7 +96,7 @@ DrawBanlistHeaders:
     movs	r0, #16
     movs	r1, #2
     bl	InitTextCanvas
-    ldr	r2, =0x0000200A
+    ldr	r2, =TEXT_OUTLINE | TEXT_DARK_RED
     movs	r0, #10
     movs	r1, #3
     add	r3, r4, #0

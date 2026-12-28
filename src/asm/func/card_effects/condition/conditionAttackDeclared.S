@@ -108,7 +108,7 @@ ConditionAttackDeclared:
     ldr	r0, =CARD_MAGIC_CYLINDER
     cmp	r1, r0
     beq	.L_skip_3
-    ldr	r0, =0x00001575
+    ldr	r0, =CARD_CALAMITY_OF_THE_WICKED
 .L_skip_7:
     cmp	r1, r0
     beq	.L_skip_3

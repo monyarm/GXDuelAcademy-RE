@@ -55,7 +55,7 @@ InitChainBanner:
     movs	r2, #4
     movs	r3, #2
     bl	LoadTiles2D
-    ldr	r2, =0x00001086
+    ldr	r2, =CARD_TRAP_MASTER
     ldr	r3, =str_chain_resolving
     movs	r0, #2
     movs	r1, #2

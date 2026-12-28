@@ -40,7 +40,7 @@ SendPlayerHand:
     lsl	r0, r7, #24
     lsr	r0, r0, #16
     orr	r1, r0
-    ldr	r0, =0x00000206
+    ldr	r0, =DuelEngine_packet + DuelPacket_arg
     add	r0, ip
     strh	r1, [r0, #0]
     movs	r6, #0

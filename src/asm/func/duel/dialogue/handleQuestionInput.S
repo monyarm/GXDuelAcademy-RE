@@ -66,7 +66,7 @@ HandleQuestionInput:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r1, =0x00000814
+    ldr	r1, =PromptState_cursor
     add	r0, r4, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
@@ -78,13 +78,13 @@ HandleQuestionInput:
     b	.L_skip_6
     .ltorg
 .L_skip_5:
-    ldr	r2, =0x00000814
+    ldr	r2, =PromptState_cursor
     add	r1, r4, r2
     movs	r2, #0
     movs	r0, #1
     strh	r0, [r1, #0]
 .L_skip_8:
-    ldr	r1, =0x00000816
+    ldr	r1, =PromptState_answer
     add	r0, r4, r1
     strh	r2, [r0, #0]
 .L_skip_3:
@@ -119,7 +119,7 @@ HandleQuestionInput:
     and	r0, r2
     cmp	r0, #0
     beq	.L_skip_11
-    ldr	r2, =0x00000814
+    ldr	r2, =PromptState_cursor
     add	r0, r4, r2
     ldrh	r0, [r0, #0]
     and	r1, r0
@@ -135,7 +135,7 @@ HandleQuestionInput:
     bne	.L_skip_13
     b	.L_skip_2
 .L_skip_13:
-    ldr	r0, =0x00000814
+    ldr	r0, =PromptState_cursor
     add	r1, r4, r0
     b	.L_skip_10
     .ltorg
@@ -149,10 +149,10 @@ HandleQuestionInput:
     and	r0, r2
     cmp	r0, #0
     beq	.L_skip_14
-    ldr	r1, =0x00000814
+    ldr	r1, =PromptState_cursor
     add	r0, r4, r1
     ldrh	r1, [r0, #0]
-    ldr	r2, =0x00000816
+    ldr	r2, =PromptState_answer
     add	r0, r4, r2
     strh	r1, [r0, #0]
     b	.L_skip_12
@@ -165,11 +165,11 @@ HandleQuestionInput:
     lsr	r5, r0, #16
     cmp	r5, #0
     beq	.L_skip_15
-    ldr	r1, =0x00000814
+    ldr	r1, =PromptState_cursor
     add	r0, r4, r1
     strh	r3, [r0, #0]
 .L_skip_7:
-    ldr	r2, =0x00000816
+    ldr	r2, =PromptState_answer
     add	r0, r4, r2
     strh	r3, [r0, #0]
     b	.L_skip_3
@@ -179,7 +179,7 @@ HandleQuestionInput:
     and	r0, r2
     cmp	r0, #0
     beq	.L_skip_16
-    ldr	r0, =0x00000814
+    ldr	r0, =PromptState_cursor
     add	r2, r4, r0
     ldrh	r0, [r2, #0]
     add	r0, #1
@@ -200,7 +200,7 @@ HandleQuestionInput:
     bne	.L_skip_17
     b	.L_skip_2
 .L_skip_17:
-    ldr	r0, =0x00000814
+    ldr	r0, =PromptState_cursor
     add	r1, r4, r0
     ldrh	r0, [r1, #0]
     sub	r0, #1
@@ -224,7 +224,7 @@ HandleQuestionInput:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_19
-    ldr	r2, =0x00000814
+    ldr	r2, =PromptState_cursor
     add	r0, r4, r2
     ldrh	r2, [r0, #0]
     cmp	r2, #0
@@ -233,7 +233,7 @@ HandleQuestionInput:
     beq	.L_skip_20
     b	.L_skip_12
 .L_skip_20:
-    ldr	r1, =0x00000816
+    ldr	r1, =PromptState_answer
     add	r0, r4, r1
     b	.L_skip_21
     .ltorg
@@ -244,7 +244,7 @@ HandleQuestionInput:
     bne	.L_skip_22
     b	.L_skip_2
 .L_skip_22:
-    ldr	r2, =0x00000814
+    ldr	r2, =PromptState_cursor
     add	r1, r4, r2
 .L_skip_10:
     movs	r0, #1
@@ -285,10 +285,10 @@ HandleQuestionInput:
     and	r5, r1
     cmp	r5, #0
     beq	.L_skip_29
-    ldr	r1, =0x00000812
+    ldr	r1, =PromptState_refused_answer
     add	r0, r4, r1
     ldrb	r1, [r0, #0]
-    ldr	r2, =0x00000814
+    ldr	r2, =PromptState_cursor
     add	r0, r4, r2
     ldrh	r2, [r0, #0]
     add	r2, #1
@@ -296,7 +296,7 @@ HandleQuestionInput:
     bne	.L_skip_30
     b	.L_skip_31
 .L_skip_30:
-    ldr	r1, =0x00000816
+    ldr	r1, =PromptState_answer
     add	r0, r4, r1
     b	.L_skip_21
     .ltorg
@@ -305,7 +305,7 @@ HandleQuestionInput:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_32
-    ldr	r2, =0x00000814
+    ldr	r2, =PromptState_cursor
     add	r6, r4, r2
     ldrh	r4, [r6, #0]
     add	r0, r4, #0
@@ -337,7 +337,7 @@ HandleQuestionInput:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_34
-    ldr	r0, =0x00000814
+    ldr	r0, =PromptState_cursor
     add	r5, r4, r0
     ldrh	r4, [r5, #0]
     add	r0, r4, #0
@@ -371,7 +371,7 @@ HandleQuestionInput:
     bne	.L_skip_36
     b	.L_skip_2
 .L_skip_36:
-    ldr	r2, =0x00000814
+    ldr	r2, =PromptState_cursor
     add	r1, r4, r2
     ldrh	r0, [r1, #0]
     cmp	r0, #9
@@ -397,7 +397,7 @@ HandleQuestionInput:
     b	.L_skip_2
 .L_skip_28:
     ldr	r0, =OBJ_PLTT + 0x180
-    ldr	r2, =0x00000814
+    ldr	r2, =PromptState_cursor
     add	r1, r4, r2
     ldrh	r1, [r1, #0]
     lsl	r1, r1, #5
@@ -437,7 +437,7 @@ HandleQuestionInput:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_44
-    ldr	r2, =0x00000812
+    ldr	r2, =PromptState_refused_answer
     add	r0, r3, r2
     ldrb	r1, [r0, #0]
     add	r2, #2
@@ -446,7 +446,7 @@ HandleQuestionInput:
     add	r2, #1
     cmp	r1, r2
     beq	.L_skip_31
-    ldr	r1, =0x00000816
+    ldr	r1, =PromptState_answer
     add	r0, r3, r1
 .L_skip_21:
     strh	r2, [r0, #0]
@@ -467,7 +467,7 @@ HandleQuestionInput:
     lsr	r2, r0, #16
     cmp	r2, #0
     beq	.L_skip_45
-    ldr	r2, =0x00000814
+    ldr	r2, =PromptState_cursor
     add	r1, r3, r2
     ldrh	r0, [r1, #0]
     sub	r0, #1
@@ -484,7 +484,7 @@ HandleQuestionInput:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r0, =0x00000814
+    ldr	r0, =PromptState_cursor
     add	r1, r3, r0
     ldrh	r0, [r1, #0]
     add	r0, #1
@@ -505,7 +505,7 @@ HandleQuestionInput:
     b	.L_skip_47
 .L_skip_43:
     ldr	r0, =OBJ_PLTT + 0x180
-    ldr	r2, =0x00000814
+    ldr	r2, =PromptState_cursor
     add	r1, r4, r2
     ldrh	r1, [r1, #0]
     lsl	r1, r1, #5

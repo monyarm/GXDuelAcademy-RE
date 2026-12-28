@@ -68,9 +68,9 @@ F_080E4218:
     ldr	r5, [sp, #0]
     lsl	r1, r5, #16
     asr	r1, r1, #16
-    ldr	r0, =0x000001FF
+    ldr	r0, =OBJ_ATTR1_X_MASK
     and	r1, r0
-    ldr	r0, =0xFFFFFE00
+    ldr	r0, =~OBJ_ATTR1_X_MASK
     ldrh	r5, [r2, #2]
     and	r0, r5
     orr	r0, r1
@@ -113,10 +113,10 @@ F_080E4218:
     mul	r1, r3
     ldrh	r3, [r6, #8]
     add	r1, r3, r1
-    ldr	r3, =0x000003FF
+    ldr	r3, =OBJ_ATTR2_ID_MASK
     add	r0, r3, #0
     and	r1, r0
-    ldr	r0, =0xFFFFFC00
+    ldr	r0, =~OBJ_ATTR2_ID_MASK
     ldrh	r3, [r2, #4]
     and	r0, r3
     orr	r0, r1

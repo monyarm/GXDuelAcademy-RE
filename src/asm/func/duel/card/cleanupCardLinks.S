@@ -276,7 +276,7 @@ CleanupCardLinks:
     b	.L_skip_15
     .ltorg
 .L_skip_14:
-    ldr	r0, =0x0000132A
+    ldr	r0, =CARD_THE_RELIABLE_GUARDIAN
 .L_skip_15:
     cmp	r1, r0
     bgt	.L_case_5
@@ -303,7 +303,7 @@ CleanupCardLinks:
     beq	.L_skip_12
     cmp	r1, r0
     bgt	.L_skip_18
-    ldr	r0, =0x000015A6
+    ldr	r0, =CARD_CURSE_OF_AGING
 .L_skip_17:
     cmp	r1, r0
     beq	.L_skip_12

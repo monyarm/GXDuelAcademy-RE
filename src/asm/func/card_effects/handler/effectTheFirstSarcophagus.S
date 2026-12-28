@@ -33,7 +33,7 @@ EffectTheFirstSarcophagus:
     add	r0, #58
     ldrb	r0, [r0, #0]
     mov	r8, r0
-    ldr	r0, =0x000017AE
+    ldr	r0, =CARD_THE_SECOND_SARCOPHAGUS
     mov	r2, r8
     sub	r7, r0, r2
     ldr	r0, =EffectContext
@@ -260,7 +260,7 @@ EffectTheFirstSarcophagus:
     movs	r0, #36
     cmp	r7, #0
     beq	.L_skip_12
-    ldr	r0, =0x00008024
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SHUFFLE_DECK
 .L_skip_12:
     bl	QueueAction
 .L_skip_11:
@@ -270,7 +270,7 @@ EffectTheFirstSarcophagus:
     movs	r2, #64
     cmp	r0, #0
     beq	.L_skip_13
-    ldr	r2, =0x00008040
+    ldr	r2, =ACTION_PLAYER_1 | ACTION_INCREMENT_TURN_COUNTER
 .L_skip_13:
     ldrh	r3, [r6, #0]
     lsl	r1, r3, #23
@@ -307,7 +307,7 @@ EffectTheFirstSarcophagus:
     lsr	r1, r1, #16
     add	r1, r1, r5
     ldrh	r1, [r1, #0]
-    ldr	r2, =0x00001788
+    ldr	r2, =CARD_SPIRIT_OF_THE_PHARAOH
     bl	CountEffectCandidates
     cmp	r0, #0
     bne	.L_skip_15
@@ -378,7 +378,7 @@ EffectTheFirstSarcophagus:
     lsr	r1, r1, #16
     add	r1, r1, r4
     ldrh	r1, [r1, #0]
-    ldr	r2, =0x00001788
+    ldr	r2, =CARD_SPIRIT_OF_THE_PHARAOH
     bl	CountEffectCandidates
     movs	r0, #1
     ldrb	r6, [r6, #0]
@@ -420,7 +420,7 @@ EffectTheFirstSarcophagus:
     lsr	r1, r1, #16
     add	r1, r1, r4
     ldrh	r2, [r1, #0]
-    ldr	r3, =0x00001788
+    ldr	r3, =CARD_SPIRIT_OF_THE_PHARAOH
     movs	r1, #18
     bl	FusionSummonDialogue
     movs	r0, #118
@@ -473,7 +473,7 @@ EffectTheFirstSarcophagus:
     movs	r1, #36
     cmp	r0, #0
     beq	.L_skip_22
-    ldr	r1, =0x00008024
+    ldr	r1, =ACTION_PLAYER_1 | ACTION_SHUFFLE_DECK
 .L_skip_22:
     add	r0, r1, #0
     bl	QueueAction

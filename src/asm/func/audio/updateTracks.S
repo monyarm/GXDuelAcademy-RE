@@ -11,13 +11,13 @@ UpdateTracks:
     ldr	r2, =0x0000037F
     add	r2, r9
     ldrb	r1, [r2, #0]
-    ldr	r0, =0x00000385
+    ldr	r0, =SoundDriver_previous_volume
     add	r0, r9
     strb	r1, [r0, #0]
-    ldr	r0, =0x00000381
+    ldr	r0, =SoundDriver_target_volume
     add	r0, r9
     ldrb	r1, [r0, #0]
-    ldr	r0, =0x00000389
+    ldr	r0, =SoundDriver_master_volume
     add	r0, r9
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #24
@@ -32,7 +32,7 @@ UpdateTracks:
     ldr	r6, =0x0000F7F7
     and	r6, r0
     strh	r6, [r3, #0]
-    ldr	r0, =0x0000037E
+    ldr	r0, =SoundDriver_volume
     add	r0, r9
     ldrh	r0, [r0, #0]
     sub	r5, r4, r0
@@ -81,7 +81,7 @@ UpdateTracks:
 .L_skip_6:
     movs	r5, #0
 .L_skip_5:
-    ldr	r0, =0x0000037E
+    ldr	r0, =SoundDriver_volume
     add	r0, r9
     sub	r1, r4, r5
     strh	r1, [r0, #0]
@@ -131,7 +131,7 @@ UpdateTracks:
     .ltorg
 .L_skip_7:
     ldr	r3, =EchoUnits
-    ldr	r0, =0x00000382
+    ldr	r0, =SoundDriver_playing_slots
     add	r0, r9
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
@@ -372,17 +372,17 @@ UpdateTracks:
     movs	r2, #0
     bl	SetEchoVolume
 .L_loop_6:
-    ldr	r0, =0x0000039F
+    ldr	r0, =SoundDriver_previous_song_volume
     add	r0, r9
     movs	r2, #0
     movs	r1, #128
     strb	r1, [r0, #0]
-    ldr	r0, =0x0000039E
+    ldr	r0, =SoundDriver_song_volume
     add	r0, r9
     strb	r1, [r0, #0]
     mov	r3, r9
     str	r2, [r3, #24]
-    ldr	r0, =0x0000039D
+    ldr	r0, =SoundDriver_tempo_fraction
     add	r0, r9
     strb	r2, [r0, #0]
     ldr	r6, [sp, #208]
@@ -554,7 +554,7 @@ UpdateTracks:
     cmp	r4, #251
     bne	.L_skip_38
     ldrb	r1, [r7, #1]
-    ldr	r0, =0x0000039E
+    ldr	r0, =SoundDriver_song_volume
     add	r0, r9
     strb	r1, [r0, #0]
 .L_loop_7:
@@ -1072,7 +1072,7 @@ UpdateTracks:
     strh	r2, [r6, #10]
     add	r0, r3, #3
     strh	r0, [r6, #8]
-    ldr	r0, =0x0000036A
+    ldr	r0, =SoundDriver_song
     add	r0, r9
     movs	r5, #0
     ldrsh	r1, [r0, r5]
@@ -1162,10 +1162,10 @@ UpdateTracks:
     strh	r4, [r6, #12]
     b	.L_loop_9
 .L_skip_96:
-    ldr	r0, =0x00000376
+    ldr	r0, =SoundDriver_tempo
     add	r0, r9
     ldrh	r0, [r0, #0]
-    ldr	r1, =0x0000039D
+    ldr	r1, =SoundDriver_tempo_fraction
     add	r1, r9
     mul	r0, r4
     ldrb	r3, [r1, #0]
@@ -1324,7 +1324,7 @@ UpdateTracks:
     movs	r0, #1
     strb	r0, [r7, #4]
 .L_skip_102:
-    ldr	r4, =0x0000039E
+    ldr	r4, =SoundDriver_song_volume
     add	r4, r9
     ldrb	r0, [r4, #0]
     mul	r0, r2
@@ -1339,20 +1339,20 @@ UpdateTracks:
     ldrb	r0, [r1, #4]
     cmp	r0, #0
     bne	.L_skip_108
-    ldr	r1, =0x00000385
+    ldr	r1, =SoundDriver_previous_volume
     add	r1, r9
     ldrb	r0, [r3, #0]
     ldrb	r2, [r4, #0]
     ldrb	r1, [r1, #0]
     cmp	r0, r1
     bne	.L_skip_109
-    ldr	r0, =0x0000039F
+    ldr	r0, =SoundDriver_previous_song_volume
     add	r0, r9
     ldrb	r0, [r0, #0]
     cmp	r2, r0
     beq	.L_skip_108
 .L_skip_109:
-    ldr	r0, =0x0000039F
+    ldr	r0, =SoundDriver_previous_song_volume
     add	r0, r9
     strb	r2, [r0, #0]
     ldrh	r0, [r6, #0]
@@ -1399,7 +1399,7 @@ UpdateTracks:
     movs	r2, #0
     movs	r0, #16
     strb	r0, [r1, #0]
-    ldr	r5, =0x00000382
+    ldr	r5, =SoundDriver_playing_slots
     add	r5, r9
     strh	r2, [r5, #0]
     movs	r4, #217
@@ -1454,7 +1454,7 @@ UpdateTracks:
     lsl	r0, r0, #2
     add	r0, r9
     ldrb	r1, [r0, #0]
-    ldr	r0, =0x00000389
+    ldr	r0, =SoundDriver_master_volume
     add	r0, r9
     strb	r1, [r0, #0]
     add	r3, sp, #8

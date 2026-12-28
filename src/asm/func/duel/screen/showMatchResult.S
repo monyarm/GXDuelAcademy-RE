@@ -97,7 +97,7 @@ ShowMatchResult:
     lsr	r1, r0, #31
     add	r0, r0, r1
     asr	r4, r0, #1
-    ldr	r2, =0x00002003
+    ldr	r2, =TEXT_OUTLINE | TEXT_MAGENTA
     cmp	r5, #0
     bne	.L_skip_6
     add	r2, #5
@@ -229,7 +229,7 @@ ShowMatchResult:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #9
-    ldr	r0, =0xFFFE01FF
+    ldr	r0, =~DuelFieldState_step_MASK
     and	r0, r2
     orr	r0, r1
     str	r0, [r4, #0]
@@ -238,7 +238,7 @@ ShowMatchResult:
     b	.L_return
     .ltorg
 .L_skip_2:
-    ldr	r0, =0xFFFE01FF
+    ldr	r0, =~DuelFieldState_step_MASK
     and	r1, r0
     str	r1, [r2, #0]
     movs	r0, #1

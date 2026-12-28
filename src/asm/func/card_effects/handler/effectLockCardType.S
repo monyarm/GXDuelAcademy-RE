@@ -75,7 +75,7 @@ EffectLockCardType:
     movs	r2, #59
     cmp	r0, #0
     beq	.L_skip_7
-    ldr	r2, =0x0000803B
+    ldr	r2, =ACTION_PLAYER_1 | ACTION_SET_CARD_FLAG
 .L_skip_7:
     ldr	r3, [sp, #4]
     ldrh	r3, [r3, #0]
@@ -520,7 +520,7 @@ EffectLockCardType:
     movs	r1, #1
     cmp	r0, #0
     beq	.L_skip_31
-    ldr	r1, =0x00008001
+    ldr	r1, =ACTION_PLAYER_1 | ACTION_REFRESH_SELECTED_CARD
 .L_skip_31:
     add	r4, r6, #0
     add	r0, r1, #0
@@ -533,7 +533,7 @@ EffectLockCardType:
     movs	r1, #59
     cmp	r0, #0
     beq	.L_skip_32
-    ldr	r1, =0x0000803B
+    ldr	r1, =ACTION_PLAYER_1 | ACTION_SET_CARD_FLAG
 .L_skip_32:
     add	r0, r1, #0
     add	r1, r4, #0

@@ -101,7 +101,7 @@ OfferPasswordCard:
     ldrb	r1, [r4, #20]
     and	r0, r1
     strb	r0, [r4, #20]
-    ldr	r0, =0xFFFFF00F
+    ldr	r0, =~PasswordScreen_step_MASK
     ldrh	r1, [r4, #18]
     and	r0, r1
     movs	r1, #64
@@ -185,7 +185,7 @@ OfferPasswordCard:
     ldrb	r1, [r4, #20]
     and	r0, r1
     strb	r0, [r4, #20]
-    ldr	r0, =0xFFFFF00F
+    ldr	r0, =~PasswordScreen_step_MASK
     ldrh	r2, [r4, #18]
     and	r0, r2
     movs	r1, #64

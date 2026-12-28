@@ -226,7 +226,7 @@ ActionMoveCard:
     movs	r0, #35
     cmp	r1, #0
     beq	.L_skip_13
-    ldr	r0, =0x00008023
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_BLOCK_MONSTER_ZONE
 .L_skip_13:
     add	r1, r3, #0
     movs	r2, #0
@@ -271,7 +271,7 @@ ActionMoveCard:
     movs	r0, #78
     cmp	r3, #0
     beq	.L_skip_14
-    ldr	r0, =0x0000804E
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_CLEAR_LINKED_BY
 .L_skip_14:
     add	r1, r5, #0
     bl	QueueActionParam
@@ -371,7 +371,7 @@ ActionMoveCard:
     movs	r0, #35
     cmp	r1, #0
     beq	.L_skip_19
-    ldr	r0, =0x00008023
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_BLOCK_MONSTER_ZONE
 .L_skip_19:
     add	r1, r3, #0
     movs	r2, #0
@@ -416,7 +416,7 @@ ActionMoveCard:
     movs	r0, #78
     cmp	r3, #0
     beq	.L_skip_20
-    ldr	r0, =0x0000804E
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_CLEAR_LINKED_BY
 .L_skip_20:
     add	r1, r5, #0
     bl	QueueActionParam
@@ -464,7 +464,7 @@ ActionMoveCard:
     movs	r1, #255
     add	r0, sp, #12
     strb	r1, [r0, #0]
-    ldr	r0, =0x00001666
+    ldr	r0, =CARD_MORALE_BOOST
     add	r1, #7
     str	r1, [sp, #0]
     ldr	r3, [sp, #36]
@@ -801,7 +801,7 @@ ActionMoveCard:
     sub	r4, r0, r3
 .L_skip_43:
     add	r0, r4, #0
-    ldr	r1, =0x0000142C
+    ldr	r1, =CARD_SPRING_OF_REBIRTH
     movs	r2, #255
     bl	CountCardInEffect
     add	r5, r0, #0
@@ -812,7 +812,7 @@ ActionMoveCard:
     movs	r6, #0
     lsl	r0, r5, #5
     mov	r8, r0
-    ldr	r1, =0x0000142C
+    ldr	r1, =CARD_SPRING_OF_REBIRTH
     mov	sl, r1
 .L_loop_5:
     add	r0, r4, #0

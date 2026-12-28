@@ -7,7 +7,7 @@ StateMachineDuelPhases:
     sub	sp, #280
     mov	r8, r0
     ldr	r0, =Duelist
-    ldr	r2, =0x00005632
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r1, r0, r2
     ldrh	r1, [r1, #0]
     lsl	r1, r1, #17
@@ -70,7 +70,7 @@ StateMachineDuelPhases:
     ldrb	r4, [r2, #1]
     and	r1, r4
     strb	r1, [r2, #1]
-    ldr	r0, =0x00005632
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r3, r5, r0
     ldrh	r2, [r3, #0]
     lsl	r1, r2, #17
@@ -79,7 +79,7 @@ StateMachineDuelPhases:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #7
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_substep_MASK
     and	r0, r2
     orr	r0, r1
     strh	r0, [r3, #0]
@@ -93,7 +93,7 @@ StateMachineDuelPhases:
     beq	.L_skip_3
     b	.L_skip_4
 .L_skip_3:
-    ldr	r2, =0x00005669
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_command_running
     add	r4, r5, r2
     movs	r0, #1
     ldrb	r3, [r4, #0]
@@ -117,20 +117,20 @@ StateMachineDuelPhases:
     ldrb	r1, [r4, #0]
     orr	r0, r1
     strb	r0, [r4, #0]
-    ldr	r3, =0x00005668
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_picked_location
     add	r2, r5, r3
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFFE01FF
+    ldr	r1, =~TargetSelect_command_step_MASK
     and	r0, r1
     str	r0, [r2, #0]
-    ldr	r4, =0x0000566A
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_summon_cost_step
     add	r1, r5, r4
     movs	r0, #31
     neg	r0, r0
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
-    ldr	r0, =0xFFFFFE1F
+    ldr	r0, =~TargetSelect_summon_cost_paid_MASK
     ldrh	r3, [r1, #0]
     and	r0, r3
     b	.L_skip_7
@@ -157,7 +157,7 @@ StateMachineDuelPhases:
     add	r2, #10
 .endif
 .L_skip_8:
-    ldr	r1, =0x00002AA5
+    ldr	r1, =Duelist_normal_summon_used
     add	r0, r5, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26
@@ -172,7 +172,7 @@ StateMachineDuelPhases:
     movs	r3, #252
     lsl	r3, r3, #4
     add	r1, r0, r3
-    ldr	r4, =0x00000FDE
+    ldr	r4, =CARD_ORD_4062
 .endif
     add	r3, r0, r4
     bl	AskMultiple
@@ -185,17 +185,17 @@ StateMachineDuelPhases:
     add	r1, r0, r3
     ldr	r4, =0x00000F38
 .else
-    ldr	r3, =0x00001008
+    ldr	r3, =CARD_CLOWN_ZOMBIE
     add	r1, r0, r3
-    ldr	r4, =0x00000FDE
+    ldr	r4, =CARD_ORD_4062
 .endif
     add	r3, r0, r4
     bl	AskMultiple
 .L_skip_10:
     ldr	r0, =Duelist
-    ldr	r1, =0x00005632
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r0, r0, r1
-    ldr	r1, =0xFFFF807F
+    ldr	r1, =~TargetSelect_phase_substep_MASK
     ldrh	r2, [r0, #0]
     and	r1, r2
     movs	r3, #160
@@ -217,7 +217,7 @@ StateMachineDuelPhases:
     and	r0, r1
     cmp	r0, r1
     beq	.L_skip_12
-    ldr	r0, =0x00001469
+    ldr	r0, =CARD_THE_DARK_DOOR
     movs	r1, #135
     lsl	r1, r1, #1
     str	r1, [sp, #0]
@@ -262,7 +262,7 @@ StateMachineDuelPhases:
     orr	r0, r1
     strb	r0, [r2, #0]
     ldr	r2, =Duelist
-    ldr	r0, =0x00005632
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r2, r2, r0
     ldrh	r3, [r2, #0]
     lsl	r0, r3, #17
@@ -270,7 +270,7 @@ StateMachineDuelPhases:
     add	r0, #1
     and	r0, r4
     lsl	r0, r0, #7
-    ldr	r1, =0xFFFF807F
+    ldr	r1, =~TargetSelect_phase_substep_MASK
     and	r1, r3
     orr	r1, r0
     strh	r1, [r2, #0]
@@ -278,18 +278,18 @@ StateMachineDuelPhases:
     .ltorg
 .L_skip_13:
     ldr	r2, =Duelist
-    ldr	r1, =0x00005630
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_link_lost
     add	r3, r2, r1
     ldr	r0, [r3, #0]
-    ldr	r1, =0xFF807FFF
+    ldr	r1, =~TargetSelect_phase_step_MASK
     and	r0, r1
     movs	r1, #224
     lsl	r1, r1, #10
     orr	r0, r1
     str	r0, [r3, #0]
-    ldr	r3, =0x00005632
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r2, r2, r3
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_substep_MASK
     ldrh	r4, [r2, #0]
     and	r0, r4
     b	.L_skip_14
@@ -318,18 +318,18 @@ StateMachineDuelPhases:
     beq	.L_skip_18
     b	.L_loop
 .L_skip_17:
-    ldr	r3, =0x00005630
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_link_lost
     add	r2, r5, r3
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFF807FFF
+    ldr	r1, =~TargetSelect_phase_step_MASK
     and	r0, r1
     movs	r1, #224
     lsl	r1, r1, #10
     orr	r0, r1
     str	r0, [r2, #0]
-    ldr	r4, =0x00005632
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r1, r5, r4
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_substep_MASK
     ldrh	r2, [r1, #0]
     and	r0, r2
     strh	r0, [r1, #0]
@@ -352,22 +352,22 @@ StateMachineDuelPhases:
     bne	.L_skip_20
     bl	SurrenderDuel
     ldr	r2, =Duelist
-    ldr	r1, =0x00005630
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_link_lost
     add	r3, r2, r1
     ldr	r0, [r3, #0]
-    ldr	r1, =0xFF807FFF
+    ldr	r1, =~TargetSelect_phase_step_MASK
     and	r0, r1
     movs	r1, #224
     lsl	r1, r1, #10
     orr	r0, r1
     str	r0, [r3, #0]
-    ldr	r3, =0x00005632
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r1, r2, r3
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_substep_MASK
     ldrh	r4, [r1, #0]
     and	r0, r4
     strh	r0, [r1, #0]
-    ldr	r0, =0x0000563B
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_skip_main_phase_2
     add	r2, r2, r0
     movs	r0, #127
     ldrb	r1, [r2, #0]
@@ -379,18 +379,18 @@ StateMachineDuelPhases:
 .endif
     .ltorg
 .L_skip_20:
-    ldr	r3, =0x00005630
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_link_lost
     add	r2, r5, r3
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFF807FFF
+    ldr	r1, =~TargetSelect_phase_step_MASK
     and	r0, r1
     movs	r1, #224
     lsl	r1, r1, #10
     orr	r0, r1
     str	r0, [r2, #0]
-    ldr	r4, =0x00005632
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r1, r5, r4
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_substep_MASK
     ldrh	r2, [r1, #0]
     and	r0, r2
     strh	r0, [r1, #0]
@@ -404,9 +404,9 @@ StateMachineDuelPhases:
     b	.L_loop
     .ltorg
 .L_skip_18:
-    ldr	r1, =0x00005632
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r0, r5, r1
-    ldr	r1, =0xFFFF807F
+    ldr	r1, =~TargetSelect_phase_substep_MASK
     ldrh	r2, [r0, #0]
     and	r1, r2
     movs	r2, #128
@@ -445,9 +445,9 @@ StateMachineDuelPhases:
     and	r6, r0
     cmp	r6, #0
     beq	.L_skip_21
-    ldr	r3, =0x00005632
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r1, r5, r3
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_substep_MASK
     ldrh	r4, [r1, #0]
     and	r0, r4
     b	.L_skip_7
@@ -470,9 +470,9 @@ StateMachineDuelPhases:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_24
-    ldr	r3, =0x00005632
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r1, r5, r3
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_substep_MASK
     ldrh	r4, [r1, #0]
     and	r0, r4
     b	.L_skip_7
@@ -541,7 +541,7 @@ StateMachineDuelPhases:
     strb	r0, [r7, #0]
 .L_skip_26:
     ldr	r2, =Duelist
-    ldr	r4, =0x00005632
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r2, r2, r4
     ldrh	r3, [r2, #0]
     lsl	r1, r3, #17
@@ -550,7 +550,7 @@ StateMachineDuelPhases:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #7
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_substep_MASK
     and	r0, r3
     orr	r0, r1
 .L_skip_14:
@@ -570,9 +570,9 @@ StateMachineDuelPhases:
     lsr	r0, r0, #24
     bl	OnAttackNegated
     ldr	r1, =Duelist
-    ldr	r2, =0x00005632
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r1, r1, r2
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_substep_MASK
     ldrh	r3, [r1, #0]
     and	r0, r3
     b	.L_skip_7
@@ -619,7 +619,7 @@ StateMachineDuelPhases:
     and	r3, r0
     cmp	r3, #0
     beq	.L_skip_29
-    ldr	r0, =0x00005632
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r1, r6, r0
     b	.L_skip_30
     .ltorg
@@ -628,9 +628,9 @@ StateMachineDuelPhases:
     bl	CanMonsterAttack
     cmp	r0, #0
     bne	.L_skip_31
-    ldr	r3, =0x00005632
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r1, r6, r3
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_substep_MASK
     ldrh	r4, [r1, #0]
     and	r0, r4
     b	.L_skip_7
@@ -644,7 +644,7 @@ StateMachineDuelPhases:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_32
-    ldr	r0, =0x00005632
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r1, r6, r0
     b	.L_skip_30
     .ltorg
@@ -663,7 +663,7 @@ StateMachineDuelPhases:
     mov	r4, r8
     cmp	r4, #0
     beq	.L_skip_34
-    ldr	r0, =0x0000803B
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SET_CARD_FLAG
 .L_skip_34:
     ldr	r1, [r7, #0]
     lsl	r1, r1, #11
@@ -671,10 +671,10 @@ StateMachineDuelPhases:
     movs	r2, #8
     bl	QueueActionParams
 .L_skip_23:
-    ldr	r0, =0x00005632
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r1, r5, r0
 .L_skip_30:
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_substep_MASK
     ldrh	r2, [r1, #0]
     and	r0, r2
 .L_skip_7:
@@ -686,7 +686,7 @@ StateMachineDuelPhases:
     mov	r3, r8
     cmp	r3, #0
     beq	.L_skip_35
-    ldr	r0, =0x00008001
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_REFRESH_SELECTED_CARD
 .L_skip_35:
     ldr	r4, =BattleState
     ldr	r1, [r4, #0]

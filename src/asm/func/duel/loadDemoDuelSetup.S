@@ -137,14 +137,14 @@ LoadDemoDuelSetup:
     lsr	r2, r2, #24
     lsl	r2, r2, #12
     ldr	r0, [r3, #48]
-    ldr	r1, =0xFFF00FFF
+    ldr	r1, =~DuelCard_zone_MASK
     and	r0, r1
     orr	r0, r2
     str	r0, [r3, #48]
     ldrb	r2, [r5, #3]
     lsr	r1, r2, #1
     lsl	r1, r1, #4
-    ldr	r0, =0xFFFFF00F
+    ldr	r0, =~DuelCard_zone_index_MASK
     ldrh	r2, [r3, #50]
     and	r0, r2
     orr	r0, r1

@@ -146,7 +146,7 @@ ActionDrawCards:
     add	r1, r2, #0
     mul	r1, r0
     add	r1, r1, r3
-    ldr	r3, =0x00002AA4
+    ldr	r3, =Duelist_cannot_draw
     add	r1, r1, r3
     movs	r0, #1
     ldrb	r3, [r1, #0]
@@ -221,7 +221,7 @@ ActionDrawCards:
     and	r1, r6
     and	r1, r4
     str	r1, [sp, #4]
-    ldr	r1, =0x000028A4
+    ldr	r1, =Duelist_deck
     add	r0, r7, r1
     ldrb	r2, [r0, #0]
     movs	r4, #127

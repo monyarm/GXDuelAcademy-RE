@@ -28,7 +28,7 @@ FindSaveDay:
     movs	r0, #0
     mov	ip, r0
     mov	r6, r8
-    ldr	r2, =0x00004F04
+    ldr	r2, =SaveData_days
     b	.L_skip_3
     .ltorg
 .L_loop:
@@ -50,7 +50,7 @@ FindSaveDay:
     blt	.L_skip_2
     lsl	r0, r1, #3
     add	r0, r8
-    ldr	r3, =0x00004F04
+    ldr	r3, =SaveData_days
     add	r0, r0, r3
     ldrh	r0, [r0, #0]
     cmp	r0, r4
@@ -105,7 +105,7 @@ FindSaveDay:
     add	r2, #8
     add	r1, #8
     add	r3, #1
-    ldr	r6, =0x00004F04
+    ldr	r6, =SaveData_days
     add	r0, r2, r6
     ldrh	r0, [r0, #0]
     cmp	r0, r4
@@ -119,7 +119,7 @@ FindSaveDay:
     ldr	r6, =0x00004F06
     add	r0, r0, r6
     add	r1, r0, r1
-    ldr	r5, =0x00004F04
+    ldr	r5, =SaveData_days
     b	.L_skip_10
     .ltorg
 .L_loop_4:

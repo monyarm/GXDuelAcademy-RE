@@ -13,7 +13,7 @@ RunMapMenu:
     movs	r1, #40
     ldrsh	r7, [r0, r1]
     ldr	r3, =SysState
-    ldr	r2, =0x000001F3
+    ldr	r2, =SysState_step_1 + 0x1
     add	r0, r3, r2
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #6
@@ -56,7 +56,7 @@ RunMapMenu:
     strh	r0, [r1, #34]
     strh	r0, [r1, #36]
     ldr	r2, =SysState
-    ldr	r6, =0x000001F3
+    ldr	r6, =SysState_step_1 + 0x1
     add	r3, r2, r6
     movs	r0, #63
     ldrb	r7, [r3, #0]
@@ -108,7 +108,7 @@ RunMapMenu:
     ldrh	r2, [r1, #0]
     lsl	r0, r2, #2
     add	r0, sl
-    ldr	r3, =0x00004E9C
+    ldr	r3, =SaveData_rooms
     add	r0, r0, r3
     ldrb	r3, [r0, #0]
     lsl	r0, r3, #31
@@ -217,7 +217,7 @@ RunMapMenu:
     ldr	r0, =SaveData
     lsl	r1, r5, #2
     add	r1, r1, r0
-    ldr	r2, =0x00004E9C
+    ldr	r2, =SaveData_rooms
     add	r1, r1, r2
     ldrb	r1, [r1, #0]
     lsr	r1, r1, #2
@@ -247,7 +247,7 @@ RunMapMenu:
     ldr	r3, =MapScreen
     str	r0, [r3, #12]
     ldr	r1, =SysState
-    ldr	r4, =0x000001F3
+    ldr	r4, =SysState_step_1 + 0x1
     add	r2, r1, r4
     movs	r0, #192
     ldrb	r6, [r2, #0]
@@ -278,7 +278,7 @@ RunMapMenu:
     bcc	.L_skip_12
     str	r5, [r4, #12]
     ldr	r1, =SysState
-    ldr	r4, =0x000001F3
+    ldr	r4, =SysState_step_1 + 0x1
     add	r2, r1, r4
     movs	r0, #63
     ldrb	r6, [r2, #0]
@@ -358,7 +358,7 @@ RunMapMenu:
     orr	r1, r2
     strb	r1, [r0, #0]
     ldr	r3, =SysState
-    ldr	r1, =0x000001F3
+    ldr	r1, =SysState_step_1 + 0x1
     add	r4, r3, r1
     movs	r0, #63
     ldrb	r6, [r4, #0]
@@ -433,7 +433,7 @@ RunMapMenu:
     and	r0, r7
     strb	r0, [r1, #0]
     ldr	r2, =SysState
-    ldr	r0, =0x000001F3
+    ldr	r0, =SysState_step_1 + 0x1
     add	r3, r2, r0
     movs	r0, #63
     ldrb	r1, [r3, #0]
@@ -503,7 +503,7 @@ RunMapMenu:
     movs	r2, #249
     lsl	r2, r2, #1
     add	r2, r8
-    ldr	r0, =0xFFFFC03F
+    ldr	r0, =~SysState_step_1_MASK
     ldrh	r4, [r2, #0]
     and	r0, r4
     movs	r6, #128
@@ -546,7 +546,7 @@ RunMapMenu:
     movs	r2, #249
     lsl	r2, r2, #1
     add	r2, r8
-    ldr	r0, =0xFFFFC03F
+    ldr	r0, =~SysState_step_1_MASK
     ldrh	r1, [r2, #0]
     and	r0, r1
     movs	r4, #160
@@ -689,7 +689,7 @@ RunMapMenu:
     strb	r0, [r1, #0]
 .L_skip_32:
     ldr	r3, =SysState
-    ldr	r6, =0x000001F3
+    ldr	r6, =SysState_step_1 + 0x1
     add	r1, r3, r6
     movs	r0, #63
     ldrb	r7, [r1, #0]
@@ -781,7 +781,7 @@ RunMapMenu:
     b	.L_F_080EE230
 .L_skip_39:
     ldr	r2, =SysState
-    ldr	r0, =0x000001F3
+    ldr	r0, =SysState_step_1 + 0x1
     add	r3, r2, r0
     movs	r0, #63
     ldrb	r1, [r3, #0]
@@ -844,7 +844,7 @@ RunMapMenu:
     orr	r0, r2
     strb	r0, [r1, #0]
     ldr	r2, =SysState
-    ldr	r4, =0x000001F3
+    ldr	r4, =SysState_step_1 + 0x1
     add	r3, r2, r4
     movs	r0, #63
     ldrb	r6, [r3, #0]
@@ -913,7 +913,7 @@ RunMapMenu:
     ldrh	r7, [r1, #0]
     lsl	r0, r7, #2
     add	r0, r0, r6
-    ldr	r3, =0x00004E9C
+    ldr	r3, =SaveData_rooms
     add	r0, r0, r3
     ldrb	r3, [r0, #0]
     lsl	r0, r3, #31
@@ -994,7 +994,7 @@ RunMapMenu:
     ldrh	r3, [r5, #0]
     lsl	r0, r3, #2
     add	r0, r0, r7
-    ldr	r3, =0x00004E9C
+    ldr	r3, =SaveData_rooms
     add	r0, r0, r3
     ldrb	r3, [r0, #0]
     lsl	r0, r3, #31
@@ -1075,7 +1075,7 @@ RunMapMenu:
     and	r0, r1
     strb	r0, [r4, #0]
     ldr	r2, =SysState
-    ldr	r4, =0x000001F3
+    ldr	r4, =SysState_step_1 + 0x1
     add	r3, r2, r4
     movs	r0, #63
     ldrb	r6, [r3, #0]

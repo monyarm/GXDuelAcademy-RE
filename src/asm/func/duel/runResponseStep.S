@@ -144,7 +144,7 @@ RunResponseStep:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #10
-    ldr	r0, =0xFFFC03FF
+    ldr	r0, =~EffectContext_respond_step_MASK
     and	r0, r2
     orr	r0, r1
     str	r0, [r4, #24]
@@ -156,7 +156,7 @@ RunResponseStep:
 .ifdef REGION_JP
     ldr	r4, =EffectContext + EffectContext_respond_to
 .else
-    ldr	r4, =0x0202048C
+    ldr	r4, =EffectContext + EffectContext_respond_to
 .endif
     ldrb	r2, [r4, #0]
     lsl	r1, r2, #31
@@ -173,7 +173,7 @@ RunResponseStep:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #10
-    ldr	r0, =0xFFFC03FF
+    ldr	r0, =~EffectContext_respond_step_MASK
     and	r0, r2
     orr	r0, r1
     str	r0, [r4, #48]
@@ -185,7 +185,7 @@ RunResponseStep:
 .L_skip_37:
     movs	r3, #1
     ldr	r2, =EffectContext
-    ldr	r1, =0x000007BC
+    ldr	r1, =EffectContext_unused_7BC_0
     add	r0, r2, r1
     ldr	r1, [r0, #0]
     movs	r0, #255
@@ -196,7 +196,7 @@ RunResponseStep:
     add	r6, r2, #0
     cmp	r1, r0
     bne	.L_skip_39
-    ldr	r2, =0x0000078C
+    ldr	r2, =EffectContext_respond_to
     add	r1, r6, r2
     ldr	r0, [r1, #0]
     lsl	r0, r0, #13
@@ -216,7 +216,7 @@ RunResponseStep:
 .L_skip_40:
     cmp	r3, #0
     beq	.L_skip_39
-    ldr	r3, =0x000007BC
+    ldr	r3, =EffectContext_unused_7BC_0
     add	r2, r6, r3
     ldr	r0, [r2, #0]
     ldr	r1, =~EffectContext_respond_step_MASK
@@ -225,12 +225,12 @@ RunResponseStep:
     lsl	r1, r1, #9
     orr	r0, r1
     str	r0, [r2, #0]
-    ldr	r0, =0x0000078C
+    ldr	r0, =EffectContext_respond_to
     add	r3, r6, r0
     b	.L_skip_41
     .ltorg
 .L_skip_39:
-    ldr	r1, =0x0000078C
+    ldr	r1, =EffectContext_respond_to
     add	r0, r6, r1
     b	.L_skip_42
 .ifdef REGION_JP
@@ -239,7 +239,7 @@ RunResponseStep:
     .ltorg
 .endif
 .L_skip_7:
-    ldr	r2, =0x0000078C
+    ldr	r2, =EffectContext_respond_to
     add	r1, r6, r2
     movs	r0, #1
     ldrb	r3, [r1, #0]
@@ -255,7 +255,7 @@ RunResponseStep:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_44
-    ldr	r1, =0x000007BC
+    ldr	r1, =EffectContext_unused_7BC_0
     add	r3, r6, r1
     ldr	r2, [r3, #0]
     lsr	r0, r2, #10
@@ -266,7 +266,7 @@ RunResponseStep:
     b	.L_skip_45
     .ltorg
 .L_skip_44:
-    ldr	r2, =0x000007BC
+    ldr	r2, =EffectContext_unused_7BC_0
     add	r3, r6, r2
     ldr	r2, [r3, #0]
     lsr	r0, r2, #10
@@ -291,7 +291,7 @@ RunResponseStep:
     beq	.L_skip_46
     ldr	r4, =card_stats
     ldr	r3, =Duelist
-    ldr	r2, =0x000007A4
+    ldr	r2, =EffectContext_respond_to + CardEffectArgs_SIZE
     add	r0, r6, r2
     ldrh	r0, [r0, #0]
     lsl	r5, r0, #23
@@ -355,7 +355,7 @@ RunResponseStep:
     cmp	r0, #0
     bne	.L_skip_51
     movs	r2, #1
-    ldr	r3, =0x000007BC
+    ldr	r3, =EffectContext_unused_7BC_0
     add	r0, r6, r3
     ldr	r0, [r0, #0]
     movs	r1, #255
@@ -367,7 +367,7 @@ RunResponseStep:
     beq	.L_skip_52
     b	.L_skip_9
 .L_skip_52:
-    ldr	r0, =0x0000078C
+    ldr	r0, =EffectContext_respond_to
     add	r1, r6, r0
     add	r0, r2, #0
     ldrb	r3, [r1, #0]
@@ -387,7 +387,7 @@ RunResponseStep:
     bne	.L_skip_54
     b	.L_skip_9
 .L_skip_54:
-    ldr	r0, =0x000007BC
+    ldr	r0, =EffectContext_unused_7BC_0
     add	r2, r6, r0
     ldr	r0, [r2, #0]
     ldr	r1, =~EffectContext_respond_step_MASK
@@ -396,7 +396,7 @@ RunResponseStep:
     lsl	r1, r1, #9
     orr	r0, r1
     str	r0, [r2, #0]
-    ldr	r1, =0x0000078C
+    ldr	r1, =EffectContext_respond_to
     add	r3, r6, r1
     b	.L_skip_41
     .ltorg
@@ -432,26 +432,26 @@ RunResponseStep:
     b	.L_skip_34
 .L_skip_58:
     ldr	r2, =Duelist
-    ldr	r0, =0x00005669
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_command_running
     add	r1, r2, r0
     movs	r0, #1
     ldrb	r3, [r1, #0]
     orr	r0, r3
     strb	r0, [r1, #0]
-    ldr	r0, =0x00005668
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_picked_location
     add	r3, r2, r0
     ldr	r0, [r3, #0]
-    ldr	r1, =0xFFFE01FF
+    ldr	r1, =~TargetSelect_command_step_MASK
     and	r0, r1
     str	r0, [r3, #0]
-    ldr	r1, =0x0000566A
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_summon_cost_step
     add	r2, r2, r1
     movs	r0, #31
     neg	r0, r0
     ldrb	r3, [r2, #0]
     and	r0, r3
     strb	r0, [r2, #0]
-    ldr	r0, =0xFFFFFE1F
+    ldr	r0, =~TargetSelect_summon_cost_paid_MASK
     ldrh	r1, [r2, #0]
     and	r0, r1
     strh	r0, [r2, #0]
@@ -507,7 +507,7 @@ RunResponseStep:
     .ltorg
 .L_skip_4:
     ldr	r1, =Duelist
-    ldr	r2, =0x00005669
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_command_running
     add	r1, r1, r2
     movs	r0, #1
     ldrb	r1, [r1, #0]
@@ -521,7 +521,7 @@ RunResponseStep:
 .endif
     .ltorg
 .L_skip_61:
-    ldr	r0, =0x000007BC
+    ldr	r0, =EffectContext_unused_7BC_0
     add	r3, r6, r0
     ldr	r2, [r3, #0]
     lsl	r1, r2, #14
@@ -538,7 +538,7 @@ RunResponseStep:
     b	.L_skip_34
     .ltorg
 .L_skip_18:
-    ldr	r1, =0x0000078C
+    ldr	r1, =EffectContext_respond_to
     add	r0, r6, r1
     b	.L_skip_42
 .ifdef REGION_JP
@@ -598,7 +598,7 @@ RunResponseStep:
     blt	.L_skip_64
     b	.L_skip_34
 .L_skip_64:
-    ldr	r2, =0x000007BC
+    ldr	r2, =EffectContext_unused_7BC_0
     add	r3, r6, r2
     ldr	r2, [r3, #0]
     movs	r0, #255
@@ -614,7 +614,7 @@ RunResponseStep:
     lsl	r1, r1, #9
     orr	r0, r1
     str	r0, [r3, #0]
-    ldr	r0, =0x0000078C
+    ldr	r0, =EffectContext_respond_to
     add	r3, r6, r0
     b	.L_skip_41
 .ifndef REGION_JP
@@ -622,7 +622,7 @@ RunResponseStep:
 .endif
     .ltorg
 .L_skip_65:
-    ldr	r1, =0x0000078C
+    ldr	r1, =EffectContext_respond_to
     add	r0, r6, r1
     b	.L_skip_42
     .ltorg
@@ -646,7 +646,7 @@ RunResponseStep:
     cmp	r0, #0
     beq	.L_skip_67
     ldr	r0, [r4, #0]
-    ldr	r1, =0xFFF81FFF
+    ldr	r1, =~CardEffectArgs_event_MASK
     and	r0, r1
     str	r0, [r4, #0]
     b	.L_skip_68
@@ -690,16 +690,16 @@ RunResponseStep:
 .endif
     .ltorg
 .L_skip_69:
-    ldr	r1, =0x0000078C
+    ldr	r1, =EffectContext_respond_to
     add	r0, r3, r1
     b	.L_skip_42
     .ltorg
 .L_skip_9:
-    ldr	r2, =0x0000078C
+    ldr	r2, =EffectContext_respond_to
     add	r0, r6, r2
 .L_skip_42:
     ldr	r1, [r0, #0]
-    ldr	r2, =0xFFF81FFF
+    ldr	r2, =~CardEffectArgs_event_MASK
     and	r1, r2
     str	r1, [r0, #0]
 .L_skip_68:

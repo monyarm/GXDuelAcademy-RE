@@ -14,7 +14,7 @@ RunEndPhase:
     lsl	r2, r3, #30
     lsr	r1, r2, #31
     mov	r8, r1
-    ldr	r3, =0x00005634
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r6, r0, r3
     ldr	r4, [r6, #0]
     lsl	r3, r4, #9
@@ -44,7 +44,7 @@ RunEndPhase:
     mul	r1, r0
     add	r0, r1, #0
     add	r0, r0, r5
-    ldr	r2, =0x00002AA6
+    ldr	r2, =Duelist_skip_turn
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26
@@ -54,7 +54,7 @@ RunEndPhase:
     mov	r3, r8
     cmp	r3, #0
     beq	.L_skip_10
-    ldr	r0, =0x0000802F
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SKIP_BATTLE
 .L_skip_10:
     movs	r1, #0
     bl	QueueActionParam
@@ -63,28 +63,28 @@ RunEndPhase:
     mov	r1, r8
     cmp	r1, #0
     beq	.L_skip_11
-    ldr	r0, =0x0000801A
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_ENTER_END_PHASE
 .L_skip_11:
     bl	QueueAction
     ldr	r2, =Duelist
-    ldr	r3, =0x00005637
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_phase_frames + 0x1
     add	r1, r2, r3
     movs	r0, #127
     ldrb	r3, [r1, #0]
     and	r0, r3
     strb	r0, [r1, #0]
-    ldr	r0, =0x00005638
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unused_28_7
     add	r1, r2, r0
     movs	r0, #128
     neg	r0, r0
     ldrb	r3, [r1, #0]
     and	r0, r3
     strb	r0, [r1, #0]
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_unused_28_7_MASK
     ldrh	r3, [r1, #0]
     and	r0, r3
     strh	r0, [r1, #0]
-    ldr	r0, =0x00005634
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r0
     b	.L_skip_12
     .ltorg
@@ -255,7 +255,7 @@ RunEndPhase:
     ldr	r0, =CARD_TSUKUYOMI
     cmp	r1, r0
     beq	.L_skip_17
-    ldr	r0, =0x000017AF
+    ldr	r0, =CARD_THE_FIRST_SARCOPHAGUS
 .L_skip_44:
     cmp	r1, r0
     bne	.L_skip_51
@@ -415,7 +415,7 @@ RunEndPhase:
     mov	r1, r8
     cmp	r1, #0
     beq	.L_skip_75
-    ldr	r0, =0x00008040
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_INCREMENT_TURN_COUNTER
 .L_skip_75:
     add	r4, r5, #0
     add	r1, r4, #0
@@ -424,7 +424,7 @@ RunEndPhase:
     mov	r2, r8
     cmp	r2, #0
     beq	.L_skip_76
-    ldr	r0, =0x00008001
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_REFRESH_SELECTED_CARD
 .L_skip_76:
     add	r1, r4, #0
     bl	QueueActionParam
@@ -499,7 +499,7 @@ RunEndPhase:
     mov	r3, r8
     cmp	r3, #1
     beq	.L_skip_85
-    ldr	r0, =0x00008040
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_INCREMENT_TURN_COUNTER
 .L_skip_85:
     add	r4, r5, #0
     add	r1, r4, #0
@@ -583,7 +583,7 @@ RunEndPhase:
     cmp	r2, #0
     beq	.L_skip_68
 .L_skip_69:
-    ldr	r0, =0x00008040
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_INCREMENT_TURN_COUNTER
 .L_skip_68:
     add	r1, r5, #0
     bl	QueueActionParam
@@ -632,14 +632,14 @@ RunEndPhase:
     cmp	r0, #0
     beq	.L_skip_95
     add	r1, r5, #0
-    ldr	r0, =0x0000803C
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_CLEAR_CARD_FLAG
     movs	r2, #14
     bl	QueueActionParams
     b	.L_skip_14
     .ltorg
 .L_skip_95:
     add	r1, r5, #0
-    ldr	r0, =0x0000803C
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_CLEAR_CARD_FLAG
     movs	r2, #9
     bl	QueueActionParams
     b	.L_skip_14
@@ -754,7 +754,7 @@ RunEndPhase:
     ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r0, r0, r5
-    ldr	r3, =0x00002AF0
+    ldr	r3, =Duelist_countdown_active
     add	r0, r0, r3
     ldr	r0, [r0, #0]
     lsl	r0, r0, #15
@@ -782,7 +782,7 @@ RunEndPhase:
     lsr	r0, r0, #31
     mul	r0, r4
     add	r0, sl
-    ldr	r2, =0x00002AF3
+    ldr	r2, =Duelist_power_bond_monsters
     add	r1, r6, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -795,7 +795,7 @@ RunEndPhase:
     lsr	r0, r0, #31
     mul	r0, r4
     add	r0, r0, r6
-    ldr	r2, =0x00002AF0
+    ldr	r2, =Duelist_countdown_active
     add	r0, r0, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #15
@@ -809,7 +809,7 @@ RunEndPhase:
     ldr	r0, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r5, r4, r0
     ldr	r7, =card_number_to_id
-    ldr	r6, =0x000018FE
+    ldr	r6, =CARD_POWER_BOND
 .L_loop_5:
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #30
@@ -860,7 +860,7 @@ RunEndPhase:
     ldr	r1, =DUELIST_SIZE
     mul	r1, r0
     add	r1, r1, r5
-    ldr	r2, =0x00002AF0
+    ldr	r2, =Duelist_countdown_active
     add	r1, r1, r2
     ldr	r0, [r1, #0]
     ldr	r2, =0xFFFE1FFF
@@ -868,7 +868,7 @@ RunEndPhase:
     str	r0, [r1, #0]
 .L_skip_99:
     ldr	r2, =Duelist
-    ldr	r3, =0x00005634
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r3
 .L_skip_12:
     ldr	r3, [r2, #0]
@@ -878,7 +878,7 @@ RunEndPhase:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #15
-    ldr	r0, =0xFF807FFF
+    ldr	r0, =~TargetSelect_phase_state_MASK
     and	r0, r3
     orr	r0, r1
     str	r0, [r2, #0]
@@ -891,7 +891,7 @@ RunEndPhase:
     movs	r1, #255
     and	r0, r1
     lsl	r0, r0, #15
-    ldr	r1, =0xFF807FFF
+    ldr	r1, =~TargetSelect_phase_state_MASK
     and	r1, r4
     orr	r1, r0
     str	r1, [r6, #0]
@@ -905,7 +905,7 @@ RunEndPhase:
     mul	r1, r0
     add	r0, r1, #0
     add	r4, r0, r5
-    ldr	r2, =0x00002AEE
+    ldr	r2, =Duelist_hino_kagu_tsuchi_active
     add	r0, r4, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26
@@ -913,7 +913,7 @@ RunEndPhase:
     bge	.L_skip_104
     movs	r6, #7
 .L_skip_104:
-    ldr	r0, =0x00001401
+    ldr	r0, =CARD_INFINITE_CARDS
     movs	r1, #135
     lsl	r1, r1, #1
     str	r1, [sp, #0]

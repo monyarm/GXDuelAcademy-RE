@@ -84,7 +84,7 @@ TryActivateChainResponse:
     bl	CanPayLifePoints
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r0, =0x00008026
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SHOW_CHAIN
     bl	QueueAction
     movs	r0, #5
     bl	ClearShownQuote
@@ -177,9 +177,9 @@ TryActivateChainResponse:
     bl	CanActivateAsCard
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r0, =0x00008026
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SHOW_CHAIN
     bl	QueueAction
-    ldr	r0, =0x0000803A
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_UNK_58
     add	r1, r5, #0
     bl	QueueActionParam
     movs	r0, #7

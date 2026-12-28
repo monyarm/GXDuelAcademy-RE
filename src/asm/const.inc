@@ -1,4 +1,5 @@
 .include "gba.inc"
+.include "game.inc"   @ game constants (enum Action, text styles, OAM shapes, duel options)
 .equ NULL, 0                     @ null pointer: the end of a pointer table, an empty slot
 @ RAM blocks (names reviewed in batches; evidence in docs/RE/research/ram_map.md)
 .equ SaveData, 0x02000000  @ the save data, placed at the EWRAM base: read from SRAM at boot, played in place, written back whole

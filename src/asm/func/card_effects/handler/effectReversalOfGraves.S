@@ -44,7 +44,7 @@ EffectReversalOfGraves:
     movs	r6, #12
     mov	r2, r9
     add	r1, r5, r2
-    ldr	r3, =0x00002924
+    ldr	r3, =Duelist_graveyard
     add	r0, r7, r3
     add	r4, r1, r0
     ldrb	r2, [r4, #0]
@@ -127,7 +127,7 @@ EffectReversalOfGraves:
     ldr	r2, =0x00008038
 .L_skip_7:
     add	r0, r5, r4
-    ldr	r7, =0x000028A4
+    ldr	r7, =Duelist_deck
     add	r1, r3, r7
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
@@ -156,7 +156,7 @@ EffectReversalOfGraves:
     mov	r1, r8
     cmp	r1, #0
     beq	.L_skip_8
-    ldr	r0, =0x00008024
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SHUFFLE_DECK
 .L_skip_8:
     bl	QueueAction
     movs	r2, #1

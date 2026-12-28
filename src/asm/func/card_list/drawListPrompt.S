@@ -20,7 +20,7 @@ DrawListPrompt:
     ldr	r1, =CardListHalf_SIZE
     mul	r0, r1
     add	r2, r0, r2
-    ldr	r4, =0x000070C0
+    ldr	r4, =CardListHalf_chosen
     add	r0, r2, r4
     ldrh	r0, [r0, #0]
     lsl	r3, r0, #20
@@ -264,7 +264,7 @@ DrawListPrompt:
     .ltorg
 .L_case:
     ldr	r2, [r3, #0]
-    ldr	r0, =0x001FF800
+    ldr	r0, =CardListParams_required_count_MASK
     and	r0, r2
     movs	r1, #128
 .L_skip_27:
@@ -300,7 +300,7 @@ DrawListPrompt:
     .ltorg
 .L_case_4:
     ldr	r2, [r3, #0]
-    ldr	r0, =0x001FF800
+    ldr	r0, =CardListParams_required_count_MASK
     and	r0, r2
     movs	r1, #128
     lsl	r1, r1, #4

@@ -13,7 +13,7 @@ MoveListScrollBar:
     ldr	r0, =CardListHalf_SIZE
     mul	r0, r1
     add	r4, r0, r2
-    ldr	r6, =0x000070C0
+    ldr	r6, =CardListHalf_chosen
     add	r2, r4, r6
     ldr	r0, [r2, #0]
     lsl	r0, r0, #12
@@ -44,7 +44,7 @@ MoveListScrollBar:
     sub	r1, r1, r2
     lsl	r1, r1, #5
     add	r3, r3, r1
-    ldr	r2, =0x000012E8
+    ldr	r2, =CardListHalf_groups
     add	r1, r4, r2
     add	r1, r1, r3
     ldrh	r1, [r1, #0]

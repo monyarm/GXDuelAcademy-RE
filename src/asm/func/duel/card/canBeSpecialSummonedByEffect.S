@@ -118,7 +118,7 @@ CanBeSpecialSummonedByEffect:
     b	.L_skip_15
     .ltorg
 .L_skip_12:
-    ldr	r0, =0x00000FE9
+    ldr	r0, =CARD_ORD_4073
     b	.L_skip_16
     .ltorg
 .L_skip_10:
@@ -130,11 +130,11 @@ CanBeSpecialSummonedByEffect:
     blt	.L_skip_18
     b	.L_skip_19
 .L_skip_18:
-    ldr	r0, =0x0000111C
+    ldr	r0, =CARD_ORD_4380
     b	.L_skip_16
     .ltorg
 .L_skip_17:
-    ldr	r0, =0x000012A5
+    ldr	r0, =CARD_BLUE_EYES_TOON_DRAGON
     b	.L_skip_20
     .ltorg
 .L_skip_8:
@@ -165,7 +165,7 @@ CanBeSpecialSummonedByEffect:
     b	.L_skip_2
     .ltorg
 .L_skip_24:
-    ldr	r0, =0x0000154A
+    ldr	r0, =CARD_TOON_DARK_MAGICIAN_GIRL
 .L_skip_20:
     cmp	r4, r0
     beq	.L_skip_19
@@ -278,7 +278,7 @@ CanBeSpecialSummonedByEffect:
     b	.L_skip_35
     .ltorg
 .L_skip_19:
-    ldr	r0, =0x000012BE
+    ldr	r0, =CARD_TOON_WORLD
     movs	r3, #1
     add	r2, r3, #0
     lsl	r2, r6

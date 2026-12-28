@@ -53,15 +53,15 @@ RunStandbyPhase:
     movs	r1, #18
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r3, =0x00005634
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r4, r3
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFF807FFF
+    ldr	r1, =~TargetSelect_phase_state_MASK
     and	r0, r1
     str	r0, [r2, #0]
-    ldr	r5, =0x00005636
+    ldr	r5, =TargetSelect - Duelist + TargetSelect_phase_frames
     add	r1, r4, r5
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_frames_MASK
     ldrh	r2, [r1, #0]
     and	r0, r2
     strh	r0, [r1, #0]
@@ -70,7 +70,7 @@ RunStandbyPhase:
     bl	.L_F_08065BE4
     .ltorg
 .L_skip:
-    ldr	r3, =0x00005634
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r5, r4, r3
     ldr	r3, [r5, #0]
     lsl	r0, r3, #9
@@ -141,12 +141,12 @@ RunStandbyPhase:
     movs	r0, #46
     cmp	r7, #0
     beq	.L_skip_14
-    ldr	r0, =0x0000802E
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SKIP_STANDBY
 .L_skip_14:
     movs	r1, #0
     bl	QueueActionParam
     ldr	r0, [r5, #0]
-    ldr	r1, =0xFF807FFF
+    ldr	r1, =~TargetSelect_phase_state_MASK
     and	r0, r1
     movs	r1, #200
     lsl	r1, r1, #15
@@ -156,7 +156,7 @@ RunStandbyPhase:
     movs	r0, #22
     cmp	r7, #0
     beq	.L_skip_16
-    ldr	r0, =0x00008016
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_ENTER_STANDBY_PHASE
 .L_skip_16:
     bl	QueueAction
     ldr	r2, [r5, #0]
@@ -166,7 +166,7 @@ RunStandbyPhase:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #15
-    ldr	r0, =0xFF807FFF
+    ldr	r0, =~TargetSelect_phase_state_MASK
     and	r0, r2
 .L_skip_17:
     orr	r0, r1
@@ -237,7 +237,7 @@ RunStandbyPhase:
     b	.L_skip_21
     .ltorg
 .L_skip_19:
-    ldr	r0, =0x00001381
+    ldr	r0, =CARD_ORD_4993
     b	.L_skip_21
     .ltorg
 .L_skip_20:
@@ -290,10 +290,10 @@ RunStandbyPhase:
     ldr	r0, =str_you_have_multiple_cards_on_the_field_wit
     bl	AskQuestion
     ldr	r3, =Duelist
-    ldr	r5, =0x00005634
+    ldr	r5, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r3, r5
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFF807FFF
+    ldr	r1, =~TargetSelect_phase_state_MASK
     and	r0, r1
     movs	r1, #200
     lsl	r1, r1, #14
@@ -301,7 +301,7 @@ RunStandbyPhase:
     .ltorg
 .L_skip_25:
     ldr	r0, =Duelist
-    ldr	r1, =0x00005634
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r3, r0, r1
     b	.L_skip_29
     .ltorg
@@ -384,7 +384,7 @@ RunStandbyPhase:
     bne	.L_skip_30
 .L_skip_28:
     ldr	r2, =Duelist
-    ldr	r5, =0x00005634
+    ldr	r5, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r3, r2, r5
 .L_skip_29:
     ldr	r2, [r3, #0]
@@ -394,7 +394,7 @@ RunStandbyPhase:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #15
-    ldr	r0, =0xFF807FFF
+    ldr	r0, =~TargetSelect_phase_state_MASK
     and	r0, r2
     orr	r0, r1
     str	r0, [r3, #0]
@@ -402,10 +402,10 @@ RunStandbyPhase:
     .ltorg
 .L_skip_30:
     ldr	r0, =Duelist
-    ldr	r1, =0x00005634
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r0, r1
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFF807FFF
+    ldr	r1, =~TargetSelect_phase_state_MASK
     and	r0, r1
     movs	r1, #220
     lsl	r1, r1, #14
@@ -423,7 +423,7 @@ RunStandbyPhase:
     add	r0, r0, r1
     mov	r8, r0
 .L_loop_3:
-    ldr	r1, =0x0000562E
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r0, r7, r1
     ldrb	r0, [r0, #0]
     lsl	r3, r0, #30
@@ -431,7 +431,7 @@ RunStandbyPhase:
     movs	r0, #11
     mul	r0, r1
     add	r0, r5, r0
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - Duelist
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -475,7 +475,7 @@ RunStandbyPhase:
     movs	r5, #0
     ldr	r3, =Duelist
     mov	r9, r3
-    ldr	r1, =0x0000562E
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r0, r3, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -502,7 +502,7 @@ RunStandbyPhase:
     lsr	r0, r4, #31
     mul	r0, r7
     add	r0, r5, r0
-    ldr	r2, =0x00002924
+    ldr	r2, =Duelist_graveyard
     add	r1, r6, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -576,7 +576,7 @@ RunStandbyPhase:
     strb	r0, [r2, #0]
 .L_skip_36:
     add	r5, #1
-    ldr	r1, =0x0000562E
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     mov	r3, r9
     add	r0, r3, r1
     ldrb	r0, [r0, #0]
@@ -600,7 +600,7 @@ RunStandbyPhase:
     mov	r6, r9
     add	r6, #128
 .L_loop_5:
-    ldr	r1, =0x0000562E
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r0, r7, r1
     ldrb	r0, [r0, #0]
     lsl	r3, r0, #30
@@ -660,7 +660,7 @@ RunStandbyPhase:
     cmp	r0, #0
     bne	.L_skip_39
     ldr	r4, =Duelist
-    ldr	r1, =0x0000562E
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -668,10 +668,10 @@ RunStandbyPhase:
     movs	r1, #2
     movs	r2, #0
     bl	TriggerCardEffectEvent
-    ldr	r2, =0x00005634
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r4, r4, r2
     ldr	r0, [r4, #0]
-    ldr	r1, =0xFF807FFF
+    ldr	r1, =~TargetSelect_phase_state_MASK
     and	r0, r1
     movs	r1, #160
     lsl	r1, r1, #11
@@ -684,7 +684,7 @@ RunStandbyPhase:
     ldrb	r3, [r1, #0]
     cmp	r5, r3
     bge	.L_skip_45
-    ldr	r0, =0x00000894
+    ldr	r0, =EffectContext_order_locations
     add	r0, r0, r2
     mov	sl, r0
     ldr	r2, =Duelist
@@ -789,10 +789,10 @@ RunStandbyPhase:
     blt	.L_loop_6
 .L_skip_45:
     ldr	r2, =Duelist
-    ldr	r1, =0x00005634
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r1
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFF807FFF
+    ldr	r1, =~TargetSelect_phase_state_MASK
     and	r0, r1
     movs	r1, #160
     lsl	r1, r1, #11
@@ -804,7 +804,7 @@ RunStandbyPhase:
     movs	r1, #255
     and	r0, r1
     lsl	r0, r0, #15
-    ldr	r1, =0xFF807FFF
+    ldr	r1, =~TargetSelect_phase_state_MASK
     and	r1, r3
     orr	r1, r0
     str	r1, [r5, #0]
@@ -862,7 +862,7 @@ RunStandbyPhase:
     orr	r0, r1
     strb	r0, [r2, #0]
     ldr	r2, =Duelist
-    ldr	r3, =0x00005634
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r3
     ldr	r3, [r2, #0]
     lsl	r1, r3, #9
@@ -871,7 +871,7 @@ RunStandbyPhase:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #15
-    ldr	r0, =0xFF807FFF
+    ldr	r0, =~TargetSelect_phase_state_MASK
     and	r0, r3
     b	.L_skip_55
     .ltorg
@@ -899,23 +899,23 @@ RunStandbyPhase:
     blt	.L_loop_8
 .L_skip_50:
     ldr	r1, =Duelist
-    ldr	r3, =0x00005634
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r1, r3
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFF807FFF
+    ldr	r1, =~TargetSelect_phase_state_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #9
     b	.L_skip_55
     .ltorg
 .L_skip_51:
-    ldr	r0, =0x00005637
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_phase_frames + 0x1
     add	r1, r4, r0
     movs	r0, #127
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
-    ldr	r3, =0x00005638
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_unused_28_7
     add	r1, r4, r3
     movs	r0, #128
     neg	r0, r0
@@ -924,7 +924,7 @@ RunStandbyPhase:
     strb	r0, [r1, #0]
     sub	r3, #2
     add	r1, r4, r3
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_frames_MASK
     ldrh	r2, [r1, #0]
     and	r0, r2
     strh	r0, [r1, #0]
@@ -935,13 +935,13 @@ RunStandbyPhase:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #15
-    ldr	r0, =0xFF807FFF
+    ldr	r0, =~TargetSelect_phase_state_MASK
     and	r0, r2
     orr	r0, r1
     str	r0, [r5, #0]
 .L_skip_52:
     ldr	r4, =Duelist
-    ldr	r3, =0x00005636
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_phase_frames
     add	r6, r4, r3
     ldrh	r3, [r6, #0]
     lsl	r2, r3, #17
@@ -961,13 +961,13 @@ RunStandbyPhase:
     bne	.L_skip_53
     bl	.L_F_08065342
 .L_skip_53:
-    ldr	r3, =0x00005637
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_phase_frames + 0x1
     add	r1, r4, r3
     movs	r0, #127
     ldrb	r5, [r1, #0]
     and	r0, r5
     strb	r0, [r1, #0]
-    ldr	r0, =0x00005638
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unused_28_7
     add	r1, r4, r0
     movs	r0, #128
     neg	r0, r0
@@ -981,20 +981,20 @@ RunStandbyPhase:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #7
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_frames_MASK
     and	r0, r2
     orr	r0, r1
     strh	r0, [r6, #0]
     bl	.L_F_08065342
     .ltorg
 .L_skip_54:
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_frames_MASK
     and	r0, r3
     strh	r0, [r6, #0]
-    ldr	r3, =0x00005634
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r4, r3
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFF807FFF
+    ldr	r1, =~TargetSelect_phase_state_MASK
     and	r0, r1
     movs	r1, #192
     lsl	r1, r1, #9

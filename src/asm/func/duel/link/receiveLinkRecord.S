@@ -40,7 +40,7 @@ ReceiveLinkRecord:
 .L_loop:
     ldrh	r1, [r5, #0]
     lsl	r0, r1, #4
-    ldr	r2, =0x00000436
+    ldr	r2, =LinkState_packets
     add	r2, r2, r6
     mov	sl, r2
     add	r0, sl
@@ -74,7 +74,7 @@ ReceiveLinkRecord:
     lsl	r4, r4, #3
     add	r1, r6, r4
     add	r0, r0, r1
-    ldr	r7, =0x0000033A
+    ldr	r7, =LinkState_incoming_filled
     add	r7, r7, r6
     mov	r9, r7
     add	r3, r9
@@ -192,10 +192,10 @@ ReceiveLinkRecord:
     bgt	.L_skip_6
     b	.L_loop
 .L_skip_6:
-    ldr	r0, =0x00000346
+    ldr	r0, =LinkState_unused_346
     add	r0, r8
     strh	r2, [r0, #0]
-    ldr	r0, =0x00000432
+    ldr	r0, =LinkState_sum
     add	r0, r8
     ldrh	r0, [r0, #0]
     b	.L_skip_7

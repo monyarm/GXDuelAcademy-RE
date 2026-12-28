@@ -85,7 +85,7 @@ RunDebugMenu:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #6
-    ldr	r0, =0xFFFFC03F
+    ldr	r0, =~SysState_step_3_MASK
     and	r0, r3
     b	.L_skip_3
     .ltorg
@@ -100,7 +100,7 @@ RunDebugMenu:
     beq	.L_skip_4
     movs	r0, #2
     bl	PlaySfx
-    ldr	r2, =0x000001F3
+    ldr	r2, =SysState_step_1 + 0x1
     add	r1, r4, r2
     movs	r0, #63
     ldrb	r2, [r1, #0]
@@ -114,12 +114,12 @@ RunDebugMenu:
     ldrb	r1, [r2, #0]
     and	r0, r1
     strb	r0, [r2, #0]
-    ldr	r0, =0xFFFFC03F
+    ldr	r0, =~SysState_step_3_MASK
     ldrh	r4, [r2, #0]
     and	r0, r4
     strh	r0, [r2, #0]
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFC03FFF
+    ldr	r1, =~SysState_step_4_MASK
     and	r0, r1
     str	r0, [r2, #0]
 .L_loop:
@@ -248,7 +248,7 @@ RunDebugMenu:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #6
-    ldr	r0, =0xFFFFC03F
+    ldr	r0, =~SysState_step_3_MASK
     and	r0, r3
     b	.L_skip_3
     .ltorg
@@ -272,7 +272,7 @@ RunDebugMenu:
     movs	r1, #63
     and	r0, r1
     lsl	r0, r0, #4
-    ldr	r1, =0xFFFFFC0F
+    ldr	r1, =~SysState_duel_opponent_MASK
     ldrh	r4, [r2, #0]
     and	r1, r4
     orr	r1, r0
@@ -302,7 +302,7 @@ RunDebugMenu:
     add	r3, r4, r2
     b	.L_skip_13
 .L_case_6:
-    ldr	r2, =0x000001F3
+    ldr	r2, =SysState_step_1 + 0x1
     add	r1, r4, r2
     movs	r0, #63
     ldrb	r2, [r1, #0]
@@ -316,7 +316,7 @@ RunDebugMenu:
     ldrb	r1, [r2, #0]
     and	r0, r1
     strb	r0, [r2, #0]
-    ldr	r0, =0xFFFFC03F
+    ldr	r0, =~SysState_step_3_MASK
     ldrh	r4, [r2, #0]
     and	r0, r4
     movs	r1, #64
@@ -339,7 +339,7 @@ RunDebugMenu:
     movs	r2, #1
     bl	AddOamEntry
     movs	r6, #2
-    ldr	r7, =0x000040C0
+    ldr	r7, =OBJ_64x32
     add	r4, #6
 .L_loop_2:
     lsl	r0, r6, #1
@@ -838,7 +838,7 @@ RunDebugMenu:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #6
-    ldr	r0, =0xFFFFC03F
+    ldr	r0, =~SysState_step_3_MASK
     and	r0, r2
     orr	r0, r1
     strh	r0, [r3, #0]
@@ -851,7 +851,7 @@ RunDebugMenu:
     bne	.L_skip_50
     b	.L_loop
 .L_skip_50:
-    ldr	r1, =0x000001F3
+    ldr	r1, =SysState_step_1 + 0x1
     add	r6, r4, r1
     ldrb	r5, [r6, #0]
     lsr	r0, r5, #6

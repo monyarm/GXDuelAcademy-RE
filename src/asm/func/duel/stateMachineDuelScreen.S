@@ -3,7 +3,7 @@
 StateMachineDuelScreen:
     push	{r4, r5, r6, lr}
     ldr	r1, =Duelist
-    ldr	r2, =0x00005634
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r0, r1, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #9
@@ -36,7 +36,7 @@ StateMachineDuelScreen:
     .word .L_case_14
     .word .L_case_15
 .L_case:
-    ldr	r0, =0x00008017
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_ENTER_MAIN_PHASE_1
     bl	QueueAction
     b	.L_skip_3
     .ltorg
@@ -44,9 +44,9 @@ StateMachineDuelScreen:
     ldr	r1, =AiState
     movs	r0, #0
     strb	r0, [r1, #1]
-    ldr	r4, =0x00005636
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_phase_frames
     add	r1, r5, r4
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_frames_MASK
     ldrh	r2, [r1, #0]
     and	r0, r2
     strh	r0, [r1, #0]
@@ -59,7 +59,7 @@ StateMachineDuelScreen:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #15
-    ldr	r0, =0xFF807FFF
+    ldr	r0, =~TargetSelect_upkeep_step_MASK
     and	r0, r2
     orr	r0, r1
     str	r0, [r3, #0]
@@ -70,7 +70,7 @@ StateMachineDuelScreen:
     b	.L_skip_5
 .L_skip_4:
     ldr	r2, =Duelist
-    ldr	r0, =0x00005634
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r0
     b	.L_skip_6
     .ltorg
@@ -85,7 +85,7 @@ StateMachineDuelScreen:
     movs	r0, #130
     bl	ActionMoveCard
     ldr	r2, =Duelist
-    ldr	r1, =0x00005634
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r1
     b	.L_skip_6
     .ltorg
@@ -104,7 +104,7 @@ StateMachineDuelScreen:
     movs	r3, #0
     bl	ShowEffectActivationDialogue
     ldr	r2, =Duelist
-    ldr	r4, =0x00005634
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r4
     b	.L_skip_6
     .ltorg
@@ -115,19 +115,19 @@ StateMachineDuelScreen:
     movs	r3, #1
     bl	RecordNormalSummon
     ldr	r2, =Duelist
-    ldr	r0, =0x00005634
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r0
     b	.L_skip_6
     .ltorg
 .L_case_8:
-    ldr	r0, =0x0000801A
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_ENTER_END_PHASE
     bl	QueueAction
-    ldr	r0, =0x0000800D
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_FINISH_TURN
     bl	QueueAction
-    ldr	r0, =0x0000800E
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SHOW_TURN_PASS
     bl	QueueAction
     ldr	r2, =Duelist
-    ldr	r1, =0x00005634
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r1
     b	.L_skip_6
     .ltorg
@@ -139,7 +139,7 @@ StateMachineDuelScreen:
     bl	ShowEffectActivationDialogue
 .L_skip_3:
     ldr	r2, =Duelist
-    ldr	r3, =0x00005634
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r3
 .L_skip_6:
     ldr	r3, [r2, #0]
@@ -149,7 +149,7 @@ StateMachineDuelScreen:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #15
-    ldr	r0, =0xFF807FFF
+    ldr	r0, =~TargetSelect_phase_state_MASK
     and	r0, r3
     orr	r0, r1
     str	r0, [r2, #0]
@@ -158,14 +158,14 @@ StateMachineDuelScreen:
     b	.L_return
     .ltorg
 .L_case_10:
-    ldr	r4, =0x0000562E
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r1, r5, r4
     movs	r0, #3
     neg	r0, r0
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
-    ldr	r3, =0x0000562C
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_turn
     add	r1, r5, r3
     ldrh	r0, [r1, #0]
     add	r0, #1
@@ -182,9 +182,9 @@ StateMachineDuelScreen:
     movs	r0, #0
     movs	r1, #1
     bl	DrawCards
-    ldr	r0, =0x00008016
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_ENTER_STANDBY_PHASE
     bl	QueueAction
-    ldr	r0, =0x00008017
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_ENTER_MAIN_PHASE_1
     bl	QueueAction
     ldr	r4, =Duelist
     ldr	r0, =Duelist_skip_turn
@@ -228,7 +228,7 @@ StateMachineDuelScreen:
     movs	r0, #128
     orr	r3, r0
     strb	r3, [r6, #0]
-    ldr	r3, =0x00005634
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r4, r4, r3
     ldr	r2, [r4, #0]
     lsl	r1, r2, #9
@@ -237,14 +237,14 @@ StateMachineDuelScreen:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #15
-    ldr	r0, =0xFF807FFF
+    ldr	r0, =~TargetSelect_phase_state_MASK
     and	r0, r2
     orr	r0, r1
     str	r0, [r4, #0]
     b	.L_skip_5
     .ltorg
 .L_case_12:
-    ldr	r0, =0x00005669
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_command_running
     add	r4, r5, r0
     movs	r0, #1
     ldrb	r1, [r4, #0]
@@ -281,20 +281,20 @@ StateMachineDuelScreen:
     ldrb	r2, [r4, #0]
     orr	r0, r2
     strb	r0, [r4, #0]
-    ldr	r3, =0x00005668
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_picked_location
     add	r2, r5, r3
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFFE01FF
+    ldr	r1, =~TargetSelect_command_step_MASK
     and	r0, r1
     str	r0, [r2, #0]
-    ldr	r4, =0x0000566A
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_summon_cost_step
     add	r1, r5, r4
     movs	r0, #31
     neg	r0, r0
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
-    ldr	r0, =0xFFFFFE1F
+    ldr	r0, =~TargetSelect_summon_cost_paid_MASK
     ldrh	r3, [r1, #0]
     and	r0, r3
     strh	r0, [r1, #0]
@@ -327,7 +327,7 @@ StateMachineDuelScreen:
     movs	r1, #63
     and	r1, r0
     lsl	r1, r1, #4
-    ldr	r0, =0x00001408
+    ldr	r0, =CARD_FAIRY_METEOR_CRUSH
     orr	r1, r0
     movs	r0, #6
     bl	ActionMoveCard
@@ -344,25 +344,25 @@ StateMachineDuelScreen:
     b	.L_skip_5
     .ltorg
 .L_skip_12:
-    ldr	r2, =0x00005630
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_link_lost
     add	r1, r5, r2
     ldr	r0, [r1, #0]
-    ldr	r2, =0xFF807FFF
+    ldr	r2, =~TargetSelect_phase_step_MASK
     and	r0, r2
     str	r0, [r1, #0]
-    ldr	r4, =0x00005632
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r3, r5, r4
-    ldr	r1, =0xFFFF807F
+    ldr	r1, =~TargetSelect_phase_frames_MASK
     add	r0, r1, #0
     ldrh	r4, [r3, #0]
     and	r0, r4
     strh	r0, [r3, #0]
-    ldr	r3, =0x00005636
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_phase_frames
     add	r0, r5, r3
     ldrh	r4, [r0, #0]
     and	r1, r4
     strh	r1, [r0, #0]
-    ldr	r0, =0x00005634
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r4, r5, r0
     ldr	r3, [r4, #0]
     lsl	r0, r3, #9
@@ -385,19 +385,19 @@ StateMachineDuelScreen:
     b	.L_skip_5
 .L_skip_15:
     ldr	r3, =Duelist
-    ldr	r1, =0x00005632
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_phase_substep
     add	r2, r3, r1
-    ldr	r1, =0xFFFF807F
+    ldr	r1, =~TargetSelect_phase_frames_MASK
     add	r0, r1, #0
     ldrh	r4, [r2, #0]
     and	r0, r4
     strh	r0, [r2, #0]
-    ldr	r2, =0x00005636
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_phase_frames
     add	r0, r3, r2
     ldrh	r4, [r0, #0]
     and	r1, r4
     strh	r1, [r0, #0]
-    ldr	r0, =0x00005634
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r3, r3, r0
 .L_skip_7:
     ldr	r2, [r3, #0]
@@ -407,7 +407,7 @@ StateMachineDuelScreen:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #15
-    ldr	r0, =0xFF807FFF
+    ldr	r0, =~TargetSelect_phase_state_MASK
     and	r0, r2
     orr	r0, r1
     str	r0, [r3, #0]
@@ -454,11 +454,11 @@ StateMachineDuelScreen:
     ble	.L_loop
     ldr	r2, =0x00005636
     add	r1, r5, r2
-    ldr	r0, =0xFFFF807F
+    ldr	r0, =~TargetSelect_phase_frames_MASK
     ldrh	r3, [r1, #0]
     and	r0, r3
     strh	r0, [r1, #0]
-    ldr	r0, =0x00005634
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r3, r5, r0
     ldr	r2, [r3, #0]
     lsl	r1, r2, #9
@@ -467,7 +467,7 @@ StateMachineDuelScreen:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #15
-    ldr	r0, =0xFF807FFF
+    ldr	r0, =~TargetSelect_phase_state_MASK
     and	r0, r2
     orr	r0, r1
     str	r0, [r3, #0]
@@ -479,7 +479,7 @@ StateMachineDuelScreen:
     b	.L_skip_5
     .ltorg
 .L_case_15:
-    ldr	r1, =0x0000562E
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
     add	r0, r5, r1
     movs	r1, #2
     neg	r1, r1

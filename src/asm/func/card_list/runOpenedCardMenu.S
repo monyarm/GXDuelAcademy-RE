@@ -37,13 +37,13 @@ RunOpenedCardMenu:
     b	.L_skip_2
     .ltorg
 .L_case_2:
-    ldr	r0, =0x00001902
+    ldr	r0, =CardListScreen_box_frame
     add	r3, r2, r0
     ldrb	r0, [r3, #0]
     add	r1, r0, #0
     cmp	r1, #8
     bls	.L_skip_3
-    ldr	r1, =0x00001901
+    ldr	r1, =CardListScreen_box_step
     add	r0, r2, r1
     movs	r2, #0
     movs	r1, #2
@@ -171,14 +171,14 @@ RunOpenedCardMenu:
     b	.L_loop
     .ltorg
 .L_case_4:
-    ldr	r0, =0x00001902
+    ldr	r0, =CardListScreen_box_frame
     add	r4, r2, r0
     ldrb	r1, [r4, #0]
     cmp	r1, #8
     bls	.L_skip_7
     movs	r0, #0
     strb	r0, [r4, #0]
-    ldr	r3, =0x00001901
+    ldr	r3, =CardListScreen_box_step
     add	r1, r2, r3
     movs	r0, #4
     strb	r0, [r1, #0]
@@ -194,7 +194,7 @@ RunOpenedCardMenu:
     strb	r0, [r4, #0]
     b	.L_skip_2
 .L_case_5:
-    ldr	r3, =0x00001901
+    ldr	r3, =CardListScreen_box_step
     add	r0, r2, r3
     movs	r3, #0
     strb	r3, [r0, #0]
@@ -227,7 +227,7 @@ RunOpenedCardMenu:
     lsl	r1, r1, #4
     orr	r0, r1
     str	r0, [r4, #0]
-    ldr	r4, =0x000017AC
+    ldr	r4, =PackOpening_card_action_step
     add	r0, r2, r4
     strb	r3, [r0, #0]
     b	.L_skip_14
@@ -235,7 +235,7 @@ RunOpenedCardMenu:
 .L_skip_10:
     bl	StartChoosingGroup
     ldr	r0, [r4, #0]
-    ldr	r1, =0xFFFE01FF
+    ldr	r1, =~PackOpening_list_step_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #2
@@ -245,13 +245,13 @@ RunOpenedCardMenu:
     .ltorg
 .L_skip_12:
     ldr	r0, [r4, #0]
-    ldr	r1, =0xFFFE01FF
+    ldr	r1, =~PackOpening_list_step_MASK
     and	r0, r1
     movs	r1, #160
     lsl	r1, r1, #5
     orr	r0, r1
     str	r0, [r4, #0]
-    ldr	r1, =0x000017AC
+    ldr	r1, =PackOpening_card_action_step
     add	r0, r2, r1
     strb	r3, [r0, #0]
     movs	r0, #4
@@ -281,7 +281,7 @@ RunOpenedCardMenu:
     ldrh	r0, [r0, #0]
     cmp	r0, #0
     bne	.L_skip_15
-    ldr	r0, =0x000017A4
+    ldr	r0, =PackOpening_single_pack
     add	r2, r2, r0
     ldr	r0, [r2, #0]
     ldr	r1, =~PackOpening_list_step_MASK
@@ -293,10 +293,10 @@ RunOpenedCardMenu:
     b	.L_skip_16
     .ltorg
 .L_skip_15:
-    ldr	r1, =0x000017A4
+    ldr	r1, =PackOpening_single_pack
     add	r0, r2, r1
     ldr	r1, [r0, #0]
-    ldr	r2, =0xFFFE01FF
+    ldr	r2, =~PackOpening_list_step_MASK
     and	r1, r2
     str	r1, [r0, #0]
 .L_skip_16:

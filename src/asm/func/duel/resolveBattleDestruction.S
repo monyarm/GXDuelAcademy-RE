@@ -73,7 +73,7 @@ ResolveBattleDestruction:
     movs	r0, #60
     cmp	r7, #0
     beq	.L_skip_8
-    ldr	r0, =0x0000803C
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_CLEAR_CARD_FLAG
 .L_skip_8:
     lsr	r1, r5, #24
     movs	r2, #19
@@ -187,7 +187,7 @@ ResolveBattleDestruction:
     ldr	r0, =CARD_DARK_MAGICIAN_OF_CHAOS
     cmp	r1, r0
     beq	.L_skip_14
-    ldr	r0, =0x000018E6
+    ldr	r0, =CARD_HOLY_KNIGHT_ISHZARK
 .L_skip_22:
     cmp	r1, r0
     beq	.L_skip_14
@@ -214,7 +214,7 @@ ResolveBattleDestruction:
     movs	r0, #59
     cmp	r7, #0
     beq	.L_skip_24
-    ldr	r0, =0x0000803B
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SET_CARD_FLAG
 .L_skip_24:
     ldr	r1, [r6, #0]
     lsl	r1, r1, #11
@@ -264,7 +264,7 @@ ResolveBattleDestruction:
     .ltorg
 .L_skip_12:
     lsr	r0, r4, #24
-    ldr	r5, =0x000015D1
+    ldr	r5, =CARD_ZOMBIE_TIGER
     add	r1, r5, #0
     movs	r2, #1
     movs	r3, #4
@@ -618,7 +618,7 @@ ResolveBattleDestruction:
     movs	r0, #60
     cmp	r7, #0
     beq	.L_skip_33
-    ldr	r0, =0x0000803C
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_CLEAR_CARD_FLAG
 .L_skip_33:
     lsr	r1, r5, #24
     movs	r2, #19
@@ -706,7 +706,7 @@ ResolveBattleDestruction:
     b	.L_skip_41
     .ltorg
 .L_skip_39:
-    ldr	r0, =0x000014B7
+    ldr	r0, =CARD_LESSER_FIEND
     b	.L_skip_42
     .ltorg
 .L_skip_37:
@@ -722,7 +722,7 @@ ResolveBattleDestruction:
     ldr	r0, =CARD_DARK_MAGICIAN_OF_CHAOS
     cmp	r1, r0
     beq	.L_skip_38
-    ldr	r0, =0x000018E6
+    ldr	r0, =CARD_HOLY_KNIGHT_ISHZARK
 .L_skip_42:
     cmp	r1, r0
     beq	.L_skip_38
@@ -748,7 +748,7 @@ ResolveBattleDestruction:
     movs	r0, #60
     cmp	r7, #0
     beq	.L_skip_45
-    ldr	r0, =0x0000803C
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_CLEAR_CARD_FLAG
 .L_skip_45:
     mov	r3, sl
     ldrh	r3, [r3, #2]
@@ -764,7 +764,7 @@ ResolveBattleDestruction:
     b	.L_skip_41
 .L_skip_36:
     lsr	r0, r4, #24
-    ldr	r6, =0x000015D1
+    ldr	r6, =CARD_ZOMBIE_TIGER
     add	r1, r6, #0
     movs	r2, #1
     movs	r3, #4
@@ -1040,7 +1040,7 @@ ResolveBattleDestruction:
     movs	r0, #59
     cmp	r7, #0
     beq	.L_skip_60
-    ldr	r0, =0x0000803B
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SET_CARD_FLAG
 .L_skip_60:
     ldr	r3, =BattleState
     ldr	r1, [r3, #0]

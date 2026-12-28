@@ -156,7 +156,7 @@ SwitchControl:
     mov	r3, r9
     cmp	r3, #0
     beq	.L_skip_8
-    ldr	r0, =0x0000803C
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_CLEAR_CARD_FLAG
 .L_skip_8:
     add	r1, r6, #0
     movs	r2, #14
@@ -182,7 +182,7 @@ SwitchControl:
     mov	r1, r9
     cmp	r1, #0
     beq	.L_skip_9
-    ldr	r0, =0x0000803C
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_CLEAR_CARD_FLAG
 .L_skip_9:
     add	r1, r6, #0
     movs	r2, #14

@@ -51,7 +51,7 @@ SelectTargetThrowstoneUnit:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #10
-    ldr	r0, =0xFFFC03FF
+    ldr	r0, =~EffectContext_select_target_step_MASK
     and	r0, r2
     orr	r0, r1
     str	r0, [r4, #0]
@@ -65,7 +65,7 @@ SelectTargetThrowstoneUnit:
     b	.L_jp_7
 .L_jp_8:
     ldr	r4, =Duelist
-    ldr	r1, =0x00005668
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_picked_location
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     mov	r9, r0
@@ -201,7 +201,7 @@ SelectTargetThrowstoneUnit:
     b	.L_jp_7
 .L_jp_18:
     ldr	r5, =Duelist
-    ldr	r2, =0x00005668
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_picked_location
     add	r0, r5, r2
     ldrb	r4, [r0, #0]
     ldrh	r0, [r7, #0]
@@ -319,7 +319,7 @@ SelectTargetThrowstoneUnit:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #10
-    ldr	r0, =0xFFFC03FF
+    ldr	r0, =~EffectContext_select_target_step_MASK
     and	r0, r3
     orr	r0, r1
     str	r0, [r2, #0]
@@ -528,7 +528,7 @@ SelectTargetThrowstoneUnit:
     b	.L_skip_14
 .L_skip_13:
     ldr	r4, =Duelist
-    ldr	r1, =0x00005668
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_picked_location
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     mov	sl, r0
@@ -752,7 +752,7 @@ SelectTargetThrowstoneUnit:
     b	.L_skip_14
 .L_skip_24:
     ldr	r5, =Duelist
-    ldr	r1, =0x00005668
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_picked_location
     add	r0, r5, r1
     ldrb	r4, [r0, #0]
     mov	r2, r9
@@ -836,7 +836,7 @@ SelectTargetThrowstoneUnit:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #10
-    ldr	r0, =0xFFFC03FF
+    ldr	r0, =~EffectContext_select_target_step_MASK
     and	r0, r3
     orr	r0, r1
     str	r0, [r2, #0]

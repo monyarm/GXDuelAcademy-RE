@@ -6,7 +6,7 @@ ShowDeckPart:
     lsr	r4, r0, #16
     ldr	r7, =CardListData + 0x70C4
     ldr	r1, =CardListScreen
-    ldr	r2, =0x0000180C
+    ldr	r2, =CardListScreen_no_groups
     add	r0, r1, r2
     ldrh	r3, [r0, #0]
     lsl	r0, r3, #23
@@ -24,14 +24,14 @@ ShowDeckPart:
     cmp	r4, #3
     bne	.L_skip_3
 .L_skip_2:
-    ldr	r3, =0x000070C0
+    ldr	r3, =CardListHalf_chosen
     add	r2, r7, r3
     ldr	r1, [r2, #0]
     lsl	r0, r1, #12
     lsr	r0, r0, #24
     cmp	r0, #3
     bls	.L_skip_3
-    ldr	r0, =0xFFF00FFF
+    ldr	r0, =~CardListHalf_group_MASK
     and	r1, r0
     str	r1, [r2, #0]
     ldr	r0, =CardListHalf_SIZE
@@ -41,10 +41,10 @@ ShowDeckPart:
     lsr	r0, r0, #28
     lsl	r0, r0, #2
     add	r0, r0, r5
-    ldr	r1, =0x00001804
+    ldr	r1, =CardListScreen_scroll
     add	r0, r0, r1
     ldr	r1, [r0, #0]
-    ldr	r2, =0xFFFC003F
+    ldr	r2, =~CardListScroll_top_MASK
     and	r1, r2
     str	r1, [r0, #0]
     ldr	r0, [r3, #0]
@@ -52,14 +52,14 @@ ShowDeckPart:
     lsr	r0, r0, #28
     lsl	r0, r0, #2
     add	r0, r0, r5
-    ldr	r2, =0x00001806
+    ldr	r2, =CardListScreen_scroll + CardListScroll_cursor
     add	r0, r0, r2
-    ldr	r1, =0xFFFFFC03
+    ldr	r1, =~CardListScroll_cursor_MASK
     ldrh	r3, [r0, #0]
     and	r1, r3
     strh	r1, [r0, #0]
 .L_skip_3:
-    ldr	r0, =0x0000180C
+    ldr	r0, =CardListScreen_no_groups
     add	r2, r5, r0
     movs	r0, #15
     and	r0, r4
@@ -74,21 +74,21 @@ ShowDeckPart:
     movs	r0, #1
     bl	GroupCardListEntries
     bl	CountListedCards
-    ldr	r0, =0x00001808
+    ldr	r0, =CardListScreen_scroll + CardListScroll_SIZE
     add	r6, r5, r0
     ldr	r0, [r6, #0]
-    ldr	r1, =0xFFFC003F
+    ldr	r1, =~CardListScroll_top_MASK
     and	r0, r1
     str	r0, [r6, #0]
-    ldr	r2, =0x0000180A
+    ldr	r2, =CardListScreen_scroll + CardListScroll_SIZE + CardListScroll_cursor
     add	r1, r5, r2
-    ldr	r3, =0xFFFFFC03
+    ldr	r3, =~CardListScroll_cursor_MASK
     mov	ip, r3
     mov	r0, ip
     ldrh	r2, [r1, #0]
     and	r0, r2
     strh	r0, [r1, #0]
-    ldr	r0, =0x000070C0
+    ldr	r0, =CardListHalf_chosen
     add	r3, r7, r0
     ldr	r0, [r3, #0]
     lsl	r0, r0, #12
@@ -98,14 +98,14 @@ ShowDeckPart:
     lsl	r0, r1, #4
     sub	r0, r0, r1
     lsl	r0, r0, #5
-    ldr	r2, =0x000012E8
+    ldr	r2, =CardListHalf_groups
     add	r1, r7, r2
     add	r1, r1, r0
     ldr	r4, =0x00000FFF
     add	r2, r4, #0
     ldrh	r1, [r1, #0]
     and	r2, r1
-    ldr	r0, =0xFFFFF000
+    ldr	r0, =~CardListHalf_chosen_MASK
     ldrh	r1, [r3, #0]
     and	r0, r1
     orr	r0, r2
@@ -121,7 +121,7 @@ ShowDeckPart:
     ldrh	r0, [r1, #0]
     cmp	r0, #0
     bne	.L_skip_4
-    ldr	r0, =0x00001818
+    ldr	r0, =CardListScreen_rows_blended
     add	r2, r5, r0
     movs	r0, #63
     neg	r0, r0
@@ -142,7 +142,7 @@ ShowDeckPart:
     lsr	r0, r0, #28
     lsl	r0, r0, #2
     add	r0, r0, r5
-    ldr	r1, =0x00001806
+    ldr	r1, =CardListScreen_scroll + CardListScroll_cursor
     add	r0, r0, r1
     mov	r1, ip
     ldrh	r2, [r0, #0]
@@ -167,7 +167,7 @@ ShowDeckPart:
     bl	SetCardMotion
     b	.L_skip_7
 .L_skip_4:
-    ldr	r0, =0x00001818
+    ldr	r0, =CardListScreen_rows_blended
     add	r1, r5, r0
     movs	r0, #63
     neg	r0, r0
@@ -192,7 +192,7 @@ ShowDeckPart:
 .L_skip_9:
     add	r0, r4, #0
     bl	DrawChosenCardInfo
-    ldr	r3, =0x000070C0
+    ldr	r3, =CardListHalf_chosen
     add	r0, r7, r3
     ldrh	r0, [r0, #0]
     lsl	r1, r0, #20

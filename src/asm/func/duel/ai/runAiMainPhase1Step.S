@@ -40,7 +40,7 @@ RunAiMainPhase1Step:
     b	.L_skip_7
 .L_skip_6:
     ldr	r0, =Duelist
-    ldr	r1, =0x0000562C
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_turn
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0

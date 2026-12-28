@@ -76,7 +76,7 @@ EffectNegateActivation:
     b	.L_skip_11
     .ltorg
 .L_skip_10:
-    ldr	r0, =0x000012FF
+    ldr	r0, =CARD_SEVEN_TOOLS_OF_THE_BANDIT
     b	.L_skip_12
     .ltorg
 .L_skip_8:
@@ -92,7 +92,7 @@ EffectNegateActivation:
     b	.L_skip_2
     .ltorg
 .L_skip_14:
-    ldr	r0, =0x00001541
+    ldr	r0, =CARD_ORD_5441
     b	.L_skip_16
     .ltorg
 .L_skip_6:
@@ -116,7 +116,7 @@ EffectNegateActivation:
     b	.L_skip_2
     .ltorg
 .L_skip_19:
-    ldr	r0, =0x00001721
+    ldr	r0, =CARD_TRAP_JAMMER
 .L_skip_16:
     cmp	r1, r0
     beq	.L_skip_13
@@ -165,7 +165,7 @@ EffectNegateActivation:
     movs	r1, #80
     cmp	r0, #0
     beq	.L_skip_30
-    ldr	r1, =0x00008050
+    ldr	r1, =ACTION_PLAYER_1 | ACTION_NEGATE
 .L_skip_30:
     add	r0, r1, #0
     movs	r1, #0
@@ -186,7 +186,7 @@ EffectNegateActivation:
     movs	r1, #80
     cmp	r0, #0
     beq	.L_skip_32
-    ldr	r1, =0x00008050
+    ldr	r1, =ACTION_PLAYER_1 | ACTION_NEGATE
 .L_skip_32:
     add	r0, r1, #0
     movs	r1, #1
@@ -278,7 +278,7 @@ EffectNegateActivation:
     movs	r1, #80
     cmp	r0, #0
     beq	.L_skip_38
-    ldr	r1, =0x00008050
+    ldr	r1, =ACTION_PLAYER_1 | ACTION_NEGATE
 .L_skip_38:
     add	r0, r1, #0
     movs	r1, #1
@@ -289,7 +289,7 @@ EffectNegateActivation:
     movs	r2, #59
     cmp	r0, #0
     beq	.L_skip_39
-    ldr	r2, =0x0000803B
+    ldr	r2, =ACTION_PLAYER_1 | ACTION_SET_CARD_FLAG
 .L_skip_39:
     ldrh	r5, [r5, #0]
     lsl	r1, r5, #23
@@ -376,7 +376,7 @@ EffectNegateActivation:
     movs	r1, #80
     cmp	r0, #0
     beq	.L_skip_44
-    ldr	r1, =0x00008050
+    ldr	r1, =ACTION_PLAYER_1 | ACTION_NEGATE
 .L_skip_44:
     add	r0, r1, #0
     movs	r1, #1
@@ -420,7 +420,7 @@ EffectNegateActivation:
     movs	r1, #80
     cmp	r0, #0
     beq	.L_skip_46
-    ldr	r1, =0x00008050
+    ldr	r1, =ACTION_PLAYER_1 | ACTION_NEGATE
 .L_skip_46:
     add	r0, r1, #0
     movs	r1, #0
@@ -439,7 +439,7 @@ EffectNegateActivation:
     movs	r1, #80
     cmp	r0, #0
     beq	.L_skip_47
-    ldr	r1, =0x00008050
+    ldr	r1, =ACTION_PLAYER_1 | ACTION_NEGATE
 .L_skip_47:
     add	r0, r1, #0
     movs	r1, #1

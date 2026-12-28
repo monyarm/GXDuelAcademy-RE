@@ -50,7 +50,7 @@ EffectDestroySpellTrapTarget:
     ldr	r0, =CARD_DE_SPELL
     cmp	r1, r0
     beq	.L_skip_3
-    ldr	r0, =0x000016B8
+    ldr	r0, =CARD_CRIMSON_NINJA
 .L_skip_5:
     cmp	r1, r0
     beq	.L_skip_3
@@ -136,7 +136,7 @@ EffectDestroySpellTrapTarget:
     movs	r1, #58
     cmp	r0, #0
     beq	.L_skip_10
-    ldr	r1, =0x0000803A
+    ldr	r1, =ACTION_PLAYER_1 | ACTION_UNK_58
 .L_skip_10:
     add	r0, r1, #0
     add	r1, r5, #0
@@ -182,7 +182,7 @@ EffectDestroySpellTrapTarget:
     movs	r1, #58
     cmp	r0, #0
     beq	.L_skip_12
-    ldr	r1, =0x0000803A
+    ldr	r1, =ACTION_PLAYER_1 | ACTION_UNK_58
 .L_skip_12:
     add	r0, r1, #0
     add	r1, r5, #0

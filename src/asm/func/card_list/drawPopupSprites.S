@@ -19,7 +19,7 @@ DrawPopupSprites:
     movs	r4, #80
     add	r0, r4, #0
     orr	r0, r5
-    ldr	r5, =0x00008080
+    ldr	r5, =OBJ_16x32
     movs	r2, #131
     lsl	r2, r2, #3
     add	r1, r5, #0
@@ -103,7 +103,7 @@ DrawPopupSprites:
     orr	r2, r1
     lsl	r2, r2, #16
     lsr	r2, r2, #16
-    ldr	r1, =0x00004040
+    ldr	r1, =OBJ_32x8
     str	r3, [sp, #0]
     bl	AddBlendedOamEntry
     add	r5, #32

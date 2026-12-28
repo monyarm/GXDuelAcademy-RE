@@ -342,7 +342,7 @@ EffectSummonCopies:
     movs	r1, #36
     cmp	r0, #0
     beq	.L_skip_30
-    ldr	r1, =0x00008024
+    ldr	r1, =ACTION_PLAYER_1 | ACTION_SHUFFLE_DECK
 .L_skip_30:
     add	r0, r1, #0
     bl	QueueAction

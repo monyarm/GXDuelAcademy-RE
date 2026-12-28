@@ -33,7 +33,7 @@ DrawPdaSchedulePanels:
     lsl	r5, r5, #14
     add	r0, r4, #0
     orr	r0, r5
-    ldr	r1, =0x000040C0
+    ldr	r1, =OBJ_64x32
     movs	r2, #168
     lsl	r2, r2, #8
     add	r3, r2, #0
@@ -44,7 +44,7 @@ DrawPdaSchedulePanels:
     mov	r8, r3
     mov	r0, r8
     orr	r0, r5
-    ldr	r1, =0x00008080
+    ldr	r1, =OBJ_16x32
     add	r2, r7, #0
     add	r2, #8
     ldr	r3, =0xFFFFA800
@@ -57,7 +57,7 @@ DrawPdaSchedulePanels:
     movs	r6, #96
     add	r0, r6, #0
     orr	r0, r5
-    ldr	r1, =0x00008040
+    ldr	r1, =OBJ_8x32
     add	r2, r7, #0
     add	r2, #10
     mov	r3, r9

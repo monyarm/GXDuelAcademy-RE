@@ -39,7 +39,7 @@ RunTrunkCardList:
     ldr	r0, =CardListScreen_no_groups
     add	r2, r6, r0
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFFC07FF
+    ldr	r1, =~CardListScreen_b_held_frames_MASK
     and	r0, r1
     str	r0, [r2, #0]
     movs	r0, #2
@@ -72,7 +72,7 @@ RunTrunkCardList:
     ldr	r7, =CardListScreen_no_groups
     add	r2, r6, r7
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFFC07FF
+    ldr	r1, =~CardListScreen_b_held_frames_MASK
     and	r0, r1
     str	r0, [r2, #0]
     movs	r0, #4
@@ -104,7 +104,7 @@ RunTrunkCardList:
     movs	r0, #127
     and	r1, r0
     lsl	r1, r1, #11
-    ldr	r7, =0xFFFC07FF
+    ldr	r7, =~CardListScreen_b_held_frames_MASK
     add	r0, r7, #0
     and	r0, r3
     orr	r0, r1
@@ -248,7 +248,7 @@ RunTrunkCardList:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #12
-    ldr	r0, =0xFFF00FFF
+    ldr	r0, =~CardListHalf_group_MASK
     and	r0, r4
     orr	r0, r1
     str	r0, [r5, #0]
@@ -298,7 +298,7 @@ RunTrunkCardList:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #12
-    ldr	r0, =0xFFF00FFF
+    ldr	r0, =~CardListHalf_group_MASK
     and	r0, r4
     orr	r0, r1
     str	r0, [r5, #0]
@@ -345,7 +345,7 @@ RunTrunkCardList:
     lsr	r0, r4, #28
     lsl	r0, r0, #2
     add	r0, r0, r5
-    ldr	r2, =0x00001804
+    ldr	r2, =CardListScreen_scroll
     add	r0, r0, r2
     ldr	r1, [r0, #0]
     lsl	r1, r1, #14
@@ -353,7 +353,7 @@ RunTrunkCardList:
     lsr	r0, r4, #28
     lsl	r0, r0, #2
     add	r0, r0, r5
-    ldr	r3, =0x00001806
+    ldr	r3, =CardListScreen_scroll + CardListScroll_cursor
     add	r0, r0, r3
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #22
@@ -384,7 +384,7 @@ RunTrunkCardList:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #2
-    ldr	r0, =0xFFFFFC03
+    ldr	r0, =~CardListScroll_cursor_MASK
     ldrh	r4, [r2, #0]
     and	r0, r4
     orr	r0, r1
@@ -408,7 +408,7 @@ RunTrunkCardList:
     lsl	r0, r0, #20
     lsr	r0, r0, #14
     ldr	r1, [r3, #0]
-    ldr	r2, =0xFFFC003F
+    ldr	r2, =~CardListScroll_top_MASK
     and	r1, r2
     orr	r1, r0
     str	r1, [r3, #0]
@@ -437,7 +437,7 @@ RunTrunkCardList:
     lsr	r0, r4, #28
     lsl	r0, r0, #2
     add	r0, r0, r5
-    ldr	r6, =0x00001804
+    ldr	r6, =CardListScreen_scroll
     add	r0, r0, r6
     ldr	r1, [r0, #0]
     lsl	r1, r1, #14
@@ -445,7 +445,7 @@ RunTrunkCardList:
     lsr	r0, r4, #28
     lsl	r0, r0, #2
     add	r0, r0, r5
-    ldr	r3, =0x00001806
+    ldr	r3, =CardListScreen_scroll + CardListScroll_cursor
     add	r0, r0, r3
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #22
@@ -489,7 +489,7 @@ RunTrunkCardList:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #2
-    ldr	r0, =0xFFFFFC03
+    ldr	r0, =~CardListScroll_cursor_MASK
     ldrh	r3, [r2, #0]
     and	r0, r3
     orr	r0, r1
@@ -514,7 +514,7 @@ RunTrunkCardList:
     and	r0, r1
     lsl	r0, r0, #6
     ldr	r1, [r3, #0]
-    ldr	r2, =0xFFFC003F
+    ldr	r2, =~CardListScroll_top_MASK
     and	r1, r2
     orr	r1, r0
     str	r1, [r3, #0]
@@ -537,7 +537,7 @@ RunTrunkCardList:
     lsr	r0, r1, #28
     lsl	r0, r0, #2
     add	r0, r0, r3
-    ldr	r2, =0x00001804
+    ldr	r2, =CardListScreen_scroll
     add	r0, r0, r2
     ldr	r2, [r0, #0]
     lsl	r2, r2, #14
@@ -545,14 +545,14 @@ RunTrunkCardList:
     lsr	r1, r1, #28
     lsl	r1, r1, #2
     add	r1, r1, r3
-    ldr	r3, =0x00001806
+    ldr	r3, =CardListScreen_scroll + CardListScroll_cursor
     add	r1, r1, r3
     ldrh	r1, [r1, #0]
     lsl	r0, r1, #22
     lsr	r0, r0, #24
     add	r2, r2, r0
     lsl	r2, r2, #1
-    ldr	r5, =0x000070C0
+    ldr	r5, =CardListData_lists + CardListHalf_chosen
     add	r4, r6, #0
     add	r3, r4, r5
     ldr	r0, [r3, #0]
@@ -564,7 +564,7 @@ RunTrunkCardList:
     sub	r0, r0, r1
     lsl	r0, r0, #5
     add	r2, r2, r0
-    ldr	r7, =0x000012E8
+    ldr	r7, =CardListData_lists + CardListHalf_groups
     add	r0, r4, r7
     add	r0, r0, r2
     ldr	r1, =0x00000FFF

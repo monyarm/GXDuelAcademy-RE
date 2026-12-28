@@ -157,7 +157,7 @@ SelectTargetGraveyardCard:
 .L_skip_13:
     mov	r1, r8
     ldr	r0, [r1, #0]
-    ldr	r1, =0xFFFC03FF
+    ldr	r1, =~EffectContext_select_target_step_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #4
@@ -229,7 +229,7 @@ SelectTargetGraveyardCard:
     b	.L_skip_29
     .ltorg
 .L_skip_28:
-    ldr	r0, =0x00001366
+    ldr	r0, =CARD_PREMATURE_BURIAL
     b	.L_skip_29
     .ltorg
 .L_skip_20:
@@ -274,7 +274,7 @@ SelectTargetGraveyardCard:
     b	.L_skip_29
     .ltorg
 .L_skip_40:
-    ldr	r0, =0x00001642
+    ldr	r0, =CARD_DARK_FLARE_KNIGHT
     b	.L_skip_26
     .ltorg
 .L_skip_15:
@@ -302,7 +302,7 @@ SelectTargetGraveyardCard:
     b	.L_skip_36
     .ltorg
 .L_skip_45:
-    ldr	r0, =0x00001713
+    ldr	r0, =CARD_DEDICATION_THROUGH_LIGHT_AND_DARKNESS
     b	.L_skip_26
     .ltorg
 .L_skip_44:
@@ -315,7 +315,7 @@ SelectTargetGraveyardCard:
     b	.L_skip_26
     .ltorg
 .L_skip_47:
-    ldr	r0, =0x000017D5
+    ldr	r0, =CARD_ORD_6101
     b	.L_skip_26
     .ltorg
 .L_skip_41:
@@ -336,7 +336,7 @@ SelectTargetGraveyardCard:
     b	.L_skip_36
     .ltorg
 .L_skip_49:
-    ldr	r0, =0x0000187E
+    ldr	r0, =CARD_RELEASE_RESTRAINT
     b	.L_skip_26
     .ltorg
 .L_skip_48:
@@ -352,7 +352,7 @@ SelectTargetGraveyardCard:
     b	.L_skip_36
     .ltorg
 .L_skip_51:
-    ldr	r0, =0x00001927
+    ldr	r0, =CARD_SPIRITUAL_EARTH_ART_KUROGANE
 .L_skip_29:
     cmp	r1, r0
     beq	.L_skip_19
@@ -435,7 +435,7 @@ SelectTargetGraveyardCard:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #10
-    ldr	r0, =0xFFFC03FF
+    ldr	r0, =~EffectContext_select_target_step_MASK
     and	r0, r3
     orr	r0, r1
 .L_skip_14:
@@ -491,7 +491,7 @@ SelectTargetGraveyardCard:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #10
-    ldr	r0, =0xFFFC03FF
+    ldr	r0, =~EffectContext_select_target_step_MASK
     and	r0, r2
     orr	r0, r1
     mov	r1, r8

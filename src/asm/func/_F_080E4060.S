@@ -72,10 +72,10 @@ F_080E4060:
     lsl	r0, r4, #16
     asr	r0, r0, #16
     add	r2, r2, r0
-    ldr	r4, =0x000001FF
+    ldr	r4, =OBJ_ATTR1_X_MASK
     add	r0, r4, #0
     and	r2, r0
-    ldr	r0, =0xFFFFFE00
+    ldr	r0, =~OBJ_ATTR1_X_MASK
     ldrh	r4, [r1, #2]
     and	r0, r4
     orr	r0, r2
@@ -118,10 +118,10 @@ F_080E4060:
     mul	r1, r4
     ldrh	r4, [r7, #8]
     add	r1, r4, r1
-    ldr	r4, =0x000003FF
+    ldr	r4, =OBJ_ATTR2_ID_MASK
     add	r0, r4, #0
     and	r1, r0
-    ldr	r0, =0xFFFFFC00
+    ldr	r0, =~OBJ_ATTR2_ID_MASK
     ldrh	r4, [r2, #4]
     and	r0, r4
     orr	r0, r1

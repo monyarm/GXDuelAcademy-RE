@@ -80,7 +80,7 @@ OnAttackNegated:
     mov	r1, sl
     cmp	r1, #0
     beq	.L_skip_6
-    ldr	r0, =0x0000803C
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_CLEAR_CARD_FLAG
 .L_skip_6:
     lsr	r1, r7, #16
     movs	r2, #14
@@ -104,7 +104,7 @@ OnAttackNegated:
     mov	r3, sl
     cmp	r3, #0
     beq	.L_skip_7
-    ldr	r0, =0x0000803C
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_CLEAR_CARD_FLAG
 .L_skip_7:
     lsr	r1, r7, #16
     movs	r2, #14
@@ -112,7 +112,7 @@ OnAttackNegated:
     movs	r0, #1
     str	r0, [sp, #0]
 .L_skip_3:
-    ldr	r1, =0x00001661
+    ldr	r1, =CARD_ORD_5729
     add	r0, r5, #0
     movs	r2, #1
     movs	r3, #2
@@ -218,7 +218,7 @@ OnAttackNegated:
     mov	r3, sl
     cmp	r3, #0
     beq	.L_skip_12
-    ldr	r0, =0x0000803C
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_CLEAR_CARD_FLAG
 .L_skip_12:
     add	r1, r4, #0
     movs	r2, #14
@@ -266,7 +266,7 @@ OnAttackNegated:
     mov	r2, sl
     cmp	r2, #0
     beq	.L_skip_16
-    ldr	r0, =0x0000803C
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_CLEAR_CARD_FLAG
 .L_skip_16:
     lsr	r1, r7, #16
     movs	r2, #13
@@ -276,7 +276,7 @@ OnAttackNegated:
     mov	r3, sl
     cmp	r3, #0
     beq	.L_skip_17
-    ldr	r0, =0x0000803B
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SET_CARD_FLAG
 .L_skip_17:
     lsr	r1, r7, #16
     movs	r2, #8

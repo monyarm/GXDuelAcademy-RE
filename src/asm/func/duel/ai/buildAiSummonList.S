@@ -93,7 +93,7 @@ BuildAiSummonList:
     bne	.L_skip_10
     b	.L_skip_4
 .L_skip_10:
-    ldr	r0, =0x000013E9
+    ldr	r0, =CARD_ORD_5097
     b	.L_skip_11
     .ltorg
 .L_skip_9:
@@ -198,7 +198,7 @@ BuildAiSummonList:
     mov	r0, r8
     mul	r0, r6
     add	r0, sl
-    ldr	r1, =0x00002AA5
+    ldr	r1, =Duelist_normal_summon_used
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #29
@@ -415,7 +415,7 @@ BuildAiSummonList:
     blt	.L_loop_4
 .L_skip_19:
     ldr	r0, [sp, #24]
-    ldr	r1, =0xFFF81FFF
+    ldr	r1, =~CardEffectArgs_event_MASK
     and	r0, r1
     str	r0, [sp, #24]
     ldr	r0, [sp, #196]
@@ -466,7 +466,7 @@ BuildAiSummonList:
     b	.L_skip_29
     .ltorg
 .L_skip_28:
-    ldr	r0, =0x0000137D
+    ldr	r0, =CARD_CALL_OF_THE_HAUNTED
     b	.L_skip_29
     .ltorg
 .L_skip_27:

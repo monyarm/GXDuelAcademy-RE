@@ -330,10 +330,10 @@ MeasureTextWithClip:
     add	r1, sl
     cmp	r0, r1
     bge	.L_skip_39
-    ldr	r4, =0x000003FF
+    ldr	r4, =TextState_bottom_MASK
     add	r0, r4, #0
     and	r1, r0
-    ldr	r6, =0xFFFFFC00
+    ldr	r6, =~TextState_bottom_MASK
     add	r0, r6, #0
     and	r0, r2
     orr	r0, r1
@@ -361,10 +361,10 @@ MeasureTextWithClip:
     add	r1, r2, #0
     ldr	r0, [sp, #4]
     sub	r1, r1, r0
-    ldr	r2, =0x000003FF
+    ldr	r2, =TextState_bottom_MASK
     add	r0, r2, #0
     and	r1, r0
-    ldr	r6, =0xFFFFFC00
+    ldr	r6, =~TextState_bottom_MASK
     add	r0, r6, #0
     and	r0, r4
     orr	r0, r1

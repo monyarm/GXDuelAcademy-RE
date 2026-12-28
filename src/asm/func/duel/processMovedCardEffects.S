@@ -148,11 +148,11 @@ ProcessMovedCardEffects:
     beq	.L_skip_10
     cmp	r1, r0
     bgt	.L_skip_12
-    ldr	r0, =0x00001103
+    ldr	r0, =CARD_SPELLBINDING_CIRCLE
     b	.L_skip_13
     .ltorg
 .L_skip_12:
-    ldr	r0, =0x0000137D
+    ldr	r0, =CARD_CALL_OF_THE_HAUNTED
 .L_skip_13:
     cmp	r1, r0
     beq	.L_skip_14
@@ -330,7 +330,7 @@ ProcessMovedCardEffects:
     b	.L_skip_6
     .ltorg
 .L_skip_27:
-    ldr	r0, =0x000015E6
+    ldr	r0, =CARD_AUTONOMOUS_ACTION_UNIT
     b	.L_skip_29
     .ltorg
 .L_skip_25:
@@ -1374,7 +1374,7 @@ ProcessMovedCardEffects:
     movs	r7, #0
     movs	r4, #0
     mov	sl, r4
-    ldr	r0, =0x00001332
+    ldr	r0, =CARD_BANISHER_OF_THE_LIGHT
     mov	r8, r0
 .L_loop_16:
     movs	r5, #0

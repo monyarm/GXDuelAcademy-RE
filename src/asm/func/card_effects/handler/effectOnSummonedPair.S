@@ -97,11 +97,11 @@ EffectOnSummonedPair:
     b	.L_skip_2
     .ltorg
 .L_skip_9:
-    ldr	r5, =0x000015D1
+    ldr	r5, =CARD_ZOMBIE_TIGER
     b	.L_skip_11
     .ltorg
 .L_skip_10:
-    ldr	r5, =0x000015D5
+    ldr	r5, =CARD_DES_DENDLE
 .L_skip_11:
     lsl	r4, r7, #31
     lsr	r0, r4, #31

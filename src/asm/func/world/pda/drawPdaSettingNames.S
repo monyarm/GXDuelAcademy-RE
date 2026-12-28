@@ -60,7 +60,7 @@ DrawPdaSettingNames:
     ldr	r3, [r7, #0]
     add	r0, r6, #0
     mov	r1, r9
-    ldr	r2, =0x00002007
+    ldr	r2, =TEXT_OUTLINE | TEXT_WHITE
     bl	DrawText
     mov	r0, r8
     lsl	r4, r0, #1
@@ -171,7 +171,7 @@ DrawPdaSettingNames:
     movs	r0, #4
     mov	r9, r0
 .L_jp:
-    ldr	r1, =0x00002007
+    ldr	r1, =TEXT_OUTLINE | TEXT_WHITE
     mov	r8, r1
 .else
     mov	r2, sl
@@ -182,7 +182,7 @@ DrawPdaSettingNames:
     movs	r2, #4
     mov	r9, r2
 .L_skip_5:
-    ldr	r0, =0x00002007
+    ldr	r0, =TEXT_OUTLINE | TEXT_WHITE
     mov	r8, r0
 .endif
     movs	r0, #1

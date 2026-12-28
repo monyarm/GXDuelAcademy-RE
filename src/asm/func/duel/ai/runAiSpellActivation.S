@@ -162,7 +162,7 @@ RunAiSpellActivation:
     cmp	r0, #0
     blt	.L_skip_12
     add	r1, r4, #0
-    ldr	r0, =0x0000803A
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_UNK_58
     bl	QueueActionParam
 .L_skip_12:
     movs	r0, #255
@@ -195,7 +195,7 @@ RunAiSpellActivation:
     lsl	r4, r0, #22
     lsr	r4, r4, #26
     ldr	r5, =AiWork
-    ldr	r2, =0x000057A8
+    ldr	r2, =AiWork_activation_location
     add	r6, r5, r2
     ldrh	r0, [r6, #0]
     bl	GetCardName
@@ -255,7 +255,7 @@ RunAiSpellActivation:
     cmp	r0, #2
     bne	.L_skip_14
     bl	CleanupCardActions
-    ldr	r0, =0x00005625
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_field + 0x15
     add	r1, r4, r0
     ldrb	r0, [r1, #0]
     cmp	r0, #255
@@ -280,7 +280,7 @@ RunAiSpellActivation:
     .ltorg
 .L_skip_14:
     ldr	r1, =AiWork
-    ldr	r2, =0x000057A8
+    ldr	r2, =AiWork_activation_location
     add	r0, r1, r2
     ldrh	r0, [r0, #0]
     movs	r2, #132
@@ -314,7 +314,7 @@ RunAiSpellActivation:
     b	.L_skip_17
 .L_case_6:
     ldr	r0, =AiWork
-    ldr	r1, =0x000057A8
+    ldr	r1, =AiWork_activation_location
     add	r4, r0, r1
     ldrh	r0, [r4, #0]
     movs	r1, #29
@@ -330,7 +330,7 @@ RunAiSpellActivation:
     movs	r6, #0
     ldr	r7, =card_number_to_id
     ldr	r5, =Duelist
-    ldr	r4, =0x00001379
+    ldr	r4, =CARD_ORD_4985
 .L_loop_5:
     movs	r0, #1
     movs	r1, #5
@@ -369,7 +369,7 @@ RunAiSpellActivation:
     bl	InflictDamage
 .L_skip_18:
     ldr	r1, =AiWork
-    ldr	r2, =0x000057A8
+    ldr	r2, =AiWork_activation_location
     add	r1, r1, r2
     ldr	r0, =0x80200000
     ldrb	r1, [r1, #0]
@@ -384,7 +384,7 @@ RunAiSpellActivation:
     .ltorg
 .L_skip_6:
     ldr	r0, =AiWork
-    ldr	r1, =0x000057A8
+    ldr	r1, =AiWork_activation_location
     add	r0, r0, r1
     strh	r4, [r0, #0]
     ldr	r1, =AiState

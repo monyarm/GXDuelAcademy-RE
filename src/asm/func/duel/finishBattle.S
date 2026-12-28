@@ -67,7 +67,7 @@ FinishBattle:
     ldr	r2, =card_number_to_id
     mov	r8, r2
     ldr	r7, =Duelist
-    ldr	r4, =0x00001392
+    ldr	r4, =CARD_ORD_5010
 .L_loop_2:
     add	r0, r6, #0
     movs	r1, #5
@@ -195,7 +195,7 @@ FinishBattle:
     movs	r3, #0
     bl	ChangeBattlePosition
     add	r1, r4, #0
-    ldr	r0, =0x0000803B
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SET_CARD_FLAG
     movs	r2, #9
     bl	QueueActionParams
 .L_skip_4:

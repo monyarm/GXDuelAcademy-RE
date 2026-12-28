@@ -19,11 +19,11 @@ CalculateDP:
 .ifdef REGION_JP
     ldr	r0, =SysState
     mov	r8, r0
-    ldr	r0, =0x0000020A
+    ldr	r0, =SysState_duel
 .else
     ldr	r0, =SysState
     mov	r8, r0
-    ldr	r0, =0x0000020A
+    ldr	r0, =SysState_duel
 .endif
     add	r0, r8
     ldrh	r0, [r0, #0]
@@ -32,13 +32,13 @@ CalculateDP:
     bne	.L_jp
     ldr	r0, =Duelist
     ldr	r7, [r0, #0]
-    ldr	r5, =0x00002007
+    ldr	r5, =TEXT_OUTLINE | TEXT_WHITE
     ldr	r4, =str_remaining_lp
 .else
     bne	.L_MainBranch
     ldr	r0, =Duelist
     ldr	DP_REWARD, [r0, #0]
-    ldr	r5, =0x00002007
+    ldr	r5, =TEXT_OUTLINE | TEXT_WHITE
     ldr	r4, =str_remaining_lp
 .endif
     movs	r0, #10
@@ -64,10 +64,10 @@ CalculateDP:
     bl	CopyResultCanvasToBg
     bl	InitResultLinesCanvas
 .ifdef REGION_JP
-    ldr	r2, =0x00002001
+    ldr	r2, =TEXT_OUTLINE | TEXT_BLUE
     ldr	r1, =0xFFFFFE44
 .else
-    ldr	r2, =0x00002001
+    ldr	r2, =TEXT_OUTLINE | TEXT_BLUE
     ldr	r1, =0xFFFFFDE8
 .endif
     add	r4, r4, r1
@@ -99,12 +99,12 @@ CalculateDP:
 .ifdef REGION_JP
     .ltorg
 .L_jp:
-    ldr	r2, =0x00002007
+    ldr	r2, =TEXT_OUTLINE | TEXT_WHITE
     ldr	r4, =str_victory_conditions_2
 .else
     .ltorg
 .L_MainBranch:
-    ldr	r2, =0x00002007
+    ldr	r2, =TEXT_OUTLINE | TEXT_WHITE
     ldr	r4, =str_victory_conditions_2
 .endif
     movs	r0, #10
@@ -187,11 +187,11 @@ CalculateDP:
 .ifdef REGION_JP
     .ltorg
 .L_jp_5:
-    ldr	r0, =0x00000FBB
+    ldr	r0, =CARD_EXODIA_THE_FORBIDDEN_ONE
 .else
     .ltorg
 .L_case_14c:
-    ldr	r0, =0x00000FBB
+    ldr	r0, =CARD_EXODIA_THE_FORBIDDEN_ONE
 .endif
     bl	CardIdToNumber
     lsl	r0, r0, #16
@@ -204,11 +204,11 @@ CalculateDP:
 .ifdef REGION_JP
     .ltorg
 .L_jp_6:
-    ldr	r0, =0x00001468
+    ldr	r0, =CARD_DESTINY_BOARD
 .else
     .ltorg
 .L_case_164:
-    ldr	r0, =0x00001468
+    ldr	r0, =CARD_DESTINY_BOARD
 .endif
     bl	CardIdToNumber
     lsl	r0, r0, #16
@@ -224,11 +224,11 @@ CalculateDP:
 .ifdef REGION_JP
     .ltorg
 .L_jp_7:
-    ldr	r0, =0x0000169C
+    ldr	r0, =CARD_FINAL_COUNTDOWN
 .else
     .ltorg
 .L_case_17c:
-    ldr	r0, =0x0000169C
+    ldr	r0, =CARD_FINAL_COUNTDOWN
 .endif
     bl	CardIdToNumber
     lsl	r0, r0, #16
@@ -299,9 +299,9 @@ CalculateDP:
     bl	DrawText
 .L_StatUpdate:
 .ifdef REGION_JP
-    ldr	r0, =0x00002007
+    ldr	r0, =TEXT_OUTLINE | TEXT_WHITE
 .else
-    ldr	r0, =0x00002007
+    ldr	r0, =TEXT_OUTLINE | TEXT_WHITE
 .endif
     mov	r9, r0
     movs	r0, #206
@@ -691,9 +691,9 @@ CalculateDP:
     movs	r4, #216
     sub	r0, r4, r0
 .ifdef REGION_JP
-    ldr	r2, =0x00002007
+    ldr	r2, =TEXT_OUTLINE | TEXT_WHITE
 .else
-    ldr	r2, =0x00002007
+    ldr	r2, =TEXT_OUTLINE | TEXT_WHITE
 .endif
     add	r1, r6, #0
     mov	r3, sp
@@ -749,7 +749,7 @@ CalculateDP:
 .L_MainContinue:
     bl	CopyResultCanvasToBg
     bl	InitResultLinesCanvas
-    ldr	r2, =0x00002001
+    ldr	r2, =TEXT_OUTLINE | TEXT_BLUE
     ldr	r4, =str_mid_duel_progress - 0xA
     movs	r0, #2
     movs	r1, #8
@@ -760,7 +760,7 @@ CalculateDP:
     movs	r2, #7
     add	r3, r4, #0
     bl	DrawText
-    ldr	r2, =0x00002007
+    ldr	r2, =TEXT_OUTLINE | TEXT_WHITE
     movs	r0, #192
     movs	r1, #20
     add	r3, r7, #0

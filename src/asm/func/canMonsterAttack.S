@@ -139,7 +139,7 @@ CanMonsterAttack:
     mul	r6, r0
     add	r0, r6, #0
     add	r0, r0, r4
-    ldr	r1, =0x00002AF0
+    ldr	r1, =Duelist_countdown_active
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #28
@@ -151,7 +151,7 @@ CanMonsterAttack:
     mul	r2, r0
     add	r0, r2, #0
     add	r0, r0, r4
-    ldr	r3, =0x00002AF0
+    ldr	r3, =Duelist_countdown_active
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26
@@ -282,7 +282,7 @@ CanMonsterAttack:
     beq	.L_skip_15
     cmp	r1, r0
     bgt	.L_skip_16
-    ldr	r0, =0x00001103
+    ldr	r0, =CARD_SPELLBINDING_CIRCLE
     b	.L_skip_17
     .ltorg
 .L_skip_16:

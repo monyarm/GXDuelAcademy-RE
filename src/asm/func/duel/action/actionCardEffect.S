@@ -133,7 +133,7 @@ ActionCardEffect:
     add	r2, r3, #0
     mul	r2, r0
     add	r2, r2, r1
-    ldr	r3, =0x00002AEB
+    ldr	r3, =Duelist_unused_2AEB_0
     add	r2, r2, r3
     movs	r1, #1
     ldrb	r0, [r4, #4]
@@ -197,7 +197,7 @@ ActionCardEffect:
     mul	r0, r3
     add	r0, r0, r1
     ldrh	r1, [r4, #4]
-    ldr	r2, =0x00002AEC
+    ldr	r2, =Duelist_unused_2AEC
     add	r0, r0, r2
     strh	r1, [r0, #0]
     b	.L_skip_11
@@ -208,7 +208,7 @@ ActionCardEffect:
     add	r2, r3, #0
     mul	r2, r0
     add	r2, r2, r1
-    ldr	r3, =0x00002AEE
+    ldr	r3, =Duelist_hino_kagu_tsuchi_active
     add	r2, r2, r3
     movs	r1, #1
     ldrb	r0, [r4, #4]

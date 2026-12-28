@@ -9,12 +9,12 @@ RunUpkeepCost:
     add	sp, r4
     add	r5, r0, #0
     ldr	r6, =Duelist
-    ldr	r0, =0x00005637
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_phase_frames + 0x1
     add	r0, r0, r6
     mov	r9, r0
     ldrb	r2, [r0, #0]
     lsr	r1, r2, #7
-    ldr	r3, =0x00005638
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_unused_28_7
     add	r3, r3, r6
     mov	r8, r3
     movs	r7, #127
@@ -213,11 +213,11 @@ RunUpkeepCost:
     strh	r0, [r1, #0]
 .L_skip_15:
     ldr	r3, =Duelist
-    ldr	r4, =0x00005637
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_phase_frames + 0x1
     add	r6, r3, r4
     ldrb	r5, [r6, #0]
     lsr	r0, r5, #7
-    ldr	r1, =0x00005638
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_unused_28_7
     add	r3, r3, r1
     movs	r4, #127
     add	r1, r4, #0

@@ -59,12 +59,12 @@ DrawQuestionBoxBackground:
     mov	r8, r2
     cmp	r6, #3
     bne	.L_skip_4
-    ldr	r3, =0x000080C0
+    ldr	r3, =OBJ_32x64
     mov	r8, r3
     b	.L_skip_4
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x000040C0
+    ldr	r0, =OBJ_64x32
     mov	r8, r0
     cmp	r6, #3
     bne	.L_skip_4
@@ -123,7 +123,7 @@ DrawQuestionBoxBackground:
     mov	r8, r2
     b	.L_skip_7
 .L_skip_6:
-    ldr	r3, =0x00004040
+    ldr	r3, =OBJ_32x8
     mov	r8, r3
 .L_skip_7:
     lsl	r3, r4, #16

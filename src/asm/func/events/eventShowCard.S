@@ -29,7 +29,7 @@ EventShowCard:
     ldrh	r0, [r2, #0]
     cmp	r0, #0
     bne	.L_skip_2
-    ldr	r0, =0x000018A7
+    ldr	r0, =CARD_ELEMENTAL_HERO_BURSTINATRIX
     b	.L_skip_3
     .ltorg
 .L_skip_2:

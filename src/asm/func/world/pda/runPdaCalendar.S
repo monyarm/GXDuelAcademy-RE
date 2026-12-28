@@ -88,7 +88,7 @@ RunPdaCalendar:
     movs	r1, #15
     and	r0, r1
     lsl	r0, r0, #6
-    ldr	r3, =0xFFFFFC3F
+    ldr	r3, =~Date_month_MASK
     add	r1, r3, #0
     and	r1, r2
     orr	r1, r0
@@ -186,7 +186,7 @@ RunPdaCalendar:
     movs	r1, #15
     and	r0, r1
     lsl	r0, r0, #6
-    ldr	r3, =0xFFFFFC3F
+    ldr	r3, =~Date_month_MASK
     add	r1, r3, #0
     and	r1, r2
     orr	r1, r0

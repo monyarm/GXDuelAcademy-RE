@@ -32,7 +32,7 @@ LoadPdaDuelistIcons:
     add	r0, r0, r5
     lsl	r0, r0, #2
     add	r0, r0, r1
-    ldr	r4, =0x00004CEC
+    ldr	r4, =SaveData_characters
     add	r0, r0, r4
     ldrb	r1, [r0, #0]
     lsl	r0, r1, #30
@@ -98,7 +98,7 @@ LoadPdaDuelistIcons:
     lsl	r0, r0, #2
     ldr	r1, =SaveData
     add	r0, r0, r1
-    ldr	r2, =0x00004CEC
+    ldr	r2, =SaveData_characters
     add	r0, r0, r2
     ldrb	r1, [r0, #0]
     lsl	r0, r1, #29

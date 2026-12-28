@@ -161,11 +161,11 @@ DrawCardDetailDescription:
     beq	.L_skip_15
     cmp	r1, r0
     bgt	.L_skip_20
-    ldr	r0, =0x0000138B
+    ldr	r0, =CARD_ALLIGATORS_SWORD_DRAGON
     b	.L_skip_19
     .ltorg
 .L_skip_20:
-    ldr	r0, =0x000014C7
+    ldr	r0, =CARD_ORD_5319
     b	.L_skip_19
     .ltorg
 .L_skip_17:
@@ -204,7 +204,7 @@ DrawCardDetailDescription:
     ldr	r0, =CARD_DARK_FLARE_KNIGHT
     cmp	r1, r0
     beq	.L_skip_15
-    ldr	r0, =0x000017EE
+    ldr	r0, =CARD_OJAMA_KING
 .L_skip_19:
     cmp	r1, r0
     beq	.L_skip_15
@@ -260,11 +260,11 @@ DrawCardDetailDescription:
     beq	.L_skip_28
     cmp	r1, r0
     bgt	.L_skip_29
-    ldr	r0, =0x00001281
+    ldr	r0, =CARD_RELINQUISHED
     b	.L_skip_30
     .ltorg
 .L_skip_29:
-    ldr	r0, =0x00001641
+    ldr	r0, =CARD_SHINATO_KING_OF_A_HIGHER_PLANE
 .L_skip_30:
     cmp	r1, r0
     beq	.L_skip_28

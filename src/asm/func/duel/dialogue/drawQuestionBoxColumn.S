@@ -86,11 +86,11 @@ DrawQuestionBoxColumn:
     movs	r7, #128
     b	.L_skip_9
 .L_skip_10:
-    ldr	r7, =0x00008080
+    ldr	r7, =OBJ_16x32
     b	.L_skip_9
     .ltorg
 .L_skip_12:
-    ldr	r7, =0x00008040
+    ldr	r7, =OBJ_8x32
     b	.L_skip_9
     .ltorg
 .L_skip_6:
@@ -125,7 +125,7 @@ DrawQuestionBoxColumn:
 .L_skip_17:
     cmp	r5, #4
     bne	.L_skip_9
-    ldr	r7, =0x00004040
+    ldr	r7, =OBJ_32x8
     b	.L_skip_9
     .ltorg
 .L_skip_16:

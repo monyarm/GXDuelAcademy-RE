@@ -447,7 +447,7 @@ DrawQuestion:
     add	r1, r1, r3
     ldr	r0, [r1, #0]
     str	r0, [r2, #4]
-    ldr	r2, =0x0000200B
+    ldr	r2, =TEXT_OUTLINE | TEXT_DARK_MAGENTA
     ldr	r0, =type_names
     lsl	r4, r5, #2
     add	r4, r4, r0
@@ -507,7 +507,7 @@ DrawQuestion:
     add	r1, r1, r3
     ldr	r0, [r1, #0]
     str	r0, [r2, #4]
-    ldr	r2, =0x0000200B
+    ldr	r2, =TEXT_OUTLINE | TEXT_DARK_MAGENTA
     ldr	r0, =attribute_names
     lsl	r4, r5, #2
     add	r4, r4, r0

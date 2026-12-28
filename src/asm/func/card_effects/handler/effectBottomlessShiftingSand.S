@@ -302,7 +302,7 @@ EffectBottomlessShiftingSand:
     bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_21
-    ldr	r3, =0x00005668
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_picked_location
     add	r0, r7, r3
     ldrb	r6, [r0, #0]
     add	r0, r6, #0

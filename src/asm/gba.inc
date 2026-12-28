@@ -144,3 +144,7 @@
     .byte \tile, ((\y) << 4) | (\x)
     .hword ((\shape) << 14) | ((\size) << 6)
 .endm
+
+@ OAM attribute masks (as in src/include/gba/gba_bits.h)
+.equ OBJ_ATTR1_X_MASK, 0x01FF
+.equ OBJ_ATTR2_ID_MASK, 0x03FF

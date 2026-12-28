@@ -27,7 +27,7 @@ ResolveAfterDamageCalculation:
     lsr	r0, r0, #27
     cmp	r0, #3
     bne	.L_skip_3
-    ldr	r0, =0x000014B5
+    ldr	r0, =CARD_ORD_5301
     mov	r2, r9
     lsl	r2, r7
     lsl	r2, r2, #16

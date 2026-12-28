@@ -165,7 +165,7 @@ EffectMorphingJar2:
     movs	r0, #36
     cmp	r6, #0
     beq	.L_skip_10
-    ldr	r0, =0x00008024
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_SHUFFLE_DECK
 .L_skip_10:
     bl	QueueAction
 .L_skip_9:
@@ -192,7 +192,7 @@ EffectMorphingJar2:
     add	r0, r1, r4
     movs	r2, #0
     strb	r2, [r0, #0]
-    ldr	r5, =0x000007C9
+    ldr	r5, =EffectContext_handler_index
     add	r0, r1, r5
     strb	r2, [r0, #0]
     ldr	r0, =EffectContext_handler_step
@@ -218,7 +218,7 @@ EffectMorphingJar2:
     ldrb	r1, [r1, #0]
     cmp	r8, r1
     bcs	.L_skip_11
-    ldr	r4, =0x000007C9
+    ldr	r4, =EffectContext_handler_index
     add	r1, r3, r4
     ldr	r4, =Duelist
     ldr	r5, =DUELIST_SIZE
@@ -289,7 +289,7 @@ EffectMorphingJar2:
     add	r0, r3, r1
     movs	r1, #0
     strb	r1, [r0, #0]
-    ldr	r2, =0x000007C9
+    ldr	r2, =EffectContext_handler_index
     add	r0, r3, r2
     strb	r1, [r0, #0]
     movs	r0, #124
@@ -299,7 +299,7 @@ EffectMorphingJar2:
     movs	r5, #249
     lsl	r5, r5, #3
     add	r4, r3, r5
-    ldr	r0, =0x000007C7
+    ldr	r0, =EffectContext_handler_counter
     add	r1, r3, r0
     mov	r2, r9
     add	r2, #9
@@ -353,7 +353,7 @@ EffectMorphingJar2:
     cmp	r4, #0
     bne	.L_skip_15
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007C7
+    ldr	r1, =EffectContext_handler_counter
     add	r6, r0, r1
     ldrb	r0, [r6, #0]
     bl	CountEmptyFieldSlots
@@ -389,7 +389,7 @@ EffectMorphingJar2:
     movs	r0, #122
     b	.L_skip_8
 .L_case:
-    ldr	r0, =0x000007C7
+    ldr	r0, =EffectContext_handler_counter
     add	r2, r3, r0
     ldr	r0, =Duelist
     ldr	r1, =TargetSelect - Duelist + TargetSelect_duel_music_enabled
