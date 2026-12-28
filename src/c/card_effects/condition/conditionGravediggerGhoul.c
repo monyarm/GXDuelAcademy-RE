@@ -3,10 +3,10 @@
 
 s32 CanBanishFromGraveyard(u32 player);
 
-s32 ConditionGravediggerGhoul(struct CardEffectArgs *args, u32 a1) {
+s32 ConditionGravediggerGhoul(struct CardEffectArgs *args, u32 target) {
     s32 result;
     if (CanBanishFromGraveyard(args->player)) {
-        result = (u16)ConditionDeckHasMatch(args, a1);
+        result = (u16)ConditionDeckHasMatch(args, target);
     } else {
         result = 0;
     }

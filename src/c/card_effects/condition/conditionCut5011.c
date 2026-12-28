@@ -5,18 +5,18 @@
 
 s32 ConditionCut5011(struct CardEffectArgs *args) {
     s32 v0;
-    s32 v1;
+    s32 slot;
     if (CanPayLifePoints(args->player, args->location, 1000) == 0) {
         return 0;
     } else {
-        v1 = 0;
+        slot = 0;
         v0 = 1;
         do {
-            if (GetMonsterCardNumber(v0 - (args->player), v1) != 0) {
-                if (IsMonsterFaceUp(v0 - (args->player), v1) == 0) return 1;
+            if (GetMonsterCardNumber(v0 - (args->player), slot) != 0) {
+                if (IsMonsterFaceUp(v0 - (args->player), slot) == 0) return 1;
             }
-            v1 = v1 + 1;
-        } while (v1 <= 10);
+            slot = slot + 1;
+        } while (slot <= 10);
         return 0;
     }
 }

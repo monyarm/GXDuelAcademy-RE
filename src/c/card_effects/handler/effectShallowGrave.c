@@ -9,7 +9,7 @@
 
 s32 CountEmptyFieldSlots(u32 player);
 void SetTargetSelectRequest(u32 player, u32 request, u32 card, u32 source);
-void RecordSpecialSummon(u32 player, u32 location, u32 a2, u32 a3, u32 a4);
+void RecordSpecialSummon(u32 player, u32 location, u32 defense, u32 face_up, u32 flags);
 
 /* each player, the turn player first, puts a monster from their own Graveyard on the field: face-down for The Shallow
    Grave, face-up for the cut card */

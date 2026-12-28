@@ -2,8 +2,8 @@
 
 extern u16 card_sort_rank[];
 
-s32 CompareCardNames(u16 a0, u32 a1, u32 a2) {
-    s32 v0;
-    v0 = GetCardListCard(a0, a1);
-    return card_sort_rank[v0] - card_sort_rank[GetCardListCard(a0, a2)];
+s32 CompareCardNames(u16 half, u32 row_a, u32 row_b) {
+    s32 card;
+    card = GetCardListCard(half, row_a);
+    return card_sort_rank[card] - card_sort_rank[GetCardListCard(half, row_b)];
 }

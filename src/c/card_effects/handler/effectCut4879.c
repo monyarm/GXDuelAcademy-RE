@@ -4,50 +4,50 @@
 
 // used only by cut card 4879 (The Stern Mystic); names from the Konami card id (YGOPRODeck)
 
-s32 EffectCut4879(struct CardEffectArgs *args, s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+s32 EffectCut4879(struct CardEffectArgs *args, s32 target, s32 a2, s32 a3) {
+    s32 side;
+    s32 slot;
+    s32 player;
+    s32 refresh_action;
     s32 action;
-    s32 v6;
+    s32 state_action2;
     if (!args->negated) {
-        v1 = 0;
+        side = 0;
         do {
-            if (v1 != 0) {
-                v3 = args->player;
+            if (side != 0) {
+                player = args->player;
             } else {
-                v3 = OPPONENT(args->player);
+                player = OPPONENT(args->player);
             }
-            v2 = 0;
+            slot = 0;
             do {
-                if (GetMonsterCardNumber(v3, v2) != 0) {
-                    if (IsMonsterFaceUp(v3, v2) == 0) {
+                if (GetMonsterCardNumber(player, slot) != 0) {
+                    if (IsMonsterFaceUp(player, slot) == 0) {
                         if (args->player) {
-                            v4 = ACTION_PLAYER_1 | ACTION_REFRESH_SELECTED_CARD;
+                            refresh_action = ACTION_PLAYER_1 | ACTION_REFRESH_SELECTED_CARD;
                         } else {
-                            v4 = ACTION_REFRESH_SELECTED_CARD;
+                            refresh_action = ACTION_REFRESH_SELECTED_CARD;
                         }
-                        QueueActionParams(v4, (u16)v3, (u8)v2 << 8);
-                        if (v3 != 0) {
+                        QueueActionParams(refresh_action, (u16)player, (u8)slot << 8);
+                        if (player != 0) {
                             action = ACTION_PLAYER_1 | ACTION_UNK_58;
                         } else {
                             action = ACTION_UNK_58;
                         }
-                        QueueActionParams(action, (u16)v2, 0);
-                        QueueShowHandCard(args->player, GetCardLocationAtSlot(v3, 0, v2));
-                        if (v3 != 0) {
-                            v6 = ACTION_PLAYER_1 | ACTION_UNK_58;
+                        QueueActionParams(action, (u16)slot, 0);
+                        QueueShowHandCard(args->player, GetCardLocationAtSlot(player, 0, slot));
+                        if (player != 0) {
+                            state_action2 = ACTION_PLAYER_1 | ACTION_UNK_58;
                         } else {
-                            v6 = ACTION_UNK_58;
+                            state_action2 = ACTION_UNK_58;
                         }
-                        QueueActionParams(v6, (u16)v2, 0);
+                        QueueActionParams(state_action2, (u16)slot, 0);
                     }
                 }
-                v2 = v2 + 1;
-            } while (v2 <= 10);
-            v1 = v1 + 1;
-        } while (v1 <= 1);
+                slot = slot + 1;
+            } while (slot <= 10);
+            side = side + 1;
+        } while (side <= 1);
     }
     return 0;
 }

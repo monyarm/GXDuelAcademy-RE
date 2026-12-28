@@ -1,7 +1,7 @@
 #include "global.h"
 
-s32 CompareCardNumbers(u16 a0, s32 a1, u32 a2) {
-    s32 v0;
-    v0 = GetCardListCard(a0);
-    return v0 - GetCardListCard(a0, a2);
+s32 CompareCardNumbers(u16 half, s32 row_a, u32 row_b) {
+    s32 card;
+    card = GetCardListCard(half);
+    return card - GetCardListCard(half, row_b);
 }

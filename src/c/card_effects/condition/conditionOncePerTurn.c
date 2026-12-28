@@ -6,11 +6,11 @@
 #include "structs/EffectContext.h"
 
 s32 ConditionOncePerTurn(struct CardEffectArgs *args) {
-    s32 v0;
+    s32 result;
     if (DUEL_FIELD->select.turn_player == args->player) {
-        v0 = (u16)TestCardFlagAt(args->location, CARD_FLAG_ONCE_PER_TURN_EFFECT);
+        result = (u16)TestCardFlagAt(args->location, CARD_FLAG_ONCE_PER_TURN_EFFECT);
     } else {
-        v0 = 0;
+        result = 0;
     }
-    return v0;
+    return result;
 }

@@ -6,14 +6,14 @@
 #include "structs/EffectContext.h"
 
 s32 ConditionMinorGoblinOfficial(struct CardEffectArgs *args) {
-    s32 v0;
+    s32 result;
 
     if (args->origin == ORIGIN_FACE_UP && args->event == 2) {
         return 1;
     } else {
-        v0 = 0;
+        result = 0;
 
-        if (Duelist[OPPONENT(args->player)].life_points <= 3000u) v0 = 1;
-        return v0;
+        if (Duelist[OPPONENT(args->player)].life_points <= 3000u) result = 1;
+        return result;
     }
 }

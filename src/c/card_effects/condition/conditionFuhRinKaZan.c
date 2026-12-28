@@ -3,7 +3,7 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
 
-s32 ConditionFuhRinKaZan(struct CardEffectArgs *args, u32 a1) {
+s32 ConditionFuhRinKaZan(struct CardEffectArgs *args, u32 target) {
     s32 attributes = 0;
     s32 player, i;
     for (player = 0; player < 2; player++) {
@@ -17,6 +17,6 @@ s32 ConditionFuhRinKaZan(struct CardEffectArgs *args, u32 a1) {
             if ((u16)CardHasAttribute(location, 5)) attributes |= 8;
         }
     }
-    if (attributes != 15 || !(u16)FuhRinKaZanEffects(args, a1)) return 0;
+    if (attributes != 15 || !(u16)FuhRinKaZanEffects(args, target)) return 0;
     return 1;
 }

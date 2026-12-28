@@ -7,7 +7,7 @@
 #include "game/card.h"
 #include "game/duel.h"
 
-void FlipFieldCard(u32 player, u32 location, u32 a2);
+void FlipFieldCard(u32 player, u32 location, u32 unused);
 void GainLifePoints(u32 player, u32 amount);
 
 /* turns all face-down monsters face-up, then counts the Effect Monsters on the field: Ceasefire deals 500 damage

@@ -3,7 +3,7 @@
 #include "structs/Duelist.h"
 #include "game/duel.h"
 
-s32 F_0805AC58(s32 a0, s32 location);
+s32 F_0805AC58(s32 player, s32 location);
 #define MAP ((u16 *)CardListScreen.bg_maps[1])
 u16 TestCardFlag(u32 player, u32 slot, u32 flag);
 

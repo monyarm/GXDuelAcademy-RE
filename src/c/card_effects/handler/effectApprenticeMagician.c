@@ -14,7 +14,7 @@
 s32 CallCanTarget(struct CardEffectArgs *args, u32 target);
 s32 ConditionApprenticeMagician(struct CardEffectArgs *args, u32 target);
 s32 ConditionDeckHasMatch(struct CardEffectArgs *args, u32 target);
-void RecordSpecialSummon(u32 player, u32 location, u32 a2, u32 a3, u32 a4);
+void RecordSpecialSummon(u32 player, u32 location, u32 defense, u32 face_up, u32 flags);
 void QueueAddSpellCounter(u32 location);
 
 /* Summoned, it puts a Spell Counter on a card; destroyed in battle, it Sets a Level 2 or lower Spellcaster from the

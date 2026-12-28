@@ -5,9 +5,9 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
 
-s32 ConditionDaedalus(struct CardEffectArgs *args, u32 a1) {
+s32 ConditionDaedalus(struct CardEffectArgs *args, u32 target) {
     u32 location = DUEL_FIELD->select.field[args->player][ZONE_FIELD];
-    if (!ConditionSendToGraveyard(args, a1)) return 0;
+    if (!ConditionSendToGraveyard(args, target)) return 0;
     if (location == LOCATION_NONE) return 0;
     switch (card_number_to_id[LOCATION_U8_CARD(location).card]) {
         case CARD_UMI:

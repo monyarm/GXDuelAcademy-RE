@@ -7,10 +7,10 @@
 #include "structs/Duelist.h"
 
 // used only by cut card 5435 (Call of the Mummy); names from the Konami card id (YGOPRODeck)
-s32 ConditionCut5435(struct CardEffectArgs *args, u32 a1) {
+s32 ConditionCut5435(struct CardEffectArgs *args, u32 target) {
     s32 i;
     if (LOCATION_SLOT(LOCATION_CARD(args->location).zone) == ZONE_HAND) return 1;
-    if (!ConditionCanActivate(args, a1)) return 0;
+    if (!ConditionCanActivate(args, target)) return 0;
     if (CountMonsters(args->player) > 0) return 0;
     if (!CountEmptyFieldSlots(args->player)) return 0;
     for (i = 0; i < (s32)Duelist[args->player].hand_count; i++) {

@@ -9,7 +9,7 @@ s32 CallCanTarget(struct CardEffectArgs *args, u32 target);
 u16 TestCardFlagAt(u32 location, u32 flag);
 void GainLifePoints(u32 player, u32 amount);
 void F_0801A600(u32 player, u32 location, u32 target);
-void SwitchControl(u32 location, u32 a1);
+void SwitchControl(u32 location, u32 taken_zones);
 
 /* takes control of the equipped monster; its opponent gains 1000 Life Points in each of their Standby Phases */
 s32 EffectSnatchSteal(struct CardEffectArgs *args) {

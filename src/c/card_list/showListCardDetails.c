@@ -9,7 +9,7 @@ s32 FadeInCardList(void);
 s32 FadeOutCardList(void);
 void DrawCardListSprites(void);
 void DrawCardListCursor(void);
-void OpenCardDetailScreen(u32 card, u32 a1, void *a2, void *a3);
+void OpenCardDetailScreen(u32 card, u32 frames_left, void *sprites, void *text_canvas);
 u16 RunCardDetailScreen(void);
 void ShowTokenAt(u32 location);
 void SetListRowHBlank(u32 on, u32 name_width);

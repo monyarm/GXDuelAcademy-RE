@@ -1,16 +1,16 @@
 #include "global.h"
 #include "structs/CardEffectArgs.h"
 
-s32 EffectDesLacooda(struct CardEffectArgs *args, u32 a1) {
-    s32 v0;
+s32 EffectDesLacooda(struct CardEffectArgs *args, u32 target) {
+    s32 result;
     if (args->negated) {
         return 0;
     } else {
         if (args->event == CARD_EFFECT_EVENT_FLIP_SUMMONED) {
-            v0 = EffectDraw(args, a1);
+            result = EffectDraw(args, target);
         } else {
-            v0 = EffectTurnFaceDown(args, a1);
+            result = EffectTurnFaceDown(args, target);
         }
-        return (u16)v0;
+        return (u16)result;
     }
 }

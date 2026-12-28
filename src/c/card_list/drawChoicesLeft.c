@@ -8,7 +8,7 @@
 
 void DrawStarsLeft(void);
 void CopyCardListMaps(void);
-void PutNumberInText(char *dst, const char *template, u32 number, u32 a3, u32 a4);
+void PutNumberInText(char *dst, const char *template, u32 number, u32 colored, u32 half_width);
 
 /* writes how many cards are still to be chosen from the list */
 void DrawChoicesLeft(void) {

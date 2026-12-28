@@ -5,26 +5,26 @@
 // used only by cut card 4991 (Earthshaker); names from the Konami card id (YGOPRODeck)
 
 s32 EffectCut4991(struct CardEffectArgs *args) {
-    s32 v0;
-    s32 v1;
-    s32 v2;
+    s32 side;
+    s32 slot;
+    s32 player;
     if (!args->negated && args->target_count == 1) {
-        v0 = 0;
+        side = 0;
         do {
-            if (v0 != 0) {
-                v2 = args->player;
+            if (side != 0) {
+                player = args->player;
             } else {
-                v2 = OPPONENT(args->player);
+                player = OPPONENT(args->player);
             }
-            v1 = 0;
+            slot = 0;
             do {
-                if (GetMonsterCardNumber(v2, v1) != 0) {
-                    if (IsMonsterFaceUp(v2, v1) != 0) GetCurrentAttribute(v2, v1);
+                if (GetMonsterCardNumber(player, slot) != 0) {
+                    if (IsMonsterFaceUp(player, slot) != 0) GetCurrentAttribute(player, slot);
                 }
-                v1 = v1 + 1;
-            } while (v1 <= 4);
-            v0 = v0 + 1;
-        } while (v0 <= 1);
+                slot = slot + 1;
+            } while (slot <= 4);
+            side = side + 1;
+        } while (side <= 1);
     }
     return 0;
 }

@@ -6,9 +6,9 @@ u16 TestCardFlagAt(u32 location, u32 flag);
 // used only by cut card 6102 (Dark Mimic LV3); names from the Konami card id (YGOPRODeck)
 
 s32 EffectCut6102(struct CardEffectArgs *args) {
-    s32 v0;
-    v0 = 1;
-    if (TestCardFlagAt(args->location, CARD_FLAG_ONCE_PER_TURN_EFFECT)) v0 = 2;
-    DrawCards(args->player, v0);
+    s32 count;
+    count = 1;
+    if (TestCardFlagAt(args->location, CARD_FLAG_ONCE_PER_TURN_EFFECT)) count = 2;
+    DrawCards(args->player, count);
     return 0;
 }

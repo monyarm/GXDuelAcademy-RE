@@ -9,7 +9,7 @@ struct SecondHalf
     u8 unk_70C6_0:3;
     u8 deck:4; /* CardListData.deck */
 };
-void GroupCardListEntries(u32 half, u32 a1);
+void GroupCardListEntries(u32 half, u32 which);
 void SortCardListByKey(u32 list, u32 group, u32 key, u32);
 void ClearSavedDeck(s32 deck);
 void AddCardToSideDeck(u32 deck, u16 card);

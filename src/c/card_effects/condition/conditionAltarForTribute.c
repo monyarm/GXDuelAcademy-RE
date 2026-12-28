@@ -3,10 +3,10 @@
 
 // name: low confidence, shared by Altar for Tribute; Ultimate Baseball Kid
 
-s32 ConditionAltarForTribute(struct CardEffectArgs *args, u32 a1) {
+s32 ConditionAltarForTribute(struct CardEffectArgs *args, u32 target) {
     s32 result;
-    if (ConditionSendToGraveyard(args, a1) != 0) {
-        result = (u16)ConditionHasTribute(args, a1);
+    if (ConditionSendToGraveyard(args, target) != 0) {
+        result = (u16)ConditionHasTribute(args, target);
     } else {
         result = 0;
     }

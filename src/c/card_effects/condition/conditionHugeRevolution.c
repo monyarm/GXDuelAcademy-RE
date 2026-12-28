@@ -3,7 +3,7 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
-s32 CountCardInZones(u16 card, s32 exclude, u16 players, s32 zones, s32 states, s32 a5);
+s32 CountCardInZones(u16 card, s32 exclude, u16 players, s32 zones, s32 states, s32 first_only);
 
 s32 ConditionHugeRevolution(struct CardEffectArgs *args) {
     if (DUEL_FIELD->select.turn_player == args->player) {

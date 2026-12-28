@@ -53,7 +53,7 @@ void ShowCardListMessage(u32 message);
 
 u16 RunDeckListCommands(void) {
     u8 command;
-    u16 arg, arg2, arg3;
+    u16 first_arg, second_arg, third_arg;
     u32 word;
     u16 at;
 
@@ -62,9 +62,9 @@ u16 RunDeckListCommands(void) {
     if (CardListScreen.text_box_shown) return 0;
     if (CardListQueue.dialog_open) return 0;
     command = LIST_COMMAND.command;
-    arg = LIST_COMMAND.args[0];
-    arg2 = LIST_COMMAND.args[1];
-    arg3 = LIST_COMMAND.args[2];
+    first_arg = LIST_COMMAND.args[0];
+    second_arg = LIST_COMMAND.args[1];
+    third_arg = LIST_COMMAND.args[2];
     word = HALVES(LIST_COMMAND.args[0], LIST_COMMAND.args[1]);
     switch (command) {
         case LIST_COMMAND_FADE_IN:
@@ -88,9 +88,9 @@ u16 RunDeckListCommands(void) {
             at = ACTIVE_ENTRY;
             if (ACTIVE_SCROLL.as_pictures) {
                 u16 row = at / CARDS_PER_ROW;
-                u16 to_row = arg / CARDS_PER_ROW;
+                u16 to_row = first_arg / CARDS_PER_ROW;
                 u16 column = at % CARDS_PER_ROW;
-                u16 to_column = arg % CARDS_PER_ROW;
+                u16 to_column = first_arg % CARDS_PER_ROW;
 
                 if (row > to_row) {
                     if (MovePictureCursorUp()) {
@@ -109,30 +109,30 @@ u16 RunDeckListCommands(void) {
                 }
             } else {
                 if (ACTIVE_SCROLL.drawing_names) return 0;
-                if (arg < at) {
-                    if (MoveCardListCursorUp() && arg < at - 1) return 0;
-                } else if (arg > at) {
-                    if (MoveCardListCursorDown() && arg > at + 1) return 0;
+                if (first_arg < at) {
+                    if (MoveCardListCursorUp() && first_arg < at - 1) return 0;
+                } else if (first_arg > at) {
+                    if (MoveCardListCursorDown() && first_arg > at + 1) return 0;
                 }
             }
             break;
         case LIST_COMMAND_SHOW_GROUP:
-            ShowCardListGroup(arg);
+            ShowCardListGroup(first_arg);
             break;
         case LIST_COMMAND_SORT:
-            SortShownList(arg & (SORT_DESCENDING - 1), arg >> 15);
+            SortShownList(first_arg & (SORT_DESCENDING - 1), first_arg >> 15);
             break;
         case LIST_COMMAND_SHOW_DECK_PART:
-            ShowDeckPart(arg);
+            ShowDeckPart(first_arg);
             break;
         case LIST_COMMAND_OPEN_MENU:
             if (!OpenListMenu()) return 0;
             break;
         case LIST_COMMAND_CHOOSE_MENU_ENTRY:
-            ChooseListMenuEntry(arg);
+            ChooseListMenuEntry(first_arg);
             break;
         case LIST_COMMAND_RUN_MENU_ENTRY:
-            RunListMenuEntry(arg);
+            RunListMenuEntry(first_arg);
             break;
         case LIST_COMMAND_CLOSE_MENU:
             if (!CloseListMenu()) return 0;
@@ -148,10 +148,10 @@ u16 RunDeckListCommands(void) {
             break;
         case LIST_COMMAND_SCROLL_DESCRIPTION:
             at = CardListScreen.text_line;
-            if (arg < at) {
-                if (ScrollCardTextUp() && arg < at - 1) return 0;
-            } else if (arg > at) {
-                if (ScrollCardTextDown() && arg > at + 1) return 0;
+            if (first_arg < at) {
+                if (ScrollCardTextUp() && first_arg < at - 1) return 0;
+            } else if (first_arg > at) {
+                if (ScrollCardTextDown() && first_arg > at + 1) return 0;
             }
             break;
         case LIST_COMMAND_CLOSE_DESCRIPTION:
@@ -161,10 +161,10 @@ u16 RunDeckListCommands(void) {
             OpenListScrollBar();
             break;
         case LIST_COMMAND_MOVE_SCROLL_BAR:
-            MoveListScrollBar(arg);
+            MoveListScrollBar(first_arg);
             break;
         case LIST_COMMAND_CLOSE_SCROLL_BAR:
-            CloseListScrollBar(arg);
+            CloseListScrollBar(first_arg);
             CardListQueue.box_moving = 0;
             PlaySfx(SOUND_CONFIRM);
             break;
@@ -175,17 +175,17 @@ u16 RunDeckListCommands(void) {
             ShowRelatedCardsEntry(0);
             break;
         case LIST_COMMAND_ADD_TO_DECK:
-            if (!MoveCardToOtherList(CardListScreen.deck_part == DECK_PART_SIDE, 0, arg))
+            if (!MoveCardToOtherList(CardListScreen.deck_part == DECK_PART_SIDE, 0, first_arg))
                 PlaySfx(SOUND_ERROR);
             else PlaySfx(SOUND_CARD_SLIDE);
             break;
         case LIST_COMMAND_REMOVE_FROM_DECK:
-            if (!MoveCardToOtherList(CardListScreen.deck_part == DECK_PART_SIDE, 1, arg))
+            if (!MoveCardToOtherList(CardListScreen.deck_part == DECK_PART_SIDE, 1, first_arg))
                 PlaySfx(SOUND_ERROR);
             else PlaySfx(SOUND_CARD_SLIDE);
             break;
         case LIST_COMMAND_SWITCH_LIST:
-            SwitchCardList(arg);
+            SwitchCardList(first_arg);
             CardListQueue.end = (CardListQueue.first + 1) % 32;
             break;
         case LIST_COMMAND_VIEW_FIRST:
@@ -199,13 +199,13 @@ u16 RunDeckListCommands(void) {
             break;
         case LIST_COMMAND_SHOW_DECKS:
             CardListScreen.mode = LIST_MODE_DECKS;
-            if (!ShowDeckList(arg)) return 0;
+            if (!ShowDeckList(first_arg)) return 0;
             break;
         case LIST_COMMAND_OPEN_SORT_BOX:
             if (!OpenSortBox()) return 0;
             break;
         case LIST_COMMAND_CHOOSE_SORT_ORDER:
-            SortListInChosenOrder(arg);
+            SortListInChosenOrder(first_arg);
             break;
         case LIST_COMMAND_CLOSE_SORT_BOX:
             if (!CloseSortBox()) return 0;
@@ -214,16 +214,16 @@ u16 RunDeckListCommands(void) {
             if (!OpenDeckPartBox()) return 0;
             break;
         case LIST_COMMAND_CHOOSE_DECK_PART:
-            ChooseDeckPart(arg);
+            ChooseDeckPart(first_arg);
             break;
         case LIST_COMMAND_CLOSE_DECK_PARTS:
             if (!CloseDeckPartBox()) return 0;
             break;
         case LIST_COMMAND_CHANGE_DECK:
-            if (!ChangeEditedDeck(arg)) return 0;
+            if (!ChangeEditedDeck(first_arg)) return 0;
             break;
         case LIST_COMMAND_EDIT_DECK:
-            EditDeck(arg);
+            EditDeck(first_arg);
             break;
         case LIST_COMMAND_LEAVE:
             if (CardListData.tutorial) return 1;
@@ -262,10 +262,10 @@ u16 RunDeckListCommands(void) {
         case LIST_COMMAND_ASK_TO_LEAVE:
             return 1;
         case LIST_COMMAND_START_TUTORIAL:
-            StartTutorial(arg3, word);
+            StartTutorial(third_arg, word);
             break;
         case LIST_COMMAND_SHOW_TUTORIAL_HAND:
-            if (!ShowTutorialHand(arg, arg2)) return 0;
+            if (!ShowTutorialHand(first_arg, second_arg)) return 0;
             break;
     }
     END_LIST_COMMAND();

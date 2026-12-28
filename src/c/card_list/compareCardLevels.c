@@ -1,7 +1,7 @@
 #include "global.h"
 
-s32 CompareCardLevels(u16 a0, u32 a1, u32 a2) {
-    s32 v0;
-    v0 = GetCardLevelOrKind((u16)GetCardListCard(a0, a2));
-    return v0 - GetCardLevelOrKind((u16)GetCardListCard(a0, a1));
+s32 CompareCardLevels(u16 half, u32 row_a, u32 row_b) {
+    s32 key;
+    key = GetCardLevelOrKind((u16)GetCardListCard(half, row_b));
+    return key - GetCardLevelOrKind((u16)GetCardListCard(half, row_a));
 }

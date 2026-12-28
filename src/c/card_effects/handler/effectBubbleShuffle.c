@@ -19,7 +19,7 @@ u16 CanTributeCard(u32 location, u32 tribute_for, u32 source);
 void TributeCard(u32 player, u32 location, u32 source);
 u32 CanTargetBlockAttack(struct CardEffectArgs *args, u32 target);
 s32 SelectEffectTarget(struct CardEffectArgs *args, u32 target);
-void ChangeBattlePosition(u32 player, u32 location, u32 a2, u32 a3);
+void ChangeBattlePosition(u32 player, u32 location, u32 turns, u32 unused);
 
 /* turns Elemental Hero Bubbleman and a monster of the opponent to Defense Position, Tributes Bubbleman and Special
    Summons an Elemental Hero from the hand */

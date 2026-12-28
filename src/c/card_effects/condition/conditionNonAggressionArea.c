@@ -5,10 +5,10 @@
 #include "structs/DuelField.h"
 #include "structs/EffectContext.h"
 
-s32 ConditionNonAggressionArea(struct CardEffectArgs *args, u32 a1) {
+s32 ConditionNonAggressionArea(struct CardEffectArgs *args, u32 target) {
 
     if (DUEL_FIELD->select.turn_player == args->player && DUEL_FIELD->select.phase == PHASE_STANDBY) {
-        return (u16)ConditionHandNotEmpty(args, a1);
+        return (u16)ConditionHandNotEmpty(args, target);
     } else {
         return 0;
     }

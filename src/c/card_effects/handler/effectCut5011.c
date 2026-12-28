@@ -4,41 +4,41 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/EffectContext.h"
 
-s32 EffectCut5011(struct CardEffectArgs *args, s32 a1, s32 a2, s32 a3) {
+s32 EffectCut5011(struct CardEffectArgs *args, s32 target, s32 a2, s32 a3) {
 
-    s32 v2;
+    s32 slot;
     s32 action;
-    s32 v4;
-    s32 v5;
+    s32 state_action;
+    s32 state_action2;
     if (!args->negated) {
-        v2 = 0;
+        slot = 0;
 
         do {
-            if (GetMonsterCardNumber(OPPONENT(args->player), v2) != 0) {
-                if (IsMonsterFaceUp(OPPONENT(args->player), v2) == 0) {
+            if (GetMonsterCardNumber(OPPONENT(args->player), slot) != 0) {
+                if (IsMonsterFaceUp(OPPONENT(args->player), slot) == 0) {
                     if (args->player) {
                         action = ACTION_PLAYER_1 | ACTION_REFRESH_SELECTED_CARD;
                     } else {
                         action = ACTION_REFRESH_SELECTED_CARD;
                     }
-                    QueueActionParams(action, (u16)OPPONENT(args->player), (u8)v2 << 8);
+                    QueueActionParams(action, (u16)OPPONENT(args->player), (u8)slot << 8);
                     if (!args->player) {
-                        v4 = ACTION_PLAYER_1 | ACTION_UNK_58;
+                        state_action = ACTION_PLAYER_1 | ACTION_UNK_58;
                     } else {
-                        v4 = ACTION_UNK_58;
+                        state_action = ACTION_UNK_58;
                     }
-                    QueueActionParams(v4, (u16)v2, 0);
-                    QueueShowHandCard(args->player, GetCardLocationAtSlot(OPPONENT(args->player), 0, v2));
+                    QueueActionParams(state_action, (u16)slot, 0);
+                    QueueShowHandCard(args->player, GetCardLocationAtSlot(OPPONENT(args->player), 0, slot));
                     if (!args->player) {
-                        v5 = ACTION_PLAYER_1 | ACTION_UNK_58;
+                        state_action2 = ACTION_PLAYER_1 | ACTION_UNK_58;
                     } else {
-                        v5 = ACTION_UNK_58;
+                        state_action2 = ACTION_UNK_58;
                     }
-                    QueueActionParams(v5, (u16)v2, 0);
+                    QueueActionParams(state_action2, (u16)slot, 0);
                 }
             }
-            v2 = v2 + 1;
-        } while (v2 <= 10);
+            slot = slot + 1;
+        } while (slot <= 10);
     }
     return 0;
 }

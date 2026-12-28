@@ -5,9 +5,9 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
 
-s32 ConditionCardOfSanctity(struct CardEffectArgs *args, u32 a1) {
+s32 ConditionCardOfSanctity(struct CardEffectArgs *args, u32 target) {
     s32 i;
-    if (!ConditionCanDraw(args, a1)) return 0;
+    if (!ConditionCanDraw(args, target)) return 0;
     for (i = 0; i < (s32)Duelist[args->player].hand_count; i++) {
         if (Duelist[args->player].hand[i] != args->location) return 1;
     }

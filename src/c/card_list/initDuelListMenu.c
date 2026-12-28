@@ -6,7 +6,7 @@
 
 u16 GetCardListCard(u32 list, u32 entry);
 void LoadListMenuPictures(void);
-void LoadListButton(u32 a0, u32 entry);
+void LoadListButton(u32 kind, u32 entry);
 
 void InitDuelListMenu(void) {
     u32 card = GetCardListCard(CardListData.active_list, CardListData.lists[CardListData.active_list].chosen);

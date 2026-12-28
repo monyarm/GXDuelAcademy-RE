@@ -7,12 +7,12 @@
 
 s32 ConditionReversalOfGraves(struct CardEffectArgs *args) {
 
-    s32 v1;
+    s32 result;
 
     if (Duelist[args->player].graveyard_count > 14u) {
-        v1 = (u16)CanPayLifePoints(args->player, args->location, 1000);
+        result = (u16)CanPayLifePoints(args->player, args->location, 1000);
     } else {
-        v1 = 0;
+        result = 0;
     }
-    return v1;
+    return result;
 }

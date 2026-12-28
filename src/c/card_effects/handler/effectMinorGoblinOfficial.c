@@ -4,7 +4,7 @@
 #include "structs/DuelCard.h"
 
 u16 TestCardFlagAt(u32 location, u32 flag);
-s32 EffectMinorGoblinOfficial(struct CardEffectArgs *args, u32 a1) {
+s32 EffectMinorGoblinOfficial(struct CardEffectArgs *args, u32 target) {
     if ((args->origin == ORIGIN_FACE_UP && args->event == STANDBY_PHASE)) {
         if (!args->negated) {
             if (!TestCardFlagAt(args->location, CARD_FLAG_UNK_11)) {
@@ -13,6 +13,6 @@ s32 EffectMinorGoblinOfficial(struct CardEffectArgs *args, u32 a1) {
         }
         return 0;
     } else {
-        return (u16)EffectPassive(args, a1);
+        return (u16)EffectPassive(args, target);
     }
 }

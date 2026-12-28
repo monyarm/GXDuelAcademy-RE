@@ -8,8 +8,8 @@
 #include "game/card.h"
 #include "game/duel.h"
 
-s32 CountEffectCandidates(u32 player, u32 card, u32 a2);
-void FusionSummonDialogue(u32 player, u32 kind, u32 card, u32 a3);
+s32 CountEffectCandidates(u32 player, u32 card, u32 location);
+void FusionSummonDialogue(u32 player, u32 kind, u32 card, u32 source);
 void SendCardToGraveyard(u32 location, u32 reason, u32 source);
 void CleanupCardActions(void);
 void ProcessCardActions(void);

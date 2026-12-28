@@ -8,7 +8,7 @@ void AddCardToList(u32, u32, u32 side, u32 list, u32 card);
 u32 FindRowOfCard(u32 list, u32 group, u32 card);
 void StartCardFlight(u32 list, u32 card);
 s32 FindCardInList(u32 list, u32 card);
-s32 RemoveCardFromList(u32 a0, u32 list, u32 at);
+s32 RemoveCardFromList(u32 keep_side, u32 list, u32 at);
 void DrawFirstListPictures(void);
 void DrawSecondListPictures(void);
 void DrawListRow(u32 list, u32 row);

@@ -3,9 +3,9 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
 
-s32 ConditionScapegoat(struct CardEffectArgs *args, u32 a1) {
+s32 ConditionScapegoat(struct CardEffectArgs *args, u32 target) {
     if (Duelist[args->player].has_normal_summoned) return 0;
     if (Duelist[args->player].has_special_summoned) return 0;
     if (CountEmptyFieldSlots(args->player) <= 3) return 0;
-    return (u16)ConditionCanActivate(args, a1);
+    return (u16)ConditionCanActivate(args, target);
 }

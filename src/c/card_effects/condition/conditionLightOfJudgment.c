@@ -6,15 +6,15 @@
 #include "game/duel.h"
 
 s32 GetFieldSpell(void);
-s32 ConditionSendToGraveyard(struct CardEffectArgs *args, u32 a1);
+s32 ConditionSendToGraveyard(struct CardEffectArgs *args, u32 target);
 u16 CardHasAttribute(u32 location, u32 attribute);
 
 /* The Sanctuary in the Sky is on the field and the hand has a LIGHT monster to discard */
-s32 ConditionLightOfJudgment(struct CardEffectArgs *args, u32 a1) {
+s32 ConditionLightOfJudgment(struct CardEffectArgs *args, u32 target) {
     s32 i;
 
     if (GetFieldSpell() != CARD_THE_SANCTUARY_IN_THE_SKY) return 0;
-    if (!ConditionSendToGraveyard(args, a1)) return 0;
+    if (!ConditionSendToGraveyard(args, target)) return 0;
     for (i = 0; i < Duelist[args->player].hand_count; i++) {
         u8 location = Duelist[args->player].hand[i];
 

@@ -6,8 +6,8 @@
 
 void DrawTutorialText(const char *text);
 void SetUpTutorialTextBox(u32 mode);
-void CopyTextToBg(void *tiles, u32 a1);
-void DrawTextOnBg(void *tiles, u32 a1);
+void CopyTextToBg(void *tiles, u32 background);
+void DrawTextOnBg(void *tiles, u32 background);
 void LoadDuelistPortraitObj(u32 duelist, u32 expression);
 void DrawTutorialTextArrow(void);
 void DrawTutorialPortrait(void);

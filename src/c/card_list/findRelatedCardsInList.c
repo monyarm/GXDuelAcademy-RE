@@ -4,7 +4,7 @@
 #include "structs/CardListScreen.h"
 #include "structs/RelatedCards.h"
 
-s32 CanMoveRelatedCards(u16 to, u16 side, u32 a2, struct CardListEntry *entry);
+s32 CanMoveRelatedCards(u16 to, u16 side, u32 count, struct CardListEntry *entry);
 
 /* looks which records of a card's related cards have a card in the list; shows the only one or opens a menu of them;
    returns 0 if there is none */

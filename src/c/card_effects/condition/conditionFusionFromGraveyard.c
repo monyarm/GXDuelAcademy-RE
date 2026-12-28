@@ -10,13 +10,13 @@
 /* Miracle Fusion and Dragon's Mirror: whether the player has a Fusion Deck monster they could summon.
    Walks a copy of the Fusion Deck sorted by card number, so each card is tried once: Miracle Fusion
    takes an Elemental Hero, Dragon's Mirror a Dragon. */
-s32 ConditionFusionFromGraveyard(struct CardEffectArgs *args, s32 a1) {
+s32 ConditionFusionFromGraveyard(struct CardEffectArgs *args, s32 target) {
     u8 candidates[32];
     u8 materials[128];
     u32 last = 0;
     s32 i;
     s32 swapped;
-    if (ConditionCanActivate(args, a1) == 0) return 0;
+    if (ConditionCanActivate(args, target) == 0) return 0;
     for (i = 0; i < Duelist[args->player].fusion_deck_count; i++)
         candidates[i] = Duelist[args->player].fusion_deck[i];
     do {

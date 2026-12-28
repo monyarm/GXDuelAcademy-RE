@@ -1,7 +1,7 @@
 #include "global.h"
 
-s32 CompareCardRaces(u16 a0, s32 a1, u32 a2) {
-    s32 v0;
-    v0 = GetCardRaceSortKey((u16)GetCardListCard(a0));
-    return v0 - GetCardRaceSortKey((u16)GetCardListCard(a0, a2));
+s32 CompareCardRaces(u16 half, s32 row_a, u32 row_b) {
+    s32 key;
+    key = GetCardRaceSortKey((u16)GetCardListCard(half));
+    return key - GetCardRaceSortKey((u16)GetCardListCard(half, row_b));
 }

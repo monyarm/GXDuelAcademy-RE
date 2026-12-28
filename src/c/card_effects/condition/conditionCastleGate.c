@@ -5,10 +5,10 @@
 #include "structs/Duelist.h"
 #include "structs/EffectContext.h"
 
-s32 ConditionCastleGate(struct CardEffectArgs *args, u32 a1) {
+s32 ConditionCastleGate(struct CardEffectArgs *args, u32 target) {
 
     if (LOCATION_CARD(args->location).face_up && !LOCATION_CARD(args->location).defense_position) {
-        return (u16)ConditionOncePerTurn(args, a1);
+        return (u16)ConditionOncePerTurn(args, target);
     } else {
         return 0;
     }

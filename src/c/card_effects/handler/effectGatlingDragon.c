@@ -10,9 +10,9 @@
 #include "game/gfx.h"
 
 s32 SelectEffectTarget(struct CardEffectArgs *args, u32 target);
-void SetTargetSelectRequest(u32 player, u32 request, u32 a2, u32 a3);
-s32 CountCardInZones(u32 card, u32 except, u32 players, u32 zones, u32 states, u32 a5);
-s32 PickMonsterToDestroyForAi(struct CardEffectArgs *args, u32 a1, u32 source);
+void SetTargetSelectRequest(u32 player, u32 request, u32 arg, u32 arg2);
+s32 CountCardInZones(u32 card, u32 except, u32 players, u32 zones, u32 states, u32 first_only);
+s32 PickMonsterToDestroyForAi(struct CardEffectArgs *args, u32 only_player, u32 source);
 void QueueUseOncePerTurnEffect(u32 location);
 
 /* tosses 3 coins and destroys as many monsters as came up heads */

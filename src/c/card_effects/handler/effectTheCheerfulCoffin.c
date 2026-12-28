@@ -13,7 +13,7 @@ s32 ConditionTheCheerfulCoffin(struct CardEffectArgs *args, u32 target);
 void AskYesOrNoQuestion(const char *text);
 void AskQuestion(const char *text);
 s32 PickFieldLocation(u32 mask);
-void DiscardCard(u32 player, u32 location, u32 a2);
+void DiscardCard(u32 player, u32 location, u32 unused);
 void PlaySfx(u32 sound);
 
 /* discards up to 3 Monster Cards from the hand */

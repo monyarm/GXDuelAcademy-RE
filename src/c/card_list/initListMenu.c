@@ -7,7 +7,7 @@
 u16 GetCardListCard(u32 list, u32 entry);
 u16 ShouldConfirmActivation(u32 card);
 void LoadCardListMenuPictures(void);
-void LoadListButton(u32 a0, u32 entry);
+void LoadListButton(u32 kind, u32 entry);
 
 static inline struct CardListHalf *ActiveList(void) {
     return &CardListData.lists[CardListData.active_list];

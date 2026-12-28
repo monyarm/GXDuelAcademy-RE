@@ -46,7 +46,7 @@ u16 RunDuelListCommands(void) {
     u32 more = 0;
     u32 chosen, top;
     u8 command;
-    u16 arg, arg2;
+    u16 first_arg, second_arg;
     u32 word;
     u16 at;
 
@@ -55,8 +55,8 @@ u16 RunDuelListCommands(void) {
     if (CardListScreen.text_box_shown) return 0;
     if (CardListQueue.dialog_open) return 0;
     command = LIST_COMMAND.command;
-    arg = LIST_COMMAND.args[0];
-    arg2 = LIST_COMMAND.args[1];
+    first_arg = LIST_COMMAND.args[0];
+    second_arg = LIST_COMMAND.args[1];
     word = HALVES(LIST_COMMAND.args[0], LIST_COMMAND.args[1]);
     switch (command) {
         case LIST_COMMAND_FADE_IN:
@@ -85,9 +85,9 @@ u16 RunDuelListCommands(void) {
             top = CardListScreen.scroll[0].top;
             if (ACTIVE_SCROLL.as_pictures) {
                 u16 row = at / CARDS_PER_ROW;
-                u16 to_row = arg / CARDS_PER_ROW;
+                u16 to_row = first_arg / CARDS_PER_ROW;
                 u16 column = at % CARDS_PER_ROW;
-                u16 to_column = arg % CARDS_PER_ROW;
+                u16 to_column = first_arg % CARDS_PER_ROW;
 
                 if (row > to_row) {
                     if (MovePictureCursorUp()) {
@@ -106,10 +106,10 @@ u16 RunDuelListCommands(void) {
                 }
             } else {
                 if (CardListScreen.scroll[0].drawing_names) return 0;
-                if (arg < at) {
-                    if (MoveCardListCursorUp() && arg < at - 1) more = 1;
-                } else if (arg > at) {
-                    if (MoveCardListCursorDown() && arg > at + 1) more = 1;
+                if (first_arg < at) {
+                    if (MoveCardListCursorUp() && first_arg < at - 1) more = 1;
+                } else if (first_arg > at) {
+                    if (MoveCardListCursorDown() && first_arg > at + 1) more = 1;
                 }
             }
             if (top != CardListScreen.scroll[0].top) CardListParams.marks_changed = 1;
@@ -119,20 +119,20 @@ u16 RunDuelListCommands(void) {
         }
         case LIST_COMMAND_SHOW_GROUP:
             CardListParams.marks_changed = 1;
-            ShowCardListGroup(arg);
+            ShowCardListGroup(first_arg);
             break;
         case LIST_COMMAND_SORT:
             CardListParams.marks_changed = 1;
-            SortShownList(arg & (SORT_DESCENDING - 1), arg >> 15);
+            SortShownList(first_arg & (SORT_DESCENDING - 1), first_arg >> 15);
             break;
         case LIST_COMMAND_OPEN_MENU:
             if (!OpenDuelListMenu()) return 0;
             break;
         case LIST_COMMAND_CHOOSE_MENU_ENTRY:
-            ChooseListMenuEntry(arg);
+            ChooseListMenuEntry(first_arg);
             break;
         case LIST_COMMAND_RUN_MENU_ENTRY:
-            RunDuelListMenuEntry(arg);
+            RunDuelListMenuEntry(first_arg);
             break;
         case LIST_COMMAND_CLOSE_MENU:
             if (!CloseListMenu()) return 0;
@@ -148,10 +148,10 @@ u16 RunDuelListCommands(void) {
             break;
         case LIST_COMMAND_SCROLL_DESCRIPTION:
             at = CardListScreen.text_line;
-            if (arg < at) {
-                if (ScrollCardTextUp() && arg < at - 1) return 0;
-            } else if (arg > at) {
-                if (ScrollCardTextDown() && arg > at + 1) return 0;
+            if (first_arg < at) {
+                if (ScrollCardTextUp() && first_arg < at - 1) return 0;
+            } else if (first_arg > at) {
+                if (ScrollCardTextDown() && first_arg > at + 1) return 0;
             }
             break;
         case LIST_COMMAND_CLOSE_DESCRIPTION:
@@ -161,12 +161,12 @@ u16 RunDuelListCommands(void) {
             OpenListScrollBar();
             break;
         case LIST_COMMAND_MOVE_SCROLL_BAR:
-            MoveListScrollBar(arg);
+            MoveListScrollBar(first_arg);
             break;
         case LIST_COMMAND_CLOSE_SCROLL_BAR: {
             chosen = CardListData.lists[0].chosen;
             CardListParams.marks_changed = 1;
-            CloseListScrollBar(arg);
+            CloseListScrollBar(first_arg);
             UpdateListPrompt(chosen);
             PlaySfx(SOUND_CONFIRM);
             break;
@@ -175,29 +175,29 @@ u16 RunDuelListCommands(void) {
             if (!OpenSortBox()) return 0;
             break;
         case LIST_COMMAND_CHOOSE_SORT_ORDER:
-            SortListInChosenOrder(arg);
+            SortListInChosenOrder(first_arg);
             break;
         case LIST_COMMAND_CLOSE_SORT_BOX:
             if (!CloseSortBox()) return 0;
             break;
         case LIST_COMMAND_TOGGLE_CARD:
             CardListParams.marks_changed = 1;
-            ToggleCardListChoice(&CardListData.lists[0].entries[arg]);
+            ToggleCardListChoice(&CardListData.lists[0].entries[first_arg]);
             break;
         case LIST_COMMAND_MOVE_CARD:
             CardListParams.marks_changed = 1;
             at = CardListScreen.scroll[0].top + CardListScreen.scroll[0].cursor;
-            if (arg < at) {
-                if (MoveChosenEntry(0) && arg < at - 1) return 0;
-            } else if (arg > at) {
-                if (MoveChosenEntry(1) && arg > at + 1) return 0;
+            if (first_arg < at) {
+                if (MoveChosenEntry(0) && first_arg < at - 1) return 0;
+            } else if (first_arg > at) {
+                if (MoveChosenEntry(1) && first_arg > at + 1) return 0;
             }
             break;
         case LIST_COMMAND_ADD_COUNTER:
-            ChangeEntryCounters(arg, 1);
+            ChangeEntryCounters(first_arg, 1);
             break;
         case LIST_COMMAND_REMOVE_COUNTER:
-            ChangeEntryCounters(arg, 0);
+            ChangeEntryCounters(first_arg, 0);
             break;
         case LIST_COMMAND_LEAVE:
             switch (CardListParams.purpose) {
@@ -221,7 +221,7 @@ u16 RunDuelListCommands(void) {
             StartTutorial(2, word);
             break;
         case LIST_COMMAND_SHOW_TUTORIAL_HAND:
-            if (!ShowTutorialHand(arg, arg2)) return 0;
+            if (!ShowTutorialHand(first_arg, second_arg)) return 0;
             break;
     }
     END_LIST_COMMAND();

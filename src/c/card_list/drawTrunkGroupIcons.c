@@ -2,7 +2,7 @@
 #include "game/gfx.h"
 #include "structs/CardListData.h"
 
-s32 __modsi3(s32 a0, s32 a1);
+s32 __modsi3(s32 value, s32 divisor);
 
 void DrawTrunkGroupIcons(void) {
     s32 group = CardListData.lists[0].group;

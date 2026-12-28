@@ -4,12 +4,12 @@
 #include "structs/EffectContext.h"
 
 s32 EffectDiscardOnBattleDamage(struct CardEffectArgs *args) {
-    s32 v0;
+    s32 result;
     if (EffectContext.handler_step != EFFECT_HANDLER_STEP_START) {
-        v0 = 0;
+        result = 0;
     } else {
         RequestRandomDiscard(OPPONENT(args->player), 1, 1);
-        v0 = EFFECT_HANDLER_STEP_10;
+        result = EFFECT_HANDLER_STEP_10;
     }
-    return v0;
+    return result;
 }

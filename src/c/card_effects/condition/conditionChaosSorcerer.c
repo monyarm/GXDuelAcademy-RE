@@ -3,12 +3,12 @@
 #include "structs/DuelCard.h"
 
 u16 TestCardFlagAt(u32 location, u32 flag);
-s32 ConditionChaosSorcerer(struct CardEffectArgs *args, u32 a1) {
-    s32 v0;
+s32 ConditionChaosSorcerer(struct CardEffectArgs *args, u32 target) {
+    s32 result;
     if (!TestCardFlagAt(args->location, CARD_FLAG_CANNOT_ATTACK)) {
-        v0 = (u16)ConditionOncePerTurn(args, a1);
+        result = (u16)ConditionOncePerTurn(args, target);
     } else {
-        v0 = 0;
+        result = 0;
     }
-    return v0;
+    return result;
 }
