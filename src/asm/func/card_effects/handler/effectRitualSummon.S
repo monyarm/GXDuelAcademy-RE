@@ -289,7 +289,7 @@ EffectRitualSummon:
     ble	.L_loop_3
     ldr	r1, =ritual_table
     ldr	r5, =EffectContext
-    ldr	r2, =EffectContext_unk_809
+    ldr	r2, =EffectContext_summon_record_index
     add	r0, r5, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #2
@@ -301,7 +301,7 @@ EffectRitualSummon:
     add	r2, r4, #0
     movs	r3, #5
     bl	InitCardListScreen
-    ldr	r0, =EffectContext_unk_80A
+    ldr	r0, =EffectContext_candidate_count
     add	r5, r5, r0
     strb	r7, [r5, #0]
     add	r2, r4, #0

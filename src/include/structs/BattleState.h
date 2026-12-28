@@ -14,13 +14,14 @@ enum BattleShown
 /* one player's side of a battle */
 struct BattleSide
 {
-    s32 damage;     /* to the player */
-    u8 destroyed:1; /* the monster */
-    u8 unk_4_1:7;
+    s32 damage;            /* to the player */
+    u8 destroyed:1;        /* the monster */
+    u8 defense_position:1; /* its card was in defense position when the attack was declared */
+    u8 unk_4_2:6;
     u8 unk_5[7];
     s32 values[2]; /* only of the second: what the battle compares, by player */
     u16 shown;     /* and this too: enum BattleShown */
-    u8 unk_16[2];
+    u8 unused_16[2];
 };
 
 /* the attack being carried out (the battle steps _F_08062E78, _F_08067E60, ... run) */
@@ -35,7 +36,9 @@ struct BattleState
     u8 ended:1;
     u16 attacker:8 __attribute__((packed));
     u16 target:8 __attribute__((packed)); /* the location of the attacked monster, 0xFF none */
-    u16 unk_3_5:3;
+    u16 target_defense_position:1;        /* the target card's position when the attack was declared */
+    u16 target_face_up:1;
+    u16 unused_3_7:1;
     u8 unk_4[6];
     u8 step;
     u8 substep;
@@ -43,7 +46,7 @@ struct BattleState
     struct BattleSide sides[2];
     u8 unk_50[0xC];
     u8 monsters[5]; /* the attacked player's when the attack was declared, LOCATION_NONE for an empty zone */
-    u8 unk_61[3];
+    u8 unused_61[3];
 };
 ASSERT_SIZE(BattleState, 0x64); /* cleared by _F_08022B6C */
 

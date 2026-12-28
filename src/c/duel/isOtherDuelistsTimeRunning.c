@@ -32,7 +32,7 @@ s32 IsOtherDuelistsTimeRunning(void) {
             if (!SysState.duel_linked) return DUEL_FIELD->select.turn_player;
             break;
     }
-    switch (EffectContext.unk_7BC_26) {
+    switch (EffectContext.activation_step) {
         case 11:
         case 21:
             return 1;

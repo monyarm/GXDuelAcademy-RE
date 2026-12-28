@@ -236,13 +236,13 @@ EffectFusionSummon:
     bl	StartEffectCardList
     movs	r5, #0
     ldr	r1, =EffectContext
-    ldr	r2, =EffectContext_unk_80A
+    ldr	r2, =EffectContext_candidate_count
     add	r0, r1, r2
     ldrb	r3, [r0, #0]
     cmp	r5, r3
     bge	.L_skip_11
     add	r6, r0, #0
-    ldr	r7, =EffectContext_unk_812
+    ldr	r7, =EffectContext_candidate_locations
     add	r4, r1, r7
 .L_loop_2:
     add	r0, r5, r4
@@ -255,7 +255,7 @@ EffectFusionSummon:
 .L_skip_11:
     ldr	r1, =card_type_category_lut
     ldr	r0, =EffectContext
-    ldr	r2, =EffectContext_unk_809
+    ldr	r2, =EffectContext_summon_record_index
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #4
@@ -405,7 +405,7 @@ EffectFusionSummon:
     add	r5, #1
     ldr	r1, =card_type_category_lut
     ldr	r0, =EffectContext
-    ldr	r2, =EffectContext_unk_809
+    ldr	r2, =EffectContext_summon_record_index
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #4

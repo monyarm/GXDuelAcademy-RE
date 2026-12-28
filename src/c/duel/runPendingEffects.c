@@ -69,7 +69,7 @@ s32 RunPendingEffects(void) {
                     }
                     EffectContext.pending_count--;
                     if (EffectContext.pending_count == 0) EffectContext.pending_step = 0;
-                    EffectContext.unk_7BC_26 = 1;
+                    EffectContext.activation_step = 1;
                     return 1;
             }
         }

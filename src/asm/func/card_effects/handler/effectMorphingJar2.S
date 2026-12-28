@@ -275,7 +275,7 @@ EffectMorphingJar2:
     bl	SendCardToGraveyard
 .L_skip_13:
     ldr	r0, =EffectContext
-    ldr	r5, =EffectContext_unk_7C8_8
+    ldr	r5, =EffectContext_handler_index
     add	r0, r0, r5
     ldrb	r1, [r0, #0]
     add	r1, #1
