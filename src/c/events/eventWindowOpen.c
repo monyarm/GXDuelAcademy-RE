@@ -3,7 +3,7 @@
 #include "structs/RoomDialog.h"
 #include "structs/RoomState.h"
 s32 Div(s32 a, s32 b);
-void DialogFormatSetup(u32 a0, u32 position, u32 size);
+void DialogFormatSetup(u32 text, u32 position, u32 size);
 void DialogSetTextAlignment(u32 alignment);
 
 /* over 10 frames */

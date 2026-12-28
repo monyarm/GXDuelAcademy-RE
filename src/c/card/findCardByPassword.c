@@ -2,18 +2,18 @@
 
 extern u16 card_total_number;
 
-s32 FindCardByPassword(u32 a0) {
-    s32 v0;
-    s32 v1;
-    v0 = 1;
-    while (v0 <= (s32)card_total_number) {
-        if (GetCardPassword((u16)v0) == a0) {
-            v1 = (u16)v0;
-            return v1;
+s32 FindCardByPassword(u32 password) {
+    s32 card;
+    s32 result;
+    card = 1;
+    while (card <= (s32)card_total_number) {
+        if (GetCardPassword((u16)card) == password) {
+            result = (u16)card;
+            return result;
         } else {
-            v0 = v0 + 1;
+            card = card + 1;
         }
     }
-    v1 = 0;
-    return v1;
+    result = 0;
+    return result;
 }

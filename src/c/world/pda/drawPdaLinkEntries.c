@@ -3,7 +3,7 @@
 #include "structs/PdaScreen.h"
 
 void Draw24x24Picture(s32 x, s32 y, s32 tile, u16 palette);
-u16 SlidePda(u32 a0);
+u16 SlidePda(u32 last);
 
 /* moving into place; 1 once they are */
 u16 DrawPdaLinkEntries(void) {

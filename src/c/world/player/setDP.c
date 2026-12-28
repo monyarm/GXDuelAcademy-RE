@@ -3,7 +3,7 @@
 
 void UpdateHeadChecksum(void);
 
-void SetDP(u32 a0) {
-    SaveData.duel_points = a0;
+void SetDP(u32 points) {
+    SaveData.duel_points = points;
     UpdateHeadChecksum();
 }

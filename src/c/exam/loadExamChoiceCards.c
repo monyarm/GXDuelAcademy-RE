@@ -2,7 +2,7 @@
 #include "structs/SysState.h"
 #include "structs/ExamScreen.h"
 
-void LoadGrayColors(u32 a0, u16 a1);
+void LoadGrayColors(u32 color, u16 is_obj);
 void LoadExamCard(s16 text, void *tiles, u16 color, u32);
 void LoadDimmedExamCard(s16 text, void *tiles, u16 color, u32);
 void ShowChoiceInColor(u16);

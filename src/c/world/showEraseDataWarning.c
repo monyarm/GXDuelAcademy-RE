@@ -6,7 +6,7 @@ extern const u8 bg_menu_b_pal_0[];
 extern const u8 ui_system_debug_font_pal[];
 
 s32 ShowEraseDataWarning(void) {
-    volatile u16 *v0;
+    volatile u16 *unused;
     DrawEraseDataWarning();
     BgResetOffsets();
     REG_BG0CNT = BGCNT_PRIO(0) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(26);

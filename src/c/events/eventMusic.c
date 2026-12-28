@@ -1,5 +1,5 @@
 #include "global.h"
 
-s32 EventMusic(u32 a0) {
-    return (u16)EventPlayMusic(a0);
+s32 EventMusic(u32 args) {
+    return (u16)EventPlayMusic(args);
 }

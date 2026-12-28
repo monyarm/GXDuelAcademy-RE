@@ -9,7 +9,7 @@
 
 void DrawYesNoAnswers(u16 choice);
 void PlaySfx(u32 id);
-void ShopDialogueShow(const char *text, u32 expression, u32 a2);
+void ShopDialogueShow(const char *text, u32 expression, u32 waits);
 void CallsFastClearMemory(void *dst, u32 size);
 void CalculatePackNamesWidth(void);
 u16 NextOpenPack(u32 pack, u32 back);

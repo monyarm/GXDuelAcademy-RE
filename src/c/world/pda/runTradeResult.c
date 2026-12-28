@@ -13,7 +13,7 @@
 extern u8 UnkRam_0203B0C0[];
 void DrawTradeSprites(void);
 void LoadCardTradeScreen(s32 page);
-void OpenCardDetailScreen(u32 card, u32 a1, void *a2, void *a3);
+void OpenCardDetailScreen(u32 card, u32 frames_left, void *sprites, void *text_canvas);
 u16 RunCardDetailScreen(void);
 s32 FadeOut(u32 speed);
 s32 FadeIn(u32 speed);

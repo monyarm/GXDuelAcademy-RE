@@ -6,9 +6,9 @@ extern u16 sound_sfx_index[SOUND_COUNT + 1];
 void StopSfx(void);
 void PlaySfx(s32);
 
-s32 EventSound(u8 *a0) {
-    u8 v = a0[0];
-    if (v == 0) StopSfx();
-    else PlaySfx(sound_sfx_index[v]);
+s32 EventSound(u8 *args) {
+    u8 index = args[0];
+    if (index == 0) StopSfx();
+    else PlaySfx(sound_sfx_index[index]);
     return 1;
 }

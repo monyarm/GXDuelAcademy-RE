@@ -1,7 +1,7 @@
 #include "global.h"
 
-s32 EventClearFlag(u16 *a0) {
-    ClearFlag(*a0);
+s32 EventClearFlag(u16 *args) {
+    ClearFlag(*args);
     UpdateHeadChecksum();
     return 1;
 }

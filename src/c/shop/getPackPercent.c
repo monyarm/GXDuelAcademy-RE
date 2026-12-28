@@ -2,7 +2,7 @@
 #include "game/gfx.h"
 #include "packs.h"
 #include "structs/ShopState.h"
-void DrawObjNumber(u32 number, u32 x, u32 y, u32 a3, u32 a4, u32 a5);
+void DrawObjNumber(u32 number, u32 x, u32 y, u32 digits, u32 zeros, u32 palette);
 
 /* opened so far (Dorothy's gift has no list) */
 void GetPackPercent(u16 pack) {

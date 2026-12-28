@@ -1,5 +1,5 @@
 #include "global.h"
 
-s32 F_080E088C(u32 a0, u32 a1, u16 a2, u32 a3) {
-    return DrawText(a0, a1, a2, a3);
+s32 F_080E088C(u32 x, u32 y, u16 color, u32 text) {
+    return DrawText(x, y, color, text);
 }

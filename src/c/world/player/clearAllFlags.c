@@ -2,13 +2,13 @@
 #include "structs/SaveData.h"
 
 void ClearAllFlags(void) {
-    u16 *v0;
-    u32 v1;
-    v1 = 0;
+    u16 *unused;
+    u32 i;
+    i = 0;
     do {
-        SaveData.flags[v1] = 0;
-        v1 = v1 + 1;
-    } while (v1 <= 11);
+        SaveData.flags[i] = 0;
+        i = i + 1;
+    } while (i <= 11);
     UpdateHeadChecksum();
     return;
 }

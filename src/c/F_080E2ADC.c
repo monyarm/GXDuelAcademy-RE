@@ -1,6 +1,6 @@
 #include "global.h"
 
-s32 F_080E2ADC(s32 a0, s32 a1, s32 a2) {
-    LoadDataInWordChuncks(a1, a0, (a2 + 1) / 2 * 2, a0);
-    return (a2 + 1) / 2;
+s32 F_080E2ADC(s32 src, s32 dst, s32 size) {
+    LoadDataInWordChuncks(dst, src, (size + 1) / 2 * 2, src);
+    return (size + 1) / 2;
 }

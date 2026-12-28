@@ -1,6 +1,6 @@
 #include "global.h"
 
-void F_080F15CC(u8 *a0) {
-    a0[14] = 0;
-    a0[14] = SoundNoteInit(a0);
+void F_080F15CC(u8 *voice) {
+    voice[14] = 0;
+    voice[14] = SoundNoteInit(voice);
 }

@@ -4,8 +4,8 @@
 
 extern s32 calendar_month_table[];
 
-void DrawMonthName(u32 a0) {
-    s32 name = calendar_month_table[a0 - 1];
+void DrawMonthName(u32 month) {
+    s32 name = calendar_month_table[month - 1];
     u16 width;
 
     TextState.large = 1;

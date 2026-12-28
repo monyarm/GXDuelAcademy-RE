@@ -1,8 +1,8 @@
 #include "global.h"
 
-void ClearShopTextRow(u16 a0, u16 a1) {
-    u32 n = a1;
-    u16 *p = (u16 *)(BG_TILE_ADDRESS(0, 128)) + a0;
+void ClearShopTextRow(u16 at, u16 width) {
+    u32 n = width;
+    u16 *p = (u16 *)(BG_TILE_ADDRESS(0, 128)) + at;
 
     while (n != 0) {
         p[0] = 186;

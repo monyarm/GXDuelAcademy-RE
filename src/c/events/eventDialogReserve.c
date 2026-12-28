@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/RoomDialog.h"
 
-void DialogFormatSetup(u32 a0, u32 position, u32 size);
+void DialogFormatSetup(u32 text, u32 position, u32 size);
 void DialogSetTextAlignment(u32 alignment);
 
 s32 EventDialogReserve(void) {
