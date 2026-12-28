@@ -1,14 +1,14 @@
 #include "global.h"
 
-void FormatTimeMMSS(u32 a0, u8 *a1) {
-    s32 v0;
-    s32 v1;
-    v0 = __divsi3(a0, 60);
-    v1 = __modsi3(a0, 60);
-    *a1 = __modsi3(__divsi3(v0, 10), 10) + 48;
-    a1[1] = __modsi3(v0, 10) + 48;
-    a1[2] = 58;
-    a1[3] = __modsi3(__divsi3(v1, 10), 10) + 48;
-    a1[4] = __modsi3(v1, 10) + 48;
-    a1[5] = 0;
+void FormatTimeMMSS(u32 seconds, u8 *out) {
+    s32 minutes;
+    s32 remaining_seconds;
+    minutes = __divsi3(seconds, 60);
+    remaining_seconds = __modsi3(seconds, 60);
+    *out = __modsi3(__divsi3(minutes, 10), 10) + 48;
+    out[1] = __modsi3(minutes, 10) + 48;
+    out[2] = 58;
+    out[3] = __modsi3(__divsi3(remaining_seconds, 10), 10) + 48;
+    out[4] = __modsi3(remaining_seconds, 10) + 48;
+    out[5] = 0;
 }

@@ -1,5 +1,5 @@
 #include "global.h"
 
-void CopyObjTile(u16 a0, u16 a1) {
-    LoadDataInWordChuncks(a0 * 32 + (u32)&OBJ_VRAM, a1 * 32 + (u32)&OBJ_VRAM, 32);
+void CopyObjTile(u16 dst, u16 src) {
+    LoadDataInWordChuncks(dst * 32 + (u32)&OBJ_VRAM, src * 32 + (u32)&OBJ_VRAM, 32);
 }

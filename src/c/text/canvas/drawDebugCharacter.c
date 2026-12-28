@@ -2,8 +2,8 @@
 
 extern const u16 debug_font[][4];
 
-void DrawDebugCharacter(u8 c, s32 x, s32 y, u8 color) {
-    const u16 *glyph = debug_font[c];
+void DrawDebugCharacter(u8 character, s32 x, s32 y, u8 color) {
+    const u16 *glyph = debug_font[character];
     s32 i;
     for (i = 4; i != 0; i--) {
         u16 rows = *glyph++;

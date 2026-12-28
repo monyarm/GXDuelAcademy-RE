@@ -1,6 +1,6 @@
 #include "global.h"
 
-void DrawDebugCharacter(u8 c, s32 x, s32 y, u16 color);
+void DrawDebugCharacter(u8 character, s32 x, s32 y, u16 color);
 
 /* x is its last digit's */
 void DrawDebugNumber(s32 x, s32 y, u16 color, s32 number) {

@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/SoundDriver.h"
 
-void StartSfxAtVolume(s32 a0, u32 a1) {
+void StartSfxAtVolume(s32 sound, u32 volume) {
     StartSfx();
-    SoundDriver.sfx_volume = a1;
+    SoundDriver.sfx_volume = volume;
 }

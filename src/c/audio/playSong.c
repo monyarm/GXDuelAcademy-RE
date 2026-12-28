@@ -1,5 +1,5 @@
 #include "global.h"
 
-void PlaySong(u32 a0) {
-    RequestSong(a0, 0);
+void PlaySong(u32 song) {
+    RequestSong(song, 0);
 }

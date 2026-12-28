@@ -1,10 +1,10 @@
 #include "global.h"
 
-void PcmNoteOn(u8 *a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) {
-    s32 v0;
-    a0[14] = 0;
-    v0 = SoundNoteInit(a0, a1, a2, a5);
-    a0[16] = a3;
-    a0[17] = a4;
-    a0[14] = v0;
+void PcmNoteOn(u8 *voice, u32 sample_id, u32 volume, u32 volume_right, u32 volume_left, u32 note) {
+    s32 flags;
+    voice[14] = 0;
+    flags = SoundNoteInit(voice, sample_id, volume, note);
+    voice[16] = volume_right;
+    voice[17] = volume_left;
+    voice[14] = flags;
 }

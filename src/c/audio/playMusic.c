@@ -2,9 +2,9 @@
 
 extern u16 CurrentMusic;
 
-void PlayMusic(u32 a0) {
-    if (CurrentMusic != a0) {
-        CurrentMusic = a0;
-        PlaySong(a0);
+void PlayMusic(u32 song) {
+    if (CurrentMusic != song) {
+        CurrentMusic = song;
+        PlaySong(song);
     }
 }

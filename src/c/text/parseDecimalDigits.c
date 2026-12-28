@@ -1,21 +1,21 @@
 #include "global.h"
 
-s32 ParseDecimalDigits(u32 a0, u32 a1) {
-    u8 *v0;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    v2 = 1;
-    v3 = a1;
-    v0 = (u8 *)(a0 + (a1 - v2));
-    v2 = 0;
-    v1 = 1;
-    while (v3 != 0) {
-        v2 = v2 + (((*v0) - 48) * v1);
-        v1 = v1 * 10;
-        v3 = v3 - 1;
-        v0 = v0 - 1;
+s32 ParseDecimalDigits(u32 text, u32 digits) {
+    u8 *p;
+    s32 place;
+    s32 value;
+    s32 remaining;
+    value = 1;
+    remaining = digits;
+    p = (u8 *)(text + (digits - value));
+    value = 0;
+    place = 1;
+    while (remaining != 0) {
+        value = value + (((*p) - 48) * place);
+        place = place * 10;
+        remaining = remaining - 1;
+        p = p - 1;
     }
 
-    return v2;
+    return value;
 }

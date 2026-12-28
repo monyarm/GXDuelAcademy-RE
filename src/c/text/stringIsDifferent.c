@@ -1,9 +1,9 @@
 #include "global.h"
 
-s32 StringIsDifferent(u8 *a0, u8 *a1, s32 a2) {
-    while (a2 != 0) {
-        if (*a0++ != *a1++) return 1;
-        a2--;
+s32 StringIsDifferent(u8 *first, u8 *second, s32 length) {
+    while (length != 0) {
+        if (*first++ != *second++) return 1;
+        length--;
     }
     return 0;
 }

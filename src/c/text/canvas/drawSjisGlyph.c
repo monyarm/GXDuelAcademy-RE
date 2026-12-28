@@ -1,5 +1,5 @@
 #include "global.h"
 
-s32 DrawSjisGlyph(u16 a0, u32 a1, u32 a2, u16 a3) {
-    return DrawGlyph(FindGlyph(a0), a1, a2, a3);
+s32 DrawSjisGlyph(u16 character, u32 x, u32 y, u16 color) {
+    return DrawGlyph(FindGlyph(character), x, y, color);
 }

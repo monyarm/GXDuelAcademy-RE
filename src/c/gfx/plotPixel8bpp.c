@@ -1,6 +1,6 @@
 #include "global.h"
 
-/* a pixel of the BG tiles at 0x6004000, which VRAM only takes in words; canvas: the first tile (counted in tiles of
+/* a pixel of the BG tiles at BG_TILE_ADDRESS(1, 0), which VRAM only takes in words; canvas: the first tile (counted in tiles of
    16 colors) | the width in tiles << 16 */
 void PlotPixel8bpp(u32 x, u32 y, u8 color, u32 canvas) {
     u16 tile = canvas;

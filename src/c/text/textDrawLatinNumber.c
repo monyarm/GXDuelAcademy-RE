@@ -1,15 +1,15 @@
 #include "global.h"
 
-s32 DrawAsciiGlyph(u8 a0, s32 a1, s32 a2, u16 a3);
-s32 __divsi3(s32 a0, s32 a1);
-s32 __modsi3(s32 a0, s32 a1);
+s32 DrawAsciiGlyph(u8 character, s32 x, s32 y, u16 color);
+s32 __divsi3(s32 numerator, s32 denominator);
+s32 __modsi3(s32 numerator, s32 denominator);
 
-void TextDrawLatinNumber(s32 a0, s32 a1, u16 a2, s32 a3, s32 a4) {
-    u16 r7 = a2;
+void TextDrawLatinNumber(s32 x, s32 y, u16 color, s32 number, s32 digits) {
+    u16 text_color = color;
 
-    while (a4 != 0) {
-        a0 -= DrawAsciiGlyph((u8)(__modsi3(a3, 10) + 0x30), a0, a1, r7);
-        a3 = __divsi3(a3, 10);
-        a4--;
+    while (digits != 0) {
+        x -= DrawAsciiGlyph((u8)(__modsi3(number, 10) + 0x30), x, y, text_color);
+        number = __divsi3(number, 10);
+        digits--;
     }
 }

@@ -1,11 +1,11 @@
 #include "global.h"
 
 /* strcmp */
-s32 CompareStrings(const u8 *a, const u8 *b) {
-    while (*a == *b) {
-        if (*a == 0) return 0;
-        a++;
-        b++;
+s32 CompareStrings(const u8 *first, const u8 *second) {
+    while (*first == *second) {
+        if (*first == 0) return 0;
+        first++;
+        second++;
     }
-    return *a - *b;
+    return *first - *second;
 }

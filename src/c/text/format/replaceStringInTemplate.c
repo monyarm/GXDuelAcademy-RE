@@ -1,6 +1,6 @@
 #include "global.h"
 
-void StrCat(u8 *a0, u8 *a1);
+void StrCat(u8 *dst, u8 *src);
 
 void ReplaceStringInTemplate(u8 *dst, u8 *src, u8 *ins) {
     while (*src != 0) {

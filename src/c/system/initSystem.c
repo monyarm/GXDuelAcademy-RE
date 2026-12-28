@@ -18,8 +18,8 @@ extern u8 UnkRam_03000024[];
 
 /* sets the console up: clears the memory, copies the interrupt handler to RAM and starts with the boot screens */
 void InitSystem(void) {
-    DmaFill32(3, 0, 0x02000000, 0x40000);
-    DmaFill32(3, 0, 0x03000000, 0x7600);
+    DmaFill32(3, 0, (u32)&EWRAM, 0x40000);
+    DmaFill32(3, 0, (u32)&IWRAM, 0x7600);
     FastClearMemory(&SysState, 0x22C);
     JustReturns_080E83F4();
     DebugPrintf(str_start_initialize_n);

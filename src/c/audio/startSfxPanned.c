@@ -1,6 +1,6 @@
 #include "global.h"
 
-void StartSfxPanned(s32 a0, u32 a1) {
+void StartSfxPanned(s32 sound, u32 pan) {
     StartSfx();
-    SetRequestedSfxPan(a1);
+    SetRequestedSfxPan(pan);
 }
