@@ -236,15 +236,20 @@ cut:
         src = '''event 9001:
     if not flag got_dorm: jump out
     if has_gift_card
+
     if has_spare_card:
         no:
             end
+
     ask_name:
         entered: jump out
+
     duel jaden:
         win: jump out
+
         otherwise:
             set_counter test_timer 3
+
             by_exam_topic:
                 battle: jump out
                 spells: jump out
@@ -348,6 +353,7 @@ end
     stage:
         background duel_academy_classroom
         background duel_academy_classroom night
+
     edit deck
     skill exam
     show test results
@@ -412,6 +418,7 @@ end
                 '    timed_duel 3:\n'
                 '        win:\n'
                 '            end\n'
+                '\n'
                 '        otherwise:\n'
                 '            pause 4\n'
                 '            end\n')
@@ -451,6 +458,48 @@ end
                '        end\n'
                'end\n')
         self.assertEqual(eventcheck.warnings([self.parse(src)]), [])
+
+    def test_format_evt(self):
+        src = ('event 9001:  # test\n'
+               '\tstage:\n'
+               '\t    background duel_academy_classroom  # field   \n'
+               '    npc jaden happy center   \n'
+               '\n\n\n'
+               '    jaden "Hi"  # hello\n'
+               '    jaden "Again"\n'
+               '    syrus "Hey"\n'
+               '    if flag got_dorm:\n'
+               '        jump out\n'
+               '    ask "Go?":\n'
+               '        yes:\n'
+               '            wait 3\n'
+               '            jump out\n'
+               '    end\n'
+               'label out:\n'
+               '    end   \n')
+        expected = ('event 9001:  # test\n'
+                    '    stage:\n'
+                    '        background duel_academy_classroom  # field\n'
+                    '\n'
+                    '    npc jaden happy center\n'
+                    '\n'
+                    '    jaden "Hi"  # hello\n'
+                    '    jaden "Again"\n'
+                    '\n'
+                    '    syrus "Hey"\n'
+                    '\n'
+                    '    if flag got_dorm: jump out\n'
+                    '\n'
+                    '    ask "Go?":\n'
+                    '        yes:\n'
+                    '            wait 3\n'
+                    '            jump out\n'
+                    '    end\n'
+                    '\n'
+                    'label out:\n'
+                    '    end\n')
+        self.assertEqual(eventfile.format_evt(src), expected)
+        self.assertEqual(eventfile.format_evt(expected), expected)
 
 class TestDuels(unittest.TestCase):
     def test_pairs(self):

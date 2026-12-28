@@ -180,6 +180,10 @@ for all files together (`tools/gxda/eventids.py`):
 
 An event with a number above 1223 makes the table longer. When the ROM-derived `.evt` files are present, `tools/validate_data.py` also checks that `event_labels.jsonc` and `event_ids.jsonc` agree with the derived script and text numbering.
 
+## Formatting
+
+`tools/gxda/eventfile.py` has `format_evt`, and `python3 tools/format_evt.py [--check] [files...]` formats the `.evt` files in place (all `src/data/events/*.evt` by default). It normalizes indentation to four spaces, removes trailing spaces, collapses repeated blank lines, puts blank lines around stage blocks, dialogue paragraphs, branch blocks and top-level labels, keeps `#` comments, and folds a branch whose body is only a `jump` back onto one line (`win: jump won`). It does not add comments, align columns, or wrap long lines.
+
 ## JP
 
 JP has the same scripts. Next to a US or EU ROM only its texts are extracted, to

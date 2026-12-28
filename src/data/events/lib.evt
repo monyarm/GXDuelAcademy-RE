@@ -6,6 +6,7 @@
 scene <who> approaches [<mood=neutral>] [music <song=duel_challenge>]:
     stage:
         npc <who> <mood> off_right facing left
+
     play music <song>
     pause 30
     window show
@@ -15,6 +16,7 @@ scene <who> approaches [<mood=neutral>] [music <song=duel_challenge>]:
 scene <who> strolls by [<mood=neutral>]:
     stage:
         npc <who> <mood> off_left_2 facing right
+
     window show
     play sound stop
     move <who> center 30
@@ -33,6 +35,7 @@ scene <who> returns [<mood=neutral>] [facing <side=left>] [music <song=song_of_t
     stage:
         window
         npc <who> <mood> center facing <side>
+
     play music <song>
 
 # The same without music.

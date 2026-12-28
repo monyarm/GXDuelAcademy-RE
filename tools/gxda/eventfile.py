@@ -288,6 +288,138 @@ def _quoted(text: Text) -> str:
 
 
 @functools.cache
+def _split_evt_comment(line):
+    quoted = escaped = False
+    for i, ch in enumerate(line):
+        if quoted:
+            if escaped:
+                escaped = False
+            elif ch == '\\':
+                escaped = True
+            elif ch == '"':
+                quoted = False
+        elif ch == '"':
+            quoted = True
+        elif ch == '#':
+            return line[:i], line[i:]
+    return line, ''
+
+
+def _evt_speaker(code, characters):
+    if '"' not in code:
+        return None
+    if code.startswith('"'):
+        return ''
+    words = code.split()
+    if words[0] == 'say':
+        return words[1] if len(words) > 1 and words[1] in characters else ''
+    return words[0] if words[0] in characters else None
+
+
+def _evt_branch_header(indent, code):
+    return indent > 0 and code.endswith(':')
+
+
+def format_evt(src: str) -> str:
+    """Canonical spacing and line layout for a .evt file, preserving # comments."""
+    expanded = [line.expandtabs(4) for line in src.splitlines()]
+    parsed = []
+    for line in expanded:
+        code, comment = _split_evt_comment(line)
+        stripped = code.strip()
+        leading = len(code) - len(code.lstrip(' '))
+        parsed.append((comment.rstrip(), leading, stripped))
+
+    stack = [0]
+    last_leading = 0
+    records = []
+    for comment, leading, stripped in parsed:
+        if not stripped and not comment:
+            records.append({'kind': 'blank', 'indent': 0, 'code': '', 'comment': ''})
+            continue
+        if stripped:
+            if leading > last_leading:
+                stack.append(leading)
+            else:
+                while len(stack) > 1 and leading < stack[-1]:
+                    stack.pop()
+                if leading > stack[-1]:
+                    stack.append(leading)
+            indent = 4 * (len(stack) - 1)
+            last_leading = leading
+        else:
+            indent = 4 * max((i for i, v in enumerate(stack) if v <= leading), default=0)
+        if not stripped:
+            records.append({'kind': 'comment', 'indent': indent, 'code': '', 'comment': comment})
+        else:
+            records.append({'kind': 'code', 'indent': indent, 'code': stripped, 'comment': comment})
+
+    collapsed = []
+    i = 0
+    while i < len(records):
+        rec = records[i]
+        if (rec['kind'] == 'code' and _evt_branch_header(rec['indent'], rec['code'])
+                and not rec['comment'] and i + 1 < len(records)):
+            nxt = records[i + 1]
+            after = records[i + 2] if i + 2 < len(records) else None
+            if (nxt['kind'] == 'code' and nxt['indent'] == rec['indent'] + 4
+                    and nxt['code'].startswith('jump ') and not nxt['comment']
+                    and (after is None or after['kind'] == 'blank'
+                         or (after['kind'] == 'code' and after['indent'] <= rec['indent']))):
+                collapsed.append({**rec, 'code': rec['code'] + ' ' + nxt['code']})
+                i += 2
+                continue
+        collapsed.append(rec)
+        i += 1
+
+    characters = set(events.enums()['character'][1])
+    out = []
+    prev_code = None
+
+    def add_blank():
+        if out and out[-1] != '':
+            out.append('')
+
+    for rec in collapsed:
+        kind = rec['kind']
+        if kind == 'blank':
+            add_blank()
+            continue
+        if kind == 'comment':
+            out.append(' ' * rec['indent'] + rec['comment'])
+            continue
+        code, indent = rec['code'], rec['indent']
+        header = indent == 0 and (code.startswith('event ') or code.startswith('label ')
+                                  or code.startswith('scene ') or code == 'cut:')
+        branch_header = _evt_branch_header(indent, code)
+        prev_line = out[-1] if out else None
+        prev_comment = bool(prev_line) and prev_line.lstrip().startswith('#')
+        add = False
+        if out and prev_line != '' and not prev_comment:
+            if header:
+                add = True
+            elif branch_header and prev_code is not None:
+                if prev_code['indent'] >= indent or not prev_code['code'].endswith(':'):
+                    add = True
+            elif prev_code is not None:
+                cur_speaker = _evt_speaker(code, characters)
+                prev_speaker = _evt_speaker(prev_code['code'], characters)
+                if prev_code['indent'] > indent and code != 'end':
+                    add = True
+                elif prev_code['indent'] == indent and (
+                        (cur_speaker is not None and prev_speaker is not None and cur_speaker != prev_speaker)
+                        or ((cur_speaker is not None) != (prev_speaker is not None))):
+                    add = True
+        if add:
+            add_blank()
+        line = ' ' * indent + code + (('  ' + rec['comment']) if rec['comment'] else '')
+        out.append(line)
+        prev_code = rec
+    while out and out[-1] == '':
+        out.pop()
+    return '\n'.join(out) + '\n' if out else ''
+
+
 def label_names() -> dict:
     return {f'@{n}': s for n, s in jsonc.load_jsonc(LABEL_NAMES).items()}
 
@@ -357,7 +489,7 @@ def dump(scripts: list) -> str:
     if (cut := sorted((t for s in scripts for t in s.cut), key=lambda t: t.id)):
         w.cut(cut)
     lines = [re.sub('( *npc .*) facing left$', r'\1', ln) for ln in eventlib.fold(w.out)]
-    return '\n'.join(lines) + '\n'
+    return format_evt('\n'.join(lines) + '\n')
 
 
 # ---- reading
