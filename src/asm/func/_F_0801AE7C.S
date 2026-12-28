@@ -82,7 +82,7 @@ F_0801AE7C:
     cmp	r1, r0
     bhi	.L_skip_8
     movs	r0, #12
-    bl	F_080086EC
+    bl	ClearShownQuote
     movs	r5, #12
 .L_skip_8:
     ldr	r0, [r4, #0]
@@ -90,7 +90,7 @@ F_0801AE7C:
     bhi	.L_skip_9
     movs	r5, #13
     movs	r0, #13
-    bl	F_080086EC
+    bl	ClearShownQuote
 .L_skip_9:
     cmp	r5, #13
     bne	.L_skip_5

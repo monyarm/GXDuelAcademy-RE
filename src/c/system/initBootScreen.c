@@ -7,7 +7,7 @@ void SetTextCanvas(void *canvas);
 void BgResetOffsets(void);
 void SetScreenWhite(void);
 
-s32 F_08000E58(void) {
+s32 InitBootScreen(void) {
     SysState.gfx_flags = 0;
     ResetBgAffine();
     SetTextCanvas(&ScreenWork);

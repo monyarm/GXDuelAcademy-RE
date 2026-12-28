@@ -87,7 +87,7 @@ F_08077078:
     ldr	r0, =0x00008026
     bl	QueueAction
     movs	r0, #5
-    bl	F_080086EC
+    bl	ClearShownQuote
     ldr	r0, =SysState
     movs	r3, #130
     lsl	r3, r3, #2
@@ -183,7 +183,7 @@ F_08077078:
     add	r1, r5, #0
     bl	QueueActionParam
     movs	r0, #7
-    bl	F_080086EC
+    bl	ClearShownQuote
     ldr	r0, =SysState
     movs	r2, #130
     lsl	r2, r2, #2

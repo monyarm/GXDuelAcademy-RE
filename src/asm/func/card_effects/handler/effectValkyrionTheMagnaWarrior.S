@@ -89,7 +89,7 @@ EffectValkyrionTheMagnaWarrior:
     mov	r2, r8
     ldrb	r0, [r2, #0]
     str	r3, [sp, #0]
-    bl	F_0806FA18
+    bl	GetMagnetWarriorCardId
     ldr	r3, [sp, #0]
     cmp	r4, r0
     bne	.L_skip_4

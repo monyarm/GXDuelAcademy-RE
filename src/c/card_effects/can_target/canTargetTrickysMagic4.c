@@ -12,7 +12,7 @@ s32 CanTargetTrickysMagic4(struct CardEffectArgs *args, u16 target) {
     return 0;
 }
 
-s32 F_0802C578(struct CardEffectArgs *args, u16 target) {
+s32 CanTargetTheCreatorInHand(struct CardEffectArgs *args, u16 target) {
     if (LOCATION_CARD(target).zone != PLAYER_ZONE(args->player, ZONE_HAND)) return 0;
     if (card_number_to_id[LOCATION_CARD(target).card] != CARD_THE_CREATOR) return 0;
     return 1;

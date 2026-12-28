@@ -10,7 +10,7 @@
 extern const StepFunc room_steps[];
 
 void CountRoomFrame(void);
-void F_0809E0A4(void);
+void UpdateRoomFrame(void);
 
 s32 RunRoom(void) {
     s32 step;
@@ -25,7 +25,7 @@ s32 RunRoom(void) {
             RoomState.step_started = 0;
         }
         current = SysState.step_1;
-        if (HAS_FRAME_WORK(current)) F_0809E0A4();
+        if (HAS_FRAME_WORK(current)) UpdateRoomFrame();
         return 0;
     }
     return 1;

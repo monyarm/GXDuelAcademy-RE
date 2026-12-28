@@ -7,7 +7,7 @@ void AnimateRoomCorner(void);
 void RunRoomDialogue(void);
 void UpdateRoomNpcs(void);
 
-void F_0809E0A4(void) {
+void UpdateRoomFrame(void) {
     if (!RoomState.background_off) {
         F_0809C8F8();
         AnimateRoomCorner();

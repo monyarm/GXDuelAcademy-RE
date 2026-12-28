@@ -495,7 +495,7 @@ RunAiSummon:
     b	.L_loop_4
 .L_skip_34:
     movs	r0, #5
-    bl	F_080086EC
+    bl	ClearShownQuote
     ldr	r0, =SysState
     movs	r7, #130
     lsl	r7, r7, #2
@@ -526,7 +526,7 @@ RunAiSummon:
     .ltorg
 .L_skip_33:
     movs	r0, #7
-    bl	F_080086EC
+    bl	ClearShownQuote
     ldr	r0, =SysState
     movs	r1, #130
     lsl	r1, r1, #2
@@ -596,7 +596,7 @@ RunAiSummon:
     cmp	r1, #15
     bne	.L_skip_39
     movs	r0, #5
-    bl	F_080086EC
+    bl	ClearShownQuote
     ldr	r0, =SysState
     movs	r2, #130
     lsl	r2, r2, #2
@@ -630,7 +630,7 @@ RunAiSummon:
     add	r1, r5, #0
     bl	QueueActionParam
     movs	r0, #7
-    bl	F_080086EC
+    bl	ClearShownQuote
     ldr	r0, =SysState
     movs	r3, #130
     lsl	r3, r3, #2

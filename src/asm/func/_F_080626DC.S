@@ -135,7 +135,7 @@ F_080626DC:
     cmp	r2, r0
     bcs	.L_skip_7
     movs	r0, #8
-    bl	F_080086EC
+    bl	ClearShownQuote
     movs	r3, #1
 .L_skip_7:
     cmp	r3, #0

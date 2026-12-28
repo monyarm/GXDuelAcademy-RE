@@ -93,7 +93,7 @@ F_08076CD0:
     .ltorg
 .L_loop:
     movs	r0, #5
-    bl	F_080086EC
+    bl	ClearShownQuote
     ldr	r0, =SysState
     movs	r3, #130
     lsl	r3, r3, #2
@@ -359,7 +359,7 @@ F_08076CD0:
     ldr	r0, =0x0000803A
     bl	QueueActionParam
     movs	r0, #7
-    bl	F_080086EC
+    bl	ClearShownQuote
     ldr	r0, =SysState + SysState_duel_kind
     ldrh	r0, [r0, #0]
     lsl	r4, r0, #22
@@ -378,7 +378,7 @@ F_08076CD0:
     ldr	r0, =0x00008001
     bl	QueueActionParam
     movs	r0, #6
-    bl	F_080086EC
+    bl	ClearShownQuote
     ldr	r1, =SysState + SysState_duel_kind
     ldrh	r1, [r1, #0]
     lsl	r4, r1, #22

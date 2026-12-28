@@ -14,7 +14,7 @@ void F_08076660(void);
 s32 F_08079200(u32 player, u32 location);
 s32 CanActivateOutsideChain(u32 player, u32 location);
 s32 CanEnterBattlePhase(u32 player);
-void F_080086EC(u32);
+void ClearShownQuote(u32);
 const char *GetCardName(u32 location);
 void ShowEffectActivationDialogue(u32 character, u32 a1, const char *name, u32 a3);
 void TriggerCardEffectEvent(u32 player, u16 event, u32 cards);
@@ -93,7 +93,7 @@ u16 RunAiBattlePhase(void) {
 
                                 QueueActionParams(PLAYER_ACTION(1, ACTION_REFRESH_SELECTED_CARD), location,
                                                   1);
-                                F_080086EC(6);
+                                ClearShownQuote(6);
                                 ShowEffectActivationDialogue(SysState.duel_opponent, 6, GetCardName(location),
                                                              0);
                                 trigger = EFFECT_TRIGGER(1, 0, ORIGIN_MONSTER, 0);
