@@ -6,7 +6,7 @@
 
 void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
 s32 QueueDuelCommand(u16 command, const void *data, u32 size);
-void QueueDuelCommandOneArg(u16 command, u16 arg);
+void QueueDuelCommandOneArg(u16 command, u16 value);
 void ShowChain(struct CardChain *chain, u32);
 s32 IsChainShown(void);
 void SetPendingCardEffectArgs(struct CardEffectArgs *args, struct CardEffectArgs *target);

@@ -1,5 +1,5 @@
 #include "global.h"
 
-s32 FindEmptySpellTrapZone(u32 a0) {
-    return FindFreeSpellTrapZone(a0, 0);
+s32 FindEmptySpellTrapZone(u32 player) {
+    return FindFreeSpellTrapZone(player, 0);
 }

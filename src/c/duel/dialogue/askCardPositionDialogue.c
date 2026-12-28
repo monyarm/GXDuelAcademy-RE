@@ -1,7 +1,7 @@
 #include "global.h"
 
-void AskCardPositionDialogue(u32 a0, u16 a1, u16 a2) {
-    CreateCardPositionDialogue(a0, a1, a2);
+void AskCardPositionDialogue(u32 question, u16 card, u16 player) {
+    CreateCardPositionDialogue(question, card, player);
     DrawQuestion();
 }
 

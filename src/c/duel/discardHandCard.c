@@ -1,13 +1,13 @@
 #include "global.h"
 
-s32 DiscardHandCard(u32 a0, u32 a1, u16 a2) {
-    u8 v0;
-    s32 v1;
-    v0 = GetCardLocationAtSlot(a0, 15, a1, a1);
-    if (v0 == 255) {
-        v1 = 0;
+s32 DiscardHandCard(u32 player, u32 hand_index, u16 by_opponent) {
+    u8 location;
+    s32 result;
+    location = GetCardLocationAtSlot(player, 15, hand_index, hand_index);
+    if (location == 255) {
+        result = 0;
     } else {
-        v1 = (u16)DiscardCard(a0, v0, a2);
+        result = (u16)DiscardCard(player, location, by_opponent);
     }
-    return v1;
+    return result;
 }

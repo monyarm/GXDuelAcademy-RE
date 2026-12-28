@@ -4,12 +4,12 @@
 #include "structs/DuelFieldState.h"
 
 extern const StepFunc duel_card_list_steps[];
-void InitCardListScreen(u16 a0, u16 a1, u32 a2, u16 a3);
+void InitCardListScreen(u16 screen, u16 required, u32 chosen, u16 kind);
 
 /* 1 when it is over */
-u32 RunDuelCardList(const u16 *a0, const u16 *a1, u32 a2, u16 a3) {
+u32 RunDuelCardList(const u16 *screen, const u16 *required, u32 chosen, u16 kind) {
     if (DuelFieldState.step == 0) {
-        InitCardListScreen(*a0, *a1, a2, a3);
+        InitCardListScreen(*screen, *required, chosen, kind);
         DuelFieldState.step = 1;
         return 0;
     }

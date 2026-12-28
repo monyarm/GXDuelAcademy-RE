@@ -11,8 +11,8 @@ void CreateCardPositionDialogue(const char *question, u16 card, u16 player) {
     PromptState.player = player;
 }
 
-void F_08079EA4(const char *question, u32 a1, u32 a2, u16 a3) {
+void F_08079EA4(const char *question, u32 unused1, u32 unused2, u16 unused_802) {
     CreateQuestion(question);
-    PromptState.unused_802 = a3;
+    PromptState.unused_802 = unused_802;
     PromptState.kind = PROMPT_UNUSED;
 }

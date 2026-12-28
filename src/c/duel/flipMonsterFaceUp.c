@@ -6,7 +6,7 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/MonsterRecord.h"
 
-s32 FinishSummon(u32 player, u32 location, u32 a2, u32 a3);
+s32 FinishSummon(u32 player, u32 location, u32 kind, u32 flags);
 s32 CanActivateOutsideChain(u32 player, u32 location);
 void TriggerCardEffectEventAtLocation(u32, u32);
 s32 CountCardInZones(u16 card, s32 exclude, u32 players, u32 zones, s32 states, s32 flags);

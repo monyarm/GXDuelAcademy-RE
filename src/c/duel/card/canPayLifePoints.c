@@ -2,7 +2,7 @@
 #include "card_ids.h"
 #include "game/duel.h"
 #include "structs/Duelist.h"
-u32 FindCardInZones(u32 id, u32 player, u32 mode, u32 zones, u32 flags, u32 a5, u8 *from);
+u32 FindCardInZones(u32 id, u32 player, u32 mode, u32 zones, u32 flags, u32 first_only, u8 *from);
 
 /* each Chain Energy on the field makes a card used from the hand cost 500 more */
 s32 CanPayLifePoints(u32 player, s32 location, u32 cost) {

@@ -5,7 +5,7 @@
 #include "structs/BattleState.h"
 #include "structs/Duelist.h"
 
-void F_080205E0(struct BattleState *battle, u32 player, u16 a2);
+void F_080205E0(struct BattleState *battle, u32 player, u16 zero_atk);
 
 /* tries out an attack; a monster that removes the one it fights counts as destroying it, but the test takes a
    card's number for its id and never succeeds */

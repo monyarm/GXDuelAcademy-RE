@@ -4,10 +4,10 @@
 void FlushTargetSelectRequest(void);
 
 /* asks a player for something */
-void SetTargetSelectRequest(u32 player, u32 request, u16 arg, u16 arg2) {
+void SetTargetSelectRequest(u32 player, u32 request, u16 request_arg0, u16 request_arg1) {
     DUEL_FIELD->select.request_player = player;
     DUEL_FIELD->select.request = (u16)request;
-    DUEL_FIELD->select.request_args[0] = arg;
-    DUEL_FIELD->select.request_args[1] = arg2;
+    DUEL_FIELD->select.request_args[0] = request_arg0;
+    DUEL_FIELD->select.request_args[1] = request_arg1;
     FlushTargetSelectRequest();
 }

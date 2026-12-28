@@ -9,7 +9,7 @@
 s32 GetFieldInEffect(void);
 s32 CountMonsters(u32 player);
 u16 WouldMonsterHelpAi(u32 location);
-s32 PickListCardForAi(u32 card, u32 a1);
+s32 PickListCardForAi(u32 card, u32 list);
 
 s32 AiWantsToActivate(s32 player, s32 location) {
     s32 i;

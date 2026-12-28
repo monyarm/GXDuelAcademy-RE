@@ -2,8 +2,8 @@
 #include "strings/system_string.h"
 #include "structs/CardEffectArgs.h"
 
-inline int inline_fn(int arg0) {
-    return arg0;
+inline int inline_fn(int value) {
+    return value;
 }
 
 #define LABEL_CASE(name, value, label) \

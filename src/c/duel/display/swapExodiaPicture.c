@@ -4,7 +4,7 @@
 void CopyWords64(void *dst, const void *src, u32 size);
 
 /* the other picture of the attack in place of the one shown; BG3 is on for the first */
-u32 SwapExodiaPicture(u32 a0, u16 tile, const void *src, u8 char_block, u8 screen_block) {
+u32 SwapExodiaPicture(u32 unused, u16 tile, const void *src, u8 char_block, u8 screen_block) {
     u8 *tiles = BG_TILE_ADDRESS(char_block & 3, 0);
     void *dst = tiles + tile * 32;
 

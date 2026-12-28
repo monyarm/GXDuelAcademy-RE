@@ -4,7 +4,7 @@
 u16 CanTargetEquip(struct CardEffectArgs *args, u32 target);
 
 /* the player's Equip Card can go on the monster at (target_player, target_zone) */
-u32 CanEquipMonster(u32 player, u32 a1, u32 target_player, u32 target_zone) {
+u32 CanEquipMonster(u32 player, u32 unused, u32 target_player, u32 target_zone) {
     struct CardEffectArgs args;
 
     args.player = player;

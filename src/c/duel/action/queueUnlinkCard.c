@@ -2,12 +2,12 @@
 
 s32 QueueActionParam(s32, u16); /* extern */
 
-void QueueUnlinkCard(s32 arg0, u16 arg1) {
-    s32 var_r2;
+void QueueUnlinkCard(s32 player, u16 location) {
+    s32 action;
 
-    var_r2 = 0x4C;
-    if (arg0 != 0) {
-        var_r2 = 0x804C;
+    action = 0x4C;
+    if (player != 0) {
+        action = 0x804C;
     }
-    QueueActionParam(var_r2, arg1);
+    QueueActionParam(action, location);
 }

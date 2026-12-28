@@ -2,7 +2,7 @@
 #include "game/duel.h"
 #include "structs/Duelist.h"
 
-void LinkCard(u32 a0, u16 kind, u16 from, u16 to) {
+void LinkCard(u32 player, u16 kind, u16 from, u16 to) {
     LOCATION_CARD(from).link_target = to;
     LOCATION_CARD(from).link_kind = kind;
     if (LOCATION_CARD(to).linked_by_count <= 15u) {

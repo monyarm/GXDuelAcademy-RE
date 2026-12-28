@@ -2,12 +2,12 @@
 #include "structs/SaveData.h"
 
 s32 FadeOutPuzzleScreen(void) {
-    s32 v0;
+    s32 faded_out;
     if (FadeOut(SAVE_ANIMATION_SPEED + 1) == 0) {
         DrawPuzzleScreen();
-        v0 = 0;
+        faded_out = 0;
     } else {
-        v0 = 1;
+        faded_out = 1;
     }
-    return v0;
+    return faded_out;
 }

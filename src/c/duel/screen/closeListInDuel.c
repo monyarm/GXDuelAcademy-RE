@@ -1,12 +1,12 @@
 #include "global.h"
 
 s32 CloseListInDuel(void) {
-    s32 v0;
+    s32 closed;
     if (FadeOutCardList() == 0) {
-        v0 = 0;
+        closed = 0;
     } else {
         CloseCardList();
-        v0 = 1;
+        closed = 1;
     }
-    return v0;
+    return closed;
 }

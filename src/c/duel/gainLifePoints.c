@@ -6,7 +6,7 @@
 #include "structs/DuelField.h"
 #include "structs/DuelProgress.h"
 
-s32 CountCardInZones(u16 card, s32 exclude, u16 players, s32 zones, s32 states, s32 a5);
+s32 CountCardInZones(u16 card, s32 exclude, u16 players, s32 zones, s32 states, s32 first_only);
 s32 FindCardInZones(s32, s32, u32, s32, s32, s32, u8 *);
 void QueueHighlightCard(u32 player, u32 location);
 void InflictDamage(s32 player, s32 amount);

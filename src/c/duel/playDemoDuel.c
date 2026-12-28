@@ -1,8 +1,8 @@
 #include "global.h"
 
 s32 PlayDemoDuel(void) {
-    u16 v0;
-    v0 = RunScriptedDuel();
+    u16 result;
+    result = RunScriptedDuel();
     RunDuelOverlay();
-    return v0;
+    return result;
 }

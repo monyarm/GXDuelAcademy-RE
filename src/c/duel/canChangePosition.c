@@ -7,7 +7,7 @@
 u16 TestCardFlagAt(u32 location, u32 flag);
 s32 CountLinkedCardsNamed(u32 location, u32 card, u32, u32 zones);
 s32 CountCardInEffect(u32 player, u16 card, s32 exclude);
-s32 CountCardInZones(u32 card, s32 exclude, u32 players, u32 zones, s32 states, s32 a5);
+s32 CountCardInZones(u32 card, s32 exclude, u32 players, u32 zones, s32 states, s32 first_only);
 
 s32 CanChangePosition(s32 location) {
     s32 side = LOCATION_PLAYER(location);

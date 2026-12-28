@@ -4,7 +4,7 @@
 void CopyWords64(void *dst, const void *src, u32 size);
 
 /* shows a picture of 37x20 tiles on BG3, whose map is two screens wide */
-u32 ShowExodiaPicture(u32 a0, u32 a1, u16 tile, const void *src, u8 char_block, u8 screen_block) {
+u32 ShowExodiaPicture(u32 unused1, u32 unused2, u16 tile, const void *src, u8 char_block, u8 screen_block) {
     u8 *tiles = BG_TILE_ADDRESS(char_block & 3, 0);
     u16 *map = (u16 *)BG_MAP(screen_block & 31);
     void *dst = tiles + tile * 32;

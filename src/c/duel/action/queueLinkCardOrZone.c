@@ -2,12 +2,12 @@
 
 s32 QueueActionParams3(s32, u16, u16, u16); /* extern */
 
-void QueueLinkCardOrZone(s32 arg0, u16 arg1, u16 arg2, u16 arg3) {
-    s32 var_r1;
+void QueueLinkCardOrZone(s32 player, u16 location, u16 target, u16 kind) {
+    s32 action;
 
-    var_r1 = 0x4B;
-    if (arg0 != 0) {
-        var_r1 = 0x804B;
+    action = 0x4B;
+    if (player != 0) {
+        action = 0x804B;
     }
-    QueueActionParams3(var_r1, arg1, arg2, arg3);
+    QueueActionParams3(action, location, target, kind);
 }

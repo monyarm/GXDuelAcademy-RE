@@ -8,7 +8,7 @@
 #include "strings/system_string.h"
 #include "structs/DuelState.h"
 
-s32 PickListCardForAi(u32 card, u32 a1);
+s32 PickListCardForAi(u32 card, u32 list);
 void FusionSummonDialogue(u32 player, u32 kind, u32 card, u32 source);
 void DebugPrintf(const char *format, ...);
 void JustReturnsToo(void);

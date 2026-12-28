@@ -18,7 +18,7 @@ s32 GetCardLocationAtSlot(s32 player, u32 zone, s32 index);
 s32 CanActivateOnEvent(u32 player, u32 location, u16 event);
 u16 CardMatchesFilter(u32 location, u32 card, u32 zones, u32 states);
 u16 TestCardFlagAt(u32 location, u32 flag);
-void ChangeBattlePosition(u32 player, u32 location, u32 a2, u32 a3);
+void ChangeBattlePosition(u32 player, u32 location, u32 turns, u32 activate_flip_effect);
 void DestroyCard(u32 player, u32 location, u16 by);
 void ExamDialogueShow(const char *text);
 void ChangeNegatedCardEffect(u32 location, u16 negated, u16 *occupied);

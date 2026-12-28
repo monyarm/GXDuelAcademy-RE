@@ -6,8 +6,8 @@ s32 SendCardToGraveyard(s32, s32, u16); /* extern */
 s32 ProcessCardActions();               /* extern */
 s32 CleanupCardActions();               /* extern */
 
-void MoveCardToHand(s32 arg0, s32 arg1, u16 arg2) {
+void MoveCardToHand(s32 player, s32 location, u16 source) {
     CleanupCardActions();
-    SendCardToGraveyard(arg1, CARD_MOVE_BY(arg0 & 1) | CARD_DESTINATION_HAND, arg2);
+    SendCardToGraveyard(location, CARD_MOVE_BY(player & 1) | CARD_DESTINATION_HAND, source);
     ProcessCardActions();
 }

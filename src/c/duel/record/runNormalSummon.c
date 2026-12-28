@@ -11,7 +11,7 @@
 void ActionMoveCard(u32 location, u32 settings);
 void CleanupCardActions(void);
 void ProcessCardActions(void);
-void SendCardToGraveyard(u32 location, u32 reason, u32 a2);
+void SendCardToGraveyard(u32 location, u32 reason, u32 source);
 void TriggerZolgaEffect(s32 location);
 void F_080185D4(void);
 s32 FinishSummon(u32 player, u32 location, u32 kind, u32 flags);

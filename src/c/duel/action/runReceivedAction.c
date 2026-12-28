@@ -7,7 +7,7 @@
 void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
 s32 RunAction(void);
 void PlayDuelMusic(void);
-void QueueDuelCommandOneArg(u16 command, u16 arg);
+void QueueDuelCommandOneArg(u16 command, u16 value);
 
 /* from the other side of a link duel; 0 when it is done */
 s32 RunReceivedAction(void) {

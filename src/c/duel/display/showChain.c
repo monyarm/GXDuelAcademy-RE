@@ -5,9 +5,9 @@
 void F_08081E50(void);
 s32 ClearCursorInfo(void);
 
-s32 ShowChain(struct CardChain *chain, u16 a1) {
+s32 ShowChain(struct CardChain *chain, u16 resolving) {
     DuelState.chain = chain;
-    DuelState.chain_resolving = a1;
+    DuelState.chain_resolving = resolving;
     F_08081E50();
     DuelState.field_covered = 1;
     DuelState.chain_line_height = 0;

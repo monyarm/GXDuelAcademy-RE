@@ -7,7 +7,7 @@ void LoadDuelTimer(void);
 void F_08002E18(u32 card, u32 atk, u32 def);
 void F_080030A8(void);
 void F_0800360C(u32 card);
-void DrawTokenPicture(void *dst, u32 tile, u32 token, u32 a3, u32 a4);
+void DrawTokenPicture(void *map, u32 cell, u32 token, u32 tile, u32 color);
 void FormatSpecialSummonDescription(u32 token, char *out);
 void DrawCardDetailText(const void *text);
 

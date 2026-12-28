@@ -9,7 +9,7 @@ s32 CountEffectCandidates(u32 player, u32 card, u32 location);
 void FusionSummonDialogue(u32 player, u32 kind, u32 card, u32 source);
 
 /* what cut card 5425 does: the player picks a Spell Card of their Deck, which goes to the Graveyard */
-u32 DiscardSpellFromDeck(u32 player, u32 a1, u16 source) {
+u32 DiscardSpellFromDeck(u32 player, u32 unused, u16 source) {
     switch (DUEL_FIELD->select.action_step) {
         case 0:
             if (CountEffectCandidates(player, CARD_ORD_5425, 0) == 0) {

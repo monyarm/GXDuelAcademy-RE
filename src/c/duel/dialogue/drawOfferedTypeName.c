@@ -7,10 +7,10 @@
 extern const char *const type_names[];
 extern const char *const attribute_names[];
 extern const u8 ui_duel_cursor_pal[];
-void DrawOfferedTypeName(s32 a0) {
+void DrawOfferedTypeName(s32 is_attribute) {
     u16 color = 15;
     const char *text;
-    if (a0) {
+    if (is_attribute) {
         const char *const *names = attribute_names;
         u32 type = PromptState.cursor;
         type++;

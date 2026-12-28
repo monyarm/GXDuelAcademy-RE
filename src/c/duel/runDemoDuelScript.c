@@ -2,17 +2,17 @@
 #include "structs/SysState.h"
 
 s32 RunDemoDuelScript(void) {
-    u16 v0;
+    u16 result;
     switch (SysState.duel) {
         case 65:
-            v0 = F_08006F44();
-            return v0;
+            result = F_08006F44();
+            return result;
         case 80:
-            v0 = StateMachineDuelScreen();
-            return v0;
+            result = StateMachineDuelScreen();
+            return result;
         case 129:
-            v0 = F_08007A08();
-            return v0;
+            result = F_08007A08();
+            return result;
         default:
             return 1;
     }

@@ -2,7 +2,7 @@
 #include "game/duel.h"
 #include "card_ids.h"
 
-s32 FindCardInZones(s32 card, s32 except, u32 players, s32 zones, s32 states, s32 a5, u8 *location);
+s32 FindCardInZones(s32 card, s32 except, u32 players, s32 zones, s32 states, s32 first_only, u8 *location);
 s32 QueueHighlightCard(s32 player, u8 location);
 s32 GainLifePoints(s32 player, s32 amount);
 

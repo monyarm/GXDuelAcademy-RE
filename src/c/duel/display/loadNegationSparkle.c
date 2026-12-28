@@ -11,7 +11,7 @@
 extern const struct SpriteLayout fx_sparkle_layout;
 
 /* starts the sparkle, faster at a higher message speed */
-void LoadNegationSparkle(u16 a0) {
+void LoadNegationSparkle(u16 card) {
     struct ObjAnime *sparkle;
 
     LOAD_SHEET(OBJ_TILE_ADDRESS(0x200), fx_sparkle);
@@ -20,5 +20,5 @@ void LoadNegationSparkle(u16 a0) {
     sparkle->tiles_2d = 1;
     sparkle->fixed_wait = 1;
     sparkle->speed = 7 - SAVE_ANIMATION_SPEED;
-    ObjAnimeSetAnim(sparkle, a0 == 0, 0);
+    ObjAnimeSetAnim(sparkle, card == 0, 0);
 }
