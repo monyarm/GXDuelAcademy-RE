@@ -18,7 +18,7 @@ struct MapCursor
     s16 to_area;
     s16 frames_left; /* of `frames`, the length of the movement */
     s16 frames;
-    u8 unk_32[2];
+    u8 unk_32[2]; /* RoomNpcs.manager.layers[0].x in the shared work area */
 };
 
 extern struct MapCursor MapCursor;

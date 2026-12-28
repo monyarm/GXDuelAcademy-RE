@@ -1,7 +1,12 @@
 #ifndef MAP_SCREEN_H
 #define MAP_SCREEN_H
 
+#include "structs/LayerManager.h"
+#include "structs/MapIcon.h"
+#include "structs/MapLocationPicture.h"
 #include "structs/PdaMail.h"
+#include "structs/RoomDialog.h"
+#include "structs/RoomMessage.h"
 #include "structs/Sprite.h"
 #include "game/screen.h"
 
@@ -20,29 +25,22 @@ struct MapScreen
     struct NewMail new_mail;
     u8 picture_moves:1;  /* the picture of the location slides in or out */
     u8 menu_cancelled:1; /* B was pressed while the menu moved */
-    u8 unk_2C_2:6;
-    u8 unk_2D[3];
+    u8 unused_2C_2:6;
+    u8 unused_2D[3];
     struct SpriteList sprites;
     ScreenFunc next_screen; /* NULL: the room */
     u8 unused_153C[4];
-    u32 unk_1540;
-    u32 unk_1544;
-    u16 unk_1548;
-    u16 unk_154A;
-    u16 unk_154C;
-    u16 unk_154E;
-    u16 unk_1550;
-    u16 unk_1552;
+    /* the screens share the work area from here on; the fields below overlap other globals */
+    struct MapLocationPicture location_picture;
     u8 unused_1554[0xC];
-    u32 unk_1560;
-    u16 unk_1564;
-    u16 unk_1566;
-    u8 unk_1568[0x20];
+    struct MapIcon character_icons[5]; /* the first 5 of MapCharacterIcons */
+    /* MapIcon[5..6] overlap RoomBackdrop and EventWork.picker */
     u16 unk_1588;
     u16 unk_158A;
     u16 unk_158C;
     u16 unk_158E;
     u8 unk_1590[0x10];
+    /* MapCursor.sprite/x/y/arrows overlap EventWork */
     u32 unk_15A0;
     u32 unk_15A4_0:7;
     u32 unk_15A4_7:25;
@@ -52,8 +50,9 @@ struct MapScreen
     u32 unk_15B0;
     u32 unk_15B4;
     u32 unk_15B8;
-    s16 unk_15BC;
-    u16 unk_15BE;
+    s16 cursor_frame;
+    u16 cursor_ways;
+    /* MapCursor.next_areas..unk_32 and MapBand overlap RoomNpcs */
     u16 unk_15C0;
     u16 unk_15C2;
     u8 unk_15C4[2];
@@ -69,6 +68,7 @@ struct MapScreen
     u16 unk_1600;
     u16 unk_1602;
     u8 unk_1604[0xC];
+    /* MapAreaName and MapArrows overlap RoomNpcs */
     u32 unk_1610;
     u8 unk_1614[0x18];
     u16 unk_162C;
@@ -81,30 +81,10 @@ struct MapScreen
     u32 unk_164C;
     s16 unk_1650;
     u8 unk_1652[0x126];
-    u16 unk_1778;
-    u16 unk_177A;
-    u16 unk_177C;
-    u8 unk_177E[4];
-    u16 unk_1782;
-    u16 unk_1784;
-    u8 unk_1786[2];
-    u8 unk_1788_0:1;
-    u8 unk_1788_1:1;
-    u8 unk_1788_2:6;
-    u8 unk_1789[0x17];
-    u16 unk_17A0;
-    u16 unk_17A2;
-    u16 unk_17A4;
-    u16 unk_17A6;
-    u8 unk_17A8[0x19C];
-    u8 unk_1944_0:1;
-    u8 unk_1944_1:7;
-    u8 unused_1945[0xB];
-    u16 unk_1950;
-    u16 unk_1952;
-    u32 unk_1954;
-    u16 unk_1958;
-    u8 unused_195A[2];
+    struct NpcSlide room_npc_slides[2];
+    struct RoomDialog room_dialog;
+    u8 unused_1948[8];
+    struct RoomMessage room_message;
 };
 ASSERT_SIZE(MapScreen, 0x195C);
 
