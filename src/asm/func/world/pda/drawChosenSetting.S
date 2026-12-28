@@ -152,7 +152,7 @@ DrawChosenSetting:
     cmp	r6, r0
     ble	.L_loop_2
 .L_skip_5:
-    ldr	r4, =UnkRam_02019D54
+    ldr	r4, =PdaSettings + PdaSettings_cursor
     ldr	r1, =0x004E00A8
     add	r0, r4, #0
     movs	r2, #0

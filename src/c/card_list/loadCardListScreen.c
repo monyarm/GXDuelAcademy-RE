@@ -8,7 +8,7 @@
 #include "structs/ScreenWork.h"
 #include "structs/SysState.h"
 
-extern u8 UnkRam_0203B0C0[];
+extern u8 CardListSprites[];
 extern const u16 bg_deck_edit_palettes[][48]; /* by dorm */
 void FadeScreenToBlack(void);
 void BgResetOffsets(void);
@@ -41,7 +41,7 @@ void LoadCardListScreen(void) {
     IrqHandlerTable[IRQ_HBLANK] = (u32)CardListVCount;
     REG_IME = 1;
     SetTextCanvas(&ScreenWork);
-    ClearSprites(UnkRam_0203B0C0);
+    ClearSprites(CardListSprites);
     LoadCardListTextColors();
     LoadCardStatIcons();
     LoadCardListSprites();

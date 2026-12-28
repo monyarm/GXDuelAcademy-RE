@@ -4,7 +4,7 @@
 #include "structs/ScreenWork.h"
 #include "structs/TrunkScreen.h"
 
-extern u8 UnkRam_0203B0C0[];
+extern u8 CardListSprites[];
 s32 FadeOutDuelCardList(void);
 u16 GetCardListCard(u16 list, u32 entry);
 void OpenCardDetailScreen(u16 card, u16 a, void *b, void *text_canvas);
@@ -27,7 +27,7 @@ void ShowTrunkCardDetail(void) {
             REG_IME = 0;
             REG_IE &= ~2;
             REG_IME = 1;
-            OpenCardDetailScreen(GetCardListCard(0, data->lists[0].chosen), 0, UnkRam_0203B0C0, &ScreenWork);
+            OpenCardDetailScreen(GetCardListCard(0, data->lists[0].chosen), 0, CardListSprites, &ScreenWork);
             SetCardMotion(CARD_MOTION_HIDDEN);
             TrunkScreen.detail_shown = 1;
             TrunkScreen.box_step = 2;

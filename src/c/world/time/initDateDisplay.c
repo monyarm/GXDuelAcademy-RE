@@ -4,7 +4,7 @@
 #include "structs/ScreenWork.h"
 #include "structs/SysState.h"
 
-extern u8 UnkRam_0202C5D0[];
+extern u8 DateTextCanvas[];
 void SetTextCanvas(void *pixels);
 void FadeScreenToBlack(void);
 u32 CreateDateSprites(u32 day, u32 tile, u32 palette, struct Sprite **sprites);
@@ -14,7 +14,7 @@ s32 InitDateDisplay(void) {
     if (!SysState.date_shown) {
         if (SysState.days_passed) SysState.days_passed--;
         SysState.days_passed = 0; /* so only the last of the days that passed is shown */
-        SetTextCanvas(UnkRam_0202C5D0);
+        SetTextCanvas(DateTextCanvas);
         InitSprites(&ScreenWork);
         FadeScreenToBlack();
         DayState.sprite_count =

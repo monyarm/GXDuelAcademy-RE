@@ -106,9 +106,9 @@ SendPlayerRemovedZone:
     orr	r1, r2
     add	r1, #2
     lsl	r1, r1, #1
-    ldr	r0, =UnkRam_02020834
+    ldr	r0, =DuelEngine + DuelEngine_packet
     bl	EnqueueDuelPacket
-    ldr	r0, =UnkRam_02020834
+    ldr	r0, =DuelEngine + DuelEngine_packet
     movs	r2, #165
     lsl	r2, r2, #1
     add	r1, r0, r2

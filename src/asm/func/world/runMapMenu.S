@@ -148,7 +148,7 @@ RunMapMenu:
     cmp	r5, #6
     bls	.L_skip_3
     ldr	r0, =0x0000FFFF
-    ldr	r1, =UnkRam_03001918
+    ldr	r1, =MapMenu + 6 * MapMenuEntry_SIZE + MapMenuEntry_choice
     strh	r0, [r1, #0]
     ldr	r2, =MapScreen
     ldrh	r0, [r2, #36]

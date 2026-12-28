@@ -11,6 +11,7 @@
 
 @ BIOS / startup (IWRAM)
 .equ INTR_VECTOR,   0x03007FFC   @ the BIOS jumps through this word on interrupts
+.equ SOFT_RESET_FLAG, 0x03007FFA @ the byte SWI SoftReset reads: 0 restarts from ROM
 .equ STACK_SYS_TOP, 0x03007800   @ system-mode sp set by crt0
 .equ STACK_IRQ_TOP, 0x03007E00   @ IRQ-mode sp set by crt0
 

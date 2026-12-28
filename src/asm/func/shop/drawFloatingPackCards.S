@@ -36,7 +36,7 @@ DrawFloatingPackCards:
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     lsl	r0, r5, #1
-    ldr	r1, =UnkRam_0203CD66
+    ldr	r1, =PackOpening + PackOpening_glow_slots
     add	r0, r0, r1
     ldrh	r2, [r0, #0]
     cmp	r2, #5

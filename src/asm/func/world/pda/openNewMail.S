@@ -73,7 +73,7 @@ OpenNewMail:
     strb	r4, [r5, #0]
     bl	UpdateHeadChecksum
 .L_skip_8:
-    ldr	r0, =UnkRam_0203B550
+    ldr	r0, =MailSpeakerLayers
     movs	r1, #1
     movs	r2, #0
     bl	InitLayers

@@ -134,7 +134,7 @@ LoadPackOpeningGraphics:
     movs	r2, #16
     movs	r3, #16
     bl	LoadTiles2D
-    ldr	r4, =UnkRam_0203CDE0
+    ldr	r4, =PackOpening + PackOpening_glows
     ldr	r1, =fx_transition_patterns_layout
     movs	r2, #136
     lsl	r2, r2, #17

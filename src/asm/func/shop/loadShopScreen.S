@@ -135,7 +135,7 @@ LoadShopScreen:
     sub	r1, #1
     cmp	r1, #0
     bne	.L_loop_4
-    ldr	r0, =UnkRam_0203CE50
+    ldr	r0, =ShopDialogue
     ldr	r1, =PasswordTextCanvas
     movs	r3, #146
     lsl	r3, r3, #1

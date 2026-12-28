@@ -12,7 +12,7 @@
 #include "structs/SysState.h"
 #include "structs/TextState.h"
 
-extern u8 UnkRam_0203B0C0[];
+extern u8 CardTradeSprites[];
 extern const u8 ui_system_debug_font_pal[], bg_gray_panels_pal_0[];
 extern const u16 bg_gray_panels_map_0[], bg_gray_panels_map_1[];
 extern const u8 ui_cursor_arrows_pal[], ui_cursor_arrows_layout[];
@@ -27,7 +27,7 @@ void ShowTradeCard(u16 card);
             if (*src & SCREEN_ID_MASK) map[x] = *src + 1; \
             src++;                                        \
         }                                                 \
-        map += BG_MAP_WIDTH;                               \
+        map += BG_MAP_WIDTH;                              \
     }
 #define PUT_TEXT_CELLS(width)                                   \
     for (y = 0; y < 2; y++) {                                   \
@@ -44,7 +44,7 @@ void LoadCardTradeScreen(u16 traded) {
     const u16 *src;
     u16 tile;
 
-    ClearSprites(UnkRam_0203B0C0);
+    ClearSprites(CardTradeSprites);
     SetTextCanvas(&ScreenWork);
     FadeScreenToBlack();
     BgResetOffsets();

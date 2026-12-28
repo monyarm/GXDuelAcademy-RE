@@ -10,7 +10,7 @@
 #include "structs/ScreenWork.h"
 #include "structs/SysState.h"
 
-extern u8 UnkRam_0203B0C0[];
+extern u8 CardTradeSprites[];
 void DrawTradeSprites(void);
 void LoadCardTradeScreen(s32 page);
 void OpenCardDetailScreen(u32 card, u32 frames_left, void *sprites, void *text_canvas);
@@ -58,7 +58,7 @@ s32 RunTradeResult(void) {
             if (!(SysState.keys_pressed & KEY_A)) return 0;
             switch (CardTrade.choice) {
                 case 0:
-                    OpenCardDetailScreen(CardTrade.received_card, 0, UnkRam_0203B0C0, &ScreenWork);
+                    OpenCardDetailScreen(CardTrade.received_card, 0, CardTradeSprites, &ScreenWork);
                     PlaySfx(SOUND_CONFIRM);
                     CardTrade.substep++;
                     break;

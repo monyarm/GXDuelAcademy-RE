@@ -8,7 +8,8 @@
 #include "structs/SysState.h"
 #include "structs/TimedDuelScreen.h"
 
-extern u8 UnkRam_0202B440[], UnkRam_0203B440[], UnkRam_0202B2A0[];
+extern u8 TimedDuelTextCanvas[], TimedDuelSprites[];
+extern struct Dialogue TimedDuelDialogue;
 extern const u8 scene_backgrounds_duel_puzzle[], ui_puzzle_numbers_pal_0[], ui_puzzle_numbers_pal_1[],
     ui_puzzle_puzzle_bars_pal_0[], ui_puzzle_puzzle_digits_pal[], ui_puzzle_puzzle_bars_layout[],
     ui_puzzle_puzzle_digits_layout[], ui_system_debug_font_pal[];
@@ -28,14 +29,14 @@ void LoadTimedDuelSelect(void) {
     FastClearMemory(&OAM, sizeof(OAM));
     BgResetOffsets();
     LoadDebugFont();
-    SetTextCanvas(UnkRam_0202B440);
-    ClearSprites(UnkRam_0203B440);
+    SetTextCanvas(TimedDuelTextCanvas);
+    ClearSprites(TimedDuelSprites);
     REG_DISPCNT = 0;
     SysState.gfx_flags = 1;
     REG_BG0CNT = BGCNT_PRIO(3) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(0);
     REG_BG1CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(1) | BGCNT_REG_64x32;
     REG_BG3CNT = BGCNT_PRIO(0) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(3);
-    InitDialogue((struct Dialogue *)UnkRam_0202B2A0, UnkRam_0202B440, 3, 66, 2, 5);
+    InitDialogue(&TimedDuelDialogue, TimedDuelTextCanvas, 3, 66, 2, 5);
     CardPileBackgroundLoad(&VRAM, 0, 0, 1, 18, scene_backgrounds_duel_puzzle);
     LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 2), ui_puzzle_numbers, 16 * 32);
     LOAD_PALETTES(BG_PALETTE(3), ui_puzzle_numbers_pal_0, 1);

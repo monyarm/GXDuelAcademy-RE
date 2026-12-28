@@ -4,7 +4,7 @@
 #include "game/pda.h"
 #include "structs/SysState.h"
 
-extern u8 PdaTextCanvas[], UnkRam_0202B140[];
+extern u8 PdaTextCanvas[], PdaSprites[];
 extern const u8 ui_pda_dp_digits_pal_slifer[];
 void SetTextCanvas(void *canvas);
 void ClearSprites(void *sprites);
@@ -18,7 +18,7 @@ void DrawPdaPageHeader(void);
 void LoadPdaScreen(void) {
     SysState.gfx_flags = 1;
     SetTextCanvas(PdaTextCanvas);
-    ClearSprites(UnkRam_0202B140);
+    ClearSprites(PdaSprites);
     REG_DISPCNT = 0;
     FastClearMemory(&VRAM, 0x10000);
     BgResetOffsets();

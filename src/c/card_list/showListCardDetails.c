@@ -4,7 +4,7 @@
 #include "structs/CardListScreen.h"
 #include "structs/ScreenWork.h"
 
-extern u8 UnkRam_0203B0C0[];
+extern u8 CardListSprites[];
 s32 FadeInCardList(void);
 s32 FadeOutCardList(void);
 void DrawCardListSprites(void);
@@ -32,7 +32,7 @@ void ShowListCardDetails(void) {
             REG_IME = 0;
             REG_IE &= ~IE_HBLANK;
             REG_IME = 1;
-            OpenCardDetailScreen(entry->card, 0, UnkRam_0203B0C0, &ScreenWork);
+            OpenCardDetailScreen(entry->card, 0, CardListSprites, &ScreenWork);
             if (CardListData.screen == LIST_SCREEN_DUEL) ShowTokenAt(entry->location);
             SetCardMotion(CARD_MOTION_HIDDEN);
             CardListScreen.box_step = 2;

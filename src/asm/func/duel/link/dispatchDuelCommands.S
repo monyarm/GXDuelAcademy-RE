@@ -1475,7 +1475,7 @@ DispatchDuelCommands:
     .ltorg
 .L_F_080289C0:
     ldr	r0, =TargetSelect + TargetSelect_answers
-    ldr	r4, =UnkRam_02020632
+    ldr	r4, =DuelEngine + 2
     add	r1, r4, #0
     movs	r2, #16
     bl	LoadDataInWordChuncks
@@ -1496,7 +1496,7 @@ DispatchDuelCommands:
     bl	.L_F_080293A0
     .ltorg
 .L_F_08028A00:
-    ldr	r4, =UnkRam_02020BD4
+    ldr	r4, =DuelEngine + DuelEngine_effect
     ldr	r2, =0xFFFFFA62
     add	r1, r4, r2
     add	r0, r4, #0
@@ -1575,7 +1575,7 @@ DispatchDuelCommands:
     bl	.L_F_080293A0
     .ltorg
 .L_F_08028ACC:
-    ldr	r4, =UnkRam_02020BD4
+    ldr	r4, =DuelEngine + DuelEngine_effect
     ldr	r2, =0xFFFFFA62
     add	r1, r4, r2
     add	r0, r4, #0
@@ -1809,7 +1809,7 @@ DispatchDuelCommands:
     b	.L_F_0802938C
     .ltorg
 .L_F_08028CE4:
-    ldr	r4, =UnkRam_02020984
+    ldr	r4, =DuelEngine + DuelEngine_chain
     add	r0, r4, #0
     movs	r1, #0
     bl	ShowChain

@@ -95,30 +95,16 @@
 .equ RoomDialog, 0x030030D0   @ the dialogue window of the room
 .equ RoomMessage, 0x03003280   @ StartMessage / RunMessage: step, timer, text, font size
 
-@ ---- unidentified RAM (tools/name_literals.py --placeholders; replace with real names after review) ----
-.equ UnkRam_02004AE8, 0x02004AE8
 .equ ScriptedDuel, 0x0200A220   @ a duel that plays by itself (a tutorial)
 .equ CardDetailScreen, 0x0200A240
 .equ PdaSettings, 0x02019D50   @ the settings page of the PDA
-.equ UnkRam_02019D54, 0x02019D54
 .equ CardTrade, 0x02019D70
-.equ UnkRam_02019D80, 0x02019D80
-.equ UnkRam_02019D94, 0x02019D94
 .equ TrunkScreen, 0x02019DA8
-.equ UnkRam_02019DB8, 0x02019DB8
-.equ UnkRam_02019E32, 0x02019E32
-.equ UnkRam_02019E34, 0x02019E34
-.equ UnkRam_02019E48, 0x02019E48
 .equ EndingScreen, 0x02019E60
 .equ DuelProgress, 0x02019EE0
-.equ UnkRam_0201A558, 0x0201A558
 .equ AiSummonList, 0x0201A610   @ the summons the AI can make, 16 halfwords (AddAiSummon), then their number
 .equ AiPlannedSummon, 0x0201A634   @ struct AiSummon
 .equ AiBattleState, 0x0201FC90
-.equ UnkRam_02020632, 0x02020632
-.equ UnkRam_02020834, 0x02020834
-.equ UnkRam_02020984, 0x02020984
-.equ UnkRam_02020BD4, 0x02020BD4
 .equ BattleState, 0x02020C20
 .equ LinkMatch, 0x02020C88
 .equ DuelLinkQueue, 0x02020C90   @ struct LinkQueue
@@ -127,31 +113,29 @@
 .equ PointingHandLayout0, 0x02028234
 .equ FieldView, 0x02028240
 .equ Tutorial, 0x02028250
-.equ UnkRam_0202B120, 0x0202B120
-.equ UnkRam_0202B140, 0x0202B140
-.equ UnkRam_0202B2A0, 0x0202B2A0
-.equ UnkRam_0202B440, 0x0202B440
-.equ UnkRam_0202C5D0, 0x0202C5D0
+.equ TitleTextCanvas, 0x0202B120   @ the title screen's text canvas (SetUpTitleScreenGraphics)
+.equ NameEntrySprites, 0x0202B120  @ the OAM buffer of the name entry screen (InitNameEntryScreen)
+.equ PdaSprites, 0x0202B140        @ the OAM buffer of the PDA screen (LoadPdaScreen)
+.equ TimedDuelDialogue, 0x0202B2A0 @ the text box of the timed duel selection (LoadTimedDuelSelect)
+.equ PuzzleTextCanvas, 0x0202B2A0  @ the text canvas of the puzzle screen (_F_080EB160)
+.equ TimedDuelTextCanvas, 0x0202B440 @ the timed duel selection's text canvas (LoadTimedDuelSelect)
+.equ DateTextCanvas, 0x0202C5D0    @ the day screen's date text canvas (InitDateDisplay)
 .equ ExamScreen, 0x0203B0C0       @ the written exam; other screens use this memory too
-.equ UnkRam_0203B0C0, 0x0203B0C0
+.equ CardListSprites, 0x0203B0C0  @ the card list and its card detail screen's OAM buffer
+.equ CardTradeSprites, 0x0203B0C0 @ the card trade screen's OAM buffer
+.equ MapColumnTiles, 0x0203B0C0   @ scratch tiles of a map column (DrawMapColumn)
 .equ ActivationSettingSprites, 0x0203B0E0
-.equ UnkRam_0203B120, 0x0203B120
-.equ UnkRam_0203B2A0, 0x0203B2A0
-.equ UnkRam_0203B440, 0x0203B440
+.equ TitleSprites, 0x0203B120     @ the title screen's OAM buffer (SetUpTitleScreenGraphics)
+.equ PuzzleSprites, 0x0203B2A0    @ the puzzle screen's OAM buffer (_F_080EB160)
+.equ TimedDuelSprites, 0x0203B440 @ the timed duel selection's OAM buffer (LoadTimedDuelSelect)
 .equ CardListPicker, 0x0203B4D0
 .equ CardListQueue, 0x0203B520
-.equ UnkRam_0203B550, 0x0203B550
-.equ UnkRam_0203B5B3, 0x0203B5B3
-.equ UnkRam_0203B5B8, 0x0203B5B8
+.equ MailSpeakerLayers, 0x0203B550 @ struct LayerManager of the mail speaker (F_080C23E4, PlaceMailSpeaker)
 .equ PackOpening, 0x0203B630
 .equ PdaDuelistsScreen, 0x0203B710
-.equ UnkRam_0203CD64, 0x0203CD64
-.equ UnkRam_0203CD66, 0x0203CD66
-.equ UnkRam_0203CDD2, 0x0203CDD2
-.equ UnkRam_0203CDE0, 0x0203CDE0
-.equ UnkRam_0203CE50, 0x0203CE50
+.equ ShopDialogue, 0x0203CE50     @ the shop screen's text box (LoadShopScreen)
 .equ MenuOptionTexts, 0x0203F210
-.equ UnkRam_03000024, 0x03000024
+.equ Dma1IrqSlot, IrqHandlerTable + 0x24 @ IrqHandlerTable[IRQ_DMA1]: the mixer's handler slot (InitSoundDriver stores MixerCode)
 .equ MixerCode, 0x030006C8    @ MixSound runs here
 .equ SfxSlots, 0x03000D6C       @ SoundDriver.sfx_slots
 .equ MixerVoices, 0x03000EE8    @ 12 struct MixerVoice
@@ -165,16 +149,9 @@
 .equ DayState, 0x03001800
 .equ MapPins, 0x03001800
 .equ CommandWork, 0x03001800
-.equ UnkRam_03001808, 0x03001808
-.equ UnkRam_03001918, 0x03001918
-.equ UnkRam_03001940, 0x03001940
-.equ UnkRam_03001960, 0x03001960
-.equ UnkRam_03001966, 0x03001966
-.equ UnkRam_030019B0, 0x030019B0
+.equ RoomSprites, 0x030019B0  @ the room screen's SpriteList (SetUpRoomBackgrounds)
 .equ RoomNpcs, 0x03002EF0
 .equ MapArrows, 0x03002F70
-.equ UnkRam_03007FFA, 0x03007FFA
-@ ---- end of unidentified RAM ----
 
 @ MSVC rand(): seed = seed * RAND_MULTIPLIER + RAND_INCREMENT (_F_080DD830, Random)
 .equ RAND_MULTIPLIER, 0x343FD

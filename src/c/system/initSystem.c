@@ -14,7 +14,7 @@ extern u8 IrqHandlerEnd[];
 void CleanWRAMC1b2To1a3(void);
 void InitSoundWithTwoEchoUnits(void *, void *, void *);
 s32 RunBoot(void);
-extern u8 UnkRam_03000024[];
+extern u8 Dma1IrqSlot[];
 
 /* sets the console up: clears the memory, copies the interrupt handler to RAM and starts with the boot screens */
 void InitSystem(void) {
@@ -53,6 +53,6 @@ void InitSystem(void) {
     SysState.repeat_mask = 0xF0;
     SysState.repeat_delay = 20;
     SysState.on_ds = IsRunningOnDs();
-    InitSoundWithTwoEchoUnits(UnkRam_03000024, UnkRam_03000024 + 4, TextState.echo_buffer);
+    InitSoundWithTwoEchoUnits(Dma1IrqSlot, Dma1IrqSlot + 4, TextState.echo_buffer);
     SysState.gfx_flags = 1;
 }

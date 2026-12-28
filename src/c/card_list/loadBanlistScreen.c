@@ -8,7 +8,7 @@
 #include "structs/ScreenWork.h"
 #include "structs/SysState.h"
 
-extern u8 UnkRam_0203B0C0[];
+extern u8 CardListSprites[];
 extern const u16 bg_pda_pal_0[];
 void FadeScreenToBlack(void);
 void BgResetOffsets(void);
@@ -38,7 +38,7 @@ void LoadBanlistScreen(void) {
     IrqHandlerTable[IRQ_HBLANK] = (u32)CardListVCount;
     REG_IME = 1;
     SetTextCanvas(&ScreenWork);
-    ClearSprites(UnkRam_0203B0C0);
+    ClearSprites(CardListSprites);
     LoadCardListTextColors();
     LoadCardStatIcons();
     LoadDeckInfoSprites();

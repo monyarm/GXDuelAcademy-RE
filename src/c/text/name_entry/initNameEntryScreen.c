@@ -3,7 +3,7 @@
 #include "game/gfx.h"
 #include "structs/SysState.h"
 
-extern u8 NameEntryCanvas[], UnkRam_0202B120[];
+extern u8 NameEntryCanvas[], NameEntrySprites[];
 void *SetTextCanvas(void *pixels);
 void BgResetOffsets(void);
 void FadeScreenToBlack(void);
@@ -20,7 +20,7 @@ void InitNameEntryScreen(void) {
     BgResetOffsets();
     FadeScreenToBlack();
     SetTextCanvas(NameEntryCanvas);
-    ClearSprites(UnkRam_0202B120);
+    ClearSprites(NameEntrySprites);
     LoadDebugFont();
     REG_DISPCNT = 0;
     SysState.gfx_flags = 1;

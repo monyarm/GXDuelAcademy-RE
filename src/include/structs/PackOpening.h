@@ -23,8 +23,9 @@ struct PackOpening
     u16 card_count;
     u16 glow_slots[5]; /* the glows each of the last five cards took, newest first; 5 = none */
     u16 percent_collected[PACK_COUNT]; /* of the cards of each opened pack */
-    u8 pack;                   /* whose cards are listed, PACK_COUNT for all */
-    u8 unused_17A1[3];
+    u8 pack;                           /* whose cards are listed, PACK_COUNT for all */
+    u8 unused_17A1[1];
+    u16 current_card; /* index of the card shown now in the opening sequence */
     u8 single_pack:1;
     u8 picture_set:1; /* the set of tiles the shown picture uses; the next one goes to the other */
     u8 unused_17A4_2:6;

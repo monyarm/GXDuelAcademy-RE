@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/TextState.h"
 
-extern u8 UnkRam_0203B0C0[];
+extern u8 MapColumnTiles[];
 extern u16 IslandMapCells[];
 extern const u8 *const *const island_map_columns[];
 void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
@@ -9,7 +9,7 @@ void CopyData(void *dst, const void *src, u32 size);
 
 /* its tiles and `count` cells */
 void DrawMapColumn(s32 map, u32 column, u32 tile, u32 width, u32 count) {
-    u8 *tiles = UnkRam_0203B0C0;
+    u8 *tiles = MapColumnTiles;
     u16 *cell = IslandMapCells + column;
     u8 *vram_tiles = BG_TILE_ADDRESS(0, tile);
     u16 *vram_cell = (u16 *)BG_MAP(31) + tile;

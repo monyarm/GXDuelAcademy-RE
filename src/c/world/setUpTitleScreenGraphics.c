@@ -7,7 +7,7 @@ void *SetTextCanvas(void *pixels);
 void BgResetOffsets(void);
 void ResetBgAffine(void);
 void FadeScreenToBlack(void);
-extern u8 UnkRam_0203B120[], UnkRam_0202B120[];
+extern u8 TitleSprites[], TitleTextCanvas[];
 
 s32 SetUpTitleScreenGraphics(void) {
     FastClearMemory(&VRAM, sizeof(VRAM));
@@ -16,8 +16,8 @@ s32 SetUpTitleScreenGraphics(void) {
 #if REGION_JP
     ((void (*)(void))ClearSprites)();
 #endif
-    ClearSprites(UnkRam_0203B120);
-    SetTextCanvas(UnkRam_0202B120);
+    ClearSprites(TitleSprites);
+    SetTextCanvas(TitleTextCanvas);
     BgResetOffsets();
     FadeScreenToBlack();
     REG_DISPCNT = 0;

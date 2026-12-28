@@ -21,9 +21,9 @@ LoadPuzzleScreenGraphics:
     bl	FastClearMemory
     bl	BgResetOffsets
     bl	LoadDebugFont
-    ldr	r0, =UnkRam_0202B2A0
+    ldr	r0, =PuzzleTextCanvas
     bl	SetTextCanvas
-    ldr	r0, =UnkRam_0203B2A0
+    ldr	r0, =PuzzleSprites
     bl	ClearSprites
     movs	r0, #128
     lsl	r0, r0, #19

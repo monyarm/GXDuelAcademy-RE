@@ -8,7 +8,7 @@ extern const struct
     u16 unk_4;
     u16 unk_6;
 } table_17D70A4[3];
-extern u8 UnkRam_030019B0[];
+extern u8 RoomSprites[];
 
 void CallsFastClearMemory(void *dst, u32 size);
 void ScrollRoomBackgrounds(void);
@@ -24,7 +24,7 @@ void SetUpRoomBackgrounds(void) {
     REG_BG3CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(31);
     CallsFastClearMemory((void *)&VRAM, sizeof(VRAM));
     SysState.vblank_callback = ScrollRoomBackgrounds;
-    InitSprites(UnkRam_030019B0);
+    InitSprites(RoomSprites);
     InitRoomDialogue();
     for (i = 0; i < 3; i++) SetDialogueFunction(i, table_17D70A4[i].unk_4, table_17D70A4[i].unk_0);
 }

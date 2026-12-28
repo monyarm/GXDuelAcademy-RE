@@ -19,6 +19,7 @@
 #include "structs/MapScreen.h"
 #include "structs/PointingHand.h"
 #include "structs/PdaScreen.h"
+#include "structs/PdaSettings.h"
 #include "structs/PromptState.h"
 #include "structs/ScreenWork.h"
 #include "structs/CardListParams.h"

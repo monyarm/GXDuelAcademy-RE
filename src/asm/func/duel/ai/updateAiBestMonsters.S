@@ -118,7 +118,7 @@ UpdateAiBestMonsters:
     cmp	r1, #0
     beq	.L_skip_4
     lsl	r0, r7, #2
-    ldr	r2, =UnkRam_0201A558
+    ldr	r2, =AiWork + AiWork_best_defender
     add	r1, r0, r2
     ldrh	r3, [r1, #2]
     cmp	r3, r5
