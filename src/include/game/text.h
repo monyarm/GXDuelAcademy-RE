@@ -69,6 +69,14 @@ void InitTextCanvas8bpp(s32 width, s32 height);
 /* the width of a character of the font in use */
 #define ASCII_WIDTH (TextState.large + 5)
 #define WIDE_WIDTH  (TextState.large * 2 + 10)
+s32 FindGlyph(u16 code);
+/* draw a character on the canvas; return its width */
+s32 DrawGlyph(s32 glyph, s32 x, s32 y, u16 color);
+s32 DrawAsciiGlyph(u8 character, s32 x, s32 y, u16 color);
+s32 DrawSjisGlyph(u16 character, s32 x, s32 y, u16 color);
+/* the width of any character; some callers pass the character, which these do not look at */
+s32 GetCharacterWidth();
+s32 GetSjisGlyphWidth();
 
 #define SET_TEXT_FONT(wrapped, is_large, gap) \
     do {                                      \
@@ -90,7 +98,7 @@ void CopyTextToBg(void *tiles, u16 background);
 void DrawTextOnBg(void *tiles, u16 background);
 void CopyTextToObj(void *tiles, u16 background);
 void DrawTextOnObj(void *tiles, u16 background);
-s32 GetTextWidth(const void *text);
+s32 GetTextWidth(const char *text);
 /* draws the text centred on x; with a shadow, `color` is the shadow's and `color2` the text's */
 void DrawCenteredText(u16 shadowed, u16 x, u16 y, const char *text, u16 color, u16 color2);
 /* a number in full-width or half-width digits, the last one at x */

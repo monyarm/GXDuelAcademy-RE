@@ -2,11 +2,9 @@
 #include "structs/TextState.h"
 #include "game/text_wrap.h"
 
-extern const s32 font_desc_height[];
-
 /* the size of a text with its line breaks: width, height in the high half; with `clip` only of the lines that fit */
 u32 MeasureTextWithClip(s32 first_x, s32 first_y, u16 color, const char *text, u16 clip) {
-    s32 line_height = font_desc_height[TextState.large];
+    s32 line_height = font_desc_height[0][TextState.large];
     s32 x = first_x, y = first_y, left = first_x;
 
     TextState.right = 0;

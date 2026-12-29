@@ -1,8 +1,6 @@
 #include "global.h"
 #include "game/text.h"
 
-s32 DrawAsciiGlyph(u8 character, s32 x, s32 y, u16 color);
-
 /* the last digit at x */
 void DrawAsciiNumber(s32 x, s32 y, TextColor16 color, s32 number) {
     do {

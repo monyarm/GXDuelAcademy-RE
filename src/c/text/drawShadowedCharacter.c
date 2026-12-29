@@ -1,7 +1,5 @@
 #include "global.h"
-
-void DrawSjisGlyph(u32 glyph, u32 x, u32 y, u32 color);
-void DrawAsciiGlyph(u32 glyph, u32 x, u32 y, u32 color);
+#include "game/text.h"
 
 void DrawShadowedCharacter(u16 is_sjis, u16 glyph, u16 x, u16 y) {
     if (is_sjis) {

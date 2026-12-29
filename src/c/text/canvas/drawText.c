@@ -2,11 +2,9 @@
 #include "structs/TextState.h"
 #include "game/text_wrap.h"
 
-extern const s32 font_desc_height[];
-
 /* draws a text with its line breaks and colors; returns its length */
 s32 DrawText(s32 first_x, s32 first_y, TextColor16 color, const char *text) {
-    s32 line_height = font_desc_height[TextState.large];
+    s32 line_height = font_desc_height[0][TextState.large];
     s32 x = first_x, y = first_y, left = first_x;
     const char *start = text;
 

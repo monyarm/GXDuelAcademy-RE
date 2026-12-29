@@ -5,8 +5,6 @@
 #include "game/text.h"
 
 s32 StringLength(const char *text);
-void DrawSjisGlyph(u32 character, s32 x, s32 y, u32 color);
-void DrawAsciiGlyph(u32 character, s32 x, s32 y, u32 color);
 
 /* draws a name on the canvas for the bar at the bottom of the field, outlined in the color of player 0 or 1; one
    wider than the bar is cut off */

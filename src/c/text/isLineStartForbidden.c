@@ -1,7 +1,7 @@
 #include "global.h"
+#include "game/text.h"
 
 extern const u16 font_codes[];
-s32 FindGlyph(u16 code);
 
 /* whether a Shift-JIS character may not start a line: closing punctuation and brackets, small kana, the long
    vowel mark */

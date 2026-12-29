@@ -1,8 +1,8 @@
 #include "global.h"
+#include "game/text.h"
 #include "structs/TextState.h"
 
 s32 GetAsciiWordLength(const u8 *text);
-s32 GetCharacterWidth(u32 character);
 void DrawDebugCharacter(u8 character, s32 x, s32 y, u16 color);
 
 /* draws a text of the debug font; returns how much of it, as it stops where the canvas ends */

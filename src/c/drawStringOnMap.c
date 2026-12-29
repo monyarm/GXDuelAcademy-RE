@@ -11,7 +11,8 @@ void DrawStringOnMap(u16 tile, u16 position, u32 color, const u8 *text) {
             x += font_desc_width[1][TextState.large];
             text++;
         } else {
-            u32 code = SJIS_CODE(text);
+            u16 code = SJIS_CODE(text);
+
             DrawSjisGlyphOnMap(tile, GLYPH_POSITION(x, y), color, FindGlyph(code));
             x += font_desc_width[0][TextState.large];
             text += 2;

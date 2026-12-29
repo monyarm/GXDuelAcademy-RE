@@ -3,7 +3,6 @@
 #include "game/text.h"
 #include "strings/text_pool.h"
 
-s32 GetCharacterWidth(void);
 s32 Mod(s32, s32);
 
 /* two digits and the word, as sprites */

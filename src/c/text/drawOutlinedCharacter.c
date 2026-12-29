@@ -1,8 +1,6 @@
 #include "global.h"
 #include "structs/TextState.h"
 #include "game/text.h"
-u32 DrawAsciiGlyph(u32 character, s32 x, s32 y, u32 color);
-u32 DrawSjisGlyph(u32 character, s32 x, s32 y, u32 color);
 
 /* draws the next character of a text with an outline and steps over it; its width */
 u32 DrawOutlinedCharacter(const u8 **text, s32 x) {

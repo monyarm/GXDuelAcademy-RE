@@ -43,8 +43,10 @@ ASSERT_SIZE(TextState, 0x4034);
 
 extern struct TextState TextState;
 
-/* the glyph sheets of the fonts, [ascii][large] (font.S) */
+/* the fonts, [ascii][large] (font.S) */
 extern const u8 *const font_desc_glyphs[2][2];
+extern const s32 font_desc_height[2][2];
+extern const s32 font_desc_width[2][2];
 
 /* after a change of `ascii` or `large` */
 #define SELECT_FONT_GLYPHS() (TextState.glyphs = font_desc_glyphs[TextState.ascii][TextState.large])

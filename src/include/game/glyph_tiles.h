@@ -3,8 +3,6 @@
 
 #include "structs/TextState.h"
 
-extern const s32 font_desc_height[2][2];
-extern const s32 font_desc_width[2][2];
 void DrawGlyphRowOnTiles(u32 *tiles, s32 x, s32 shift, const u16 *glyph, u32 color);
 
 /* where a character goes, in pixels from the first tile */

@@ -1,7 +1,7 @@
 #include "global.h"
+#include "game/text.h"
 
 extern const u16 font_codes[];
-s32 FindGlyph(u16 code);
 
 /* a character of a text as two bytes; a user-defined one as the Shift-JIS character it stands for */
 s32 ReadTextChar(const u8 *text) {

@@ -5,8 +5,6 @@
 #include "structs/TextState.h"
 
 u32 DrawOutlinedCharacter(const u8 **text, s32 x);
-s32 GetSjisGlyphWidth(void);
-s32 GetCharacterWidth(void);
 void FreeExamCardName(void);
 void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
 

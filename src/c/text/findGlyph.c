@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/text.h"
 #include "structs/TextState.h"
 extern const u16 font_glyph_count;
 extern const u16 font_codes[];

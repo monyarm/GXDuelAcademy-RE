@@ -1,6 +1,6 @@
 #include "global.h"
+#include "game/text.h"
 
-s32 DrawAsciiGlyph(u8 character, s32 x, s32 y, u16 color);
 s32 __divsi3(s32 numerator, s32 denominator);
 s32 __modsi3(s32 numerator, s32 denominator);
 

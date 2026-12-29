@@ -8,8 +8,6 @@
 #include "structs/Duelist.h"
 
 void ClearCursorInfo(void);
-s32 GetSjisGlyphWidth(void);
-s32 GetCharacterWidth(void);
 
 /* the name of the pile under the cursor and how many cards are in it, at the bottom of the field */
 void DrawCursorPileInfo(u8 player, u8 zone) {

@@ -1,9 +1,8 @@
 #include "global.h"
+#include "game/text.h"
 #include "structs/Sprite.h"
 #include "structs/ExamScreen.h"
 #include "structs/SysState.h"
-
-s32 GetCharacterWidth(void);
 
 /* the sprites that show the points, hidden at first */
 void CreateExamPoints(void) {

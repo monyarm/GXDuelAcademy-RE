@@ -1,9 +1,7 @@
 #include "global.h"
+#include "game/text.h"
 #include "game/gfx.h"
 #include "structs/SaveData.h"
-
-s32 DrawAsciiGlyph(u8 character, u32 x, u32 y, u16 color);
-s32 DrawSjisGlyph(u16 character, u32 x, u32 y, u16 color);
 
 s32 DrawCharacter(u16 character, u32 x, u32 y, u16 color) {
     s32 width;

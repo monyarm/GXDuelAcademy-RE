@@ -6,8 +6,6 @@
 s32 GetAsciiWordLength(const char *text);
 s32 IsLineStartForbidden(u16 code);
 s32 IsLineEndForbidden(u16 code);
-void DrawAsciiGlyph(u32 character, s32 x, s32 y, u16 color);
-void DrawSjisGlyph(u32 code, s32 x, s32 y, u16 color);
 
 /* the page: 4 lines of 24 half-width characters */
 #define LINES        4
