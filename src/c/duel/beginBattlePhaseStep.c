@@ -15,7 +15,7 @@ s32 BeginBattlePhaseStep(u32 player) {
             DUEL_FIELD->select.phase_substep++;
             return 0;
         case 101:
-            DUEL_FIELD->select.phase_step = 7;
+            DUEL_FIELD->select.phase_step = BATTLE_PHASE_END_EVENT;
             break;
         case 0:
             if (Duelist[player].skip_battle) {

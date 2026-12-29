@@ -6,7 +6,7 @@
 void ActionNegateAttack(void) {
     BattleState.step = 6;
     BattleState.substep = 0;
-    DUEL_FIELD->select.phase_step = 6;
+    DUEL_FIELD->select.phase_step = BATTLE_PHASE_ATTACK_AGAIN;
     DUEL_FIELD->select.phase_substep = 0;
     ActionQueue.running = 0;
 }

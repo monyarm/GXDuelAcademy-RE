@@ -16,6 +16,21 @@ enum Phase
     PHASE_BETWEEN_TURNS = 6,
 } __attribute__((packed));
 
+/* the entries of battle_phase_steps */
+enum BattlePhaseStep
+{
+    BATTLE_PHASE_BEGIN = 0,
+    BATTLE_PHASE_CHOOSE_ATTACKER = 1,
+    BATTLE_PHASE_DECLARE_ATTACK = 2,
+    BATTLE_PHASE_RESOLVE_DECLARATION = 3,
+    BATTLE_PHASE_START_BATTLE = 4,
+    BATTLE_PHASE_RUN_BATTLE = 5,
+    BATTLE_PHASE_ATTACK_AGAIN = 6,
+    BATTLE_PHASE_END_EVENT = 7,
+    BATTLE_PHASE_FINISH = 8,
+    BATTLE_PHASE_STEP_TWO_BYTES = 0xFFF, /* no value: gives the packed enum its size */
+} __attribute__((packed));
+
 /* what a player is asked (SetTargetSelectRequest), carried out by ProcessTargetSelectRequest; 6, 9, 13, 14 and 26
    are asked by cut cards and nothing handles them */
 enum TargetRequest
@@ -66,7 +81,7 @@ struct TargetSelect
     u8 unused_20_2:1;
     u32 unused_20_3:8;
     u32 puzzle_retries:4; /* left, 9 at first */
-    enum DuelStep phase_step:8 __attribute__((packed));
+    enum BattlePhaseStep phase_step:8 __attribute__((packed));
     u16 phase_substep:8 __attribute__((packed));
     u16 unused_20_31:1;
     u32 unused_24_0:15;

@@ -15,7 +15,8 @@ s32 RunBattlePhaseSteps(u32 player) {
         if (battle_phase_steps[DUEL_FIELD->select.phase_step](player)) {
             DUEL_FIELD->select.phase_substep = 0;
             DUEL_FIELD->select.phase_step++;
-            if (BattleState.ended && DUEL_FIELD->select.phase_step <= 6u) DUEL_FIELD->select.phase_step = 7;
+            if (BattleState.ended && DUEL_FIELD->select.phase_step <= (u32)BATTLE_PHASE_ATTACK_AGAIN)
+                DUEL_FIELD->select.phase_step = BATTLE_PHASE_END_EVENT;
         }
         return 0;
     }

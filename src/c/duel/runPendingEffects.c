@@ -23,7 +23,8 @@ s32 RunPendingEffects(void) {
         case 3:
             return 0;
     }
-    if (!MonsterRecord.active && !DUEL_FIELD->select.command_running && DUEL_FIELD->select.phase_step != 3) {
+    if (!MonsterRecord.active && !DUEL_FIELD->select.command_running &&
+        DUEL_FIELD->select.phase_step != BATTLE_PHASE_RESOLVE_DECLARATION) {
         if (RunEffectActivation()) return 1;
         if (EffectContext.pending_count && !EffectContext.chain_step && !EffectContext.resolve_step) {
             switch (EffectContext.pending_step) {

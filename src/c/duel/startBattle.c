@@ -51,7 +51,7 @@ u16 StartBattle(s32 player) {
             break;
         case 1:
             if (IsBattleInvalid()) {
-                DUEL_FIELD->select.phase_step = 1;
+                DUEL_FIELD->select.phase_step = BATTLE_PHASE_CHOOSE_ATTACKER;
                 DUEL_FIELD->select.phase_substep = 20;
             } else if (!BattleState.ended) {
                 BattleState.step = 0;

@@ -107,7 +107,7 @@ u16 RunAiBattlePhase(void) {
             AiState.step++;
             return 0;
         case 2:
-            DUEL_FIELD->select.phase_step = 0;
+            DUEL_FIELD->select.phase_step = BATTLE_PHASE_BEGIN;
             DUEL_FIELD->select.phase_substep = 0;
             if (!CanEnterBattlePhase(1)) return 1;
             TriggerCardEffectEvent(0, MAIN_PHASE_END, 0);

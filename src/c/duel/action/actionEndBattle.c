@@ -7,7 +7,7 @@ void ActionEndBattle(void) {
     BattleState.ended = 1;
     BattleState.step = 6;
     BattleState.substep = 0;
-    DUEL_FIELD->select.phase_step = 7;
+    DUEL_FIELD->select.phase_step = BATTLE_PHASE_END_EVENT;
     DUEL_FIELD->select.phase_substep = 0;
     ActionQueue.running = 0;
 }
