@@ -129,6 +129,7 @@ enum CardMoveFlag
     CARD_MOVE_DESTROYED = 0x40,      /* a destruction: DestroyCard and effects that destroy then move */
     CARD_MOVE_SOURCE_SPELL = 0x1000, /* added by SendCardToGraveyard for a source that is a Spell */
     CARD_MOVE_SOURCE_TRAP = 0x2000,  /* the same for a Trap */
+    CARD_MOVE_BY_ITSELF = 0x4000,    /* its own text destroys it: Exodia Necross, Mystical Beast Serket */
 };
 
 /* the top bit of the same flags: the player who moves the card */
