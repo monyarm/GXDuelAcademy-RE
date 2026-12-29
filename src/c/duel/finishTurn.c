@@ -33,9 +33,14 @@ s32 FinishTurn(void) {
                                               (u16)(LOCATION_CARD(location).lifetime - 1));
                             if (LOCATION_CARD(location).lifetime == 1) destroy = 1;
                         }
-                        if (CountLinkedCardsNamed(location, CARD_LIMITER_REMOVAL, 1, 16)) destroy = 1;
-                        if (CountLinkedCardsNamed(location, CARD_SUMMONER_OF_ILLUSIONS, 1, 16)) destroy = 1;
-                        if (CountLinkedCardsNamed(location, CARD_ORD_5838, 1, 16)) destroy = 1;
+                        if (CountLinkedCardsNamed(location, CARD_LIMITER_REMOVAL, 1,
+                                                  MASK_BIT(CARD_LINK_THIS_TURN)))
+                            destroy = 1;
+                        if (CountLinkedCardsNamed(location, CARD_SUMMONER_OF_ILLUSIONS, 1,
+                                                  MASK_BIT(CARD_LINK_THIS_TURN)))
+                            destroy = 1;
+                        if (CountLinkedCardsNamed(location, CARD_ORD_5838, 1, MASK_BIT(CARD_LINK_THIS_TURN)))
+                            destroy = 1;
                         if (!destroy && TestCardFlagAt(location, CARD_FLAG_CONTROL_RETURNS)) {
                             s32 zone;
 
@@ -52,7 +57,9 @@ s32 FinishTurn(void) {
                                     destroy = 0;
                             }
                         }
-                        if (!destroy && CountLinkedCardsNamed(location, CARD_MAGICAL_SCIENTIST, 1, 16) &&
+                        if (!destroy &&
+                            CountLinkedCardsNamed(location, CARD_MAGICAL_SCIENTIST, 1,
+                                                  MASK_BIT(CARD_LINK_THIS_TURN)) &&
                             LOCATION_U8_CARD(location).face_up)
                             SendCardToGraveyard(location, CARD_DESTINATION_DECK_TOP, LOCATION_NONE);
                     }

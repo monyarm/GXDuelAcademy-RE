@@ -9,7 +9,7 @@
 
 void TriggerCardEffectEventAtLocation(u32 trigger, u32 cards);
 s32 GetCardLocationAtSlot(u32 player, u32 zone, u32 index);
-s32 CountLinkedCardsNamed(u32 location, u32 card, u32 kind, u32 states);
+s32 CountLinkedCardsNamed(u32 location, enum CardId card, u32 check_negated, u32 link_kinds);
 void InflictDamage(u32 player, u32 amount);
 
 /* player's monster at `location` destroyed one with the given ATK and DEF in battle and sent it to the Graveyard:
@@ -44,7 +44,8 @@ void TriggerBattleDestroyEffects(s32 player, s32 location, s32 destroyed, s32 at
         case CARD_MONK_FIGHTER:
         case CARD_MASTER_MONK:
         case CARD_CHU_SKE_THE_MOUSE_FIGHTER:
-            if (CountLinkedCardsNamed(location, CARD_LEGENDARY_BLACK_BELT, 1, 2) > 0) {
+            if (CountLinkedCardsNamed(location, CARD_LEGENDARY_BLACK_BELT, 1, MASK_BIT(CARD_LINK_EQUIP)) >
+                0) {
                 for (i = 0; i < 5; i++) {
                     s32 belt = GetCardLocationAtSlot(player, ZONE_SPELL_TRAP, i);
 

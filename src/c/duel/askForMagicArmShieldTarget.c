@@ -11,7 +11,7 @@ const char *GetCardNameFromOrdId(u16 card);
 void ReplaceStringInTemplate2(char *dst, const char *template, const char *text);
 void AskQuestion(const char *text);
 s32 PickFieldLocation(enum PickMask mask);
-s32 CountLinkedCardsNamed(u32 location, enum CardId, u32, u32);
+s32 CountLinkedCardsNamed(u32 location, enum CardId card, u32 check_negated, u32 link_kinds);
 void PlaySfx(enum Sound id);
 void QueueActionParams(enum Action action, u16 a, u16 b);
 
@@ -27,7 +27,7 @@ s32 AskForMagicArmShieldTarget(void) {
         DUEL_FIELD->select.action_step++;
     } else if (PickFieldLocation(PICK_FACE_UP_MONSTER)) {
         u32 location = DUEL_FIELD->select.picked_location;
-        if (CountLinkedCardsNamed(location, CARD_ORD_4888, 1, 2)) {
+        if (CountLinkedCardsNamed(location, CARD_ORD_4888, 1, MASK_BIT(CARD_LINK_EQUIP))) {
             PlaySfx(SOUND_CONFIRM);
             QueueActionParams(PLAYER_ACTION(DUEL_FIELD->select.request_player, ACTION_REFRESH_SELECTED_CARD),
                               location, 1);

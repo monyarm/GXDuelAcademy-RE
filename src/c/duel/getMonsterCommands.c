@@ -18,7 +18,7 @@ u16 CanChangePosition(u32 location);
 u16 CanActivateMonsterEffect(u32 player, u32 location);
 s32 CanFlipFaceDownAtLocation(s32 location);
 u16 TestCardFlagAt(u32 location, enum CardFlag flag);
-s32 CountLinkedCardsNamed(u32 location, enum CardId card, u32 check_negated, u32 zones);
+s32 CountLinkedCardsNamed(u32 location, enum CardId card, u32 check_negated, u32 link_kinds);
 
 u32 GetMonsterCommands(s32 location, u16 timing) {
     struct CardEffectArgs unused;
@@ -126,7 +126,7 @@ u32 GetMonsterCommands(s32 location, u16 timing) {
         FORBID_COMMAND(COMMAND_SET);
         FORBID_COMMAND(COMMAND_ATTACK);
     }
-    if (CountLinkedCardsNamed(location, CARD_NIGHTMARE_WHEEL, 1, 8))
+    if (CountLinkedCardsNamed(location, CARD_NIGHTMARE_WHEEL, 1, MASK_BIT(CARD_LINK_WHILE_ON_FIELD)))
         commands &= ~(MASK_BIT(COMMAND_DEFENSE_POSITION) | MASK_BIT(COMMAND_ATTACK_POSITION) |
                       MASK_BIT(COMMAND_FLIP_SUMMON) | MASK_BIT(COMMAND_SET));
     return commands;
