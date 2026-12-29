@@ -1,23 +1,23 @@
 #include "global.h"
+#include "game/card.h"
 #include "structs/CardStats.h"
+#include "game/trunk_filter.h"
 
-extern s32 card_stats[];
-
-s32 GetCardStat(u16 card, u16 stat) {
+s32 GetCardStat(u16 card, CardStat16 stat) {
     s16 value;
-    switch (stat - 1) {
-        case 0:
+    switch (stat) {
+        case CARD_STAT_ATTRIBUTE:
             return CARD_STATS_ATTRIBUTE(card_stats[card]);
-        case 1:
+        case CARD_STAT_TYPE:
             return CARD_STATS_RACE(card_stats[card]);
-        case 2:
+        case CARD_STAT_SUBTYPE:
             return CARD_STATS_SUBTYPE(card_stats[card]);
-        case 3:
+        case CARD_STAT_LEVEL:
             return CARD_STATS_LEVEL(card_stats[card]);
-        case 4:
+        case CARD_STAT_ATK:
             value = CARD_STATS_ATK(card_stats[card]);
             return value * 10;
-        case 5:
+        case CARD_STAT_DEF:
             value = CARD_STATS_DEF(card_stats[card]);
             return value * 10;
         default:

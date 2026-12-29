@@ -1,20 +1,21 @@
 #include "global.h"
+#include "game/trunk_filter.h"
 
-s32 CompareValuesByOperator(u16 op, u16 left, u16 right) {
-    switch (op - 1) {
-        case 0:
+s32 CompareValuesByOperator(Comparison16 op, u16 left, u16 right) {
+    switch (op) {
+        case COMPARE_EQUAL:
             if (left == right) return 1;
             break;
-        case 1:
+        case COMPARE_LESS:
             if (left < right) return 1;
             break;
-        case 2:
+        case COMPARE_GREATER:
             if (left > right) return 1;
             break;
-        case 3:
+        case COMPARE_AT_MOST:
             if (left <= right) return 1;
             break;
-        case 4:
+        case COMPARE_AT_LEAST:
             if (left >= right) return 1;
             break;
     }

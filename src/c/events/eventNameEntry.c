@@ -9,7 +9,7 @@ s32 FadeOut(s32 speed);
 s32 FadeIn(s32 speed);
 void LeaveRoomForScreen(u32);
 u16 OpenNameEntry(void);
-s32 AllowNameEntryCancel(void);
+void AllowNameEntryCancel(void);
 void SetEnteredName(u8 *name);
 u16 FadeInNameEntry(void);
 u16 UpdateNameEntry(void);

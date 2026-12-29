@@ -32,9 +32,6 @@ u16 RunEventCommand(enum CommandId command, const u16 *args);
 /* runs another command as a part of one, and clears its counters at the end; 1 then */
 u16 RunSubCommand(u32 command, const u16 *args);
 
-/* how many cards pass a filter of the card list */
-s32 CountUnusedCards(u32, u32, u32, u32, u32);
-
 /* the goto command has three copies */
 #define DEFINE_EVENT_GOTO(name) \
     s32 name(const u16 *args) { \

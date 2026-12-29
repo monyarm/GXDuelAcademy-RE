@@ -7,10 +7,10 @@
 #include "structs/RoomState.h"
 #include "structs/SaveData.h"
 #include "game/message.h"
+#include "game/trunk_filter.h"
 
 extern char MessageText[];
 
-s32 OpenFilteredTrunkList(u16 must_choose, u16 categories, u16 stat, u16 op, u16 value);
 s32 RunTrunkListSteps(void);
 s32 GetPickedListCard(void);
 void RemoveCardFromTrunk(s16 card, s32 count);
@@ -38,7 +38,7 @@ s32 EventPickGiftCard(void) {
             CommandWork.step++;
             break;
         case 1:
-            count[0] = CountUnusedCards(0, 15, 4, 5, 4);
+            count[0] = CountUnusedCards(NULL, GIFT_CARD_FILTER);
             if (count[0]) {
                 ClearScreenFade();
                 CommandWork.step++;
@@ -51,7 +51,7 @@ s32 EventPickGiftCard(void) {
             }
             break;
         case 3:
-            if (OpenFilteredTrunkList(1, 15, 4, 5, 4) == 1) CommandWork.step++;
+            if (OpenFilteredTrunkList(1, GIFT_CARD_FILTER) == 1) CommandWork.step++;
             break;
         case 4:
             if (RunTrunkListSteps() == 1) {

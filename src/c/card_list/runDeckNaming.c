@@ -4,7 +4,7 @@
 #include "structs/SaveData.h"
 
 s32 OpenNameEntry(void);
-s32 AllowNameEntryCancel(void);
+void AllowNameEntryCancel(void);
 void SetEnteredName(u8 *name);
 s32 FadeInNameEntry(void);
 s32 UpdateNameEntry(void);
