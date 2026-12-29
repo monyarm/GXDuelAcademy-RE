@@ -6,12 +6,12 @@
 #include "structs/DuelField.h"
 
 s32 CostSendUmiToGraveyard(struct CardEffectArgs *args) {
-    u32 location = DUEL_FIELD->select.field[args->player][ZONE_FIELD];
+    s32 location = DUEL_FIELD->select.field[args->player][ZONE_FIELD];
     if (location != LOCATION_NONE) {
-        switch (card_number_to_id[LOCATION_U8_CARD(location).card]) {
+        switch (card_number_to_id[LOCATION_CARD(location).card]) {
             case CARD_UMI:
             case CARD_A_LEGENDARY_OCEAN:
-                if (LOCATION_U8_CARD(location).face_up)
+                if (LOCATION_CARD(location).face_up)
                     MoveCardToGraveyard(args->player, location, args->location);
         }
     }

@@ -35,7 +35,6 @@ static inline void GetFieldCard(s32 i, u32 *location) {
    did */
 s32 TryActivateResponseCard(struct CardEffectArgs *args, u16 id, u16 chained) {
     s32 i;
-    s32 k;
     const u16 *ids = card_number_to_id;
 
     switch (id) {
@@ -56,8 +55,8 @@ s32 TryActivateResponseCard(struct CardEffectArgs *args, u16 id, u16 chained) {
         case CARD_MYSTICAL_SPACE_TYPHOON:
             if (!HasZoneForSpellTrap(1, CardIdToNumber(id))) break;
             if (DUEL_FIELD->select.turn_player != 1) break;
-            for (k = 0; k < Duelist[1].hand_count; k++) {
-                u32 at = Duelist[1].hand[k];
+            for (i = 0; i < Duelist[1].hand_count; i++) {
+                u32 at = Duelist[1].hand[i];
 
                 if (ids[LOCATION_U8_CARD(at).card] == id && CanActivateAsCard(args, NULL, 1, at) &&
                     CanPayLifePoints(1, at, 0)) {

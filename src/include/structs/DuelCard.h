@@ -65,8 +65,8 @@ struct DuelCard
        declared type's mode, and the original masks this in 16 bits; packed for the modern gcc that writes the offsets */
     u16 zone:8 __attribute__((packed));
     u16 zone_index:8;
-    u32 face_up:1;
-    u32 defense_position:1;
+    u8 face_up:1;
+    u8 defense_position:1;
     /* turns left until the card is destroyed (0: no limit); action 81 sets it, EffectDestroyAtEndPhase starts
        it at 5. It crosses into the next word: packed for the modern gcc that writes the offsets */
     u16 lifetime:4 __attribute__((packed));
