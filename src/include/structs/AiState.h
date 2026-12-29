@@ -13,7 +13,7 @@ struct AiState
     u8 action_state;    /* where the current AI action is: which action of the step, 100 when done */
     u8 action_substep;  /* where that action is inside itself */
     u8 action_location; /* the card location the action chose */
-    u8 unused_5;        /* only read by an action state nothing sets */
+    u8 effect_location; /* of a monster; only read by an action state nothing sets */
     u8 unused_6;
     u8 unused_7[3];
     u8 unused_A;

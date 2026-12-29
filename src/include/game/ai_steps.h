@@ -17,7 +17,7 @@
                 AiState.action_state = 0;     \
                 AiState.action_substep = 0;   \
                 AiState.action_location = 0;  \
-                AiState.unused_5 = 0;         \
+                AiState.effect_location = 0;  \
                 AiState.unused_A = 0;         \
                 AiState.unused_6 = 0;         \
                 AiState.step++;               \
