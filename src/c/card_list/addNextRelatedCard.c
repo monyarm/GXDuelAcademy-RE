@@ -10,9 +10,9 @@ s32 CanMoveCardToOtherList(u32 to, u32 side, u32 card);
 void DrawChosenCardInfo(struct CardListEntry *entry);
 void DrawChosenCardCounts(u32 list, u32 entry);
 void LoadChosenCardPicture(struct CardListEntry *entry);
-void SetCardMotion(u32 motion);
+void SetCardMotion(enum CardMotion motion);
 void MoveCardToOtherList(u32 side, u32 to, u32 card);
-void PlaySfx(u32 sound);
+void PlaySfx(enum Sound sound);
 
 /* moves the next of the related cards that can be moved to the other list; 0 when there is none left */
 s32 AddNextRelatedCard(void) {

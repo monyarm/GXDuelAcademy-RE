@@ -4,7 +4,7 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
 
-s32 CountEffectCandidates(u32 player, u32 card, u32 list);
+s32 CountEffectCandidates(u32 player, enum CardId card, u32 list);
 
 /* Fusion Recovery: needs both a Polymerization (list 1) and a fusion material monster (list 2) */
 s32 ConditionFusionRecovery(struct CardEffectArgs *args) {

@@ -2,7 +2,7 @@
 #include "game/duel.h"
 #include "structs/DuelField.h"
 
-u16 TestCardFlagAt(u32 location, u32 flag);
+u16 TestCardFlagAt(u32 location, enum CardFlag flag);
 s32 CanMonsterAttack(u32 location);
 
 s32 HasMonsterThatCanAttack(s32 player) {

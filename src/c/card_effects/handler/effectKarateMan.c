@@ -4,7 +4,8 @@
 #include "structs/Duelist.h"
 #include "structs/EffectContext.h"
 
-s32 EffectKarateMan(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectKarateMan(struct CardEffectArgs *args)
+{
     if (!args->negated && PLACE_ZONE(LOCATION_CARD(args->location).zone) == ZONE_MONSTER) {
         if (EffectContext.handler_step == EFFECT_HANDLER_STEP_START) {
             QueueUseOncePerTurnEffect(args->location);

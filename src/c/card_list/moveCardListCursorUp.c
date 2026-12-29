@@ -4,9 +4,9 @@
 #include "structs/CardListScreen.h"
 
 void DrawNameAtListTop(void);
-void SetCardMotion(u32);
+void SetCardMotion(enum CardMotion);
 void ShowCardAtCursor(void);
-void PlaySfx(u32 id);
+void PlaySfx(enum Sound id);
 
 /* 0 at the top */
 s32 MoveCardListCursorUp(void) {

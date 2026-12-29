@@ -2,7 +2,7 @@
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 u16 HasFusionGroups(void);
-void SetCardMotion(u32);
+void SetCardMotion(enum CardMotion);
 void DrawChosenCardInfo(u32);
 void DrawCardListCursor(void);
 void LoadListButton(u32, u32 sort);

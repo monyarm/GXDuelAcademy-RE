@@ -15,7 +15,7 @@ void ShowTokenAt(u32 location);
 void SetListRowHBlank(u32 on, u32 name_width);
 void LoadDuelCardList(void);
 void LoadCardListScreen(void);
-void SetCardMotion(u32 motion);
+void SetCardMotion(enum CardMotion motion);
 
 void ShowListCardDetails(void) {
     struct CardListEntry *entry = &ACTIVE_LIST.entries[ACTIVE_LIST.chosen];

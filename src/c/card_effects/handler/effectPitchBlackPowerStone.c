@@ -8,7 +8,7 @@
 
 s32 ConditionPitchBlackPowerStone(struct CardEffectArgs *args, u32 target);
 u32 CanTargetPitchBlackPowerStone(struct CardEffectArgs *args, u32 target);
-u16 TestCardFlagAt(u32 location, u32 flag);
+u16 TestCardFlagAt(u32 location, enum CardFlag flag);
 void QueueAddSpellCounter(u32 location);
 void RemoveSpellCounters(u32 location, u32 count);
 

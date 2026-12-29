@@ -99,6 +99,7 @@ enum CardDestination
     CARD_DESTINATION_DECK_TOP = 16,
     CARD_DESTINATION_DECK_BOTTOM = 32,
 };
+typedef enum CardDestination CardDestination16 __attribute__((mode(HI)));
 
 /* extra low bits of SendCardToGraveyard's flags (combined with CardDestination) */
 enum CardMoveFlag
@@ -131,6 +132,7 @@ enum Zone
     ZONE_HAND = 15,
     ZONE_NONE = 17,
 };
+typedef enum Zone Zone16 __attribute__((mode(HI)));
 
 /* zones as a bit mask (bit = the zone's first slot): FindCardInZones */
 enum ZoneMask
@@ -139,6 +141,7 @@ enum ZoneMask
     ZONE_MASK_SPELL_TRAP = MASK_BIT(ZONE_SPELL_TRAP),
     ZONE_MASK_FIELD = MASK_BIT(ZONE_FIELD),
 };
+typedef enum ZoneMask ZoneMask16 __attribute__((mode(HI)));
 
 /* a card's state as a bit mask (CardMatchesFilter's filter: a card passes when the bits of its face and
    battle position are set) */
@@ -150,6 +153,7 @@ enum CardStateMask
     STATE_DEFENSE = MASK_BIT(3),
     STATE_IN_EFFECT = MASK_BIT(8), /* activated and not negated */
 };
+typedef enum CardStateMask CardStateMask16 __attribute__((mode(HI)));
 
 /* the cards PickFieldLocation lets the player point at (tested by LocationMatchesPickMask): a monster
    needs its face and its battle position set, so PICK_MONSTER is any of them */
@@ -280,9 +284,10 @@ enum Action
     ACTION_SHOW_CUT_IN = 256,
     ACTION_DUELIST_SPEAKS = 257,
 };
+typedef enum Action Action16 __attribute__((mode(HI)));
 
 /* the action queue takes halfwords */
-void QueueActionParam(u16 action, u16 param);
+void QueueActionParam(Action16 action, u16 param);
 
 /* count predicates: macros, not static inline, because old_agbcc does not fold an inline
    function's 0/1 return into the caller's branch (it materializes the predicate, adding
@@ -343,6 +348,7 @@ enum SummonFlags
     /* only for RecordSpecialSummon: a monster that cannot be summoned face-down is not turned face-up */
     SUMMON_KEEP_FACE_DOWN = MASK_BIT(5),
 };
+typedef enum SummonFlags SummonFlags16 __attribute__((mode(HI)));
 
 /* Duelist.summon_limits: what the player may not do */
 enum SummonLimits
@@ -351,6 +357,7 @@ enum SummonLimits
     SUMMON_LIMIT_FLIP = MASK_BIT(1),
     SUMMON_LIMIT_SPECIAL = MASK_BIT(2),
 };
+typedef enum SummonLimits SummonLimits16 __attribute__((mode(HI)));
 
 /* a number that an effect keeps in two of its target bytes */
 #define TARGETS_AS_NUMBER(args, n) ((args)->targets[(n) + 1] << 8 | (args)->targets[n])

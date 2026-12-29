@@ -5,7 +5,7 @@
 #include "structs/SaveData.h"
 #include "structs/SysState.h"
 
-u32 StartDuel(u32 kind, u32 duel);
+u32 StartDuel(enum DuelKind kind, u32 duel);
 void ClearScreenFade(void);
 s32 FadeOut(s32 speed);
 s32 FadeIn(s32 speed);
@@ -53,7 +53,7 @@ s32 EventTimedDuelMatch(const u16 *args) {
             if (SysState.run_duel) {
                 RoomState.wait_frames = 0;
                 if (SysState.run_duel()) {
-                    u32 result = SysState.duel_result;
+                    enum DuelResult result = SysState.duel_result;
 
                     if (result == DUEL_TIMED_WON) SaveData.timed_duels[duel].won = 1;
                     SaveData.timed_duels[duel].played = 1;

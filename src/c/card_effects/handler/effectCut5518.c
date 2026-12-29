@@ -5,7 +5,8 @@
 #include "structs/EffectContext.h"
 
 u16 RunCardDetailScreen(void);
-s32 EffectCut5518(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectCut5518(struct CardEffectArgs *args)
+{
     if (!args->negated) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:

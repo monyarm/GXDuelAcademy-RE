@@ -7,7 +7,7 @@
 
 s32 GetFieldSpell(void);
 s32 ConditionSendToGraveyard(struct CardEffectArgs *args, u32 target);
-u16 CardHasAttribute(u32 location, u32 attribute);
+u16 CardHasAttribute(u32 location, enum Attribute attribute);
 
 /* The Sanctuary in the Sky is on the field and the hand has a LIGHT monster to discard */
 s32 ConditionLightOfJudgment(struct CardEffectArgs *args, u32 target) {

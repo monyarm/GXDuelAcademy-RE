@@ -1,6 +1,7 @@
 #ifndef GAME_CARD_LIST_H
 #define GAME_CARD_LIST_H
 
+#include "audio_ids.h"
 #include "global.h"
 #include "game/card.h"
 #include "structs/CardListData.h"
@@ -65,35 +66,12 @@ enum CardListCommand
     LIST_COMMAND_REMOVE_COUNTER = 42,
     LIST_COMMAND_LOOK_AT_FIELD = 43,
 } __attribute__((packed));
+typedef enum CardListCommand CardListCommand16 __attribute__((mode(HI)));
 
 /* with the key LIST_COMMAND_SORT sorts by */
 #define SORT_DESCENDING              0x8000
 #define SORT_ORDER(argument)         ((argument) & (SORT_DESCENDING - 1))
 #define SORT_IS_DESCENDING(argument) ((argument) >> 15)
-
-/* the entries of a card list's menu, by their picture; the bits of CardListScreen.menu_entries */
-enum ListMenuEntry
-{
-    LIST_MENU_MOVE_CARD = 0,
-    LIST_MENU_EDIT_DECK = 1,
-    /* the first two in a duel's list that is put in order */
-    LIST_MENU_MOVE_UP = 0,
-    LIST_MENU_MOVE_DOWN = 1,
-    LIST_MENU_CHOOSE = 2,
-    LIST_MENU_GROUPS = 3,
-    LIST_MENU_SORT = 4,
-    LIST_MENU_PICTURES = 5, /* pictures or names */
-    LIST_MENU_FINISH = 6,
-    LIST_MENU_DECK_PARTS = 7,
-    LIST_MENU_DECKS = 8,
-    LIST_MENU_COPY_DECK = 9,
-    LIST_MENU_ERASE_DECK = 10,
-    LIST_MENU_NAME_DECK = 11,
-    LIST_MENU_CARD_SETTINGS = 12,
-    LIST_MENU_LEAVE = 13,
-    LIST_MENU_LOOK_AT_FIELD = 14,
-    LIST_MENU_RESTORE_ORDER = 15,
-};
 
 #define SHOW_MENU_ENTRY(entry) CardListScreen.menu_entries |= MASK_BIT(entry)
 #define HIDE_MENU_ENTRY(entry) CardListScreen.menu_entries &= ~MASK_BIT(entry)
@@ -171,6 +149,7 @@ enum CardListMessage
     LIST_MESSAGE_SELECT_CARD = 6,
     LIST_MESSAGE_SELECT_ANTE = 7,
 };
+typedef enum CardListMessage CardListMessage16 __attribute__((mode(HI)));
 
 /* the number of cards in a row of pictures in the shown view (`less` is subtracted) */
 #define CARDS_IN_ROW(both, small, single, less)                     \
@@ -283,7 +262,7 @@ enum CardListMessage
 #define DEFINE_SCROLL_BAR_KEYS(name, stop)                                           \
     void MoveListScrollBar(u32 entry);                                               \
     void CloseListScrollBar(u32 entry);                                              \
-    void PlaySfx(u32 id);                                                            \
+    void PlaySfx(enum Sound id);                                                     \
                                                                                      \
     void name(void) {                                                                \
         s32 moved = 0;                                                               \

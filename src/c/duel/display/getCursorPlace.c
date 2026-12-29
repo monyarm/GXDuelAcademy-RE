@@ -4,7 +4,7 @@
 #include "game/field.h"
 
 /* FIELD_PLACE with an index that is computed */
-static inline u16 Place(u32 player, u32 zone, u8 index) {
+static inline u16 Place(u32 player, enum Zone zone, u8 index) {
     return PLACE(player, zone, index);
 }
 

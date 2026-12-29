@@ -6,7 +6,7 @@
 #include "structs/Duelist.h"
 
 void ResetCardStats(u8 location);
-void ClearCardFlag(u32 player, u32 slot, u32 flag);
+void ClearCardFlag(u32 player, u32 slot, enum CardFlag flag);
 
 void AddCardToRemoved(u8 location) {
     s32 player = LOCATION_PLAYER(location);

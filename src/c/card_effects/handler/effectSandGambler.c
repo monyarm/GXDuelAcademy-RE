@@ -3,7 +3,8 @@
 #include "structs/DuelField.h"
 #include "structs/EffectContext.h"
 
-s32 EffectSandGambler(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectSandGambler(struct CardEffectArgs *args)
+{
     s32 i;
     if (!args->negated) {
         switch (EffectContext.handler_step) {

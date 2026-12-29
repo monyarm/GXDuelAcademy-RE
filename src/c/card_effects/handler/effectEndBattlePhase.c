@@ -3,7 +3,7 @@
 #include "structs/CardEffectArgs.h"
 
 s32 EffectEndBattlePhase(struct CardEffectArgs *args) {
-    s32 action;
+    enum Action action;
     if (!args->negated) {
         if (args->player) {
             action = ACTION_PLAYER_1 | ACTION_END_BATTLE;

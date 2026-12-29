@@ -3,7 +3,7 @@
 #include "structs/ScreenWork.h"
 #include "structs/SysState.h"
 
-void PlaySfx(s32);
+void PlaySfx(enum Sound);
 
 s32 ChooseEraseData(void) {
     s32 chosen = 0;

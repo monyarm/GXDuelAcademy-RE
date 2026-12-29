@@ -9,7 +9,7 @@ void DrawCardListCursor(void);
 void LoadCardListSprites(void);
 void LoadCardInfoSprites(void);
 void LoadChosenCardPicture(struct CardListEntry *entry);
-void SetCardMotion(u32 motion);
+void SetCardMotion(enum CardMotion motion);
 
 /* 1 when it is gone */
 s32 CloseCardDescriptionPopup(void) {

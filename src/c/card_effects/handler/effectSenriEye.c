@@ -5,7 +5,8 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/EffectContext.h"
 
-s32 EffectSenriEye(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectSenriEye(struct CardEffectArgs *args)
+{
 
     if (args->negated) return 0;
     if (!(args->origin == ORIGIN_FACE_UP && args->event == 2)) return 0;

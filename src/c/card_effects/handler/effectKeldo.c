@@ -5,7 +5,7 @@
 s32 EffectKeldo(struct CardEffectArgs *args) {
     u8 *target;
     s32 i;
-    s32 action;
+    enum Action action;
     if (!args->negated && args->target_count == 2) {
         CleanupCardActions();
         i = 0;

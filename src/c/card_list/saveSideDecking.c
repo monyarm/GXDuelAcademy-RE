@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/CardListData.h"
 
-void SortCardListByKey(u32 list, u32 group, u32 key, u32);
+void SortCardListByKey(u32 list, enum CardListGroup group, u32 key, u32);
 void ClearSavedDeck(s32 deck);
 void AddCardToSideDeck(u32 deck, u16 card);
 void AddCardToMainDeck(u32 deck, u16 card);

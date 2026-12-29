@@ -2,7 +2,7 @@
 #include "game/duel.h"
 #include "structs/DuelField.h"
 
-u16 CardMatchesFilter(u32 location, u32 card, u32 zones, u32 states);
+u16 CardMatchesFilter(u32 location, enum CardId card, enum ZoneMask zones, u32 states);
 
 #define TRY_CARD(slot)                                      \
     u32 location = DUEL_FIELD->select.field[player][slot];  \
@@ -15,7 +15,8 @@ u16 CardMatchesFilter(u32 location, u32 card, u32 zones, u32 states);
     }
 
 /* how many match, or with first_only whether one does; `found` gets the location of the last one */
-s32 FindCardInZones(u16 card, u32 except, u16 players, u16 zones, u16 states, u16 first_only, u8 *found) {
+s32 FindCardInZones(CardId16 card, u32 except, u16 players, ZoneMask16 zones, CardStateMask16 states,
+                    u16 first_only, u8 *found) {
     s32 count = 0;
     s32 player, zone, i;
 

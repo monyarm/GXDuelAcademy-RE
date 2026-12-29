@@ -4,8 +4,8 @@
 #include "game/duel.h"
 #include "structs/Duelist.h"
 
-void SetCardFlagAt(u32 location, u32 flag);
-void ClearCardFlagAt(u32 location, u32 flag);
+void SetCardFlagAt(u32 location, enum CardFlag flag);
+void ClearCardFlagAt(u32 location, enum CardFlag flag);
 s32 IsUnionMonster(u16 card);
 s32 CanFlipFaceDownAtLocation(s32 location);
 s32 IsOncePerTurnEffectMonster(s32 location);

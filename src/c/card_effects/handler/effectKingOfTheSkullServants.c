@@ -4,7 +4,8 @@
 #include "structs/EffectContext.h"
 
 u16 ConditionCanActivate(struct CardEffectArgs *args, u32 target);
-s32 EffectKingOfTheSkullServants(struct CardEffectArgs *args, u32 target) {
+enum EffectHandlerStep EffectKingOfTheSkullServants(struct CardEffectArgs *args, u32 target)
+{
     if (EffectContext.handler_step == EFFECT_HANDLER_STEP_START) {
         if (HasEmptyFieldSlots(args->player)) {
             if (ConditionCanActivate(args, target)) {

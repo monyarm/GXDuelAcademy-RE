@@ -6,7 +6,7 @@
 
 extern const u8 scene_exodia_head[];
 void FastClearMemory(void *dst, s32 size);
-void PlayMusic(u32);
+void PlayMusic(enum Music);
 
 void LoadExodiaWin(void) {
     REG_DISPCNT = 0;

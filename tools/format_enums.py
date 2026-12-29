@@ -93,7 +93,7 @@ def header(name: str, enums: list, registry: dict, counts: dict) -> str:
             out.append(f'    {prefix}COUNT = {counts.get(key, max(fwd) + 1)},')
         if tag in TWO_BYTES:
             out.append(f'    {prefix}TWO_BYTES = 0xFFF, /* no value: gives the packed enum its size */')
-        out += ['} __attribute__((packed));' if tag in TWO_BYTES or tag in ONE_BYTE else '};', '']
+        out += ['} __attribute__((packed));' if tag in TWO_BYTES or tag in ONE_BYTE else '};', *cdata.sized_types(tag), '']
         if key == 'character':
             out += [*cdata.upper_names([fwd[v].upper() for v in sorted(fwd) if not fwd[v].isdigit()]),
                     *(f'#define UPPER_Character{v} {v}' for v in sorted(fwd) if fwd[v].isdigit()), '', each_character(fwd), '']
@@ -226,7 +226,7 @@ def duel_header(entries: list) -> str:
     out = [BANNER, '#ifndef DUELS_H', '#define DUELS_H', '', '#include "structs/BaseDeck.h"', '', 'enum Duel', '{']
     out += [f'    DUEL_{names[i].upper()} = {i},' for i in sorted(names)]
     out += [f'    {name} = {i},' for name, i in duels.special(entries)]
-    out += [f'    DUEL_COUNT = {len(entries)},', '};', '']
+    out += [f'    DUEL_COUNT = {len(entries)},', '};', *cdata.sized_types('Duel'), '']
     out += [f'extern const struct BaseDeckCard {story_decks.label(d)}[];' for d in story_decks.presets()]
     for macro, lines in duels.case_lists(entries):
         out += ['', ' \\\n    '.join([f'#define {macro}', *lines])]

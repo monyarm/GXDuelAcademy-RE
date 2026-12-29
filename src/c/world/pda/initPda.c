@@ -7,7 +7,7 @@
 #include "structs/SysState.h"
 
 void LoadPdaScreen(void);
-void PlayMusic(u32 song);
+void PlayMusic(enum Music song);
 
 s32 InitPda(void) {
     FastClearMemory(&PdaScreen, 36);
@@ -16,7 +16,7 @@ s32 InitPda(void) {
     PdaScreen.entry = 3;
     LoadPdaScreen();
     if (SysState.resume_day_music) {
-        u32 weekday = WEEKDAY(SaveData.today);
+        enum Weekday weekday = WEEKDAY(SaveData.today);
 
         if (weekday == SATURDAY || weekday == SUNDAY) PlayMusic(MUSIC_WEEKEND);
         else PlayMusic(MUSIC_WEEKDAY);

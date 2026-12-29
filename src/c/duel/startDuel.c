@@ -6,7 +6,7 @@
 extern struct DuelRunner duel_runners[5];
 
 /* sets a duel of a type up (SysState.run_duel); 0 when there is no such type */
-u32 StartDuel(u16 type, u16 duel) {
+u32 StartDuel(DuelKind16 type, u16 duel) {
     u32 i;
 
     for (i = 0; i < 5; i++) {

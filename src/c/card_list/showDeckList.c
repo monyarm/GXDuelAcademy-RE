@@ -6,8 +6,8 @@
 void DrawChosenCardInfo(struct CardListEntry *entry);
 void FastClearMemory(void *dst, s32 size);
 void SaveEditedDeck(void);
-void GroupCardListEntries(u32 list, u32 part);
-void CopyDeckEditMap(u32 which);
+void GroupCardListEntries(u32 list, enum DeckPart part);
+void CopyDeckEditMap(enum CardListView which);
 void DrawDeckCursor(u32 whole);
 void DrawDeckListRows(void);
 void DrawDeckListTitles(void);

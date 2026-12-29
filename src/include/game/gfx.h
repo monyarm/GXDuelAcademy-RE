@@ -1,6 +1,8 @@
 #ifndef GAME_GFX_H
 #define GAME_GFX_H
 
+#include "video.h"
+#include "audio_ids.h"
 void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
 
 /* a block of data after its size in bytes */
@@ -12,8 +14,8 @@ struct SizedData
 
 /* copies width x height tiles into rows of 32 tiles (2D OBJ mapping) */
 void LoadTiles2D(void *dst, const void *tiles, u16 width, u16 height);
-/* position: SCREEN_POSITION; shape: enum ObjShape; tile: OBJ_TILE */
-void AddOamEntry(u32 position, u16 shape, u16 tile);
+/* position: SCREEN_POSITION; tile: OBJ_TILE */
+void AddOamEntry(u32 position, enum ObjShape shape, u16 tile);
 /* scale: y << 16 | x, 0x100 = 1 */
 void AddScaledOamEntry(u32 position, u16 shape, u32 tile, u32 scale);
 /* scale_rotation: SCALE_ROTATION; 128 is a full turn */
@@ -27,7 +29,7 @@ void SetOamAffineRotScale(u16 index, u16 scale, u16 angle);
 void SetOamScale(u16 index, u32 x, u32 y);
 void SetOamMatrix(u16 index, u32 pa_pb, u32 pc_pd);
 void ClearScreenFade(void);
-void PlaySfx(u32 sound);
+void PlaySfx(enum Sound sound);
 
 /* the last character of the cartridge's game code is the region: 'J', 'E' or 'P' */
 #define IS_JAPANESE_ROM() (CARTRIDGE_GAME_CODE[1] >> 8 == 'J')

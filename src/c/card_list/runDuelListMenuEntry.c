@@ -5,7 +5,7 @@
 #include "structs/CardListParams.h"
 #include "structs/CardListScreen.h"
 
-void PushCardListCommand(u32 command, u32 a, u32 b, u32 c);
+void PushCardListCommand(enum CardListCommand command, u32 a, u32 b, u32 c);
 void ToggleListPictures(void);
 void ToggleCardListChoice(struct CardListEntry *entry);
 u16 FinishListChoice(void);
@@ -15,13 +15,13 @@ void ShowSecondListNames(void);
 void DrawFirstListPictures(void);
 void ShowFirstListNames(void);
 void ShowCardAtCursor(void);
-void SetCardMotion(u32);
-void PlaySfx(u32 sound);
+void SetCardMotion(enum CardMotion);
+void PlaySfx(enum Sound sound);
 
 void RunDuelListMenuEntry(u16 choice) {
     struct CardListEntry *entry = &CardListData.lists[0].entries[CardListData.lists[0].chosen];
     s32 at = CardListScreen.scroll[0].top + (u8)CardListScreen.scroll[0].cursor;
-    u32 sound = SOUND_CONFIRM;
+    enum Sound sound = SOUND_CONFIRM;
 
     switch (choice) {
         case LIST_MENU_SORT:

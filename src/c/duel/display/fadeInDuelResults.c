@@ -4,7 +4,7 @@
 #include "structs/SaveData.h"
 
 void DrawDuelResultsArrows(void);
-void PlayMusic(u32 song);
+void PlayMusic(enum Music song);
 s32 FadeIn(s32 speed);
 
 s32 FadeInDuelResults(void) {

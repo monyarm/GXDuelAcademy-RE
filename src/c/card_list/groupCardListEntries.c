@@ -10,7 +10,7 @@ void AddFusionToCardGroups(struct CardListHalf *list, u16 card, u16 entry);
 
 /* sorts the entries of a list into its groups; which: DECK_PART_MAIN only cards not all in the side deck, _SIDE only cards in it,
    _FUSION only Fusion Monsters (the others leave them out), else all */
-void GroupCardListEntries(u16 half, u16 which) {
+void GroupCardListEntries(u16 half, DeckPart16 which) {
     struct CardListHalf *list = &CardListData.lists[half];
     s32 i;
 

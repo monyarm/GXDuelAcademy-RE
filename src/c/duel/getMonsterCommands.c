@@ -17,8 +17,8 @@ s32 CanActivateAsCard(struct CardEffectArgs *event, struct CardEffectArgs *link,
 u16 CanChangePosition(u32 location);
 u16 CanActivateMonsterEffect(u32 player, u32 location);
 s32 CanFlipFaceDownAtLocation(s32 location);
-u16 TestCardFlagAt(u32 location, u32 flag);
-s32 CountLinkedCardsNamed(u32 location, u32 card, u32 check_negated, u32 zones);
+u16 TestCardFlagAt(u32 location, enum CardFlag flag);
+s32 CountLinkedCardsNamed(u32 location, enum CardId card, u32 check_negated, u32 zones);
 
 u32 GetMonsterCommands(s32 location, u16 timing) {
     struct CardEffectArgs unused;

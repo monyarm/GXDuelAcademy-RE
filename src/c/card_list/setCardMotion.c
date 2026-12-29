@@ -2,7 +2,7 @@
 #include "structs/CardListScreen.h"
 
 /* A hidden card first has to enter, whatever the motion asked for. */
-void SetCardMotion(u16 motion) {
+void SetCardMotion(CardMotion16 motion) {
     struct CardListScreen *screen = &CardListScreen;
     u16 *running = &screen->card_motion;
 

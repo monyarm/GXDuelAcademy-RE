@@ -5,11 +5,12 @@
 #include "structs/EffectContext.h"
 
 void CleanupCardActions(void);
-void SendCardToGraveyard(u32 location, u32 reason, u32 source);
+void SendCardToGraveyard(u32 location, enum CardDestination reason, u32 source);
 void ProcessCardActions(void);
 void DrawCards(u32 player, u32 count);
 
-s32 EffectMorphingJar(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectMorphingJar(struct CardEffectArgs *args)
+{
     s32 player, i;
 
     if (args->negated) return 0;

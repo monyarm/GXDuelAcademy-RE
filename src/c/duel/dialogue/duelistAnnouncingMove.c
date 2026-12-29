@@ -6,7 +6,7 @@
 u16 CardIdToNumber(u32 id);
 const char *GetCardNameFromOrdId(u16 card);
 void ReplaceMonsterOrSpellInTemplate(const char *template, const char *first, const char *second);
-void QueueActionParams3(u32 action, u32 a, u32 b, u32 c);
+void QueueActionParams3(enum Action action, u32 a, u32 b, u32 c);
 
 /* a duelist says a line about up to two cards (Konami ids, 0 for none) */
 void DuelistAnnouncingMove(u16 player, u16 kind, const char *text, u16 card, u16 other) {

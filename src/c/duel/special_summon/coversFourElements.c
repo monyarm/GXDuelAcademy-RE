@@ -5,7 +5,7 @@
 #include "game/card.h"
 #include "game/duel.h"
 
-u16 CardHasAttribute(u32 location, u32 attribute);
+u16 CardHasAttribute(u32 location, enum Attribute attribute);
 
 /* do these cards have the four attributes WIND, WATER, FIRE and EARTH? Elemental Mistress Doriado counts as
    any one of them */

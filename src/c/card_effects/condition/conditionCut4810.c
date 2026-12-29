@@ -7,7 +7,8 @@
 #include "structs/Duelist.h"
 
 u16 ConditionOnSummon(struct CardEffectArgs *args);
-s32 CountCardInZones(u16 card, s32 exclude, u32 players, u32 zones, s32 states, s32 flags);
+s32 CountCardInZones(enum CardId card, s32 exclude, u32 players, enum ZoneMask zones,
+                     enum CardStateMask states, s32 flags);
 
 /* a cut card (4810): Tokens of card 4747 are on the field and the hand holds a Dragon other than a Toon */
 s32 ConditionCut4810(struct CardEffectArgs *args) {

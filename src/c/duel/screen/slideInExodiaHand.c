@@ -14,7 +14,7 @@ void AddOamEntry8bpp(u32 position, u16 shape, u16 tile);
 
 /* Exodia's hand shoots in from the left, or mirrored from the right; 1 when it is there */
 u16 SlideInExodiaHand(u16 mirrored) {
-    u32 flip = mirrored ? OBJ_FLIP_X : 0;
+    enum ObjShape flip = mirrored ? OBJ_FLIP_X : 0;
 
     switch (SpecialWinScreen.frames) {
         case 0:

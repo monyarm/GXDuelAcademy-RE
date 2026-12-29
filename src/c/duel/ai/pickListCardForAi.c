@@ -13,7 +13,7 @@ struct PlannedLocation
 };
 
 extern struct AiSummon AiPlannedSummon;
-s32 CountEffectCandidates(u32 player, u32 card, u32 list);
+s32 CountEffectCandidates(u32 player, enum CardId card, u32 list);
 void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
 
 #define ATTACK_OF(location) LOCATION_CARD(location).atk

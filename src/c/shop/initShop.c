@@ -11,7 +11,7 @@
 u16 IsPackInStock(u16 pack);
 s32 GetPackKind(u32 pack);
 void ShopHBlankHandler(void);
-void PlayMusic(u32 song);
+void PlayMusic(enum Music song);
 
 /* whose day it is, and the packs on sale */
 void InitShop(void) {

@@ -3,7 +3,8 @@
 #include "structs/ShopState.h"
 
 /* PACK_COUNT for none */
-u32 GetNextPackInBasket(u16 pack) {
+enum Pack GetNextPackInBasket(u16 pack)
+{
     s32 i;
 
     for (i = 0; i < PACK_COUNT; i++) {

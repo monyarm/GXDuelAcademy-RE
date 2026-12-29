@@ -302,6 +302,11 @@ class CData:
         return '\n'.join(lines) + '\n'
 
 
+def sized_types(tag: str) -> list:
+    """The enum in 8 and in 16 bits, for the fields and parameters the original computes in these widths."""
+    return [f'typedef enum {tag} {tag}{bits} __attribute__((mode({mode})));' for bits, mode in ((8, 'QI'), (16, 'HI'))]
+
+
 def upper_names(names) -> list[str]:
     """`#define UPPER_QuickPlay QUICK_PLAY` for each name QUICK_PLAY of an enum's constants: what the
     macros of src/include/upper.h spell it with, as the preprocessor cannot change case."""

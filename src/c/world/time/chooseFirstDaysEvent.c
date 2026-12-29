@@ -42,7 +42,7 @@
 /* 0 when all of them are over */
 u32 ChooseFirstDaysEvent(void) {
     struct SaveDay plan;
-    u32 event = 0;
+    enum Event event = 0;
 
     if (!GetFlag(FLAG_GOT_DORM)) {
         if (!GetFlag(FLAG_HEARD_ENTRANCE_SPEECH)) {

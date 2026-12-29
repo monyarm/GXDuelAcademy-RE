@@ -5,7 +5,8 @@
 #include "structs/DuelField.h"
 #include "structs/Duelist.h"
 
-u32 CountCardInZones(u32 id, u32 player, u32 mode, u32 zones, u32 flags, u32 first_only);
+u32 CountCardInZones(enum CardId id, u32 player, u32 mode, enum ZoneMask zones, enum CardStateMask flags,
+                     u32 first_only);
 
 /* not in the duel's first turn, nor twice in a turn; D.D. Borderline allows none without a Spell in the player's
    Graveyard */

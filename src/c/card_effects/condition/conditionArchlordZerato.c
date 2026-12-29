@@ -4,7 +4,7 @@
 #include "structs/Duelist.h"
 #include "game/duel.h"
 
-u16 CardHasAttribute(u32 location, u32 attribute);
+u16 CardHasAttribute(u32 location, enum Attribute attribute);
 s32 ConditionSendToGraveyard(struct CardEffectArgs *args);
 
 /* a LIGHT monster in the hand can be discarded */

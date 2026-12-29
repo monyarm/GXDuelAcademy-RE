@@ -13,13 +13,14 @@
 #include "structs/TextBox.h"
 
 extern struct TextBox RoomTextBox;
-void SetFlag(u32 flag);
-void ClearFlag(u32 flag);
+void SetFlag(enum Flag flag);
+void ClearFlag(enum Flag flag);
 u32 AdvanceTime(void);
 void UpdateHeadChecksum(void);
 void DrawTextInBox(const void *text, s32 size);
 u16 RunTextBox(u16 close);
-void InitOptionPicker(struct OptionPicker *picker, void *canvas, u32 tile, u32 palette, u32 width, u32 flags);
+void InitOptionPicker(struct OptionPicker *picker, void *canvas, u32 tile, u32 palette, u32 width,
+                      enum OptionPickerFlag flags);
 void PickYesOrNo(u16 no, u32 x, u32 y);
 u16 RunOptionPicker(void);
 u16 IsHeadChecksumValid(void);

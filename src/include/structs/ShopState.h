@@ -1,7 +1,7 @@
 #ifndef SHOP_STATE_H
 #define SHOP_STATE_H
 
-#define SHOP_BASKET_MAX 99
+#define SHOP_BASKET_MAX       99
 #define SHOPKEEPER_FACE_CELLS 48
 
 #include "packs.h"
@@ -34,6 +34,7 @@ enum ShopStep
     SHOP_STEP_OPEN_PACKS = 6,
     SHOP_STEP_PASSWORD_MACHINE = 8,
 };
+typedef enum ShopStep ShopStep8 __attribute__((mode(QI)));
 
 /* ShopState.substep at the counter (RunShopCounter) */
 enum ShopSubstep
@@ -54,13 +55,14 @@ enum ShopSubstep
     SHOP_SAY_GOODBYE,
     SHOP_HIDE_TEXT, /* then next_substep, or leaves */
 };
+typedef enum ShopSubstep ShopSubstep8 __attribute__((mode(QI)));
 
 struct ShopState
 {
     u32 basket_price;
-    u16 basket_count;  /* packs, at most 99 */
+    u16 basket_count;           /* packs, at most 99 */
     u16 basket[PACK_COUNT + 1]; /* copies of each pack in the basket */
-    u32 packs_on_sale; /* a bit per pack, 32 to 63 in the second */
+    u32 packs_on_sale;          /* a bit per pack, 32 to 63 in the second */
     u32 packs_on_sale_2;
     u8 single_pack:1;
     u8 pack:6;                                   /* the one shown */
@@ -80,7 +82,7 @@ struct ShopState
     u8 points_shown:1;
     u8 unused_77_6:2;
     u8 face_banks[SHOPKEEPER_FACE_CELLS][2]; /* the palette bank of each cell of the keeper's face */
-    u8 sadie:1;           /* on Saturdays Sadie is behind the counter, not Dorothy */
+    u8 sadie:1;                              /* on Saturdays Sadie is behind the counter, not Dorothy */
     u8 expression:4;
     u8 blinking:1;
     u8 speaking:1;
@@ -92,8 +94,8 @@ struct ShopState
     u8 substep;
     u8 step;
     u8 text_box_step;
-    u8 next_step; /* after the current one is left */
-    u8 next_substep;
+    ShopStep8 next_step; /* after the current one is left */
+    ShopSubstep8 next_substep;
     u8 unused_E3[1];
     u8 unused_E4_0:1;
     u8 unused_E4_1:2;

@@ -8,8 +8,8 @@ s32 EffectCut4879(struct CardEffectArgs *args, s32 target, s32 unused1, s32 unus
     s32 side;
     s32 slot;
     s32 player;
-    s32 refresh_action;
-    s32 action;
+    enum Action refresh_action;
+    enum Action action;
     s32 state_action2;
     if (!args->negated) {
         side = 0;

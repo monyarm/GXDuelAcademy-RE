@@ -9,8 +9,9 @@
 
 extern const u8 room_menu_lengths[];
 extern const char *const room_menu_texts[][4];
-u16 GetFlag(u32 flag);
-void InitOptionPicker(struct OptionPicker *picker, void *canvas, u32 tile, u32 palette, u32 width, u32 flags);
+u16 GetFlag(enum Flag flag);
+void InitOptionPicker(struct OptionPicker *picker, void *canvas, u32 tile, u32 palette, u32 width,
+                      enum OptionPickerFlag flags);
 void SetPickerOptions(u32 count, u32 option, const char *const *texts, const void *const *icons, u32 x,
                       u32 y);
 

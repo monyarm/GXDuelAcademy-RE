@@ -5,7 +5,7 @@
 #include "structs/Duelist.h"
 
 s32 IsOncePerTurnEffectMonster(s32);
-void QueueActionParams(u32 action, u32 a, u32 b);
+void QueueActionParams(enum Action action, u32 a, u32 b);
 
 /* 0 if the monster has none */
 s32 UseOncePerTurnEffect(s32 location) {

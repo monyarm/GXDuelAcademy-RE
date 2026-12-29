@@ -9,7 +9,8 @@
 s32 FinishSummon(u32 player, u32 location, u32 kind, u32 flags);
 s32 CanActivateOutsideChain(u32 player, u32 location);
 void TriggerCardEffectEventAtLocation(u32, u32);
-s32 CountCardInZones(u16 card, s32 exclude, u32 players, u32 zones, s32 states, s32 flags);
+s32 CountCardInZones(enum CardId card, s32 exclude, u32 players, enum ZoneMask zones,
+                     enum CardStateMask states, s32 flags);
 
 /* a monster is flipped face-up: shows it, and its Flip Effect starts unless Royal Command forbids it */
 s32 FlipMonsterFaceUp(void) {

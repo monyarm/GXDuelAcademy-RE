@@ -1,6 +1,9 @@
 #ifndef STUDENT_RANKING_SCREEN_H
 #define STUDENT_RANKING_SCREEN_H
 
+#include "characters.h"
+#include "structs/SaveData.h"
+
 #include "structs/ObjAnime.h"
 
 #define STUDENT_COUNT  150
@@ -9,9 +12,9 @@
 /* a student of the player's year with a name */
 struct RankedStudent
 {
-    u16 character;
+    Character16 character;
     u16 score;
-    u16 rank; /* 0xFFFF until the player has met them */
+    Rank16 rank; /* 0xFFFF until the player has met them */
     u16 unused_6;
 };
 

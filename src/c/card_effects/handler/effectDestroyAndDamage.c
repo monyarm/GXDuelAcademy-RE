@@ -6,7 +6,8 @@
 #include "structs/EffectContext.h"
 
 void MoveCardToHand(u32, u32, u32);
-s32 EffectDestroyAndDamage(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectDestroyAndDamage(struct CardEffectArgs *args)
+{
     if (!args->negated) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:

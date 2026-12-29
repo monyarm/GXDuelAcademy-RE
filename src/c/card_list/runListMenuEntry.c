@@ -8,10 +8,10 @@
 u32 GetCardListCard(u32 list, u32 entry);
 u32 OpenRelatedCards(u32 side, u32 to, u32 card);
 u16 MoveCardToOtherList(u32 side, u32 to, u32 card);
-void PushCardListCommand(u32 command, u32 a, u32 b, u32 c);
+void PushCardListCommand(enum CardListCommand command, u32 a, u32 b, u32 c);
 void ToggleListPictures(void);
-void SetCardMotion(u32 motion);
-void PlaySfx(u32 sound);
+void SetCardMotion(enum CardMotion motion);
+void PlaySfx(enum Sound sound);
 
 #define OTHER_LIST OTHER_LIST_OF(CardListData.active_list)
 #define CHOSEN_CARD \
@@ -22,7 +22,7 @@ void PlaySfx(u32 sound);
     CardListQueue.box_moving = 1
 
 void RunListMenuEntry(u16 entry) {
-    u32 sound = SOUND_CONFIRM;
+    enum Sound sound = SOUND_CONFIRM;
 
     switch (entry) {
         case LIST_MENU_MOVE_CARD:

@@ -6,7 +6,7 @@ void DrawChosenCard(s32 x, s32 y, s32 current);
 #define MOTION             CardListScreen.card_motion
 #define SET_MOTION(motion) MOTION = (MOTION & ~CARD_MOTION_MASK) | (motion)
 
-/* draws the chosen card where its motion (enum CardMotion) has taken it; 1 when a motion ends */
+/* draws the chosen card where its motion has taken it; 1 when a motion ends */
 s32 AnimateChosenCard(void) {
     s32 x, y;
 

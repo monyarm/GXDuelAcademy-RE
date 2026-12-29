@@ -5,7 +5,7 @@
 #include "structs/DuelField.h"
 
 u32 GetFieldSpell(void);
-u16 CanTributeCard(u32 location, u32 tribute_for, u32 source);
+u16 CanTributeCard(u32 location, enum TributeFor tribute_for, u32 source);
 
 /* Archlord Zerato: a face-up Warrior of Zera to Tribute while The Sanctuary in the Sky is in play */
 s32 CanSummonArchlordZerato(u32 player) {

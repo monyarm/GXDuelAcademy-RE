@@ -8,7 +8,7 @@
 #include "structs/SysState.h"
 #include "strings/system_string.h"
 void AskQuestion(const char *text);
-u32 PickFieldLocation(u32 mask);
+u32 PickFieldLocation(enum PickMask mask);
 s32 SelectEffectTarget(struct CardEffectArgs *args, u32 location);
 
 /* B goes back */

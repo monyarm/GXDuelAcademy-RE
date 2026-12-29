@@ -11,8 +11,8 @@
 s32 FadeInDuelDisplay(void);
 u16 FadeOutDuelDisplay(void);
 s32 HandleWinCondition(void);
-void QueueAction(u16 action);
-void QueueActionParam(u16 action, u16 param);
+void QueueAction(enum Action action);
+void QueueActionParam(Action16 action, u16 param);
 void QueueDuelCommandOneArg(u16 command, u16 value);
 void StopSong(void);
 void UpdateHeadChecksum(void);

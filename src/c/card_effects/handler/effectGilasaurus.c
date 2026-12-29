@@ -5,7 +5,8 @@
 #include "structs/EffectContext.h"
 
 void MoveCardToHand(u32, u32, u32);
-s32 EffectGilasaurus(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectGilasaurus(struct CardEffectArgs *args)
+{
     if (!args->negated) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:

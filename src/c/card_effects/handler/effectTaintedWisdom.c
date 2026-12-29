@@ -3,7 +3,7 @@
 #include "structs/CardEffectArgs.h"
 
 s32 EffectTaintedWisdom(struct CardEffectArgs *args) {
-    s32 action;
+    enum Action action;
     if (!args->negated) {
         if (args->player) {
             action = ACTION_PLAYER_1 | ACTION_SHUFFLE_DECK;

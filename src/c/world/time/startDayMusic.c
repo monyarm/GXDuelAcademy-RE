@@ -7,12 +7,12 @@
 #include "structs/SaveData.h"
 
 void RunShopVisit(void);
-u16 GetFlag(u16 flag);
-void PlayMusic(u32 song);
+u16 GetFlag(Flag16 flag);
+void PlayMusic(enum Music song);
 
 /* where it is not playing yet */
 s32 StartDayMusic(void) {
-    s32 song;
+    enum Music song;
 
     if (WEEKDAY(SaveData.today) == SATURDAY || WEEKDAY(SaveData.today) == SUNDAY) song = MUSIC_WEEKEND;
     else song = MUSIC_WEEKDAY;

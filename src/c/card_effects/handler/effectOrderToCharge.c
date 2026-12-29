@@ -4,7 +4,8 @@
 #include "structs/DuelField.h"
 #include "structs/EffectContext.h"
 
-s32 EffectOrderToCharge(struct CardEffectArgs *args, u32 target) {
+enum EffectHandlerStep EffectOrderToCharge(struct CardEffectArgs *args, u32 target)
+{
     if (!args->negated) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:

@@ -7,7 +7,8 @@
 #include "structs/EffectContext.h"
 
 void MoveCardToHand(u32, u32, u32);
-s32 EffectLightOfJudgment(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectLightOfJudgment(struct CardEffectArgs *args)
+{
     char text[256];
     if (!args->negated) {
         switch (EffectContext.handler_step) {

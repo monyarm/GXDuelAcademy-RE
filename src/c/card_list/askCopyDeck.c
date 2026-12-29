@@ -12,7 +12,8 @@
 extern struct TextBox CardListTextBox;
 extern struct OptionPicker CardListPicker;
 u32 FormatNumberedText(char *out, const char *text, u16 number, u16 width);
-void InitOptionPicker(struct OptionPicker *picker, void *canvas, u32 tile, u32 palette, u32 width, u32 flags);
+void InitOptionPicker(struct OptionPicker *picker, void *canvas, u32 tile, u32 palette, u32 width,
+                      enum OptionPickerFlag flags);
 void SetPickerOptions(u32 count, u32 option, const char *const *texts, const void *const *icons, u32 x,
                       u32 y);
 void PickYesOrNo(u16 no, u32 x, u32 y);

@@ -9,7 +9,8 @@
 
 extern const u16 card_number_to_id[];
 
-s32 EffectStandbyChangePosition(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectStandbyChangePosition(struct CardEffectArgs *args)
+{
     if (!args->negated) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:

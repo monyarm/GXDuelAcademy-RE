@@ -12,8 +12,8 @@
 
 s32 GetDragonCannonMaterial(u32 card, u32 which);
 void AskYesOrNoQuestion(const char *question);
-void FusionSummonDialogue(u32 player, u32 kind, u32 card, u32 source);
-void RecordSpecialSummonAskPosition(u32 player, u32 location, u32 face_up, u32 flags);
+void FusionSummonDialogue(u32 player, u32 kind, enum CardId card, u32 source);
+void RecordSpecialSummonAskPosition(u32 player, u32 location, u32 face_up, enum SummonFlags flags);
 
 /* summons an XYZ Dragon Cannon or one of its parts' fusions from the Fusion Deck: the player picks it, then
    its two or three materials on the field, which are removed from play */

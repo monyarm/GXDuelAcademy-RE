@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "game/room.h"
 #include "structs/RoomState.h"
 #include "structs/SaveData.h"
@@ -10,7 +11,7 @@ u16 GetPlayingSong(void);
 void LeaveRoomForScreen(u32 a);
 u16 InitPuzzleScreen(void);
 u16 RunPuzzleScreen(void);
-void PlayMusic(u32 music);
+void PlayMusic(enum Music music);
 
 /* the puzzle duels' menu, opened from a room */
 s32 RunPuzzleMenu(void) {

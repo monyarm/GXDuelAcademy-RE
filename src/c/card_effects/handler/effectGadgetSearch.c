@@ -9,9 +9,10 @@
 #include "strings/system_string.h"
 
 /* Green adds Red, Red adds Yellow, Yellow adds Green */
-s32 EffectGadgetSearch(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectGadgetSearch(struct CardEffectArgs *args)
+{
     char text[256];
-    s32 wanted = 0;
+    enum CardId wanted = 0;
     s32 i;
     if (args->negated) return 0;
     switch (card_number_to_id[LOCATION_CARD(args->location).card]) {

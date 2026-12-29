@@ -7,8 +7,8 @@
 s32 EffectCut5011(struct CardEffectArgs *args, s32 target, s32 unused1, s32 unused2) {
 
     s32 slot;
-    s32 action;
-    s32 state_action;
+    enum Action action;
+    enum Action state_action;
     s32 state_action2;
     if (!args->negated) {
         slot = 0;

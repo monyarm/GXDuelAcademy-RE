@@ -10,7 +10,7 @@
 
 EACH_CHARACTER(DECLARE)
 
-void SetRoomEvent(s32 character, s32 room) {
+void SetRoomEvent(enum Character character, s32 room) {
     u32 event = 0;
 
     switch (character) { EACH_CHARACTER(CASE) }

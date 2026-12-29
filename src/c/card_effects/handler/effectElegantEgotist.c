@@ -6,7 +6,8 @@
 #include "structs/Duelist.h"
 #include "structs/EffectContext.h"
 
-s32 EffectElegantEgotist(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectElegantEgotist(struct CardEffectArgs *args)
+{
     if (!args->negated && EffectContext.handler_step == EFFECT_HANDLER_STEP_START &&
         ConditionElegantEgotist(args, 0)) {
         if (args->target_count == 1 && CountEmptyFieldSlots(args->player) > 0) {

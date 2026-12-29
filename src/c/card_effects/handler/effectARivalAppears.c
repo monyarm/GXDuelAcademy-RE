@@ -8,7 +8,8 @@
 
 u16 ConditionARivalAppears(struct CardEffectArgs *args, u32 target);
 u16 CanTargetARivalAppears(struct CardEffectArgs *args, u32 target);
-s32 EffectARivalAppears(struct CardEffectArgs *args, u32 target) {
+enum EffectHandlerStep EffectARivalAppears(struct CardEffectArgs *args, u32 target)
+{
     if (!args->negated) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:

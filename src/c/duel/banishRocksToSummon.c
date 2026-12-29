@@ -9,8 +9,8 @@
 #include "structs/DuelState.h"
 
 s32 CanSummonMegarockDragon(u32 player);
-s32 CountEffectCandidates(u32 player, u32 card, u32 location);
-void SendCardToGraveyard(u32 location, u32 how, u32 cause);
+s32 CountEffectCandidates(u32 player, enum CardId card, u32 location);
+void SendCardToGraveyard(u32 location, enum CardDestination how, u32 cause);
 
 /* the cost of Megarock Dragon; 1 once it is paid */
 s32 BanishRocksToSummon(u32 player) {

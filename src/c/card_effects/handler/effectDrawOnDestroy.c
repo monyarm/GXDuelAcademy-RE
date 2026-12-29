@@ -7,7 +7,8 @@
 #include "structs/EffectContext.h"
 #include "structs/PromptState.h"
 
-s32 EffectDrawOnDestroy(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectDrawOnDestroy(struct CardEffectArgs *args)
+{
     s32 count;
     switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
         case CARD_ELEMENTAL_HERO_BUBBLEMAN:

@@ -3,7 +3,7 @@
 #include "audio_ids.h"
 #include "game/gfx.h"
 #include "structs/CardListScreen.h"
-void PushCardListCommand(u32, u32, u32, u32);
+void PushCardListCommand(enum CardListCommand, u32, u32, u32);
 
 s32 DeckListReleaseB(void) {
     u32 state = CardListScreen.mode;

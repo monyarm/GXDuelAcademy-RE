@@ -7,7 +7,8 @@
 #include "structs/EffectContext.h"
 #include "structs/PromptState.h"
 
-s32 EffectSinisterSerpent(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectSinisterSerpent(struct CardEffectArgs *args)
+{
     char text[128];
     switch (EffectContext.handler_step) {
         case EFFECT_HANDLER_STEP_START:

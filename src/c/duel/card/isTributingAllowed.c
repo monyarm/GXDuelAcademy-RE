@@ -3,7 +3,7 @@
 #include "game/card.h"
 #include "game/duel.h"
 #include "card_ids.h"
-u16 TestCardFlagAt(u32 location, u32 flag);
+u16 TestCardFlagAt(u32 location, enum CardFlag flag);
 
 /* not while a face-up Mask of Restrict is on the field */
 s32 IsTributingAllowed(void) {

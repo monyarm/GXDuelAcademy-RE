@@ -1,8 +1,9 @@
 #include "global.h"
+#include "counters.h"
 #include "game/event.h"
 
 void TakeFromCounter(u32 counter, u32 count);
-void AddToCounter(u32 counter, u32 count);
+void AddToCounter(enum Counter counter, u32 count);
 
 s32 EventAddCounter(const u16 *args) {
     u16 first = args[0];

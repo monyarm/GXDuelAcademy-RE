@@ -17,7 +17,7 @@ void MoveExamPageArrows(void);
 void SwitchExamChoice(void);
 void CreateExamCardName(void);
 s32 ScrollExamCardName(void);
-void PlaySfx(u32 sound);
+void PlaySfx(enum Sound sound);
 
 s32 ShowAnswerResult(void) {
     struct ExamScreen *screen = SysState.exam_screen;

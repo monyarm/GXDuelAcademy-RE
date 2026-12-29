@@ -5,7 +5,7 @@
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 
-void PlaySfx(u32 sound);
+void PlaySfx(enum Sound sound);
 void DrawFirstListPictures(void);
 void DrawFirstListName(u32 at, struct CardListEntry *entry);
 void PlaceFirstListNames(void);

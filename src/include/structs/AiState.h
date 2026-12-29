@@ -1,12 +1,14 @@
 #ifndef AI_STATE_H
 #define AI_STATE_H
 
+#include "structs/TargetSelect.h"
+
 #include "game/steps.h"
 
 /* where the AI is in its turn (ai_phase_steps) */
 struct AiState
 {
-    u8 phase;
+    enum Phase phase;
     u8 step;            /* of the phase; the fields after it start at 0 in each step */
     u8 action_state;    /* where the current AI action is: which action of the step, 100 when done */
     u8 action_substep;  /* where that action is inside itself */

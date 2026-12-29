@@ -7,7 +7,8 @@
 #include "structs/EffectContext.h"
 
 void MoveCardToHand(u32, u32, u32);
-s32 EffectRecycle(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectRecycle(struct CardEffectArgs *args)
+{
     char text[256];
     if (!args->negated) {
         if (args->origin == ORIGIN_FACE_UP && args->event == STANDBY_PHASE) {

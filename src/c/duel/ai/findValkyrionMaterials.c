@@ -7,7 +7,7 @@
 
 extern const u16 card_number_to_id[];
 
-u16 CanTributeCard(u32 location, u32 tribute_for, u32 source);
+u16 CanTributeCard(u32 location, enum TributeFor tribute_for, u32 source);
 s32 CountEmptyFieldSlots(u32 player);
 
 static inline s32 HasRoom(u32 player) {

@@ -7,7 +7,7 @@
 struct CurrentStats
 {
     u16 card;
-    u16 race:5; /* enum Type; as that type it changes RefreshCardStats */
+    Type16 race:5;
     enum Attribute attribute:3;
     u8 level:4;
     u8 unused_3_4:4;
@@ -26,8 +26,9 @@ enum CurrentStat
     CURRENT_LEVEL = 16,
     CURRENT_ALL = 31,
 };
+typedef enum CurrentStat CurrentStat16 __attribute__((mode(HI)));
 
-void GetCurrentStats(u8 location, struct CurrentStats *stats, u32 which);
-void GetCurrentMonsterStats(u32 player, u32 zone, struct CurrentStats *stats, u16 which);
+void GetCurrentStats(u8 location, struct CurrentStats *stats, enum CurrentStat which);
+void GetCurrentMonsterStats(u32 player, u32 zone, struct CurrentStats *stats, CurrentStat16 which);
 
 #endif

@@ -1,6 +1,7 @@
 #ifndef GAME_FIELD_MARKS_H
 #define GAME_FIELD_MARKS_H
 
+#include "structs/DuelCard.h"
 /* the marks over cards of the duel field that bob up and down, one pixel every 4 frames */
 
 #include "game/duel.h"
@@ -40,7 +41,7 @@
 
 u32 GetCardAtPlace(u16 place); /* a u8 in game/field.h */
 u16 PlaceToCursor(u32 place);
-u16 TestCardFlagAt(u32 location, u32 flag);
+u16 TestCardFlagAt(u32 location, enum CardFlag flag);
 void CopyTilesToObjColumns(void *dst, const void *tiles, u16 width, u16 height, u16 stride);
 
 /* loads the turn player's mark from `sheet`, 16 tiles wide, whose marks start in `row` */

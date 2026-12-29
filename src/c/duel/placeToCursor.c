@@ -6,7 +6,7 @@
 
 u16 PlaceToCursor(u16 place) {
     u32 player = LOCATION_PLAYER((u8)place);
-    s32 zone = LOCATION_SLOT((u8)place);
+    enum Zone zone = LOCATION_SLOT((u8)place);
     u32 index = LOCATION_SLOT(PLACE_INDEX(place));
     u16 cursor;
 

@@ -9,7 +9,8 @@
 #include "structs/PromptState.h"
 
 void MoveCardToHand(u32, u32, u32);
-s32 EffectTrapToDeckTop(struct CardEffectArgs *args, u32 target) {
+enum EffectHandlerStep EffectTrapToDeckTop(struct CardEffectArgs *args, u32 target)
+{
     char text[256];
     if (!args->negated) {
         switch (EffectContext.handler_step) {

@@ -4,8 +4,8 @@
 #include "structs/SaveData.h"
 
 void AddCardToList(u32 redraw, u32 append, u32 side, u32 list, u32 card);
-void GroupCardListEntries(u32 list, u32 part);
-void SortCardListByKey(u32 list, u32 group, u32 key, u32 descending);
+void GroupCardListEntries(u32 list, enum DeckPart part);
+void SortCardListByKey(u32 list, enum CardListGroup group, u32 key, u32 descending);
 
 void FillListWithEditedDeck(u16 half, u16 deck) {
     struct CardListHalf *list = &CardListData.lists[half];

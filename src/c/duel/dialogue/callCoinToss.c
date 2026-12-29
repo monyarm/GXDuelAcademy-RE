@@ -9,7 +9,7 @@ u32 Random(void);
 void AskMultiple(const char *question, const char *a, const char *b, const char *c);
 void AskYesOrNoQuestion(const char *text);
 s32 F_0806A9D0(s32 player);
-void QueueActionParams(u32 action, u32 a, u32 b);
+void QueueActionParams(enum Action action, u32 a, u32 b);
 
 /* a called coin toss: TargetSelect.answers[0] gets whether the player was right */
 s32 CallCoinToss(s32 player) {

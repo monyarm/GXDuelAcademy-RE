@@ -3,7 +3,7 @@
 #include "game/map.h"
 #include "structs/MapBand.h"
 
-void PlaySfx(u32 sound);
+void PlaySfx(enum Sound sound);
 void CreateMapMailSprites(void);
 void ShowMapMailIcon(u16 shown);
 void StartMapBand(void);

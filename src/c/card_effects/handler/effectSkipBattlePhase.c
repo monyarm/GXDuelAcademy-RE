@@ -3,7 +3,7 @@
 #include "structs/CardEffectArgs.h"
 
 s32 EffectSkipBattlePhase(struct CardEffectArgs *args) {
-    s32 action;
+    enum Action action;
     if (!args->player) {
         action = ACTION_PLAYER_1 | ACTION_SKIP_BATTLE;
     } else {

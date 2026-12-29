@@ -6,7 +6,8 @@
 #include "structs/EffectContext.h"
 #include "structs/DuelState.h"
 void MoveCardToHand(u32, u32, u32);
-s32 EffectNinjitsuArtOfTransformation(struct CardEffectArgs *args, u32 target) {
+enum EffectHandlerStep EffectNinjitsuArtOfTransformation(struct CardEffectArgs *args, u32 target)
+{
     if (!args->negated) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:

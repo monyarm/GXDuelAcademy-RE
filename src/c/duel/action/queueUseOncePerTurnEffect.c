@@ -4,7 +4,7 @@
 #include "structs/DuelField.h"
 
 s32 IsOncePerTurnEffectMonster(s32 location);
-void QueueActionParams(u32 action, u32 a, u32 b);
+void QueueActionParams(enum Action action, u32 a, u32 b);
 
 s32 QueueUseOncePerTurnEffect(s32 location) {
     if (IsOncePerTurnEffectMonster(location)) {

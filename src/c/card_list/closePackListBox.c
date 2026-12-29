@@ -8,7 +8,7 @@ void SetPopupDarkness(s32 level);
 void SetPopupBlend(s32 level);
 void LoadPackListSprites(void);
 void LoadChosenCardPicture(struct CardListEntry *entry);
-void SetCardMotion(u32);
+void SetCardMotion(enum CardMotion);
 void DarkenOtherRows(void);
 
 /* 1 when the list is back */

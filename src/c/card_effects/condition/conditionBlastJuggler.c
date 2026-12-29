@@ -3,7 +3,7 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
 
-u16 CanTributeCard(u32 location, u32 purpose, u32 card);
+u16 CanTributeCard(u32 location, enum TributeFor purpose, u32 card);
 
 /* in the player's Standby Phase, with two monsters to destroy */
 s32 ConditionBlastJuggler(struct CardEffectArgs *args) {

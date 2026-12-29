@@ -1,8 +1,10 @@
 #include "global.h"
+#include "game/duel.h"
+#include "card_ids.h"
 #include "structs/DuelField.h"
 
-u16 CardMatchesFilter(u32 location, u32, u32, u32);
-s32 CountLinkedCardsNamed(u32 location, u32, u32, u32);
+u16 CardMatchesFilter(u32 location, enum CardId, enum ZoneMask, u32);
+s32 CountLinkedCardsNamed(u32 location, enum CardId, u32, u32);
 
 s32 CountMonstersLinkedTo(u32 player, u16 card) {
     s32 zone, count = 0;

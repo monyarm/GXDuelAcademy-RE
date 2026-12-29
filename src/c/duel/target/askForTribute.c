@@ -4,7 +4,7 @@
 #include "strings/system_string.h"
 #include "structs/DuelField.h"
 
-s32 CountOtherTributableMonsters(u32 player, u32 except, u32 tribute_for, u16 source);
+s32 CountOtherTributableMonsters(u32 player, u32 except, enum TributeFor tribute_for, u16 source);
 s32 FindWeakestTributeForAi(s32 limit, u32 tribute_for, u32 source, s32 except);
 void TributeCard(u32 player, u32 location, u16 source);
 

@@ -7,7 +7,7 @@
 #include "tokens.h"
 
 s32 EffectInsectQueen(struct CardEffectArgs *args) {
-    s32 action;
+    enum Action action;
     if (EffectContext.handler_step == EFFECT_HANDLER_STEP_START) {
         if (REGION_JP || (u16)TestCardFlagAt(args->location, CARD_FLAG_ONCE_PER_TURN_EFFECT)) {
             if (args->player) {

@@ -5,7 +5,8 @@
 #include "structs/EffectContext.h"
 #include "tokens.h"
 
-s32 EffectScapegoat(struct CardEffectArgs *args, u32 target) {
+enum EffectHandlerStep EffectScapegoat(struct CardEffectArgs *args, u32 target)
+{
     if (!args->negated) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:

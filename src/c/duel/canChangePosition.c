@@ -4,10 +4,11 @@
 #include "game/duel.h"
 #include "structs/Duelist.h"
 
-u16 TestCardFlagAt(u32 location, u32 flag);
-s32 CountLinkedCardsNamed(u32 location, u32 card, u32, u32 zones);
-s32 CountCardInEffect(u32 player, u16 card, s32 exclude);
-s32 CountCardInZones(u32 card, s32 exclude, u32 players, u32 zones, s32 states, s32 first_only);
+u16 TestCardFlagAt(u32 location, enum CardFlag flag);
+s32 CountLinkedCardsNamed(u32 location, enum CardId card, u32, u32 zones);
+s32 CountCardInEffect(u32 player, enum CardId card, s32 exclude);
+s32 CountCardInZones(enum CardId card, s32 exclude, u32 players, enum ZoneMask zones,
+                     enum CardStateMask states, s32 first_only);
 
 s32 CanChangePosition(s32 location) {
     s32 side = LOCATION_PLAYER(location);

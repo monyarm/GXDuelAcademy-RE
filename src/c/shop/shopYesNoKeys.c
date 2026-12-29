@@ -4,7 +4,7 @@
 #include "structs/SysState.h"
 
 void DrawYesNoAnswers(u32 choice);
-void PlaySfx(u32);
+void PlaySfx(enum Sound);
 
 /* 0 or 1 when chosen (B: 1), 2 until then */
 s32 ShopYesNoKeys(void) {

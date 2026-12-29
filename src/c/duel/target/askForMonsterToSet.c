@@ -8,7 +8,7 @@
 #include "strings/system_string.h"
 #include "structs/DuelField.h"
 
-u32 GetNormalSummonWays(u32 player, u32 location);
+enum NormalSummonWays GetNormalSummonWays(u32 player, u32 location);
 
 s32 AskForMonsterToSet(u32 player) {
     s32 i;

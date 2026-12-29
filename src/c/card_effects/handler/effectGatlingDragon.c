@@ -10,8 +10,9 @@
 #include "game/gfx.h"
 
 s32 SelectEffectTarget(struct CardEffectArgs *args, u32 target);
-void SetTargetSelectRequest(u32 player, u32 request, u32 arg, u32 arg2);
-s32 CountCardInZones(u32 card, u32 except, u32 players, u32 zones, u32 states, u32 first_only);
+void SetTargetSelectRequest(u32 player, enum TargetRequest request, u32 arg, u32 arg2);
+s32 CountCardInZones(enum CardId card, u32 except, u32 players, enum ZoneMask zones,
+                     enum CardStateMask states, u32 first_only);
 s32 PickMonsterToDestroyForAi(struct CardEffectArgs *args, u32 only_player, u32 source);
 void QueueUseOncePerTurnEffect(u32 location);
 

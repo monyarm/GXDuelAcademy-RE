@@ -1,6 +1,7 @@
 #ifndef GAME_ACTION_H
 #define GAME_ACTION_H
 
+#include "structs/DuelCard.h"
 /* The functions RunAction calls every frame for the action at the head of the queue, until they
    clear ActionQueue.running. */
 
@@ -9,18 +10,19 @@
 #include "structs/DuelState.h"
 
 /* start a state of the duel screen; the action that asked for it goes on when the state has ended */
-void SetDuelScreenState(u16 state, u32 param); /* enum DuelScreenState */
+void SetDuelScreenState(DuelScreenState16 state, u32 param);
 
 /* the states whose parameters are not one word */
 void ShowCardMove(u32 card, struct CardPosition *from, struct CardPosition *to);
-void StartCardAnimation(struct CardPosition *position, u32 animation); /* DUEL_SCREEN_CARD_ANIMATION */
-void ShowTokenPutDown(u32 card, struct CardPosition *position);        /* DUEL_SCREEN_PUT_TOKEN */
+void StartCardAnimation(struct CardPosition *position,
+                        enum CardAnimation animation);          /* DUEL_SCREEN_CARD_ANIMATION */
+void ShowTokenPutDown(u32 card, struct CardPosition *position); /* DUEL_SCREEN_PUT_TOKEN */
 
-void SetCardFlag(u32 player, u32 zone, u32 flag);
-void ClearCardFlag(u32 player, u32 zone, u32 flag);
-u16 TestCardFlagAt(u32 location, u32 flag);
-void SetCardFlagAt(u32 location, u32 flag);
-void ClearCardFlagAt(u8 location, u32 flag);
+void SetCardFlag(u32 player, u32 zone, enum CardFlag flag);
+void ClearCardFlag(u32 player, u32 zone, enum CardFlag flag);
+u16 TestCardFlagAt(u32 location, enum CardFlag flag);
+void SetCardFlagAt(u32 location, enum CardFlag flag);
+void ClearCardFlagAt(u8 location, enum CardFlag flag);
 void LinkCard(u32 player, u32 kind, u32 location, u32 linked);
 void LinkCardOrZone(u32 player, u32 kind, u32 location, u32 linked);
 void UnlinkCard(u32 location);

@@ -2,7 +2,8 @@
 #include "game/duel.h"
 #include "card_ids.h"
 
-s32 FindCardInZones(s32 card, s32 except, u16 players, s32 zones, s32 states, s32 first_only, u8 *location);
+s32 FindCardInZones(enum CardId card, s32 except, u16 players, enum ZoneMask zones, enum CardStateMask states,
+                    s32 first_only, u8 *location);
 s32 QueueHighlightCard(s32 player, u8 location);
 s32 PayLifePoints(s32 player, s32 amount);
 

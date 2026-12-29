@@ -7,7 +7,7 @@
 void ActionMoveCard(u32 location, u32 settings);
 void CheckExodiaNecross(void);
 s32 FinishSummon(u32 player, u32 location, u32 kind, u32 flags);
-void QueueActionParams(u16 action, u16 a, u16 b);
+void QueueActionParams(enum Action action, u16 a, u16 b);
 
 /* 1 when it is over */
 s32 RunSpecialSummon(void) {

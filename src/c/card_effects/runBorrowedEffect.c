@@ -7,7 +7,7 @@
 
 s32 FindCardEffect(u16 card);
 void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
-void QueueActionParams(u32 action, u32 a, u32 b);
+void QueueActionParams(enum Action action, u32 a, u32 b);
 
 /* unused: runs the handler of another card's effect in place of the card's own */
 u32 RunBorrowedEffect(struct CardEffectArgs *args, struct CardEffectArgs *other) {

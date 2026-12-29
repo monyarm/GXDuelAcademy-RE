@@ -4,7 +4,8 @@
 #include "structs/DuelField.h"
 #include "structs/EffectContext.h"
 
-s32 EffectAbareUshioni(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectAbareUshioni(struct CardEffectArgs *args)
+{
     if (!args->negated) {
         if (EffectContext.handler_step == EFFECT_HANDLER_STEP_START) {
             QueueUseOncePerTurnEffect(args->location);

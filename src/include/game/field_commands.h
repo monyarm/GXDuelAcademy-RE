@@ -1,6 +1,7 @@
 #ifndef GAME_FIELD_COMMANDS_H
 #define GAME_FIELD_COMMANDS_H
 
+#include "structs/CardListParams.h"
 /* What the two functions share that move the cursor on the field and open the command menu of what is under it:
    RunFieldCommands and RunResponseCommands. They return 0 while it goes on, 1 when the player leaves with B, 2 when
    DuelState.command is chosen. */
@@ -14,7 +15,7 @@
 
 u32 RunCommandMenu(void);
 void ShowCardDetailsAt(u32 location);
-void StartEffectCardList(u32 source, u32 player);
+void StartEffectCardList(enum EffectListSource source, u32 player);
 void ShowCardPile(u32 source, u32 player);
 void ShowActivationSettingsAt(u32 location);
 u16 PickFieldPlace(void);

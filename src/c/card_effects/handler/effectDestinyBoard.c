@@ -18,7 +18,7 @@ s32 EffectDestinyBoard(struct CardEffectArgs *args) {
     char text[256];
     s32 message; /* a CARD_SPIRIT_MESSAGE_ card */
     s32 count;
-    u32 to_zone = ZONE_SPELL_TRAP << 10;
+    enum Zone to_zone = ZONE_SPELL_TRAP << 10;
 
     if (args->negated) return 0;
     if (args->origin == ORIGIN_FACE_UP) {

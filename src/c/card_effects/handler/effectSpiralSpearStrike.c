@@ -4,7 +4,8 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/EffectContext.h"
 
-s32 EffectSpiralSpearStrike(struct CardEffectArgs *args, u32 target) {
+enum EffectHandlerStep EffectSpiralSpearStrike(struct CardEffectArgs *args, u32 target)
+{
     if (args->negated) return 0;
     if (!(args->origin == ORIGIN_FACE_UP && args->event == CARD_EFFECT_EVENT_BATTLE_DAMAGE)) return 0;
     if (EffectContext.handler_step != EFFECT_HANDLER_STEP_127) {

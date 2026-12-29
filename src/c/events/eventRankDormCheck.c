@@ -9,9 +9,9 @@
 
 extern const u16 rank_texts_up[], rank_texts_same[], rank_texts_down[];
 
-void SetFlag(u32 flag);
-void ClearFlag(u32 flag);
-void SetPlayerDormFlags(u32 dorm);
+void SetFlag(enum Flag flag);
+void ClearFlag(enum Flag flag);
+void SetPlayerDormFlags(enum Dorm dorm);
 void SetPlayerRankBits(u32 rank, u16 set_dorm);
 u32 CalculatePlayerRank(void);
 void UpdateHeadChecksum(void);

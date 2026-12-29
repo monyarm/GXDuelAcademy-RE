@@ -6,9 +6,9 @@
 #include "structs/DuelField.h"
 
 void ResetCardStats(u8 location);
-void SetCardFlag(u32 player, u32 slot, u32 flag);
-void ClearCardFlag(u32 player, u32 slot, u32 flag);
-void ClearCardFlagAt(u8 location, u32 flag);
+void SetCardFlag(u32 player, u32 slot, enum CardFlag flag);
+void ClearCardFlag(u32 player, u32 slot, enum CardFlag flag);
+void ClearCardFlagAt(u8 location, enum CardFlag flag);
 s32 IsOncePerTurnEffectMonster(s32 location);
 u8 RemoveFromHand(u8 location);
 void RemoveFromRemovedCards(u8 location);
@@ -21,7 +21,7 @@ void TakeCardAway(u8 location, s32 to_zone) {
     s32 player = LOCATION_PLAYER(location);
     s32 slot = LOCATION_SLOT(location);
     s32 from_player = LOCATION_PLAYER(Duelist[player].cards[slot].zone);
-    s32 from_zone = PLACE_ZONE(Duelist[player].cards[slot].zone);
+    enum Zone from_zone = PLACE_ZONE(Duelist[player].cards[slot].zone);
     s32 from_index = Duelist[player].cards[slot].zone_index & 0x7F;
 
     switch (from_zone) {

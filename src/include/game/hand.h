@@ -1,6 +1,7 @@
 #ifndef GAME_HAND_H
 #define GAME_HAND_H
 
+#include "card_frames.h"
 /* the hands on the duel field (DrawHandLayout0..2) */
 
 #include "game/duel.h"
@@ -13,7 +14,7 @@
 
 u16 GetCursorPlace(void);
 u32 GetCardAtPlace(u32 place);
-s32 GetCardFrame(s32 location);
+enum CardFrame GetCardFrame(s32 location);
 u16 IsHandRevealed(s32 player);
 void ClampFirstHandCard(s32 player);
 void AddFlippedOamEntry(u32 position, u16 shape, u16 tile, u16 flip);

@@ -5,7 +5,7 @@
 
 s32 FadeIn(u32 speed);
 void UpdateTitleScreen(void);
-void PlayMusic(u32);
+void PlayMusic(enum Music);
 
 /* then starts its music */
 s32 FadeInTitleScreen(void) {

@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/DuelField.h"
 #include "game/duel.h"
-u16 CardMatchesFilter(u32 location, u32, u32, u32);
+u16 CardMatchesFilter(u32 location, enum CardId, enum ZoneMask, u32);
 
 /* all but the one in the last argument */
 s32 CountOtherMonstersOfType(u32 player, u32 race, u32 except) {

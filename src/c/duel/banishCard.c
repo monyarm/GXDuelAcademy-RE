@@ -2,9 +2,9 @@
 #include "global.h"
 #include "game/duel.h"
 
-s32 SendCardToGraveyard(s32, s32, u16); /* extern */
-s32 ProcessCardActions();               /* extern */
-s32 CleanupCardActions();               /* extern */
+s32 SendCardToGraveyard(s32, enum CardDestination, u16); /* extern */
+s32 ProcessCardActions();                                /* extern */
+s32 CleanupCardActions();                                /* extern */
 
 void BanishCard(s32 player, s32 location, u16 source) {
     CleanupCardActions();

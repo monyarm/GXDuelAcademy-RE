@@ -3,7 +3,8 @@
 #include "structs/DuelField.h"
 #include "structs/EffectContext.h"
 
-s32 EffectKryuel(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectKryuel(struct CardEffectArgs *args)
+{
     if (!args->negated) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:

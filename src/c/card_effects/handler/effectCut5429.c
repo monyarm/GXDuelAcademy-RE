@@ -5,7 +5,8 @@
 #include "structs/SysState.h"
 
 u16 RunCardDetailScreen(void);
-s32 EffectCut5429(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectCut5429(struct CardEffectArgs *args)
+{
     s32 i;
     s32 opponent = OPPONENT(args->player);
     if (!args->negated) {

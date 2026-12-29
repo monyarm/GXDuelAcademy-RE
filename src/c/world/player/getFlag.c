@@ -4,7 +4,7 @@
 
 STATIC_ASSERT(FLAG_COUNT <= sizeof(SaveData.flags) * 8, flags_do_not_fit_the_save);
 
-u32 GetFlag(u32 flag) {
+u32 GetFlag(enum Flag flag) {
     u32 idx = flag / 16;
     u16 m = MASK_BIT(flag % 16);
 

@@ -1,8 +1,8 @@
 #include "global.h"
+#include "structs/DuelCard.h"
 
 #include "game/duel.h"
 
-/* flag: enum CardFlag */
-void SetCardFlagAt(s32 location, u16 flag) {
+void SetCardFlagAt(s32 location, CardFlag16 flag) {
     SetCardFlag(LOCATION_PLAYER(location), LOCATION_SLOT(location), flag, location);
 }

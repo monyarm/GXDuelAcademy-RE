@@ -6,7 +6,7 @@
 void UpdatePuzzleUnlocks(void);
 u16 CountPuzzleLevels(void);
 void CountPuzzlesSolved(void);
-void PlayMusic(u32 song);
+void PlayMusic(enum Music song);
 void LoadPuzzleScreenGraphics(void);
 void DrawPuzzleLevelMaps(void);
 void StartLineScroll(u32);

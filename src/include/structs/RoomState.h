@@ -1,6 +1,8 @@
 #ifndef ROOM_STATE_H
 #define ROOM_STATE_H
 
+#include "game/room.h"
+
 #include "structs/PdaMail.h"
 #include "structs/Sprite.h"
 #include "structs/SysState.h"
@@ -19,10 +21,10 @@ struct RoomState
     /* the date's, or "You have mail": its icon and then the text. From 0x110 on this overlaps MapScreen
        (0x03001930): the room and map screens share this work area */
     struct Sprite *sprites[72];
-    u16 previous_song; /* played before a menu; 0xFFFF: none */
-    u16 message;       /* the text that ends the visit (EndRoomVisit) */
-    u16 menu;          /* of room_menu_options */
-    u16 mail_event;    /* if not 0, new_mail arrives after the visit (ChooseMail) */
+    u16 previous_song;        /* played before a menu; 0xFFFF: none */
+    RoomEndMessage16 message; /* the text that ends the visit (EndRoomVisit) */
+    u16 menu;                 /* of room_menu_options */
+    u16 mail_event;           /* if not 0, new_mail arrives after the visit (ChooseMail) */
     struct NewMail new_mail;
     void (*frame_callback)(void); /* or NULL */
     u8 step_started:1;            /* the running step has done its first frame */

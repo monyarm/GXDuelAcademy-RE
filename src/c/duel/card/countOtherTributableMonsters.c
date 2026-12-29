@@ -3,9 +3,9 @@
 #include "structs/DuelField.h"
 
 s32 IsTributingAllowed(u32 player);
-u16 CanTributeCard(u32 location, u32 tribute_for, u16 source);
+u16 CanTributeCard(u32 location, enum TributeFor tribute_for, u16 source);
 
-s32 CountOtherTributableMonsters(u32 player, u32 except, u32 tribute_for, u16 source) {
+s32 CountOtherTributableMonsters(u32 player, u32 except, enum TributeFor tribute_for, u16 source) {
     s32 count = 0;
     s32 i;
 

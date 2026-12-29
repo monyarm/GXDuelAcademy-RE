@@ -6,7 +6,7 @@
 #include "game/duel.h"
 
 s32 CallCanTarget(struct CardEffectArgs *args, u32 target);
-u16 TestCardFlagAt(u32 location, u32 flag);
+u16 TestCardFlagAt(u32 location, enum CardFlag flag);
 void GainLifePoints(u32 player, u32 amount);
 void EquipCard(u32 player, u32 location, u32 target);
 void SwitchControl(u32 location, u32 taken_zones);

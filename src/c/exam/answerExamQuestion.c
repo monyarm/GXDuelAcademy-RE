@@ -14,7 +14,7 @@ void CreateExamCardName(void);
 void ScrollExamPicture(void);
 void ScrollExamPictureAround(void);
 s32 ScrollExamCardName(void);
-void PlaySfx(u32 sound);
+void PlaySfx(enum Sound sound);
 
 /* 1 once A is pressed or the time is over */
 s32 AnswerExamQuestion(void) {

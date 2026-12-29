@@ -4,7 +4,7 @@
 #include "structs/DuelField.h"
 #include "structs/SysState.h"
 
-void PlayMusic(u32 song);
+void PlayMusic(enum Music song);
 s32 GetNearlyBeatenDuelist(void);
 
 void PlayDuelMusic(void) {

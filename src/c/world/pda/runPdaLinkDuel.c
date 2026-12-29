@@ -6,9 +6,9 @@
 #include "structs/SysState.h"
 
 s32 DrawPdaLinkEntries(void);
-s32 StartDuel(u32 kind, u32 duel);
+s32 StartDuel(enum DuelKind kind, u32 duel);
 void LoadPdaScreen(void);
-void PlayMusic(u32 music);
+void PlayMusic(enum Music music);
 s32 ShowPdaLinkText(void);
 s32 FadeInPda(void);
 

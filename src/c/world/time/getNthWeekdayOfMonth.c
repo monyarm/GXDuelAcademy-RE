@@ -2,7 +2,7 @@
 #include "game/calendar.h"
 
 /* as a number of days */
-s32 GetNthWeekdayOfMonth(u32 year, u32 month, u32 n, u32 weekday) {
+s32 GetNthWeekdayOfMonth(u32 year, u32 month, u32 n, enum Weekday weekday) {
     u32 first_weekday = GetWeekday(year, month, 1);
     s32 first = DateToDays(year, month, 1);
     s32 days;

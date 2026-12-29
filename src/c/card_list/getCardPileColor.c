@@ -4,7 +4,8 @@
 #include "structs/CardListParams.h"
 
 /* red for the opponent's */
-s32 GetCardPileColor(u16 location) {
+enum CardListTextColor GetCardPileColor(u16 location)
+{
     if (CardListParams.purpose == LIST_SHOWN && CardListParams.pile != 0) {
         if (LIST_PILE_PLAYER(CardListParams.pile)) return CARD_LIST_TEXT_RED;
         return CARD_LIST_TEXT_BLUE;

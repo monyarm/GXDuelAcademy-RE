@@ -5,7 +5,7 @@
 extern const u16 card_number_to_id[];
 
 /* returns 0 if it is not in the deck */
-s32 PutOpponentCardOnDeckTop(u32 id) {
+s32 PutOpponentCardOnDeckTop(enum CardId id) {
     s32 i, j;
     u32 location;
 

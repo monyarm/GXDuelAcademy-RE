@@ -4,7 +4,7 @@
 #include "structs/BattleState.h"
 #include "structs/DuelField.h"
 
-void QueueAction(u32 action);
+void QueueAction(enum Action action);
 
 typedef u16 (*BattlePhaseStep)(u32 player);
 

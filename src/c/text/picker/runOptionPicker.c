@@ -9,7 +9,7 @@ void AnimateOptionPickerArrows(void);
 void ClearOptionPicker(void);
 void DrawOptionPicker(void);
 u32 ChangePickerOption(u32 option);
-void PlaySfx(u32 sound);
+void PlaySfx(enum Sound sound);
 
 /* runs the option picker for a frame; returns the picked option + 1 (count + 1: canceled), 0 before that */
 u32 RunOptionPicker(void) {

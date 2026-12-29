@@ -8,7 +8,7 @@ void DrawSecondListPictures(void);
 void ShowFirstListNames(void);
 void ShowSecondListNames(void);
 void ShowCardAtCursor(void);
-void SetCardMotion(u32 motion);
+void SetCardMotion(enum CardMotion motion);
 
 /* goes on in the list at `entry` */
 void CloseListScrollBar(u16 entry) {

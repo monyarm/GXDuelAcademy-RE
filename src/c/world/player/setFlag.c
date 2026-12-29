@@ -3,7 +3,7 @@
 
 void UpdateHeadChecksum(void);
 
-void SetFlag(u32 flag) {
+void SetFlag(enum Flag flag) {
     u32 idx = flag / 16;
     u32 bit = flag & 15;
     SaveData.flags[idx] |= MASK_BIT(bit);

@@ -5,7 +5,7 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
 
-u16 TestCardFlagAt(u8 location, u8 flag);
+u16 TestCardFlagAt(u8 location, enum CardFlag flag);
 s32 EffectToTopOfDeck(struct CardEffectArgs *args) {
     if (!args->negated && args->target_count == 1 && CallCanTarget(args, args->targets[0])) {
         CleanupCardActions();

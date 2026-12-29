@@ -10,7 +10,7 @@
 u32 CannotBeSpecialSummoned(u32 card);
 u32 CanBeSpecialSummonedByEffect(u32 player, u32 location);
 void AddEffectTarget(struct CardEffectArgs *args, u32 target);
-void SendCardToGraveyard(u32 location, u32 reason, u32 source);
+void SendCardToGraveyard(u32 location, enum CardDestination reason, u32 source);
 void CleanupCardActions(void);
 void ProcessCardActions(void);
 void QueueShowCardToGraveyard(u32 player, u32 location);

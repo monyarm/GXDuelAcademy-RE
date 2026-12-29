@@ -3,10 +3,10 @@
 #include "flags.h"
 #include "structs/StudentRankingScreen.h"
 
-u16 GetFlag(u16 flag);
+u16 GetFlag(Flag16 flag);
 
 u32 GetRankedCharacter(u16 place) {
-    u32 character = 0;
+    enum Character character = 0;
 
     switch (place) {
         case 0:

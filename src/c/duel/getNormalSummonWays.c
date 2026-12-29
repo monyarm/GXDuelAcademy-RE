@@ -8,13 +8,13 @@
 
 s32 CountEmptyFieldSlots(u32 player);
 s32 CountMonsters(u32 player);
-s32 CountOtherTributableMonsters(u32 player, u32 except, u32 tribute_for, u32 source);
+s32 CountOtherTributableMonsters(u32 player, u32 except, enum TributeFor tribute_for, u32 source);
 s32 GetToonClass(u32 card);
 u16 CanPlayerNormalSummon(u32 player);
 u16 HasAllThreeCutCards(u32 player);
 
-/* enum NormalSummonWays of a monster in the hand */
-u32 GetNormalSummonWays(u32 player, s32 location) {
+enum NormalSummonWays GetNormalSummonWays(u32 player, s32 location)
+{
     u32 card = LOCATION_CARD(location).card;
     u32 stats = card_stats[card];
 

@@ -1,12 +1,14 @@
 #include "global.h"
+#include "game/duel.h"
 #include "strings/system_string.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
 #include "structs/EffectContext.h"
 #include "structs/PromptState.h"
 
-void QueueActionParam(u16 action, u16 param);
-s32 EffectHeartOfTheUnderdog(struct CardEffectArgs *args) {
+void QueueActionParam(Action16 action, u16 param);
+enum EffectHandlerStep EffectHeartOfTheUnderdog(struct CardEffectArgs *args)
+{
     if (!args->negated)
         if (args->event == DRAW_PHASE && args->origin == ORIGIN_FACE_UP) {
             switch (EffectContext.handler_step) {

@@ -4,7 +4,7 @@
 
 void CleanupCardActions(void);
 void ProcessCardActions(void);
-void SendCardToGraveyard(u32 location, u32 reason, u32 source);
+void SendCardToGraveyard(u32 location, enum CardDestination reason, u32 source);
 
 void MillCards(u32 player, s32 count, u32 reason) {
     s32 i;

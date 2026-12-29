@@ -3,7 +3,7 @@
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 
-void CopyDeckEditMap(u32 which);
+void CopyDeckEditMap(enum CardListView which);
 void ScrollToFullRows(u32 top, u32 cursor);
 void ScrollToListEntry(u32 entry);
 void DrawCardListCursor(void);

@@ -5,7 +5,7 @@
 #include "structs/Duelist.h"
 
 extern const u16 card_number_to_id[];
-void QueueActionParams(u16 action, u16 a, u16 b);
+void QueueActionParams(enum Action action, u16 a, u16 b);
 void DestroyCard(u32 player, u32 location, u16 by);
 
 /* a Pitch-Black Power Stone without any is destroyed */

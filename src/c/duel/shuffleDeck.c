@@ -6,7 +6,7 @@
 #include "game/duel.h"
 #include "game/random.h"
 
-s32 PutOpponentCardOnDeckTop(u32 id);
+s32 PutOpponentCardOnDeckTop(enum CardId id);
 
 /* swaps two random cards `rounds` times per card. In half of the duels against Jaden and Zane, cards of their best
    Fusion Monsters then go on top of the deck */

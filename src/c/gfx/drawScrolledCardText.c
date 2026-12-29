@@ -1,6 +1,6 @@
 #include "global.h"
 
-void AddOamEntry(u32 position, u32 shape, u16 tile);
+void AddOamEntry(u32 position, enum ObjShape shape, u16 tile);
 
 void DrawScrolledCardText(s32 scroll) {
     s32 y = 16 - scroll % 8;

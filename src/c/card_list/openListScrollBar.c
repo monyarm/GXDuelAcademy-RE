@@ -4,7 +4,7 @@
 
 u16 GetCardListCard(u32 list, u32 entry);
 void DrawScrollBarCardName(u16 card);
-void SetCardMotion(u32 motion);
+void SetCardMotion(enum CardMotion motion);
 
 void OpenListScrollBar(void) {
     DrawScrollBarCardName(

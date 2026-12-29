@@ -2,7 +2,7 @@
 #include "game/duel.h"
 
 s32 CountMonstersInState(u32 player, u16 only_face_up, u16 only_attack) {
-    u32 states = STATE_FACE_UP | STATE_ATTACK;
+    enum CardStateMask states = STATE_FACE_UP | STATE_ATTACK;
 
     if (!only_face_up) states = STATE_FACE_UP | STATE_ATTACK | STATE_FACE_DOWN;
     if (!only_attack) states |= STATE_DEFENSE;

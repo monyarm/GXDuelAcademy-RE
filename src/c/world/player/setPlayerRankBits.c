@@ -2,8 +2,8 @@
 #include "characters.h"
 #include "flags.h"
 #include "structs/SaveData.h"
-void SetPlayerDormFlags(u32 dorm);
-u16 GetFlag(u32 flag);
+void SetPlayerDormFlags(enum Dorm dorm);
+u16 GetFlag(enum Flag flag);
 void UpdateHeadChecksum(void);
 
 /* Jasmine and Mindy are known from rank 2 on, once flag 13 is set */

@@ -3,7 +3,7 @@
 #include "structs/CardListScreen.h"
 
 void ShowEmptyCardList(void);
-void SetCardMotion(u32 motion);
+void SetCardMotion(enum CardMotion motion);
 void ShowCardAtCursor(void);
 
 void StartChoosingCard(void) {

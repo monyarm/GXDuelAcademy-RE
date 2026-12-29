@@ -5,7 +5,7 @@
 #include "structs/DuelFieldState.h"
 #include "structs/SysState.h"
 
-void PlaySfx(u32 id);
+void PlaySfx(enum Sound id);
 
 s32 RunLinkCableWarning(void) {
     s32 x;

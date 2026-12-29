@@ -2,7 +2,7 @@
 #include "characters.h"
 #include "structs/SaveData.h"
 
-u32 GetDuelStatByType(u32 character, u32 kind) {
+u32 GetDuelStatByType(u32 character, enum DuelStat kind) {
     if (character > CHARACTER_PROCTOR) character = CHARACTER_PROCTOR;
     switch (kind) {
         case DUEL_STAT_UNUSED_A:

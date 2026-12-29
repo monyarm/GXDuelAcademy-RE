@@ -14,16 +14,16 @@
 #include "structs/SysState.h"
 #include "card_predicates/exodia_piece_cases.inc"
 
-s32 GetCardLocationAtSlot(s32 player, u32 zone, s32 index);
+s32 GetCardLocationAtSlot(s32 player, enum Zone zone, s32 index);
 s32 CanActivateOnEvent(u32 player, u32 location, u16 event);
-u16 CardMatchesFilter(u32 location, u32 card, u32 zones, u32 states);
-u16 TestCardFlagAt(u32 location, u32 flag);
+u16 CardMatchesFilter(u32 location, enum CardId card, enum ZoneMask zones, u32 states);
+u16 TestCardFlagAt(u32 location, enum CardFlag flag);
 void ChangeBattlePosition(u32 player, u32 location, u32 turns, u32 activate_flip_effect);
 void DestroyCard(u32 player, u32 location, u16 by);
 void ExamDialogueShow(const char *text);
 void ChangeNegatedCardEffect(u32 location, u16 negated, u16 *occupied);
-void QueueAction(u16 action);
-void QueueActionParams(u16 action, u16 a, u16 b);
+void QueueAction(enum Action action);
+void QueueActionParams(enum Action action, u16 a, u16 b);
 void QueueAddSpellCounter(u32 location);
 void QueueHighlightCard(u32 player, u32 location);
 void QueueShowCardToGraveyard(u32 player, u32 location);

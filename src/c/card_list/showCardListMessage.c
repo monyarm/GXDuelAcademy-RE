@@ -9,10 +9,10 @@
 #include "game/textbox.h"
 
 extern struct TextBox CardListTextBox;
-void ShowCardListMessage(u16 message) {
+void ShowCardListMessage(CardListMessage16 message) {
     const char *text;
     u32 size;
-    u32 flags = TEXT_BOX_LARGE_FONT;
+    enum TextBoxFlag flags = TEXT_BOX_LARGE_FONT;
     switch (message) {
         case LIST_MESSAGE_DECK_NOT_EDITABLE:
             text = str_this_deck_cannot_be_edited;

@@ -17,16 +17,16 @@ extern const char *const tribute_prompts[];
 
 void AskYesOrNoQuestion(const char *question);
 void AskQuestion(const char *question);
-s32 PickFieldLocation(u32 mask);
-u16 CanTributeCard(u32 location, u32 tribute_for, u32 source);
+s32 PickFieldLocation(enum PickMask mask);
+u16 CanTributeCard(u32 location, enum TributeFor tribute_for, u32 source);
 s32 CountMonsters(u32 player);
 void CleanupCardActions(void);
 void ProcessCardActions(void);
-void SendCardToGraveyard(u32 location, u32 reason, u32 source);
+void SendCardToGraveyard(u32 location, enum CardDestination reason, u32 source);
 void PayLifePoints(u32 player, u32 amount);
 void PayForChainEnergy(u32 player);
 void RecordNormalSummon(u32 player, u32 location, u32 tributes, u32 face_up);
-void RecordSpecialSummonAskPosition(u32 player, u32 location, u32 face_up, u32 flags);
+void RecordSpecialSummonAskPosition(u32 player, u32 location, u32 face_up, enum SummonFlags flags);
 void TriggerCardEffectEventAtLocation(u32 trigger, u32 values);
 s32 OfferForCut4380(void);
 s32 OfferMagnetWarriors(void);
@@ -173,7 +173,8 @@ void RunSummonCommand(u16 face_up, u16 special) {
             DUEL_FIELD->select.command_step++;
             return;
         case 4: {
-            u32 location, tribute_for;
+            u32 location;
+            enum TributeFor tribute_for;
 
             if (SysState.keys_pressed & KEY_B) {
                 DUEL_FIELD->select.summon_cost_cards = 0;
@@ -202,7 +203,8 @@ void RunSummonCommand(u16 face_up, u16 special) {
             DUEL_FIELD->select.command_step++;
             return;
         case 7: {
-            u32 location, tribute_for;
+            u32 location;
+            enum TributeFor tribute_for;
 
             if (SysState.keys_pressed & KEY_B) {
                 DUEL_FIELD->select.summon_cost_cards = 0;

@@ -8,7 +8,7 @@
 #define SADIE_TEXT (REGION_JP ? 24 : 34)
 
 void DrawYesNoAnswers(u16 choice);
-void PlaySfx(u32 id);
+void PlaySfx(enum Sound id);
 void ShopDialogueShow(const char *text, u32 expression, u32 waits);
 void CallsFastClearMemory(void *dst, u32 size);
 void CalculatePackNamesWidth(void);

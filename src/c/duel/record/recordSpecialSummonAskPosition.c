@@ -6,7 +6,7 @@
 s32 CannotBeSpecialSummoned(u16 card);
 void ProcessMonsterRecord(void);
 
-void RecordSpecialSummonAskPosition(u32 player, u16 location, u16 face_up, u16 flags) {
+void RecordSpecialSummonAskPosition(u32 player, u16 location, u16 face_up, SummonFlags16 flags) {
     if (CannotBeSpecialSummoned(LOCATION_CARD(location).card)) face_up = 1;
     MonsterRecord.location = location;
     MonsterRecord.card = LOCATION_CARD(location).card;

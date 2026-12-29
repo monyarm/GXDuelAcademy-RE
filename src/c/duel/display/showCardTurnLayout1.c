@@ -4,7 +4,7 @@
 #include "structs/FieldPosition.h"
 
 u32 GetCardAtPlace(u16 place);
-s32 GetCardFrame(s32 location);
+enum CardFrame GetCardFrame(s32 location);
 
 /* 1 at the end */
 s32 ShowCardTurnLayout1(void) {

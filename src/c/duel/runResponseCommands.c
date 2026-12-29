@@ -15,7 +15,7 @@ s32 RunResponseCommands(void) {
     } else if (PickFieldPlace()) {
         u16 place = DUEL_FIELD->select.picked_place;
         u32 player = PLACE_PLAYER(place);
-        u16 zone = PLACE_ZONE((u8)place);
+        Zone16 zone = PLACE_ZONE((u8)place);
         u32 index = LOCATION_SLOT(PLACE_INDEX(place));
 
         switch (zone) {

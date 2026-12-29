@@ -6,7 +6,7 @@
 #include "structs/DuelField.h"
 
 s32 CallCanTarget(struct CardEffectArgs *args, u32 location);
-u16 TestCardFlagAt(u32 location, u32 flag);
+u16 TestCardFlagAt(u32 location, enum CardFlag flag);
 
 /* the strongest one that the effect can target: one that can attack first */
 s32 PickMonsterToDestroyForAi(struct CardEffectArgs *args, u16 only_player, u32 except) {

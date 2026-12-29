@@ -7,7 +7,7 @@
 void ClearCardList(void);
 void LoadUnusedTrunkIntoList(u16 list);
 void LoadCardListScreen(void);
-void ShowCardListMessage(u16 text);
+void ShowCardListMessage(enum CardListMessage text);
 
 s32 OpenUnusedTrunkList(u16 must_choose) {
     ClearCardList();

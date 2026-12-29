@@ -33,6 +33,7 @@ enum TextColor
     TEXT_DARK_YELLOW,
     TEXT_LIGHT_GRAY,
 };
+typedef enum TextColor TextColor16 __attribute__((mode(HI)));
 
 /* what the card lists change in it (LoadCardListTextColors); 2 to 4 are black there too */
 enum CardListTextColor
@@ -73,7 +74,7 @@ void InitTextCanvas8bpp(s32 width, s32 height);
 /* the memory of the canvas */
 void *SetTextCanvas(void *pixels);
 /* draw on the canvas; returns the length of the text in bytes */
-s32 DrawText(s32 x, s32 y, u16 color, const void *text);
+s32 DrawText(s32 x, s32 y, TextColor16 color, const void *text);
 /* the same without drawing; returns the size, height << 16 | width */
 u32 MeasureText(s32 x, s32 y, u16 color, const void *text);
 /* copy the canvas to tiles in VRAM: of a BG, or of sprites in 2D mapping. `background` is the color of the
@@ -86,8 +87,8 @@ s32 GetTextWidth(const void *text);
 /* draws the text centred on x; with a shadow, `color` is the shadow's and `color2` the text's */
 void DrawCenteredText(u16 shadowed, u16 x, u16 y, const char *text, u16 color, u16 color2);
 /* a number in full-width or half-width digits, the last one at x */
-void DrawSjisNumber(s32 x, s32 y, u16 color, s32 number);
-void DrawAsciiNumber(s32 x, s32 y, u16 color, s32 number);
+void DrawSjisNumber(s32 x, s32 y, TextColor16 color, s32 number);
+void DrawAsciiNumber(s32 x, s32 y, TextColor16 color, s32 number);
 
 extern const u32 card_name_offsets_lookup[];
 extern const u32 card_name_offsets_jp[];

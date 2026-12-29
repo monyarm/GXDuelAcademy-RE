@@ -2,7 +2,7 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelCard.h"
 
-u16 TestCardFlagAt(u32 location, u32 flag);
+u16 TestCardFlagAt(u32 location, enum CardFlag flag);
 // used only by cut card 6102 (Dark Mimic LV3); names from the Konami card id (YGOPRODeck)
 
 s32 EffectCut6102(struct CardEffectArgs *args) {

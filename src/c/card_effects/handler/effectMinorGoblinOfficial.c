@@ -3,7 +3,7 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelCard.h"
 
-u16 TestCardFlagAt(u32 location, u32 flag);
+u16 TestCardFlagAt(u32 location, enum CardFlag flag);
 s32 EffectMinorGoblinOfficial(struct CardEffectArgs *args, u32 target) {
     if ((args->origin == ORIGIN_FACE_UP && args->event == STANDBY_PHASE)) {
         if (!args->negated) {

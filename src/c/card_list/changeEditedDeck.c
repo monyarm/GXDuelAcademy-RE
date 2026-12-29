@@ -5,7 +5,7 @@
 #include "game/card_list.h"
 
 void DrawDeckCursor(u32);
-void PlaySfx(u32 id);
+void PlaySfx(enum Sound id);
 void DrawDeckListTitles(void);
 void FillListWithTutorialCards(u32 list, u32 deck);
 void FillListWithEditedDeck(u32 list, u32 deck);

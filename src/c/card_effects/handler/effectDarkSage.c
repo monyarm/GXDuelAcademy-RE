@@ -8,7 +8,8 @@
 #include "structs/PromptState.h"
 
 void MoveCardToHand(u32, u32, u32);
-s32 EffectDarkSage(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectDarkSage(struct CardEffectArgs *args)
+{
     switch (EffectContext.handler_step) {
         case EFFECT_HANDLER_STEP_START:
             AskYesOrNoQuestion(str_will_you_add_a_spell_card_from_your_deck);

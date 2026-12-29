@@ -5,8 +5,8 @@
 #include "structs/CardListParams.h"
 #include "structs/CardListScreen.h"
 
-void PlaySfx(u32 id);
-void PushCardListCommand(u32 command, u32 a, u32 b, u32 c);
+void PlaySfx(enum Sound id);
+void PushCardListCommand(enum CardListCommand command, u32 a, u32 b, u32 c);
 
 /* the shoulder keys: the entry before or after the chosen one (`next`) */
 s32 GoToNextListEntry(u16 next) {

@@ -2,7 +2,7 @@
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 
-void SortCardListByKey(u32 list, u32 group, u32 key, u32 descending);
+void SortCardListByKey(u32 list, enum CardListGroup group, u32 key, u32 descending);
 void DrawSortIcon(void);
 void DrawSecondListPictures(void);
 void ShowSecondListNames(void);
@@ -12,7 +12,7 @@ void DrawChosenCardInfo(struct CardListEntry *entry);
 void DrawChosenCardCounts(u32 list, u32 entry);
 void LoadChosenCardPicture(struct CardListEntry *entry);
 void DrawCardListCursor(void);
-void SetCardMotion(u32);
+void SetCardMotion(enum CardMotion);
 
 void SortShownList(u16 order, u16 descending) {
     struct CardListHalf *list = &CardListData.lists[CardListData.active_list];

@@ -7,7 +7,7 @@
 s32 EffectCut4894(struct CardEffectArgs *args, s32 target, s32 unused1, s32 unused2) {
     s32 player;
     s32 slot;
-    s32 action;
+    enum Action action;
     if (!args->negated) {
         player = 0;
         do {

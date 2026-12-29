@@ -11,14 +11,14 @@
 #include "rooms.h"
 #include "schedule.h"
 
-s32 GetNthWeekdayOfMonth(u32 year, u32 month, u32 n, u32 weekday);
+s32 GetNthWeekdayOfMonth(u32 year, u32 month, u32 n, enum Weekday weekday);
 s32 GetFourthFriday(u32 year, u32 month);
 s32 GetNextDate(u32 month, u32 day);
 s32 MoveEventEarlier(u32 day, u32 period);
 void UpdateHeadChecksum(void);
-u16 GetFlag(u16 flag);
-void SetFlag(u16 flag);
-void ClearFlag(u16 flag);
+u16 GetFlag(Flag16 flag);
+void SetFlag(Flag16 flag);
+void ClearFlag(Flag16 flag);
 
 /* the calendar holds the year from today on */
 #define DAYS_UNTIL(date)  ((date) - SaveData.today)

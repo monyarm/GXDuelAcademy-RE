@@ -1,6 +1,7 @@
 #ifndef GAME_CARD_TRAVEL_H
 #define GAME_CARD_TRAVEL_H
 
+#include "card_frames.h"
 /* A card on its way from one place of the field to another (ShowCardTravelLayout0..2). DuelFieldState.scratch is the
    frame it is drawn with, scratch_2 and scratch_3 are the way it goes, in pixels. The macros use the functions'
    locals `position` and `done`. */
@@ -17,7 +18,7 @@
 u32 GetCursorPlace(void);
 u32 GetCardAtPlace(u32 place);
 u32 GetPileCard(s32 player, s32 zone, s32 index);
-s32 GetCardFrame(s32 location);
+enum CardFrame GetCardFrame(s32 location);
 
 /* the frame a travelling card is drawn with; without a card, or in no zone, there is nothing to draw */
 #define GET_TRAVEL_FRAME(frame, card, player, zone, index)                  \

@@ -10,7 +10,8 @@
 
 extern struct TextBox CardListTextBox;
 extern struct OptionPicker CardListPicker;
-void InitOptionPicker(struct OptionPicker *picker, void *canvas, u32 tile, u32 palette, u32 width, u32 flags);
+void InitOptionPicker(struct OptionPicker *picker, void *canvas, u32 tile, u32 palette, u32 width,
+                      enum OptionPickerFlag flags);
 void PickYesOrNo(u16 no, u32 x, u32 y);
 s32 RunOptionPicker(void);
 s32 GetPickedOption(void);

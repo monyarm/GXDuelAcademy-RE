@@ -3,7 +3,7 @@
 #include "structs/ShopState.h"
 #include "structs/SysState.h"
 
-void PlaySfx(u32 id);
+void PlaySfx(enum Sound id);
 void DrawYesNoAnswers(u16 choice);
 
 /* 1 when one of the two is chosen: the password machine or to leave */

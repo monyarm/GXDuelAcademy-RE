@@ -5,7 +5,8 @@
 #include "structs/EffectContext.h"
 #include "structs/DuelField.h"
 
-s32 EffectSasukeSamurai4(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectSasukeSamurai4(struct CardEffectArgs *args)
+{
     if (!args->negated) {
         if (EffectContext.handler_step == EFFECT_HANDLER_STEP_START) {
             SetTargetSelectRequest(args->player, REQUEST_COIN_CALL, 0, 0);

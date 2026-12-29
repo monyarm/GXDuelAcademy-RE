@@ -3,9 +3,9 @@
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 
-void SetCardMotion(u32);
+void SetCardMotion(enum CardMotion);
 void ShowCardAtCursor(void);
-void PlaySfx(u32);
+void PlaySfx(enum Sound);
 
 /* 0 if the cursor is in the first column */
 s32 MoveCardListCursorLeft(void) {

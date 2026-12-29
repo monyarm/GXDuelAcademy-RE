@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "game/room.h"
 #include "structs/LayerManager.h"
 #include "structs/RoomState.h"
@@ -11,7 +12,7 @@ u16 RoomUiUpdate(void);
 void ReloadRoomBackground(void);
 u16 ReloadLayer(u16 layer, void *work);
 void ShowLayer(u16 layer);
-void PlayMusic(u32 song);
+void PlayMusic(enum Music song);
 extern u8 MessageText[];
 
 u32 ReturnToRoom(u32 event, u16 music) {

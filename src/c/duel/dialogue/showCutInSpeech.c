@@ -3,7 +3,7 @@
 #include "structs/DuelState.h"
 
 void StrCopy(char *out, const char *text);
-void QueueActionParams3(u32 action, u32 a, u32 b, u32 c);
+void QueueActionParams3(enum Action action, u32 a, u32 b, u32 c);
 
 void ShowCutInSpeech(u32 speaker, const char *text) {
     StrCopy(DuelState.message, text);

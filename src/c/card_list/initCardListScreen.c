@@ -10,7 +10,7 @@ void ClearChosenEntries(void);
 void SortCardList(u16 half);
 void DrawListEntryName(s32 x, s32 y, struct CardListEntry *entry);
 void DrawNoCardsMessage(u32 list);
-void SetCardMotion(u32);
+void SetCardMotion(enum CardMotion);
 
 /* prepares the card list screen: of which kind, and how many cards are to be chosen into `chosen` */
 void InitCardListScreen(u16 screen, u16 required, struct CardListEntry *chosen, u16 kind) {

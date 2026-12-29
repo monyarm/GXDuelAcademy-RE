@@ -6,7 +6,7 @@
 // used only by cut card 5267 (Destruction Punch); names from the Konami card id (YGOPRODeck)
 
 s32 EffectCut5267(struct CardEffectArgs *args) {
-    s32 action;
+    enum Action action;
     if (!args->negated) {
         if (args->player) {
             action = ACTION_PLAYER_1 | ACTION_CARD_EFFECT;

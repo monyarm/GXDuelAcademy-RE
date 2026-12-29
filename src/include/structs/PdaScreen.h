@@ -16,6 +16,7 @@ enum PdaSlide
     PDA_SLIDES_OUT,
     PDA_GONE,
 } __attribute__((packed));
+typedef enum PdaSlide PdaSlide16 __attribute__((mode(HI)));
 
 /* DemoDuel and LaterScreen share the same 4 bytes */
 union PdaDuelOverlay
@@ -51,11 +52,11 @@ struct PdaScreen
     u8 unused_20_2:6;
     u8 unused_21[0xF];
     /* from +0x30 the memory is shared with other screens; each field sits at the same address as its globals */
-    struct DebugMenu debug_menu;         /* +0x30: DebugMenu */
+    struct DebugMenu debug_menu; /* +0x30: DebugMenu */
     u8 unused_44[0xC];
-    struct ScriptedDuel scripted_duel;   /* +0x50: ScriptedDuel */
+    struct ScriptedDuel scripted_duel; /* +0x50: ScriptedDuel */
     u8 unused_5C[4];
-    union PdaDuelOverlay duel;           /* +0x60: DemoDuel / LaterScreen */
+    union PdaDuelOverlay duel; /* +0x60: DemoDuel / LaterScreen */
     u8 unused_64[0xC];
     struct CardDetailScreen card_detail; /* +0x70: CardDetailScreen */
 };

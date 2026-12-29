@@ -17,7 +17,7 @@ void UpdatePuzzleUnlocks(void);
 u16 CountPuzzleLevels(void);
 void ClearPuzzleTitle(void);
 void CountPuzzlesSolved(void);
-void PlaySfx(u32 sound);
+void PlaySfx(enum Sound sound);
 
 /* the keys among the puzzles of a level, 4 to a row: A starts the duel or question, B goes back.  A puzzle
    without one (topic 0xFFFF) counts as solved at once */

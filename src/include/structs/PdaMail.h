@@ -8,14 +8,14 @@
 struct NewMail
 {
     u16 mail; /* its place in pda_mails */
-    u8 character;
-    u8 room;
+    Character8 character;
+    Room8 room;
 };
 
 /* a mail of the PDA (src/data/pda_mails.json) */
 struct PdaMail
 {
-    u16 character;              /* who tells it; CHARACTER_EVERYONE: nobody */
+    Character16 character;      /* who tells it; CHARACTER_EVERYONE: nobody */
     enum Expression expression; /* their portrait */
     enum Room room;             /* where they tell it */
     u16 unused_6;

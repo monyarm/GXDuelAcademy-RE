@@ -4,7 +4,7 @@
 #include "structs/PackOpening.h"
 
 void StartOpenedCardList(void);
-void SetCardMotion(u32);
+void SetCardMotion(enum CardMotion);
 void ShowOpenedCardAtCursor(void);
 
 void ShowOpenedCard(void) {

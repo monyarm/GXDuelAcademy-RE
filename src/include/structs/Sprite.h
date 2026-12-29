@@ -61,7 +61,7 @@ extern const u16 sprite_shapes[4][4];
 #define SET_SPRITE_ORDER(sprite, order)       ((sprite)->depth = ((sprite)->depth & 96) | (order))
 
 struct Sprite *AllocateSprite(s16 x, s16 y, u16 tile);
-u32 CreateSprites(struct Sprite **sprites, u32 position, u32 size, u32 tile, u32 flags);
+u32 CreateSprites(struct Sprite **sprites, u32 position, u32 size, u32 tile, enum SpriteFlag flags);
 void InitSprites(void *list); /* sizeof(struct SpriteList) */
 void FreeSprite(struct Sprite *sprite);
 void MoveSprites(struct Sprite **sprites, u32 count, u32 position);

@@ -5,7 +5,7 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
 
-u16 TestCardFlagAt(u32 location, u32 flag);
+u16 TestCardFlagAt(u32 location, enum CardFlag flag);
 void TriggerCardEffectEventAtLocation(u32, u32);
 
 void UseFusionGate(void) {

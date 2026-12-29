@@ -11,8 +11,8 @@
 #include "structs/CardListScreen.h"
 #include "structs/SysState.h"
 
-void PushCardListCommand(u32 command, u32 a1, u32 a2, u32 a3);
-void PlaySfx(u32 sound);
+void PushCardListCommand(enum CardListCommand command, u32 a1, u32 a2, u32 a3);
+void PlaySfx(enum Sound sound);
 s32 HasFusionGroups(void);
 s32 IsLowerMenuHalfChosen(void);
 s32 IsUpperMenuHalfChosen(void);
@@ -20,8 +20,8 @@ u32 GetPreviousShownMenuEntry(void);
 u32 GetNextShownMenuEntry(void);
 u16 GetPreviousSortOrder(void);
 u16 GetNextSortOrder(void);
-u16 GetPreviousDeckPart(void);
-u16 GetNextDeckPart(void);
+DeckPart16 GetPreviousDeckPart(void);
+DeckPart16 GetNextDeckPart(void);
 
 /* clang-format does not understand a case inside IF()() */
 /* clang-format off */

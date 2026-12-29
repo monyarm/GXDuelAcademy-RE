@@ -17,7 +17,7 @@ extern const u8 bg_final_countdown_pal_0[], fx_spiral_pal_0[], fx_spiral_layout[
 extern const u8 bg_final_countdown_map_0[], bg_final_countdown_map_1[], bg_final_countdown_map_2[];
 void SetScreenWhite(void);
 void CopyScreenMap(void *cells, const void *map, u32 size, u32 bank, u32 first_tile);
-void PlayMusic(u32 music);
+void PlayMusic(enum Music music);
 
 void LoadFinalCountdownWin(void) {
     s32 i;

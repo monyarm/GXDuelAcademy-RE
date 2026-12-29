@@ -7,7 +7,7 @@
 s32 FindUnionPartners(s32 location);
 s32 FindEquippedUnion(s32 location);
 s32 FindEmptySpellTrapZone(s32 player);
-u16 TestCardFlagAt(u32 location, u32 flag);
+u16 TestCardFlagAt(u32 location, enum CardFlag flag);
 
 s32 CanEquipUnionMonster(s32 player, s32 location, s32 target) {
     s32 i = FindUnionPartners(location);

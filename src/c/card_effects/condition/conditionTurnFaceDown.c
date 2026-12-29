@@ -5,7 +5,7 @@
 #include "structs/DuelField.h"
 
 s32 ConditionTurnFaceDown(struct CardEffectArgs *args, u32 target) {
-    u32 phase;
+    enum Phase phase;
     if (DUEL_FIELD->select.turn_player != args->player) return 0;
     phase = DUEL_FIELD->select.phase;
     if (phase != PHASE_MAIN_1 && phase != PHASE_MAIN_2) return 0;

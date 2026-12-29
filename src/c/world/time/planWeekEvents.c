@@ -11,12 +11,12 @@
 #include "schedule.h"
 #include "structs/SaveData.h"
 
-s32 GetDuelStatByType(u32 character, u32 kind);
+s32 GetDuelStatByType(u32 character, enum DuelStat kind);
 s32 CountCardInMainDeck(u32 deck, u16 number);
 s32 CardIdToNumber(u32 id);
-u16 GetFlag(u16 flag);
-void SetFlag(u16 flag);
-void SetCounter(u32 counter, u32 count, u32 daily, u32 keep);
+u16 GetFlag(Flag16 flag);
+void SetFlag(Flag16 flag);
+void SetCounter(enum Counter counter, u32 count, u32 daily, u32 keep);
 s32 Random(void);
 s32 Mod(s32, s32);
 
@@ -33,11 +33,12 @@ s32 PlanWeekEvents(void) {
     struct Date date, date_2, date_3;
     u32 planned = 0;
     u32 rank = SaveData.player.rank;
-    u32 dorm = SaveData.player.dorm;
+    enum Dorm dorm = SaveData.player.dorm;
     u32 chazz_planned = 0;
     u32 chazz_leaves = 0;
     u16 count;
-    u32 left, i, k, day, event_day, wins, character, script, last;
+    u32 left, i, k, day, event_day, wins, script, last;
+    enum Character character;
 
     ClearFreeTimes(free);
     day = SaveData.today - 2;
@@ -368,7 +369,7 @@ s32 PlanWeekEvents(void) {
     }
     if (SaveData.today > 49 && !GetFlag(FLAG_HEARD_SCHOOL_REPRESENTATIVE) &&
         !GetFlag(FLAG_SCHOOL_REPRESENTATIVE_RUMOR_PLANNED)) {
-        u32 room;
+        enum Room room;
 
         event.character = CHARACTER_JADEN;
         room = ROOM_DUEL_ACADEMY_CLASSROOM;
@@ -537,7 +538,7 @@ s32 PlanWeekEvents(void) {
     event_day = 0;
     while (left <= (SaveData.day_count & DAY_COUNT_MASK)) {
         u32 planned_day = SaveData.days[left].day;
-        u32 kind = SaveData.days[left].kind;
+        enum ScheduleKind kind = SaveData.days[left].kind;
         u32 period = SaveData.days[left].period;
 
         left++;

@@ -4,7 +4,7 @@
 
 /* returns a u8 in game/field.h, but this function takes the whole word */
 u32 GetCardAtPlace(u16 place);
-u16 GetCardFrame(s32 location);
+enum CardFrame GetCardFrame(s32 location);
 
 /* 1 at the end */
 s32 ShowCardPutDownLayout1(void) {

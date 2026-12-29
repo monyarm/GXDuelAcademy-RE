@@ -12,11 +12,11 @@
 #include "game/room.h"
 
 extern const u8 room_menu_options[][5];
-u16 GetFlag(u32 flag);
+u16 GetFlag(enum Flag flag);
 void ResetEventCommand(void);
 void FadeOutMusic(void);
 u32 AdvanceTime(void);
-void AddToCounter(u32 counter, u32 count);
+void AddToCounter(enum Counter counter, u32 count);
 
 u16 RunRoomMenuOption(void) {
     switch (room_menu_options[RoomState.menu][EventWork.result - 1]) {

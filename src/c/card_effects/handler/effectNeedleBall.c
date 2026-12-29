@@ -6,7 +6,8 @@
 #include "structs/EffectContext.h"
 #include "structs/PromptState.h"
 
-s32 EffectNeedleBall(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectNeedleBall(struct CardEffectArgs *args)
+{
     char text[128];
     if (args->player) {
         if ((u32)Duelist[0].life_points <= 999 && (u32)Duelist[1].life_points > 2000) {

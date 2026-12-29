@@ -8,6 +8,7 @@ enum ExamQuestionKind
     EXAM_QUESTION_CARDS = 1,
     EXAM_QUESTION_TEXT = 2,
 };
+typedef enum ExamQuestionKind ExamQuestionKind8 __attribute__((mode(QI)));
 
 enum ExamChoiceKind
 {
@@ -15,6 +16,7 @@ enum ExamChoiceKind
     EXAM_CHOICE_CARDS = 2,
     EXAM_CHOICE_NUMBERS = 3,
 };
+typedef enum ExamChoiceKind ExamChoiceKind8 __attribute__((mode(QI)));
 
 /* ExamScreen.step, of exam_steps */
 enum ExamStep
@@ -43,8 +45,8 @@ struct ExamScreen
     s16 frames;
     u16 progress; /* HALFWORD(the number of the question from 0, how many there are) */
     u16 pass_score;
-    u8 question_kind:4;
-    u8 choice_kind:4;
+    ExamQuestionKind8 question_kind:4;
+    ExamChoiceKind8 choice_kind:4;
     u8 scoring; /* GetExamScore: 0 by right answers, 1 by the time left at them */
     s16 time_left;
     s16 time_limit;

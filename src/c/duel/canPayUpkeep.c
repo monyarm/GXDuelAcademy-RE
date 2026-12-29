@@ -8,7 +8,7 @@
 
 extern const struct UpkeepCost upkeep_costs[];
 s32 FindUpkeepCost(s32 location);
-s32 CountOtherTributableMonsters(u32 player, u32 except, u32 tribute_for, u16 source);
+s32 CountOtherTributableMonsters(u32 player, u32 except, enum TributeFor tribute_for, u16 source);
 void JustReturnsToo(void);
 
 /* 1 if the player can pay what keeps a card on the field (or it costs nothing) */

@@ -15,7 +15,7 @@
 /* by the player's state, weekday or Saturday, period, and one of four at random */
 extern const u8 npc_schedule_selector[4][2][3][4];
 extern const u8 npc_schedules[]; /* a room per character */
-u16 GetFlag(u16 flag);
+u16 GetFlag(Flag16 flag);
 u32 ChooseFirstDaysEvent(void);
 u32 GetCurrentDayEvent(void);
 u32 GetPlayerRoom(void);
@@ -27,7 +27,7 @@ u16 CheckAllowanceDay(u32 day);
 u16 CheckShopDay(u32 day);
 void CloseOtherRooms(u32 room);
 u32 SetRoomAppointmentEvent(s32 character, s32 room);
-void SetRoomEvent(s32 character, s32 room);
+void SetRoomEvent(enum Character character, s32 room);
 void UpdateHeadChecksum(void);
 s32 RunShopVisit(void);
 s32 AdvanceTime(void);
@@ -156,7 +156,7 @@ s32 SetUpPartOfDay(void) {
             OpenRooms();
             if (GetFlag(FLAG_DAY_OVER) == 1) SaveData.room = GetPlayerRoom();
             else {
-                u32 state = 0;
+                enum Dorm state = 0;
                 u32 on_weekday, schedule;
 
                 for (i = 0; i < CHARACTER_COUNT; i++) DayState.character_events[i] = 0;

@@ -5,15 +5,15 @@
 #include "structs/DuelState.h"
 #include "structs/EffectContext.h"
 
-void QueueActionParam(u16 action, u16 param);
+void QueueActionParam(Action16 action, u16 param);
 s32 QueueDuelCommandOneArg(u16 command, u16 a);
-u16 TestCardFlagAt(u32 location, u32 flag);
+u16 TestCardFlagAt(u32 location, enum CardFlag flag);
 void TriggerCardEffectEventAtLocation(u32 trigger, u32 values);
 void RunCardCommand(void);
 
 /* activates the card the player chose to answer with */
 void RunResponseCommand(void) {
-    u32 origin = 0;
+    enum EffectOrigin origin = 0;
 
     switch (DuelState.command) {
         case COMMAND_ACTIVATE:

@@ -6,7 +6,7 @@ s32 HandBackEntryCounts(void);
 s32 ConfirmListChoice(void);
 
 u16 FinishListChoice(void) {
-    s32 type = CardListParams.purpose;
+    enum CardListPurpose type = CardListParams.purpose;
     s32 v;
 
     switch (type) {

@@ -2,7 +2,7 @@
 #include "audio_ids.h"
 
 s32 FadeOutToWhite(s32 speed);
-void PlayMusic(u32 song);
+void PlayMusic(enum Music song);
 
 /* 1 when it is done */
 s32 StartExodiaWin(void) {

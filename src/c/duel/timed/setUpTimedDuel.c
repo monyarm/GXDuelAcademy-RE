@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/DuelState.h"
 #include "strings/duel_assertion_strings.h"
 #include "structs/DeckPool.h"
 #include "game/duel.h"
@@ -12,8 +13,8 @@ u16 CardIdToNumber(u16 id);
 void DebugPrintf(const char *format, ...);
 void AddDuelCard(u32 player, u16 card);
 void FillDecks(u32 player);
-void SetDuelScreenState(s32 state, u32 value);
-void SetCardFlagAt(u32 location, u32 flag);
+void SetDuelScreenState(enum DuelScreenState state, u32 value);
+void SetCardFlagAt(u32 location, enum CardFlag flag);
 void RemoveLocationFromDeck(u32 location);
 void AddCardToGraveyard(u32 location);
 void AddCardToRemoved(u32 location);

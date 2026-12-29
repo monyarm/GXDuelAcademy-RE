@@ -5,7 +5,7 @@
 #include "structs/SysState.h"
 
 void DrawYesNoAnswers(u16 choice);
-void PlaySfx(u32 id);
+void PlaySfx(enum Sound id);
 
 /* 1 when it is in the basket */
 s32 AskBuyPack(void) {

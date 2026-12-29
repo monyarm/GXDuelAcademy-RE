@@ -5,7 +5,8 @@
 #include "structs/Duelist.h"
 #include "game/duel.h"
 
-s32 FindCardInZones(u32 card, u32 except, u32 players, u32 zones, u32 states, u32 count, u8 *location);
+s32 FindCardInZones(enum CardId card, u32 except, u32 players, enum ZoneMask zones, enum CardStateMask states,
+                    u32 count, u8 *location);
 void TriggerCardEffectEvent(u32 player, u32 event, u32 value);
 
 /* deals damage to both players in each Standby Phase of the player: 200, doubled each time; Des Wombat protects its

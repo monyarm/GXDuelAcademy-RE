@@ -10,14 +10,14 @@
 #define HAS_MET(name)    SaveData.characters[CHARACTER_##name].met
 #define IS_PRESENT(name) SaveData.characters[CHARACTER_##name].present
 
-u16 GetFlag(u32 flag);
-void ClearFlag(u32 flag);
+u16 GetFlag(enum Flag flag);
+void ClearFlag(enum Flag flag);
 
 /* 1 if the event planned for the day does not take place: who it needs is not there. Sometimes Dorothy needs
    help instead of an exam */
 s32 CheckDayEvent(u32 day) {
     s32 cancelled = 0;
-    u32 event = SaveData.days[day].event;
+    enum Event event = SaveData.days[day].event;
 
     switch (event) {
         case EVENT_WRITTEN_EXAM:

@@ -3,7 +3,7 @@
 #include "structs/CardListScreen.h"
 
 extern const u8 scene_deck_part_marks[];
-void CopyDeckEditMap(u16 part);
+void CopyDeckEditMap(enum CardListView part);
 void CardPileBackgroundLoad(void *map, u32 bank, u32 tile, u32 x, u32 y, const void *scene);
 
 void LoadDeckEditBackground(void) {

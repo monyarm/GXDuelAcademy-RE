@@ -8,7 +8,8 @@
 void DrawDeckListRow(u16 index) {
     char name[20];
     u32 selected;
-    s32 color, i, tile;
+    s32 i, tile;
+    enum CardListTextColor color;
     u16 *map;
 
     TextState.large = 1;

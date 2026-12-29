@@ -7,7 +7,8 @@
 #include "structs/MonsterRecord.h"
 
 s32 GetToonClass(u16 card);
-s32 FindCardInZones(u32 card, s32 exclude, u32 players, s32 zones, s32 states, s32 flags, u8 *location);
+s32 FindCardInZones(enum CardId card, s32 exclude, u32 players, enum ZoneMask zones,
+                    enum CardStateMask states, s32 flags, u8 *location);
 void PayLifePoints(u32 player, u32 amount);
 void PayForChainEnergy(u32 player);
 void ProcessMonsterRecord(void);

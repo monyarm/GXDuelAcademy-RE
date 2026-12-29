@@ -3,7 +3,8 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/EffectContext.h"
 
-s32 EffectDonZaloog(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectDonZaloog(struct CardEffectArgs *args)
+{
     if (!args->negated) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:

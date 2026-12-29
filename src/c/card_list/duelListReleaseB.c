@@ -3,8 +3,8 @@
 #include "audio_ids.h"
 #include "structs/CardListScreen.h"
 
-void PlaySfx(u32);
-void PushCardListCommand(u32, u32, u32, u32);
+void PlaySfx(enum Sound);
+void PushCardListCommand(enum CardListCommand, u32, u32, u32);
 
 s32 DuelListReleaseB(void) {
     switch (CardListScreen.mode) {

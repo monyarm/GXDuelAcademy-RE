@@ -8,7 +8,7 @@ u32 GetCursorPlace(void);
 u32 GetCardAtPlace(u32 place);
 
 /* lets the player move the cursor over the zones of the mask; 1 once a card is picked (TargetSelect.picked_location) */
-s32 PickFieldLocation(u32 mask) {
+s32 PickFieldLocation(enum PickMask mask) {
     u16 keys = SysState.keys_pressed;
 
     if (DuelFieldState.mode == 0) {

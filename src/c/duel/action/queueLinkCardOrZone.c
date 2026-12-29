@@ -1,6 +1,7 @@
 #include "global.h"
+#include "game/duel.h"
 
-s32 QueueActionParams3(s32, u16, u16, u16); /* extern */
+s32 QueueActionParams3(enum Action, u16, u16, u16); /* extern */
 
 void QueueLinkCardOrZone(s32 player, u16 location, u16 target, u16 kind) {
     s32 action;

@@ -5,7 +5,7 @@
 #include "structs/DuelField.h"
 
 extern const u16 card_number_to_id[];
-u16 CanTributeCard(u32 location, u32 tribute_for, u32 source);
+u16 CanTributeCard(u32 location, enum TributeFor tribute_for, u32 source);
 
 /* for ordinal 4380, probably Gate Guardian; 1 if all are there */
 u32 FindGateGuardianMaterials(u16 location, struct AiSummon *summon) {

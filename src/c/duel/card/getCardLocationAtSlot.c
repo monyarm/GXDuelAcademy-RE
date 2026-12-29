@@ -4,7 +4,7 @@
 #include "structs/DuelField.h"
 
 /* -1 when no card is there */
-s32 GetCardLocationAtSlot(s32 player, u32 zone, s32 index) {
+s32 GetCardLocationAtSlot(s32 player, enum Zone zone, s32 index) {
     u16 place = LOCATION(player, zone);
     s32 i, j;
 

@@ -3,7 +3,7 @@
 #include "structs/CardEffectArgs.h"
 
 s32 EffectNonAggressionArea(struct CardEffectArgs *args) {
-    s32 action;
+    enum Action action;
     if (!args->negated) {
         if (!args->player) {
             action = ACTION_PLAYER_1 | ACTION_LIMIT_NEXT_SUMMONS;

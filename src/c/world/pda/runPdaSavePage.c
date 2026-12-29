@@ -9,7 +9,8 @@
 extern u8 PdaTextCanvas[];
 extern struct TextBox PdaTextBox;
 extern struct OptionPicker PdaPicker;
-void InitOptionPicker(struct OptionPicker *picker, void *canvas, u32 tile, u32 palette, u32 width, u32 flags);
+void InitOptionPicker(struct OptionPicker *picker, void *canvas, u32 tile, u32 palette, u32 width,
+                      enum OptionPickerFlag flags);
 void PickYesOrNo(u16 no, u32 x, u32 y);
 u16 RunOptionPicker(void);
 u16 GetPickedOption(void);

@@ -5,9 +5,9 @@
 #include "rooms.h"
 #include "structs/SaveData.h"
 
-u16 GetFlag(u32 flag);
-void SetFlag(u32 flag);
-void SetCounter(u32 counter, u32 count, u16 daily, u16 keep);
+u16 GetFlag(enum Flag flag);
+void SetFlag(enum Flag flag);
+void SetCounter(enum Counter counter, u32 count, u16 daily, u16 keep);
 void UpdateHeadChecksum(void);
 
 #define OPEN_ROOM(room)  (SaveData.rooms[room].open = 1)

@@ -6,7 +6,7 @@
 #include "game/card.h"
 #include "game/duel.h"
 
-void QueueActionParams(u32 action, u32 a, u32 b);
+void QueueActionParams(enum Action action, u32 a, u32 b);
 void QueueShowDeckTopCard(u32 player, u32 location);
 void TriggerCardEffectEvent(u32 player, u32 event, u32 location);
 s32 TryTriggerCardEffect(u32 trigger, u32 value);

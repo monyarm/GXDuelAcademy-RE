@@ -3,10 +3,10 @@
 #include "game/duel.h"
 #include "structs/Duelist.h"
 
-u16 TestCardFlagAt(s32 location, u32 flag);
+u16 TestCardFlagAt(s32 location, enum CardFlag flag);
 
-/* whether the card at a location is `id` (0 any), in one of `zones`, and in one of the `states` (enum CardStateMask) */
-s32 CardMatchesFilter(s32 location, u16 id, u16 zones, u16 states) {
+/* whether the card at a location is `id` (0 any), in one of `zones`, and in one of the `states` */
+s32 CardMatchesFilter(s32 location, CardId16 id, ZoneMask16 zones, u16 states) {
     u32 place = LOCATION_CARD(location).zone;
     u32 zone = PLACE_ZONE(place);
     u32 face_up = LOCATION_CARD(location).face_up;

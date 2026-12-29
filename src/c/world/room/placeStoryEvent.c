@@ -8,7 +8,7 @@
 #include "structs/DayState.h"
 #include "structs/SaveData.h"
 
-u16 GetFlag(u16 flag);
+u16 GetFlag(Flag16 flag);
 
 /* a character waits in the room with the event; shown: who is seen there */
 #define WAIT_IN_ROOM(character_, shown)            \
@@ -20,8 +20,8 @@ u16 GetFlag(u16 flag);
 /* puts the characters of a story event into a room when it is time for it; returns the event, or 0 */
 u32 PlaceStoryEvent(u32 room) {
     s32 year, month, day;
-    u32 event = 0;
-    u32 dorm = SaveData.player.dorm;
+    enum Event event = 0;
+    enum Dorm dorm = SaveData.player.dorm;
     u32 rank = SaveData.player.rank;
 
     DaysToYearMonthDay(SaveData.today, &year, &month, &day);

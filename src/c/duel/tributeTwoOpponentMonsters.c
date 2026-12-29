@@ -7,11 +7,11 @@
 #include "structs/DuelState.h"
 
 void AskQuestion(const char *question);
-s32 PickFieldLocation(u32 mask);
+s32 PickFieldLocation(enum PickMask mask);
 void CleanupCardActions(void);
-void SendCardToGraveyard(u32 location, u16 destination, u32 source);
+void SendCardToGraveyard(u32 location, CardDestination16 destination, u32 source);
 void ProcessCardActions(void);
-void PlaySfx(u32 sound);
+void PlaySfx(enum Sound sound);
 
 /* two of the opponent's monsters are chosen and offered (Lava Golem); returns 1 at the end */
 s32 TributeTwoOpponentMonsters(s32 player) {

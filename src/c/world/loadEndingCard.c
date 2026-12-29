@@ -19,7 +19,7 @@ void BgResetOffsets(void);
 void FadeScreenToBlack(void);
 void ShuffleEndingCards(u8 *out);
 void DrawPictureOnScreen(u32 bg_tile, u32 color, u32 tile, const void *scene, u32 screen);
-void PlayMusic(u32 song);
+void PlayMusic(enum Music song);
 
 s32 LoadEndingCard(void) {
     SetTextCanvas(SpecialWinScreen);

@@ -8,7 +8,7 @@
 
 extern const u8 sprites_destiny_board_letters_pal[];
 extern const struct SpriteLayout sprites_destiny_board_letters_layout[];
-void PlayMusic(u32 song);
+void PlayMusic(enum Music song);
 
 /* a letter of the Destiny Board burns into its place, the fifth one with the win's music; 1 at the end */
 u16 ShowDestinyBoardLetter(u16 letter) {

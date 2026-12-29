@@ -4,7 +4,7 @@
 #include "game/duel.h"
 #include "structs/DuelField.h"
 
-u16 CanTributeCard(u32 location, u32 tribute_for, u16 source);
+u16 CanTributeCard(u32 location, enum TributeFor tribute_for, u16 source);
 
 /* the player 1 monster with the lowest ATK below `limit` that can be tributed, except the one at `except`;
    Sangan and Witch of the Black Forest count as 0 ATK. LOCATION_NONE if there is none */
@@ -20,7 +20,7 @@ s32 FindWeakestTributeForAi(s32 limit, u32 tribute_for, u32 source, s32 except) 
             u32 at = location;
             u16 card = LOCATION_CARD(at).card;
             s32 atk = (u16)LOCATION_CARD(at).atk;
-            u16 id = card_number_to_id[card];
+            enum CardId id = card_number_to_id[card];
             if (id == CARD_SANGAN || id == CARD_WITCH_OF_THE_BLACK_FOREST) {
                 lowest = 0;
                 found = at;

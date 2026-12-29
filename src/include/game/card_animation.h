@@ -25,7 +25,7 @@ extern const struct SpriteLayout *const sprites_field_cards_a_layouts_table[];
 extern const struct SpriteLayout *const sprites_field_cards_b_layouts_table[];
 extern const struct SpriteLayout *const sprites_field_cards_c_layouts_table[];
 
-void DrawPile(u32 player, u32 zone, u16 shown, u32 height);
+void DrawPile(u32 player, enum Zone zone, u16 shown, u32 height);
 void CopyTilesToObjColumns(void *dst, const void *tiles, u16 width, u16 height, u16 stride);
 
 /* where the tiles of a moving card are */

@@ -23,7 +23,7 @@ enum CardFlag
     CARD_FLAG_UNK_11 =
         11, /* tested/re-set in battle cleanup InitializeBattleAttackFlags; Minor Goblin Official */
     CARD_FLAG_CANNOT_ATTACK =
-        12,                /* set by MarkMonsterCannotAttack/ActionPlaceToken, cleared by allow-attack cleanup */
+        12, /* set by MarkMonsterCannotAttack/ActionPlaceToken, cleared by allow-attack cleanup */
     CARD_FLAG_UNK_13 = 13, /* attack-rule predicate CanMonsterAttack; cleared by MarkMonsterCanAttack */
     CARD_FLAG_ONCE_PER_TURN_EFFECT = 14, /* still to be used this turn (ResetOncePerTurnFlags) */
     CARD_FLAG_REVIVED_BY_MONSTER_REBORN = 15,
@@ -45,6 +45,7 @@ enum CardFlag
     CARD_FLAG_ACTIVATED = 32, /* face-up and its activation is over, so its lasting effect applies */
     CARD_FLAG_IN_CHAIN = 33,  /* from the time its effect joins the chain until its link ends */
 };
+typedef enum CardFlag CardFlag16 __attribute__((mode(HI)));
 
 /* One card of a duelist, Duelist[loc >> 7].cards[loc & 0x7F] for a card-location byte loc
    (0xFF = none). The stats start as the card's card_stats word (ResetCardStats) and hold the
@@ -70,7 +71,7 @@ struct DuelCard
        it at 5. It crosses into the next word: packed for the modern gcc that writes the offsets */
     u16 lifetime:4 __attribute__((packed));
     u8 attack_lock_turns:3; /* turns left unable to attack (Harpie Lady 3) */
-    u32 battled_with:12; /* the location of the card it battled last; action 96 sets it for both */
+    u32 battled_with:12;    /* the location of the card it battled last; action 96 sets it for both */
     u32 unused_12_1:15;
     u16 effect_value; /* per-card effect memory: Homunculus's chosen attribute, 0xFFFF for Copycat */
     u8 turn_counter;

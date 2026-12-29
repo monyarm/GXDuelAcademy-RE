@@ -3,9 +3,9 @@
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 
-void ShowCardListMessage(u16 message);
+void ShowCardListMessage(enum CardListMessage message);
 u32 GetCardListCard(u16 list, s32 index);
-void PushCardListCommand(u32, u32, u32, u32);
+void PushCardListCommand(enum CardListCommand, u32, u32, u32);
 
 s32 DeckListReleaseR(void) {
     u32 box = CardListScreen.mode;

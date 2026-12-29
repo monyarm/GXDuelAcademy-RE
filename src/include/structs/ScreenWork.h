@@ -38,11 +38,20 @@ enum NameEntryCursor
 } __attribute__((packed));
 
 /* the name entry's use of the shared work area */
+/* the buttons below the letters */
+enum NameEntryButton
+{
+    NAME_BUTTON_NONE,
+    NAME_BUTTON_DELETE,
+    NAME_BUTTON_END
+};
+typedef enum NameEntryButton NameEntryButton8 __attribute__((mode(QI)));
+
 struct NameEntryScreen
 {
     u8 may_cancel:1;
     u8 cancelled:1;
-    u8 button:2; /* the chosen one, 0 for none */
+    NameEntryButton8 button:2; /* the chosen one, 0 for none */
     u8 on_page_wheel:1;
     u8 wheel_turn:2;   /* 1 to the previous page, 2 to the next */
     u16 page:4;        /* 0 to 5 are keyboards, the others lists of words */
@@ -81,7 +90,7 @@ struct TitleScreen
     u16 day_cycles:2; /* completed scenery cycles (morning to night) */
     u16 unused_14_2:14;
     u16 menu_over_white; /* the title intro skips to the menu over white (RunTitleIntro) */
-    u8 step; /* of the change to the menu */
+    u8 step;             /* of the change to the menu */
     u8 unused_19[3];
     struct ObjAnime objects[3];
 };
@@ -93,6 +102,7 @@ enum PasswordBox
     PASSWORD_BOX_BUY = 1, /* yes, no or the card's details */
     PASSWORD_BOX_MESSAGE = 2,
 };
+typedef enum PasswordBox PasswordBox8 __attribute__((mode(QI)));
 
 /* the texts of password_messages */
 enum PasswordMessage
@@ -112,12 +122,12 @@ struct PasswordScreen
     u8 unused_9;
     u16 card;
     u32 price;
-    u8 message:4;
+    enum PasswordMessage message:4;
     u8 showing_card:1;
     u8 box_shown:1;
     u8 picker_shown:1;
     u8 points_shown:1;
-    u8 box:4;
+    PasswordBox8 box:4;
     u32 screen_step:8 __attribute__((packed));
     u16 step:8 __attribute__((packed));
     u16 card_step:8 __attribute__((packed)); /* of ShowPasswordCard */

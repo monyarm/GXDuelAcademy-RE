@@ -6,7 +6,7 @@
 #include "game/duel.h"
 
 void ResetCardStats(u8 location);
-void ClearCardFlag(u32 player, u32 slot, u32 flag);
+void ClearCardFlag(u32 player, u32 slot, enum CardFlag flag);
 
 void AddCardToHand(s32 player, u8 location) {
     s32 owner = LOCATION_PLAYER(location);

@@ -16,7 +16,7 @@ void DescribeEvent(struct CardEffectArgs *event, char *out);
 void AskYesOrNoQuestion(const char *question);
 void AskQuestion(const char *question);
 s32 QueueDuelCommandNoArgs(u16 command);
-u16 RunFieldCommands(u16 timing, struct CardEffectArgs *trigger);
+u16 RunFieldCommands(enum CommandTiming timing, struct CardEffectArgs *trigger);
 void RunResponseCommand(void);
 
 #define TARGET_CARD LOCATION_CARD(EffectContext.respond_to[1].location).card

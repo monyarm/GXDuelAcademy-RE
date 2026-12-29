@@ -13,7 +13,7 @@
     }
 
 void DrawDuelResultsArrows(void);
-void PlaySfx(u32 sound);
+void PlaySfx(enum Sound sound);
 
 /* the results of a duel: Up and Down scroll them, A or B leaves; 1 then */
 s32 RunDuelResults(void) {

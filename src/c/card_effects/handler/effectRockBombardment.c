@@ -3,7 +3,7 @@
 #include "structs/CardEffectArgs.h"
 
 s32 EffectRockBombardment(struct CardEffectArgs *args) {
-    s32 action;
+    enum Action action;
     if (!args->negated) {
         InflictDamage(OPPONENT(args->player), 500);
         if (args->player) {

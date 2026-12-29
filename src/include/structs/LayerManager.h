@@ -1,18 +1,30 @@
 #ifndef LAYER_MANAGER_H
 #define LAYER_MANAGER_H
 
+#include "characters.h"
+
 #include "structs/ObjAnime.h"
+
+/* the animations of a layer's eyes and mouth */
+enum LayerAnim
+{
+    ANIM_EYES_OPEN = 1,
+    ANIM_EYES_BLINK = 2,
+    ANIM_MOUTH_TALKING = 6,
+    ANIM_MOUTH_CLOSED = 7,
+};
+typedef enum LayerAnim LayerAnim16 __attribute__((mode(HI)));
 
 struct Layer
 {
-    u16 character;
-    u16 expression;
+    Character16 character;
+    enum Expression expression;
     u16 set; /* 1: the alternate body and faces */
     u16 x;
     u16 y;
     u16 blink_timer; /* frames until the next blink */
-    u16 blink_anim;
-    u16 anim;
+    LayerAnim16 blink_anim;
+    LayerAnim16 anim;
     struct ObjAnime body;
     struct ObjAnime eyes;
     struct ObjAnime mouth;
@@ -62,15 +74,6 @@ enum LayersFlag
     LAYERS_TALK_ONCE = 2, /* ANIM_MOUTH_TALKING does not start again when it ends */
 };
 typedef enum LayersFlag LayersFlag16 __attribute__((mode(HI)));
-
-/* the animations of a layer's eyes and mouth */
-enum LayerAnim
-{
-    ANIM_EYES_OPEN = 1,
-    ANIM_EYES_BLINK = 2,
-    ANIM_MOUTH_TALKING = 6,
-    ANIM_MOUTH_CLOSED = 7,
-};
 
 /* what SysState.layers points at (InitLayers sets it up) */
 struct LayerManager

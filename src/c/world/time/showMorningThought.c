@@ -6,7 +6,7 @@
 #include "structs/SaveData.h"
 
 u16 EventSay(const u16 *);
-void PlayMusic(u32);
+void PlayMusic(enum Music);
 void DarkenMessageArea(void);
 void ResetRoomWindows2(void);
 

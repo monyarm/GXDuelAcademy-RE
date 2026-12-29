@@ -1,12 +1,13 @@
 #ifndef GAME_EVENT_H
 #define GAME_EVENT_H
 
+#include "flags.h"
 #include "event_commands.h"
 #include "structs/EventWork.h"
 #include "structs/RoomState.h"
 
 const u16 *GetEventScript(u32 script);
-u16 GetFlag(u16 flag);
+u16 GetFlag(Flag16 flag);
 
 /* goes on with another script (its number) after this command */
 #define EVENT_JUMP(number)                     \
@@ -27,7 +28,7 @@ extern struct CommandWork CommandWork;
     for (i = 0; i < 8; i++) CommandWork.values[i] = 0; \
     RoomState.work_cleared = 1
 
-u16 RunEventCommand(u32 command, const u16 *args);
+u16 RunEventCommand(enum CommandId command, const u16 *args);
 /* runs another command as a part of one, and clears its counters at the end; 1 then */
 u16 RunSubCommand(u32 command, const u16 *args);
 

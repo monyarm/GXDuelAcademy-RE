@@ -4,7 +4,8 @@
 #include "structs/Duelist.h"
 #include "structs/EffectContext.h"
 
-s32 EffectGravekeepersSpy(struct CardEffectArgs *args, u32 target) {
+enum EffectHandlerStep EffectGravekeepersSpy(struct CardEffectArgs *args, u32 target)
+{
     if (!args->negated && EffectContext.handler_step == EFFECT_HANDLER_STEP_START &&
         ConditionGraveyardHasMonster(args, target) && args->target_count == 1) {
         u8 location = args->targets[0];

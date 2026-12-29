@@ -14,7 +14,7 @@ struct AiSummon
 };
 ASSERT_SIZE(AiSummon, 0x24);
 
-/* a card at `location` that is sent to `zone` (enum Zone) for the summon */
+/* a card at `location` that is sent to `zone` for the summon */
 #define AI_MATERIAL(location, zone) ((location) | (zone) << 8)
 
 /* in a switch on the id of the card at `at`: it is material n of `summon`, bit n of `found` */

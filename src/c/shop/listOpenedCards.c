@@ -9,7 +9,7 @@ u16 AddOpenedCardToList(u16 pack, u16 rarity, u16 card, u16 unk);
 /* of the chosen pack, or of all */
 void ListOpenedCards(void) {
     struct CardListHalf *list = &CardListData.lists[0];
-    u8 pack = PackOpening.pack;
+    Pack8 pack = PackOpening.pack;
     u8 all = pack == PACK_COUNT;
     s32 i;
 

@@ -9,7 +9,7 @@ void HideRoomLayers(void);
 void CloseMessageWindow(void);
 void RestockPacks(void);
 u16 AdvanceTime(void);
-void ClearFlag(s32 flag);
+void ClearFlag(enum Flag flag);
 s32 RunDay(void);
 void StartScreen(ScreenFunc screen);
 

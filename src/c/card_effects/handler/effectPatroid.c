@@ -8,7 +8,8 @@
 #include "structs/DuelField.h"
 #include "structs/EffectContext.h"
 u16 CanTargetPatroid(struct CardEffectArgs *args, u32 location);
-s32 EffectPatroid(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectPatroid(struct CardEffectArgs *args)
+{
     char text[256];
     s32 i;
     if (!args->negated) {

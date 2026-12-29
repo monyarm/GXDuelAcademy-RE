@@ -5,7 +5,7 @@
 #include "game/random.h"
 #include "structs/SaveData.h"
 
-u32 AddToCounter(u32 id, s32 count);
+u32 AddToCounter(enum Counter id, s32 count);
 void UpdateHeadChecksum(void);
 
 /* 0: draws a number 0..6 (the first seven times in order) and saves it; 1: gives the saved one */

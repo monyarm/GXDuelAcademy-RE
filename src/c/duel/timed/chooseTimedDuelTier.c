@@ -6,7 +6,7 @@
 void SetTimedDuelRowOffset(u16 x);
 void LoadChosenTitle(s32 level);
 void DrawTimedDuelTiers(u16 state);
-void PlaySfx(u32 sound);
+void PlaySfx(enum Sound sound);
 
 /* the keys in the list of the five tiers: SELECT for the rules, A opens a tier, B leaves */
 void ChooseTimedDuelTier(void) {

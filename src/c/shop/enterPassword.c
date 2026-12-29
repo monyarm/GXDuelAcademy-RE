@@ -10,9 +10,9 @@
 extern struct TextBox PasswordTextBox;
 extern struct OptionPicker PasswordPicker;
 extern u8 PasswordTextCanvas[];
-void PlaySfx(u32 sound);
+void PlaySfx(enum Sound sound);
 void InitOptionPicker(struct OptionPicker *picker, void *canvas, u32 tile, u32 palette, u32 width,
-                      u32 height);
+                      enum OptionPickerFlag flags);
 void PickYesOrNo(u32 option, u32 x, u32 y);
 
 /* up and down change the digit at the cursor, left and right move it; B asks whether to stop */
@@ -45,7 +45,7 @@ void EnterPassword(void) {
     if (SysState.keys_pressed & KEY_B) {
         InitTextBox(&PasswordTextBox, PasswordTextCanvas, 0x2C0, 15, 6);
         ShowTextBoxFitted(TEXT_BOX_SIZE(20, 10), 0, str_stop_entering_password);
-        InitOptionPicker(&PasswordPicker, PasswordTextCanvas, 0x280, 14, 22, 2);
+        InitOptionPicker(&PasswordPicker, PasswordTextCanvas, 0x280, 14, 22, OPTION_PICKER_CANCEL);
         PickYesOrNo(1, 120, 128);
         PASSWORD_SCREEN->picker_shown = 0;
         PASSWORD_SCREEN->box_shown = 1;

@@ -4,7 +4,7 @@
 
 void DrawChosenCardInfo(struct CardListEntry *entry);
 void DrawCardListCursor(void);
-void SetCardMotion(u32 motion);
+void SetCardMotion(enum CardMotion motion);
 
 void ShowEmptyCardList(void) {
     struct CardListHalf *list = &CardListData.lists[CardListData.active_list];

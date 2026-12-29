@@ -4,7 +4,7 @@
 
 s32 CanPlayerSpecialSummon(s32 player);
 s32 CountEmptyFieldSlots(s32 player);
-u16 TestCardFlagAt(u32 location, u32 flag);
+u16 TestCardFlagAt(u32 location, enum CardFlag flag);
 
 /* a card in the Spell & Trap Zone linked (kind 2) to a face-up monster can use its effect to Special Summon */
 s32 CanLinkedCardSpecialSummon(s32 player, s32 location) {

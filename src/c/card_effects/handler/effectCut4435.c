@@ -4,7 +4,8 @@
 #include "structs/DuelField.h"
 #include "structs/EffectContext.h"
 
-s32 EffectCut4435(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectCut4435(struct CardEffectArgs *args)
+{
     if (!args->negated) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:

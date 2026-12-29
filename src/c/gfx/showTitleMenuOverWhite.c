@@ -10,7 +10,7 @@ extern const u8 ui_title_menu_buttons_layout[];
 s32 FadeOutToWhite(u16 frames);
 s32 FadeInFromWhite(u16 frames);
 void FadeOutMusic(void);
-void PlayMusic(u32 song);
+void PlayMusic(enum Music song);
 
 /* goes from the title's pictures to its menu through white; returns 1 once it is shown */
 s32 ShowTitleMenuOverWhite(void) {

@@ -49,6 +49,7 @@ enum DuelScreenState
     DUEL_SCREEN_DESTINY_BOARD = 37,   /* parameter: the letter, 5 wins the duel */
     DUEL_SCREEN_FINAL_COUNTDOWN = 38, /* parameter: the turn, 20 wins the duel */
 };
+typedef enum DuelScreenState DuelScreenState16 __attribute__((mode(HI)));
 
 /* what the player can do with a card; DuelState.commands has a bit for each */
 enum CardCommand
@@ -117,7 +118,7 @@ struct DuelState
     enum DuelOverlay overlay:4;
     u32 unused_0_4:8;
     u8 screen_running:1; /* until the screen state has ended */
-    u32 screen_state:7;
+    enum DuelScreenState screen_state:7 __attribute__((packed));
     u32 unused_0_20:12;
     u16 screen_duelist; /* whose portrait or cut-in it shows, 0 for none; which picture << 8 */
     u8 unused_6[2];

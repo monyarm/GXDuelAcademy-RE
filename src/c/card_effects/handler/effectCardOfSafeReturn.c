@@ -5,7 +5,8 @@
 #include "structs/EffectContext.h"
 #include "structs/PromptState.h"
 
-s32 EffectCardOfSafeReturn(struct CardEffectArgs *args, u32 target) {
+enum EffectHandlerStep EffectCardOfSafeReturn(struct CardEffectArgs *args, u32 target)
+{
     if (args->negated) return 0;
     if (args->origin == ORIGIN_FACE_UP) {
         switch (EffectContext.handler_step) {

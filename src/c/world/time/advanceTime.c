@@ -8,14 +8,14 @@
 #include "structs/SaveData.h"
 #include "structs/SysState.h"
 
-u16 GetFlag(u16 flag);
-void SetFlag(u16 flag);
-void ClearFlag(u16 flag);
+u16 GetFlag(Flag16 flag);
+void SetFlag(Flag16 flag);
+void ClearFlag(Flag16 flag);
 u32 FindNextEvent(void);
 u32 GetCurrentDayEvent(void);
 void SortSaveDays(void);
 void TakeFromCounter(u32 counter, u32 count);
-void AddToCounter(u32 counter, u32 count);
+void AddToCounter(enum Counter counter, u32 count);
 void PlanPartOfDay(u32 new_day);
 void UpdateHeadChecksum(void);
 

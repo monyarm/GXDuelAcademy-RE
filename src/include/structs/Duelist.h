@@ -1,6 +1,8 @@
 #ifndef DUELIST_H
 #define DUELIST_H
 
+#include "game/duel.h"
+
 #include "structs/DuelCard.h"
 
 /* One duelist (DUELIST_SIZE): Duelist[0] the player, Duelist[1] the opponent; the card-location
@@ -54,7 +56,7 @@ struct Duelist
     u8 cannot_change_position:1;
     /* summons the player may not make this turn and in their next turn, which replaces the first at
        the turn's start (ActionBeginTurn): 7 for Scapegoat and Stray Lambs, 5 for Non Aggression Area */
-    u16 summon_limits:3;
+    SummonLimits16 summon_limits:3;
     u16 next_summon_limits:3 __attribute__((packed));
     u8 normal_summon_used:1;
     u8 has_normal_summoned:1;

@@ -1,6 +1,7 @@
 #ifndef GAME_INSERT_INTO_DECK_H
 #define GAME_INSERT_INTO_DECK_H
 
+#include "structs/DuelCard.h"
 #include "card_ids.h"
 #include "game/card.h"
 #include "game/duel.h"
@@ -8,7 +9,7 @@
 #include "structs/Duelist.h"
 
 void ResetCardStats(u8 location);
-void ClearCardFlagAt(u8 location, u32 flag);
+void ClearCardFlagAt(u8 location, enum CardFlag flag);
 
 s32 InsertIntoDeck(s32 player, s32 index, u8 location);
 s32 InsertIntoFusionDeck(s32 player, s32 index, u8 location);

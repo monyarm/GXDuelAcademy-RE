@@ -10,7 +10,7 @@ u32 GetCardListCard(u32 list, u32 index);
 void DrawChosenCardInfo();
 void DrawChosenCardCounts(u32 list, u32 entry);
 void LoadChosenCardPicture(struct CardListEntry *entry);
-void SetCardMotion(u32 motion);
+void SetCardMotion(enum CardMotion motion);
 
 /* a background repeats after its map: 64 x 32 cells */
 #define MAP_WIDTH     512

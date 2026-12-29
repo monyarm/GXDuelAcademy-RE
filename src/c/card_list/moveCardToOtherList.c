@@ -20,7 +20,7 @@ void CountListedCards(void);
 
 /* one copy of a card moves to the list `to`; the list it leaves closes the gap when it was the last one */
 s32 MoveCardToOtherList(u16 side, u16 to, u16 card) {
-    s32 mode = 0;
+    enum CardListMode mode = 0;
     struct CardListScreen *screen = &CardListScreen;
     struct CardListHalf *half;
     s32 to_row = -1;

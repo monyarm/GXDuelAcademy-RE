@@ -12,9 +12,9 @@
 #include "structs/PdaMail.h"
 #include "structs/SaveData.h"
 
-u16 GetFlag(u16 flag);
-void SetFlag(u16 flag);
-s32 GetDuelStatByType(u32 character, u32 stat);
+u16 GetFlag(Flag16 flag);
+void SetFlag(Flag16 flag);
+s32 GetDuelStatByType(u32 character, enum DuelStat stat);
 void UpdateHeadChecksum(void);
 
 /* the mail, and who tells its event where (MAIL_RULES, from pda_mails.json) */
@@ -25,9 +25,9 @@ void UpdateHeadChecksum(void);
 
 /* the mail that arrives now, if any: returns the event it tells about, or 1 for a hint without one, or 0 */
 u32 ChooseMail(struct NewMail *out) {
-    u32 event = 0;
+    enum Event event = 0;
     u32 rank = SaveData.player.rank;
-    u32 dorm = SaveData.player.dorm;
+    enum Dorm dorm = SaveData.player.dorm;
 
     if (SaveData.characters[CHARACTER_ZANE].mail_unlocked && dorm == DORM_OBELISK &&
         GetDuelStatByType(CHARACTER_ZANE, DUEL_STAT_WINS) > 0 &&

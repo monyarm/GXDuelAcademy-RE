@@ -5,7 +5,7 @@
 #include "structs/DuelField.h"
 #include "structs/DuelProgress.h"
 
-void QueueAction(u16 action);
+void QueueAction(enum Action action);
 void AskQuestion(const char *text);
 
 u16 BeginTurn(void) {

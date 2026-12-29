@@ -13,7 +13,7 @@ void RefreshCardStats(u8 location);
 void PlaceCardAt(u8 location, u16 place) {
     s32 player = LOCATION_PLAYER(location);
     s32 slot = LOCATION_SLOT(location);
-    s32 from_zone = PLACE_ZONE(Duelist[player].cards[slot].zone);
+    enum Zone from_zone = PLACE_ZONE(Duelist[player].cards[slot].zone);
     s32 to_player = PLACED_PLAYER(place);
     s32 zone = PLACED_ZONE(place);
     s32 index = PLACED_INDEX(place);

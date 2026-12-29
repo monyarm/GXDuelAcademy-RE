@@ -23,7 +23,7 @@ void RunSummonCommand(u32 face_up, u32 special);
 void RunSpellTrapCommand(u32 activate, u32 in_chain, struct CardEffectArgs *respond_to);
 void MoveCardToGraveyard(u32 player, u32 location, u32 source);
 void TriggerCardEffectEventAtLocation(u32 trigger, u32 values);
-void RecordSpecialSummonAskPosition(u32 player, u32 location, u32 face_up, u32 flags);
+void RecordSpecialSummonAskPosition(u32 player, u32 location, u32 face_up, enum SummonFlags flags);
 
 #define COMMAND_CARD  LOCATION_CARD(DuelState.command_location)
 #define COMMAND_STATS card_stats[COMMAND_CARD.card]
@@ -123,7 +123,7 @@ void RunCardCommand(void) {
                         case CARD_RED_EYES_B_DRAGON:
                         case CARD_ORD_4372:
                         case CARD_ZOA: {
-                            u32 metal = 0;
+                            enum CardId metal = 0;
                             s32 i;
 
                             switch (card_number_to_id[COMMAND_CARD.card]) {

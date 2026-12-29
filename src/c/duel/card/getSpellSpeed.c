@@ -9,9 +9,9 @@ s32 IsFlipEffectMonster(u16);
 s32 GetSpellSpeed(u16 card) {
     u16 id = card_number_to_id[card];
     u32 stats = card_stats[card];
-    u32 race = CARD_STATS_RACE(stats);
+    enum Type race = CARD_STATS_RACE(stats);
     enum CardCategory category = CARD_STATS_CATEGORY(stats);
-    u32 subtype = CARD_STATS_SUBTYPE(stats);
+    enum SpellTrapSubtype subtype = CARD_STATS_SUBTYPE(stats);
 
     switch (race) {
         case TYPE_TRAP:

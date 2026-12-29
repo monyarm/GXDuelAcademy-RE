@@ -1,9 +1,9 @@
 #include "global.h"
 #include "flags.h"
 #include "structs/SaveData.h"
-u16 GetFlag(u32 flag);
-void SetFlag(u32 flag);
-s32 GetDuelStatByType(u32 duelists, u32 stat);
+u16 GetFlag(enum Flag flag);
+void SetFlag(enum Flag flag);
+s32 GetDuelStatByType(u32 duelists, enum DuelStat stat);
 u16 HasWonFirst50Puzzles(void);
 
 /* 1 the first time the player has beaten everybody (flag 80), and once more

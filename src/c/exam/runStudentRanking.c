@@ -6,7 +6,7 @@
 
 void DrawRankingSprites(void);
 void DrawRankingScores(u16 row);
-void PlaySfx(u32 id);
+void PlaySfx(enum Sound id);
 
 /* Up and Down scroll the list, L and R change the page; 1 when it is left */
 s32 RunStudentRanking(void) {

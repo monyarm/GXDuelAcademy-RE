@@ -5,7 +5,7 @@
 #include "game/duel.h"
 
 s32 IsSameNameCard(u16 card, u16 other);
-void SendCardToGraveyard(u32 location, u32 reason, u32 source);
+void SendCardToGraveyard(u32 location, enum CardDestination reason, u32 source);
 void CleanupCardActions(void);
 void ProcessCardActions(void);
 

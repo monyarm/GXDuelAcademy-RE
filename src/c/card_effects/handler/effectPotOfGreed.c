@@ -6,7 +6,8 @@
 #include "structs/EffectContext.h"
 #include "structs/PromptState.h"
 
-s32 EffectPotOfGreed(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectPotOfGreed(struct CardEffectArgs *args)
+{
     if (!args->negated) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:

@@ -4,7 +4,7 @@
 #include "structs/Duelist.h"
 #include "game/duel.h"
 
-void SendCardToGraveyard(u32 location, u32 reason, u32 source);
+void SendCardToGraveyard(u32 location, enum CardDestination reason, u32 source);
 void CleanupCardActions(void);
 void ProcessCardActions(void);
 

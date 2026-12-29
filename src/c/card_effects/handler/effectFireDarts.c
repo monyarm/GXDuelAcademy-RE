@@ -2,7 +2,8 @@
 #include "game/duel.h"
 #include "structs/EffectContext.h"
 
-s32 EffectFireDarts(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectFireDarts(struct CardEffectArgs *args)
+{
     if (!args->negated) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:

@@ -4,7 +4,7 @@
 #include "card_predicates/cannot_be_special_summoned_cases.inc"
 
 s32 CannotBeSpecialSummoned(u16 card) {
-    s32 category;
+    enum CardCategory category;
     if (!CARD_STATS_IS_MONSTER(card_stats[card])) return 0;
     category = CARD_STATS_CATEGORY(card_stats[card]);
     switch (category) {

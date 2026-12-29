@@ -2,7 +2,7 @@
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 
-void GroupCardListEntries(u16 half, u16);
+void GroupCardListEntries(u16 half, DeckPart16);
 void AddToCardGroups(struct CardListHalf *list, u16 card, u16 index);
 
 void RegroupCardList(u16 half) {

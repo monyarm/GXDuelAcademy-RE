@@ -1,6 +1,8 @@
 #ifndef DUEL_ENGINE_H
 #define DUEL_ENGINE_H
 
+#include "structs/EffectContext.h"
+
 #include "structs/ActionQueue.h"
 #include "structs/CardEffectArgs.h"
 
@@ -31,7 +33,8 @@ struct DuelEngine
     u32 unused_344_20:12;
     u32 options_set; /* a bit per option_results entry */
     u32 unused_34C_0:1;
-    u32 received_f001:1; /* 0xF001 handshake received: SetUpLinkDuel then sends its own and the monster zones */
+    u32 received_f001
+        :1; /* 0xF001 handshake received: SetUpLinkDuel then sends its own and the monster zones */
     u32 command_in_progress:1; /* a command is being dispatched */
     u32 unused_34C_3:2;
     u32 received_f00a:1; /* screenRouterDispatch waits for 0xF00A before the side-deck step */
@@ -61,9 +64,9 @@ struct DuelEngine
     u32 unused_34F_7:1; /* set by 0xF005, cleared by 0xF007/0xF082/0xF092/0xF0A2; never read */
     u32 monster_record_pending:1;
     u32 received_action_pending:1;
-    u32 action_done:1; /* the other GBA finished the action sent to it (0xF043) */
+    u32 action_done:1;          /* the other GBA finished the action sent to it (0xF043) */
     u32 chain_response_asked:1; /* by the other GBA, as are the next ones */
-    u32 response_done:1; /* the other GBA answered the response (0xF053/0xF055/0xF056) */
+    u32 response_done:1;        /* the other GBA answered the response (0xF053/0xF055/0xF056) */
     u32 unused_350_5:3;
     u32 target_request_answered:1; /* the other GBA answered the target select request (0xF0A2) */
     u32 select_target_asked:1;
@@ -71,9 +74,9 @@ struct DuelEngine
     u32 cost_asked:1;
     u32 cost_done:1; /* the cost result came back (0xF092) */
     u32 handler_asked:1;
-    u32 handler_done:1; /* the effect handler of the resolving link, on either GBA */
+    u32 handler_done:1;       /* the effect handler of the resolving link, on either GBA */
     u32 chain_hide_pending:1; /* the chain has hidden and 0xF065 must be sent */
-    u32 chain_shown:1; /* by the other GBA */
+    u32 chain_shown:1;        /* by the other GBA */
     u32 unused_352_1:7;
     u8 unused_353;
     struct CardChain chain; /* the chain the other GBA built */
@@ -91,7 +94,7 @@ struct DuelEngine
     u8 action_step;
     u8 cost_step;
     u8 select_target_step;
-    u8 handler_step;
+    enum EffectHandlerStep handler_step;
     u8 has_effect_target:1;
     u8 chain_length:7; /* from 0xF071 (the low 7 bits of received[1]); never read */
     u8 unused_5E1[3];

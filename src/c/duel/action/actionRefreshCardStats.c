@@ -5,7 +5,7 @@
 #include "structs/Duelist.h"
 
 void RefreshCardStats(u32 location);
-void SetDuelScreenState(u16 state, u32 param);
+void SetDuelScreenState(DuelScreenState16 state, u32 param);
 
 void ActionRefreshCardStats(void) {
     u8 location = ActionQueue.current.params[0];

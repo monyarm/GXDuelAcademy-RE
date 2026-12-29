@@ -10,7 +10,7 @@ s32 RunSpecialSummonAskPosition(void);
 s32 RunSpecialSummonWithTributes(void);
 s32 RunTokenSummon(void);
 s32 RunTokenSummonAskPosition(void);
-void QueueActionParams(u16 action, u16 a, u16 b);
+void QueueActionParams(enum Action action, u16 a, u16 b);
 void PlayDuelMusic(void);
 s32 QueueDuelCommandNoArgs(u16 command);
 

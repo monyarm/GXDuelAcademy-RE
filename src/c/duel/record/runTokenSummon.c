@@ -4,7 +4,7 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/MonsterRecord.h"
 
-void QueueActionParams(u16 action, u16 a, u16 b);
+void QueueActionParams(enum Action action, u16 a, u16 b);
 void TriggerCardEffectEvent(u32 player, u16 event, u32 cards);
 
 s32 RunTokenSummon(void) {

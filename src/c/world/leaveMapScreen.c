@@ -6,8 +6,8 @@
 #include "structs/SysState.h"
 
 s32 RunRoom(void);
-void AddToCounter(u32, u32);
-void SetFlag(u32);
+void AddToCounter(enum Counter, u32);
+void SetFlag(enum Flag);
 void StartScreen(ScreenFunc);
 
 s32 LeaveMapScreen(void) {

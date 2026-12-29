@@ -5,7 +5,8 @@
 #include "structs/EffectContext.h"
 #include "tokens.h"
 
-s32 EffectOjamaTrio(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectOjamaTrio(struct CardEffectArgs *args)
+{
     if (!args->negated) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:

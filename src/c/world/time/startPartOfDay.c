@@ -4,7 +4,7 @@
 #include "structs/SysState.h"
 
 void CallsFastClearMemory(void *dst, u32 size);
-u16 GetFlag(u32 flag);
+u16 GetFlag(enum Flag flag);
 s32 RunPda(void);
 s32 RunRoomAtNight(void);
 s32 AdvanceTime(void);

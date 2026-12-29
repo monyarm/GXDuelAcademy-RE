@@ -13,7 +13,7 @@ u16 GetPuzzleId(u16 level, u16 number);
 
 void DrawPuzzleLevelMaps(void);
 void LoadChosenTitle(s32 level);
-void PlaySfx(u32 sound);
+void PlaySfx(enum Sound sound);
 
 /* the keys in the list of puzzle levels: 5 rows are shown, A opens a level, B leaves */
 void ChoosePuzzleLevel(void) {

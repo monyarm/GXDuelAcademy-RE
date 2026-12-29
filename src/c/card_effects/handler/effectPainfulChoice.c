@@ -7,7 +7,8 @@
 #include "structs/EffectContext.h"
 
 void MoveCardToHand(u32, u32, u32);
-s32 EffectPainfulChoice(struct CardEffectArgs *args, u32 target) {
+enum EffectHandlerStep EffectPainfulChoice(struct CardEffectArgs *args, u32 target)
+{
     s32 i;
     if (!args->negated) {
         switch (EffectContext.handler_step) {

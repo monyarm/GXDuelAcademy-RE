@@ -4,7 +4,7 @@
 #include "structs/DuelField.h"
 #include "structs/DuelState.h"
 
-u16 TestCardFlagAt(u32 location, u32 flag);
+u16 TestCardFlagAt(u32 location, enum CardFlag flag);
 void FlipFieldCard(u32 player, u32 location, u32);
 void ChangeBattlePosition(u32, u32, u32, u32);
 

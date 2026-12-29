@@ -10,10 +10,10 @@ static inline s16 Minus(s16 a, s32 b) {
 /* CARD_ANIMATION_BREAK and CARD_ANIMATION_VANISH; 1 at the end */
 s32 ShowCardLeaveLayout0(u8 animation) {
     u32 player = DuelState.screen_from.player;
-    u32 zone = DuelState.screen_from.zone;
+    enum Zone zone = DuelState.screen_from.zone;
     u32 index = DuelState.screen_from.index;
     s32 sprite = FIELD_CARDS_B_VANISH;
-    s32 kind;
+    enum FieldCardsB kind;
     u16 x, y;
 
     if (animation == CARD_ANIMATION_BREAK) sprite = FIELD_CARDS_B_BREAK;

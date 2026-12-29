@@ -4,7 +4,8 @@
 #include "structs/DuelField.h"
 
 extern const u16 card_number_to_id[];
-u32 CountCardInZones(u16 card, u32 exclude, u32 players, u32 zones, u32 states, u32 first_only);
+u32 CountCardInZones(enum CardId card, u32 exclude, u32 players, enum ZoneMask zones,
+                     enum CardStateMask states, u32 first_only);
 
 /* 1 if the opponent may look at this player's hand: Ceremonial Bell, Mind on Air, Respect Play */
 u32 IsHandRevealed(s32 player) {

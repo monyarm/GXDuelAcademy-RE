@@ -13,7 +13,7 @@ s32 CompareStrings(const char *, const char *);
 s32 ShowCreditsStaff(void) {
     const char *const *lines;
     s32 x, y, i;
-    u16 color;
+    TextColor16 color;
 
     while (credits_roll0[EndingScreen.count] != NULL) {
         lines = credits_roll0[EndingScreen.count];

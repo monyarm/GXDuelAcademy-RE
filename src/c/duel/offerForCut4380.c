@@ -8,7 +8,7 @@
 #include "structs/MonsterRecord.h"
 #include "strings/system_string.h"
 
-s32 PickFieldLocation(u32 mask);
+s32 PickFieldLocation(enum PickMask mask);
 u16 CardIdToNumber(u16 id);
 const char *GetCardNameFromOrdId(u16 card);
 s32 CountEmptyFieldSlots(u32 player);

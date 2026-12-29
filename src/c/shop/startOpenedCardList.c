@@ -4,7 +4,7 @@
 #include "structs/PackOpening.h"
 
 void DrawChosenCardInfo(u32);
-void SetCardMotion(u32);
+void SetCardMotion(enum CardMotion);
 void DarkenOtherRows(void);
 
 void StartOpenedCardList(void) {

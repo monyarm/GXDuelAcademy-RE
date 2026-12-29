@@ -2,7 +2,7 @@
 #include "game/text.h"
 #include "structs/SysState.h"
 
-void InitTextBox(struct TextBox *box, void *canvas, u32 tile, u32 palette, u32 flags) {
+void InitTextBox(struct TextBox *box, void *canvas, u32 tile, u32 palette, enum TextBoxFlag flags) {
     SysState.text_box = box;
     CallsFastClearMemory(box, sizeof(*box));
     box->bg = 0;

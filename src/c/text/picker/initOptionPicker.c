@@ -9,7 +9,7 @@ void SetTextCanvas(void *canvas);
 
 /* sets up an option picker; width: of the text and the icon in tiles, 1 to 26 */
 void InitOptionPicker(struct OptionPicker *picker, void *canvas, u32 tile, u32 palette, u32 width,
-                      u32 flags) {
+                      enum OptionPickerFlag flags) {
     SysState.option_picker = picker;
     CallsFastClearMemory(picker, sizeof(*picker));
     picker->bg = 0;

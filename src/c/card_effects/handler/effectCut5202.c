@@ -4,7 +4,8 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/EffectContext.h"
 
-s32 EffectCut5202(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectCut5202(struct CardEffectArgs *args)
+{
     switch (EffectContext.handler_step) {
         case EFFECT_HANDLER_STEP_START:
             if (CountEffectCandidates(args->player, CARD_ORD_5202, 0)) {

@@ -9,7 +9,7 @@
 void SortOpenedCards(void);
 void SetCollectedPercents(void);
 s32 CountPacksToOpen(void);
-u32 GetNextPackInBasket(u16 pack);
+enum Pack GetNextPackInBasket(u16 pack);
 void ListOpenedCards(void);
 void LoadOpenedCardListGraphics(void);
 void DrawPackCardName(s32 x, s32 y, struct CardListEntry *entry);

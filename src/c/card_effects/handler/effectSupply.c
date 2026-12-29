@@ -10,7 +10,8 @@
 #include "structs/EffectContext.h"
 
 void MoveCardToHand(u32, u32, u32);
-s32 EffectSupply(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectSupply(struct CardEffectArgs *args)
+{
     s32 i;
     if (!args->negated) {
         switch (EffectContext.handler_step) {

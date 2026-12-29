@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/DuelField.h"
 
-void SetTargetSelectRequest(u32, u32, u16, u16);
+void SetTargetSelectRequest(u32, enum TargetRequest, u16, u16);
 
 /* a second request before the first one is answered only raises its number of cards */
 void RequestRandomBanishFromHand(u32 player, u32 count) {

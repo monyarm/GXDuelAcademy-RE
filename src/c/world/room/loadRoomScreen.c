@@ -10,8 +10,8 @@ void LoadRoomBackground(u32 room, u32 period);
 void DrawLocationBanner(void);
 void DrawClockWeekday(void);
 void DrawPeriodIcon(void);
-u16 GetFlag(u32 flag);
-void ClearFlag(u32 flag);
+u16 GetFlag(enum Flag flag);
+void ClearFlag(enum Flag flag);
 u16 ChooseMail(struct NewMail *out);
 
 /* loads the room's window and banner, then goes to the step that follows an event */

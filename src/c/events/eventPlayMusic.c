@@ -5,7 +5,7 @@
 
 extern const u16 sound_music_index[MUSIC_COUNT + 2];
 void StopMusic(void);
-void PlayMusic(u32 music);
+void PlayMusic(enum Music music);
 void PlaySongFadingIn(u32 music, u32 speed);
 
 struct MusicArgs

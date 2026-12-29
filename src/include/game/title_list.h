@@ -1,9 +1,10 @@
 #ifndef GAME_TITLE_LIST_H
 #define GAME_TITLE_LIST_H
 
+#include "video.h"
 #include "structs/TimedDuelScreen.h"
 
-void AddOamEntry(u32 position, u16 size, u16 tile);
+void AddOamEntry(u32 position, enum ObjShape size, u16 tile);
 
 /* The lists of the timed duels' tiers and of the puzzle levels: five rows of a title, 32 x 2 tiles of BG
    text, the first 6 pieces of which are also drawn as sprites while a row moves. */

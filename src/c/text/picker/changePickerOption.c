@@ -11,7 +11,7 @@ void DrawPickerOption(u32 option);
 u32 ChangePickerOption(u32 option) {
     struct OptionPicker *picker = SysState.option_picker;
     u32 done = 0;
-    u32 change = picker->flags & OPTION_PICKER_CHANGE;
+    enum OptionPickerFlag change = picker->flags & OPTION_PICKER_CHANGE;
 
     if (picker == NULL) return 1;
     if (!picker->changing) {

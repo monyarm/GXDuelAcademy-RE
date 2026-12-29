@@ -8,7 +8,7 @@ extern struct TextBox RoomTextBox;
 
 /* a text in a box, in the font of this size (12: the large one) */
 void DrawTextInBox(const void *text, s32 size) {
-    u32 flags = 0;
+    enum TextBoxFlag flags = 0;
 
     if (size == 12) flags = TEXT_BOX_LARGE_FONT;
     InitTextBox(&RoomTextBox, &ScreenWork, 90, 8, flags | TEXT_BOX_ON_BG);

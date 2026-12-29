@@ -5,7 +5,8 @@
 #include "structs/DuelProgress.h"
 #include "game/duel.h"
 
-s32 FindCardInZones(s32 card, s32 exclude, u16 players, s32 zones, s32 states, s32 first_only, u8 *location);
+s32 FindCardInZones(enum CardId card, s32 exclude, u16 players, enum ZoneMask zones,
+                    enum CardStateMask states, s32 first_only, u8 *location);
 void TriggerCardEffectEvent(u32 player, u16 event, u32 cards);
 
 #define DARK_ROOM_DAMAGE 300

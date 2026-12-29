@@ -3,7 +3,7 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
 
-u16 TestCardFlag(u32 player, u32 slot, u32 flag);
+u16 TestCardFlag(u32 player, u32 slot, enum CardFlag flag);
 
 s32 ConditionTimeWizard(struct CardEffectArgs *args) {
     u32 location = (*(u16 *)args << 23);

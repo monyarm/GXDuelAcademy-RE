@@ -15,14 +15,14 @@ s32 FindEmptySpellTrapZone(u32 player);
 s32 FindCardEffect(u32 card);
 void CleanupCardActions(void);
 void ProcessCardActions(void);
-void SendCardToGraveyard(u32 location, u32 reason, u32 source);
+void SendCardToGraveyard(u32 location, enum CardDestination reason, u32 source);
 void ActionMoveCard(u32 location, u32 place);
 void PayForChainEnergy(u32 player);
-u16 TestCardFlag(u32 player, u32 slot, u32 flag);
-s32 GetCardLocationAtSlot(s32 player, u32 zone, s32 index);
+u16 TestCardFlag(u32 player, u32 slot, enum CardFlag flag);
+s32 GetCardLocationAtSlot(s32 player, enum Zone zone, s32 index);
 void QueueHighlightCard(u32 player, u32 location);
 void InflictDamage(u32 player, u32 amount);
-void QueueActionParams3(u32 action, u32 a, u32 b, u32 c);
+void QueueActionParams3(enum Action action, u32 a, u32 b, u32 c);
 void TriggerCardEffectEventAtLocation(u32 trigger, u32 values);
 void TriggerCardEffectEvent(u32 player, u32 event, u32 cards);
 

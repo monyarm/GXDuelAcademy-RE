@@ -8,7 +8,7 @@
 #include "game/duel.h"
 
 s32 CountEmptyFieldSlots(u32 player);
-void SetTargetSelectRequest(u32 player, u32 request, u32 card, u32 source);
+void SetTargetSelectRequest(u32 player, enum TargetRequest request, u32 card, u32 source);
 void RecordSpecialSummon(u32 player, u32 location, u32 defense, u32 face_up, u32 flags);
 
 /* each player, the turn player first, puts a monster from their own Graveyard on the field: face-down for The Shallow

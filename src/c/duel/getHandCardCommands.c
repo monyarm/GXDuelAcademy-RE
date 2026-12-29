@@ -13,7 +13,7 @@ s32 CanActivateAfterEvent(u32 player, s32 location, struct CardEffectArgs *event
 s32 CanActivateInResponse(struct CardEffectArgs *link, s32 location);
 s32 CanActivateOutsideChain(u32 player, u32 location);
 u16 HasZoneForSpellTrap(u32 player, u32 card);
-u16 GetNormalSummonWays(u32 player, u32 location);
+enum NormalSummonWays GetNormalSummonWays(u32 player, u32 location);
 s32 CanPlayerNormalSummon(u32 player);
 s32 CanPlayerSpecialSummon(u32 player);
 s32 CanSpecialSummonFromHand(u32 player, u32 location);

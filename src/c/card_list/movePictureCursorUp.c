@@ -6,9 +6,9 @@
 
 void DrawFirstListPictures(void);
 void DrawSecondListPictures(void);
-void SetCardMotion(u32 motion);
+void SetCardMotion(enum CardMotion motion);
 void ShowCardAtCursor(void);
-void PlaySfx(u32 id);
+void PlaySfx(enum Sound id);
 
 /* a row up in a list shown as pictures; 0 in the first one */
 s32 MovePictureCursorUp(void) {

@@ -9,7 +9,7 @@
 const char *FindHelpText(u32 id);
 u16 GetCardListCard(u32 list, u32 entry);
 void PushCardListCommand(u32 command, u32 a, u32 b, u32 c);
-void PlaySfx(u32 sound);
+void PlaySfx(enum Sound sound);
 
 static inline u16 GetWhat(const struct TutorialStep *script, u8 step) {
     return script[step].what;
@@ -33,7 +33,8 @@ static inline u8 GetState(void) {
 
 u32 RunTutorialStep(void) {
     const struct TutorialStep *script;
-    u16 what, arg, arg2;
+    u16 arg, arg2;
+    CardListCommand16 what;
 
     if (CardListQueue.unused_0_2) return 0;
     script = tutorial_scripts[Tutorial.script];

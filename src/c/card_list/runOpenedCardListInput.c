@@ -5,7 +5,7 @@
 
 u16 SwitchOpenedPack(void);
 void StartChoosingGroup(void);
-void PlaySfx(u32);
+void PlaySfx(enum Sound);
 
 void RunOpenedCardListInput(void) {
     if (PackOpening.animation_state == 0 && !SwitchOpenedPack()) {

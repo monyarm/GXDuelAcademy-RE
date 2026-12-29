@@ -6,7 +6,7 @@
 u32 HasFusionGroups(void);
 void ShowCardListGroup(u16 group);
 void ShowOpenedCard(void);
-void PlaySfx(u32 sound);
+void PlaySfx(enum Sound sound);
 
 /* the group of the opened cards to show: left and right the one before and after, A or down opens the box; 1 on B */
 s32 ChooseOpenedCardsGroup(void) {

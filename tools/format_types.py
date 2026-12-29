@@ -197,7 +197,7 @@ def emit_c_header(t) -> str:
         out.append(f'enum {tag}')
         out.append('{')
         out.extend(f'    {name} = {value},' for name, value in items)
-        out.extend(['} __attribute__((packed));', ''])
+        out.extend(['} __attribute__((packed));', *cdata.sized_types(tag), ''])
         out.extend(u for u in cdata.upper_names([name.split('_', 1)[1] for name, _ in items]) if u not in out)
         out.append('')
 

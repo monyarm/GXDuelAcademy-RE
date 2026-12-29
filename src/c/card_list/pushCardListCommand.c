@@ -2,7 +2,7 @@
 #include "game/card_list.h"
 
 /* asks the card list to do something after what it was asked before */
-void PushCardListCommand(u16 command, u16 first_arg, u16 second_arg, u16 third_arg) {
+void PushCardListCommand(CardListCommand16 command, u16 first_arg, u16 second_arg, u16 third_arg) {
     u16 next;
     s32 end;
 

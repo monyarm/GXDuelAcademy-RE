@@ -3,7 +3,7 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
 
-u16 TestCardFlagAt(u32 location, u32 flag);
+u16 TestCardFlagAt(u32 location, enum CardFlag flag);
 
 /* a monster of the player was destroyed in battle and went to the Graveyard */
 u32 ConditionHeroSignal(struct CardEffectArgs *args) {

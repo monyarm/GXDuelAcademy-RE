@@ -1,7 +1,7 @@
 #include "global.h"
 #include "flags.h"
 
-u16 GetFlag(u32 flag);
+u16 GetFlag(enum Flag flag);
 
 /* how many of the 11 puzzle levels are open: see UpdatePuzzleUnlocks */
 s32 CountPuzzleLevels(void) {

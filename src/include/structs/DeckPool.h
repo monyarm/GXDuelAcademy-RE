@@ -1,6 +1,8 @@
 #ifndef DECK_POOL_H
 #define DECK_POOL_H
 
+#include "game/duel.h"
+
 /* a card of a deck; the fields after player say where a timed duel (a puzzle) starts with it */
 struct DeckCard
 {
@@ -15,10 +17,10 @@ struct DeckCard
 };
 ASSERT_SIZE(DeckCard, 0x8);
 
-/* an action queued at the start of a timed duel (enum Action) */
+/* an action queued at the start of a timed duel */
 struct DeckAction
 {
-    u16 action;
+    Action16 action;
     u16 params[3];
 };
 

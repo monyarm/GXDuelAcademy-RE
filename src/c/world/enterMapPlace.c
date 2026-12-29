@@ -11,10 +11,10 @@ void RunMapAreaName(void);
 void MoveMapMenu(void);
 void PlaceMapCharacterIcons(void);
 s32 FadeOut(s32 speed);
-u16 GetFlag(u32 flag);
-void SetFlag(u32 flag);
+u16 GetFlag(enum Flag flag);
+void SetFlag(enum Flag flag);
 u32 GetPlayerRoom(void);
-u32 FindSaveDay(u32 day, u32 period);
+u32 FindSaveDay(u32 day, enum Period period);
 s32 RunRoomAtNight(void);
 
 /* fades out and chooses the screen of the place chosen in the menu */
@@ -45,7 +45,7 @@ s32 EnterMapPlace(void) {
             if (FadeOut(SAVE_ANIMATION_SPEED + 1) == 1) SysState.step_2++;
             break;
         case 3: {
-            u32 event = SaveData.rooms[SaveData.room].event;
+            enum Event event = SaveData.rooms[SaveData.room].event;
 
             if (event == EVENT_SADIE_IN_SHOP) {
                 SysState.event = event;

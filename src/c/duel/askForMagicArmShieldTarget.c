@@ -10,10 +10,10 @@ u16 CardIdToNumber(u16 id);
 const char *GetCardNameFromOrdId(u16 card);
 void ReplaceStringInTemplate2(char *dst, const char *template, const char *text);
 void AskQuestion(const char *text);
-s32 PickFieldLocation(u32 mask);
-s32 CountLinkedCardsNamed(u32 location, u32, u32, u32);
-void PlaySfx(u32 id);
-void QueueActionParams(u16 action, u16 a, u16 b);
+s32 PickFieldLocation(enum PickMask mask);
+s32 CountLinkedCardsNamed(u32 location, enum CardId, u32, u32);
+void PlaySfx(enum Sound id);
+void QueueActionParams(enum Action action, u16 a, u16 b);
 
 /* asks for the monster with the Equip Card 4888 that an attack is turned to; the other GBA gets the location as it
    counts the players */

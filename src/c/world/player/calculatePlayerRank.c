@@ -4,7 +4,7 @@
 
 s32 CountRightExamQuestions(void);
 s32 CountWonTimedDuels(void);
-s32 GetDuelStatByType(u32 character, u32 stat);
+s32 GetDuelStatByType(u32 character, enum DuelStat stat);
 s32 CountCollectedCards(u32 kind);
 s32 HasWonFirst50Puzzles(void);
 extern const u16 card_total_number;
@@ -17,7 +17,8 @@ static inline u32 HasEveryCard(void) {
     return CountCollectedCards(0) == card_total_number;
 }
 /* a rank also needs what all ranks below it need */
-u32 CalculatePlayerRank(void) {
+enum Rank CalculatePlayerRank(void)
+{
     u32 questions = CountRightExamQuestions();
     u32 timed_wins = CountWonTimedDuels();
     u32 wins = WINS(ALL_CHARACTERS);

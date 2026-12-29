@@ -2,7 +2,8 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/EffectContext.h"
 
-s32 EffectGracefulCharity(struct CardEffectArgs *args, u32 target) {
+enum EffectHandlerStep EffectGracefulCharity(struct CardEffectArgs *args, u32 target)
+{
     if (!args->negated) {
         if (EffectContext.handler_step != EFFECT_HANDLER_STEP_127) {
             if (EffectContext.handler_step == EFFECT_HANDLER_STEP_START) {

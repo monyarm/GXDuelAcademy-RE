@@ -1,7 +1,8 @@
 #include "global.h"
+#include "counters.h"
 #include "game/event.h"
 
-void SetCounter(u32 counter, u32 count, u32 daily, u32 keep);
+void SetCounter(enum Counter counter, u32 count, u32 daily, u32 keep);
 
 s32 EventSetCounter(const u16 *args) {
     u32 daily, keep;

@@ -3,7 +3,7 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
 
-/* lets the player pick a card (enum PickMask) that canTarget (if any) accepts and that is not one of
+/* lets the player pick a card that canTarget (if any) accepts and that is not one of
    the first `count` targets, and adds it to the targets; 1 when it did */
 u32 PickEffectTarget(struct CardEffectArgs *args, u32 mask, s32 count,
                      u16 (*canTarget)(struct CardEffectArgs *, u16)) {

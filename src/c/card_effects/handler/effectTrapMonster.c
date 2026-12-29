@@ -6,7 +6,8 @@
 #include "structs/EffectContext.h"
 
 void MoveCardToHand(u32, u32, u32);
-s32 EffectTrapMonster(struct CardEffectArgs *args, u32 target) {
+enum EffectHandlerStep EffectTrapMonster(struct CardEffectArgs *args, u32 target)
+{
     if (args->negated) return 0;
     switch (EffectContext.handler_step) {
         case EFFECT_HANDLER_STEP_START:

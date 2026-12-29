@@ -4,7 +4,7 @@
 #include "game/duel.h"
 #include "structs/DuelField.h"
 #include "structs/Duelist.h"
-u16 CardHasAttribute(u32 location, u32 attribute);
+u16 CardHasAttribute(u32 location, enum Attribute attribute);
 
 s32 HasNoLightDarkOrWindMonster(u32 player) {
     s32 i;

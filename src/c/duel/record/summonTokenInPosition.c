@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tokens.h"
 #include "game/duel.h"
 #include "structs/MonsterRecord.h"
 
@@ -6,7 +7,7 @@ s32 CanPlayerSpecialSummon(u32 player);
 s32 CountEmptyFieldSlots(u32 player);
 u32 GetFreeTokenSlot(u32 player);
 
-s32 SummonTokenInPosition(u32 player, u32 to_player, u32 token, u16 defense) {
+s32 SummonTokenInPosition(u32 player, u32 to_player, enum Token token, u16 defense) {
     u32 zone;
     u32 slot = GetFreeTokenSlot(player);
 

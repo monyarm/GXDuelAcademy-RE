@@ -26,7 +26,7 @@ void DrawBanlistHeaders(u16 all);
 void DrawChosenCardInfo(struct CardListEntry *entry);
 void DrawCopiesOfRow(u16 row);
 void LoadChosenCardPicture(struct CardListEntry *entry);
-void SetCardMotion(u32);
+void SetCardMotion(enum CardMotion);
 void CopyCardListMaps(void);
 
 void LoadBanlistScreen(void) {

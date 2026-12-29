@@ -5,7 +5,7 @@
 #include "structs/CardListScreen.h"
 
 void DrawNameAtListBottom(void);
-void SetCardMotion(u32);
+void SetCardMotion(enum CardMotion);
 void ShowCardAtCursor(void);
 
 /* moves the card list's cursor down, scrolling at the fifth row; 0 at the end of the list */

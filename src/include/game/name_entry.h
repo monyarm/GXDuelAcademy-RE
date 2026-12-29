@@ -48,13 +48,6 @@ enum LetterPart
 };
 s32 GetLetterPart(u16 place);
 
-/* the buttons below the letters */
-enum NameEntryButton
-{
-    NAME_BUTTON_NONE,
-    NAME_BUTTON_DELETE,
-    NAME_BUTTON_END
-};
 #define OTHER_NAME_BUTTON(button) (((button) & 1) + 1)
 
 /* from the letters to the nearer button; more: what else it sets */

@@ -2,7 +2,7 @@
 #include "game/duel.h"
 #include "structs/TargetSelect.h"
 
-void SetTargetSelectRequest(u32, u32, u16, u16);
+void SetTargetSelectRequest(u32, enum TargetRequest, u16, u16);
 
 /* the player discards `count` cards, and none is ruled out */
 void RequestDiscard(u32 player, u32 count, u16 unused, u16 by_opponent) {

@@ -4,7 +4,8 @@
 #include "structs/EffectContext.h"
 
 void MoveCardToHand(u32, u32, u32);
-s32 EffectFiendComedian(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectFiendComedian(struct CardEffectArgs *args)
+{
     s32 i;
     s32 count;
     if (!args->negated) {

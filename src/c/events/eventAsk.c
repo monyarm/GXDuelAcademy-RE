@@ -13,7 +13,8 @@ s32 StartRoomShift(void);
 u16 ShiftRoomForOptions(void);
 void StartOpenMiddleWindow(void);
 u16 OpenMiddleWindow(void);
-void InitOptionPicker(struct OptionPicker *picker, void *canvas, u32 tile, u32 palette, u32 width, u32 flags);
+void InitOptionPicker(struct OptionPicker *picker, void *canvas, u32 tile, u32 palette, u32 width,
+                      enum OptionPickerFlag flags);
 void PickYesOrNo(u16 no, u32 x, u32 y);
 s32 RunOptionPicker(void);
 void StartCloseMiddleWindow(void);

@@ -3,7 +3,7 @@
 #include "structs/FieldPosition.h"
 
 u32 GetCardAtPlace(u16 place);
-u16 GetCardFrame(s32 location);
+enum CardFrame GetCardFrame(s32 location);
 u16 PlaceToCursor(u16 place);
 u8 ScrollViewToRow(u32 row);
 

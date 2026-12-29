@@ -5,7 +5,7 @@
 #include "structs/EffectContext.h"
 #include "structs/SysState.h"
 
-s32 PickFieldLocation(u32 mask);
+s32 PickFieldLocation(enum PickMask mask);
 
 /* no caller; B asks again */
 s32 AskForTrapToForce(struct CardEffectArgs *args) {

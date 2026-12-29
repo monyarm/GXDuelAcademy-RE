@@ -6,7 +6,7 @@
 s32 ConditionBottomlessTrapHole(struct CardEffectArgs *args) {
     s32 location = args->event_value;
     u32 owner = LOCATION_PLAYER(LOCATION_CARD(location).zone);
-    u32 slot = LOCATION_SLOT(LOCATION_CARD(location).zone);
+    enum Zone slot = LOCATION_SLOT(LOCATION_CARD(location).zone);
     s32 atk = LOCATION_CARD(location).atk;
     switch (args->event) {
         case CARD_EFFECT_EVENT_SUMMONED:

@@ -3,7 +3,7 @@
 #include "structs/FieldPosition.h"
 
 u32 GetCardAtPlace(u16 place);
-u16 GetCardFrame(s32 location);
+enum CardFrame GetCardFrame(s32 location);
 
 /* the field seen from the side; 1 at the end */
 s32 ShowCardPutDownLayout0(void) {

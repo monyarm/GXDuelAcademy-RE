@@ -4,8 +4,9 @@
 #include "structs/EffectContext.h"
 #include "tokens.h"
 
-s32 SummonTokenAskPosition(u32 player, u32 owner, u32 token);
-s32 EffectCobraJar(struct CardEffectArgs *args, u32 target) {
+s32 SummonTokenAskPosition(u32 player, u32 owner, enum Token token);
+enum EffectHandlerStep EffectCobraJar(struct CardEffectArgs *args, u32 target)
+{
     if (!args->negated) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:

@@ -1,6 +1,9 @@
 #ifndef SYS_STATE_H
 #define SYS_STATE_H
 
+#include "event_ids.h"
+
+#include "duels.h"
 #include "structs/TextBox.h"
 
 #include "structs/LayerManager.h"
@@ -55,6 +58,7 @@ enum DuelKind
     DUEL_KIND_DEMO = 4,
     DUEL_KIND_EXAM = 5,
 };
+typedef enum DuelKind DuelKind16 __attribute__((mode(HI)));
 
 enum DuelResult
 {
@@ -139,19 +143,19 @@ struct SysState
     u8 unused_202_3:5;
     u8 unused_203[1];
     u16 (*run_duel)(void); /* the duel StartDuel set up: a step until it returns 1 */
-    u16 duel_kind:3;
+    DuelKind16 duel_kind:3;
     u16 duel_linked:1;
     u16 duel_opponent:6; /* enum Character, or the deck pool's deck */
     enum WinReason win_reason:3;
     enum DuelResult duel_result:3;
-    u16 duel;
+    Duel16 duel;
     u16 staked_card;            /* against Titan, 0: none */
     u16 written_exam_correct:4; /* 10 points each */
     u16 timed_duel_score:7;
     u16 practical_exam_grade:9 __attribute__((packed));
     u8 unused_210_4:4;
     u8 unused_211[1];
-    u16 event;         /* the script the room screen starts with */
+    Event16 event;     /* the script the room screen starts with */
     u16 unused_214;    /* cleared on map entry and each day; never read */
     u16 unused_216[4]; /* likewise */
     u16 days_passed;   /* since the date was last shown (AdvanceTime) */

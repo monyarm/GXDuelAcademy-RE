@@ -12,7 +12,8 @@
 
 extern struct TextBox CardListTextBox;
 extern struct OptionPicker CardListPicker;
-void InitOptionPicker(struct OptionPicker *picker, void *canvas, u32 tile, u32 palette, u32 width, u32 flags);
+void InitOptionPicker(struct OptionPicker *picker, void *canvas, u32 tile, u32 palette, u32 width,
+                      enum OptionPickerFlag flags);
 void SetPickerOptions(u32 count, u32 option, const char *const *texts, const void *const *icons, u32 x,
                       u32 y);
 s32 RunOptionPicker(void);
@@ -20,7 +21,7 @@ u16 FindCardInList(u32 list, u32 card);
 void DrawChosenCardInfo(struct CardListEntry *entry);
 void DrawChosenCardCounts(u32 list, u32 entry);
 void LoadChosenCardPicture(struct CardListEntry *entry);
-void SetCardMotion(u32 motion);
+void SetCardMotion(enum CardMotion motion);
 void MoveCardToOtherList(u32 side, u32 to, u32 card);
 
 static inline u32 OtherList(u16 list) {

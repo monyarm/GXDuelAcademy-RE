@@ -3,7 +3,7 @@
 
 /* the place of a card's kind in a list sorted by kind: Monsters by category, Spells, Traps; -3 for no card */
 s32 GetCardKindOrder(u16 card) {
-    u32 race;
+    enum Type race;
 
     if (card > card_total_number || card == 0) return -3;
     race = CARD_STATS_RACE(card_stats[card]);

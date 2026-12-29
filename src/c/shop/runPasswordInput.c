@@ -7,7 +7,7 @@ void ShowPasswordMessage(void);
 void EnterPassword(void);
 u16 CheckPassword(void);
 void OfferPasswordCard(void);
-void PlaySfx(u32);
+void PlaySfx(enum Sound);
 
 s32 RunPasswordInput(void) {
     switch (PASSWORD_SCREEN->step) {

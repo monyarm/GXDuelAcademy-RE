@@ -2,7 +2,7 @@
 #include "audio_ids.h"
 #include "structs/CardListScreen.h"
 void LoadListButton(u32, u32 entry);
-void PlaySfx(u32 sound);
+void PlaySfx(enum Sound sound);
 
 /* chooses an entry of the menu, the low byte, if the menu shows it */
 s32 ChooseListMenuEntry(u16 choice) {

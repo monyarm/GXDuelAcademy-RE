@@ -17,7 +17,7 @@ static inline u32 TextBoxLineGap(const struct TextBox *box) {
 #define TEXT_BOX_TEXT_STYLE(large, color) ((u16)((u8)(large) << 8 | (color)))
 
 /* sizes: the width in the low half, the height in the high one, in tiles */
-void InitTextBox(struct TextBox *box, void *canvas, u32 tile, u32 palette, u32 flags);
+void InitTextBox(struct TextBox *box, void *canvas, u32 tile, u32 palette, enum TextBoxFlag flags);
 void ShowTextBox(u32 size, u32 style, const void *text);
 void ShowTextBoxFitted(u32 max_size, u32 style, const void *text); /* as large as the text needs */
 /* runs the box for one frame; returns 1 once it has slid out again */

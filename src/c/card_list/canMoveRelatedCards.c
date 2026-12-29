@@ -6,7 +6,7 @@
 u16 GetCardLocationInList(u16 list, u32 card);
 u16 CountSameNameCards(u32 card);
 u16 GetNthSameNameCard(u32 card, u32 n);
-void ShowCardListMessage(u32 message);
+void ShowCardListMessage(enum CardListMessage message);
 
 /* all of them, or the reason is shown */
 s32 CanMoveRelatedCards(u16 to, u16 side, u16 count, struct CardListEntry *entries) {

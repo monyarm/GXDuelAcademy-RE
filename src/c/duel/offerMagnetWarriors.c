@@ -8,7 +8,7 @@
 #include "structs/DuelState.h"
 
 extern const u16 ai_group_magnet_warriors[];
-void RecordSpecialSummonAskPosition(u32 player, u32 location, u32 face_up, u32 flags);
+void RecordSpecialSummonAskPosition(u32 player, u32 location, u32 face_up, enum SummonFlags flags);
 
 /* a card's going frees a place for the one that is summoned */
 #define OPENS_A_ZONE(location) \

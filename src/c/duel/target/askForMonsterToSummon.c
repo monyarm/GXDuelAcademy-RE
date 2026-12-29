@@ -9,7 +9,7 @@
 #include "structs/DuelState.h"
 
 s32 PickListCardForAi(u32 card, u32 list);
-void FusionSummonDialogue(u32 player, u32 kind, u32 card, u32 source);
+void FusionSummonDialogue(u32 player, u32 kind, enum CardId card, u32 source);
 void DebugPrintf(const char *format, ...);
 void JustReturnsToo(void);
 

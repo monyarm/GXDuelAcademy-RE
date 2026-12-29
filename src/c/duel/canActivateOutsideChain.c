@@ -6,7 +6,7 @@
 
 extern const u16 card_number_to_id[];
 u16 CanActivateCardEffect(struct CardEffectArgs *args, struct CardEffectArgs *link);
-u16 TestCardFlagAt(u32 location, u32 flag);
+u16 TestCardFlagAt(u32 location, enum CardFlag flag);
 
 u16 CanActivateOutsideChain(u32 player, u16 location) {
     struct CardEffectArgs args;

@@ -10,8 +10,8 @@
 void ReplaceStringInTemplate2(char *dst, const char *template, const char *text);
 const char *GetCardNameFromOrdId(u16 card);
 void AskQuestion(const char *text);
-s32 PickFieldLocation(u32 mask);
-u16 CanTributeCard(u32 location, u32 tribute_for, u32 source);
+s32 PickFieldLocation(enum PickMask mask);
+u16 CanTributeCard(u32 location, enum TributeFor tribute_for, u32 source);
 void TributeCard(u32 player, u32 location, u32 source);
 
 /* asks the player to Tribute a monster by name for a Special Summon from the hand; 1 once it is Tributed */

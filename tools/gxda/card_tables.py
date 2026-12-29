@@ -344,7 +344,7 @@ def card_ids_h(every: list) -> str:
              '/* the cards the player can own: numbers 1..CARD_COUNT (card number 0 is none) */\n',
              f'#define CARD_COUNT {len(cards.load())}\n\n', 'enum CardId\n{\n']
     lines += [f'    {card_name(_slug(fwd, c["ordinal"]))} = {c["ordinal"]},\n' for c in every]
-    lines.append('};\n\n')
+    lines.append('\n'.join(['};', *cdata.sized_types('CardId')]) + '\n\n')
     mats = [c for c in every if c.get('stats', {}).get('type') == 'Field']
     lines += ['/* the field mat of each Field Spell (duel_field_designs, tools/duel_fields.py; 0 = none) */\n',
               '#define FIELD_MAT_CASES(mat) ' + ' '.join(

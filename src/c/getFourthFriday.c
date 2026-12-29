@@ -1,7 +1,7 @@
 #include "global.h"
 #include "game/calendar.h"
 
-s32 GetNthWeekdayOfMonth(u32 year, u32 month, u32 n, u32 weekday);
+s32 GetNthWeekdayOfMonth(u32 year, u32 month, u32 n, enum Weekday weekday);
 
 /* the 4th Friday of a month; of September and January for August and December */
 s32 GetFourthFriday(u32 year, u32 month) {

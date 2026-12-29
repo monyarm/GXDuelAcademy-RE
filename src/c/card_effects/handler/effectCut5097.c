@@ -7,7 +7,8 @@
 
 u16 CardIdToNumber(u16 id);
 u16 HasZoneForSpellTrap(u32 player, u32 card);
-s32 EffectCut5097(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectCut5097(struct CardEffectArgs *args)
+{
     char text[128];
     s32 player, i;
     switch (EffectContext.handler_step) {

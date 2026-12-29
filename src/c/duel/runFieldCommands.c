@@ -9,15 +9,15 @@
 u16 GetPileCommands(u16 timing, s32 player, s32 zone);
 u16 GetFieldCardCommands(s32 location, u16 timing, struct CardEffectArgs *trigger);
 
-/* timing: enum CommandTiming, or 0 when nothing can be chosen */
-s32 RunFieldCommands(u16 timing, struct CardEffectArgs *trigger) {
+/* timing: 0 when nothing can be chosen */
+s32 RunFieldCommands(CommandTiming16 timing, struct CardEffectArgs *trigger) {
     if (DuelState.command_menu_step != 0) {
         RUN_OPEN_COMMAND_MENU();
     } else if (PickFieldPlace()) {
         if (timing != 0) {
             u16 place = DUEL_FIELD->select.picked_place;
             u32 player = PLACE_PLAYER(place);
-            u16 zone = PLACE_ZONE((u8)place);
+            Zone16 zone = PLACE_ZONE((u8)place);
             u32 index = LOCATION_SLOT(PLACE_INDEX(place));
 
             switch (zone) {

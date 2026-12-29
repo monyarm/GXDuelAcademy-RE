@@ -12,7 +12,7 @@ void SetLayerPosition(u16 layer, u32 position);
 
 /* fades out a character of the room, or everyone; they end up beside the screen */
 s32 EventNpcFadeOut(const u16 *args) {
-    u32 character = args[0];
+    enum Character character = args[0];
     u16 done = 0;
     u32 i;
 
@@ -41,7 +41,8 @@ s32 EventNpcFadeOut(const u16 *args) {
         switch (RoomState.wait_frames) {
             case 0:
                 for (i = 0; i <= 1; i++) {
-                    if (RoomNpcs.manager.layers[i].character == character || character == CHARACTER_EVERYONE) {
+                    if (RoomNpcs.manager.layers[i].character == character ||
+                        character == CHARACTER_EVERYONE) {
                         RoomNpcs.slides[i].x = table_17D6F8C[1];
                         RoomNpcs.slides[i].y = 88;
                         SetLayerPosition(i, POSITION(table_17D6F8C[1], 88));

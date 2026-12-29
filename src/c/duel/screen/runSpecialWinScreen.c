@@ -17,7 +17,7 @@ s32 ShowFinalCountdownTurn(u32 turn);
 void RunSpecialWinScreen(void) {
     u16 param = DuelState.screen_param;
 
-    switch (DuelState.screen_state) {
+    switch ((s32)DuelState.screen_state) {
         case DUEL_SCREEN_EXODIA:
             switch (DuelState.screen_step) {
                 case 0:

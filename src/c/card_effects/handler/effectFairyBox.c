@@ -3,7 +3,8 @@
 #include "structs/DuelField.h"
 #include "structs/EffectContext.h"
 
-s32 EffectFairyBox(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectFairyBox(struct CardEffectArgs *args)
+{
     u8 attacker = args->event_value;
     if (args->negated) return 0;
     if (attacker == LOCATION_NONE) return 0;
@@ -16,7 +17,8 @@ s32 EffectFairyBox(struct CardEffectArgs *args) {
                 return EFFECT_HANDLER_STEP_127;
             case EFFECT_HANDLER_STEP_127:
                 if (DUEL_FIELD->select.answers[0])
-                    QueueActionParam(PLAYER_ACTION(args->player, ACTION_ZERO_ATTACKER_ATK), args->event_value);
+                    QueueActionParam(PLAYER_ACTION(args->player, ACTION_ZERO_ATTACKER_ATK),
+                                     args->event_value);
                 return EFFECT_HANDLER_STEP_10;
         }
     }

@@ -7,7 +7,7 @@ extern const u32 card_stats[];
 
 /* closer together from ten stars on */
 void DrawLevelOrSubtype(u16 card) {
-    s32 race = CARD_STATS_RACE(card_stats[card]);
+    enum Type race = CARD_STATS_RACE(card_stats[card]);
     s32 level = CARD_STATS_LEVEL(card_stats[card]);
     u32 subtype = CARD_STATS_SUBTYPE(card_stats[card]);
     s32 i;

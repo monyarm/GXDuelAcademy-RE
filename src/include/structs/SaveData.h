@@ -1,6 +1,7 @@
 #ifndef SAVE_DATA_H
 #define SAVE_DATA_H
 
+#include "event_ids.h"
 #include "card_ids.h"
 #include "characters.h"
 #include "counters.h"
@@ -16,19 +17,19 @@ enum Dorm
 } __attribute__((packed));
 
 /* saved-data layout counts */
-#define DAYS_COUNT 384
+#define DAYS_COUNT          384
 #define EXAM_QUESTION_COUNT 201
-#define TIMED_DUEL_COUNT 100
-#define PUZZLE_COUNT 68
-#define FLAG_WORD_COUNT ((FLAG_COUNT + 15) / 16)
-#define PERIOD_NONE PERIOD_CURRENT_PERIOD /* SaveDay.period: no period */
-#define PLAYER_NAME_LENGTH 32
+#define TIMED_DUEL_COUNT    100
+#define PUZZLE_COUNT        68
+#define FLAG_WORD_COUNT     ((FLAG_COUNT + 15) / 16)
+#define PERIOD_NONE         PERIOD_CURRENT_PERIOD /* SaveDay.period: no period */
+#define PLAYER_NAME_LENGTH  32
 
 /* deck size limits */
-#define DECK_MIN_CARDS 40
-#define DECK_MAX_CARDS 99
+#define DECK_MIN_CARDS      40
+#define DECK_MAX_CARDS      99
 #define SIDE_DECK_MAX_CARDS 15
-#define PACK_STOCK_MAX 99
+#define PACK_STOCK_MAX      99
 
 /* the player's, best first; the titles are in rank_titles */
 enum Rank
@@ -47,6 +48,7 @@ enum Rank
     RANK_APPRENTICE_DUELIST,
     RANK_DROPOUT_BOY,
 } __attribute__((packed));
+typedef enum Rank Rank16 __attribute__((mode(HI)));
 #define RANK_AT_LEAST(rank, lowest) ((rank) <= (u32)(lowest))
 #define RANK_BELOW(rank, limit)     ((rank) > (u32)(limit))
 
@@ -66,7 +68,7 @@ struct SaveCharacter
     u8 present:1; /* can be met by now; the met and unmet events change it together with met */
     u8 mail_unlocked:1;
     u8 met:1;
-    u16 room:6 __attribute__((packed)); /* where they are, 0 for nowhere */
+    enum Room room:6 __attribute__((packed)); /* where they are, 0 for nowhere */
     u8 unused_1_1:7;
     u16 unused_2:16; /* 0xFFFF in a new game; never read */
     u16 wins;
@@ -129,7 +131,7 @@ struct SaveRoom
     u8 closed:1;    /* for now, as at night */
     u8 character:6; /* who is there */
     u8 unused_1[1];
-    u16 event; /* of talking to them */
+    Event16 event; /* of talking to them */
 };
 
 struct SaveTimedDuel
@@ -159,8 +161,8 @@ struct SaveExamQuestion
 struct SaveDay
 {
     u16 day;
-    u16 period:2; /* enum Period; 3 for none */
-    u16 character:5;
+    Period16 period:2; /* PERIOD_CURRENT_PERIOD for none */
+    Character16 character:5;
     enum Room room:5; /* one of the first 32, 0: where the player is */
     u16 busy:3;       /* BUSY_*; 0: only a note, the time is free for an appointment */
     u16 done:1;
@@ -222,12 +224,12 @@ struct SaveData
     struct SavePlayer player;
     struct SaveCharacter characters[CHARACTER_COUNT];
     struct SaveRoom rooms[ROOM_COUNT]; /* by enum Room; the first is not used */
-    struct SaveDay days[DAYS_COUNT]; /* the latest first, from 1 on */
-    u16 day_count;             /* how many of days are used; see DAY_COUNT_MASK */
+    struct SaveDay days[DAYS_COUNT];   /* the latest first, from 1 on */
+    u16 day_count;                     /* how many of days are used; see DAY_COUNT_MASK */
     u16 exam_topic;
-    u16 flags[FLAG_WORD_COUNT];                  /* the event flags, one bit each (flags.jsonc) */
+    u16 flags[FLAG_WORD_COUNT]; /* the event flags, one bit each (flags.jsonc) */
     struct SaveExamQuestion exam_questions[EXAM_QUESTION_COUNT]; /* the first is not used */
-    struct SaveTimedDuel timed_duels[TIMED_DUEL_COUNT]; /* by deck pool entry (RunTimedDuelSelect) */
+    struct SaveTimedDuel timed_duels[TIMED_DUEL_COUNT];          /* by deck pool entry (RunTimedDuelSelect) */
     struct SaveTimedDuel puzzles[PUZZLE_COUNT];
     struct SaveCounter counters[COUNTER_COUNT]; /* enum Counter */
     u16 checksum;

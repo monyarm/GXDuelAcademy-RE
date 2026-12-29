@@ -5,8 +5,8 @@
 #include "structs/SysState.h"
 #include "structs/TimedDuelScreen.h"
 
-void StartDuel(u32 kind, u32 duel);
-void PlayMusic(u32 music);
+void StartDuel(enum DuelKind kind, u32 duel);
+void PlayMusic(enum Music music);
 u16 FadeOutTimedDuelList(void);
 u16 FadeInTimedDuelList(void);
 void OpenTimedDuelsInReach(void);
@@ -26,7 +26,7 @@ void RunTimedDuel(void) {
             break;
         case 1:
             if (SysState.run_duel()) {
-                u32 day = WEEKDAY(SaveData.today);
+                enum Weekday day = WEEKDAY(SaveData.today);
                 if (day == SATURDAY || day == SUNDAY) PlayMusic(MUSIC_WEEKEND);
                 else PlayMusic(MUSIC_WEEKDAY);
                 OpenTimedDuelsInReach();

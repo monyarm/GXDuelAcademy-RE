@@ -5,7 +5,7 @@
 #include "structs/Duelist.h"
 
 s32 ConditionSendToGraveyard(struct CardEffectArgs *args, u32 target);
-s32 CountEffectCandidates(u32 player, u32 card, u32 location);
+s32 CountEffectCandidates(u32 player, enum CardId card, u32 location);
 
 /* Beckoning Light: a hand, and as many cards to take back from the Graveyard */
 s32 ConditionBeckoningLight(struct CardEffectArgs *args, u32 target) {

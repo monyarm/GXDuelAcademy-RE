@@ -4,7 +4,7 @@
 #include "structs/DuelField.h"
 #include "game/duel.h"
 
-u16 TestCardFlagAt(u32 location, u32 flag);
+u16 TestCardFlagAt(u32 location, enum CardFlag flag);
 
 /* in the player's Main Phase 1, with a card in the hand to discard and this monster face-up */
 s32 ConditionGrayWing(struct CardEffectArgs *args) {

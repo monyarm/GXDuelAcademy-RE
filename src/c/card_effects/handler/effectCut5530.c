@@ -3,7 +3,8 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/EffectContext.h"
 
-s32 EffectCut5530(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectCut5530(struct CardEffectArgs *args)
+{
     if (args->negated || EffectContext.handler_step != EFFECT_HANDLER_STEP_START) {
         return 0;
     } else {

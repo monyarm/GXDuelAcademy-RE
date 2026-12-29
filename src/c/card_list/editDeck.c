@@ -11,12 +11,12 @@ void DrawFirstListPictures(void);
 void ShowFirstListNames(void);
 void DrawSecondListPictures(void);
 void ShowSecondListNames(void);
-void CopyDeckEditMap(u32 view);
+void CopyDeckEditMap(enum CardListView view);
 void DrawListTitles(void);
 void DrawChosenCardInfo(struct CardListEntry *entry);
 void DrawChosenCardCounts(u32 list, u32 entry);
 void LoadChosenCardPicture(struct CardListEntry *entry);
-void SetCardMotion(u32 motion);
+void SetCardMotion(enum CardMotion motion);
 void DrawCardListCursor(void);
 void FastClearMemory(void *dst, s32 size);
 

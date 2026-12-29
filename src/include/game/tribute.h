@@ -6,7 +6,7 @@
 #include "game/duel.h"
 #include "structs/DuelField.h"
 
-u16 CanTributeCard(u32 location, u32 tribute_for, u32 source);
+u16 CanTributeCard(u32 location, enum TributeFor tribute_for, u32 source);
 
 /* whether a player has this card on the field to Tribute; a macro: the switch holds the id itself */
 #define DEFINE_CAN_TRIBUTE(name, card_id)                                                             \

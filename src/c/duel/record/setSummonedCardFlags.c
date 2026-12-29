@@ -10,7 +10,7 @@
 s32 UseOncePerTurnEffect(s32 location);
 s32 CanFlipFaceDownAtLocation(s32 location);
 s32 IsUnionMonster(u16 card);
-u16 TestCardFlagAt(u32 location, u32 flag);
+u16 TestCardFlagAt(u32 location, enum CardFlag flag);
 void TriggerCardEffectEventAtLocation(u32 trigger, u16 location);
 
 void SetSummonedCardFlags(s32 location, u16 flags, u32 kind) {

@@ -8,9 +8,9 @@
 #include "structs/SysState.h"
 #include "structs/DuelProgress.h"
 
-void QueueAction(u16 action);
-void QueueActionParams(u16 action, u16 a, u16 b);
-void QueueActionParams3(u16 action, u16 a, u16 b, u16 c);
+void QueueAction(enum Action action);
+void QueueActionParams(enum Action action, u16 a, u16 b);
+void QueueActionParams3(enum Action action, u16 a, u16 b, u16 c);
 void ExamDialogueShow(const char *text);
 s32 GetTimedDuelActionCount(u32 duel);
 void QueueTimedDuelAction(s32 duel, s32 i);

@@ -15,7 +15,7 @@ u32 GetCardLimitsEveEvent(void);
 void LoadRoomBackground(u32 room, u32 period);
 void DrawPeriodIcon(void);
 u32 SendMailOfEvent(s32 event);
-void SetFlag(u32 flag);
+void SetFlag(enum Flag flag);
 const u16 *GetEventScript(u32 script);
 
 s32 LeaveRoomForWeekend(void) {
@@ -32,7 +32,7 @@ s32 LeaveRoomForWeekend(void) {
             }
             break;
         case 2: {
-            u32 event = GetCardLimitsEveEvent();
+            enum Event event = GetCardLimitsEveEvent();
 
             if (event != 0) {
                 LoadRoomBackground(SaveData.room, SaveData.period);

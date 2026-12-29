@@ -6,9 +6,9 @@
 #include "structs/RoomState.h"
 #include "structs/SysState.h"
 
-u16 GetFlag(u32 flag);
-void SetFlag(u32 flag);
-void SetCounter(u32 counter, u32 count, u32 daily, u32 keep);
+u16 GetFlag(enum Flag flag);
+void SetFlag(enum Flag flag);
+void SetCounter(enum Counter counter, u32 count, u32 daily, u32 keep);
 void DialogFormatSetup(u32 text, u32 position, u32 size);
 s32 IsDialogueTalking(void);
 void SetLayerAnim(u16 layer, u32 anim, u32 keep);
@@ -18,7 +18,7 @@ s32 DialogUpdateAndCheckBusy(void);
 /* a line of dialogue: who says it moves their mouth */
 s32 EventSay(const u16 *args) {
     u32 text = args[0];
-    u32 speaker = args[1];
+    enum Character speaker = args[1];
     u32 i;
 
     if (!RoomState.command_started) {

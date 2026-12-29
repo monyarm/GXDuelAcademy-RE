@@ -8,7 +8,7 @@ extern u8 CardListSprites[];
 s32 FadeOutDuelCardList(void);
 u16 GetCardListCard(u16 list, u32 entry);
 void OpenCardDetailScreen(u16 card, u16 a, void *b, void *text_canvas);
-void SetCardMotion(u32);
+void SetCardMotion(enum CardMotion);
 u16 RunCardDetailScreen(void);
 void SetListRowHBlank(u16 on, u16 name_width);
 void LoadBanlistScreen(void);

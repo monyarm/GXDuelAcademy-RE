@@ -9,7 +9,7 @@ void DrawDamage(s32 player, s32 number, u16 animated);
 
 #define VALUES (BattleState.values)
 
-/* the cards of a battle, one that was hit shaking; `shown`: enum BattleShown */
+/* the cards of a battle, one that was hit shaking */
 void DrawSimpleBattle(u16 step, u16 shown) {
     s32 player;
 

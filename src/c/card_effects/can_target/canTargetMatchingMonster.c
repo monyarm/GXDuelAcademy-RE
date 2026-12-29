@@ -8,7 +8,7 @@
 /* the face-up monsters a card destroys: those of one type, or for the two Eternal Rests those with an Equip Card */
 s32 CanTargetMatchingMonster(struct CardEffectArgs *args, u16 target) {
     u32 card = LOCATION_CARD(args->location).card;
-    u32 race = LOCATION_CARD(target).race;
+    enum Type race = LOCATION_CARD(target).race;
     s32 i;
 
     if (LOCATION_SLOT(LOCATION_CARD(target).zone) == ZONE_MONSTER && LOCATION_CARD(target).face_up) {

@@ -8,7 +8,7 @@
 
 extern const struct TokenRecord token_records_lookup[];
 
-u16 TestCardFlagAt(u32 location, u32 flag);
+u16 TestCardFlagAt(u32 location, enum CardFlag flag);
 s32 HalfRoundedUp(s32 value);
 
 /* the card the stats are asked of */

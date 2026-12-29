@@ -5,7 +5,7 @@
 #include "structs/CardListScreen.h"
 #include "structs/SysState.h"
 
-void SetCardMotion(u32);
+void SetCardMotion(enum CardMotion);
 void RunPopupOpening(void);
 void DrawCardDescriptionPopup(struct CardListEntry *entry);
 

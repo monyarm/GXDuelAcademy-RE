@@ -4,8 +4,8 @@
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 
-void PushCardListCommand(u32, u32, u32, u32);
-void ShowCardListMessage(u32 message);
+void PushCardListCommand(enum CardListCommand, u32, u32, u32);
+void ShowCardListMessage(enum CardListMessage message);
 u32 GetCardListCard(u16 list, s32 index);
 
 s32 DeckListPressL(void) {

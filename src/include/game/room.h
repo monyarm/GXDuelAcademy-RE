@@ -1,6 +1,7 @@
 #ifndef GAME_ROOM_H
 #define GAME_ROOM_H
 
+#include "event_commands.h"
 #include "structs/SysState.h"
 
 /* what the menu of one's room offers (room_menu_options) */
@@ -14,7 +15,7 @@ enum RoomOption
 };
 
 /* what the player thinks at the end of a visit, or before going to bed (RoomState.message): texts of the pool */
-enum RoomMessage
+enum RoomEndMessage
 {
     MESSAGE_TOMORROW_IS_SATURDAY = 50,
     MESSAGE_TOMORROW_IS_SUNDAY = 51,
@@ -22,6 +23,7 @@ enum RoomMessage
     MESSAGE_PLANS_TODAY = 90,
     MESSAGE_TOO_NERVOUS = 91,
 };
+typedef enum RoomEndMessage RoomEndMessage16 __attribute__((mode(HI)));
 
 /* The steps of night_room_steps (SysState.step_1), the visit of the player's own room that ends the day. */
 enum NightRoomStep
@@ -51,7 +53,7 @@ enum NightRoomStep
 /* the first halfword of a command of an event script */
 struct EventCommand
 {
-    u16 opcode:12;
+    CommandId16 opcode:12;
     u8 halfwords:4; /* of the whole command */
 };
 

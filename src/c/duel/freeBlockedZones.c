@@ -4,7 +4,7 @@
 #include "game/duel.h"
 #include "structs/Duelist.h"
 
-void QueueActionParams(u32 action, u32 a, u32 b);
+void QueueActionParams(enum Action action, u32 a, u32 b);
 
 /* Ground Collapse and Ojama King */
 void FreeBlockedZones(s32 location) {

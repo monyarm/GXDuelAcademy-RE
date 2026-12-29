@@ -2,7 +2,7 @@
 #include "global.h"
 #include "game/duel.h"
 
-s32 SendCardToGraveyard(s32, s32, u16);
+s32 SendCardToGraveyard(s32, enum CardDestination, u16);
 s32 ProcessCardActions();
 s32 CleanupCardActions();
 

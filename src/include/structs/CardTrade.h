@@ -1,6 +1,8 @@
 #ifndef CARD_TRADE_H
 #define CARD_TRADE_H
 
+#include "structs/PdaScreen.h"
+
 #include "structs/ObjAnime.h"
 
 /* the card trade over the link cable */
@@ -15,7 +17,7 @@ struct CardTrade
     u8 failed:1; /* the other player is gone */
     u8 signal_shown:1;
     u8 too_many:1;                        /* copies of the received card in the trunk */
-    u16 slide:8;                          /* where the cards are, in pixels */
+    PdaSlide16 slide:8;                   /* where the cards are, in pixels */
     u16 scroll:8 __attribute__((packed)); /* the text that runs from right to left, in pixels */
     u8 text_scrolls:1;
     u16 text_width:8;                          /* in tiles */

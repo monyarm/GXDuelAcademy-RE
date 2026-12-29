@@ -4,7 +4,7 @@
 #include "structs/EffectContext.h"
 
 s32 EffectDiscardOnBattleDamage(struct CardEffectArgs *args) {
-    s32 result;
+    enum EffectHandlerStep result;
     if (EffectContext.handler_step != EFFECT_HANDLER_STEP_START) {
         result = 0;
     } else {

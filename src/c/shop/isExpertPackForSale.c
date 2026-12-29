@@ -2,7 +2,7 @@
 #include "flags.h"
 #include "packs.h"
 #include "structs/SaveData.h"
-u16 GetFlag(u32 flag);
+u16 GetFlag(enum Flag flag);
 u32 GetOwnedShareOfPack(u32 pack); /* in tenths of a percent */
 
 /* at rank 8, for changing the dorm, for owning 90% of a simpler pack */

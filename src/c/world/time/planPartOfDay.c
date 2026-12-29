@@ -12,9 +12,9 @@ void DaysToDate(u32 days, struct Date *date);
 s32 PlanFixedEvents(void);
 void PlanWeekEvents(void);
 void RestockPacks(void);
-u16 GetFlag(u16 flag);
-void SetFlag(u16 flag);
-void ClearFlag(u16 flag);
+u16 GetFlag(Flag16 flag);
+void SetFlag(Flag16 flag);
+void ClearFlag(Flag16 flag);
 
 /* on a new day the fixed events, and a word about staying indoors to who has not left the room; on Saturdays
    new stock for the shop, on Mondays the week's events */

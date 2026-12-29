@@ -11,7 +11,7 @@
 #include "rooms.h"
 #include "structs/SaveData.h"
 
-s32 GetDuelStatByType(u32 character, u32 stat);
+s32 GetDuelStatByType(u32 character, enum DuelStat stat);
 
 /* The event of meeting each character in a room (SetRoomEvent). The original reads the rank for each test in
    some of these functions and once in others: HAS_LOCAL is 1 for those with a local `rank`, and rank_ what they
@@ -26,7 +26,7 @@ s32 GetDuelStatByType(u32 character, u32 stat);
 
 #define DEFINE_DUEL(Name, HAS_LOCAL, rank_) \
     u32 Get##Name##Event(void) {            \
-        u32 event = 0;                      \
+        enum Event event = 0;               \
         IF(HAS_LOCAL)(u32 rank = RANK);     \
                                             \
         EVENT_BY_RANK(rank_, Name, DUEL);   \
@@ -34,7 +34,7 @@ s32 GetDuelStatByType(u32 character, u32 stat);
     }
 #define DEFINE_MEET_OR_DUEL(Name, HAS_LOCAL, rank_, BY_RANK) \
     u32 Get##Name##Event(void) {                             \
-        u32 event = 0;                                       \
+        enum Event event = 0;                                \
         IF(HAS_LOCAL)(u32 rank = RANK);                      \
                                                              \
         MEET(Name);                                          \
@@ -91,7 +91,7 @@ DEFINE_MEET_OR_DUEL(Bastion, 1, RANK, EVENT_BY_RANK)
 
 u32 GetAlexisEvent(u32 room) {
     u32 event = 0;
-    u32 rank = RANK;
+    enum Rank rank = RANK;
 
     MEET(Alexis);
     if (event == 0) {
@@ -111,8 +111,8 @@ DEFINE_DUEL(Crowler, 1, rank)
 
 u32 GetBannerEvent(u32 room) {
     u32 event = 0;
-    u32 rank = RANK;
-    u32 dorm = SaveData.player.dorm;
+    enum Rank rank = RANK;
+    enum Dorm dorm = SaveData.player.dorm;
 
     if (dorm == DORM_SLIFER && SaveData.counters[COUNTER_WINS_AGAINST_JADEN].count > 2u &&
         SaveData.counters[COUNTER_WINS_AGAINST_SYRUS].count > 2u &&
@@ -129,7 +129,7 @@ u32 GetBannerEvent(u32 room) {
 u32 GetFontaineEvent(void) {
     u32 event = 0;
     u32 rank = RANK;
-    u32 dorm = SaveData.player.dorm;
+    enum Dorm dorm = SaveData.player.dorm;
 
     MEET(Fontaine);
     if (event == 0) {

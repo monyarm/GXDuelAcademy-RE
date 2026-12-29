@@ -5,9 +5,9 @@
 #include "structs/DuelField.h"
 
 s32 ConditionCanActivate(struct CardEffectArgs *args);
-u16 CardHasAttribute(u32 location, u32 attribute);
-u16 CanTributeCard(u32 location, u32 tribute_for, u32 source);
-s32 CountEffectCandidates(u32 player, u32 card, u32 location);
+u16 CardHasAttribute(u32 location, enum Attribute attribute);
+u16 CanTributeCard(u32 location, enum TributeFor tribute_for, u32 source);
+s32 CountEffectCandidates(u32 player, enum CardId card, u32 location);
 
 /* Spiritual Earth Art - Kurogane: an EARTH monster to Tribute, and one in the Graveyard for it */
 s32 ConditionSpiritualEarthArtKurogane(struct CardEffectArgs *args) {

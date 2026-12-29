@@ -9,7 +9,7 @@
 #include "game/effect_list.h"
 
 s32 ConditionBeckoningLight(struct CardEffectArgs *args, u32 target);
-void SendCardToGraveyard(u32 location, u16 reason, u32 source);
+void SendCardToGraveyard(u32 location, CardDestination16 reason, u32 source);
 void CleanupCardActions(void);
 void ProcessCardActions(void);
 

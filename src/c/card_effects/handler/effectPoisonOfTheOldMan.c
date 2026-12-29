@@ -3,7 +3,8 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/EffectContext.h"
 
-s32 EffectPoisonOfTheOldMan(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectPoisonOfTheOldMan(struct CardEffectArgs *args)
+{
     if (!args->negated && EffectContext.handler_step == EFFECT_HANDLER_STEP_START) {
         switch (args->targets[0]) {
             case 0:

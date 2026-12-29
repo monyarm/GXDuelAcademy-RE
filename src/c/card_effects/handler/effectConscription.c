@@ -5,7 +5,8 @@
 #include "structs/EffectContext.h"
 
 u16 ConditionConscription(struct CardEffectArgs *args, u32 target);
-s32 EffectConscription(struct CardEffectArgs *args, u32 target) {
+enum EffectHandlerStep EffectConscription(struct CardEffectArgs *args, u32 target)
+{
     s32 card = Duelist[OPPONENT(args->player)].deck[0];
     if (!args->negated) {
         switch (EffectContext.handler_step) {

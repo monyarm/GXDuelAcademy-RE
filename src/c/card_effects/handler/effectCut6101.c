@@ -3,7 +3,8 @@
 #include "structs/Duelist.h"
 #include "structs/EffectContext.h"
 
-s32 EffectCut6101(struct CardEffectArgs *args, u32 target) {
+enum EffectHandlerStep EffectCut6101(struct CardEffectArgs *args, u32 target)
+{
     if (args->origin == ORIGIN_MONSTER && args->event == STANDBY_PHASE) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:

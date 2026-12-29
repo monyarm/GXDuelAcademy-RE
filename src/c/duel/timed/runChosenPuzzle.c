@@ -16,7 +16,7 @@ u16 FadeOutPuzzleScreen(void);
 u16 FadeInPuzzleScreen(void);
 void OpenTutorialDeckList(u32 question);
 u16 RunDeckEditStepsByIndex(void);
-void StartDuel(u32 kind, u32 duel);
+void StartDuel(enum DuelKind kind, u32 duel);
 void UpdatePuzzleUnlocks(void);
 u16 CountPuzzleLevels(void);
 void LoadPuzzleScreenGraphics(void);

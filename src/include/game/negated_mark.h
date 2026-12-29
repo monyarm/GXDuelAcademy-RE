@@ -1,6 +1,7 @@
 #ifndef GAME_NEGATED_MARK_H
 #define GAME_NEGATED_MARK_H
 
+#include "structs/DuelCard.h"
 /* the sign on the card under the cursor when it is negated (DrawNegatedMarkLayout0..2) */
 
 #include "game/duel.h"
@@ -9,7 +10,7 @@
 #include "structs/DuelFieldState.h"
 #include "structs/Duelist.h"
 
-u16 TestCardFlagAt(u32 location, u32 flag);
+u16 TestCardFlagAt(u32 location, enum CardFlag flag);
 void CopyTilesToObjColumns(void *dst, const void *tiles, u16 width, u16 height, u16 stride);
 
 /* the function returns when there is no face-up card on the field at the place */

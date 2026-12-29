@@ -7,7 +7,7 @@
 
 s32 SlideShopWindow(void);
 s32 TurnShopPackWheel(void);
-void PlaySfx(u32 sound);
+void PlaySfx(enum Sound sound);
 u16 NextOpenPack(u32 pack, u32 back);
 void RenderCardPackLayoutType2(u16 pack, u32 place);
 void PulseChosenPalette(u16 chosen);
@@ -17,7 +17,7 @@ u32 GetOwnedShareOfPack(u32 pack);
 
 #define CAN_ADD_PACK()                                                               \
     (ShopState.basket[ShopState.pack] + 1 <= SaveData.packs[ShopState.pack].stock && \
-     ShopState.basket_count + 1 <= SHOP_BASKET_MAX &&                                             \
+     ShopState.basket_count + 1 <= SHOP_BASKET_MAX &&                                \
      pack_headers[ShopState.pack].price + ShopState.basket_price <= SaveData.duel_points)
 #define ADD_PACK()                      \
     ShopState.basket[ShopState.pack]++; \

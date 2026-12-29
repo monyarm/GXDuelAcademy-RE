@@ -6,7 +6,7 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/SysState.h"
 
-void PlaySfx(u32 sound);
+void PlaySfx(enum Sound sound);
 
 /* returns 1 when the player leaves the dialog */
 s32 RunActivationSettings(void) {

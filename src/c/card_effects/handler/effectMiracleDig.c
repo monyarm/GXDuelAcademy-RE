@@ -8,7 +8,8 @@
 #include "structs/EffectContext.h"
 
 void MoveCardToHand(u32, u32, u32);
-s32 EffectMiracleDig(struct CardEffectArgs *args, u32 target) {
+enum EffectHandlerStep EffectMiracleDig(struct CardEffectArgs *args, u32 target)
+{
     if (!args->negated) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:

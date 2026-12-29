@@ -8,7 +8,7 @@
 
 s32 RevealCut4764(u16 location); /* sic: it takes the effect first, then the location */
 s32 SwitchControl(u16 location, u32);
-void QueueActionParams(u32 action, u32 a, u32 b);
+void QueueActionParams(enum Action action, u32 a, u32 b);
 void QueueLinkCardOrZone(u32 player, u32 card, u32 target, u32 kind);
 void QueueUseOncePerTurnEffect(u32 location);
 

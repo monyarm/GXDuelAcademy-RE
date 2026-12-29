@@ -4,10 +4,12 @@
 #include "game/duel.h"
 #include "structs/DuelField.h"
 
-s32 CountCardInZones(u16 card, u32 exclude, u16 players, u16 zones, u16 states, u16 first_only);
+s32 CountCardInZones(enum CardId card, u32 exclude, u16 players, enum ZoneMask zones,
+                     enum CardStateMask states, u16 first_only);
 
 /* the face-up Field Spell; without one, a face-up Maiden of the Aqua makes it Umi. 0 for none */
-s32 GetFieldInEffect(void) {
+enum CardId GetFieldInEffect(void)
+{
     s32 player;
 
     for (player = 0; player < 2; player++) {

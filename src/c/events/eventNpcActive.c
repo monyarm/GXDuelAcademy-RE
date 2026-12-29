@@ -4,7 +4,7 @@
 
 /* waits while the character (CHARACTER_EVERYONE: any) moves */
 s32 EventNpcActive(const u16 *args) {
-    u16 character = args[0];
+    Character16 character = args[0];
     s32 done = 1;
     u32 i;
 

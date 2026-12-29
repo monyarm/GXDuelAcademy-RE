@@ -8,7 +8,7 @@ void DrawTimedDuelTierBar(s32 x, s32 y, s32 tier);
 void DrawTimedDuelTierTitle(s32 y, s32 tier);
 void DrawTimedDuelTiers(u16 state);
 void DrawTimedDuels(u16 state);
-void PlaySfx(u32 sound);
+void PlaySfx(enum Sound sound);
 
 /* the duels of a tier, 4 to a row: the cursor's keys, SELECT for the duel's rules, A to choose, B back */
 void ChooseTimedDuel(void) {

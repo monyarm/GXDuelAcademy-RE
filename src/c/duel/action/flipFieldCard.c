@@ -1,7 +1,7 @@
 #include "global.h"
 #include "game/duel.h"
 #include "structs/DuelField.h"
-void QueueActionParams(u32 action, u32 a, u32 b);
+void QueueActionParams(enum Action action, u32 a, u32 b);
 void TriggerCardEffectEvent(s32 player, s32 event, s32 location);
 void QueueShowDeckTopCard(s32 player, s32 location);
 void ApplyCardFaceChange(s32 player, s32 location, s32 face_down, u16 activate_flip_effect);

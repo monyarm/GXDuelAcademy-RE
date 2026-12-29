@@ -8,7 +8,7 @@ s32 RunPdaCardTrade(void);
 void PulsePdaCursor(void);
 s32 DrawPdaLinkEntries(void);
 void DrawPdaLinkText(void);
-void PlaySfx(u32 sound);
+void PlaySfx(enum Sound sound);
 
 /* a link duel or a trade; 1 to leave the page */
 s32 RunPdaLinkEntries(void) {

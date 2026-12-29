@@ -5,14 +5,14 @@
 #include "game/save.h"
 #include "structs/IslandArea.h"
 
-void PlaySfx(u32 sound);
+void PlaySfx(enum Sound sound);
 void ScrollMapToCursor(void);
 void MoveMapCursor(void);
 void DrawNewMapColumns(void);
 void MoveMapPins(void);
 void RunMapAreaName(void);
 u32 IsKonamiCodeEntered(void);
-u16 GetFlag(u32 flag);
+u16 GetFlag(enum Flag flag);
 void ShowMapCursor(u16 shown);
 void ShowMapPins(u16 show);
 

@@ -12,7 +12,7 @@ extern const u8 destiny_board_palette_steps[], sprites_destiny_board_letters_pal
     sprites_destiny_board_letters_layout[], sprites_destiny_board_effects_layout[];
 void FadeScreenToBlack(void);
 u16 DrawPicture(u16 map, u16 color, u16 tile, const u16 *picture);
-void PlayMusic(u32 music);
+void PlayMusic(enum Music music);
 
 void LoadDestinyBoardWin(void) {
     struct ObjAnime *effect;

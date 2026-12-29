@@ -5,7 +5,7 @@
 // used only by cut card 4814 (Mesmeric Control); names from the Konami card id (YGOPRODeck)
 
 s32 EffectCut4814(struct CardEffectArgs *args) {
-    s32 action;
+    enum Action action;
     if (!args->negated) {
         if (!args->player) {
             action = ACTION_PLAYER_1 | ACTION_FORBID_POSITION_CHANGES;

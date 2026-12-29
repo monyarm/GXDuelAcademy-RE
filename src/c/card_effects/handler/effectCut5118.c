@@ -6,7 +6,8 @@
 #include "structs/PromptState.h"
 
 void MoveCardToHand(u32, u32, u32);
-s32 EffectCut5118(struct CardEffectArgs *args, u32 target) {
+enum EffectHandlerStep EffectCut5118(struct CardEffectArgs *args, u32 target)
+{
     u8 location = args->targets[0];
     s32 slots = 0;
     if (!args->negated) {

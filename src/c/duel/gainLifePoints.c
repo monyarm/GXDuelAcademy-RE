@@ -6,8 +6,9 @@
 #include "structs/DuelField.h"
 #include "structs/DuelProgress.h"
 
-s32 CountCardInZones(u16 card, s32 exclude, u16 players, s32 zones, s32 states, s32 first_only);
-s32 FindCardInZones(s32, s32, u32, s32, s32, s32, u8 *);
+s32 CountCardInZones(enum CardId card, s32 exclude, u16 players, enum ZoneMask zones,
+                     enum CardStateMask states, s32 first_only);
+s32 FindCardInZones(enum CardId, s32, u32, enum ZoneMask, enum CardStateMask, s32, u8 *);
 void QueueHighlightCard(u32 player, u32 location);
 void InflictDamage(s32 player, s32 amount);
 
@@ -16,7 +17,7 @@ void InflictDamage(s32 player, s32 amount);
 /* gives the player Life Points; each of their Fire Princesses then takes 500 from the opponent */
 void GainLifePoints(s32 player, u32 amount) {
     u8 from;
-    u32 card;
+    enum CardId card;
     u32 players;
     s32 count, i;
 

@@ -5,10 +5,11 @@
 #include "structs/EffectContext.h"
 
 /* it returns nothing: the original tests what is left in r0 */
-s32 SummonTokenAskPosition(u32 player, u32 to_player, u32 token);
+s32 SummonTokenAskPosition(u32 player, u32 to_player, enum Token token);
 
 /* Special Summons 2 Army Ant Tokens */
-s32 EffectMultiplicationOfAnts(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectMultiplicationOfAnts(struct CardEffectArgs *args)
+{
     if (args->negated) return 0;
     switch (EffectContext.handler_step) {
         case EFFECT_HANDLER_STEP_START:

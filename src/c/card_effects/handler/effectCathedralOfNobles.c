@@ -6,7 +6,8 @@
 #include "structs/Duelist.h"
 #include "structs/EffectContext.h"
 
-s32 EffectCathedralOfNobles(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectCathedralOfNobles(struct CardEffectArgs *args)
+{
     if (args->origin == ORIGIN_FACE_UP)
         if (!args->negated) {
             switch (EffectContext.handler_step) {

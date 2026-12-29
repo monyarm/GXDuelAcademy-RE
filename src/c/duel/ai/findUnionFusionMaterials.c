@@ -6,7 +6,7 @@
 
 extern const u16 card_number_to_id[];
 
-u16 CanTributeCard(u32 location, u32 tribute_for, u32 source);
+u16 CanTributeCard(u32 location, enum TributeFor tribute_for, u32 source);
 
 /* finds the monsters on the AI's field to remove from play for XYZ-Dragon Cannon and its like, the card at
    `location`; 1 if all are there */

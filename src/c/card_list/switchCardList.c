@@ -5,10 +5,10 @@
 #include "structs/CardListScreen.h"
 
 void ShowEmptyCardList(void);
-void SetCardMotion(u32 motion);
+void SetCardMotion(enum CardMotion motion);
 void ShowCardAtCursor(void);
-void CopyDeckEditMap(u32 view);
-void PlaySfx(u32 sound);
+void CopyDeckEditMap(enum CardListView view);
+void PlaySfx(enum Sound sound);
 
 #define OTHER_LIST CardListData.lists[OTHER_LIST_OF(list)]
 

@@ -11,8 +11,8 @@ void ShowSecondListNames(void);
 void DrawFirstListPictures(void);
 void ShowFirstListNames(void);
 void ShowCardAtCursor(void);
-void SetCardMotion(u32);
-void PlaySfx(u32 sound);
+void SetCardMotion(enum CardMotion);
+void PlaySfx(enum Sound sound);
 
 /* shows another group of a list, from its top */
 s32 ShowCardListGroup(u16 group) {

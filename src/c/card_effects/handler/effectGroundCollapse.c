@@ -4,8 +4,8 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
 
-void QueueActionParams(u32 action, u32 a, u32 b);
-void QueueActionParams3(u32 action, u32 a, u32 b, u32 c);
+void QueueActionParams(enum Action action, u32 a, u32 b);
+void QueueActionParams3(enum Action action, u32 a, u32 b, u32 c);
 
 /* closes two empty Monster Card Zones, as long as the card stays */
 s32 EffectGroundCollapse(struct CardEffectArgs *args) {

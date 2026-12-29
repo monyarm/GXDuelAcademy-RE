@@ -11,13 +11,14 @@
 void ActionMoveCard(u32 location, u32 settings);
 void CleanupCardActions(void);
 void ProcessCardActions(void);
-void SendCardToGraveyard(u32 location, u32 reason, u32 source);
+void SendCardToGraveyard(u32 location, enum CardDestination reason, u32 source);
 void TriggerZolgaEffect(s32 location);
 void CheckExodiaNecross(void);
 s32 FinishSummon(u32 player, u32 location, u32 kind, u32 flags);
 void TriggerCardEffectEvent(u32 player, u16 event, u32 cards);
 void TriggerCardEffectEventAtLocation(u32 trigger, u32 cards);
-s32 FindCardInZones(s32 card, s32 exclude, u32 players, s32 zones, s32 states, s32 flags, u8 *location);
+s32 FindCardInZones(enum CardId card, s32 exclude, u32 players, enum ZoneMask zones,
+                    enum CardStateMask states, s32 flags, u8 *location);
 void QueueHighlightCard(u32 player, u32 location);
 s32 DrawCards(u32 player, u32 count);
 void GainFromSolemnWishes(s32 player);

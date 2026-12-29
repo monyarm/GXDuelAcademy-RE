@@ -8,7 +8,7 @@
 
 extern const u8 fx_fire_pal[];
 extern const struct SpriteLayout fx_fire_layout[];
-void PlayMusic(u32 song);
+void PlayMusic(enum Music song);
 u32 GetFlamePosition(u32 index);
 u32 GetCirclePosition(s32 radius, u8 angle, s32 n);
 

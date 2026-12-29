@@ -7,9 +7,9 @@
 #include "structs/EffectContext.h"
 
 void AskQuestion(const char *text);
-s32 PickFieldLocation(u32 mask);
+s32 PickFieldLocation(enum PickMask mask);
 u16 CanSwitchEquip(struct CardEffectArgs *args, u16 target);
-void PlaySfx(u32 id);
+void PlaySfx(enum Sound id);
 void AddEffectTarget(struct CardEffectArgs *args, u32 location);
 u32 GetMonsterCardNumber(u32 location, u32 b);
 const char *GetCardNameFromOrdId(u32 card);

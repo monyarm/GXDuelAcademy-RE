@@ -1,6 +1,8 @@
 #ifndef TARGET_SELECT_H
 #define TARGET_SELECT_H
 
+#include "structs/DuelProgress.h"
+
 #include "structs/SysState.h"
 
 enum Phase
@@ -39,6 +41,7 @@ enum TargetRequest
     REQUEST_MAGIC_ARM_SHIELD_TARGET = 24,
     REQUEST_GILASAURUS = 29,
 };
+typedef enum TargetRequest TargetRequest16 __attribute__((mode(HI)));
 
 struct TargetSelect
 {
@@ -50,7 +53,7 @@ struct TargetSelect
     u8 duel_over:1;
     u8 unused_18_7:1;
     u8 unused_19[3];
-    u16 turn; /* the screen shows one more */
+    u16 turn;                /* the screen shows one more */
     u8 duel_music_enabled:1; /* whether a duel plays its music */
     u8 turn_player:1;
     enum Phase phase:3;
@@ -63,7 +66,7 @@ struct TargetSelect
     u8 unused_20_2:1;
     u32 unused_20_3:8;
     u32 puzzle_retries:4; /* left, 9 at first */
-    u16 phase_step:8 __attribute__((packed));
+    enum DuelStep phase_step:8 __attribute__((packed));
     u16 phase_substep:8 __attribute__((packed));
     u16 unused_20_31:1;
     u32 unused_24_0:15;
@@ -74,7 +77,7 @@ struct TargetSelect
     u32 unused_28_15:8;
     u16 unused_28_23:8 __attribute__((packed));
     u8 skip_main_phase_2:1; /* End Turn was chosen at the Battle Phase prompt: skip Main Phase 2 */
-    u8 action_queue_step; /* state of the queued actions: 0 takes the next, 1 runs it, 2 finishes it */
+    u8 action_queue_step;   /* state of the queued actions: 0 takes the next, 1 runs it, 2 finishes it */
     u8 unused_2D[3];
     u32 unused_30_0:8;
     u8 linked:1; /* the player with the other GBA is asked: answer comes over the link */
@@ -82,7 +85,7 @@ struct TargetSelect
     /* asked of the player (SetTargetSelectRequest, FlushTargetSelectRequest) */
     u8 request_player:1;
     u8 unused_30_11:1;
-    u16 request:6 __attribute__((packed));
+    TargetRequest16 request:6 __attribute__((packed));
     u32 unused_30_18:14;
     u16 request_args[8]; /* or a list behind its length (RequestTargetSelectList) */
     u8 action_step;      /* where the action being carried out is */

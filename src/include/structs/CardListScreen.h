@@ -1,6 +1,8 @@
 #ifndef CARD_LIST_SCREEN_H
 #define CARD_LIST_SCREEN_H
 
+#include "structs/SaveData.h"
+
 #include "structs/CardListData.h"
 
 /* the part of a list that is on the screen */
@@ -44,6 +46,7 @@ enum CardListMode
     LIST_MODE_NAME_DECK = 15,
     LIST_MODE_RELATED_CARDS = 16,
 };
+typedef enum CardListMode CardListMode8 __attribute__((mode(QI)));
 
 enum DeckPart
 {
@@ -52,6 +55,7 @@ enum DeckPart
     DECK_PART_SIDE = 2,
     DECK_PART_FUSION = 3,
 };
+typedef enum DeckPart DeckPart16 __attribute__((mode(HI)));
 
 /* what the picture of the chosen card does: SetCardMotion starts it, AnimateChosenCard runs it */
 enum CardMotion
@@ -63,11 +67,37 @@ enum CardMotion
     CARD_MOTION_LEAVE = 4,
     CARD_MOTION_ENTER = 5,
 };
+typedef enum CardMotion CardMotion16 __attribute__((mode(HI)));
 #define CARD_MOTION_MASK  15
 #define CARD_FLYING       0x10 /* a card moves over to the other list (StartCardFlight) */
 #define CARD_FLYING_MASK  0xF0
 #define CARD_FLIGHT_BACK  0x8000 /* to the left, or up */
 #define CARD_FLIGHT_SPEED 0x7FFF
+
+/* the entries of a card list's menu, by their picture; the bits of CardListScreen.menu_entries */
+enum ListMenuEntry
+{
+    LIST_MENU_MOVE_CARD = 0,
+    LIST_MENU_EDIT_DECK = 1,
+    /* the first two in a duel's list that is put in order */
+    LIST_MENU_MOVE_UP = 0,
+    LIST_MENU_MOVE_DOWN = 1,
+    LIST_MENU_CHOOSE = 2,
+    LIST_MENU_GROUPS = 3,
+    LIST_MENU_SORT = 4,
+    LIST_MENU_PICTURES = 5, /* pictures or names */
+    LIST_MENU_FINISH = 6,
+    LIST_MENU_DECK_PARTS = 7,
+    LIST_MENU_DECKS = 8,
+    LIST_MENU_COPY_DECK = 9,
+    LIST_MENU_ERASE_DECK = 10,
+    LIST_MENU_NAME_DECK = 11,
+    LIST_MENU_CARD_SETTINGS = 12,
+    LIST_MENU_LEAVE = 13,
+    LIST_MENU_LOOK_AT_FIELD = 14,
+    LIST_MENU_RESTORE_ORDER = 15,
+};
+typedef enum ListMenuEntry ListMenuEntry8 __attribute__((mode(QI)));
 
 struct CardListScreen
 {
@@ -76,7 +106,7 @@ struct CardListScreen
     struct CardListScroll scroll[2];
     u8 no_groups:1;
     enum CardListView view:4;
-    u16 deck_part:4;
+    DeckPart16 deck_part:4;
     u8 b_pressed:1;
     u8 r_pressed:1;
     u16 b_held_frames:7 __attribute__((packed));
@@ -85,11 +115,11 @@ struct CardListScreen
     void (*draw_entry)(s32 x, s32 y, struct CardListEntry *entry);
     void (*draw_empty_text)(u32);
     u8 rows_blended:1;
-    u8 mode:5;
+    CardListMode8 mode:5;
     u8 unused_1818_6:2;
     u8 unused_1819[3];
     u32 menu_entries; /* a bit per entry the menu shows, by its number */
-    u8 menu_entry:5;
+    ListMenuEntry8 menu_entry:5;
     u16 menu_entry_count:5 __attribute__((packed));
     u16 box_choice:4;
     u16 has_menu_halves:1;
@@ -141,7 +171,7 @@ struct CardListScreen
     u8 unused_18FE[3];
     u8 box_step;
     u8 box_frame;
-    u8 dorm:2;
+    enum Dorm dorm:2;
     u8 unused_1903_2:6;
     u8 unused_1904[4];
 };

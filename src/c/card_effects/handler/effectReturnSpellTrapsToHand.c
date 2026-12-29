@@ -4,7 +4,7 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
 
-u16 TestCardFlagAt(u8 location, u8 flag);
+u16 TestCardFlagAt(u8 location, enum CardFlag flag);
 s32 EffectReturnSpellTrapsToHand(struct CardEffectArgs *args) {
     s32 player, i;
     if (!args->negated) {

@@ -4,7 +4,7 @@
 #include "game/duel.h"
 #include "structs/Duelist.h"
 #include "structs/BanishCost.h"
-u16 CardHasAttribute(u32 location, u32 attribute);
+u16 CardHasAttribute(u32 location, enum Attribute attribute);
 
 /* the monster at the location has attribute n of the row */
 s32 HasBanishAttribute(u32 row, u32 n, s32 location) {

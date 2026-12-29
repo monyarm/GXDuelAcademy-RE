@@ -6,7 +6,7 @@ u16 CardIdToNumber(u16 card);
 void AddCopyToCardList(u32 card);
 void AddCardToList(u32 redraw, u32 append, u32 side, u32 list, u32 card);
 void RegroupCardList(u32 list);
-void SortCardListByKey(u32 list, u32 group, u32 key, u32 descending);
+void SortCardListByKey(u32 list, enum CardListGroup group, u32 key, u32 descending);
 
 /* the first list gets the cards of every deck */
 void FillListWithTutorialCards(u16 half, u16 deck) {

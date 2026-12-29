@@ -9,7 +9,7 @@
 
 void LoadMailIcon(u32 tile, u32 palette);
 void DrawYouHaveMail(u32 tile, u32 palette);
-void PlaySfx(u32 sound);
+void PlaySfx(enum Sound sound);
 
 #define MAIL_ICON       RoomState.sprites[0]
 #define MAIL_TEXT       (&RoomState.sprites[1])

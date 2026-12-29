@@ -4,7 +4,7 @@
 extern s32 card_stats[];
 
 s32 GetCardRaceSortKey(u16 card) {
-    s32 sort_key;
+    enum Type sort_key;
     sort_key = CARD_STATS_RACE(card_stats[card]);
     switch (sort_key) {
         case TYPE_TRAP:

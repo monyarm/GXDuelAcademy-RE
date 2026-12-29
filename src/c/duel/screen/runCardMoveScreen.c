@@ -8,7 +8,7 @@ u32 CountPileCards(s32 player, s32 zone);
 u32 GetCardAtPlace(u16 place); /* a u8 in game/field.h */
 void DrawCardInZone(u32 player, u32 zone, u32 face_up, u32 defense, u32 location);
 void DrawClosedZone(s32 player, s32 zone, u16 closed);
-void DrawPile(s32 player, s32 zone, u16 shown, u32 face_down);
+void DrawPile(s32 player, enum Zone zone, u16 shown, u32 face_down);
 u32 ShowCardTurn(void);
 u32 ShowCardTravel(void);
 
@@ -26,7 +26,7 @@ void RunCardMoveScreen(void) {
     u32 face_up = DuelState.screen_from.face_up;
     u32 defense = DuelState.screen_from.defense_position;
     u32 to_player = DuelState.screen_to.player;
-    u32 to_zone = DuelState.screen_to.zone;
+    enum Zone to_zone = DuelState.screen_to.zone;
     u32 to_index = DuelState.screen_to.index;
     u32 to_face_up = DuelState.screen_to.face_up;
     u32 to_defense = DuelState.screen_to.defense_position;

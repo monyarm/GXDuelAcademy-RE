@@ -4,7 +4,8 @@
 #include "structs/Duelist.h"
 #include "structs/EffectContext.h"
 
-s32 EffectMetamorphosis(struct CardEffectArgs *args, u32 target) {
+enum EffectHandlerStep EffectMetamorphosis(struct CardEffectArgs *args, u32 target)
+{
     s32 location = args->targets[0];
     if (!args->negated) {
         switch (EffectContext.handler_step) {

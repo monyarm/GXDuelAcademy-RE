@@ -5,7 +5,7 @@
 #include "structs/DuelField.h"
 
 s32 ConditionPaladinOfWhiteDragon(struct CardEffectArgs *args, u32 target) {
-    u32 phase;
+    enum Phase phase;
     switch (args->event) {
         case CARD_EFFECT_EVENT_BEFORE_DAMAGE_CALCULATION:
             return 1;

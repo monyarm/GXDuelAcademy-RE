@@ -8,7 +8,7 @@ s32 FadeOutCardList(void);
 s32 FadeInCardList(void);
 u16 GetCardListCard(u16 list, u32 entry);
 void OpenActivationSettings(u16 card, u32 settings, u32);
-void SetCardMotion(u32);
+void SetCardMotion(enum CardMotion);
 s32 FadeInActivationSettings(void);
 s32 RunActivationSettings(void);
 s32 CloseActivationSettings(s32 a);

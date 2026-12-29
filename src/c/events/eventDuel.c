@@ -13,9 +13,9 @@
 extern const u16 duel_id_pair_index[];
 extern const u16 duel_id_pairs[]; /* DuelKind << 12 | character or deck, number */
 
-u32 StartDuel(u32 kind, u32 duel);
-void SetFlag(u32 flag);
-void AddToCounter(u32 counter, u32 count);
+u32 StartDuel(enum DuelKind kind, u32 duel);
+void SetFlag(enum Flag flag);
+void AddToCounter(enum Counter counter, u32 count);
 void CountDuelResult(u32 character, u32 result);
 void ClearScreenFade(void);
 s32 FadeOut(s32 speed);
@@ -28,11 +28,12 @@ void FadeScreenToBlack(void);
 
 /* args: the duel, the events to go on with if it is won, lost or drawn */
 s32 EventDuel(const u16 *args) {
-    u32 duel = args[0];
+    enum Duel duel = args[0];
     s32 done = 0;
-    u32 kind = duel_id_pairs[duel_id_pair_index[duel]] >> 12;
-    u32 opponent = duel_id_pairs[duel_id_pair_index[duel]] & 0xFFF;
-    u32 number, event, result;
+    enum DuelKind kind = duel_id_pairs[duel_id_pair_index[duel]] >> 12;
+    enum Character opponent = duel_id_pairs[duel_id_pair_index[duel]] & 0xFFF;
+    u32 number, event;
+    enum DuelResult result;
     s32 i;
 
     switch (kind) {

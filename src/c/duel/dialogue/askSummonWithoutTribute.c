@@ -8,7 +8,7 @@
 #include "game/duel.h"
 
 s32 CountEmptyFieldSlots(u32 player);
-s32 CountOtherTributableMonsters(u32 player, u32 except, u32 tribute_for, u16 source);
+s32 CountOtherTributableMonsters(u32 player, u32 except, enum TributeFor tribute_for, u16 source);
 void AskYesOrNoQuestion(const char *text);
 
 #define WITHOUT_TRIBUTE 1

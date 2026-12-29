@@ -5,8 +5,9 @@
 #include "game/duel.h"
 #include "structs/DuelField.h"
 
-void QueueActionParams(u16, u16, u16);
-s32 FindCardInZones(s32 card, s32 exclude, u16 players, s32 zones, s32 states, s32 first_only, u8 *found);
+void QueueActionParams(enum Action, u16, u16);
+s32 FindCardInZones(enum CardId card, s32 exclude, u16 players, enum ZoneMask zones,
+                    enum CardStateMask states, s32 first_only, u8 *found);
 s32 QueueHighlightCard(u32 player, u8 location);
 s32 MoveCardToGraveyard(u32 player, u32 location, u16 reason);
 

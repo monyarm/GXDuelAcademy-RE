@@ -9,7 +9,7 @@ extern const u16 ui_pda_record_digits_pal[];
 
 s32 CountCollectedCards(u32 character);
 s32 CountRightExamQuestions(void);
-s32 GetDuelStatByType(u32 character, u32 kind);
+s32 GetDuelStatByType(u32 character, enum DuelStat kind);
 void DrawPdaDuelRecordLabels(void);
 void DrawPdaDuelRecord(void);
 

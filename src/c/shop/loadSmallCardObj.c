@@ -9,7 +9,8 @@ extern const u16 card_thumb_bitmaps[][512];
 
 /* loads a card's small picture with its frame's palette as OBJ `slot`, three palettes each */
 void LoadSmallCardObj(u16 card, u16 slot) {
-    u32 frame, race;
+    u32 race;
+    enum CardFrame frame;
     u32 palette;
     const u16 *src;
     u16 *dst;

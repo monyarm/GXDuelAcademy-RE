@@ -26,7 +26,7 @@ void RankStudents(u16 *scores, s32 count);
 s32 DrawRankingList(void);
 void LoadRankingScores(u16 written, u16 skill, u16 practical);
 void DrawRankingScores(u16 row);
-void PlayMusic(u32 song);
+void PlayMusic(enum Music song);
 
 s32 LoadStudentRanking(void) {
     u16 scores[STUDENT_COUNT];

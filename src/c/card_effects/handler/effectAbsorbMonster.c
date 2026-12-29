@@ -3,7 +3,7 @@
 #include "structs/Duelist.h"
 #include "game/duel.h"
 
-void SendCardToGraveyard(u32 location, u32 reason, u32 source);
+void SendCardToGraveyard(u32 location, enum CardDestination reason, u32 source);
 void CleanupCardActions(void);
 void ProcessCardActions(void);
 void QueueUseOncePerTurnEffect(u32 location);
@@ -13,7 +13,7 @@ s32 FindEmptySpellTrapZone(u32 player);
 /* Relinquished and Thousand-Eyes Restrict: takes a monster of the opponent as an Equip Card; it is destroyed if this
    card is no longer face-up on the field */
 s32 EffectAbsorbMonster(struct CardEffectArgs *args) {
-    u32 to_zone = ZONE_SPELL_TRAP << 10;
+    enum Zone to_zone = ZONE_SPELL_TRAP << 10;
     s32 index = FindEmptySpellTrapZone(args->player);
 
     if (args->negated) return 0;

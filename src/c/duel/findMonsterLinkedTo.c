@@ -2,7 +2,7 @@
 #include "game/duel.h"
 #include "structs/DuelField.h"
 
-s32 CountLinkedCardsNamed(u32 location, u32, u32, u32);
+s32 CountLinkedCardsNamed(u32 location, enum CardId, u32, u32);
 
 /* LOCATION_NONE without one */
 u32 FindMonsterLinkedTo(u32 player, u16 a) {

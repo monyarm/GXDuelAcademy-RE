@@ -2,7 +2,8 @@
 #include "game/card_list.h"
 
 /* the command after the running one, LIST_COMMAND_TOGGLE_CARD when there is none; nothing calls this */
-u32 GetNextListCommand(void) {
+enum CardListCommand GetNextListCommand(void)
+{
     if (CardListQueue.first == CardListQueue.end) {
         return LIST_COMMAND_TOGGLE_CARD;
     } else {
