@@ -298,8 +298,12 @@ enum Action
     ACTION_SHOW_CARD_TO_GRAVEYARD = 88,
     ACTION_SHOW_CARD_CUT_IN = 89, /* card cut-in without a sound effect */
     ACTION_SHOW_DECK_TOP_CARD = 90,
+    ACTION_ALLOW_ATTACKS = 94, /* of every monster, as the Battle Phase starts */
+    ACTION_FORBID_ATTACKS = 95,
     ACTION_ATTACK_MONSTER = 96, /* parameters: the attacker, the attacked monster */
     ACTION_ATTACK_DIRECTLY = 97,
+    ACTION_FORBID_ATTACK = 98, /* parameter: the monster */
+    ACTION_ALLOW_ATTACK = 99,
     ACTION_END_BATTLE = 100,
     ACTION_ZERO_ATTACKER_ATK = 101, /* Fairy Box: the attacker's ATK becomes 0 for this battle */
     ACTION_NEGATE_ATTACK = 102,     /* parameter: the attacker; the battle goes to its last step */

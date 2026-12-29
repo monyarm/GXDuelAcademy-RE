@@ -435,7 +435,7 @@ ProcessCardActions:
     movs	r0, #1
     str	r0, [sp, #104]
     add	r4, r6, #0
-    movs	r0, #98
+    movs	r0, #ACTION_FORBID_ATTACK
     add	r1, r4, #0
     bl	QueueActionParam
     movs	r0, #59

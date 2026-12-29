@@ -347,11 +347,11 @@ HandleAttackAgain:
     bl	CanMonsterAttack
     cmp	r0, #0
     bne	.L_skip_22
-    movs	r0, #98
+    movs	r0, #ACTION_FORBID_ATTACK
     mov	r2, r9
     cmp	r2, #0
     beq	.L_skip_23
-    ldr	r0, =0x00008062
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_FORBID_ATTACK
 .L_skip_23:
     add	r1, r4, #0
     bl	QueueActionParam

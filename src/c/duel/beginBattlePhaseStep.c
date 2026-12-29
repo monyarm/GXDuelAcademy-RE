@@ -23,7 +23,7 @@ s32 BeginBattlePhaseStep(u32 player) {
                 DUEL_FIELD->select.phase_substep = 100;
                 return 0;
             }
-            QueueActionParams(PLAYER_ACTION(player, 94), 1, 0);
+            QueueActionParams(PLAYER_ACTION(player, ACTION_ALLOW_ATTACKS), 1, 0);
             BattleState.attacker = LOCATION_NONE;
             DUEL_FIELD->select.phase_substep++;
             return 0;

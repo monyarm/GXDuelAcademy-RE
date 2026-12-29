@@ -393,10 +393,10 @@ DeclareAttack:
     b	.L_skip_21
     .ltorg
 .L_skip_23:
-    movs	r2, #98
+    movs	r2, #ACTION_FORBID_ATTACK
     cmp	r7, #0
     beq	.L_skip_24
-    ldr	r2, =0x00008062
+    ldr	r2, =ACTION_PLAYER_1 | ACTION_FORBID_ATTACK
 .L_skip_24:
     ldr	r0, =BattleState
     ldr	r1, [r0, #0]
