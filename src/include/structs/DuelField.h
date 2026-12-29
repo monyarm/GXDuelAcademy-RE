@@ -13,4 +13,9 @@ struct DuelField
 };
 #define DUEL_FIELD ((struct DuelField *)Duelist)
 
+/* a function, not a comparison in place: ConditionSenriEye and ConditionRecycle keep its result in a register of its own */
+static inline s32 IsOutsideStandbyPhase(void) {
+    return DUEL_FIELD->select.phase != PHASE_STANDBY;
+}
+
 #endif

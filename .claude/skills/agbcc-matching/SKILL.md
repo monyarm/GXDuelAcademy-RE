@@ -309,6 +309,9 @@ Steps 2 to 4 are mechanical, so try them all by script (every occurrence alone a
 - **`>> 1` against `/ 2`** differ for signed values: a missing `lsr #31; add` means the shift.
 - **`cmp #1; bcs`** for `x < 1` on a `u32` needs the 1 in a local (`u32 least = 1`).
 - **`i < sizeof x`** makes the loop unsigned, so it is not turned into a count-down: `(s32)sizeof x`.
+- **Two scratch registers swapped around one field test** (`r2`/`r3`, everything else equal): the original tested through a function of its own that returns the comparison (`static inline s32 IsOutsideStandbyPhase(void) { return DUEL_FIELD->select.phase != PHASE_STANDBY; }`). The negated comparison matters: `!IsStandbyPhase()` or the constant as a parameter gives other code. A permuter result with `new_var = !(x == K); if (new_var)` is this.
+- **A one-bit field tested through a `u16` local** (`u16 in_defense = card.defense_position; if (in_defense)`) keeps the shift pair that a direct test folds away.
+- **A macro whose parameter has the name of a field** (`#define REMOVE(location) ... args->location`) replaces the field too: name the parameter differently.
 
 ## 7. Function Pointer Calls
 
