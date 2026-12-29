@@ -13,8 +13,8 @@ the hook once with `make hooks`).
 Literals       : 10302/11003 (93.629%) named in function pools/tables
 Functions in C : 3576/3849 (92.907%)
 Bytes in C     : 693068/990428 (69.977%) of the Thumb code
-Function names : 3824/3879 (98.582%) named, rest F_<ADDR>
-Total          : 86.502% (weighted: WEIGHTS in tools/coverage.py)
+Function names : 3825/3879 (98.608%) named, rest F_<ADDR>
+Total          : 86.505% (weighted: WEIGHTS in tools/coverage.py)
 ```
 <!-- coverage:end -->
 

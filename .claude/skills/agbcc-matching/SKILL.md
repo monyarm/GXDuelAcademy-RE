@@ -313,6 +313,20 @@ Steps 2 to 4 are mechanical, so try them all by script (every occurrence alone a
 - **A one-bit field tested through a `u16` local** (`u16 in_defense = card.defense_position; if (in_defense)`) keeps the shift pair that a direct test folds away.
 - **A macro whose parameter has the name of a field** (`#define REMOVE(location) ... args->location`) replaces the field too: name the parameter differently.
 
+## 6j. Loops and Searches (the AI's functions)
+
+- **A test in a loop is copied to its end** when it is the first thing in the body (`if (!Next(&x)) break;`). If the target keeps it on top and ends in `movs r0, #1; cmp r0, #0`, the source was a flag that never changes on that path: `s32 searching = 1; do { switch (Next(&x)) { case 0: searching = 0; break; default: ...; break; } } while (searching);` (SimulateAiAttacks).
+- **An increment that is not shared between cases** (`ldrb; add; strb; b` written out each time) means `return 0;` at the end of each case; with `break;` the copies are merged.
+- **A constant loaded inside a loop, not hoisted out:** a `switch` with one case on the value, not an `if`.
+- **`u16` list entries reloaded in a loop that calls functions:** the list is declared without `const`.
+- **`bhi`/`bls` on a loop counter that is signed elsewhere:** the bound is `ARRAY_SIZE(list)`, which is unsigned. A counter of a list and a counter of the players in the same register are one `s32 i`.
+- **A copy before a compare** (`adds r0, r2, #0; cmp r0, #255`) or a value passed on without `lsl; lsr`: the value went through a `static inline` reader (`static inline u32 IsFaceUp(s32 location)`).
+- **`movs r1, #0; cmp; ble; movs r1, #1; adds r7, r1, #0`** is a `static inline s32` that returns `Count(x) > 0`.
+- **`movs r0, #255; ands` before an `orr` with a big constant:** two statements, `trigger = location & 0xFF; trigger |= EFFECT_TRIGGER(...);`.
+- **A field read before a jump table and used only in its `default`:** a local assigned before the `switch` that nothing else reads.
+- **`roll == roll / 4 * 4`** is not the same code as `roll % 4 == 0` (which becomes `& 3`).
+- Two copies of a function can declare the same callee with different result widths, so check the prototype per file before sharing the body in a macro. A body of one call is not worth a macro at all.
+
 ## 7. Function Pointer Calls
 
 agbcc emits `bl _call_via_rN` stubs for pointer dereferences. The original object has these pre-named; name them before asmlift to avoid relocation mismatches.
