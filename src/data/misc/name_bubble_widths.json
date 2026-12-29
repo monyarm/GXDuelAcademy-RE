@@ -1,5 +1,4 @@
 {
- "domain": "name_bubble_widths",
  "description": "Speech-bubble width tables selected by bubble kind in DrawNameBubble.",
  "rom_consumer": "src/c/card_list/drawNameBubble.c",
  "entries": [

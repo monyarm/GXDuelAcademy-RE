@@ -1055,6 +1055,9 @@ def permute(stem: str, cfile: str = None, seconds: int = 600, jobs: int = 4) -> 
                          input=src, capture_output=True, text=True, check=True).stdout
     # the attribute on a bitfield is for the modern gcc's offsets only; the permuter's parser rejects it
     pre = re.sub(r'(:\s*\d+)\s*__attribute__\(\(packed\)\)', r'\1', pre)
+    # its printer drops the mode of an enum in 8 or 16 bits (Zone16), which is computed like u8 or u16
+    pre = re.sub(r'typedef enum \w+ (\w+) __attribute__\(\(mode\((QI|HI)\)\)\);',
+                 lambda m: f'typedef {"u8" if m[2] == "QI" else "u16"} {m[1]};', pre)
     open(os.path.join(pd, 'base.c'), 'w').write(pre)
     # the target without the trailing pad to the next function (agbcc's output ends at the
     # return; the permuter would count the pad as a missing instruction)

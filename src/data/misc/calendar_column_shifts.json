@@ -1,5 +1,4 @@
 {
- "domain": "calendar_column_shifts",
  "description": "Tile-number shifts for each column of the calendar picture.",
  "rom_consumer": "src/c/gfx/drawCalendarPicture.c",
  "entries": [

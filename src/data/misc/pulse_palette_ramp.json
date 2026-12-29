@@ -1,5 +1,4 @@
 {
- "domain": "pulse_palette_ramp",
  "description": "14-colour ramp cycled by PulsePaletteColor.",
  "rom_consumer": "src/c/pulsePaletteColor.c",
  "entries": [

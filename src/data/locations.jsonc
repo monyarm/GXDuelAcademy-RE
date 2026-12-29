@@ -4,158 +4,132 @@
   {
    "id": 0,
    "area": "Duel Academy",
-   "name": "Duel Academy",
-   "display": "Duel Academy (Duel Academy)"
+   "name": "Duel Academy"
   },
   {
    "id": 1,
    "area": "Duel Academy",
-   "name": "Front of School",
-   "display": "Duel Academy (Front of School)"
+   "name": "Front of School"
   },
   {
    "id": 2,
    "area": "Duel Academy",
-   "name": "Duel Arena",
-   "display": "Duel Academy (Duel Arena)"
+   "name": "Duel Arena"
   },
   {
    "id": 3,
    "area": "Duel Academy",
-   "name": "Test Room",
-   "display": "Duel Academy (Test Room)"
+   "name": "Test Room"
   },
   {
    "id": 4,
    "area": "Duel Academy",
-   "name": "Classroom",
-   "display": "Duel Academy (Classroom)"
+   "name": "Classroom"
   },
   {
    "id": 5,
    "area": "Duel Academy",
-   "name": "Gym",
-   "display": "Duel Academy (Gym)"
+   "name": "Gym"
   },
   {
    "id": 6,
    "area": "Duel Academy",
-   "name": "Shop",
-   "display": "Duel Academy (Shop)"
+   "name": "Shop"
   },
   {
    "id": 7,
    "area": "Duel Academy",
-   "name": "Principal's Office",
-   "display": "Duel Academy (Principal's Office)"
+   "name": "Principal's Office"
   },
   {
    "id": 8,
    "area": "Duel Academy",
-   "name": "Dr. Crowler's Room",
-   "display": "Duel Academy (Dr. Crowler's Room)"
+   "name": "Dr. Crowler's Room"
   },
   {
    "id": 9,
    "area": "Obelisk Blue - Boys' Dorm",
-   "name": "Front of Dorm",
-   "display": "Obelisk Blue - Boys' Dorm (Front of Dorm)"
+   "name": "Front of Dorm"
   },
   {
    "id": 10,
    "area": "Obelisk Blue - Boys' Dorm",
-   "name": "Lobby",
-   "display": "Obelisk Blue - Boys' Dorm (Lobby)"
+   "name": "Lobby"
   },
   {
    "id": 11,
    "area": "Obelisk Blue - Boys' Dorm",
-   "name": "Your Room",
-   "display": "Obelisk Blue - Boys' Dorm (Your Room)"
+   "name": "Your Room"
   },
   {
    "id": 12,
    "area": "Obelisk Blue - Girls' Dorm",
-   "name": "Front of Dorm",
-   "display": "Obelisk Blue - Girls' Dorm (Front of Dorm)"
+   "name": "Front of Dorm"
   },
   {
    "id": 13,
    "area": "Obelisk Blue - Girls' Dorm",
-   "name": "Lobby",
-   "display": "Obelisk Blue - Girls' Dorm (Lobby)"
+   "name": "Lobby"
   },
   {
    "id": 14,
    "area": "Obelisk Blue - Girls' Dorm",
-   "name": "Your Room",
-   "display": "Obelisk Blue - Girls' Dorm (Your Room)"
+   "name": "Your Room"
   },
   {
    "id": 15,
    "area": "Ra Yellow Dorm",
-   "name": "Front of Dorm",
-   "display": "Ra Yellow Dorm (Front of Dorm)"
+   "name": "Front of Dorm"
   },
   {
    "id": 16,
    "area": "Ra Yellow Dorm",
-   "name": "Cafeteria",
-   "display": "Ra Yellow Dorm (Cafeteria)"
+   "name": "Cafeteria"
   },
   {
    "id": 17,
    "area": "Ra Yellow Dorm",
-   "name": "Your Room",
-   "display": "Ra Yellow Dorm (Your Room)"
+   "name": "Your Room"
   },
   {
    "id": 18,
    "area": "Slifer Red Dorm",
-   "name": "Front of Dorm",
-   "display": "Slifer Red Dorm (Front of Dorm)"
+   "name": "Front of Dorm"
   },
   {
    "id": 19,
    "area": "Slifer Red Dorm",
-   "name": "Cafeteria",
-   "display": "Slifer Red Dorm (Cafeteria)"
+   "name": "Cafeteria"
   },
   {
    "id": 20,
    "area": "Slifer Red Dorm",
-   "name": "Your Room",
-   "display": "Slifer Red Dorm (Your Room)"
+   "name": "Your Room"
   },
   {
    "id": 21,
    "area": "Slifer Red Dorm",
-   "name": "Headmaster's Room",
-   "display": "Slifer Red Dorm (Headmaster's Room)"
+   "name": "Headmaster's Room"
   },
   {
    "id": 22,
    "area": "Slifer Red Dorm",
-   "name": "Jaden's Room",
-   "display": "Slifer Red Dorm (Jaden's Room)"
+   "name": "Jaden's Room"
   },
   {
    "id": 23,
    "area": "Ocean",
-   "name": "Next to Ocean",
-   "display": "Ocean (Next to Ocean)"
+   "name": "Next to Ocean"
   },
   {
    "id": 24,
    "area": "Volcano",
-   "name": "Near Crater",
-   "display": "Volcano (Near Crater)"
+   "name": "Near Crater"
   },
   {
    "id": 25,
    "area": "Harbor",
-   "name": "Harbor",
-   "display": "Harbor (Harbor)"
+   "name": "Harbor"
   }
  ],
  "names_jp": {

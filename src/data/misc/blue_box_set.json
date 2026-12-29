@@ -1,5 +1,4 @@
 {
- "domain": "blue_box_set",
  "description": "Blue dialogue-box border tile set.",
  "rom_consumer": "room/dialogue UI code",
  "entries": [

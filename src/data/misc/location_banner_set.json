@@ -1,5 +1,4 @@
 {
- "domain": "location_banner_set",
  "description": "Location name banner tiles.",
  "rom_consumer": "location UI",
  "entries": [

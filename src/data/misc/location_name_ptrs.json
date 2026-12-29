@@ -1,5 +1,4 @@
 {
- "domain": "location_name_ptrs",
  "description": "Location name pointer placeholder table.",
  "rom_consumer": "location UI",
  "entries": [

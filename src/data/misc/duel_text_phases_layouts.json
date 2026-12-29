@@ -1,5 +1,4 @@
 {
- "domain": "duel_text_phases_layouts",
  "description": "Tile layouts for the duel phase banner.",
  "rom_consumer": "duel text banner",
  "entries": [

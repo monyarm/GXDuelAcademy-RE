@@ -1,5 +1,4 @@
 {
- "domain": "deck_screen_records",
  "description": "Deck screen table records generated from authored deck-screen data.",
  "rom_consumer": "deck list UI",
  "entries": [

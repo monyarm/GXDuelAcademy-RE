@@ -1,5 +1,4 @@
 {
- "domain": "island_map_sprites_d",
  "description": "Island map sprite tiles (sheet D).",
  "rom_consumer": "island map screen",
  "entries": [

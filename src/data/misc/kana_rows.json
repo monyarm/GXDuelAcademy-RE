@@ -1,5 +1,4 @@
 {
- "domain": "kana_rows",
  "description": "Handakuten/dakuten kana coding rows for name entry.",
  "rom_consumer": "name entry: addHandakuten.c, addDakuten.c",
  "entries": [

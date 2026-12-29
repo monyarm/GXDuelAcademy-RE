@@ -1,5 +1,4 @@
 {
- "domain": "puzzle_plate_tiles",
  "description": "Puzzle plate tiles.",
  "rom_consumer": "puzzle UI",
  "entries": [

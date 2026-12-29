@@ -1,7 +1,6 @@
 """The duel list (src/data/duels.json): one entry per duel id, in id order.
 
-Every entry carries its explicit `id` and a `kind` (`normal`, `story`, `exam`, `pool` or
-`same_as`); the loader checks both against the entry's fields and position.
+Every entry carries its `id`, which the loader checks against its position.
 
   {"opponent": c}             a normal duel, named after its opponent
   {"name": n, "opponent": c}  a story duel; code may treat its id specially
@@ -36,9 +35,6 @@ def load() -> list:
         entries = json.load(f)
     for i, entry in enumerate(entries):
         assert entry.get('id') == i, f'duels.json: entry {i} has id {entry.get("id")}'
-        expected = ('same_as' if 'same_as' in entry else 'exam' if 'exam' in entry
-                    else 'pool' if 'pool' in entry else 'story' if 'name' in entry else 'normal')
-        assert entry.get('kind') == expected, f'duels.json: entry {i} kind {entry.get("kind")!r}, expected {expected}'
     return entries
 
 

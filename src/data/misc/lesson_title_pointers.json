@@ -1,5 +1,4 @@
 {
- "domain": "lesson_title_pointers",
  "description": "Pointer list to the authored lesson title strings.",
  "rom_consumer": "src/c/duel/timed/drawPuzzleLevelTitles.c and showPuzzleTitle.S",
  "entries": [

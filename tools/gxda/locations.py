@@ -39,7 +39,7 @@ def load_data() -> dict:
     for i, loc in enumerate(locs):
         assert isinstance(loc, dict), f'locations[{i}] must be an object'
         assert loc.get('id') == i, f'locations[{i}].id must be {i}'
-        for key in ('area', 'name', 'display'):
+        for key in ('area', 'name'):
             assert isinstance(loc.get(key), str) and loc[key], f'locations[{i}].{key}'
     return data
 
@@ -49,7 +49,7 @@ def load() -> list:
     data = load_data()
     rows = []
     for loc in data['locations']:
-        display = loc['display']
+        display = f"{loc['area']} ({loc['name']})"
         rows.append({
             'code': loc['id'],
             'area': loc['area'],

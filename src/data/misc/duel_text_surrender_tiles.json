@@ -1,5 +1,4 @@
 {
- "domain": "duel_text_surrender_tiles",
  "description": "Tiles for the duel surrender banner.",
  "rom_consumer": "duel text banner",
  "entries": [

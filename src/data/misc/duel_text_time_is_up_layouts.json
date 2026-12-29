@@ -1,5 +1,4 @@
 {
- "domain": "duel_text_time_is_up_layouts",
  "description": "Tile layouts for the duel \"Time is up\" banner.",
  "rom_consumer": "duel text banner",
  "entries": [

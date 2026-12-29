@@ -1,5 +1,4 @@
 {
- "domain": "sram_signature",
  "description": "SRAM library signature string.",
  "rom_consumer": "none traced (kept for ROM layout)",
  "entries": [

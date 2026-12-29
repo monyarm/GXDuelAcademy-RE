@@ -1,5 +1,4 @@
 {
- "domain": "rom_1467B80",
  "description": "Small u16 data table (value 36) at 0x1467B80; consumer not traced.",
  "rom_consumer": "none traced (kept for ROM layout)",
  "entries": [

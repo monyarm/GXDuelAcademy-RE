@@ -6,8 +6,8 @@ or through `tools/selftest.py`.
 
 ## `characters.json`
 
-A list in character-id order.  Entry index `i` has explicit `"id": 5 + i`
-(the ROM's first character id is 5).  Optional `"names"` holds:
+A list in character-id order.  `"id"` is the character's number, as in
+`enum Character` (Jaden 1), and equals the place in the list.  Optional `"names"` holds:
 
 - `"en"` — full English name
 - `"short"` — short English name; absent means the full name is reused
@@ -28,17 +28,16 @@ bit number in `SaveData.flags`.
 
 An object with:
 
-- `locations`: explicit ordered records `{id, area, name, display}`; `id` is the
-  ROM location id and `display` is `"<area> (<name>)"`
+- `locations`: explicit ordered records `{id, area, name}`; `id` is the
+  ROM location id.  Its display name is `"<area> (<name>)"`
 - `names_jp`: localized display names
 - `room_frames`: frame name -> list of display names
 - `extras`: additional named display strings (for example `zane_room`)
 
 ## `duels.json`
 
-A list in duel-id order.  Each entry has explicit `"id"` and `"kind"`:
-`normal`, `story`, `exam`, `pool`, or `same_as`, matching its fields
-(`opponent`, `name`, `exam`, `pool`, `same_as`).  Optional properties and
+A list in duel-id order.  Each entry has its `"id"`; its other fields
+(`opponent`, `name`, `exam`, `pool`, `same_as`) say what kind of duel it is.  Optional properties and
 generated case-list behavior are documented in `tools/gxda/duels.py`.
 
 ## `pda_mails.json`
@@ -60,7 +59,6 @@ event enums.
 
 Each file is rendered by `tools/format_data_file.py` and has:
 
-- `domain`: must equal the file name stem
 - `description`: short human-readable purpose
 - `rom_consumer`: code or ROM area that uses/owns the bytes
 - `entries`: ordered data entries (labels, text, numbers, regions, includes)

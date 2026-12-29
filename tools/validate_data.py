@@ -41,8 +41,8 @@ def validate() -> list:
             if not isinstance(c, dict):
                 err('characters.json', f'entry {i} is not an object')
                 continue
-            if c.get('id') != 5 + i:
-                err('characters.json', f'entry {i} id {c.get("id")!r} != {5 + i}')
+            if c.get('id') != i:
+                err('characters.json', f'entry {i} id {c.get("id")!r} != {i}')
             for legacy in ('en', 'en_short', 'jp'):
                 if legacy in c:
                     err('characters.json', f'entry {i} still has flat field {legacy!r}')
@@ -94,14 +94,13 @@ def validate() -> list:
             continue
         if row.get('id') != i:
             err('locations.jsonc', f'entry {i} id {row.get("id")!r} != {i}')
-        for key in ('area', 'name', 'display'):
+        for key in ('area', 'name'):
             if not isinstance(row.get(key), str) or not row[key]:
                 err('locations.jsonc', f'entry {i} {key} is not a non-empty string')
-        if row.get('display') != f'{row.get("area")} ({row.get("name")})':
-            err('locations.jsonc', f'entry {i} display does not match area/name')
-        if row.get('display') in seen_displays:
-            err('locations.jsonc', f'duplicate display {row.get("display")!r}')
-        seen_displays.add(row.get('display'))
+        display = f'{row.get("area")} ({row.get("name")})'
+        if display in seen_displays:
+            err('locations.jsonc', f'duplicate location {display!r}')
+        seen_displays.add(display)
     for frame, entries in loc_data.get('room_frames', {}).items():
         if not isinstance(entries, list):
             err('locations.jsonc', f'room_frames.{frame} is not a list')
@@ -118,24 +117,12 @@ def validate() -> list:
 
     # duels.json
     duel_list = duels.load()
-    kinds = {
-        'normal': lambda e: 'name' not in e and 'exam' not in e and 'pool' not in e and 'same_as' not in e,
-        'story': lambda e: 'name' in e and 'exam' not in e and 'pool' not in e and 'same_as' not in e,
-        'exam': lambda e: 'exam' in e and 'pool' not in e and 'same_as' not in e,
-        'pool': lambda e: 'pool' in e and 'same_as' not in e,
-        'same_as': lambda e: 'same_as' in e,
-    }
     for i, e in enumerate(duel_list):
         if not isinstance(e, dict):
             err('duels.json', f'entry {i} is not an object')
             continue
         if e.get('id') != i:
             err('duels.json', f'entry {i} id {e.get("id")!r} != {i}')
-        kind = e.get('kind')
-        if kind not in kinds:
-            err('duels.json', f'entry {i} has unknown kind {kind!r}')
-        elif not kinds[kind](e):
-            err('duels.json', f'entry {i} kind {kind!r} does not match its fields')
         for key in ('opponent', 'name', 'same_as'):
             if key in e and not isinstance(e[key], (str, int)):
                 err('duels.json', f'entry {i} {key} has bad type')

@@ -1,5 +1,4 @@
 {
- "domain": "pda_duelist_characters",
  "description": "Character id of each PDA duelist entry.",
  "rom_consumer": "PDA duelist screens and LoadPdaDuelistIcons",
  "entries": [

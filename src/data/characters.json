@@ -1,10 +1,10 @@
 [
  {
-  "id": 5,
+  "id": 0,
   "portrait": "Jaden Yuki"
  },
  {
-  "id": 6,
+  "id": 1,
   "names": {
    "en": "Jaden Yuki",
    "short": "Jaden",
@@ -95,7 +95,7 @@
   "room_events": true
  },
  {
-  "id": 7,
+  "id": 2,
   "names": {
    "en": "Syrus Truesdale",
    "short": "Syrus",
@@ -176,7 +176,7 @@
   "room_events": true
  },
  {
-  "id": 8,
+  "id": 3,
   "names": {
    "en": "Chumley Huffington",
    "short": "Chumley",
@@ -249,7 +249,7 @@
   "room_events": true
  },
  {
-  "id": 9,
+  "id": 4,
   "names": {
    "en": "Bastion Misawa",
    "short": "Bastion",
@@ -323,7 +323,7 @@
   "room_events": true
  },
  {
-  "id": 10,
+  "id": 5,
   "names": {
    "en": "Alexis Rhodes",
    "short": "Alexis",
@@ -406,7 +406,7 @@
   "room_events": true
  },
  {
-  "id": 11,
+  "id": 6,
   "names": {
    "en": "Chazz Princeton",
    "short": "Chazz",
@@ -499,7 +499,7 @@
   "room_events": true
  },
  {
-  "id": 12,
+  "id": 7,
   "names": {
    "en": "Zane Truesdale",
    "short": "Zane",
@@ -578,7 +578,7 @@
   "room_events": true
  },
  {
-  "id": 13,
+  "id": 8,
   "names": {
    "en": "Vellian Crowler",
    "short": "Crowler",
@@ -639,7 +639,7 @@
   "room_events": true
  },
  {
-  "id": 14,
+  "id": 9,
   "names": {
    "en": "Lyman Banner",
    "short": "Banner",
@@ -705,7 +705,7 @@
   "room_events": true
  },
  {
-  "id": 15,
+  "id": 10,
   "names": {
    "en": "Fonda Fontaine",
    "short": "Fontaine",
@@ -768,7 +768,7 @@
   "room_events": true
  },
  {
-  "id": 16,
+  "id": 11,
   "names": {
    "en": "Sartyr",
    "short": "Sartyr",
@@ -837,7 +837,7 @@
   "room_events": true
  },
  {
-  "id": 17,
+  "id": 12,
   "names": {
    "en": "Jasmine",
    "short": "Jasmine",
@@ -906,7 +906,7 @@
   "room_events": true
  },
  {
-  "id": 18,
+  "id": 13,
   "names": {
    "en": "Mindy",
    "short": "Mindy",
@@ -960,7 +960,7 @@
   "room_events": true
  },
  {
-  "id": 19,
+  "id": 14,
   "names": {
    "en": "Brier",
    "short": "Brier",
@@ -1020,7 +1020,7 @@
   "room_events": true
  },
  {
-  "id": 20,
+  "id": 15,
   "names": {
    "en": "Beauregard",
    "short": "Beauregard",
@@ -1080,7 +1080,7 @@
   "room_events": true
  },
  {
-  "id": 21,
+  "id": 16,
   "names": {
    "en": "Dimitri",
    "jp": "神楽坂"
@@ -1145,7 +1145,7 @@
   "room_events": true
  },
  {
-  "id": 22,
+  "id": 17,
   "names": {
    "en": "Damon",
    "short": "Damon",
@@ -1214,7 +1214,7 @@
   "room_events": true
  },
  {
-  "id": 23,
+  "id": 18,
   "names": {
    "en": "Torrey",
    "jp": "高寺"
@@ -1285,7 +1285,7 @@
   "room_events": true
  },
  {
-  "id": 24,
+  "id": 19,
   "names": {
    "en": "Blair",
    "short": "Blair",
@@ -1352,7 +1352,7 @@
   "room_events": true
  },
  {
-  "id": 25,
+  "id": 20,
   "names": {
    "en": "Blair",
    "short": "Blair",
@@ -1407,7 +1407,7 @@
   "room_events": true
  },
  {
-  "id": 26,
+  "id": 21,
   "names": {
    "en": "Gerard",
    "short": "Gerard",
@@ -1479,7 +1479,7 @@
   "room_events": true
  },
  {
-  "id": 27,
+  "id": 22,
   "slug": "psycho_torrey",
   "portrait": "Entourage A",
   "duel_portrait": 18,
@@ -1518,7 +1518,7 @@
   "pda_icon": 28
  },
  {
-  "id": 28,
+  "id": 23,
   "slug": "crony_a",
   "portrait": "Entourage B",
   "duel_portrait": 22,
@@ -1597,7 +1597,7 @@
   "room_events": true
  },
  {
-  "id": 29,
+  "id": 24,
   "slug": "crony_b",
   "portrait": "Titan",
   "duel_portrait": 23,
@@ -1685,7 +1685,7 @@
   "room_events": true
  },
  {
-  "id": 30,
+  "id": 25,
   "names": {
    "en": "Shadow Duelist",
    "jp": "タイタン"
@@ -1760,7 +1760,7 @@
   "room_events": true
  },
  {
-  "id": 31,
+  "id": 26,
   "slug": "mystery_duelist",
   "portrait": "Proctor",
   "duel_portrait": 0,
@@ -1800,7 +1800,7 @@
   "room_events": true
  },
  {
-  "id": 32,
+  "id": 27,
   "portrait": "Pharaoh",
   "duel_portrait": 0,
   "duel_quotes": {
@@ -1839,7 +1839,7 @@
   "room_events": true
  },
  {
-  "id": 33,
+  "id": 28,
   "portrait": "Beauregard Silhouette",
   "duel_portrait": 0,
   "duel_quotes": {
@@ -1877,7 +1877,7 @@
   "pda_icon": 28
  },
  {
-  "id": 34,
+  "id": 29,
   "duel_portrait": 0,
   "duel_quotes": {
    "draw": "",
@@ -1907,7 +1907,7 @@
   "pda_icon": 28
  },
  {
-  "id": 35,
+  "id": 30,
   "duel_portrait": 0,
   "duel_quotes": {
    "draw": "",
@@ -1937,7 +1937,7 @@
   "pda_icon": 28
  },
  {
-  "id": 36,
+  "id": 31,
   "names": {
    "en": "Sheppard",
    "short": "Sheppard",
@@ -2008,7 +2008,7 @@
   "room_events": true
  },
  {
-  "id": 37,
+  "id": 32,
   "names": {
    "en": "Dorothy",
    "short": "Dorothy",
@@ -2044,7 +2044,7 @@
   "room_events": true
  },
  {
-  "id": 38,
+  "id": 33,
   "names": {
    "en": "Sadie",
    "jp": "セイコ"
@@ -2079,7 +2079,7 @@
   "room_events": true
  },
  {
-  "id": 39,
+  "id": 34,
   "slug": "pharaoh",
   "duel_portrait": 27,
   "duel_quotes": {
@@ -2122,7 +2122,7 @@
   "pda_icon": 28
  },
  {
-  "id": 40,
+  "id": 35,
   "names": {
    "en": "Proctor",
    "jp": "試験官"

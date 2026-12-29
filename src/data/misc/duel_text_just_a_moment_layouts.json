@@ -1,5 +1,4 @@
 {
- "domain": "duel_text_just_a_moment_layouts",
  "description": "Tile layouts for the duel banner \"Just a moment\".",
  "rom_consumer": "duel text banner",
  "entries": [

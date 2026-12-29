@@ -1,5 +1,4 @@
 {
- "domain": "rom_152AAA8",
  "description": "Blank fill bytes at 0x152AAA8 with a JP regional variant; consumer not traced.",
  "rom_consumer": "none traced (kept for ROM layout)",
  "entries": [
