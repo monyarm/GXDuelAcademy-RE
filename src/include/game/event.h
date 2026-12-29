@@ -32,13 +32,6 @@ u16 RunEventCommand(enum CommandId command, const u16 *args);
 /* runs another command as a part of one, and clears its counters at the end; 1 then */
 u16 RunSubCommand(u32 command, const u16 *args);
 
-/* the goto command has three copies */
-#define DEFINE_EVENT_GOTO(name) \
-    s32 name(const u16 *args) { \
-        EVENT_JUMP(args[0]);    \
-        return 1;               \
-    }
-
 /* the first argument of the npc and npc_move events */
 #define NPC_CHARACTER(arg) ((arg) & 0xFF)
 #define NPC_PLACE(arg)     (HIGH_BYTE(arg) & 15)

@@ -1,4 +1,7 @@
 #include "global.h"
 #include "game/screen.h"
 
-DEFINE_CLOSE_SCREEN(CloseDeckList)
+s32 CloseDeckList(void) {
+    STOP_SCREEN();
+    return 1;
+}

@@ -29,7 +29,7 @@ enum EffectHandlerStep EffectPatroid(struct CardEffectArgs *args)
                 if (PickFieldLocation(PICK_OPPONENT(PICK_FACE_DOWN_MONSTER | PICK_FACE_DOWN_SPELL_TRAP))) {
                     u32 location = DUEL_FIELD->select.picked_location;
                     if (CanTargetPatroid(args, (u8)location)) {
-                        QueueActionParams(PLAYER_ACTION(args->player, ACTION_UNK_58), (u8)location, 0);
+                        QueueActionParams(PLAYER_ACTION(args->player, ACTION_FLIP_CARD), (u8)location, 0);
                         args->targets[0] = location;
                         return EFFECT_HANDLER_STEP_126;
                     }
@@ -45,7 +45,7 @@ enum EffectHandlerStep EffectPatroid(struct CardEffectArgs *args)
                 ShowCardDetailsAt(args->targets[0]);
                 return EFFECT_HANDLER_STEP_124;
             case EFFECT_HANDLER_STEP_124:
-                QueueActionParams(PLAYER_ACTION(args->player, ACTION_UNK_58), args->targets[0], 0);
+                QueueActionParams(PLAYER_ACTION(args->player, ACTION_FLIP_CARD), args->targets[0], 0);
                 return EFFECT_HANDLER_STEP_10;
         }
     }

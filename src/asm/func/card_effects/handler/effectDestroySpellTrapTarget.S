@@ -136,7 +136,7 @@ EffectDestroySpellTrapTarget:
     movs	r1, #58
     cmp	r0, #0
     beq	.L_skip_10
-    ldr	r1, =ACTION_PLAYER_1 | ACTION_UNK_58
+    ldr	r1, =ACTION_PLAYER_1 | ACTION_FLIP_CARD
 .L_skip_10:
     add	r0, r1, #0
     add	r1, r5, #0
@@ -182,7 +182,7 @@ EffectDestroySpellTrapTarget:
     movs	r1, #58
     cmp	r0, #0
     beq	.L_skip_12
-    ldr	r1, =ACTION_PLAYER_1 | ACTION_UNK_58
+    ldr	r1, =ACTION_PLAYER_1 | ACTION_FLIP_CARD
 .L_skip_12:
     add	r0, r1, #0
     add	r1, r5, #0

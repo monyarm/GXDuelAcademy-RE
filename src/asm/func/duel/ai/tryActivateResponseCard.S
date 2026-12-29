@@ -356,7 +356,7 @@ TryActivateResponseCard:
     cmp	r1, #5
     bne	.L_skip_24
     add	r1, r5, #0
-    ldr	r0, =ACTION_PLAYER_1 | ACTION_UNK_58
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_FLIP_CARD
     bl	QueueActionParam
     movs	r0, #7
     bl	ClearShownQuote

@@ -94,7 +94,7 @@ EffectNobleman:
     movs	r2, #58
     cmp	r0, #0
     beq	.L_skip_15
-    ldr	r2, =ACTION_PLAYER_1 | ACTION_UNK_58
+    ldr	r2, =ACTION_PLAYER_1 | ACTION_FLIP_CARD
 .L_skip_15:
     ldrb	r1, [r7, #9]
     add	r0, r2, #0

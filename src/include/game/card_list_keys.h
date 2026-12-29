@@ -156,16 +156,6 @@ DeckPart16 GetNextDeckPart(void);
         return 0;                                                                     \
     }
 
-#define DEFINE_LIST_PRESS_START(name)                                 \
-    s32 name(void) {                                                  \
-        switch (CardListScreen.mode) {                                \
-            case LIST_MODE_CARDS:                                     \
-                PushCardListCommand(LIST_COMMAND_SHOW_DETAILS, 0, 0, 0); \
-                return 1;                                             \
-        }                                                             \
-        return 0;                                                     \
-    }
-
 #define DEFINE_LIST_PRESS_UP(name, is_deck)                                                               \
     void name(void) {                                                                                     \
         u16 entry, last, step;                                                                            \

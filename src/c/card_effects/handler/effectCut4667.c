@@ -30,7 +30,7 @@ enum EffectHandlerStep EffectCut4667(struct CardEffectArgs *args)
         face_down = LOCATION_CARD(location).face_up;
         destroy = 0;
         QueueActionParam(PLAYER_ACTION(player, ACTION_REFRESH_SELECTED_CARD), (u16)location);
-        if (face_down) QueueActionParams(PLAYER_ACTION(player, ACTION_UNK_58), (u16)location, 0);
+        if (face_down) QueueActionParams(PLAYER_ACTION(player, ACTION_FLIP_CARD), (u16)location, 0);
         if (CARD_STATS_IS_MONSTER(card_stats[LOCATION_CARD(location).card]) &&
             (s32)CARD_STATS_ATK(card_stats[LOCATION_CARD(location).card]) * 5 * 2 >= 1500)
             destroy = 1;
@@ -41,7 +41,7 @@ enum EffectHandlerStep EffectCut4667(struct CardEffectArgs *args)
                                 args->location);
         } else {
             QueueShowHandCard(player, location);
-            if (face_down) QueueActionParams(PLAYER_ACTION(player, ACTION_UNK_58), (u16)location, 0);
+            if (face_down) QueueActionParams(PLAYER_ACTION(player, ACTION_FLIP_CARD), (u16)location, 0);
         }
     }
     for (i = 0; i < Duelist[player].hand_count; i++) {

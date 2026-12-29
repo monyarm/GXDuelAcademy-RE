@@ -102,7 +102,7 @@ void RunCardCommand(void) {
                     break;
                 case ZONE_SPELL_TRAP:
                 case ZONE_FIELD:
-                    if (!COMMAND_CARD.face_up) QueueActionParam(ACTION_UNK_58, DuelState.command_location);
+                    if (!COMMAND_CARD.face_up) QueueActionParam(ACTION_FLIP_CARD, DuelState.command_location);
                     if (COMMAND_CARD.face_up) {
                         TriggerCardEffectEventAtLocation(EFFECT_TRIGGER(0, EffectContext.respond_to[0].event,
                                                                         ORIGIN_FACE_UP,

@@ -1,4 +1,7 @@
 #include "global.h"
 #include "game/event.h"
 
-DEFINE_EVENT_GOTO(EventGoto)
+s32 EventGoto(const u16 *args) {
+    EVENT_JUMP(args[0]);
+    return 1;
+}

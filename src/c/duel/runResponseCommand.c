@@ -21,7 +21,7 @@ void RunResponseCommand(void) {
                 case ZONE_SPELL_TRAP:
                 case ZONE_FIELD:
                     if (!LOCATION_CARD(DuelState.command_location).face_up) {
-                        QueueActionParam(ACTION_UNK_58, DuelState.command_location);
+                        QueueActionParam(ACTION_FLIP_CARD, DuelState.command_location);
                         return;
                     }
                     origin = TestCardFlagAt(DuelState.command_location, CARD_FLAG_ACTIVATED) ? ORIGIN_FACE_UP

@@ -1,4 +1,7 @@
 #include "global.h"
 #include "game/screen.h"
 
-DEFINE_CLOSE_SCREEN(ClosePasswordScreen)
+s32 ClosePasswordScreen(void) {
+    STOP_SCREEN();
+    return 1;
+}

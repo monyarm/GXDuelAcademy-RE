@@ -32,16 +32,16 @@ enum EffectHandlerStep EffectCut4879(struct CardEffectArgs *args, s32 target, s3
                         }
                         QueueActionParams(refresh_action, (u16)player, (u8)slot << 8);
                         if (player != 0) {
-                            action = ACTION_PLAYER_1 | ACTION_UNK_58;
+                            action = ACTION_PLAYER_1 | ACTION_FLIP_CARD;
                         } else {
-                            action = ACTION_UNK_58;
+                            action = ACTION_FLIP_CARD;
                         }
                         QueueActionParams(action, (u16)slot, 0);
                         QueueShowHandCard(args->player, GetCardLocationAtSlot(player, 0, slot));
                         if (player != 0) {
-                            state_action2 = ACTION_PLAYER_1 | ACTION_UNK_58;
+                            state_action2 = ACTION_PLAYER_1 | ACTION_FLIP_CARD;
                         } else {
-                            state_action2 = ACTION_UNK_58;
+                            state_action2 = ACTION_FLIP_CARD;
                         }
                         QueueActionParams(state_action2, (u16)slot, 0);
                     }

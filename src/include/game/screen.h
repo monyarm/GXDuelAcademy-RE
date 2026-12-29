@@ -13,20 +13,6 @@
     REG_IME = 1;                     \
     REG_DISPCNT = 0
 
-/* the last step of a screen: these have identical copies in several of them */
-#define DEFINE_CLOSE_SCREEN(name) \
-    s32 name(void) {              \
-        STOP_SCREEN();            \
-        return 1;                 \
-    }
-
-#define DEFINE_CLOSE_CARD_LIST(name)                               \
-    s32 name(void) {                                               \
-        STOP_SCREEN();                                             \
-        SysState.vblank_callback = CardListScreen.vblank_callback; \
-        return 1;                                                  \
-    }
-
 /* the screens the game switches between; each runs until another one is started */
 s32 RunTitleScreen(void);
 s32 RunMapScreen(void);

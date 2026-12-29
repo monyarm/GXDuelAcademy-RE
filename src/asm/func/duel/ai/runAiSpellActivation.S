@@ -162,7 +162,7 @@ RunAiSpellActivation:
     cmp	r0, #0
     blt	.L_skip_12
     add	r1, r4, #0
-    ldr	r0, =ACTION_PLAYER_1 | ACTION_UNK_58
+    ldr	r0, =ACTION_PLAYER_1 | ACTION_FLIP_CARD
     bl	QueueActionParam
 .L_skip_12:
     movs	r0, #255

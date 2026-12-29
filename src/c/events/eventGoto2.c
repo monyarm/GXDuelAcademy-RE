@@ -1,4 +1,8 @@
 #include "global.h"
 #include "game/event.h"
 
-DEFINE_EVENT_GOTO(EventGoto2) /* event opcodes 15 and 17, unused */
+/* a copy of EventGoto for event opcode 15, which no event uses */
+s32 EventGoto2(const u16 *args) {
+    EVENT_JUMP(args[0]);
+    return 1;
+}
