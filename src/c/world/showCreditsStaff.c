@@ -6,7 +6,6 @@
 
 extern const char *const *const credits_roll0[];
 extern const char blank_string[];
-void DrawEndingTextRow(s32 y, s32 row, u16);
 void FastClearMemory(void *dst, s32 size);
 s32 CompareStrings(const char *, const char *);
 

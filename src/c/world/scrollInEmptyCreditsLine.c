@@ -4,8 +4,6 @@
 #include "game/credits.h"
 #include "structs/EndingScreen.h"
 
-void DrawEndingTextRow(s32 row, s32 line, u16 blank);
-
 /* every 96 frames an empty line follows the last one */
 void ScrollInEmptyCreditsLine(void) {
     s32 row;
