@@ -6,7 +6,7 @@ u16 RunDuelCardListScreen(void);
 u16 FadeOutCardList(void);
 u16 CloseCardList(void);
 
-/* x of the digits of the turn timer (DrawTurnTimer): M:SS, one pair per digit group */
+/* x of the digits of the turn timer (DrawTurnTimer): H:MM:SS */
 const u16 turn_timer_x[] = {210, 217, 222, 229, 234, 0};
 
 /* RunDuelCardList, which sets the list up as step 0 */
