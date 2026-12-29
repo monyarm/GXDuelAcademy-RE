@@ -325,6 +325,9 @@ Steps 2 to 4 are mechanical, so try them all by script (every occurrence alone a
 - **`movs r0, #255; ands` before an `orr` with a big constant:** two statements, `trigger = location & 0xFF; trigger |= EFFECT_TRIGGER(...);`.
 - **A field read before a jump table and used only in its `default`:** a local assigned before the `switch` that nothing else reads.
 - **`roll == roll / 4 * 4`** is not the same code as `roll % 4 == 0` (which becomes `& 3`).
+- **Two copies of a location** (`ldrb r4; adds r2, r4, #0; adds r0, r2, #0; ands`), with the table's base loaded before it: the location is assigned inside the lookup, `LOCATION_CARD((u8)(location = AiState.action_location))`, with a `u16 location`. With no assignment, a value written directly inside `LOCATION_CARD(...)` gives `ands r0, r1; lsl #24; lsr #31` for the player.
+- **`at >> 7` worked out again at each use** instead of kept in a register: the variable's address is taken, as by a `static inline void GetFieldCard(s32 i, u32 *at)`.
+- **An argument copied before the constant one** (`adds r1, r4, #0; movs r0, #1`): it is narrower than the parameter, through a cast, a `u8` getter or a narrow prototype.
 - Two copies of a function can declare the same callee with different result widths, so check the prototype per file before sharing the body in a macro. A body of one call is not worth a macro at all.
 
 ## 7. Function Pointer Calls
