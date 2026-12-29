@@ -34,7 +34,7 @@ s32 EffectSpellCounterTribute(struct CardEffectArgs *args) {
             RecordSpecialSummonAskPosition(args->player, DuelState.chosen[0].location, 1, 0);
             if (LOCATION_SLOT(LOCATION_CARD(DuelState.chosen[0].location).zone) == ZONE_DECK)
                 QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));
-            return 100;
+            return EFFECT_HANDLER_STEP_100;
     }
     return 0;
 }

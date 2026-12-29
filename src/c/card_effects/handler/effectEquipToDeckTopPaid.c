@@ -33,7 +33,7 @@ s32 EffectEquipToDeckTopPaid(struct CardEffectArgs *args, u32 target) {
                 PayLifePoints(args->player, 500);
                 ReturnCardToDeck(args->player, args->location, 1, LOCATION_CARD(args->location).card);
             }
-            return 100;
+            return EFFECT_HANDLER_STEP_100;
     }
     return 0;
 }

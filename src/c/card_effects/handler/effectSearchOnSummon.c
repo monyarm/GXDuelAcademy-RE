@@ -59,7 +59,7 @@ s32 EffectSearchOnSummon(struct CardEffectArgs *args) {
             return 123;
         case 123:
             QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));
-            return 100;
+            return EFFECT_HANDLER_STEP_100;
     }
     return 0;
 }

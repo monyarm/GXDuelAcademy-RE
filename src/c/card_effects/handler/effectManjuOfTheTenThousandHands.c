@@ -16,7 +16,7 @@ s32 EffectManjuOfTheTenThousandHands(struct CardEffectArgs *args) {
                                       0) == 0) {
                 if (args->player == 1) return 0;
                 AskQuestion(str_there_are_no_cards_in_your_deck_that_you);
-                return 100;
+                return EFFECT_HANDLER_STEP_100;
             }
             if (args->player == 1) {
                 if (PickListCardForAi(LOCATION_CARD(args->location).card, 0)) return 126;
@@ -25,7 +25,7 @@ s32 EffectManjuOfTheTenThousandHands(struct CardEffectArgs *args) {
             AskYesOrNoQuestion(str_will_you_add_1_ritual_monster_card_or_ri);
             return 127;
         case 127:
-            if (PromptState.answer == 0) return 100;
+            if (PromptState.answer == 0) return EFFECT_HANDLER_STEP_100;
             FusionSummonDialogue(args->player, 18, card_number_to_id[LOCATION_CARD(args->location).card], 0);
             return 126;
         case 126:
@@ -33,7 +33,7 @@ s32 EffectManjuOfTheTenThousandHands(struct CardEffectArgs *args) {
             return 125;
         case 125:
             MoveCardToHand(args->player, DuelState.chosen[0].location, args->location);
-            return 100;
+            return EFFECT_HANDLER_STEP_100;
         default:
             QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));
             break;

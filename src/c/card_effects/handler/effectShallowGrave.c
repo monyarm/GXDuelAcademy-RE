@@ -56,7 +56,7 @@ s32 EffectShallowGrave(struct CardEffectArgs *args) {
             EffectContext.handler_counter = OPPONENT(EffectContext.handler_counter);
             turn_player = DUEL_FIELD->select.turn_player;
             if (EffectContext.handler_counter != turn_player) return 127;
-            return 100;
+            return EFFECT_HANDLER_STEP_100;
     }
     return 0;
 }

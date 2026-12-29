@@ -23,7 +23,7 @@ enum EffectHandlerStep EffectCathedralOfNobles(struct CardEffectArgs *args)
                     return EFFECT_HANDLER_STEP_125;
                 case EFFECT_HANDLER_STEP_125:
                     QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));
-                    return 100;
+                    return EFFECT_HANDLER_STEP_100;
             }
         }
     return 0;

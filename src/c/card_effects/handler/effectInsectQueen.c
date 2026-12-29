@@ -17,7 +17,7 @@ s32 EffectInsectQueen(struct CardEffectArgs *args) {
             }
             QueueActionParams(action, args->location, 14);
             SummonTokenInPosition(args->player, args->player, TOKEN_INSECT_MONSTER, 0);
-            return 100;
+            return EFFECT_HANDLER_STEP_100;
         }
     }
     return 0;

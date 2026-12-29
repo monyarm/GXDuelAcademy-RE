@@ -44,13 +44,13 @@ s32 EffectFromFusionDeck(struct CardEffectArgs *args) {
             switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
                 case CARD_CYBER_STEIN:
                     RecordSpecialSummon(args->player, DuelState.chosen[0].location, 0, 1, 0);
-                    return 100;
+                    return EFFECT_HANDLER_STEP_100;
                 case CARD_GALE_DOGRA:
                     CleanupCardActions();
                     SendCardToGraveyard(DuelState.chosen[0].location, CARD_MOVE_BY(args->player & 1) | 1,
                                         args->location);
                     ProcessCardActions();
-                    return 100;
+                    return EFFECT_HANDLER_STEP_100;
             }
             break;
     }

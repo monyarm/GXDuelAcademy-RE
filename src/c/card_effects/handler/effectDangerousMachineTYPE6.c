@@ -33,7 +33,8 @@ s32 EffectDangerousMachineTYPE6(struct CardEffectArgs *args) {
                     return 10;
                 case 5:
                     for (i = 0; i <= 4; i++)
-                        if (DUEL_FIELD->select.field[OPPONENT(args->player)][i] != LOCATION_NONE) return 100;
+                        if (DUEL_FIELD->select.field[OPPONENT(args->player)][i] != LOCATION_NONE)
+                            return EFFECT_HANDLER_STEP_100;
                     return 20;
                 case 6:
                     DestroyCard(args->player, args->location, args->location);
@@ -46,7 +47,7 @@ s32 EffectDangerousMachineTYPE6(struct CardEffectArgs *args) {
         case 110:
             RequestDiscard(OPPONENT(args->player), 1, 0, 1);
             return 10;
-        case 100:
+        case EFFECT_HANDLER_STEP_100:
             AskQuestion(str_select_opponents_monster_to_destroy);
             return 99;
         case 99:

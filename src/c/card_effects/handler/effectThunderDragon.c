@@ -35,14 +35,14 @@ s32 EffectThunderDragon(struct CardEffectArgs *args) {
                 }
             }
             QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));
-            return 100;
+            return EFFECT_HANDLER_STEP_100;
         case 126:
             if (PromptState.answer != 0) {
                 MoveCardToHand(args->player, args->targets[0], args->location);
                 if (--EffectContext.handler_counter != 0) return 127;
             }
             QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));
-            return 100;
+            return EFFECT_HANDLER_STEP_100;
     }
     return 0;
 }

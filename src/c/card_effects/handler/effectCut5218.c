@@ -17,7 +17,7 @@ enum EffectHandlerStep EffectCut5218(struct CardEffectArgs *args)
                 return EFFECT_HANDLER_STEP_126;
             case EFFECT_HANDLER_STEP_126:
                 args->targets[1] = DUEL_FIELD->select.answers[0];
-                return 100;
+                return EFFECT_HANDLER_STEP_100;
         }
     }
     return 0;

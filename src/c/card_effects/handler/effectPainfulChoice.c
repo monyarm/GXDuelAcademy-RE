@@ -40,7 +40,7 @@ enum EffectHandlerStep EffectPainfulChoice(struct CardEffectArgs *args, u32 targ
                                             args->location);
                 }
                 ProcessCardActions();
-                return 100;
+                return EFFECT_HANDLER_STEP_100;
             default:
                 QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));
                 break;

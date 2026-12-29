@@ -30,7 +30,7 @@ s32 EffectTranscendentWings(struct CardEffectArgs *args) {
             return 125;
         case 125:
             QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));
-            return 100;
+            return EFFECT_HANDLER_STEP_100;
     }
     return 0;
 }

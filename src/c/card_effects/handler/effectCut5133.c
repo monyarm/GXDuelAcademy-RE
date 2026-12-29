@@ -23,7 +23,7 @@ enum EffectHandlerStep EffectCut5133(struct CardEffectArgs *args, struct CardEff
                     if ((u32)LOCATION_SLOT(LOCATION_CARD(negated->location).zone) <= ZONE_FIELD)
                         DestroyCard(args->player, negated->location, args->location);
                 }
-                return 100;
+                return EFFECT_HANDLER_STEP_100;
         }
     }
     return 0;

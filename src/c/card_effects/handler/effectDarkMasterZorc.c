@@ -24,7 +24,7 @@ s32 EffectDarkMasterZorc(struct CardEffectArgs *args, u32 target) {
                 case 4:
                     return 110;
                 case 5:
-                    return 100;
+                    return EFFECT_HANDLER_STEP_100;
             }
             break;
         }
@@ -42,7 +42,7 @@ s32 EffectDarkMasterZorc(struct CardEffectArgs *args, u32 target) {
                 return EFFECT_HANDLER_STEP_10;
             }
             return 111;
-        case 100:
+        case EFFECT_HANDLER_STEP_100:
             CleanupCardActions();
             for (i = 0; i <= 4; i++) {
                 u32 location = TargetSelect.field[args->player][i];

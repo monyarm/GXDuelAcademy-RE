@@ -26,7 +26,7 @@ s32 EffectPitchBlackPowerStone(struct CardEffectArgs *args, u32 target) {
                                   CARD_FLAG_ACTIVATED);
                 return 127;
             }
-            return 100;
+            return EFFECT_HANDLER_STEP_100;
         case 127:
             if (DUEL_FIELD->select.turn_player != args->player) return 0;
             if (!ConditionPitchBlackPowerStone(args, target)) return 0;
@@ -41,7 +41,7 @@ s32 EffectPitchBlackPowerStone(struct CardEffectArgs *args, u32 target) {
             if (PromptState.answer == 0) return 10;
             AskQuestion(str_select_card_to_put_spell_counter_on);
             return 99;
-        case 100:
+        case EFFECT_HANDLER_STEP_100:
             if (!ConditionPitchBlackPowerStone(args, target)) return 0;
             for (player = 0; player <= 1; player++)
                 for (i = 0; i <= 9; i++)
