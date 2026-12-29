@@ -1709,7 +1709,9 @@ def main() -> int:
             stems = sorted(p[:-2] for p in os.listdir(args.seeds) if p.endswith('.c')) + \
                 [s for s in stems if not os.path.exists(os.path.join(args.seeds, s + '.c'))]
         if args.only:
-            stems = [s for s in stems if s in args.only.split(',')]
+            only = args.only.split(',')
+            stems = [s for s in stems if s in only]
+            stems += [s for s in only if s not in stems and os.path.exists(os.path.join(OUT, 'best', s + '.c'))]
         remote = None
         if args.remote:      # interleaved, as for the bulk run (the near ones first on both)
             k = args.remote_jobs + args.jobs
