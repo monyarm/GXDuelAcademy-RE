@@ -28,6 +28,9 @@ struct MixerVoice
 };
 ASSERT_SIZE(MixerVoice, 0x18);
 
+/* both in one word: a step below 0x10000 also sets the phase to 0 */
+#define VOICE_STEP_AND_PHASE(voice) (*(s32 *)&(voice)->step)
+
 #define MIXER_VOICE_COUNT 12
 
 /* plays what was mixed again later; the voices of EchoUnits[n] are the bit pairs of EchoVoices holding n + 1 */

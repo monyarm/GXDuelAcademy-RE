@@ -1726,7 +1726,7 @@ UpdateTracks:
     str	r0, [sp, #4]
     add	r0, r4, #0
     ldr	r3, [sp, #220]
-    bl	PcmNoteOn
+    bl	StartVoiceAt
 .L_skip_132:
     movs	r0, #32
     and	r0, r5

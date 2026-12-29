@@ -6,7 +6,7 @@ was ported from.
 
 ## Samples
 
-`SoundNoteInit(channel, id, ?, note)` picks a sample by a 16-bit id: the
+`SetVoiceSample(channel, id, ?, note)` picks a sample by a 16-bit id: the
 low 12 bits index a pointer table chosen by the flag bits:
 
 | id flags | table |
@@ -41,7 +41,7 @@ the tempo to 256 (1 delay unit = 1 frame).
 `UpdateTracks` runs the 16 tracks once a frame. Tracks 0-3 drive the GB
 PSG (square 1, square 2, wave, noise; output structs at sp+8 + 12t, written
 to `0x04000062`...`0x0400007C`), tracks 4-15 play PCM through
-`PcmNoteOn` -> `SoundNoteInit`. Eight SFX slots (UpdateSfxSlot) take over
+`StartVoiceAt` -> `SetVoiceSample`. Eight SFX slots (UpdateSfxSlot) take over
 tracks 0-3 and 15-12 while they play.
 
 A track starts with a **delay**, then repeats `command [params] delay`.

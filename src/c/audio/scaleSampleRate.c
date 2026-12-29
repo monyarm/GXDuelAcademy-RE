@@ -1,11 +1,8 @@
 // compiler: agbcc
 #include "global.h"
-#include "structs/SoundDriver.h"
+#include "game/sample.h"
 
-extern const u16 sound_rate_tune[5];
-void *memcpy(void *dst, const void *src, u32 size);
-
-/* for the rate the mixer runs at */
+/* ScaleToMixerRate; the inline function gives other code here */
 s32 ScaleSampleRate(s32 rate) {
     u16 tune[5];
     u8 kind;
