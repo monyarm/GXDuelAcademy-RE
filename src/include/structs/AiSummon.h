@@ -49,4 +49,32 @@ ASSERT_SIZE(AiSummon, 0x24);
     case CARD_RE_FUSION:                   \
     case CARD_HERO_SIGNAL:
 
+/* the monsters in its hand the AI looks at; both also has those of Level 7 and more */
+enum AiLevels
+{
+    AI_LEVELS_1_TO_4 = 1,
+    AI_LEVELS_5_AND_6 = 2,
+    AI_LEVELS_ALL = AI_LEVELS_1_TO_4 | AI_LEVELS_5_AND_6,
+};
+
+/* sets `usable` if a monster of that Level is one of `levels` */
+#define TEST_AI_LEVEL(level, levels, usable)            \
+    switch (level) {                                    \
+        case 0:                                         \
+            break;                                      \
+        case 1:                                         \
+        case 2:                                         \
+        case 3:                                         \
+        case 4:                                         \
+            if (levels & AI_LEVELS_1_TO_4) usable = 1;  \
+            break;                                      \
+        case 5:                                         \
+        case 6:                                         \
+            if (levels & AI_LEVELS_5_AND_6) usable = 1; \
+            break;                                      \
+        default:                                        \
+            if (levels & AI_LEVELS_ALL) usable = 1;     \
+            break;                                      \
+    }
+
 #endif

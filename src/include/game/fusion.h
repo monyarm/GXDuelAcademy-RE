@@ -45,12 +45,4 @@ s32 MatchFusionMaterial(u32 at, u32 monster, u32 found);
         return 0;                                                                \
     }
 
-/* whether the player chose exactly the materials of the monster */
-#define DEFINE_ARE_FUSION_MATERIALS(name)                             \
-    s32 CheckFusionMaterials(s32, s32, u8 *, s32, s32);               \
-                                                                      \
-    u16 name(u8 monster, u8 *materials, s32 count) {                  \
-        return CheckFusionMaterials(0, monster, materials, count, 1); \
-    }
-
 #endif

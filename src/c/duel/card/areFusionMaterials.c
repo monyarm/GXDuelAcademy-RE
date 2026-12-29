@@ -1,4 +1,8 @@
 #include "global.h"
-#include "game/fusion.h"
 
-DEFINE_ARE_FUSION_MATERIALS(AreFusionMaterials)
+s32 CheckFusionMaterials(s32 player, u32 monster, u8 *cards, s32 count, u32 exact);
+
+/* whether the cards the player chose, on the field or in the hand, are exactly the materials of the monster */
+u16 AreFusionMaterials(u8 monster, u8 *materials, s32 count) {
+    return CheckFusionMaterials(0, monster, materials, count, 1);
+}
