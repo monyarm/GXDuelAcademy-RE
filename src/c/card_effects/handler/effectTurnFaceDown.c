@@ -2,9 +2,11 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
+#include "structs/EffectContext.h"
 
-s32 EffectTurnFaceDown(struct CardEffectArgs *args, u32 target) {
-    if (args->negated) return 0;
+enum EffectHandlerStep EffectTurnFaceDown(struct CardEffectArgs *args, u32 target)
+{
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     if (ConditionTurnFaceDown(args, target)) {
         if (LOCATION_CARD(args->location).defense_position) FlipFieldCard(args->player, args->location, 0);
         else ChangeBattlePosition(args->player, args->location, 1, 0);

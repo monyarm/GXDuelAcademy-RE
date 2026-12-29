@@ -15,7 +15,8 @@ void CleanupCardActions(void);
 void ProcessCardActions(void);
 
 /* returns a monster from the Graveyard to the hand, or to the Deck */
-s32 EffectForgivingMaiden(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectForgivingMaiden(struct CardEffectArgs *args)
+{
     switch (EffectContext.handler_step) {
         case 128:
             if (CountEffectCandidates(args->player, CARD_ORD_5109, 0) == 0) break;
@@ -55,5 +56,5 @@ s32 EffectForgivingMaiden(struct CardEffectArgs *args) {
             }
             break;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

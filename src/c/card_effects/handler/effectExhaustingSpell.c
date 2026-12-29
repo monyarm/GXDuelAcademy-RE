@@ -4,8 +4,10 @@
 #include "game/effect_list.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
+#include "structs/EffectContext.h"
 
-s32 EffectExhaustingSpell(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectExhaustingSpell(struct CardEffectArgs *args)
+{
     s32 player, zone;
     u32 target;
 
@@ -23,5 +25,5 @@ s32 EffectExhaustingSpell(struct CardEffectArgs *args) {
             }
         }
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

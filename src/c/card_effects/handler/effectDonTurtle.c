@@ -12,7 +12,8 @@
 s32 ConditionOnSummon(struct CardEffectArgs *args, u32 target);
 
 /* Special Summons any number of Don Turtles from the hand, asked for one by one */
-s32 EffectDonTurtle(struct CardEffectArgs *args, u32 target) {
+enum EffectHandlerStep EffectDonTurtle(struct CardEffectArgs *args, u32 target)
+{
     char text[256];
     s32 i;
 
@@ -21,7 +22,7 @@ s32 EffectDonTurtle(struct CardEffectArgs *args, u32 target) {
             EffectContext.handler_counter = 0;
             EffectContext.handler_step--;
         case 127:
-            if (!ConditionOnSummon(args, target)) return 0;
+            if (!ConditionOnSummon(args, target)) return EFFECT_HANDLER_STEP_DONE;
             for (i = 0; i < Duelist[args->player].hand_count; i++) {
                 EffectContext.handler_location = Duelist[args->player].hand[i];
                 if (card_number_to_id[LOCATION_CARD(EffectContext.handler_location).card] ==
@@ -43,10 +44,10 @@ s32 EffectDonTurtle(struct CardEffectArgs *args, u32 target) {
             if (args->player != 1) AskQuestion(str_there_is_no_card_you_can_special_summon);
             return 10;
         case 126:
-            if (PromptState.answer == 0) return 0;
+            if (PromptState.answer == 0) return EFFECT_HANDLER_STEP_DONE;
             RecordSpecialSummonAskPosition(args->player, EffectContext.handler_location, 1, 0);
             EffectContext.handler_counter++;
             return 127;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

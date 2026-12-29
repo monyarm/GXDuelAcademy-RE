@@ -1,16 +1,17 @@
 #include "global.h"
 #include "structs/CardEffectArgs.h"
+#include "structs/EffectContext.h"
 
-s32 EffectStealthBird(struct CardEffectArgs *args, u32 target) {
+EffectHandlerStep16 EffectStealthBird(struct CardEffectArgs *args, u32 target) {
     s32 result;
     if (args->negated) {
-        return 0;
+        return EFFECT_HANDLER_STEP_DONE;
     } else {
         if (args->event == CARD_EFFECT_EVENT_FLIP_SUMMONED) {
             result = EffectBurn(args, target);
         } else {
             result = EffectTurnFaceDown(args, target);
         }
-        return (u16)result;
+        return (EffectHandlerStep16)result;
     }
 }

@@ -2,9 +2,11 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
+#include "structs/EffectContext.h"
 
 u16 CanTargetSummonedMonster(struct CardEffectArgs *args, u32 target);
-s32 EffectAssaultOnGHQ(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectAssaultOnGHQ(struct CardEffectArgs *args)
+{
     s32 i;
     if (!args->negated && args->target_count == 1 && CanTargetSummonedMonster(args, args->targets[0])) {
         CleanupCardActions();
@@ -15,5 +17,5 @@ s32 EffectAssaultOnGHQ(struct CardEffectArgs *args) {
             SendCardToGraveyard(Duelist[OPPONENT(args->player)].deck[i],
                                 CARD_MOVE_BY(args->player & 1) | CARD_DESTINATION_GRAVEYARD, args->location);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

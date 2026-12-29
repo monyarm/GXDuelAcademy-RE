@@ -4,9 +4,11 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
+#include "structs/EffectContext.h"
 
 void MoveCardToHand(u32, u32, u32);
-s32 EffectReturnSeveralToHand(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectReturnSeveralToHand(struct CardEffectArgs *args)
+{
     s32 i;
     s32 limit = 0;
     switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
@@ -29,5 +31,5 @@ s32 EffectReturnSeveralToHand(struct CardEffectArgs *args) {
         }
         ProcessCardActions();
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

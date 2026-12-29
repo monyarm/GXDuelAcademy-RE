@@ -5,11 +5,12 @@
 #include "structs/EffectContext.h"
 #include "structs/TargetSelect.h"
 
-s32 EffectDelinquentDuo(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectDelinquentDuo(struct CardEffectArgs *args)
+{
     if (!args->negated && EffectContext.handler_step == 128 &&
         Duelist[OPPONENT(args->player)].hand_count != 0) {
         SetTargetSelectRequest(OPPONENT(args->player), REQUEST_DELINQUENT_DUO_DISCARD, 0, 0);
         return 127;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

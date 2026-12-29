@@ -6,7 +6,8 @@
 #include "structs/Duelist.h"
 #include "structs/EffectContext.h"
 
-s32 EffectDesertapir(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectDesertapir(struct CardEffectArgs *args)
+{
     if (!args->negated) {
         if (CountCardInZones(CARD_LIGHT_OF_INTERVENTION, 255, 3, 32, 270, 1) == 0 &&
             args->target_count == 1) {
@@ -19,5 +20,5 @@ s32 EffectDesertapir(struct CardEffectArgs *args) {
             }
         }
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

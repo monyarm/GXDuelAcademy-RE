@@ -2,8 +2,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "card_ids.h"
+#include "structs/EffectContext.h"
 
-s32 EffectWaboku(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectWaboku(struct CardEffectArgs *args)
+{
     enum Action action;
     if (!args->negated) {
         if (args->player) {
@@ -13,5 +15,5 @@ s32 EffectWaboku(struct CardEffectArgs *args) {
         }
         QueueActionParams(action, CARD_WABOKU, 1);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

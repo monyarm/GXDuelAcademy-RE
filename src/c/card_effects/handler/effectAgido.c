@@ -13,8 +13,9 @@ s32 ConditionAgido(struct CardEffectArgs *args, u32 target);
 s32 Random(void);
 
 /* rolls a die and Special Summons a Fairy whose Level is the number (6: 6 or higher) from the Graveyard */
-s32 EffectAgido(struct CardEffectArgs *args, u32 target) {
-    if (args->negated) return 0;
+enum EffectHandlerStep EffectAgido(struct CardEffectArgs *args, u32 target)
+{
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     switch (EffectContext.handler_step) {
         case 128:
             if (!ConditionAgido(args, target)) break;
@@ -43,5 +44,5 @@ s32 EffectAgido(struct CardEffectArgs *args, u32 target) {
             RecordSpecialSummonAskPosition(args->player, DuelState.chosen[0].location, 1, 0);
             return 123;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

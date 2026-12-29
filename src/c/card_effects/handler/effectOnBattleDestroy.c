@@ -4,9 +4,11 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
+#include "structs/EffectContext.h"
 
 void MoveCardToHand(u32, u32, u32);
-s32 EffectOnBattleDestroy(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectOnBattleDestroy(struct CardEffectArgs *args)
+{
     s32 location = args->event_value;
     u16 damage = args->event_value_2;
     if (location != LOCATION_NONE) {
@@ -27,5 +29,5 @@ s32 EffectOnBattleDestroy(struct CardEffectArgs *args) {
                 break;
         }
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

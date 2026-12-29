@@ -2,8 +2,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
+#include "structs/EffectContext.h"
 
-s32 EffectEarthquake(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectEarthquake(struct CardEffectArgs *args)
+{
     s32 player, i;
     if (!args->negated) {
         for (player = 0; player <= 1; player++) {
@@ -15,5 +17,5 @@ s32 EffectEarthquake(struct CardEffectArgs *args) {
             }
         }
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

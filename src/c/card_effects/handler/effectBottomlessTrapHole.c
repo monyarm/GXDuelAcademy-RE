@@ -2,8 +2,10 @@
 #include "card_ids.h"
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
+#include "structs/EffectContext.h"
 
-s32 EffectBottomlessTrapHole(struct CardEffectArgs *args, s32 target) {
+enum EffectHandlerStep EffectBottomlessTrapHole(struct CardEffectArgs *args, s32 target)
+{
     if (!args->negated && ConditionBottomlessTrapHole(args, target)) {
         CleanupCardActions();
         SendCardToGraveyard(args->event_value,
@@ -11,5 +13,5 @@ s32 EffectBottomlessTrapHole(struct CardEffectArgs *args, s32 target) {
                             args->location);
         ProcessCardActions();
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

@@ -1,7 +1,8 @@
 #include "global.h"
 #include "structs/CardEffectArgs.h"
+#include "structs/EffectContext.h"
 
-s32 EffectFusionGate(struct CardEffectArgs *args, u32 target) {
-    if (args->origin == ORIGIN_FACE_UP) return (u16)EffectFusionSummon(args, target);
-    return (u16)EffectFieldSpell(args);
+EffectHandlerStep16 EffectFusionGate(struct CardEffectArgs *args, u32 target) {
+    if (args->origin == ORIGIN_FACE_UP) return (EffectHandlerStep16)EffectFusionSummon(args, target);
+    return (EffectHandlerStep16)EffectFieldSpell(args);
 }

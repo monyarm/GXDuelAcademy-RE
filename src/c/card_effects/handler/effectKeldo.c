@@ -1,8 +1,10 @@
 #include "global.h"
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
+#include "structs/EffectContext.h"
 
-s32 EffectKeldo(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectKeldo(struct CardEffectArgs *args)
+{
     u8 *target;
     s32 i;
     enum Action action;
@@ -22,5 +24,5 @@ s32 EffectKeldo(struct CardEffectArgs *args) {
         }
         QueueAction(action);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

@@ -4,8 +4,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
+#include "structs/EffectContext.h"
 
-s32 EffectSphinxSummon(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectSphinxSummon(struct CardEffectArgs *args)
+{
     switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
         case CARD_ANDRO_SPHINX:
             InflictDamage(OPPONENT(args->player), HalfRoundedUp(LOCATION_CARD(args->event_value_2).atk));
@@ -14,5 +16,5 @@ s32 EffectSphinxSummon(struct CardEffectArgs *args) {
             InflictDamage(OPPONENT(args->player), HalfRoundedUp(LOCATION_CARD(args->event_value_2).def));
             break;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

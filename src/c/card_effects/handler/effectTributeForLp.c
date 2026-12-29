@@ -4,8 +4,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
+#include "structs/EffectContext.h"
 
-s32 EffectTributeForLp(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectTributeForLp(struct CardEffectArgs *args)
+{
     s32 i;
     if (!args->negated && IsTributingAllowed() && args->target_count == 2) {
         CleanupCardActions();
@@ -22,5 +24,5 @@ s32 EffectTributeForLp(struct CardEffectArgs *args) {
                 break;
         }
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

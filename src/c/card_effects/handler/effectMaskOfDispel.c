@@ -3,8 +3,10 @@
 #include "game/card.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
+#include "structs/EffectContext.h"
 void MoveCardToHand(u32, u32, u32);
-s32 EffectMaskOfDispel(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectMaskOfDispel(struct CardEffectArgs *args)
+{
     if (!args->negated) {
         if (args->origin == ORIGIN_FACE_UP && args->event == STANDBY_PHASE) {
             u16 linked = LOCATION_CARD(args->location).link_target;
@@ -28,5 +30,5 @@ s32 EffectMaskOfDispel(struct CardEffectArgs *args) {
             }
         }
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

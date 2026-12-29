@@ -5,7 +5,7 @@
 #include "structs/EffectContext.h"
 
 void MoveCardToHand(u32, u32, u32);
-s32 EffectDarkMasterZorc(struct CardEffectArgs *args, u32 target) {
+EffectHandlerStep16 EffectDarkMasterZorc(struct CardEffectArgs *args, u32 target) {
     s32 i;
     switch (EffectContext.handler_step) {
         case EFFECT_HANDLER_STEP_START: {
@@ -29,7 +29,7 @@ s32 EffectDarkMasterZorc(struct CardEffectArgs *args, u32 target) {
             break;
         }
         case EFFECT_HANDLER_STEP_120:
-            return (u16)EffectRaigeki(args, target);
+            return (EffectHandlerStep16)EffectRaigeki(args, target);
         case 110:
             AskQuestion(str_select_opponents_monster_to_destroy);
             return 111;
@@ -55,5 +55,5 @@ s32 EffectDarkMasterZorc(struct CardEffectArgs *args, u32 target) {
             ProcessCardActions();
             return EFFECT_HANDLER_STEP_10;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

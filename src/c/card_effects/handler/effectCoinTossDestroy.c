@@ -3,8 +3,8 @@
 #include "structs/DuelField.h"
 #include "structs/EffectContext.h"
 
-u16 EffectDestroyTarget(struct CardEffectArgs *args, u32 target);
-s32 EffectCoinTossDestroy(struct CardEffectArgs *args, u32 target) {
+EffectHandlerStep16 EffectDestroyTarget(struct CardEffectArgs *args, u32 target);
+EffectHandlerStep16 EffectCoinTossDestroy(struct CardEffectArgs *args, u32 target) {
     if (!args->negated) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:
@@ -16,5 +16,5 @@ s32 EffectCoinTossDestroy(struct CardEffectArgs *args, u32 target) {
                 return EFFECT_HANDLER_STEP_126;
         }
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

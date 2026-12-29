@@ -1,13 +1,16 @@
 #include "global.h"
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
+#include "structs/EffectContext.h"
 
-s32 EffectNeedleWorm(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectNeedleWorm(struct CardEffectArgs *args)
+{
     if (!args->negated) MillCards(OPPONENT(args->player), 5, 1);
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }
 /* nothing refers to it */
-s32 EffectNegatedOnly(struct CardEffectArgs *args) {
-    if (args->negated) return 0;
-    return 0;
+enum EffectHandlerStep EffectNegatedOnly(struct CardEffectArgs *args)
+{
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
+    return EFFECT_HANDLER_STEP_DONE;
 }

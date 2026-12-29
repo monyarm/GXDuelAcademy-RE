@@ -4,17 +4,19 @@
 #include "structs/Duelist.h"
 #include "game/card.h"
 #include "game/duel.h"
+#include "structs/EffectContext.h"
 
 void OnAttackNegated(u32 location);
 void GainLifePoints(u32 player, u32 amount);
 
 /* negates the attack of the opponent's monster; Magic Cylinder deals its ATK as damage, Draining Shield gives it as
    Life Points */
-s32 EffectNegateAttackLp(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectNegateAttackLp(struct CardEffectArgs *args)
+{
     if (LOCATION_SLOT(LOCATION_CARD(args->event_value).zone) != ZONE_MONSTER ||
         LOCATION_PLAYER(LOCATION_CARD(args->event_value).zone) != OPPONENT(args->player))
-        return 0;
-    if (!LOCATION_CARD(args->event_value).face_up) return 0;
+        return EFFECT_HANDLER_STEP_DONE;
+    if (!LOCATION_CARD(args->event_value).face_up) return EFFECT_HANDLER_STEP_DONE;
     OnAttackNegated(args->event_value);
     QueueActionParams(PLAYER_ACTION(args->player, ACTION_NEGATE_ATTACK), args->event_value, 0);
     switch (card_number_to_id[LOCATION_CARD(args->event_value).card]) {
@@ -31,5 +33,5 @@ s32 EffectNegateAttackLp(struct CardEffectArgs *args) {
             GainLifePoints(args->player, LOCATION_CARD(args->event_value).atk);
             break;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

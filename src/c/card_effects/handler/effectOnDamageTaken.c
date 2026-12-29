@@ -4,13 +4,15 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
+#include "structs/EffectContext.h"
 
 s32 CountCopiesInGraveyard(u32 player, u16 number);
 void GainLifePoints(s32 player, s32 points);
 void InflictDamage(s32 player, s32 amount);
 
 /* Numinous Healer and Attack and Receive: more for each copy already in the Graveyard */
-s32 EffectOnDamageTaken(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectOnDamageTaken(struct CardEffectArgs *args)
+{
     s32 copies = CountCopiesInGraveyard(args->player, card_number_to_id[LOCATION_CARD(args->location).card]);
 
     s32 i;
@@ -27,5 +29,5 @@ s32 EffectOnDamageTaken(struct CardEffectArgs *args) {
                 break;
         }
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

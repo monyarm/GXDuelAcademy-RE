@@ -14,13 +14,14 @@ void CleanupCardActions(void);
 void ProcessCardActions(void);
 
 /* discards the hand, then takes as many LIGHT Monsters from the Graveyard */
-s32 EffectBeckoningLight(struct CardEffectArgs *args, u32 target) {
+enum EffectHandlerStep EffectBeckoningLight(struct CardEffectArgs *args, u32 target)
+{
     s32 i;
 
-    if (args->negated) return 0;
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     switch (EffectContext.handler_step) {
         case 128:
-            if (!ConditionBeckoningLight(args, target)) return 0;
+            if (!ConditionBeckoningLight(args, target)) return EFFECT_HANDLER_STEP_DONE;
             CleanupCardActions();
             for (i = 0; i < Duelist[args->player].hand_count; i++)
                 SendCardToGraveyard(Duelist[args->player].hand[i],
@@ -39,7 +40,7 @@ s32 EffectBeckoningLight(struct CardEffectArgs *args, u32 target) {
             for (i = 0; i < CardListParams.chosen_count; i++)
                 SendCardToGraveyard(DuelState.chosen[i].location, CARD_DESTINATION_HAND, args->location);
             ProcessCardActions();
-            return 0;
+            return EFFECT_HANDLER_STEP_DONE;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

@@ -1,8 +1,10 @@
 #include "global.h"
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
+#include "structs/EffectContext.h"
 
-s32 EffectCut4657(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectCut4657(struct CardEffectArgs *args)
+{
     s16 player;
     s16 slot;
     if (args->event == CARD_EFFECT_EVENT_ATTACK_DECLARED) {
@@ -13,5 +15,5 @@ s32 EffectCut4657(struct CardEffectArgs *args) {
                 ChangeBattlePosition(player, slot, 0, 0);
         }
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

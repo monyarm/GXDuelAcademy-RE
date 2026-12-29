@@ -3,8 +3,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
+#include "structs/EffectContext.h"
 
-s32 EffectWingedKuribohLV10(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectWingedKuribohLV10(struct CardEffectArgs *args)
+{
     s32 i;
     s32 damage;
     if (!args->negated) {
@@ -23,5 +25,5 @@ s32 EffectWingedKuribohLV10(struct CardEffectArgs *args) {
         ProcessCardActions();
         InflictDamage(OPPONENT(args->player), damage);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

@@ -4,9 +4,11 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
+#include "structs/EffectContext.h"
 
 void MoveCardToHand(u32, u32, u32);
-s32 EffectAttachToAttacker(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectAttachToAttacker(struct CardEffectArgs *args)
+{
     u16 attached = LOCATION_CARD(args->location).link_target;
     if (!args->negated && attached != LOCATION_NONE &&
         LOCATION_SLOT(LOCATION_CARD(attached).zone) == ZONE_MONSTER && LOCATION_CARD(attached).face_up) {
@@ -23,5 +25,5 @@ s32 EffectAttachToAttacker(struct CardEffectArgs *args) {
                 break;
         }
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

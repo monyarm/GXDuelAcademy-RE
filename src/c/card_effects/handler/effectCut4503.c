@@ -12,11 +12,12 @@ void AskYesOrNoQuestion(const char *text);
 void ReturnCardToDeck(u32 player, u32 location, u32 to_top, u32 source);
 
 /* cut card 4503: puts a card of the hand at the bottom of the Deck */
-s32 EffectCut4503(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectCut4503(struct CardEffectArgs *args)
+{
     char text[256];
 
-    if (args->negated) return 0;
-    if (args->player) return 0;
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
+    if (args->player) return EFFECT_HANDLER_STEP_DONE;
     switch (EffectContext.handler_step) {
         case EFFECT_HANDLER_STEP_START:
             if (Duelist[args->player].hand_count == 0) break;
@@ -34,5 +35,5 @@ s32 EffectCut4503(struct CardEffectArgs *args) {
             }
             return 126;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

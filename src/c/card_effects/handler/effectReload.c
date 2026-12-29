@@ -3,8 +3,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
+#include "structs/EffectContext.h"
 
-s32 EffectReload(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectReload(struct CardEffectArgs *args)
+{
     s32 i;
     if (!args->negated) {
         s32 count = Duelist[args->player].hand_count;
@@ -15,5 +17,5 @@ s32 EffectReload(struct CardEffectArgs *args) {
         QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));
         DrawCards(args->player, count);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

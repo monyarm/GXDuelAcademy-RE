@@ -23,15 +23,16 @@ void ChangeBattlePosition(u32 player, u32 location, u32 turns, u32 unused);
 
 /* turns Elemental Hero Bubbleman and a monster of the opponent to Defense Position, Tributes Bubbleman and Special
    Summons an Elemental Hero from the hand */
-s32 EffectBubbleShuffle(struct CardEffectArgs *args, u32 target) {
+enum EffectHandlerStep EffectBubbleShuffle(struct CardEffectArgs *args, u32 target)
+{
     char text[256];
     u32 location;
     s32 i;
 
-    if (args->negated) return 0;
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     switch (EffectContext.handler_step) {
         case 128:
-            if (!ConditionBubbleShuffle(args, target)) return 0;
+            if (!ConditionBubbleShuffle(args, target)) return EFFECT_HANDLER_STEP_DONE;
             args->target_count = 0;
             ReplaceStringInTemplate2(
                 text, str_select_5_s_7_to_switch_to_defense_positi,
@@ -70,7 +71,7 @@ s32 EffectBubbleShuffle(struct CardEffectArgs *args, u32 target) {
                 TributeCard(args->player, args->targets[0], args->location);
                 return 122;
             }
-            return 0;
+            return EFFECT_HANDLER_STEP_DONE;
         case 122:
             AskQuestion(str_select_monster_in_the_list_to_special_su_3);
             return 121;
@@ -81,5 +82,5 @@ s32 EffectBubbleShuffle(struct CardEffectArgs *args, u32 target) {
             RecordSpecialSummonAskPosition(args->player, DuelState.chosen[0].location, 1, 0);
             return 10;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

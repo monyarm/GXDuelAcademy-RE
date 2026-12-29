@@ -3,8 +3,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
+#include "structs/EffectContext.h"
 
-s32 EffectBurningLand(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectBurningLand(struct CardEffectArgs *args)
+{
     s32 player;
     if (!args->negated) {
         if (DUEL_FIELD->select.phase == PHASE_STANDBY) {
@@ -22,5 +24,5 @@ s32 EffectBurningLand(struct CardEffectArgs *args) {
             ProcessCardActions();
         }
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

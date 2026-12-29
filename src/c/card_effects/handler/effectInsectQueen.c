@@ -6,7 +6,8 @@
 #include "structs/EffectContext.h"
 #include "tokens.h"
 
-s32 EffectInsectQueen(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectInsectQueen(struct CardEffectArgs *args)
+{
     enum Action action;
     if (EffectContext.handler_step == EFFECT_HANDLER_STEP_START) {
         if (REGION_JP || (u16)TestCardFlagAt(args->location, CARD_FLAG_ONCE_PER_TURN_EFFECT)) {
@@ -20,5 +21,5 @@ s32 EffectInsectQueen(struct CardEffectArgs *args) {
             return EFFECT_HANDLER_STEP_100;
         }
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

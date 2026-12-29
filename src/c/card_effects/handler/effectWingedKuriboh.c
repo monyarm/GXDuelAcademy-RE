@@ -2,8 +2,10 @@
 #include "card_ids.h"
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
+#include "structs/EffectContext.h"
 
-s32 EffectWingedKuriboh(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectWingedKuriboh(struct CardEffectArgs *args)
+{
     enum Action action;
     if (!args->negated) {
         if (args->player) {
@@ -13,5 +15,5 @@ s32 EffectWingedKuriboh(struct CardEffectArgs *args) {
         }
         QueueActionParams(action, CARD_WINGED_KURIBOH, 1);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

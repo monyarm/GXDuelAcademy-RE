@@ -2,10 +2,12 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "card_ids.h"
+#include "structs/EffectContext.h"
 
 // used only by cut card 5267 (Destruction Punch); names from the Konami card id (YGOPRODeck)
 
-s32 EffectCut5267(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectCut5267(struct CardEffectArgs *args)
+{
     enum Action action;
     if (!args->negated) {
         if (args->player) {
@@ -15,5 +17,5 @@ s32 EffectCut5267(struct CardEffectArgs *args) {
         }
         QueueActionParams(action, CARD_ORD_5267, 1);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

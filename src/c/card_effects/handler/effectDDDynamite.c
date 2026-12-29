@@ -5,10 +5,11 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/EffectContext.h"
 
-s32 EffectDDDynamite(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectDDDynamite(struct CardEffectArgs *args)
+{
 
     if (!args->negated) {
         InflictDamage(OPPONENT(args->player), Duelist[OPPONENT(args->player)].removed_count * 5 * 60);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

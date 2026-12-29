@@ -2,8 +2,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
+#include "structs/EffectContext.h"
 
-s32 EffectCut4592(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectCut4592(struct CardEffectArgs *args)
+{
     s32 i;
     if (!args->negated && args->target_count == 2) {
         for (i = 0; i < args->target_count; i++) {
@@ -11,5 +13,5 @@ s32 EffectCut4592(struct CardEffectArgs *args) {
             if (!LOCATION_U8_CARD(location).face_up) DestroyCard(args->player, location, args->location);
         }
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

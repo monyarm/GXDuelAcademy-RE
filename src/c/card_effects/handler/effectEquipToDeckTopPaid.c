@@ -8,10 +8,10 @@
 #include "game/duel.h"
 #include "game/text.h"
 
-u16 EffectEquip(struct CardEffectArgs *args, u32 target);
+EffectHandlerStep16 EffectEquip(struct CardEffectArgs *args, u32 target);
 
 /* an Equip Spell that returns to the top of the Deck when it is sent to the Graveyard, for 500 Life Points */
-s32 EffectEquipToDeckTopPaid(struct CardEffectArgs *args, u32 target) {
+EffectHandlerStep16 EffectEquipToDeckTopPaid(struct CardEffectArgs *args, u32 target) {
     char text[2][256];
 
     if (args->origin != ORIGIN_GRAVEYARD) return EffectEquip(args, target);
@@ -35,5 +35,5 @@ s32 EffectEquipToDeckTopPaid(struct CardEffectArgs *args, u32 target) {
             }
             return EFFECT_HANDLER_STEP_100;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

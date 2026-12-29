@@ -3,8 +3,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
+#include "structs/EffectContext.h"
 
-s32 EffectSecretBarrel(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectSecretBarrel(struct CardEffectArgs *args)
+{
     s32 i;
     s32 count = 0;
     if (!args->negated) {
@@ -14,5 +16,5 @@ s32 EffectSecretBarrel(struct CardEffectArgs *args) {
         count += Duelist[OPPONENT(args->player)].hand_count;
         InflictDamage(OPPONENT(args->player), count * 200);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

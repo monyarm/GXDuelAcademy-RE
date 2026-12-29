@@ -4,8 +4,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
+#include "structs/EffectContext.h"
 
-s32 EffectEnchantedArrow(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectEnchantedArrow(struct CardEffectArgs *args)
+{
     s32 i;
     s32 count;
     if (!args->negated) {
@@ -24,5 +26,5 @@ s32 EffectEnchantedArrow(struct CardEffectArgs *args) {
         ProcessCardActions();
         InflictDamage(OPPONENT(args->player), count * 500);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

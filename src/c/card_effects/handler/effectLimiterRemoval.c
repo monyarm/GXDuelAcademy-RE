@@ -3,8 +3,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
+#include "structs/EffectContext.h"
 
-s32 EffectLimiterRemoval(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectLimiterRemoval(struct CardEffectArgs *args)
+{
     s32 i;
     if (!args->negated) {
         for (i = 0; i <= 4; i++) {
@@ -15,9 +17,10 @@ s32 EffectLimiterRemoval(struct CardEffectArgs *args) {
             }
         }
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }
 /* nothing refers to it */
-s32 EffectNone(void) {
-    return 0;
+enum EffectHandlerStep EffectNone(void)
+{
+    return EFFECT_HANDLER_STEP_DONE;
 }

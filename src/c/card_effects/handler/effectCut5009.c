@@ -1,5 +1,6 @@
 #include "global.h"
 #include "structs/CardEffectArgs.h"
+#include "structs/EffectContext.h"
 
 s32 GetMonsterCardNumber(u32 player, u32 zone);
 s32 IsMonsterFaceUp(u32 player, u32 zone);
@@ -9,7 +10,8 @@ void QueueLinkCardOrZone(u32 player, u32 card, u32 target, u32 kind);
 
 /* the targets are locations (player in bit 7), but this takes them for a player and a zone in two bytes, so it
    always looks at zone 0: probably a mistake of the original */
-s32 EffectCut5009(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectCut5009(struct CardEffectArgs *args)
+{
     if (!args->negated && args->target_count == 2) {
         u16 first = args->targets[0];
         u32 player = args->targets[0];
@@ -23,5 +25,5 @@ s32 EffectCut5009(struct CardEffectArgs *args) {
             QueueLinkCardOrZone(args->player, HalfRoundedUp(GetCurrentAtk(player, zone)), args->targets[1],
                                 9);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

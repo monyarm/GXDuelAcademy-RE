@@ -4,9 +4,11 @@
 #include "game/card.h"
 #include "game/effect_list.h"
 #include "structs/CardEffectArgs.h"
+#include "structs/EffectContext.h"
 
 /* Big Burn */
-s32 EffectCut5851(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectCut5851(struct CardEffectArgs *args)
+{
     s32 result = 0;
     s32 first = result;
     s32 player, i;

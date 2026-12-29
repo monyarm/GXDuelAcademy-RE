@@ -4,8 +4,10 @@
 #include "card_ids.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
+#include "structs/EffectContext.h"
 void MoveCardToHand(u32, u32, u32);
-s32 EffectDiceStatChange(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectDiceStatChange(struct CardEffectArgs *args)
+{
     s32 player;
     s32 i;
     s32 die = Random() % 6 + 1;
@@ -27,5 +29,5 @@ s32 EffectDiceStatChange(struct CardEffectArgs *args) {
             }
         }
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

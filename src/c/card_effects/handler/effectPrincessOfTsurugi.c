@@ -2,8 +2,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
+#include "structs/EffectContext.h"
 
-s32 EffectPrincessOfTsurugi(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectPrincessOfTsurugi(struct CardEffectArgs *args)
+{
     s32 i;
     s32 count = 0;
     if (!args->negated) {
@@ -12,5 +14,5 @@ s32 EffectPrincessOfTsurugi(struct CardEffectArgs *args) {
         }
         if (count > 0) InflictDamage(OPPONENT(args->player), count * 500);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

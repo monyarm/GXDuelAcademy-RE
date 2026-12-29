@@ -10,12 +10,13 @@
 #include "game/text.h"
 
 /* adds another T.A.D.P.O.L.E. from the Deck to the hand */
-s32 EffectTADPOLE(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectTADPOLE(struct CardEffectArgs *args)
+{
     char text[256];
     s32 i;
     u8 location;
 
-    if (args->negated) return 0;
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     switch (EffectContext.handler_step) {
         case 128:
             if (CountEffectCandidates(args->player, card_number_to_id[LOCATION_CARD(args->location).card],
@@ -38,6 +39,6 @@ s32 EffectTADPOLE(struct CardEffectArgs *args) {
             return 10;
         case 10:
             QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));
-            return 0;
+            return EFFECT_HANDLER_STEP_DONE;
     }
 }

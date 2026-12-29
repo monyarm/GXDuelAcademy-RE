@@ -4,8 +4,8 @@
 #include "structs/Duelist.h"
 #include "structs/EffectContext.h"
 
-u16 EffectSlateWarrior(struct CardEffectArgs *args, u32 target);
-s32 EffectCut5044(struct CardEffectArgs *args, u32 target) {
+EffectHandlerStep16 EffectSlateWarrior(struct CardEffectArgs *args, u32 target);
+EffectHandlerStep16 EffectCut5044(struct CardEffectArgs *args, u32 target) {
     switch (args->origin) {
         case ORIGIN_MONSTER:
             if (!args->negated) {
@@ -19,9 +19,9 @@ s32 EffectCut5044(struct CardEffectArgs *args, u32 target) {
                         return EFFECT_HANDLER_STEP_126;
                 }
             }
-            return 0;
+            return EFFECT_HANDLER_STEP_DONE;
         case ORIGIN_GRAVEYARD:
             return EffectSlateWarrior(args, target);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

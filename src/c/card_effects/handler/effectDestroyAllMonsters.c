@@ -3,8 +3,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
+#include "structs/EffectContext.h"
 
-s32 EffectDestroyAllMonsters(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectDestroyAllMonsters(struct CardEffectArgs *args)
+{
     s32 player, i;
     if (!args->negated) {
         CleanupCardActions();
@@ -20,5 +22,5 @@ s32 EffectDestroyAllMonsters(struct CardEffectArgs *args) {
         }
         ProcessCardActions();
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

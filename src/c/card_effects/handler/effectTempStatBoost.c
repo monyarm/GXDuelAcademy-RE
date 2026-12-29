@@ -2,15 +2,17 @@
 #include "card_ids.h"
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
+#include "structs/EffectContext.h"
 
-s32 EffectTempStatBoost(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectTempStatBoost(struct CardEffectArgs *args)
+{
     u8 target;
-    if (args->negated) return 0;
-    if (args->target_count != 1) return 0;
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
+    if (args->target_count != 1) return EFFECT_HANDLER_STEP_DONE;
     target = args->targets[0];
     if (CallCanTarget(args, target)) {
         QueueLinkCardOrZone(args->player, args->location, target, 4);
         QueueActionParam(PLAYER_ACTION(args->player, ACTION_REFRESH_CARD_STATS), target);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

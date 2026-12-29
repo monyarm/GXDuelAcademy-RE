@@ -1,10 +1,12 @@
 #include "global.h"
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
+#include "structs/EffectContext.h"
 
 // used only by cut card 4879 (The Stern Mystic); names from the Konami card id (YGOPRODeck)
 
-s32 EffectCut4879(struct CardEffectArgs *args, s32 target, s32 unused1, s32 unused2) {
+enum EffectHandlerStep EffectCut4879(struct CardEffectArgs *args, s32 target, s32 unused1, s32 unused2)
+{
     s32 side;
     s32 slot;
     s32 player;
@@ -49,5 +51,5 @@ s32 EffectCut4879(struct CardEffectArgs *args, s32 target, s32 unused1, s32 unus
             side = side + 1;
         } while (side <= 1);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

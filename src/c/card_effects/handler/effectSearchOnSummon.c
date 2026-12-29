@@ -12,14 +12,15 @@
 
 /* adds a card its own rule allows from the Deck to the hand: Gazelle, a Ritual Monster, a Ritual Spell or Harpie
    Lady */
-s32 EffectSearchOnSummon(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectSearchOnSummon(struct CardEffectArgs *args)
+{
     char text[128];
 
     switch (EffectContext.handler_step) {
         case 128:
             if (CountEffectCandidates(args->player, card_number_to_id[LOCATION_CARD(args->location).card],
                                       0) == 0)
-                return 0;
+                return EFFECT_HANDLER_STEP_DONE;
             if (args->player == 1) {
                 if (PickListCardForAi(LOCATION_CARD(args->location).card, 0)) return 125;
                 return 123;
@@ -45,7 +46,7 @@ s32 EffectSearchOnSummon(struct CardEffectArgs *args) {
             }
             return 127;
         case 127:
-            if (PromptState.answer == 0) return 0;
+            if (PromptState.answer == 0) return EFFECT_HANDLER_STEP_DONE;
             AskQuestion(str_select_card_in_the_list_to_add_to_your_h);
             return 126;
         case 126:
@@ -61,5 +62,5 @@ s32 EffectSearchOnSummon(struct CardEffectArgs *args) {
             QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));
             return EFFECT_HANDLER_STEP_100;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

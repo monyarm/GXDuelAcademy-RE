@@ -8,16 +8,16 @@
 #include "game/duel.h"
 #include "game/text.h"
 
-u16 EffectEquip(struct CardEffectArgs *args, u32 target);
+EffectHandlerStep16 EffectEquip(struct CardEffectArgs *args, u32 target);
 
 /* an Equip Spell that returns to the top of the Deck when it is sent to the Graveyard, for a Tribute */
-s32 EffectAxeOfDespair(struct CardEffectArgs *args, u32 target) {
+EffectHandlerStep16 EffectAxeOfDespair(struct CardEffectArgs *args, u32 target) {
     char text[256];
 
     if (args->origin != ORIGIN_GRAVEYARD) return EffectEquip(args, target);
     switch (EffectContext.handler_step) {
         case 128:
-            if (args->player == 1) return 0;
+            if (args->player == 1) return EFFECT_HANDLER_STEP_DONE;
             if (CountOtherTributableMonsters(args->player, 255, TRIBUTE_FOR_EFFECT, args->location) == 0)
                 return EFFECT_HANDLER_STEP_100;
             ReplaceStringInTemplate2(
@@ -38,5 +38,5 @@ s32 EffectAxeOfDespair(struct CardEffectArgs *args, u32 target) {
             ReturnCardToDeck(args->player, args->location, 1, LOCATION_CARD(args->location).card);
             return EFFECT_HANDLER_STEP_100;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

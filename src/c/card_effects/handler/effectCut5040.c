@@ -2,6 +2,7 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
+#include "structs/EffectContext.h"
 
 // used only by cut card 5040 (Electromagnetic Bagworm); names from the Konami card id (YGOPRODeck)
 
@@ -11,7 +12,8 @@ static inline u32 PlayerSlot(u32 player, u8 slot) {
     return slot << 8 | player;
 }
 
-s32 EffectCut5040(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectCut5040(struct CardEffectArgs *args)
+{
     if (!args->negated && args->target_count == 1) {
         u8 target = args->targets[0]; /* a location, taken for a slot << 8 | player: the slot is always 0 */
         u8 player = LOW_BYTE(target);
@@ -23,5 +25,5 @@ s32 EffectCut5040(struct CardEffectArgs *args) {
             QueueLinkCardOrZone(args->player, LOCATION_CARD(args->location).card,
                                 PlayerSlot(args->player, zone), 4);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

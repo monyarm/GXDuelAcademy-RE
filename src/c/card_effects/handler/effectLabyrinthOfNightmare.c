@@ -2,8 +2,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
+#include "structs/EffectContext.h"
 
-s32 EffectLabyrinthOfNightmare(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectLabyrinthOfNightmare(struct CardEffectArgs *args)
+{
     s32 i;
     if (!args->negated)
         if (args->origin == ORIGIN_FACE_UP) {
@@ -14,5 +16,5 @@ s32 EffectLabyrinthOfNightmare(struct CardEffectArgs *args) {
                     ChangeBattlePosition(args->player, location, 0, 0);
             }
         }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

@@ -17,14 +17,15 @@ void QueueShowCardToGraveyard(u32 player, u32 location);
 void MoveCardToGraveyard(u32 player, u32 location, u32 source);
 
 /* picks a card of the hand at random: a monster is Special Summoned, anything else goes to the Graveyard */
-s32 EffectAHeroEmerges(struct CardEffectArgs *args, u32 target) {
+enum EffectHandlerStep EffectAHeroEmerges(struct CardEffectArgs *args, u32 target)
+{
     s32 can_summon;
     u32 card;
 
-    if (args->negated) return 0;
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     switch (EffectContext.handler_step) {
         case 128:
-            if (!ConditionAHeroEmerges(args, target)) return 0;
+            if (!ConditionAHeroEmerges(args, target)) return EFFECT_HANDLER_STEP_DONE;
             EffectContext.handler_counter = 0;
             EffectContext.handler_location = 0;
             if (Duelist[args->player].hand_count == 1) return 126;
@@ -62,9 +63,9 @@ s32 EffectAHeroEmerges(struct CardEffectArgs *args, u32 target) {
             }
             QueueShowCardToGraveyard(args->player, EffectContext.handler_location);
             MoveCardToGraveyard(args->player, EffectContext.handler_location, args->location);
-            return 0;
+            return EFFECT_HANDLER_STEP_DONE;
         case 125:
             return 10;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

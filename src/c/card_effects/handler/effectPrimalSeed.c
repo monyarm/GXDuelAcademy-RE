@@ -3,8 +3,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
+#include "structs/EffectContext.h"
 
-s32 EffectPrimalSeed(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectPrimalSeed(struct CardEffectArgs *args)
+{
     s32 i;
     if (!args->negated && args->target_count == 2) {
         CleanupCardActions();
@@ -14,5 +16,5 @@ s32 EffectPrimalSeed(struct CardEffectArgs *args) {
         }
         ProcessCardActions();
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

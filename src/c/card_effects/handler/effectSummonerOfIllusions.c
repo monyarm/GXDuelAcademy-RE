@@ -12,14 +12,15 @@
 #include "game/gfx.h"
 
 /* offers a monster and Special Summons a Fusion Monster, which is linked to this card */
-s32 EffectSummonerOfIllusions(struct CardEffectArgs *args) {
-    if (args->negated) return 0;
+enum EffectHandlerStep EffectSummonerOfIllusions(struct CardEffectArgs *args)
+{
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     switch (EffectContext.handler_step) {
         case 128:
-            if (args->player == 1) return 0;
+            if (args->player == 1) return EFFECT_HANDLER_STEP_DONE;
             if (CountOtherTributableMonsters(args->player, args->location, TRIBUTE_FOR_EFFECT,
                                              args->location) == 0)
-                return 0;
+                return EFFECT_HANDLER_STEP_DONE;
             AskQuestion(str_select_your_monster_to_offer);
             return 127;
         case 127:
@@ -34,7 +35,8 @@ s32 EffectSummonerOfIllusions(struct CardEffectArgs *args) {
             }
             return 127;
         case 126:
-            if (CountEffectCandidates(args->player, CARD_SUMMONER_OF_ILLUSIONS, 0) == 0) return 0;
+            if (CountEffectCandidates(args->player, CARD_SUMMONER_OF_ILLUSIONS, 0) == 0)
+                return EFFECT_HANDLER_STEP_DONE;
             AskQuestion(str_select_monster_in_the_list_to_special_su_2);
             return 125;
         case 125:
@@ -47,5 +49,5 @@ s32 EffectSummonerOfIllusions(struct CardEffectArgs *args) {
             QueueLinkCardOrZone(args->player, args->location, DuelState.chosen[0].location, 4);
             return 120;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

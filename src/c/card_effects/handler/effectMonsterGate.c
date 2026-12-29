@@ -19,10 +19,11 @@ s32 CountEmptyFieldSlots(u32 player);
 
 /* turns cards of the Deck over until one is a monster that can be Normal Summoned, Special Summons it and sends the
    others to the Graveyard */
-s32 EffectMonsterGate(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectMonsterGate(struct CardEffectArgs *args)
+{
     s32 i;
 
-    if (args->negated) return 0;
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     switch (EffectContext.handler_step) {
         case 128:
             args->target_count = 0;
@@ -36,7 +37,7 @@ s32 EffectMonsterGate(struct CardEffectArgs *args) {
                 }
             }
             QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));
-            return 0;
+            return EFFECT_HANDLER_STEP_DONE;
         case 127:
             CleanupCardActions();
             for (i = 0; Duelist[args->player].deck[i] != args->targets[0]; i++) {
@@ -49,23 +50,23 @@ s32 EffectMonsterGate(struct CardEffectArgs *args) {
                 QueueShowCardToGraveyard(args->player, args->targets[0]);
                 SendCardToGraveyard(args->targets[0], CARD_DESTINATION_GRAVEYARD, args->location);
                 ProcessCardActions();
-                return 0;
+                return EFFECT_HANDLER_STEP_DONE;
             }
             if (!CanPlayerSpecialSummon(args->player)) {
                 QueueShowCardToGraveyard(args->player, args->targets[0]);
                 SendCardToGraveyard(args->targets[0], CARD_DESTINATION_GRAVEYARD, args->location);
                 ProcessCardActions();
-                return 0;
+                return EFFECT_HANDLER_STEP_DONE;
             }
             if (!CountEmptyFieldSlots(args->player)) {
                 QueueShowCardToGraveyard(args->player, args->targets[0]);
                 SendCardToGraveyard(args->targets[0], CARD_DESTINATION_GRAVEYARD, args->location);
                 ProcessCardActions();
-                return 0;
+                return EFFECT_HANDLER_STEP_DONE;
             }
             ProcessCardActions();
             RecordSpecialSummonAskPosition(args->player, args->targets[0], 1, 0);
             return 10;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

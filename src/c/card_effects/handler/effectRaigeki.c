@@ -4,8 +4,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
+#include "structs/EffectContext.h"
 
-s32 EffectRaigeki(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectRaigeki(struct CardEffectArgs *args)
+{
     s32 i;
     if (!args->negated) {
         CleanupCardActions();
@@ -20,5 +22,5 @@ s32 EffectRaigeki(struct CardEffectArgs *args) {
         }
         ProcessCardActions();
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

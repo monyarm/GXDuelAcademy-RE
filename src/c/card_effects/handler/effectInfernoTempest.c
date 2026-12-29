@@ -4,16 +4,18 @@
 #include "structs/Duelist.h"
 #include "game/card.h"
 #include "game/duel.h"
+#include "structs/EffectContext.h"
 
 void SendCardToGraveyard(u32 location, enum CardDestination reason, u32 source);
 void CleanupCardActions(void);
 void ProcessCardActions(void);
 
 /* removes every monster in both players' Decks and Graveyards from play */
-s32 EffectInfernoTempest(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectInfernoTempest(struct CardEffectArgs *args)
+{
     s32 player, i;
 
-    if (args->negated) return 0;
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     CleanupCardActions();
     for (player = 0; player <= 1; player++) {
         for (i = 0; i < Duelist[player].deck_count; i++) {
@@ -35,5 +37,5 @@ s32 EffectInfernoTempest(struct CardEffectArgs *args) {
     }
     ProcessCardActions();
     for (player = 0; player <= 1; player++) QueueAction(PLAYER_ACTION(player, ACTION_SHUFFLE_DECK));
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

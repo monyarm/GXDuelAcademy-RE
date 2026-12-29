@@ -4,8 +4,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
+#include "structs/EffectContext.h"
 
-s32 EffectTheLastWarriorFromAnotherPlanet(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectTheLastWarriorFromAnotherPlanet(struct CardEffectArgs *args)
+{
     s32 i;
     CleanupCardActions();
     for (i = 0; i <= 4; i++) {
@@ -16,5 +18,5 @@ s32 EffectTheLastWarriorFromAnotherPlanet(struct CardEffectArgs *args) {
                                 args->location);
     }
     ProcessCardActions();
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

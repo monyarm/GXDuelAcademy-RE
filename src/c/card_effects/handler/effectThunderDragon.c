@@ -9,11 +9,12 @@
 #include "game/duel.h"
 
 /* adds up to 2 Thunder Dragons from the Deck to the hand */
-s32 EffectThunderDragon(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectThunderDragon(struct CardEffectArgs *args)
+{
     char text[256];
     s32 i;
 
-    if (args->negated) return 0;
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     switch (EffectContext.handler_step) {
         case 128:
             EffectContext.handler_counter = 2;
@@ -44,5 +45,5 @@ s32 EffectThunderDragon(struct CardEffectArgs *args) {
             QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));
             return EFFECT_HANDLER_STEP_100;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

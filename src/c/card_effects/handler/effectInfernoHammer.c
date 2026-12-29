@@ -12,17 +12,18 @@
 #include "game/gfx.h"
 
 /* turns a face-up monster of the opponent face-down */
-s32 EffectInfernoHammer(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectInfernoHammer(struct CardEffectArgs *args)
+{
     s32 i;
 
-    if (args->negated) return 0;
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     switch (EffectContext.handler_step) {
         case 128:
-            if (args->player == 1) return 0;
+            if (args->player == 1) return EFFECT_HANDLER_STEP_DONE;
             if (CountCardInZones(CARD_LIGHT_OF_INTERVENTION, LOCATION_NONE, PLAYER_MASK_BOTH,
                                  ZONE_MASK_SPELL_TRAP,
                                  STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE | STATE_IN_EFFECT, 1))
-                return 0;
+                return EFFECT_HANDLER_STEP_DONE;
             for (i = 0; i <= 4; i++) {
                 u32 location = TargetSelect.field[1 - args->player][i];
 
@@ -35,7 +36,7 @@ s32 EffectInfernoHammer(struct CardEffectArgs *args) {
             AskQuestion(str_there_is_no_card_that_can_be_the_target);
             return 10;
         case 127:
-            if (PromptState.answer == 0) return 0;
+            if (PromptState.answer == 0) return EFFECT_HANDLER_STEP_DONE;
             AskQuestion(str_select_monster_to_switch_to_face_down_de);
             return 126;
         case 126:
@@ -47,11 +48,11 @@ s32 EffectInfernoHammer(struct CardEffectArgs *args) {
                     QueueActionParam(PLAYER_ACTION(args->player, ACTION_REFRESH_SELECTED_CARD), location);
                     if (LOCATION_U8_CARD(location).defense_position) FlipFieldCard(args->player, location, 0);
                     else ChangeBattlePosition(args->player, location, 1, 0);
-                    return 0;
+                    return EFFECT_HANDLER_STEP_DONE;
                 }
                 PlaySfx(SOUND_ERROR);
             }
             return 126;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

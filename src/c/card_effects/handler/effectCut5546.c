@@ -3,8 +3,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
+#include "structs/EffectContext.h"
 
-s32 EffectCut5546(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectCut5546(struct CardEffectArgs *args)
+{
     s32 i;
     s32 opponent = OPPONENT(args->player);
     if (!args->negated) {
@@ -16,5 +18,5 @@ s32 EffectCut5546(struct CardEffectArgs *args) {
         QueueAction(PLAYER_ACTION(opponent, ACTION_SHUFFLE_DECK));
         DrawCards(opponent, count);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

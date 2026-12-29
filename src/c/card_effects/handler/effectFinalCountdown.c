@@ -2,8 +2,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "card_ids.h"
+#include "structs/EffectContext.h"
 
-s32 EffectFinalCountdown(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectFinalCountdown(struct CardEffectArgs *args)
+{
     enum Action action;
     if (!args->negated) {
         if (args->player) {
@@ -13,5 +15,5 @@ s32 EffectFinalCountdown(struct CardEffectArgs *args) {
         }
         QueueActionParams(action, CARD_FINAL_COUNTDOWN, 1);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

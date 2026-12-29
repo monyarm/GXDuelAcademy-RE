@@ -11,7 +11,8 @@
 #include "game/text.h"
 
 /* removes a Spell Counter from the player's field to keep this card, which is destroyed when there is none */
-s32 EffectArmorExe(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectArmorExe(struct CardEffectArgs *args)
+{
     char text[128];
     s32 i;
     s32 counters;
@@ -51,9 +52,9 @@ s32 EffectArmorExe(struct CardEffectArgs *args) {
                 QueueActionParams(ACTION_REMOVE_SPELL_COUNTERS, DuelState.chosen[i].location, 1);
             break;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 remove:
     QueueActionParam(ACTION_PLAYER_1 | ACTION_REFRESH_SELECTED_CARD, location);
     QueueActionParams(ACTION_PLAYER_1 | ACTION_REMOVE_SPELL_COUNTERS, location, 1);
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

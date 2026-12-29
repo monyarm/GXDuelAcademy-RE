@@ -11,12 +11,13 @@
 u16 ConditionMokeyMokeyKing(struct CardEffectArgs *args, u32 target);
 
 /* Special Summons as many Mokey Mokeys from the Graveyard as fit */
-s32 EffectMokeyMokeyKing(struct CardEffectArgs *args, u32 target) {
+enum EffectHandlerStep EffectMokeyMokeyKing(struct CardEffectArgs *args, u32 target)
+{
     char text[256];
     s32 i;
     u32 location;
 
-    if (args->negated) return 0;
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     switch (EffectContext.handler_step) {
         case 128:
             if (!ConditionMokeyMokeyKing(args, target)) break;
@@ -28,7 +29,7 @@ s32 EffectMokeyMokeyKing(struct CardEffectArgs *args, u32 target) {
         case 127:
             if (PromptState.answer == 0) break;
         case 126:
-            if (CountEmptyFieldSlots(args->player) == 0) return 0;
+            if (CountEmptyFieldSlots(args->player) == 0) return EFFECT_HANDLER_STEP_DONE;
             SWITCH_LOCATIONS_IN_PILE(i, location, args->player, graveyard) {
                 case CARD_MOKEY_MOKEY:
                     RecordSpecialSummonAskPosition(args->player, location, 1, 4);
@@ -36,5 +37,5 @@ s32 EffectMokeyMokeyKing(struct CardEffectArgs *args, u32 target) {
             }
             break;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

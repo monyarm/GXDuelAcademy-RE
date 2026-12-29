@@ -2,8 +2,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
+#include "structs/EffectContext.h"
 
-s32 EffectStopDefense(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectStopDefense(struct CardEffectArgs *args)
+{
     if (!args->negated && args->target_count == 1) {
         u16 target = args->targets[0];
         if (!RevealCut4764(target) && CanTargetDefenseMonster(args, target) &&
@@ -13,5 +15,5 @@ s32 EffectStopDefense(struct CardEffectArgs *args) {
             QueueActionParam(PLAYER_ACTION(args->player, ACTION_REFRESH_CARD_STATS), target);
         }
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

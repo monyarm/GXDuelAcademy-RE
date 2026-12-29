@@ -14,22 +14,24 @@ u32 GetCardListLocation(u32 i);
 void ActionMoveCard(u32 location, u32 place);
 
 /* places the next Spirit Message from the hand or the Deck on the field; the turn counter tells which one */
-s32 EffectDestinyBoard(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectDestinyBoard(struct CardEffectArgs *args)
+{
     char text[256];
     s32 message; /* a CARD_SPIRIT_MESSAGE_ card */
     s32 count;
     enum Zone to_zone = ZONE_SPELL_TRAP << 10;
 
-    if (args->negated) return 0;
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     if (args->origin == ORIGIN_FACE_UP) {
         u32 location = args->location;
         message = LOCATION_CARD(location).turn_counter + CARD_SPIRIT_MESSAGE_I;
         switch (EffectContext.handler_step) {
             case 128:
-                if (!HasZoneForSpellTrap(args->player, CardIdToNumber(message))) return 0;
+                if (!HasZoneForSpellTrap(args->player, CardIdToNumber(message)))
+                    return EFFECT_HANDLER_STEP_DONE;
                 count = CountEffectCandidates(args->player,
                                               card_number_to_id[LOCATION_CARD(args->location).card], message);
-                if (count == 0) return 0;
+                if (count == 0) return EFFECT_HANDLER_STEP_DONE;
                 if (count == 1 || args->player == 1) {
                     DuelState.chosen[0].location = GetCardListLocation(0);
                     return 126;
@@ -51,9 +53,9 @@ s32 EffectDestinyBoard(struct CardEffectArgs *args) {
                 QueueActionParam(PLAYER_ACTION(args->player, ACTION_INCREMENT_TURN_COUNTER), args->location);
                 return 10;
         }
-        return 0;
+        return EFFECT_HANDLER_STEP_DONE;
     }
     QueueActionParam(ACTION_RESET_TURN_COUNTER, args->location);
     QueueActionParam(ACTION_SHOW_DESTINY_BOARD, 1);
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

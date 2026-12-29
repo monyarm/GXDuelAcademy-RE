@@ -6,7 +6,8 @@
 #include "structs/Duelist.h"
 #include "structs/EffectContext.h"
 
-s32 EffectReturnZombie(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectReturnZombie(struct CardEffectArgs *args)
+{
 
     if (args->player == DUEL_FIELD->select.turn_player && DUEL_FIELD->select.phase == PHASE_STANDBY &&
         args->event == 2) {
@@ -14,5 +15,5 @@ s32 EffectReturnZombie(struct CardEffectArgs *args) {
         if (LOCATION_SLOT(LOCATION_CARD(args->location).zone) == ZONE_GRAVEYARD)
             MoveCardToHand(args->player, args->location, args->location);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

@@ -4,7 +4,8 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/EffectContext.h"
 
-s32 EffectCut5011(struct CardEffectArgs *args, s32 target, s32 unused1, s32 unused2) {
+enum EffectHandlerStep EffectCut5011(struct CardEffectArgs *args, s32 target, s32 unused1, s32 unused2)
+{
 
     s32 slot;
     enum Action action;
@@ -40,5 +41,5 @@ s32 EffectCut5011(struct CardEffectArgs *args, s32 target, s32 unused1, s32 unus
             slot = slot + 1;
         } while (slot <= 10);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

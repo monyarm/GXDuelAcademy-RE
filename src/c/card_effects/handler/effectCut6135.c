@@ -1,10 +1,12 @@
 #include "global.h"
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
+#include "structs/EffectContext.h"
 
 // used only by cut card 6135; names from the Konami card id (YGOPRODeck)
 
-s32 EffectCut6135(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectCut6135(struct CardEffectArgs *args)
+{
     u8 *target;
     s32 i;
     enum Action action;
@@ -24,5 +26,5 @@ s32 EffectCut6135(struct CardEffectArgs *args) {
         }
         QueueAction(action);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

@@ -1,10 +1,12 @@
 #include "global.h"
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
+#include "structs/EffectContext.h"
 
 // used only by cut card 4991 (Earthshaker); names from the Konami card id (YGOPRODeck)
 
-s32 EffectCut4991(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectCut4991(struct CardEffectArgs *args)
+{
     s32 side;
     s32 slot;
     s32 player;
@@ -26,5 +28,5 @@ s32 EffectCut4991(struct CardEffectArgs *args) {
             side = side + 1;
         } while (side <= 1);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

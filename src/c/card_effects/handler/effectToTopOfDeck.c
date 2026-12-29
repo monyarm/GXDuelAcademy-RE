@@ -4,9 +4,11 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
+#include "structs/EffectContext.h"
 
 u16 TestCardFlagAt(u8 location, enum CardFlag flag);
-s32 EffectToTopOfDeck(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectToTopOfDeck(struct CardEffectArgs *args)
+{
     if (!args->negated && args->target_count == 1 && CallCanTarget(args, args->targets[0])) {
         CleanupCardActions();
         switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
@@ -35,5 +37,5 @@ s32 EffectToTopOfDeck(struct CardEffectArgs *args) {
         }
         ProcessCardActions();
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

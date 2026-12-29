@@ -9,13 +9,14 @@
 
 /* rolls a die in the player's Standby Phase: 1 the player discards a card, 2 the opponent does, 3 the player draws
    a card, 4 the opponent does, 5 destroys a monster of the opponent, 6 destroys this card */
-s32 EffectDangerousMachineTYPE6(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectDangerousMachineTYPE6(struct CardEffectArgs *args)
+{
     s32 i;
 
-    if (args->negated) return 0;
-    if (DUEL_FIELD->select.turn_player != args->player) return 0;
-    if (args->event != 2) return 0;
-    if (args->origin != ORIGIN_FACE_UP) return 0;
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
+    if (DUEL_FIELD->select.turn_player != args->player) return EFFECT_HANDLER_STEP_DONE;
+    if (args->event != 2) return EFFECT_HANDLER_STEP_DONE;
+    if (args->origin != ORIGIN_FACE_UP) return EFFECT_HANDLER_STEP_DONE;
     switch (EffectContext.handler_step) {
         case 128:
             args->targets[1] = Random() % 6 + 1;
@@ -63,5 +64,5 @@ s32 EffectDangerousMachineTYPE6(struct CardEffectArgs *args) {
             AskQuestion(str_there_is_no_card_that_can_be_the_target);
             return 10;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

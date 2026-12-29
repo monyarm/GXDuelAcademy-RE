@@ -2,8 +2,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/TargetSelect.h"
+#include "structs/EffectContext.h"
 
-s32 EffectSolarRay(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectSolarRay(struct CardEffectArgs *args)
+{
     s32 slot;
     s32 count;
     u8 location;
@@ -21,5 +23,5 @@ s32 EffectSolarRay(struct CardEffectArgs *args) {
             InflictDamage(OPPONENT(args->player), count * 600);
         }
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

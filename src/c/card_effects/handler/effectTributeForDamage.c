@@ -4,8 +4,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
+#include "structs/EffectContext.h"
 
-s32 EffectTributeForDamage(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectTributeForDamage(struct CardEffectArgs *args)
+{
     s32 damage = 0;
     switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
         case CARD_CASTLE_GATE:
@@ -29,5 +31,5 @@ s32 EffectTributeForDamage(struct CardEffectArgs *args) {
             break;
     }
     InflictDamage(OPPONENT(args->player), damage);
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

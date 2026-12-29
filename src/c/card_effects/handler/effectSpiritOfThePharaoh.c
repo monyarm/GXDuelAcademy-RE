@@ -12,25 +12,26 @@
 s32 ConditionCanActivate(struct CardEffectArgs *args, u32 target);
 
 /* Special Summons up to 4 Zombies of Level 2 or lower from the Graveyard, asked for one by one */
-s32 EffectSpiritOfThePharaoh(struct CardEffectArgs *args, u32 target) {
+enum EffectHandlerStep EffectSpiritOfThePharaoh(struct CardEffectArgs *args, u32 target)
+{
     char text[256];
 
-    if (args->negated) return 0;
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     switch (EffectContext.handler_step) {
         case 128:
             EffectContext.handler_counter = 0;
             EffectContext.handler_step--;
         case 127:
-            if (!ConditionCanActivate(args, target)) return 0;
-            if (NoEmptyFieldSlots(args->player)) return 0;
+            if (!ConditionCanActivate(args, target)) return EFFECT_HANDLER_STEP_DONE;
+            if (NoEmptyFieldSlots(args->player)) return EFFECT_HANDLER_STEP_DONE;
             if (CountEffectCandidates(args->player, card_number_to_id[LOCATION_CARD(args->location).card],
                                       0) == 0)
-                return 0;
+                return EFFECT_HANDLER_STEP_DONE;
             ReplaceStringInTemplate2(text, str_will_you_special_summon_5_s_7_monster_to, type_name_zombie);
             AskYesOrNoQuestion(text);
             return 126;
         case 126:
-            if (PromptState.answer == 0) return 0;
+            if (PromptState.answer == 0) return EFFECT_HANDLER_STEP_DONE;
             AskQuestion(str_select_monster_in_the_list_to_special_su);
             return 125;
         case 125:
@@ -42,7 +43,7 @@ s32 EffectSpiritOfThePharaoh(struct CardEffectArgs *args, u32 target) {
         case 123:
             QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));
             if (++EffectContext.handler_counter <= 3) return 127;
-            return 0;
+            return EFFECT_HANDLER_STEP_DONE;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

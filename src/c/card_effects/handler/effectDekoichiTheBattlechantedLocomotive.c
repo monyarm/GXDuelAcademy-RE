@@ -5,11 +5,13 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
+#include "structs/EffectContext.h"
 
 void DrawCards(u32 player, u32 count);
 
 /* draws a card, and one more for each face-up Bokoichi the Freightening Car */
-s32 EffectDekoichiTheBattlechantedLocomotive(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectDekoichiTheBattlechantedLocomotive(struct CardEffectArgs *args)
+{
     s32 count = 1;
     s32 i;
 
@@ -28,5 +30,5 @@ s32 EffectDekoichiTheBattlechantedLocomotive(struct CardEffectArgs *args) {
         }
         DrawCards(args->player, count);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

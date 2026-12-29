@@ -3,9 +3,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
+#include "structs/EffectContext.h"
 
-u16 EffectTurnFaceDown(struct CardEffectArgs *args, u32 target);
-s32 EffectGuardianSphinx(struct CardEffectArgs *args, u32 target) {
+EffectHandlerStep16 EffectTurnFaceDown(struct CardEffectArgs *args, u32 target);
+EffectHandlerStep16 EffectGuardianSphinx(struct CardEffectArgs *args, u32 target) {
     s32 i;
     if (!args->negated) {
         if (args->event != CARD_EFFECT_EVENT_FLIP_SUMMONED) return EffectTurnFaceDown(args, target);
@@ -24,5 +25,5 @@ s32 EffectGuardianSphinx(struct CardEffectArgs *args, u32 target) {
         }
         ProcessCardActions();
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

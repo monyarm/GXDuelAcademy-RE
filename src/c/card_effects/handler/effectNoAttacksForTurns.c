@@ -4,8 +4,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
+#include "structs/EffectContext.h"
 
-s32 EffectNoAttacksForTurns(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectNoAttacksForTurns(struct CardEffectArgs *args)
+{
     s32 i;
     if (!args->negated) {
         QueueActionParam(PLAYER_ACTION(args->player, ACTION_RESET_TURN_COUNTER), args->location);
@@ -17,5 +19,5 @@ s32 EffectNoAttacksForTurns(struct CardEffectArgs *args) {
             }
         }
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

@@ -2,9 +2,11 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
+#include "structs/EffectContext.h"
 
 void MoveCardToHand(u32, u32, u32);
-s32 EffectMakiu(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectMakiu(struct CardEffectArgs *args)
+{
     s32 i;
     u32 atk;
     if (!args->negated && args->target_count == 1 && CanTargetMakiu(args, args->targets[0])) {
@@ -21,5 +23,5 @@ s32 EffectMakiu(struct CardEffectArgs *args) {
         }
         ProcessCardActions();
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

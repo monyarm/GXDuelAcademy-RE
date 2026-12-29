@@ -4,9 +4,11 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
+#include "structs/EffectContext.h"
 
 u16 CanTargetMinefieldEruption(struct CardEffectArgs *args, u16 target);
-s32 EffectMinefieldEruption(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectMinefieldEruption(struct CardEffectArgs *args)
+{
     s32 i;
     s32 count = 0;
     if (!args->negated) {
@@ -23,5 +25,5 @@ s32 EffectMinefieldEruption(struct CardEffectArgs *args) {
         InflictDamage(OPPONENT(args->player), count * 1000);
         ProcessCardActions();
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

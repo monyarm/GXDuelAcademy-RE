@@ -13,16 +13,17 @@ void ReturnCardToDeck(u32 player, u32 location, u32 to_top, u32 source);
 
 /* Confiscation and Spiritual Water Art - Aoi discard a card from the opponent's hand, The Forceful Sentry returns
    one to the Deck */
-s32 EffectDiscardFromOpponentHand(struct CardEffectArgs *args) {
-    if (args->negated) return 0;
+enum EffectHandlerStep EffectDiscardFromOpponentHand(struct CardEffectArgs *args)
+{
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     switch (EffectContext.handler_step) {
         case 128:
             if (CountEffectCandidates(args->player, card_number_to_id[LOCATION_CARD(args->location).card],
                                       0) == 0)
-                return 0;
+                return EFFECT_HANDLER_STEP_DONE;
             if (args->player == 1) {
                 if (PickListCardForAi(LOCATION_CARD(args->location).card, 0)) return 126;
-                return 0;
+                return EFFECT_HANDLER_STEP_DONE;
             }
             switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
                 case CARD_CONFISCATION:
@@ -33,7 +34,7 @@ s32 EffectDiscardFromOpponentHand(struct CardEffectArgs *args) {
                     AskQuestion(str_select_card_in_the_list_to_return_from_y);
                     return 127;
             }
-            return 0;
+            return EFFECT_HANDLER_STEP_DONE;
         case 127:
             FusionSummonDialogue(args->player, 18, card_number_to_id[LOCATION_CARD(args->location).card], 0);
             return 126;
@@ -51,7 +52,7 @@ s32 EffectDiscardFromOpponentHand(struct CardEffectArgs *args) {
                     QueueAction(PLAYER_ACTION(OPPONENT(args->player), ACTION_SHUFFLE_DECK));
                     break;
             }
-            return 0;
+            return EFFECT_HANDLER_STEP_DONE;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

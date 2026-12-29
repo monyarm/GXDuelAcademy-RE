@@ -10,10 +10,11 @@ void ProcessCardActions(void);
 void DrawCards(u32 player, u32 count);
 
 /* both players discard their hands and draw as many cards; targets[] holds how many, by player */
-s32 EffectCardDestruction(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectCardDestruction(struct CardEffectArgs *args)
+{
     s32 n, i;
 
-    if (args->negated) return 0;
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     switch (EffectContext.handler_step) {
         case 128:
             CleanupCardActions();
@@ -36,5 +37,5 @@ s32 EffectCardDestruction(struct CardEffectArgs *args) {
             }
             return 124;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

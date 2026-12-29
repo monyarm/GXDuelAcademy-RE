@@ -10,18 +10,19 @@
 s32 ConditionCanActivate(struct CardEffectArgs *args, u32 target);
 
 /* Special Summons a Fusion Monster from the Fusion Deck, which is linked to this card */
-s32 EffectMagicalScientist(struct CardEffectArgs *args, u32 target) {
-    if (args->negated) return 0;
+enum EffectHandlerStep EffectMagicalScientist(struct CardEffectArgs *args, u32 target)
+{
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     switch (EffectContext.handler_step) {
         case 128:
             if (CountEffectCandidates(args->player, card_number_to_id[LOCATION_CARD(args->location).card],
                                       0) == 0) {
-                if (!ConditionCanActivate(args, target)) return 0;
+                if (!ConditionCanActivate(args, target)) return EFFECT_HANDLER_STEP_DONE;
             }
-            if (NoEmptyFieldSlots(args->player)) return 0;
+            if (NoEmptyFieldSlots(args->player)) return EFFECT_HANDLER_STEP_DONE;
             if (args->player == 1) {
                 if (PickListCardForAi(LOCATION_CARD(args->location).card, 0)) return 126;
-                return 0;
+                return EFFECT_HANDLER_STEP_DONE;
             }
             AskQuestion(str_select_monster_in_the_list_to_special_su_2);
             return 127;
@@ -33,5 +34,5 @@ s32 EffectMagicalScientist(struct CardEffectArgs *args, u32 target) {
             QueueLinkCardOrZone(args->player, args->location, DuelState.chosen[0].location, 4);
             return 125;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

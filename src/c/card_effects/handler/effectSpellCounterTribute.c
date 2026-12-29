@@ -8,19 +8,20 @@
 #include "game/duel.h"
 
 /* Special Summons a monster its own rule allows from the Deck (or elsewhere) and shows it */
-s32 EffectSpellCounterTribute(struct CardEffectArgs *args) {
-    if (args->negated) return 0;
+enum EffectHandlerStep EffectSpellCounterTribute(struct CardEffectArgs *args)
+{
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     switch (EffectContext.handler_step) {
         case 128:
             if (CountEffectCandidates(args->player, card_number_to_id[LOCATION_CARD(args->location).card],
                                       0) == 0) {
-                if (args->player == 1) return 0;
+                if (args->player == 1) return EFFECT_HANDLER_STEP_DONE;
                 AskQuestion(str_there_is_no_card_you_can_special_summon);
-                return 0;
+                return EFFECT_HANDLER_STEP_DONE;
             }
             if (args->player == 1) {
                 if (PickListCardForAi(LOCATION_CARD(args->location).card, 0)) return 126;
-                return 0;
+                return EFFECT_HANDLER_STEP_DONE;
             }
             AskQuestion(str_select_monster_in_the_list_to_special_su_3);
             return 127;
@@ -36,5 +37,5 @@ s32 EffectSpellCounterTribute(struct CardEffectArgs *args) {
                 QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));
             return EFFECT_HANDLER_STEP_100;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

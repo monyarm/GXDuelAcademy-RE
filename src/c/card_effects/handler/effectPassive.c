@@ -1,5 +1,7 @@
 #include "global.h"
+#include "structs/EffectContext.h"
 
-s32 EffectPassive(void) {
-    return 0;
+enum EffectHandlerStep EffectPassive(void)
+{
+    return EFFECT_HANDLER_STEP_DONE;
 }

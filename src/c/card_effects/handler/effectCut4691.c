@@ -4,7 +4,8 @@
 #include "structs/Duelist.h"
 #include "structs/EffectContext.h"
 
-s32 EffectCut4691(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectCut4691(struct CardEffectArgs *args)
+{
     if (!args->negated) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:
@@ -20,5 +21,5 @@ s32 EffectCut4691(struct CardEffectArgs *args) {
                 break;
         }
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

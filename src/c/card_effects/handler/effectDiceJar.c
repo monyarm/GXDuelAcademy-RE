@@ -1,8 +1,10 @@
 #include "global.h"
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
+#include "structs/EffectContext.h"
 
-s32 EffectDiceJar(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectDiceJar(struct CardEffectArgs *args)
+{
     s32 own, opposing;
     if (!args->negated) {
         do {
@@ -20,5 +22,5 @@ s32 EffectDiceJar(struct CardEffectArgs *args) {
             }
         } while (own == opposing);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

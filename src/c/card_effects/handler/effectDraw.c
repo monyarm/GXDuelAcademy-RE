@@ -4,9 +4,11 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
+#include "structs/EffectContext.h"
 
 void MoveCardToHand(u32, u32, u32);
-s32 EffectDraw(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectDraw(struct CardEffectArgs *args)
+{
     s32 count = 0;
     if (!args->negated) {
         switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
@@ -34,5 +36,5 @@ s32 EffectDraw(struct CardEffectArgs *args) {
         }
         if (count > 0) DrawCards(args->player, count);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

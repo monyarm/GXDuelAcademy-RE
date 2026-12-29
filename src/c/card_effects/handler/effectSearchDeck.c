@@ -8,19 +8,20 @@
 #include "game/duel.h"
 
 /* adds a card its own rule allows from the Deck (or elsewhere) to the hand and shows it */
-s32 EffectSearchDeck(struct CardEffectArgs *args) {
-    if (args->negated) return 0;
+enum EffectHandlerStep EffectSearchDeck(struct CardEffectArgs *args)
+{
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     switch (EffectContext.handler_step) {
         case 128:
             if (CountEffectCandidates(args->player, card_number_to_id[LOCATION_CARD(args->location).card],
                                       0) == 0) {
-                if (args->player == 1) return 0;
+                if (args->player == 1) return EFFECT_HANDLER_STEP_DONE;
                 AskQuestion(str_there_are_no_cards_in_your_deck_that_you);
-                return 0;
+                return EFFECT_HANDLER_STEP_DONE;
             }
             if (args->player == 1) {
                 if (PickListCardForAi(LOCATION_CARD(args->location).card, 0)) return 126;
-                return 0;
+                return EFFECT_HANDLER_STEP_DONE;
             }
             AskQuestion(str_select_card_in_the_list_to_add_to_your_h);
             return 127;
@@ -36,5 +37,5 @@ s32 EffectSearchDeck(struct CardEffectArgs *args) {
                 QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));
             break;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

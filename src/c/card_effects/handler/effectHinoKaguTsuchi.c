@@ -2,8 +2,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "card_ids.h"
+#include "structs/EffectContext.h"
 
-s32 EffectHinoKaguTsuchi(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectHinoKaguTsuchi(struct CardEffectArgs *args)
+{
     enum Action action;
     if (!args->player) {
         action = ACTION_PLAYER_1 | ACTION_CARD_EFFECT;
@@ -11,5 +13,5 @@ s32 EffectHinoKaguTsuchi(struct CardEffectArgs *args) {
         action = ACTION_CARD_EFFECT;
     }
     QueueActionParams(action, CARD_HINO_KAGU_TSUCHI, 1);
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

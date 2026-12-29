@@ -3,9 +3,11 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
+#include "structs/EffectContext.h"
 
 void MoveCardToHand(u32, u32, u32);
-s32 EffectGraverobbersRetribution(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectGraverobbersRetribution(struct CardEffectArgs *args)
+{
     s32 i;
     s32 count;
     if (!args->negated)
@@ -17,5 +19,5 @@ s32 EffectGraverobbersRetribution(struct CardEffectArgs *args) {
             }
             InflictDamage(OPPONENT(args->player), count * 100);
         }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

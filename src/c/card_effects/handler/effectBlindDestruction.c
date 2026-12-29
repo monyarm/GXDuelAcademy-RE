@@ -6,7 +6,8 @@
 #include "structs/EffectContext.h"
 #include "structs/CardStats.h"
 
-s32 EffectBlindDestruction(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectBlindDestruction(struct CardEffectArgs *args)
+{
     s32 die;
     s32 i, player;
     if (!args->negated) {
@@ -45,5 +46,5 @@ s32 EffectBlindDestruction(struct CardEffectArgs *args) {
             QueueActionParams3(91, args->location, 0xFFFF, 0xFFFF);
         }
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

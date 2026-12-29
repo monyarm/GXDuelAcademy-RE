@@ -3,7 +3,8 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/EffectContext.h"
 
-s32 EffectDiscardOnBattleDamage(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectDiscardOnBattleDamage(struct CardEffectArgs *args)
+{
     enum EffectHandlerStep result;
     if (EffectContext.handler_step != EFFECT_HANDLER_STEP_START) {
         result = 0;

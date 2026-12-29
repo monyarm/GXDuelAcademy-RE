@@ -5,7 +5,8 @@
 #include "structs/EffectContext.h"
 #include "tokens.h"
 
-s32 EffectStatueOfTheWicked(struct CardEffectArgs *args, u32 target) {
+enum EffectHandlerStep EffectStatueOfTheWicked(struct CardEffectArgs *args, u32 target)
+{
     if (!args->negated) {
         if (ConditionCanActivate(args, target) != 0) {
             if (CountEmptyFieldSlots(args->player) != 0 &&
@@ -13,5 +14,5 @@ s32 EffectStatueOfTheWicked(struct CardEffectArgs *args, u32 target) {
                 SummonTokenAskPosition(args->player, args->player, TOKEN_WICKED);
         }
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

@@ -1,8 +1,10 @@
 #include "global.h"
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
+#include "structs/EffectContext.h"
 
-s32 EffectRecklessGreed(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectRecklessGreed(struct CardEffectArgs *args)
+{
     enum Action action;
     if (!args->negated) {
         DrawCards(args->player, 2);
@@ -13,5 +15,5 @@ s32 EffectRecklessGreed(struct CardEffectArgs *args) {
         }
         QueueActionParams(action, 1, 2);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

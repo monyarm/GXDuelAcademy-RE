@@ -1,7 +1,9 @@
 #include "global.h"
 #include "structs/CardEffectArgs.h"
+#include "structs/EffectContext.h"
 
-s32 EffectGranadora(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectGranadora(struct CardEffectArgs *args)
+{
     if (!args->negated) {
         switch (args->origin) {
             case ORIGIN_GRAVEYARD:
@@ -12,5 +14,5 @@ s32 EffectGranadora(struct CardEffectArgs *args) {
                 break;
         }
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

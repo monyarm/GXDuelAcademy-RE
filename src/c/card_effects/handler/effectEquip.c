@@ -7,11 +7,12 @@
 #include "structs/Duelist.h"
 #include "structs/EffectContext.h"
 
-s32 EffectEquip(struct CardEffectArgs *args, s32 target, s32 unused1, s32 unused2) {
+enum EffectHandlerStep EffectEquip(struct CardEffectArgs *args, s32 target, s32 unused1, s32 unused2)
+{
 
-    if (LOCATION_SLOT(LOCATION_CARD(args->location).zone) != ZONE_SPELL_TRAP) return 0;
-    if (!LOCATION_CARD(args->location).face_up) return 0;
-    if (args->target_count == 0) return 0;
+    if (LOCATION_SLOT(LOCATION_CARD(args->location).zone) != ZONE_SPELL_TRAP) return EFFECT_HANDLER_STEP_DONE;
+    if (!LOCATION_CARD(args->location).face_up) return EFFECT_HANDLER_STEP_DONE;
+    if (args->target_count == 0) return EFFECT_HANDLER_STEP_DONE;
     if (LOCATION_SLOT(LOCATION_CARD(args->targets[0]).zone) == ZONE_MONSTER &&
         LOCATION_CARD(args->targets[0]).face_up) {
 
@@ -28,5 +29,5 @@ s32 EffectEquip(struct CardEffectArgs *args, s32 target, s32 unused1, s32 unused
         }
         EquipCard(args->player, args->location, args->targets[0]);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

@@ -13,15 +13,16 @@ void RecordSpecialSummon(u32 player, u32 location, u32 defense, u32 face_up, u32
 
 /* each player, the turn player first, puts a monster from their own Graveyard on the field: face-down for The Shallow
    Grave, face-up for the cut card */
-s32 EffectShallowGrave(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectShallowGrave(struct CardEffectArgs *args)
+{
     u32 turn_player;
 
-    if (args->negated) return 0;
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     if (card_number_to_id[LOCATION_CARD(args->location).card] == CARD_ORD_4923 &&
         args->origin != ORIGIN_GRAVEYARD) {
         QueueActionParams(PLAYER_ACTION(args->player, ACTION_SET_CARD_FLAG), args->location,
                           CARD_FLAG_ONCE_PER_TURN_EFFECT);
-        return 0;
+        return EFFECT_HANDLER_STEP_DONE;
     }
     switch (EffectContext.handler_step) {
         case 128:
@@ -58,5 +59,5 @@ s32 EffectShallowGrave(struct CardEffectArgs *args) {
             if (EffectContext.handler_counter != turn_player) return 127;
             return EFFECT_HANDLER_STEP_100;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

@@ -6,12 +6,13 @@
 #include "structs/DuelCard.h"
 #include "structs/EffectContext.h"
 
-s32 EffectCut5435(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectCut5435(struct CardEffectArgs *args)
+{
     char text[256];
     if (!args->negated) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:
-                if (!ConditionCut5435(args, 0)) return 0;
+                if (!ConditionCut5435(args, 0)) return EFFECT_HANDLER_STEP_DONE;
                 ReplaceStringInTemplate2(text, str_select_5_s_7_monster_to_special_summon_f,
                                          type_name_zombie);
                 ASK_FOR_HAND_CARD(text, EFFECT_HANDLER_STEP_127);
@@ -21,5 +22,5 @@ s32 EffectCut5435(struct CardEffectArgs *args) {
                 break;
         }
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

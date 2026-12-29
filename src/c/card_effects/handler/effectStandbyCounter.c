@@ -6,7 +6,8 @@
 #include "structs/Duelist.h"
 #include "structs/EffectContext.h"
 
-s32 EffectStandbyCounter(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectStandbyCounter(struct CardEffectArgs *args)
+{
     if (args->origin == ORIGIN_MONSTER && args->event == 2) {
 
         if (LOCATION_PLAYER(LOCATION_CARD(args->location).zone) == DUEL_FIELD->select.turn_player &&
@@ -15,5 +16,5 @@ s32 EffectStandbyCounter(struct CardEffectArgs *args) {
             QueueActionParam(PLAYER_ACTION(args->location, ACTION_INCREMENT_TURN_COUNTER), args->location);
         }
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

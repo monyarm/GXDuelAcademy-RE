@@ -2,8 +2,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelCard.h"
+#include "structs/EffectContext.h"
 
-s32 EffectCut4468(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectCut4468(struct CardEffectArgs *args)
+{
     if (!args->negated) {
         switch ((u32)args->origin) {
             case ORIGIN_GRAVEYARD:
@@ -18,5 +20,5 @@ s32 EffectCut4468(struct CardEffectArgs *args) {
                 break;
         }
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

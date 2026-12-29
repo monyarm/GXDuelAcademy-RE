@@ -17,8 +17,9 @@ void DiscardCard(u32 player, u32 location, u32 unused);
 void PlaySfx(enum Sound sound);
 
 /* discards up to 3 Monster Cards from the hand */
-s32 EffectTheCheerfulCoffin(struct CardEffectArgs *args, u32 target) {
-    if (args->negated) return 0;
+enum EffectHandlerStep EffectTheCheerfulCoffin(struct CardEffectArgs *args, u32 target)
+{
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     switch (EffectContext.handler_step) {
         case 128:
             EffectContext.handler_counter = 3;
@@ -52,5 +53,5 @@ s32 EffectTheCheerfulCoffin(struct CardEffectArgs *args, u32 target) {
             }
             return 125;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

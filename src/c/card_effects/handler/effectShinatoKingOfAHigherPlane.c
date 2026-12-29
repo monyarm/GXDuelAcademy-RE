@@ -1,10 +1,12 @@
 #include "global.h"
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
+#include "structs/EffectContext.h"
 
 s32 GetOriginalAtk(u32 location);
 
-s32 EffectShinatoKingOfAHigherPlane(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectShinatoKingOfAHigherPlane(struct CardEffectArgs *args)
+{
     if (!args->negated)
         if (args->origin == ORIGIN_MONSTER)
             if (args->event_value_2 != 255) {
@@ -12,5 +14,5 @@ s32 EffectShinatoKingOfAHigherPlane(struct CardEffectArgs *args) {
 
                 InflictDamage(OPPONENT(args->player), damage);
             }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

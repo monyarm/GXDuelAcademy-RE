@@ -12,10 +12,11 @@ void ReplaceStringInTemplate2(char *dst, const char *template, const char *text)
 void AskYesOrNoQuestion(const char *text);
 
 /* used only by cut card 4775 (Drill Bug); names from the Konami card id (YGOPRODeck) */
-u32 EffectCut4775(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectCut4775(struct CardEffectArgs *args)
+{
     char text[128];
 
-    if (args->negated) return 0;
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     switch (EffectContext.handler_step) {
         case 128:
             if (args->player) {
@@ -27,6 +28,6 @@ u32 EffectCut4775(struct CardEffectArgs *args) {
             AskYesOrNoQuestion(text);
             return 127;
         default:
-            return 0;
+            return EFFECT_HANDLER_STEP_DONE;
     }
 }

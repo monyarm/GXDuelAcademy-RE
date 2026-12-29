@@ -2,8 +2,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
+#include "structs/EffectContext.h"
 
-s32 EffectCut5152(struct CardEffectArgs *args, u32 target) {
+enum EffectHandlerStep EffectCut5152(struct CardEffectArgs *args, u32 target)
+{
     s32 i;
     if (!args->negated && args->target_count == 1) {
         s32 count = Duelist[args->player].hand_count;
@@ -17,5 +19,5 @@ s32 EffectCut5152(struct CardEffectArgs *args, u32 target) {
             DrawCards(args->player, count);
         }
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

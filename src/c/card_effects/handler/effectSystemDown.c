@@ -2,9 +2,11 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
+#include "structs/EffectContext.h"
 
 void MoveCardToHand(u32, u32, u32);
-s32 EffectSystemDown(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectSystemDown(struct CardEffectArgs *args)
+{
     s32 i;
     s16 location;
     CleanupCardActions();
@@ -21,5 +23,5 @@ s32 EffectSystemDown(struct CardEffectArgs *args) {
                                 args->location);
     }
     ProcessCardActions();
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

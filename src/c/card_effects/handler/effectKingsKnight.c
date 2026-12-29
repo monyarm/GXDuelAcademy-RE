@@ -11,12 +11,13 @@
 s32 ConditionKingsKnight(struct CardEffectArgs *args, u32 target);
 
 /* Special Summons a Jack's Knight from the Deck */
-s32 EffectKingsKnight(struct CardEffectArgs *args, u32 target) {
+enum EffectHandlerStep EffectKingsKnight(struct CardEffectArgs *args, u32 target)
+{
     char text[256];
     s32 i;
     u8 location;
 
-    if (args->negated) return 0;
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     switch (EffectContext.handler_step) {
         case 128:
             if (!ConditionKingsKnight(args, target)) break;
@@ -29,7 +30,7 @@ s32 EffectKingsKnight(struct CardEffectArgs *args, u32 target) {
             AskYesOrNoQuestion(text);
             return 127;
         case 127:
-            if (PromptState.answer == 0) return 0;
+            if (PromptState.answer == 0) return EFFECT_HANDLER_STEP_DONE;
             else return 126;
         case 126:
             SWITCH_LOCATIONS_IN_PILE(i, location, args->player, deck) {
@@ -37,7 +38,7 @@ s32 EffectKingsKnight(struct CardEffectArgs *args, u32 target) {
                     RecordSpecialSummonAskPosition(args->player, location, 1, 0);
                     return 10;
             }
-            return 0;
+            return EFFECT_HANDLER_STEP_DONE;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

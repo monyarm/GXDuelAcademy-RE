@@ -2,9 +2,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
+#include "structs/EffectContext.h"
 
-u16 EffectEquip(struct CardEffectArgs *args, u32 target);
-s32 EffectMaskOfTheAccursed(struct CardEffectArgs *args, u32 target) {
+EffectHandlerStep16 EffectEquip(struct CardEffectArgs *args, u32 target);
+EffectHandlerStep16 EffectMaskOfTheAccursed(struct CardEffectArgs *args, u32 target) {
     if (!args->negated) {
         if (!(args->event == STANDBY_PHASE && args->origin == ORIGIN_FACE_UP))
             return EffectEquip(args, target);
@@ -13,5 +14,5 @@ s32 EffectMaskOfTheAccursed(struct CardEffectArgs *args, u32 target) {
             InflictDamage(LOCATION_PLAYER(LOCATION_CARD(linked).zone), 500);
         }
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

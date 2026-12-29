@@ -2,8 +2,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
+#include "structs/EffectContext.h"
 
-s32 EffectGiftOfTheMysticalElf(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectGiftOfTheMysticalElf(struct CardEffectArgs *args)
+{
     s32 player, i;
     s32 count = 0;
     if (!args->negated) {
@@ -14,5 +16,5 @@ s32 EffectGiftOfTheMysticalElf(struct CardEffectArgs *args) {
         }
         GainLifePoints(args->player, count * 300);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

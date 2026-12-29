@@ -12,11 +12,12 @@ void GainLifePoints(u32 player, u32 amount);
 
 /* turns all face-down monsters face-up, then counts the Effect Monsters on the field: Ceasefire deals 500 damage
    for each, The Spell Absorbing Life gives 400 Life Points for each */
-s32 EffectFlipAllAndDamage(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectFlipAllAndDamage(struct CardEffectArgs *args)
+{
     s32 player, i;
     s32 count;
 
-    if (args->negated) return 0;
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     switch (EffectContext.handler_step) {
         case 128:
             for (player = 0; player <= 1; player++)
@@ -54,5 +55,5 @@ s32 EffectFlipAllAndDamage(struct CardEffectArgs *args) {
             }
             return 120;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

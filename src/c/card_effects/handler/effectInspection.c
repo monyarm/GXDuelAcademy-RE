@@ -10,12 +10,13 @@ void QueueShowHandCard(u32 player, u32 location);
 
 /* pays 500 Life Points in the Standby Phase of the opponent to see a random card of their hand; the choice
    flickers over the hand a while */
-s32 EffectInspection(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectInspection(struct CardEffectArgs *args)
+{
     u32 location;
 
-    if (args->negated) return 0;
-    if (!(args->origin == ORIGIN_FACE_UP && args->event == 2)) return 0;
-    if (Duelist[OPPONENT(args->player)].hand_count == 0) return 0;
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
+    if (!(args->origin == ORIGIN_FACE_UP && args->event == 2)) return EFFECT_HANDLER_STEP_DONE;
+    if (Duelist[OPPONENT(args->player)].hand_count == 0) return EFFECT_HANDLER_STEP_DONE;
     switch (EffectContext.handler_step) {
         case 128:
             PayLifePoints(args->player, 500);
@@ -41,5 +42,5 @@ s32 EffectInspection(struct CardEffectArgs *args) {
                                  .hand[(s32)Random() % Duelist[OPPONENT(args->player)].hand_count]);
             return 126;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

@@ -4,6 +4,7 @@
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
 #include "game/duel.h"
+#include "structs/EffectContext.h"
 
 s32 FindCardInZones(enum CardId card, u32 except, u32 players, enum ZoneMask zones, enum CardStateMask states,
                     u32 count, u8 *location);
@@ -11,13 +12,14 @@ void TriggerCardEffectEvent(u32 player, u32 event, u32 value);
 
 /* deals damage to both players in each Standby Phase of the player: 200, doubled each time; Des Wombat protects its
    player, Dark Room of Nightmare adds 300 */
-s32 EffectDarkSnakeSyndrome(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectDarkSnakeSyndrome(struct CardEffectArgs *args)
+{
     u16 damaged[2];
     u8 found;
     s32 i;
     s32 damage;
 
-    if (args->negated) return 0;
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     if (args->origin == ORIGIN_FACE_UP && args->event == 2) {
         damage = 1 << LOCATION_CARD(args->location).turn_counter;
         damage *= 100;
@@ -47,5 +49,5 @@ s32 EffectDarkSnakeSyndrome(struct CardEffectArgs *args) {
     } else {
         QueueActionParam(PLAYER_ACTION(args->player, ACTION_RESET_TURN_COUNTER), args->location);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

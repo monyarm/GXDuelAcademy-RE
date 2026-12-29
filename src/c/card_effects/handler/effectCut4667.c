@@ -6,6 +6,7 @@
 #include "structs/Duelist.h"
 #include "game/card.h"
 #include "game/duel.h"
+#include "structs/EffectContext.h"
 
 void SendCardToGraveyard(u32 location, enum CardDestination reason, u32 source);
 void CleanupCardActions(void);
@@ -14,11 +15,12 @@ void QueueShowHandCard(u32 player, u32 location);
 void QueueShowCardToGraveyard(u32 player, u32 location);
 
 /* destroys the opponent's monsters on the field and in the hand with 1500 ATK or more, and for 3 turns those drawn */
-s32 EffectCut4667(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectCut4667(struct CardEffectArgs *args)
+{
     s32 player = OPPONENT(args->player);
     s32 i;
 
-    if (args->negated) return 0;
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     CleanupCardActions();
     for (i = 0; i <= 4; i++) {
         u32 location = DUEL_FIELD->select.field[player][i];
@@ -61,5 +63,5 @@ s32 EffectCut4667(struct CardEffectArgs *args) {
     }
     ProcessCardActions();
     QueueActionParams(PLAYER_ACTION(player, ACTION_CARD_EFFECT), CARD_ORD_4667, 3);
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

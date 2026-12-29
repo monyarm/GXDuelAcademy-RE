@@ -1,10 +1,12 @@
 #include "global.h"
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
+#include "structs/EffectContext.h"
 
 // used only by cut card 4894 (Curse of Fiend); names from the Konami card id (YGOPRODeck)
 
-s32 EffectCut4894(struct CardEffectArgs *args, s32 target, s32 unused1, s32 unused2) {
+enum EffectHandlerStep EffectCut4894(struct CardEffectArgs *args, s32 target, s32 unused1, s32 unused2)
+{
     s32 player;
     s32 slot;
     enum Action action;
@@ -31,5 +33,5 @@ s32 EffectCut4894(struct CardEffectArgs *args, s32 target, s32 unused1, s32 unus
         }
         QueueActionParams(action, 1, 0);
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

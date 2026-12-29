@@ -3,6 +3,7 @@
 #include "structs/Duelist.h"
 #include "game/card.h"
 #include "game/duel.h"
+#include "structs/EffectContext.h"
 
 s32 IsSameNameCard(u16 card, u16 other);
 void SendCardToGraveyard(u32 location, enum CardDestination reason, u32 source);
@@ -10,15 +11,16 @@ void CleanupCardActions(void);
 void ProcessCardActions(void);
 
 /* destroys the cards with the name of the Summoned monster in the hand and the Deck (or the Fusion Deck) of its controller */
-s32 EffectChainDestruction(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectChainDestruction(struct CardEffectArgs *args)
+{
     u16 card = LOCATION_CARD(args->event_value).card;
     u16 slot = LOCATION_SLOT(args->event_value);
     u16 player = LOCATION_PLAYER(LOCATION_CARD(args->event_value).zone);
     s32 i;
     u16 location;
 
-    if (args->negated) return 0;
-    if (IS_TOKEN_SLOT(slot)) return 0;
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
+    if (IS_TOKEN_SLOT(slot)) return EFFECT_HANDLER_STEP_DONE;
     CleanupCardActions();
     for (i = 0; i < Duelist[player].hand_count; i++) {
         location = Duelist[player].hand[i];
@@ -43,5 +45,5 @@ s32 EffectChainDestruction(struct CardEffectArgs *args) {
     }
     ProcessCardActions();
     if (!IsFusionMonster(card)) QueueAction(PLAYER_ACTION(player, ACTION_SHUFFLE_DECK));
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

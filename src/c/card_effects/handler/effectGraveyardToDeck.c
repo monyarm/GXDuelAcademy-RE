@@ -3,8 +3,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
+#include "structs/EffectContext.h"
 
-s32 EffectGraveyardToDeck(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectGraveyardToDeck(struct CardEffectArgs *args)
+{
     s32 i;
     if (!args->negated && args->target_count == 2) {
         CleanupCardActions();
@@ -15,5 +17,5 @@ s32 EffectGraveyardToDeck(struct CardEffectArgs *args) {
         ProcessCardActions();
         QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

@@ -10,8 +10,9 @@
 void CopyData(void *dst, const void *src, u32 size);
 
 /* takes over the effect of the Spell Card it answers, for this card's player */
-s32 EffectCut4826(struct CardEffectArgs *args, struct CardEffectArgs *target) {
-    if (args->negated) return 0;
+enum EffectHandlerStep EffectCut4826(struct CardEffectArgs *args, struct CardEffectArgs *target)
+{
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     if (EffectContext.handler_step == EFFECT_HANDLER_STEP_START) {
         CopyData(&EffectContext.borrowed_effect, target, sizeof(struct CardEffectArgs));
         EffectContext.borrowed_effect.player = OPPONENT(EffectContext.borrowed_effect.player);
@@ -45,5 +46,5 @@ s32 EffectCut4826(struct CardEffectArgs *args, struct CardEffectArgs *target) {
             }
             return EffectContext.handler_step;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

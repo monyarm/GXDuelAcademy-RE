@@ -14,14 +14,15 @@ u16 ConditionCanDraw(struct CardEffectArgs *args, u32 target);
 
 /* draws a card for each Good Goblin Housekeeping in the Graveyard and this one, then puts a card of the hand under
    the Deck */
-s32 EffectGoodGoblinHousekeeping(struct CardEffectArgs *args, u32 target) {
+enum EffectHandlerStep EffectGoodGoblinHousekeeping(struct CardEffectArgs *args, u32 target)
+{
     char text[256];
     s32 i, count;
 
-    if (args->negated) return 0;
+    if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     switch (EffectContext.handler_step) {
         case 128:
-            if (!ConditionCanDraw(args, target)) return 0;
+            if (!ConditionCanDraw(args, target)) return EFFECT_HANDLER_STEP_DONE;
             count = 1;
             SWITCH_CARDS_IN_PILE(i, args->player, graveyard) {
                 case CARD_GOOD_GOBLIN_HOUSEKEEPING:
@@ -42,5 +43,5 @@ s32 EffectGoodGoblinHousekeeping(struct CardEffectArgs *args, u32 target) {
                              LOCATION_CARD(args->location).card);
             return 10;
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

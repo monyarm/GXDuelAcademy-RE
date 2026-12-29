@@ -3,8 +3,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
+#include "structs/EffectContext.h"
 
-s32 EffectHeavySlump(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectHeavySlump(struct CardEffectArgs *args)
+{
     s32 i;
     CleanupCardActions();
     for (i = 0; i < Duelist[OPPONENT(args->player)].hand_count; i++)
@@ -13,5 +15,5 @@ s32 EffectHeavySlump(struct CardEffectArgs *args) {
     ProcessCardActions();
     QueueAction(PLAYER_ACTION(!args->player, ACTION_SHUFFLE_DECK));
     DrawCards(OPPONENT(args->player), 2);
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

@@ -3,8 +3,10 @@
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/Duelist.h"
+#include "structs/EffectContext.h"
 
-s32 EffectSalvage(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectSalvage(struct CardEffectArgs *args)
+{
     s32 i;
     if (!args->negated) {
         CleanupCardActions();
@@ -15,5 +17,5 @@ s32 EffectSalvage(struct CardEffectArgs *args) {
         }
         ProcessCardActions();
     }
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }

@@ -1,7 +1,9 @@
 #include "global.h"
 #include "structs/CardEffectArgs.h"
+#include "structs/EffectContext.h"
 
-s32 EffectGainLpOnBattleDamage(struct CardEffectArgs *args) {
+enum EffectHandlerStep EffectGainLpOnBattleDamage(struct CardEffectArgs *args)
+{
     if (!args->negated) GainLifePoints(args->player, args->event_value);
-    return 0;
+    return EFFECT_HANDLER_STEP_DONE;
 }
