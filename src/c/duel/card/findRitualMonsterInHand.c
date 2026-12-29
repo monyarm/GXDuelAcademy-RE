@@ -1,10 +1,8 @@
 #include "global.h"
 #include "game/card.h"
 #include "game/duel.h"
+#include "game/ritual.h"
 #include "structs/Duelist.h"
-#include "structs/RitualEntry.h"
-
-extern const struct RitualEntry ritual_table[];
 
 /* LOCATION_NONE if it is not there */
 s32 FindRitualMonsterInHand(s32 player, s32 ritual) {

@@ -1,6 +1,7 @@
 #include "global.h"
 #include "game/textbox.h"
 #include "game/duel.h"
+#include "game/ritual.h"
 #include "strings/system_string.h"
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
@@ -8,7 +9,7 @@
 #include "structs/EffectContext.h"
 #include "structs/ScreenWork.h"
 
-u32 CheckContractFusionMaterials(u8 monster, u8 *materials, s32 count);
+RitualCheck32 CheckChosenRitualTributes(u8 monster, u8 *materials, s32 count);
 void ReplaceStringInTemplate2(char *out, const char *text, const char *replacement);
 const char *GetCardNameFromOrdId(u32 card);
 extern struct TextBox CardListTextBox;
@@ -26,21 +27,21 @@ s32 CheckChosenTributes(void) {
         if (entry.mark != 0) message[count++] = entry.location;
     }
     CardListScreen.text_box_shown = 0;
-    switch ((s32)CheckContractFusionMaterials(EffectContext.monster_to_summon, (u8 *)message, count)) {
-        case 2:
-        case 3:
+    switch ((s32)CheckChosenRitualTributes(EffectContext.monster_to_summon, (u8 *)message, count)) {
+        case RITUAL_LEVELS_TOO_HIGH:
+        case RITUAL_TOO_MANY_TRIBUTES:
             ReplaceStringInTemplate2(
                 message, str_you_have_not_selected_the_correct_offeri_2,
                 GetCardNameFromOrdId(LOCATION_CARD(EffectContext.monster_to_summon).card));
             CardListScreen.text_box_shown = 1;
             break;
-        case 4:
+        case RITUAL_NO_FREE_ZONE:
             ReplaceStringInTemplate2(
                 message, str_you_did_not_select_a_correct_offering_to,
                 GetCardNameFromOrdId(LOCATION_CARD(EffectContext.monster_to_summon).card));
             CardListScreen.text_box_shown = 1;
             break;
-        case 1:
+        case RITUAL_LEVELS_TOO_LOW:
             ReplaceStringInTemplate2(
                 message, str_you_have_not_selected_the_correct_offeri,
                 GetCardNameFromOrdId(LOCATION_CARD(EffectContext.monster_to_summon).card));

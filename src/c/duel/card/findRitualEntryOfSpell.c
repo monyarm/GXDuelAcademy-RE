@@ -1,8 +1,6 @@
 #include "global.h"
 #include "game/card.h"
-#include "structs/RitualEntry.h"
-
-extern const struct RitualEntry ritual_table[];
+#include "game/ritual.h"
 
 /* -1 without one; nothing calls this */
 s32 FindRitualEntryOfSpell(u16 card) {
