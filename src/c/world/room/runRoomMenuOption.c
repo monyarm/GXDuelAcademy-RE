@@ -28,7 +28,7 @@ u16 RunRoomMenuOption(void) {
             break;
         case ROOM_OPTION_SLEEP:
             if (GetFlag(FLAG_HOME_FOR_THE_NIGHT) == 1) {
-                u32 period = SaveData.period + 1;
+                Period32 period = SaveData.period + 1;
                 u32 warning = 0;
 
                 for (; period <= PERIOD_NIGHT; period++) {

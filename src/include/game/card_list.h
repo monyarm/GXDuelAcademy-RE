@@ -67,6 +67,7 @@ enum CardListCommand
     LIST_COMMAND_LOOK_AT_FIELD = 43,
 } __attribute__((packed));
 typedef enum CardListCommand CardListCommand16 __attribute__((mode(HI)));
+typedef enum CardListCommand CardListCommand32 __attribute__((mode(SI)));
 
 /* with the key LIST_COMMAND_SORT sorts by */
 #define SORT_DESCENDING              0x8000

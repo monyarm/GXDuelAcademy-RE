@@ -122,7 +122,8 @@ s32 PlanFixedEvents(void) {
     struct SaveDay plan;
     struct Date today;
     s32 planned = 0;
-    u32 year, month, date, day, period, days, ahead;
+    u32 year, month, date, day, days, ahead;
+    Period32 period;
 
     year = SaveData.counters[COUNTER_ALLOWANCE_YEAR].count;
     month = SaveData.counters[COUNTER_ALLOWANCE_MONTH].count;

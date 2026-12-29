@@ -14,7 +14,7 @@ void UpdateHeadChecksum(void);
 #define CLOSE_ROOM(room) (SaveData.rooms[room].open = 0)
 #define DAYS_IN_SLIFER   SaveData.counters[COUNTER_DAYS_IN_SLIFER]
 
-void SetPlayerDormFlags(u32 dorm) {
+void SetPlayerDormFlags(Dorm32 dorm) {
     switch (dorm) {
         case DORM_OBELISK:
             if (!GetFlag(FLAG_MOVED_TO_OBELISK)) {

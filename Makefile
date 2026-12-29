@@ -493,7 +493,7 @@ $(STAMP_DIR)/format_locations.stamp: tools/format_locations.py tools/gxda/locati
 $(ISLAND_MAP_C): $(STAMP_DIR)/island_map.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
-$(STAMP_DIR)/format_location_titles.stamp: tools/format_location_titles.py tools/gxda/locations.py $(DATA_DIR)/locations.jsonc
+$(STAMP_DIR)/format_location_titles.stamp: tools/format_location_titles.py tools/gxda/locations.py $(DATA_DIR)/locations.jsonc tools/gxda/events.py
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_location_titles.py
 	@touch $@
@@ -817,7 +817,7 @@ $(DUELIST_NAMES_C): $(STAMP_DIR)/format_duelist_names.stamp
 $(C_S_FILES): | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(SHEETS_H) $(STRING_HEADERS) $(TEXT_POOL_H)
 # the struct headers include them for their enum-typed fields
 $(STAMP_DIR)/struct_offsets.stamp: | $(ENUM_HEADERS) $(CARD_IDS_H)
-$(STAMP_DIR)/format_enums.stamp: tools/format_enums.py tools/gxda/card_frames.py $(TYPES_CSVS) tools/gxda/events.py tools/gxda/duels.py tools/gxda/story_decks.py tools/gxda/tokens.py $(DATA_DIR)/tokens.json $(DATA_DIR)/duels.json $(STORY_DECKS_YDK) $(CHARACTERS_JSON) $(SHOP_PACKS) $(CARD_JSON) \
+$(STAMP_DIR)/format_enums.stamp: tools/format_enums.py tools/gxda/card_frames.py tools/gxda/cdata.py $(TYPES_CSVS) tools/gxda/events.py tools/gxda/duels.py tools/gxda/story_decks.py tools/gxda/tokens.py $(DATA_DIR)/tokens.json $(DATA_DIR)/duels.json $(STORY_DECKS_YDK) $(CHARACTERS_JSON) $(SHOP_PACKS) $(CARD_JSON) \
                                  $(DATA_DIR)/locations.jsonc $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/event_names.jsonc $(DATA_DIR)/flags.jsonc $(DATA_DIR)/sfx_direct.json $(DATA_DIR)/duel_quote_situations.jsonc tools/gxda/songs.py $(MUSIC_MIDIS) $(DATA_DIR)/strings/05_rank_system.json
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)/include
 	python3 tools/format_enums.py
@@ -827,7 +827,7 @@ $(ENUM_HEADERS): $(STAMP_DIR)/format_enums.stamp
 $(CARD_IDS_H): $(STAMP_DIR)/card_tables.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $<; }
 
-$(STAMP_DIR)/card_tables.stamp: tools/format_card_tables.py tools/gxda/card_tables.py tools/gxda/archetypes.py tools/gxda/events.py $(DATA_DIR)/archetypes.jsonc $(CARD_JSON) $(wildcard $(DATA_DIR)/cut_cards.json)
+$(STAMP_DIR)/card_tables.stamp: tools/format_card_tables.py tools/gxda/card_tables.py tools/gxda/cdata.py tools/gxda/archetypes.py tools/gxda/events.py $(DATA_DIR)/archetypes.jsonc $(CARD_JSON) $(wildcard $(DATA_DIR)/cut_cards.json)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_card_tables.py
 	@touch $@
@@ -926,7 +926,7 @@ $(TILE_C): $(STAMP_DIR)/tile_images.stamp
 
 # Character PDA face-sheet indices (tools/format_character_pda_icons.py) from
 # characters.json "pda_icon".
-$(STAMP_DIR)/format_character_pda_icons.stamp: tools/format_character_pda_icons.py tools/gxda/paths.py $(CHARACTERS_JSON)
+$(STAMP_DIR)/format_character_pda_icons.stamp: tools/format_character_pda_icons.py tools/gxda/paths.py $(CHARACTERS_JSON) tools/gxda/events.py
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)/include
 	python3 tools/format_character_pda_icons.py
 	@touch $@

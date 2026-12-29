@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/SaveData.h"
 
-s32 FindSaveDay(u32 day, u32 period);
+s32 FindSaveDay(u32 day, Period32 period);
 void SortSaveDays(void);
 void UpdateHeadChecksum(void);
 

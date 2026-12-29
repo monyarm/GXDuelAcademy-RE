@@ -13,7 +13,7 @@ void SetFlag(enum Flag flag);
 void ClearFlag(enum Flag flag);
 void SetPlayerDormFlags(enum Dorm dorm);
 void SetPlayerRankBits(u32 rank, u16 set_dorm);
-u32 CalculatePlayerRank(void);
+Rank32 CalculatePlayerRank(void);
 void UpdateHeadChecksum(void);
 
 #define EXAM_POINTS \
@@ -102,7 +102,8 @@ s32 EventRankDormCheck(void) {
             break;
         case DORM_CHECK_RANK: {
             u32 old_rank = SaveData.player.rank;
-            u32 rank, dorms;
+            u32 dorms;
+            Rank32 rank;
 
             if (EXAM_POINTS >= POINTS_TO_PASS) rank = CalculatePlayerRank();
             else rank = RANK_DROPOUT_BOY;

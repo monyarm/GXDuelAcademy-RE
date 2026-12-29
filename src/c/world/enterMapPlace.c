@@ -13,7 +13,7 @@ void PlaceMapCharacterIcons(void);
 s32 FadeOut(s32 speed);
 u16 GetFlag(enum Flag flag);
 void SetFlag(enum Flag flag);
-u32 GetPlayerRoom(void);
+Room32 GetPlayerRoom(void);
 u32 FindSaveDay(u32 day, enum Period period);
 s32 RunRoomAtNight(void);
 

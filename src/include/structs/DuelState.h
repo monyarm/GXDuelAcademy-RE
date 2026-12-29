@@ -14,7 +14,7 @@ enum DuelScreenState
     DUEL_SCREEN_HIGHLIGHT = 3, /* parameter: a bit per field zone, 11 for each player */
     DUEL_SCREEN_CARD_MOVE = 4,
     DUEL_SCREEN_CARD_ANIMATION = 5, /* parameter: enum CardAnimation */
-    DUEL_SCREEN_CARD_CUT_IN = 6,
+    DUEL_SCREEN_CARD_CUT_IN = 6,    /* parameter: the location, enum CardCutIn in the high halfword */
     DUEL_SCREEN_PUT_TOKEN = 7,
     DUEL_SCREEN_BLOCK_ZONE = 8, /* parameter: the zone, 1 to block or 0 to free it in the high halfword */
     DUEL_SCREEN_PHASE = 9,      /* parameter: enum Phase, the player in the high halfword */
@@ -49,6 +49,22 @@ enum DuelScreenState
     DUEL_SCREEN_DESTINY_BOARD = 37,   /* parameter: the letter, 5 wins the duel */
     DUEL_SCREEN_FINAL_COUNTDOWN = 38, /* parameter: the turn, 20 wins the duel */
 };
+
+/* why RunCardCutIn shows a card */
+enum CardCutIn
+{
+    CUT_IN_HAND_CARD = 0,
+    CUT_IN_SUMMONED = 1, /* or flipped face-up */
+    CUT_IN_UNUSED_2 = 2,
+    CUT_IN_DECK_TOP_CARD = 3,
+    CUT_IN_UNUSED_4 = 4,
+    CUT_IN_TO_GRAVEYARD = 5, /* the card falls apart */
+    CUT_IN_UNUSED_6 = 6,
+    CUT_IN_SUMMON_FROM_HAND = 7,
+    CUT_IN_HIGHLIGHT = 8,
+    CUT_IN_CARD = 9,
+};
+typedef enum CardCutIn CardCutIn16 __attribute__((mode(HI)));
 typedef enum DuelScreenState DuelScreenState16 __attribute__((mode(HI)));
 
 /* what the player can do with a card; DuelState.commands has a bit for each */

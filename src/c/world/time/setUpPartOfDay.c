@@ -18,7 +18,7 @@ extern const u8 npc_schedules[]; /* a room per character */
 u16 GetFlag(Flag16 flag);
 u32 ChooseFirstDaysEvent(void);
 u32 GetCurrentDayEvent(void);
-u32 GetPlayerRoom(void);
+Room32 GetPlayerRoom(void);
 s32 CheckDayEvent(u32 day);
 void ClearEventPlanned(u32 script);
 u16 CheckMeetDay(u32 day);
@@ -27,7 +27,7 @@ u16 CheckAllowanceDay(u32 day);
 u16 CheckShopDay(u32 day);
 void CloseOtherRooms(u32 room);
 u32 SetRoomAppointmentEvent(s32 character, s32 room);
-void SetRoomEvent(enum Character character, s32 room);
+void SetRoomEvent(enum Character character, Room32 room);
 void UpdateHeadChecksum(void);
 s32 RunShopVisit(void);
 s32 AdvanceTime(void);

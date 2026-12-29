@@ -2,7 +2,7 @@
 #include "game/plan.h"
 
 /* writes the event into the first free time of the list from a day and period on; returns how many are left */
-u32 PlanAfter(u16 *days, u32 count, u32 day, u32 period, struct SaveDay *event) {
+u32 PlanAfter(u16 *days, u32 count, u32 day, Period32 period, struct SaveDay *event) {
     u32 i, free_day, free_period;
 
     if (count == 0) return 0;

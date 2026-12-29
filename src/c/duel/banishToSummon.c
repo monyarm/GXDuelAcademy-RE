@@ -15,7 +15,7 @@ extern const char *const attribute_names[];
 
 u16 CanSummonByBanishing(s32 player, u32 card);
 s32 FindBanishRow(u32 card);
-u16 CardHasAttribute(u32 location, u32 attribute);
+u16 CardHasAttribute(u32 location, Attribute32 attribute);
 void ReplaceNumberInTemplate(char *out, const char *template, u32 number);
 void SendCardToGraveyard(u32 location, u16 flags, u16 by);
 

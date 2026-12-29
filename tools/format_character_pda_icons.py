@@ -14,6 +14,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from gxda import paths  # noqa: E402
+from gxda.events import enums  # noqa: E402
 
 INPUT = paths.CHARACTERS_JSON
 OUTPUT = os.path.join(paths.GENERATED_INCLUDE_DIR, 'character_pda_icons.inc')
@@ -33,10 +34,11 @@ def _group(chars):
 
 
 def _macro(name, groups, stmt):
+    names = enums()['character'][0]
     lines = []
     for icon in sorted(groups):
         for index in sorted(groups[icon]):
-            lines.append(f'        case {index - 1}:')
+            lines.append(f'        case CHARACTER_{names.get(index, str(index)).upper()}:')
         for part in stmt(icon):
             lines.append(f'            {part}')
     return f'#define {name} \\\n' + ' \\\n'.join(lines) + '\n'

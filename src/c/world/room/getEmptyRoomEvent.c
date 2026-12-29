@@ -2,7 +2,7 @@
 #include "event_ids.h"
 #include "rooms.h"
 
-u32 GetPlayerRoom(void);
+Room32 GetPlayerRoom(void);
 
 #define CAN_BE_THE_PLAYERS(room)                                                                   \
     ((room) == ROOM_OBELISK_BLUE_BOYS_DORM_YOUR_ROOM || (room) == ROOM_RA_YELLOW_DORM_YOUR_ROOM || \

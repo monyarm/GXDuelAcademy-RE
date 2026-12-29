@@ -15,6 +15,7 @@ enum Dorm
     DORM_RA = 1,
     DORM_OBELISK = 2,
 } __attribute__((packed));
+typedef enum Dorm Dorm32 __attribute__((mode(SI)));
 
 /* saved-data layout counts */
 #define DAYS_COUNT          384
@@ -49,6 +50,7 @@ enum Rank
     RANK_DROPOUT_BOY,
 } __attribute__((packed));
 typedef enum Rank Rank16 __attribute__((mode(HI)));
+typedef enum Rank Rank32 __attribute__((mode(SI)));
 #define RANK_AT_LEAST(rank, lowest) ((rank) <= (u32)(lowest))
 #define RANK_BELOW(rank, limit)     ((rank) > (u32)(limit))
 

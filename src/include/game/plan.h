@@ -37,7 +37,7 @@
     day_.hidden = 1;                                \
     day_.event = script_
 
-s32 FindSaveDay(u32 day, u32 period);
+s32 FindSaveDay(u32 day, Period32 period);
 u16 AddSaveDay(struct SaveDay *day);
 u32 FindLastAppointment(u32 from, u32 to, enum Character character);
 u32 GetEventDay(u32 year, u32 month, u32 day);
@@ -49,7 +49,7 @@ u32 ListFreeTimes(u16 *times); /* how many */
 u32 RemoveFreeTime(u16 *times, u32 index);
 u32 PlanAtAnyTime(u16 *times, u32 count, struct SaveDay *event);
 u32 PlanInPeriod(u16 *times, u32 count, struct SaveDay *event, enum Period period);
-u32 PlanAfter(u16 *times, u32 count, u32 day, u32 period, struct SaveDay *event);
+u32 PlanAfter(u16 *times, u32 count, u32 day, Period32 period, struct SaveDay *event);
 u32 PlanOnFreeDay(u16 *times, u32 count, struct SaveDay *event);
 
 #endif

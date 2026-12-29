@@ -303,8 +303,10 @@ class CData:
 
 
 def sized_types(tag: str) -> list:
-    """The enum in 8 and in 16 bits, for the fields and parameters the original computes in these widths."""
-    return [f'typedef enum {tag} {tag}{bits} __attribute__((mode({mode})));' for bits, mode in ((8, 'QI'), (16, 'HI'))]
+    """The enum in 8, 16 and 32 bits, for the fields, parameters and results that the original
+    computes in these widths."""
+    return [f'typedef enum {tag} {tag}{bits} __attribute__((mode({mode})));'
+            for bits, mode in ((8, 'QI'), (16, 'HI'), (32, 'SI'))]
 
 
 def upper_names(names) -> list[str]:

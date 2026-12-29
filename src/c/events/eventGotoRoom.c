@@ -5,7 +5,7 @@
 #include "structs/SaveData.h"
 #include "structs/RoomBackdrop.h"
 
-s32 GetPlayerRoom(void);
+Room32 GetPlayerRoom(void);
 void LeaveRoomForScreen(u32);
 void ClearRoomNpcs(void);
 void InitRoomLayers(void);

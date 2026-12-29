@@ -8,6 +8,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from gxda import cdata, locations, paths  # noqa: E402
+from gxda.events import enums  # noqa: E402
 
 
 def _titles(region: str, titles: list) -> cdata.CData:
@@ -58,12 +59,13 @@ def generate_ptrs():
     for i in range(len(areas)):
         cases.append(f'extern u32 location_area_{i};')
     cases.append('')
+    rooms = enums()['room'][0]
     macro = ['#define LOAD_AREA_NAME_CASES \\']
     body = []
     for i, area in enumerate(areas):
-        codes = [row['code'] - 1 for row in rows if row['area'] == area and row['code'] != 0]
+        codes = [row['code'] for row in rows if row['area'] == area and row['code'] != 0]
         for code in codes:
-            body.append(f'        case {code}: \\')
+            body.append(f'        case ROOM_{rooms[code].upper()}: \\')
         body.append(f'            return &location_area_{i}; \\')
     body[-1] = body[-1].rstrip(' \\')
     cases += macro + body

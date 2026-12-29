@@ -2,7 +2,7 @@
 #include "structs/TextState.h"
 #include "strings/system_string.h"
 #include "structs/SaveData.h"
-u32 FindSaveDay(u32, u32);
+u32 FindSaveDay(u32, Period32);
 const char *LoadDuelistShortName(u32 character);
 void ReplaceStringInTemplate(char *out, const char *template, const char *text);
 const char *GetScheduleText(u32 record);

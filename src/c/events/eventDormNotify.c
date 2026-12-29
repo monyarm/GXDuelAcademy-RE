@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/SaveData.h"
 #include "structs/TextState.h"
 #include "strings/system_string.h"
 #include "structs/RoomState.h"
@@ -8,7 +9,7 @@ extern char MessageText[];
 
 const char *GetDormText(u16 dorm);
 void ReplaceStringInTemplate2(char *dst, const char *template, const char *text);
-void SetPlayerDormFlags(u32 dorm);
+void SetPlayerDormFlags(Dorm32 dorm);
 
 s32 EventDormNotify(const u16 *args) {
     u16 dorm = args[0];

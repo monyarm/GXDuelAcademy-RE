@@ -4,7 +4,7 @@
 #include "structs/DuelField.h"
 
 u16 CardMatchesFilter(u32 location, enum CardId, enum ZoneMask, u32);
-u16 CardHasAttribute(u32 location, u32 attribute);
+u16 CardHasAttribute(u32 location, Attribute32 attribute);
 
 /* only face-up ones; all but the one at `location` */
 s32 CountOtherMonstersWithAttribute(u32 player, u32 attribute, u32 location) {

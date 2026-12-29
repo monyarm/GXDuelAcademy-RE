@@ -32,7 +32,7 @@ s32 PlanWeekEvents(void) {
     struct SaveDay event;
     struct Date date, date_2, date_3;
     u32 planned = 0;
-    u32 rank = SaveData.player.rank;
+    Rank32 rank = SaveData.player.rank;
     enum Dorm dorm = SaveData.player.dorm;
     u32 chazz_planned = 0;
     u32 chazz_leaves = 0;
@@ -539,7 +539,7 @@ s32 PlanWeekEvents(void) {
     while (left <= (SaveData.day_count & DAY_COUNT_MASK)) {
         u32 planned_day = SaveData.days[left].day;
         enum ScheduleKind kind = SaveData.days[left].kind;
-        u32 period = SaveData.days[left].period;
+        Period32 period = SaveData.days[left].period;
 
         left++;
         if (planned_day < TODAY) continue;

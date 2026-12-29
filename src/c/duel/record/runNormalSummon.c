@@ -50,7 +50,7 @@ s32 RunNormalSummon(void) {
     u8 first = tributes;
     u8 second = HIGH_BYTE((u16)tributes);
     u8 third = HIGH_HALF(tributes);
-    u32 race = CARD_STATS_RACE(card_stats[LOCATION_CARD(MonsterRecord.location).card]);
+    Type32 race = CARD_STATS_RACE(card_stats[LOCATION_CARD(MonsterRecord.location).card]);
 
     switch (MonsterRecord.step) {
         case 0:

@@ -8,7 +8,7 @@
 
 const char *FindHelpText(u32 id);
 u16 GetCardListCard(u32 list, u32 entry);
-void PushCardListCommand(u32 command, u32 a, u32 b, u32 c);
+void PushCardListCommand(CardListCommand32 command, u32 a, u32 b, u32 c);
 void PlaySfx(enum Sound sound);
 
 static inline u16 GetWhat(const struct TutorialStep *script, u8 step) {

@@ -46,6 +46,7 @@ enum CardListGroup
     CARD_GROUP_DUEL_MONSTERS = 6,
     CARD_GROUP_TWO_BYTES = 0xFFF, /* no value: gives the packed enum its size */
 } __attribute__((packed));
+typedef enum CardListGroup CardListGroup32 __attribute__((mode(SI)));
 
 /* One of the two lists */
 struct CardListHalf
