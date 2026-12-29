@@ -385,7 +385,7 @@ PrepareAiSummon:
     add	r0, r5, #0
     add	r1, r7, #0
     add	r2, r4, #0
-    bl	BuildDedupedTargetList
+    bl	FindFusionMaterials
     cmp	r0, #0
     beq	.L_skip_17
     b	.L_skip_12
@@ -448,7 +448,7 @@ PrepareAiSummon:
     lsr	r2, r2, #24
     add	r0, r5, #0
     add	r1, r7, #0
-    bl	BuildDedupedTargetList
+    bl	FindFusionMaterials
     cmp	r0, #0
     bne	.L_skip_21
     b	.L_skip_2
@@ -513,7 +513,7 @@ PrepareAiSummon:
     add	r0, r5, #0
     add	r1, r7, #0
     add	r2, r4, #0
-    bl	BuildDedupedTargetList
+    bl	FindFusionMaterials
     cmp	r0, #0
     beq	.L_skip_24
     b	.L_skip_12

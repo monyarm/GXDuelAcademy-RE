@@ -13,8 +13,8 @@
 #include "structs/EffectContext.h"
 #include "structs/ScreenWork.h"
 
-u16 ValidateTargetListStrict(u8 monster, u8 *materials, s32 count);
-u16 ValidateTargetListStrictCond(u8 monster, u8 *materials, s32 count);
+u16 AreFusionMaterials(u8 monster, u8 *materials, s32 count);
+u16 AreGraveyardFusionMaterials(u8 monster, u8 *materials, s32 count);
 s32 CoversFourElements(const u8 *locations, s32 count);
 void ReplaceStringInTemplate2(char *out, const char *text, const char *replacement);
 const char *GetCardNameFromOrdId(u32 card);
@@ -59,11 +59,11 @@ s32 CheckChosenFusionMaterials(void) {
         case CARD_ORD_4867:
         case CARD_FUSION_GATE:
         case CARD_POWER_BOND:
-            valid = ValidateTargetListStrict(EffectContext.monster_to_summon, (u8 *)message, count);
+            valid = AreFusionMaterials(EffectContext.monster_to_summon, (u8 *)message, count);
             break;
         case CARD_MIRACLE_FUSION:
         case CARD_DRAGONS_MIRROR:
-            valid = ValidateTargetListStrictCond(EffectContext.monster_to_summon, (u8 *)message, count);
+            valid = AreGraveyardFusionMaterials(EffectContext.monster_to_summon, (u8 *)message, count);
             break;
         case CARD_ELEMENTAL_BURST:
             valid = CoversFourElements((u8 *)message, count);

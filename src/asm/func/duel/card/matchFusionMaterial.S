@@ -1,6 +1,6 @@
-.file "targetingModeFilter.S"
+.file "matchFusionMaterial.S"
 .thumb
-TargetingModeFilter:
+MatchFusionMaterial:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -52,7 +52,7 @@ TargetingModeFilter:
     cmp	r1, r0
     beq	.L_skip_5
     movs	r5, #0
-    ldr	r7, =card_type_category_lut
+    ldr	r7, =fusion_table
     mov	r1, r9
     lsl	r6, r1, #4
     b	.L_skip_6
@@ -188,7 +188,7 @@ TargetingModeFilter:
     lsl	r1, r0, #2
     add	r1, r1, r0
     lsl	r1, r1, #4
-    ldr	r7, =card_type_category_lut + 4
+    ldr	r7, =fusion_table + 4
     movs	r0, #128
     and	r0, r4
     asr	r0, r0, #7

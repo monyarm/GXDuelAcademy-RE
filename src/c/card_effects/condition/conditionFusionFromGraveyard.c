@@ -38,12 +38,12 @@ s32 ConditionFusionFromGraveyard(struct CardEffectArgs *args, s32 target) {
                 case CARD_MIRACLE_FUSION:
                     switch (card_number_to_id[LOCATION_CARD(location).card]) {
                         ELEMENTAL_HERO_CASES
-                        if (BuildTargetListCondition(args->player, location, materials)) return 1;
+                        if (ListGraveyardFusionMaterials(args->player, location, materials)) return 1;
                     }
                     break;
                 case CARD_DRAGONS_MIRROR:
                     if (CARD_STATS_RACE(card_stats[LOCATION_CARD(location).card]) == TYPE_DRAGON) {
-                        if (BuildTargetListCondition(args->player, location, materials)) return 1;
+                        if (ListGraveyardFusionMaterials(args->player, location, materials)) return 1;
                     }
                     break;
             }

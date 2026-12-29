@@ -15,12 +15,12 @@ s32 FusionRecordIndex(s32 location) {
     while (1) {
         s32 middle = (low + high) / 2;
 
-        if (card_type_category_lut[middle].result == id) return middle;
-        if (card_type_category_lut[low].result == id) return low;
-        if (card_type_category_lut[high].result == id) return high;
+        if (fusion_table[middle].result == id) return middle;
+        if (fusion_table[low].result == id) return low;
+        if (fusion_table[high].result == id) return high;
         if (low == high) return -1;
-        if (id > card_type_category_lut[middle].result) low = middle;
-        if (id < card_type_category_lut[middle].result) high = middle;
+        if (id > fusion_table[middle].result) low = middle;
+        if (id < fusion_table[middle].result) high = middle;
         if ((low + high) / 2 == middle) low = high;
     }
 }

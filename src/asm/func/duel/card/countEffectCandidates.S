@@ -2273,7 +2273,7 @@ CountEffectCandidates:
     mov	r0, r8
     add	r1, r4, #0
     mov	r2, sp
-    bl	BuildTargetListExec
+    bl	ListFusionMaterials
     cmp	r0, #0
     beq	.L_F_0805C178_skip_2
     add	r0, r4, #0
@@ -10977,7 +10977,7 @@ CountEffectCandidates:
     mov	r0, r8
     add	r1, r4, #0
     mov	r2, sp
-    bl	BuildTargetListExec
+    bl	ListFusionMaterials
     cmp	r0, #0
     beq	.L_F_08060B80_skip_2
     add	r0, r4, #0
@@ -11537,7 +11537,7 @@ CountEffectCandidates:
     mov	r0, r8
     add	r1, r4, #0
     mov	r2, sp
-    bl	BuildTargetListCondition
+    bl	ListGraveyardFusionMaterials
     cmp	r0, #0
     beq	.L_F_08060FF0_skip_4
     add	r0, r4, #0
@@ -11599,7 +11599,7 @@ CountEffectCandidates:
     mov	r0, r8
     add	r1, r4, #0
     mov	r2, sp
-    bl	BuildTargetListCondition
+    bl	ListGraveyardFusionMaterials
     cmp	r0, #0
     beq	.L_F_080610A4_skip_2
     add	r0, r4, #0

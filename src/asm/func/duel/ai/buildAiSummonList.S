@@ -382,7 +382,7 @@ BuildAiSummonList:
     mov	r0, r8
     add	r1, r5, #0
     add	r2, r4, #0
-    bl	BuildTargetListExec
+    bl	ListFusionMaterials
     cmp	r0, #0
     beq	.L_skip_23
     ldr	r0, [sp, #184]
@@ -395,7 +395,7 @@ BuildAiSummonList:
     mov	r0, r8
     add	r1, r5, #0
     add	r2, r4, #0
-    bl	BuildTargetListCondition
+    bl	ListGraveyardFusionMaterials
     cmp	r0, #0
     beq	.L_skip_22
     ldr	r0, [sp, #184]

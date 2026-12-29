@@ -3,7 +3,7 @@ src/data/card.json (cards the code references but card.json lacks, cut
 cards, sit in src/data/cut_cards.json as {"ordinal": n, <properties>}).
 Other cards are named by their card_ordinal slug ("ord_<n>" for cut cards).
 
-  fusion           card 0x17D9678 (label card_type_category_lut, binary
+  fusion           card 0x17D9678 (label fusion_table, binary
                    searched by result): 16-byte records {u16 result, u16
                    material count, u32 materials[3]}, sorted by result, then
                    a zero record.  [materials] or {"count": n, "materials":
@@ -375,7 +375,7 @@ def emit(cards: list, cut: list) -> dict:
 
     def wa(label):
         return asmout.Writer().raw(asmout.header('format_card_tables.py')).label(label)
-    fus, rit, upk, stx = w('card_type_category_lut'), w('ritual_table'), w('upkeep_costs'), w('card_stat_text')
+    fus, rit, upk, stx = w('fusion_table'), w('ritual_table'), w('upkeep_costs'), w('card_stat_text')
     uni, bank, con, ban = w('union_partners'), w('banish_costs'), w('ai_group_dragon_cannon_materials'), w('banlist')
     eff, labels, pw = w('card_effect_table'), _labels(), w('password_costs')
     eff_exprs, eff_externs = [], set()

@@ -6,7 +6,7 @@
 #include "game/card.h"
 #include "game/duel.h"
 
-s32 BuildTargetListExec(u32 player, u32 location, u8 *list);
+s32 ListFusionMaterials(u32 player, u32 location, u8 *list);
 
 /* the materials of a Fusion Monster in the Fusion Deck are there; for Power Bond a Machine */
 s32 ConditionFusion(struct CardEffectArgs *args, u32 target) {
@@ -36,7 +36,7 @@ s32 ConditionFusion(struct CardEffectArgs *args, u32 target) {
 
         if (LOCATION_CARD(location).card == last) continue;
         last = LOCATION_CARD(location).card;
-        if (BuildTargetListExec(args->player, location, materials) &&
+        if (ListFusionMaterials(args->player, location, materials) &&
             (card_number_to_id[LOCATION_CARD(args->location).card] != CARD_POWER_BOND ||
              LOCATION_CARD(location).race == TYPE_MACHINE))
             return 1;
