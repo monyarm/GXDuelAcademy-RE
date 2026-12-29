@@ -3,7 +3,7 @@
 #include "game/gfx.h"
 #include "structs/CardListScreen.h"
 
-void DrawListBoxCursor(s32 y, s32 x);
+void DrawListBoxCursor(s32 x, s32 y);
 void DrawNameBubble(u32, u32 entry, u32 position);
 
 void DrawSortKeyBox(void) {

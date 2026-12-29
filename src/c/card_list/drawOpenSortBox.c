@@ -4,7 +4,7 @@
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 
-void DrawSortOrderCursor(u32 x, u32 y);
+void DrawSortOrderCursor(s32 x, s32 y);
 void DrawNameBubble(u32, u32 entry, u32 position);
 
 /* with the name of the chosen order above it */

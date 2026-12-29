@@ -25,6 +25,7 @@ enum CardListObjTile
     LIST_TILE_CARD_FRAMES = 0x318,
     LIST_TILE_CURSOR_BAR = 0x360, /* its left end, then the middle */
     LIST_TILE_CURSOR_BAR_RIGHT = 0x364,
+    LIST_TILE_BOX_CURSOR = 0x3A0, /* three sizes */
 };
 
 #endif
