@@ -3,7 +3,7 @@
 #include "duels.h"
 #include "game/duel.h"
 #include "structs/DuelProgress.h"
-#include "structs/DuelQuoteRecord.h"
+#include "structs/DuelQuote.h"
 #include "structs/DuelState.h"
 #include "structs/SaveData.h"
 #include "structs/SysState.h"
@@ -12,16 +12,17 @@ s32 PutOpponentCardOnDeckTop(enum CardId id);
 s32 StringLength(const char *text);
 void ReplaceMonsterOrSpellInTemplate(const char *template, const char *first, const char *second);
 
-void SayDuelQuote(enum Character character, enum DuelQuote quote, const char *card, const char *other) {
+void SayDuelQuote(enum Character character, enum QuoteSituation situation, const char *card,
+                  const char *other) {
     enum Action action = ACTION_DUELIST_SPEAKS;
-    u16 bit = 1 << quote;
+    u16 bit = 1 << situation;
     u32 portrait;
 
     if (SysState.duel_linked) return;
     if (SysState.duel_kind != DUEL_KIND_CHARACTER) return;
     if (!DuelProgress.demo && (!SAVE_SHOW_CUT_INS || DuelState.shown_quotes & bit)) return;
     DuelState.shown_quotes |= bit;
-    switch (quote) {
+    switch (situation) {
         case QUOTE_DRAW:
         case QUOTE_SUMMON:
         case QUOTE_SPECIAL_SUMMON:
@@ -55,16 +56,16 @@ void SayDuelQuote(enum Character character, enum DuelQuote quote, const char *ca
         default:
             return;
     }
-    if (StringLength(char_duel_quote_table[quote][SysState.duel_opponent].text) > 0) {
+    if (StringLength(char_duel_quote_table[situation][SysState.duel_opponent].text) > 0) {
         portrait = char_duel_portraits[SysState.duel_opponent];
         if (SysState.duel_kind == DUEL_KIND_CHARACTER) {
             if (SysState.duel == CYBER_END_DUEL) portrait = CHARACTER_28;
         }
-        ReplaceMonsterOrSpellInTemplate(char_duel_quote_table[quote][SysState.duel_opponent].text, card,
+        ReplaceMonsterOrSpellInTemplate(char_duel_quote_table[situation][SysState.duel_opponent].text, card,
                                         other);
-        if (char_duel_quote_table[quote][SysState.duel_opponent].has_cut_in) action = ACTION_SHOW_CUT_IN;
+        if (char_duel_quote_table[situation][SysState.duel_opponent].has_cut_in) action = ACTION_SHOW_CUT_IN;
         QueueActionParams3(
-            action, (u8)portrait | char_duel_quote_table[quote][SysState.duel_opponent].expression << 8,
+            action, (u8)portrait | char_duel_quote_table[situation][SysState.duel_opponent].expression << 8,
             WORD_PARAMS(DuelState.message));
     }
 }

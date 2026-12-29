@@ -170,8 +170,8 @@ struct DuelState
     u16 unused_438_10:6;
     u8 unused_43A;
     char message[0x201]; /* what a duelist says (ReplaceMonsterOrSpellInTemplate) */
-    u16 shown_quotes;    /* a bit per enum DuelQuote: SayDuelQuote does not say it again */
-    /* the location of the card that says it, by enum DuelQuote; only used for QUOTE_DIRECT_ATTACK */
+    u16 shown_quotes;    /* a bit per enum QuoteSituation: SayDuelQuote does not say it again */
+    /* the location of the card that says it, by enum QuoteSituation; only used for QUOTE_DIRECT_ATTACK */
     u8 quote_cards[15];
     u8 unused_64D[3];
 };

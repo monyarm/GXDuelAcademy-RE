@@ -7,6 +7,7 @@
 #include "structs/AiWork.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
+#include "structs/DuelQuote.h"
 #include "structs/SysState.h"
 
 u16 CanChangePosition(u32 location);
@@ -14,9 +15,7 @@ void UpdateAiBestMonsters(void);
 s32 CanActivateMonsterEffect(u32 player, u32 location);
 s32 CanActivateOutsideChain(u32 player, u32 location);
 s32 CanEnterBattlePhase(u32 player);
-void ClearShownQuote(u32);
 const char *GetCardName(u32 location);
-void SayDuelQuote(u32 character, u32 situation, const char *name, u32 other_name);
 void TriggerCardEffectEvent(u32 player, u16 event, u32 cards);
 void TriggerCardEffectEventAtLocation(u32 trigger, u32 cards);
 u16 RunBattlePhaseSteps(u32 player);
@@ -93,8 +92,9 @@ u16 RunAiBattlePhase(void) {
 
                                 QueueActionParams(PLAYER_ACTION(1, ACTION_REFRESH_SELECTED_CARD), location,
                                                   1);
-                                ClearShownQuote(6);
-                                SayDuelQuote(SysState.duel_opponent, 6, GetCardName(location), 0);
+                                ClearShownQuote(QUOTE_EFFECT);
+                                SayDuelQuote(SysState.duel_opponent, QUOTE_EFFECT, GetCardName(location),
+                                             NULL);
                                 trigger = EFFECT_TRIGGER(1, 0, ORIGIN_MONSTER, 0);
                                 trigger |= location;
                                 TriggerCardEffectEventAtLocation(trigger, 0);
