@@ -328,6 +328,10 @@ Steps 2 to 4 are mechanical, so try them all by script (every occurrence alone a
 - **Two copies of a location** (`ldrb r4; adds r2, r4, #0; adds r0, r2, #0; ands`), with the table's base loaded before it: the location is assigned inside the lookup, `LOCATION_CARD((u8)(location = AiState.action_location))`, with a `u16 location`. With no assignment, a value written directly inside `LOCATION_CARD(...)` gives `ands r0, r1; lsl #24; lsr #31` for the player.
 - **`at >> 7` worked out again at each use** instead of kept in a register: the variable's address is taken, as by a `static inline void GetFieldCard(s32 i, u32 *at)`.
 - **An argument copied before the constant one** (`adds r1, r4, #0; movs r0, #1`): it is narrower than the parameter, through a cast, a `u8` getter or a narrow prototype.
+- **Addresses in the wrong registers all over a search loop** (`mov ip`/`mov r8` swapped with a low register): try the project's macro for that search first (`SWITCH_LOCATIONS_IN_PILE`), with a second `return` inside the enclosing `if`. If then everything is off by one register, a second parameter is passed on to the condition (the summon-from-hand effects).
+- **The table's address loaded before the card's number**: the table in a pointer local, the number in an `s32` local, the index `table[(u16)card]` (CanTargetSpellPurification).
+- **A constant 1 kept in a high register over a loop** is a flag in a local set inside the outer loop (EffectOceanDragonLordNeoDaedalus).
+- **A comparison's result computed and then tested** (`IsOutsideStandbyPhase()`): look for an inline predicate in the struct's header before trying anything else.
 - **Only the scratch register of a reload differs** (`mov r3, sl` for `mov r0, sl`): the compiler takes them in turn, so the cause is further up. A local pointer to a table the function reads twice (`const u16 *ids = card_number_to_id;` at the top) settled it in TryActivateResponseCard.
 - Two copies of a function can declare the same callee with different result widths, so check the prototype per file before sharing the body in a macro. A body of one call is not worth a macro at all.
 
