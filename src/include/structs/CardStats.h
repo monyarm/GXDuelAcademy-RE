@@ -41,13 +41,15 @@ ASSERT_SIZE(SpellTrapStats, 0x4);
     static inline type CARD_STATS_##FIELD(s32 stats) {                   \
         return (u32)(stats << (32 - (first) - (bits))) >> (32 - (bits)); \
     }
-DEFINE_CARD_STATS_FIELD(s32, DEF, 0, 9)
-DEFINE_SHIFTED_CARD_STATS_FIELD(u32, ATK, 9, 9)
 DEFINE_CARD_STATS_FIELD(enum CardCategory, CATEGORY, 18, 2)
 DEFINE_CARD_STATS_FIELD(enum SpellTrapSubtype, SUBTYPE, 17, 3)
 DEFINE_CARD_STATS_FIELD(u32, RACE, 20, 5)
 DEFINE_CARD_STATS_FIELD(u32, LEVEL, 25, 4)
 DEFINE_SHIFTED_CARD_STATS_FIELD(enum Attribute, ATTRIBUTE, 29, 3)
+
+/* macros, as an inline function computes them before the address they are stored to */
+#define CARD_STATS_DEF(stats) ((s32)((stats) & 0x1FF))
+#define CARD_STATS_ATK(stats) ((u32)((stats) << 14) >> 23)
 
 /* monster races run 1..TYPE_REPTILE; TYPE_TRAP and TYPE_SPELL follow */
 /* a macro, not an inline function: as a function, agbcc materializes the 0/1 result before a branch */
