@@ -1,31 +1,20 @@
 #include "global.h"
+#include "game/exam_question.h"
 #include "structs/SysState.h"
-#include "structs/ExamScreen.h"
-
-struct Question
-{
-    u16 unk_0[9];
-    u16 text;
-};
-extern const u32 exam_offset_table[];
-extern const u8 exam_data[];
-void ReplaceCardnameInTemplate(const void *question, const u8 *text, void *dst, u32);
 
 /* ^NNN stands for the text of question NNN */
 void WriteExamQuestion(void) {
     struct ExamScreen *screen = SysState.exam_screen;
-    const struct Question *question =
-        (const struct Question *)(exam_offset_table[screen->question_id] + exam_data);
-    const u8 *text = question->text + (const u8 *)question;
-    void *dst = screen->question_text;
+    const u16 *question = GET_EXAM_QUESTION(screen->question_id);
+    const char *text = question[EXAM_QUESTION_TEXT_OFFSET] + (const char *)question;
+    char *dst = screen->question_text;
 
     if (text[0] == '^') {
         s32 number = (text[1] - '0') * 100 + (text[2] - '0') * 10 + (text[3] - '0');
         u32 other = exam_offset_table[number];
+        const u8 *place = ((const u16 *)(other + exam_data))[EXAM_QUESTION_TEXT_OFFSET] + exam_data;
 
-        const u8 *place = *(const u16 *)(other + (exam_data + 18)) + exam_data;
-
-        text = (const u8 *)(other + (u32)place);
+        text = (const char *)(other + (u32)place);
     }
     ReplaceCardnameInTemplate(question, text, dst, 1);
 }

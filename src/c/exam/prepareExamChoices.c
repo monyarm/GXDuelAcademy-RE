@@ -1,18 +1,15 @@
 #include "global.h"
-#include "structs/ExamScreen.h"
+#include "game/exam_question.h"
 #include "structs/SysState.h"
 
-extern const u32 exam_offset_table[];
-extern const u8 exam_data[];
-
 /* the right answer is the first of the four */
-#define ANSWER_TEXT(question, order) \
-    ((const u8 *)(question) + ((order) == 0 ? (question)[10] : (question)[10 + (order)]))
+#define ANSWER_TEXT(question, order)                                                   \
+    ((const char *)(question) + ((order) == 0 ? (question)[EXAM_QUESTION_CHOICE_TEXTS] \
+                                              : (question)[EXAM_QUESTION_CHOICE_TEXTS + (order)]))
 
 void LoadExamChoiceCards(void);
 const char *GetCardNameOrYesNoString(u32 id);
 void CreateExamCardName(void);
-void ReplaceCardnameInTemplate(const void *question, const u8 *text, void *dst, u32);
 void LoadExamChoices(void);
 void Draw26x4Picture(u32);
 void CreateNumberChoices(void);
@@ -20,7 +17,7 @@ void CreateNumberChoices(void);
 s32 PrepareExamChoices(void) {
     s32 done = 0;
     struct ExamScreen *screen = SysState.exam_screen;
-    const u16 *question = (const u16 *)(exam_offset_table[screen->question_id] + exam_data);
+    const u16 *question = GET_EXAM_QUESTION(screen->question_id);
     u32 i;
 
     if (!screen->step_started) screen->step_started = 1;
