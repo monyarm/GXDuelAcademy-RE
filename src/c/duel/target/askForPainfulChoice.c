@@ -49,7 +49,7 @@ s32 AskForPainfulChoice(void) {
                 location = SwapPlayer(location);
                 AddLocationToCardList(location);
             }
-            OpenEffectCardList(1, 1);
+            OpenEffectCardList(1, LIST_CHOOSE);
             DUEL_FIELD->select.action_step++;
             return 0;
     }

@@ -124,7 +124,7 @@ void RunDuelOverlay(void) {
                 case 6:
                     if (LookAtField() || time_is_up) {
                         DuelState.looking_at_field = 0;
-                        InitCardListScreen(1, 0, 0, 0);
+                        InitCardListScreen(1, 0, 0, LIST_SHOWN);
                         DuelState.list_step = 0;
                     }
                     break;

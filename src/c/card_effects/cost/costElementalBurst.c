@@ -27,7 +27,7 @@ s32 CostElementalBurst(struct CardEffectArgs *args) {
                     AddLocationToCardList(location);
             }
             EffectContext.listing_location = args->location;
-            OpenEffectCardList(4, 6);
+            OpenEffectCardList(4, LIST_CHOOSE_MATERIALS);
             EffectContext.cost_step++;
             break;
         case 2:

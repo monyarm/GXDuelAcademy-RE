@@ -27,7 +27,7 @@ s32 SelectTargetKeldo(struct CardEffectArgs *args, u32 target) {
             return 0;
         case 1:
             CountEffectCandidates(args->player, card_number_to_id[LOCATION_CARD(args->location).card], 0);
-            OpenEffectCardList(2, 1);
+            OpenEffectCardList(2, LIST_CHOOSE);
             EffectContext.select_target_step++;
             return 0;
     }

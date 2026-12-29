@@ -20,7 +20,7 @@ s32 SelectTargetGraveyardSpells(struct CardEffectArgs *args) {
             StartEffectCardList(EFFECT_LIST_EMPTY, 0);
             CountEffectCandidates(args->player, card_number_to_id[LOCATION_CARD(args->location).card],
                                   0xFFFF);
-            OpenEffectCardList(2, 1);
+            OpenEffectCardList(2, LIST_CHOOSE);
             EffectContext.select_target_step++;
             return 0;
     }

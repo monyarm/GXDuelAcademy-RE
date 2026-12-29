@@ -29,7 +29,7 @@ s32 AskForSpellCounters(u32 player) {
                     LOCATION_U8_CARD(location).spell_counters)
                     AddLocationToCardList(location);
             }
-            OpenEffectCardList(DUEL_FIELD->select.request_args[0], 9);
+            OpenEffectCardList(DUEL_FIELD->select.request_args[0], LIST_REMOVE_COUNTERS);
             DUEL_FIELD->select.action_step++;
             return 0;
         case 2:

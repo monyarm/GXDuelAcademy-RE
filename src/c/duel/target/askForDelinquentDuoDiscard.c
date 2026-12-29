@@ -48,7 +48,7 @@ s32 AskForDelinquentDuoDiscard(u32 player) {
                 DiscardCard(OPPONENT(player), DUEL_FIELD->select.answers[0], 1);
                 return 1;
             }
-            OpenEffectCardList(1, 1);
+            OpenEffectCardList(1, LIST_CHOOSE);
             DUEL_FIELD->select.action_step++;
             return 0;
     }

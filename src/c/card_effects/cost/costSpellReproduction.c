@@ -24,7 +24,7 @@ s32 CostSpellReproduction(struct CardEffectArgs *args) {
                 if (CARD_STATS_RACE(card_stats[card]) == TYPE_SPELL && location != args->location)
                     AddLocationToCardList(location);
             }
-            OpenEffectCardList(2, 1);
+            OpenEffectCardList(2, LIST_CHOOSE);
             EffectContext.cost_step++;
             return 0;
         default:

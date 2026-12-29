@@ -27,7 +27,7 @@ s32 SelectTargetBackupSoldier(struct CardEffectArgs *args) {
             return 0;
         case 1:
             CountEffectCandidates(args->player, card_number_to_id[LOCATION_CARD(args->location).card], 0);
-            OpenEffectCardList(3, 3);
+            OpenEffectCardList(3, LIST_CHOOSE_SOME);
             EffectContext.select_target_step++;
             return 0;
     }

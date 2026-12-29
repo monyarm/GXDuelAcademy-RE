@@ -22,7 +22,7 @@ s32 SelectTargetSalvage(struct CardEffectArgs *args) {
         case 1:
             CountEffectCandidates(args->player, card_number_to_id[LOCATION_CARD(args->location).card],
                                   0xFFFF);
-            OpenEffectCardList(2, 1);
+            OpenEffectCardList(2, LIST_CHOOSE);
             EffectContext.select_target_step++;
             return 0;
     }

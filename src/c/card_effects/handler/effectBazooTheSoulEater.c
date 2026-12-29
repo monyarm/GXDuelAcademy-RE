@@ -33,7 +33,7 @@ enum EffectHandlerStep EffectBazooTheSoulEater(struct CardEffectArgs *args)
             return 127;
         case 127:
             CountEffectCandidates(args->player, card_number_to_id[LOCATION_CARD(args->location).card], 0);
-            OpenEffectCardList(3, 3);
+            OpenEffectCardList(3, LIST_CHOOSE_SOME);
             return 126;
         case 126:
             CleanupCardActions();

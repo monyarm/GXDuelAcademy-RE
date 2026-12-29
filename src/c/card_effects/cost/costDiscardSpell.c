@@ -26,7 +26,7 @@ s32 CostDiscardSpell(struct CardEffectArgs *args) {
                     AddLocationToCardList(location);
             }
             EffectContext.listing_location = args->location;
-            OpenEffectCardList(1, 1);
+            OpenEffectCardList(1, LIST_CHOOSE);
             EffectContext.cost_step++;
             return 0;
         default:

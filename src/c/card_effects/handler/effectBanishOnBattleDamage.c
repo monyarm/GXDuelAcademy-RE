@@ -56,7 +56,7 @@ enum EffectHandlerStep EffectBanishOnBattleDamage(struct CardEffectArgs *args)
             return 126;
         case 126:
             CountEffectCandidates(args->player, card_number_to_id[LOCATION_CARD(args->location).card], 0);
-            OpenEffectCardList(count, 4);
+            OpenEffectCardList(count, LIST_CHOOSE_ANY);
             return 125;
         case 125:
             CleanupCardActions();

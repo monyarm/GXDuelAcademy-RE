@@ -33,7 +33,7 @@ enum EffectHandlerStep EffectBeckoningLight(struct CardEffectArgs *args, u32 tar
             return 127;
         case 127:
             CountEffectCandidates(args->player, card_number_to_id[LOCATION_CARD(args->location).card], 0);
-            OpenEffectCardList(TARGETS_AS_NUMBER(args, 0), 1);
+            OpenEffectCardList(TARGETS_AS_NUMBER(args, 0), LIST_CHOOSE);
             return 126;
         case 126:
             CleanupCardActions();

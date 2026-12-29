@@ -45,7 +45,7 @@ enum EffectHandlerStep EffectArmorExe(struct CardEffectArgs *args)
                 if (location == LOCATION_NONE || IS_TOKEN_SLOT_U32(LOCATION_SLOT(location))) continue;
                 if (LOCATION_U8_CARD(location).spell_counters) AddLocationToCardList(location);
             }
-            OpenEffectCardList(1, 9);
+            OpenEffectCardList(1, LIST_REMOVE_COUNTERS);
             return 126;
         case 126:
             for (i = 0; i < CardListParams.chosen_count; i++)

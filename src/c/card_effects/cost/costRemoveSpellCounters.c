@@ -39,7 +39,7 @@ s32 CostRemoveSpellCounters(struct CardEffectArgs *args) {
                     LOCATION_U8_CARD(location).spell_counters)
                     AddLocationToCardList(location);
             }
-            OpenEffectCardList(count, 9);
+            OpenEffectCardList(count, LIST_REMOVE_COUNTERS);
             EffectContext.cost_step++;
             return 0;
         case 2:

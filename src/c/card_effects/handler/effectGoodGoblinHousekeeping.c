@@ -36,7 +36,7 @@ enum EffectHandlerStep EffectGoodGoblinHousekeeping(struct CardEffectArgs *args,
             return 126;
         case 126:
             StartEffectCardList(EFFECT_LIST_HAND, 0);
-            OpenEffectCardList(1, 1);
+            OpenEffectCardList(1, LIST_CHOOSE);
             return 125;
         case 125:
             ReturnCardToDeck(args->player, DuelState.chosen[0].location, 0,

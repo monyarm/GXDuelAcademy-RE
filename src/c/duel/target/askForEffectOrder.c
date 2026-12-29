@@ -36,7 +36,7 @@ s32 AskForEffectOrder(u32 player) {
                 if (ASKED_BY_LINK) location = REQUEST_SWAP_PLAYER(location);
                 AddLocationToCardList(location);
             }
-            OpenEffectCardList(DUEL_FIELD->select.request_args[0], 7);
+            OpenEffectCardList(DUEL_FIELD->select.request_args[0], LIST_PUT_IN_ORDER);
             DUEL_FIELD->select.action_step++;
             return 0;
     }

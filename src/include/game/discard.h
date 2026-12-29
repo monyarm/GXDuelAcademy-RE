@@ -51,7 +51,7 @@ u32 PickDiscardForAi(u32 unused, s32 except);
                     if (Duelist[0].hand[i] != except) AddLocationToCardList(Duelist[0].hand[i]);  \
                 if (!GetCardListCount()) return 1;                                                \
                 if (count > GetCardListCount()) count = GetCardListCount();                       \
-                OpenEffectCardList(count, 1);                                                     \
+                OpenEffectCardList(count, LIST_CHOOSE);                                           \
                 DUEL_FIELD->select.action_step++;                                                 \
                 return 0;                                                                         \
             case 3:                                                                               \

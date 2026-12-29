@@ -26,7 +26,7 @@ s32 SelectTargetDarkFactoryOfMassProduction(struct CardEffectArgs *args) {
             return 0;
         case 1:
             CountEffectCandidates(args->player, card_number_to_id[LOCATION_CARD(args->location).card], 0);
-            OpenEffectCardList(2, 1);
+            OpenEffectCardList(2, LIST_CHOOSE);
             EffectContext.select_target_step++;
             return 0;
     }

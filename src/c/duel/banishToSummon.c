@@ -75,7 +75,7 @@ s32 BanishToSummon(s32 player, s32 location) {
                      CardHasAttribute(other, HIGH_BYTE(DUEL_FIELD->select.summon_cost_cards))))
                     AddLocationToCardList(other);
             }
-            OpenEffectCardList(banish_costs[row].count, 1);
+            OpenEffectCardList(banish_costs[row].count, LIST_CHOOSE);
             DUEL_FIELD->select.summon_cost_step++;
             return 0;
         case 3:
