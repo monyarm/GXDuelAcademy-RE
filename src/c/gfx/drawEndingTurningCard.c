@@ -1,11 +1,11 @@
 #include "global.h"
+#include "game/ending_picture.h"
 #include "structs/EndingScreen.h"
 
 typedef const void *const CardRotation[12];
 
 extern CardRotation scene_card_rotation_back, scene_card_rotation_winged_kuriboh;
 extern const void *const *const card_rotation_table[];
-void LoadEndingPicture(u32, u32, u32, const void *scene, u32);
 
 /* one frame of the turning card: its back, then the next card's front, each for 12 frames */
 void DrawEndingTurningCard(void) {
@@ -19,6 +19,6 @@ void DrawEndingTurningCard(void) {
         pictures = scene_card_rotation_winged_kuriboh;
         if (EndingScreen.frame % 12u == 11) EndingScreen.last_card_shown = 1;
     } else pictures = card_rotation_table[EndingScreen.order[side / 2 % 70]];
-    LoadEndingPicture(0, 16, 1, pictures[EndingScreen.frame % 12u], 0x1E00);
+    LoadEndingPicture(0, 16, 1, pictures[EndingScreen.frame % 12u], HALFWORD(0, 30));
     EndingScreen.frame++;
 }

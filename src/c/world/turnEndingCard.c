@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/ending_picture.h"
 #include "structs/TextState.h"
 #include "structs/EndingScreen.h"
 #include "structs/SysState.h"
@@ -6,7 +7,6 @@
 extern const void *const scene_card_rotation_hero_signal[];
 void CallsFastClearMemory(void *dst, u32 size);
 void UpdateEndingOnVBlank(void);
-void LoadEndingPicture(u32, u32, u32, const void *scene, u32);
 
 /* turns the card over, one of 12 pictures every 6 frames */
 s32 TurnEndingCard(void) {
@@ -27,7 +27,7 @@ s32 TurnEndingCard(void) {
                     SysState.vblank_callback = UpdateEndingOnVBlank;
                     EndingScreen.count = 0;
                     EndingScreen.substep++;
-                } else LoadEndingPicture(0, 16, 1, scene_card_rotation_hero_signal[picture], 0x1E00);
+                } else LoadEndingPicture(0, 16, 1, scene_card_rotation_hero_signal[picture], HALFWORD(0, 30));
             }
             break;
         default:
