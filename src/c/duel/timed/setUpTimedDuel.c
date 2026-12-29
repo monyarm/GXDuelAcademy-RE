@@ -1,24 +1,12 @@
 #include "global.h"
-#include "structs/DuelState.h"
 #include "strings/duel_assertion_strings.h"
-#include "structs/DeckPool.h"
-#include "game/duel.h"
-#include "structs/DuelField.h"
+#include "game/place_deck_cards.h"
 #include "structs/LinkMatch.h"
 #include "structs/DuelProgress.h"
 
 s32 GetTimedDuelSeconds(u32 duel);
 void SetDuelTimers(s32 seconds);
-u16 CardIdToNumber(u16 id);
 void DebugPrintf(const char *format, ...);
-void AddDuelCard(u32 player, u16 card);
-void FillDecks(u32 player);
-void SetDuelScreenState(enum DuelScreenState state, u32 value);
-void SetCardFlagAt(u32 location, enum CardFlag flag);
-void RemoveLocationFromDeck(u32 location);
-void AddCardToGraveyard(u32 location);
-void AddCardToRemoved(u32 location);
-void AddCardToHand(u32 player, u32 location);
 
 void SetUpTimedDuel(u32 duel) {
     const struct Deck *deck = deck_pool_table[duel].deck;
@@ -39,43 +27,5 @@ void SetUpTimedDuel(u32 duel) {
             AddDuelCard(player, CardIdToNumber(cards[i].id));
         }
     }
-    for (i = 0; i < 2; i++) {
-        used[i] = 0;
-        FillDecks(i);
-    }
-    for (i = 0; i < count; i++) {
-        u32 location = cards[i].player << 7 | LOCATION_SLOT(used[cards[i].player]);
-
-        switch (PLACE_ZONE(cards[i].zone)) {
-            case ZONE_FIELD:
-                SetDuelScreenState(32, CardIdToNumber(cards[i].id));
-            case ZONE_SPELL_TRAP:
-                if (cards[i].face_up) SetCardFlagAt(location, CARD_FLAG_ACTIVATED);
-                else SetCardFlagAt(location, CARD_FLAG_SET_CARD_READY);
-            case ZONE_MONSTER:
-                RemoveLocationFromDeck(location);
-                LOCATION_U8_CARD(location).zone = cards[i].zone;
-                LOCATION_U8_CARD(location).zone_index = cards[i].zone_index;
-                LOCATION_U8_CARD(location).face_up = cards[i].face_up;
-                LOCATION_U8_CARD(location).defense_position = cards[i].defense_position;
-                DUEL_FIELD->select
-                    .field[LOCATION_U8_CARD(location).zone >> 7][PLACE_ZONE(LOCATION_U8_CARD(location).zone) +
-                                                                 LOCATION_U8_CARD(location).zone_index] =
-                    location;
-                break;
-            case ZONE_GRAVEYARD:
-                RemoveLocationFromDeck(location);
-                AddCardToGraveyard(location);
-                break;
-            case ZONE_REMOVED:
-                RemoveLocationFromDeck(location);
-                AddCardToRemoved(location);
-                break;
-            case ZONE_HAND:
-                RemoveLocationFromDeck(location);
-                AddCardToHand(LOCATION_PLAYER(cards[i].zone), location);
-                break;
-        }
-        used[cards[i].player]++;
-    }
+    PLACE_DECK_CARDS(cards, count);
 }

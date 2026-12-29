@@ -1,11 +1,11 @@
 #include "global.h"
-#include "structs/TextState.h"
+#include "structs/DeckPool.h"
 #include "structs/DuelField.h"
 #include "structs/DuelState.h"
 
-extern const u8 demo_cyber_end_setup[];
+extern const struct DeckCard demo_cyber_end_setup[];
 
-void LoadDemoDuelSetup(const void *setup, u32 count);
+void LoadDemoDuelSetup(const struct DeckCard *cards, s32 count);
 
 void SetUpCyberEndDemo(void) {
     struct DuelField *field = DUEL_FIELD;

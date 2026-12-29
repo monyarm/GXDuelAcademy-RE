@@ -69,6 +69,7 @@ enum DuelResult
     DUEL_TIMED_LOST = 5,           /* or drawn */
     DUEL_RESULT_TWO_BYTES = 0xFFF, /* no value: gives the packed enum its size */
 } __attribute__((packed));
+typedef enum DuelResult DuelResult16 __attribute__((mode(HI)));
 
 enum WinReason
 {
