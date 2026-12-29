@@ -239,7 +239,8 @@ enum Action
     ACTION_LIMIT_NEXT_SUMMONS = 52, /* the same for the player's next turn */
     ACTION_CARD_EFFECT = 54, /* apply a card's lasting effect: the card is the parameter (ActionCardEffect) */
     ACTION_HIGHLIGHT_ZONE =
-        55, /* the zone of the card that is the parameter; 1 as the second for one more bit */
+        55,                /* the zone of the card that is the parameter; 1 as the second for one more bit */
+    ACTION_MOVE_CARD = 56, /* parameters: the card, its CARD_PLACE (ActionShowCardMove) */
     ACTION_CHANGE_POSITION = 57,
     ACTION_FLIP_CARD = 58,     /* parameter: the card (ActionFlipCard) */
     ACTION_SET_CARD_FLAG = 59, /* parameters: the card, enum CardFlag */
