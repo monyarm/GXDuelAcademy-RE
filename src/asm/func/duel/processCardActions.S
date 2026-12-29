@@ -1243,7 +1243,7 @@ ProcessCardActions:
     add	r0, r4, #0
     movs	r1, #11
     movs	r3, #0
-    bl	ShowEffectActivationDialogue
+    bl	SayDuelQuote
 .L_skip_52:
     movs	r4, #1
     mov	r9, r4

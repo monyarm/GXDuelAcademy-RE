@@ -78,7 +78,7 @@ DeclareAttack:
     beq	.L_skip_4
     movs	r3, #0
     ldr	r0, =DuelState
-    ldr	r1, =DuelState_quote_targets + 0x8
+    ldr	r1, =DuelState_quote_cards + 0x8
     add	r0, r0, r1
     ldr	r1, [r6, #0]
     lsl	r5, r1, #11
@@ -155,7 +155,7 @@ DeclareAttack:
     add	r0, r4, #0
     movs	r1, #8
     movs	r3, #0
-    bl	ShowEffectActivationDialogue
+    bl	SayDuelQuote
 .L_skip_4:
     movs	r2, #97
     cmp	r7, #0
@@ -619,7 +619,7 @@ DeclareAttack:
     add	r0, r4, #0
     movs	r1, #10
     add	r2, r5, #0
-    bl	ShowEffectActivationDialogue
+    bl	SayDuelQuote
 .L_skip_33:
     ldr	r2, =Duelist
     ldr	r3, =TargetSelect - Duelist + TargetSelect_phase_substep

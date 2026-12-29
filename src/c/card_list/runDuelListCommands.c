@@ -123,7 +123,7 @@ u16 RunDuelListCommands(void) {
             break;
         case LIST_COMMAND_SORT:
             CardListParams.marks_changed = 1;
-            SortShownList(first_arg & (SORT_DESCENDING - 1), first_arg >> 15);
+            SortShownList(SORT_ORDER(first_arg), SORT_IS_DESCENDING(first_arg));
             break;
         case LIST_COMMAND_OPEN_MENU:
             if (!OpenDuelListMenu()) return 0;

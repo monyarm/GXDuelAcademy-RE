@@ -11,7 +11,7 @@ extern u8 TitleSprites[], TitleTextCanvas[];
 
 s32 SetUpTitleScreenGraphics(void) {
     FastClearMemory(&VRAM, sizeof(VRAM));
-    SysState.gfx_flags = 0x1001;
+    SysState.gfx_flags = GFX_COPY_BY_CPU | GFX_SPRITES;
     ResetBgAffine();
 #if REGION_JP
     ((void (*)(void))ClearSprites)();

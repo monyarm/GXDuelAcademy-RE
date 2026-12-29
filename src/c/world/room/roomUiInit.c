@@ -16,7 +16,7 @@ void InitRoomLayers(void);
 /* clears the room screen's state and starts its script, SysState.event */
 s32 RoomUiInit(void) {
     CallsFastClearMemory(&RoomState, sizeof(RoomState));
-    SysState.gfx_flags = 1;
+    SysState.gfx_flags = GFX_SPRITES;
     REG_DISPCNT = 0;
     ResetBgAffine();
     BgResetOffsets();

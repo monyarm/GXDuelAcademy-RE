@@ -514,7 +514,7 @@ EffectFusionSummon:
     add	r0, r4, #0
     movs	r1, #4
     movs	r3, #0
-    bl	ShowEffectActivationDialogue
+    bl	SayDuelQuote
 .L_skip_22:
     movs	r0, #98
     b	.L_skip_6

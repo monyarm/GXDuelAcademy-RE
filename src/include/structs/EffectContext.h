@@ -94,7 +94,7 @@ struct EffectContext
     u8 handler_cards[6]; /* the same for card locations: the five cards of Painful Choice */
     u8 unused_928[4];
 };
-ASSERT_SIZE(EffectContext, 0x92C); /* cleared by _F_08022B6C and _F_0801EABC */
+ASSERT_SIZE(EffectContext, 0x92C); /* cleared by ClearDuel and ActionSetLifePoints */
 
 extern struct EffectContext EffectContext;
 

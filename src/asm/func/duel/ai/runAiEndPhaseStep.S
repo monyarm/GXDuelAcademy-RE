@@ -474,7 +474,7 @@ RunAiEndPhaseStep:
     movs	r1, #14
     movs	r2, #0
     movs	r3, #0
-    bl	ShowEffectActivationDialogue
+    bl	SayDuelQuote
 .L_skip_12:
     movs	r0, #1
 .L_skip_37:

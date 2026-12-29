@@ -102,7 +102,7 @@ StateMachineDuelScreen:
     movs	r0, #1
     movs	r1, #2
     movs	r3, #0
-    bl	ShowEffectActivationDialogue
+    bl	SayDuelQuote
     ldr	r2, =Duelist
     ldr	r4, =TargetSelect - Duelist + TargetSelect_unused_24_0
     add	r2, r2, r4
@@ -136,7 +136,7 @@ StateMachineDuelScreen:
     movs	r1, #14
     movs	r2, #0
     movs	r3, #0
-    bl	ShowEffectActivationDialogue
+    bl	SayDuelQuote
 .L_skip_3:
     ldr	r2, =Duelist
     ldr	r3, =TargetSelect - Duelist + TargetSelect_unused_24_0

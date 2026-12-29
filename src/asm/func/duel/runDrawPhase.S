@@ -81,7 +81,7 @@ RunDrawPhase:
     bne	.L_skip_16
     b	.L_skip_8
 .L_skip_16:
-    bl	FindStrongestAttackTarget
+    bl	ResetDuelQuotes
     ldr	r2, =DUELIST_SIZE
     mov	r0, r8
     mul	r0, r2
@@ -375,7 +375,7 @@ RunDrawPhase:
     add	r0, r4, #0
     movs	r1, #1
     movs	r3, #0
-    bl	ShowEffectActivationDialogue
+    bl	SayDuelQuote
     b	.L_skip_30
     .ltorg
 .L_skip_31:
@@ -383,7 +383,7 @@ RunDrawPhase:
     movs	r1, #1
     movs	r2, #0
     movs	r3, #0
-    bl	ShowEffectActivationDialogue
+    bl	SayDuelQuote
 .L_skip_30:
     mov	r0, r8
     movs	r1, #1

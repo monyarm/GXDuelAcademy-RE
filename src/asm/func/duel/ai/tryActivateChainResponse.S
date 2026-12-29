@@ -101,7 +101,7 @@ TryActivateChainResponse:
     add	r0, r4, #0
     movs	r1, #5
     movs	r3, #0
-    bl	ShowEffectActivationDialogue
+    bl	SayDuelQuote
     movs	r0, #1
     bl	FindEmptySpellTrapZone
     add	r1, r0, #0
@@ -197,7 +197,7 @@ TryActivateChainResponse:
     add	r0, r4, #0
     movs	r1, #7
     movs	r3, #0
-    bl	ShowEffectActivationDialogue
+    bl	SayDuelQuote
     ldr	r0, [r6, #0]
     lsl	r0, r0, #13
     lsr	r0, r0, #26

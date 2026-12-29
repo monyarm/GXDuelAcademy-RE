@@ -3,6 +3,7 @@
 
 #include "structs/CardEffectArgs.h"
 #include "structs/CardListData.h"
+#include "structs/CardListParams.h"
 #include "structs/CardPosition.h"
 
 /* what the duel screen is showing (DuelState.screen_state, run by RunDuelScreenState) */
@@ -138,7 +139,7 @@ struct DuelState
     u16 details_location:8;
     u8 looking_at_field:1; /* while a card list waits */
     u32 list_step:4 __attribute__((packed));
-    u16 effect_list_source:4; /* enum EffectListSource, what StartEffectCardList fills the list with */
+    EffectListSource16 effect_list_source:4;
     u16 later_step:8;
     u16 unused_20_14:2;
     u8 unused_22[2];
@@ -168,10 +169,9 @@ struct DuelState
     u16 unused_438_10:6;
     u8 unused_43A;
     char message[0x201]; /* what a duelist says (ReplaceMonsterOrSpellInTemplate) */
-    u16 shown_quotes; /* one bit per duel quote situation already shown (ShowEffectActivationDialogue) */
-    /* the card location each duel quote is about, 0xFF for none; [8] is the winning_attack situation's,
-       the strongest attack target location FindStrongestAttackTarget finds */
-    u8 quote_targets[15];
+    u16 shown_quotes;    /* a bit per enum DuelQuote: SayDuelQuote does not say it again */
+    /* the location of the card that says it, by enum DuelQuote; only used for QUOTE_DIRECT_ATTACK */
+    u8 quote_cards[15];
     u8 unused_64D[3];
 };
 ASSERT_SIZE(DuelState, 0x650);

@@ -367,7 +367,8 @@ CARD_ART_BINS := $(foreach d,cards card_thumbs,$(foreach stem,$(CARD_ART_STEMS),
 check-data:
 	python3 tools/validate_data.py
 
-check-tools:
+# the tests compile the struct headers, which include generated ones
+check-tools: $(STRUCT_OFFSETS_INC) $(PACKS_INC)
 	python3 tools/selftest.py
 
 # C through clang-format (.clang-format), asm through tools/asmfmt.py; gba_bits.h is
@@ -817,7 +818,7 @@ $(C_S_FILES): | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(SHEETS_H) $(STRING_HE
 # the struct headers include them for their enum-typed fields
 $(STAMP_DIR)/struct_offsets.stamp: | $(ENUM_HEADERS) $(CARD_IDS_H)
 $(STAMP_DIR)/format_enums.stamp: tools/format_enums.py tools/gxda/card_frames.py $(TYPES_CSVS) tools/gxda/events.py tools/gxda/duels.py tools/gxda/story_decks.py tools/gxda/tokens.py $(DATA_DIR)/tokens.json $(DATA_DIR)/duels.json $(STORY_DECKS_YDK) $(CHARACTERS_JSON) $(SHOP_PACKS) $(CARD_JSON) \
-                                 $(DATA_DIR)/locations.jsonc $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/event_names.jsonc $(DATA_DIR)/flags.jsonc $(DATA_DIR)/sfx_direct.json tools/gxda/songs.py $(MUSIC_MIDIS) $(DATA_DIR)/strings/05_rank_system.json
+                                 $(DATA_DIR)/locations.jsonc $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/event_names.jsonc $(DATA_DIR)/flags.jsonc $(DATA_DIR)/sfx_direct.json $(DATA_DIR)/duel_quote_situations.jsonc tools/gxda/songs.py $(MUSIC_MIDIS) $(DATA_DIR)/strings/05_rank_system.json
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)/include
 	python3 tools/format_enums.py
 	@touch $@

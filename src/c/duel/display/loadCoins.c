@@ -17,7 +17,7 @@ void LoadCoins(void) {
     struct ObjAnime *heads, *tails;
     u16 *colors;
 
-    SysState.gfx_flags = 1;
+    SysState.gfx_flags = GFX_SPRITES;
     REG_DISPCNT = 0;
     BgResetOffsets();
     CopyTilesToObjColumns(OBJ_TILE_ADDRESS(0x3D0), ui_duel_arrow_parts + 0xA0, 1, 1, 4);

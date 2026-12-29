@@ -76,9 +76,18 @@ enum WinReason
     WIN_REASON_TIME_UP = 6,
 } __attribute__((packed));
 
+/* SysState.gfx_flags; screens also set bits 1 and 5, which nothing reads */
+enum GfxFlag
+{
+    GFX_SPRITES = 1,          /* UploadOam copies the sprites each frame */
+    GFX_COPY_BY_CPU = 0x1000, /* CopyData, else by DMA */
+    GFX_COPY_BY_BIOS = 0x2000,
+};
+typedef enum GfxFlag GfxFlag16 __attribute__((mode(HI)));
+
 struct SysState
 {
-    u32 random_seed; /* Random() state */
+    u32 random_seed;       /* Random() state */
     u8 irq_handler[0x140]; /* copied IrqHandler, the interrupt vector */
     /* 1: a VBlank came, 2: its handler is running (VBlankIntr); the doubled reads of the original's
        code show a volatile bitfield */
@@ -94,7 +103,7 @@ struct SysState
     u16 repeat_delay:5;
     u16 key_log_next:6; /* only counts to 15 */
     u16 key_log[16];    /* the last keys pressed (IsKonamiCodeEntered) */
-    u16 gfx_flags;
+    GfxFlag16 gfx_flags;
     u8 unused_176[0x46];
     struct ObjAffine *obj_affine; /* the OAM copy, seen as its affine parameters */
     struct LinkQueue *link_queue;
@@ -142,12 +151,12 @@ struct SysState
     u16 practical_exam_grade:9 __attribute__((packed));
     u8 unused_210_4:4;
     u8 unused_211[1];
-    u16 event; /* the script the room screen starts with */
-    u16 unused_214;   /* cleared on map entry and each day; never read */
+    u16 event;         /* the script the room screen starts with */
+    u16 unused_214;    /* cleared on map entry and each day; never read */
     u16 unused_216[4]; /* likewise */
-    u16 days_passed; /* since the date was last shown (AdvanceTime) */
-    u16 map_area;    /* the map cursor starts there; 0xFFFF: where the player is */
-    u8 date_shown:1; /* today's, on a black screen (ShowDate) */
+    u16 days_passed;   /* since the date was last shown (AdvanceTime) */
+    u16 map_area;      /* the map cursor starts there; 0xFFFF: where the player is */
+    u8 date_shown:1;   /* today's, on a black screen (ShowDate) */
     u8 room_visited
         :2; /* in this part of the day; 2 and 3 after a mail on the last night of the week (LeaveRoomForWeekend) */
     u8 advance_day_pending:1;

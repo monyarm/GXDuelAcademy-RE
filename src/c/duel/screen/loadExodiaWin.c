@@ -10,7 +10,7 @@ void PlayMusic(u32);
 
 void LoadExodiaWin(void) {
     REG_DISPCNT = 0;
-    SysState.gfx_flags = 1;
+    SysState.gfx_flags = GFX_SPRITES;
     FastClearMemory(BG_TILE_ADDRESS(3, 0xC0), 0x1400);
     REG_BG0CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(30) | BGCNT_8BPP | BGCNT_REG_64x32;
     REG_BG1CNT = BGCNT_PRIO(3) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(29) | BGCNT_8BPP;

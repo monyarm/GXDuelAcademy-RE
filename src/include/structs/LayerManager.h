@@ -61,6 +61,7 @@ enum LayersFlag
     LAYERS_NOT_DRAWN = 1,
     LAYERS_TALK_ONCE = 2, /* ANIM_MOUTH_TALKING does not start again when it ends */
 };
+typedef enum LayersFlag LayersFlag16 __attribute__((mode(HI)));
 
 /* the animations of a layer's eyes and mouth */
 enum LayerAnim
@@ -75,8 +76,8 @@ enum LayerAnim
 struct LayerManager
 {
     u8 unused_0[4];
-    u16 count;     /* 1 or 2 */
-    u16 flags;     /* enum LayersFlag */
+    u16 count; /* 1 or 2 */
+    LayersFlag16 flags;
     u16 load_step; /* of LoadLayer: body, face, animations */
     u16 anim_speed; /* sixteenths of an animation step a frame; the upper byte holds those left over (UpdateLayers) */
     struct Layer layers[2];

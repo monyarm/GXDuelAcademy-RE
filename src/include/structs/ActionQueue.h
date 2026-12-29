@@ -34,7 +34,7 @@ struct ActionQueue
     u8 move_count;
     u8 unused_D65[11];
 };
-ASSERT_SIZE(ActionQueue, 0xD70); /* cleared by _F_08022B6C */
+ASSERT_SIZE(ActionQueue, 0xD70); /* cleared by ClearDuel */
 
 extern struct ActionQueue ActionQueue;
 

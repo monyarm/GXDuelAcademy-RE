@@ -104,7 +104,7 @@ InflictBattleDamage:
     movs	r1, #13
     movs	r2, #0
     movs	r3, #0
-    bl	ShowEffectActivationDialogue
+    bl	SayDuelQuote
 .L_skip_5:
     movs	r0, #42
     cmp	r6, #0
@@ -130,7 +130,7 @@ InflictBattleDamage:
     movs	r1, #12
     movs	r2, #0
     movs	r3, #0
-    bl	ShowEffectActivationDialogue
+    bl	SayDuelQuote
 .L_skip_11:
     ldr	r2, =SysState
     movs	r0, #130

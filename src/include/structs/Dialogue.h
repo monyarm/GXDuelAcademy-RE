@@ -1,10 +1,29 @@
 #ifndef DIALOGUE_H
 #define DIALOGUE_H
 
+/* Dialogue.flags */
+enum DialogueFlag
+{
+    DIALOGUE_IN_USE = 1,
+    DIALOGUE_WINDOW = 3 << 1, /* enum DialogueWindow */
+    DIALOGUE_SLOW = 8,        /* the window takes 10 frames to open and to close */
+};
+
+enum DialogueWindow
+{
+    DIALOGUE_WINDOW_NONE = 0,
+    DIALOGUE_WINDOW_AT_ONCE = 1,
+    DIALOGUE_WINDOW_GROWS = 2, /* from the middle */
+};
+#define WINDOW_FLAG(window) ((window) << 1)
+
+/* what DrawDialogueBoxRect draws, in tiles */
+#define DIALOGUE_RECT(x, y, width, height) (((x) | (y) << 8) | ((width) | (height) << 8) << 16)
+
 /* a text box and the text it shows (SysState.dialogue) */
 struct Dialogue
 {
-    u32 flags;
+    enum DialogueFlag flags;
     s32 result; /* DialogUpdateAndCheckBusy returns it at the end */
     u8 bg;
     u8 palette;

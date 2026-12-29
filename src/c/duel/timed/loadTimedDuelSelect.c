@@ -32,7 +32,7 @@ void LoadTimedDuelSelect(void) {
     SetTextCanvas(TimedDuelTextCanvas);
     ClearSprites(TimedDuelSprites);
     REG_DISPCNT = 0;
-    SysState.gfx_flags = 1;
+    SysState.gfx_flags = GFX_SPRITES;
     REG_BG0CNT = BGCNT_PRIO(3) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(0);
     REG_BG1CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(1) | BGCNT_REG_64x32;
     REG_BG3CNT = BGCNT_PRIO(0) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(3);

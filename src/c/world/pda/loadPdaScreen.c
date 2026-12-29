@@ -16,7 +16,7 @@ void ShowPdaScreen(void);
 void DrawPdaPageHeader(void);
 
 void LoadPdaScreen(void) {
-    SysState.gfx_flags = 1;
+    SysState.gfx_flags = GFX_SPRITES;
     SetTextCanvas(PdaTextCanvas);
     ClearSprites(PdaSprites);
     REG_DISPCNT = 0;

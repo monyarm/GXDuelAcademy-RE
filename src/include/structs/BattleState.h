@@ -1,6 +1,8 @@
 #ifndef BATTLE_STATE_H
 #define BATTLE_STATE_H
 
+#include "card_types.h"
+
 /* what the display of a battle shows of a player's side; in one halfword, 8 bits for each player */
 enum BattleShown
 {
@@ -9,13 +11,15 @@ enum BattleShown
     BATTLE_SHOWS_DESTROYED = 4,
     BATTLE_SHOWS_DAMAGE = 8,
 };
+typedef enum BattleShown BattleShown16 __attribute__((mode(HI)));
 #define BATTLE_SHOWS(shown, what, player) ((shown) & (what) << (player) * 8)
 
 /* one player's side of a battle */
 struct BattleSide
 {
-    u8 location;       /* the card being compared, LOCATION_NONE if there is none */
-    u8 race_attribute; /* the card's race (bits 0..4) and attribute (bits 5..7), as DuelCard stores them */
+    u8 location; /* the card being compared, LOCATION_NONE if there is none */
+    enum Type race:5;
+    enum Attribute attribute:3;
     u8 unused_2[2];
     s32 atk;          /* its ATK when the attack was declared */
     s32 def;          /* its DEF when the attack was declared */
@@ -55,13 +59,13 @@ struct BattleState
     struct BattleSide sides[2];
     u8 unused_40[4];
     s32 values[2]; /* what the battle picture compares, by player */
-    u16 shown;     /* enum BattleShown */
+    BattleShown16 shown;
     u8 unused_4E[2];
     u8 unused_50[0xC];
     u8 monsters[5]; /* the attacked player's when the attack was declared, LOCATION_NONE for an empty zone */
     u8 unused_61[3];
 };
-ASSERT_SIZE(BattleState, 0x64); /* cleared by _F_08022B6C */
+ASSERT_SIZE(BattleState, 0x64); /* cleared by ClearDuel */
 
 extern struct BattleState BattleState;
 extern struct BattleState AiBattleState; /* an attack the AI tries out (WeighAttack) */

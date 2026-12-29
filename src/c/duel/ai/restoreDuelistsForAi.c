@@ -1,8 +1,7 @@
 #include "global.h"
+#include "structs/AiWork.h"
 #include "structs/Duelist.h"
 
-extern u32 AiSavedDuelists;
-
 void RestoreDuelistsForAi(void) {
-    LoadDataInWordChuncks(&Duelist, &AiSavedDuelists, 22060);
+    LoadDataInWordChuncks(&Duelist, &AiSavedDuelists, sizeof(AiSavedDuelists));
 }

@@ -14,6 +14,6 @@ void DrawCalendarPicture(s32 column, s32 row, s32 picture, u16 dimmed) {
     y = row * 19 + 40;
     if (picture <= 19) tile = picture % 10 + picture / 10 * 32 + tile;
     else tile = (picture - 20) % 5 * 2 + ((picture - 20) / 5 + 2) * 32 + tile;
-    AddOamEntry(SCREEN_POSITION(x, y), picture > 19 ? 0x4000 : 0,
-                tile + ((calendar_column_shifts[column] + shift) << 12) + 0x400);
+    AddOamEntry(SCREEN_POSITION(x, y), picture > 19 ? OBJ_16x8 : OBJ_8x8,
+                tile + OBJ_TILE(0, 0, calendar_column_shifts[column] + shift) + OBJ_TILE(0, 1, 0));
 }

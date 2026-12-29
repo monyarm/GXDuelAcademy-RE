@@ -48,8 +48,7 @@ enum EffectOrigin
 typedef enum EffectOrigin EffectOrigin16 __attribute__((mode(HI)));
 
 /* A link of the effect chain (EffectContext.chain), and what the card-effect dispatchers (EffectDispatchCondition/Execute) and the per-card
-   handlers receive in r0.  Layout from the handlers' accesses
-   (_F_0803B2F4 matches with it). */
+   handlers receive in r0.  Layout from the handlers' accesses. */
 struct CardEffectArgs
 {
     u16 player:1;

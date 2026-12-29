@@ -16,6 +16,7 @@ enum SpriteFlag
     SPRITE_MOSAIC = 0x1000,
     SPRITE_8BPP = 0x2000,
 };
+typedef enum SpriteFlag SpriteFlag16 __attribute__((mode(HI)));
 
 /* made by AllocateSprite */
 struct Sprite
@@ -27,7 +28,7 @@ struct Sprite
     u16 tile:12;
     u16 palette:4;
     u16 shape; /* of sprite_shapes */
-    u16 flags;
+    SpriteFlag16 flags;
     u16 scale_x; /* 0x100: full size */
     u16 scale_y;
     u16 angle;
@@ -40,7 +41,7 @@ ASSERT_SIZE(Sprite, 0x1C);
 /* what SysState.sprites points at */
 struct SpriteList
 {
-    u16 flags;           /* 1: draw nothing, 2: all with mosaic, 4: all blended */
+    u16 flags;                    /* 1: draw nothing, 2: all with mosaic, 4: all blended */
     u16 depth_ends[SPRITE_COUNT]; /* counting sort by depth (DrawSprites) */
     u8 unused_102[2];
     u8 oam[0x404];

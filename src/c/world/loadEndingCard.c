@@ -31,7 +31,7 @@ s32 LoadEndingCard(void) {
     BgResetOffsets();
     FadeScreenToBlack();
     REG_DISPCNT = 0;
-    SysState.gfx_flags = 1;
+    SysState.gfx_flags = GFX_SPRITES;
     REG_BG0CNT = BGCNT_PRIO(0) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(31);
     REG_BG2CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(29);
     REG_BG3CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(30);

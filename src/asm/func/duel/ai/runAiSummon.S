@@ -211,7 +211,7 @@ RunAiSummon:
     add	r0, r4, #0
     movs	r1, #2
     movs	r3, #0
-    bl	ShowEffectActivationDialogue
+    bl	SayDuelQuote
     ldr	r1, =AiState
     movs	r0, #100
     strb	r0, [r1, #3]
@@ -269,7 +269,7 @@ RunAiSummon:
     add	r0, r4, #0
     movs	r1, #2
     movs	r3, #0
-    bl	ShowEffectActivationDialogue
+    bl	SayDuelQuote
 .L_loop_4:
     movs	r0, #1
     b	.L_skip_24
@@ -457,7 +457,7 @@ RunAiSummon:
     add	r0, r4, #0
     movs	r1, #3
     movs	r3, #0
-    bl	ShowEffectActivationDialogue
+    bl	SayDuelQuote
     ldr	r1, =AiState
     movs	r0, #100
     strb	r0, [r1, #3]
@@ -509,7 +509,7 @@ RunAiSummon:
     add	r0, r4, #0
     movs	r1, #5
     movs	r3, #0
-    bl	ShowEffectActivationDialogue
+    bl	SayDuelQuote
     ldrb	r4, [r5, #0]
     movs	r0, #1
     bl	FindEmptySpellTrapZone
@@ -540,7 +540,7 @@ RunAiSummon:
     add	r0, r4, #0
     movs	r1, #7
     movs	r3, #0
-    bl	ShowEffectActivationDialogue
+    bl	SayDuelQuote
     ldr	r0, =ACTION_PLAYER_1 | ACTION_UNK_58
     ldrb	r1, [r5, #0]
     bl	QueueActionParam
@@ -610,7 +610,7 @@ RunAiSummon:
     add	r0, r4, #0
     movs	r1, #5
     movs	r3, #0
-    bl	ShowEffectActivationDialogue
+    bl	SayDuelQuote
     ldrb	r4, [r6, #0]
     movs	r0, #1
     bl	FindEmptySpellTrapZone
@@ -644,7 +644,7 @@ RunAiSummon:
     add	r0, r4, #0
     movs	r1, #7
     movs	r3, #0
-    bl	ShowEffectActivationDialogue
+    bl	SayDuelQuote
 .L_skip_40:
     ldr	r0, =0x80400000
     ldrb	r6, [r6, #0]

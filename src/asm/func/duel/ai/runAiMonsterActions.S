@@ -497,7 +497,7 @@ RunAiMonsterActions:
     add	r0, r4, #0
     movs	r1, #6
     movs	r3, #0
-    bl	ShowEffectActivationDialogue
+    bl	SayDuelQuote
     ldr	r0, =0x80600000
     orr	r0, r5
     movs	r1, #0

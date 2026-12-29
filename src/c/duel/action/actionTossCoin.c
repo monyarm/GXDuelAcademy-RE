@@ -1,7 +1,7 @@
 #include "global.h"
 #include "game/action.h"
 
-/* toss a coin after a call; parameters: the side it falls on and the side that was called (_F_0806A9D4) */
+/* toss a coin after a call; parameters: the side it falls on and the side that was called (CallCoinToss) */
 void ActionTossCoin(void) {
     u32 coin, shown;
     switch (ActionQueue.step) {

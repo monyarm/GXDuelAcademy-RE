@@ -225,7 +225,7 @@ RunPowerBondDemoScript:
     movs	r1, #14
     movs	r2, #0
     movs	r3, #0
-    bl	ShowEffectActivationDialogue
+    bl	SayDuelQuote
     b	.L_skip_3
 .L_case_12:
     ldr	r7, =TargetSelect - Duelist + TargetSelect_duel_music_enabled

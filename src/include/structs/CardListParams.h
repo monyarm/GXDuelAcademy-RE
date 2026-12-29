@@ -18,6 +18,18 @@ enum CardListPurpose
     LIST_REMOVE_COUNTERS = 9,
     LIST_PURPOSE_TWO_BYTES = 0xFFF, /* no value: gives the packed enum its size */
 } __attribute__((packed));
+/* what StartEffectCardList fills the card list with before */
+enum EffectListSource
+{
+    EFFECT_LIST_FUSION_DECK = 1,
+    EFFECT_LIST_DECK = 2,
+    EFFECT_LIST_GRAVEYARD = 3,
+    EFFECT_LIST_REMOVED = 4,
+    EFFECT_LIST_HAND = 5,
+    EFFECT_LIST_EMPTY = 6,
+};
+typedef enum EffectListSource EffectListSource16 __attribute__((mode(HI)));
+
 /* the purpose LIST_SHOWN with the pile that is shown (enum EffectListSource) and whose it is */
 #define LIST_SHOWN_PILE(pile, player) (((player) & 1) << 15 | ((pile) & 15) << 11)
 /* the parts of what InitCardListScreen is given, and of CardListParams.pile */

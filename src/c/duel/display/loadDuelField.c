@@ -40,7 +40,7 @@ s32 LoadDuelField(void) {
     FastClearMemory(&VRAM, 0x2000);
     FastClearMemory(BG_MAP(8), 0x800);
     REG_DISPCNT = 0;
-    SysState.gfx_flags = 1;
+    SysState.gfx_flags = GFX_SPRITES;
     REG_BG0CNT = BGCNT_PRIO(0) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(0);
     REG_BG1CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(1);
     REG_BG2CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(2);

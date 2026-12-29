@@ -160,14 +160,14 @@ def numeric(expr: str) -> str:
             if os.path.exists(CONSTS) else {}
         _ALL = dict(re.findall(r'^\.equ (\w+), (0x[0-9a-f]+)$', open(ALL_CONSTS).read(), re.M)) \
             if os.path.exists(ALL_CONSTS) else {}
-    names = re.findall(r'[A-Za-z_]\w*', expr)
+    names = re.findall(r'\b[A-Za-z_]\w*', expr)
     if not names:
         return expr
     if all(n in _NUMS for n in names):
-        v = eval(re.sub(r'[A-Za-z_]\w*', lambda m: _NUMS[m[0]], expr), {'__builtins__': {}})
+        v = eval(re.sub(r'\b[A-Za-z_]\w*', lambda m: _NUMS[m[0]], expr), {'__builtins__': {}})
         return f'0x{v & 0xFFFFFFFF:08X}'
     if all(n in _ALL for n in names):    # an offset between two addresses (`WeekDay - SaveData`)
-        v = eval(re.sub(r'[A-Za-z_]\w*', lambda m: _ALL[m[0]], expr), {'__builtins__': {}}) & 0xFFFFFFFF
+        v = eval(re.sub(r'\b[A-Za-z_]\w*', lambda m: _ALL[m[0]], expr), {'__builtins__': {}}) & 0xFFFFFFFF
         if v < 0x02000000:
             return f'0x{v:08X}'
     return expr

@@ -9,6 +9,7 @@ enum OptionPickerFlag
     OPTION_PICKER_MOSAIC = 4,
     OPTION_PICKER_CHANGE = 12, /* mask */
 };
+typedef enum OptionPickerFlag OptionPickerFlag16 __attribute__((mode(HI)));
 
 enum OptionPickerStep
 {
@@ -32,7 +33,7 @@ struct OptionPicker
     u8 x; /* of its center (sprites) */
     u8 y;
     s16 timer; /* of the change */
-    u16 flags; /* enum OptionPickerFlag */
+    OptionPickerFlag16 flags;
     u8 unused_E[2];
     const char *const *texts;
     const void *const *icons; /* four tiles before each text, or NULL */

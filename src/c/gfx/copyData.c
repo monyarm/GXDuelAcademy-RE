@@ -4,9 +4,9 @@
 
 /* copies by the CPU, the BIOS or DMA, whatever SysState.gfx_flags asks for */
 void CopyData(void *dst, const void *src, s32 size) {
-    if (SysState.gfx_flags & 0x1000) {
+    if (SysState.gfx_flags & GFX_COPY_BY_CPU) {
         LoadDataInWordChuncks(dst, src, size);
-    } else if (SysState.gfx_flags & 0x2000) {
+    } else if (SysState.gfx_flags & GFX_COPY_BY_BIOS) {
         CpuSet(src, dst, CPU_SET_COUNT(size / 2));
     } else {
         while (size > 0x3FF) {

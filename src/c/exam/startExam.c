@@ -11,7 +11,7 @@ void ExamVBlank(void);
 s32 StartExam(void) {
     struct ExamScreen *screen = SysState.exam_screen;
 
-    SysState.gfx_flags = 1;
+    SysState.gfx_flags = GFX_SPRITES;
     REG_DISPCNT = 0;
     ResetBgAffine();
     BgResetOffsets();

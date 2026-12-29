@@ -11,6 +11,13 @@ enum TextBoxStep
     TEXT_BOX_STEP_TWO_BYTES = 0xFFF, /* no value: gives the packed enum its size */
 } __attribute__((packed));
 
+enum TextBoxFlag
+{
+    TEXT_BOX_ON_BG = 1,
+    TEXT_BOX_LARGE_FONT = 2,
+    TEXT_BOX_WAIT = 4, /* stays until told to close, not until A is pressed or R held */
+};
+
 /* a framed box with a text in it, on a BG or made of sprites (SysState.text_box; 0x08003CFC..0x08004968) */
 struct TextBox
 {
@@ -25,7 +32,7 @@ struct TextBox
     u16 width;
     u16 height;
     u8 unused_12[2];
-    u32 flags; /* enum TextBoxFlag */
+    enum TextBoxFlag flags;
     void *canvas;
     enum TextBoxStep step;
     u16 timer;
@@ -37,13 +44,6 @@ struct TextBox
     u16 offset; /* added to y (low byte) and x (high byte), both signed */
 };
 ASSERT_SIZE(TextBox, 0x28);
-
-enum TextBoxFlag
-{
-    TEXT_BOX_ON_BG = 1,
-    TEXT_BOX_LARGE_FONT = 2,
-    TEXT_BOX_WAIT = 4, /* stays until told to close, not until A is pressed or R held */
-};
 
 /* the frame's tiles and palette; one entry */
 struct TextBoxStyle

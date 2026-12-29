@@ -203,7 +203,7 @@ RunAiSpellActivation:
     add	r0, r4, #0
     movs	r1, #5
     movs	r3, #0
-    bl	ShowEffectActivationDialogue
+    bl	SayDuelQuote
     movs	r0, #1
     bl	FindEmptySpellTrapZone
     movs	r1, #132

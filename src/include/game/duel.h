@@ -2,6 +2,7 @@
 #define GAME_DUEL_H
 
 #include "card_frames.h"
+#include "structs/CardListParams.h"
 
 /* the other duelist (players are 0 and 1) */
 #define OPPONENT(player) (1 - (player))
@@ -102,8 +103,8 @@ enum CardDestination
 /* extra low bits of SendCardToGraveyard's flags (combined with CardDestination) */
 enum CardMoveFlag
 {
-    CARD_MOVE_TRIBUTED = 0x80,  /* TributeCard */
-    CARD_MOVE_DESTROYED = 0x40, /* a destruction: DestroyCard and effects that destroy then move */
+    CARD_MOVE_TRIBUTED = 0x80,       /* TributeCard */
+    CARD_MOVE_DESTROYED = 0x40,      /* a destruction: DestroyCard and effects that destroy then move */
     CARD_MOVE_SOURCE_SPELL = 0x1000, /* added by SendCardToGraveyard for a source that is a Spell */
     CARD_MOVE_SOURCE_TRAP = 0x2000,  /* the same for a Trap */
 };
@@ -187,7 +188,7 @@ enum Action
     ACTION_REFRESH_CARD_STATS =
         3, /* ActionRefreshCardStats: the same with screen effect 1 (action 1 plays effect 2) */
     ACTION_SHOW_MESSAGE = 4,      /* parameters: the address of the text, low halfword first */
-    ACTION_POINT_TO_ZONE = 7, /* point at the monster zone just blocked */
+    ACTION_POINT_TO_ZONE = 7,     /* point at the monster zone just blocked */
     ACTION_FIX_CURSOR_INFO = 8,   /* parameters: the card shown at the bottom of the field, on */
     ACTION_TOSS_COIN = 9,         /* parameters: the side it falls on, the side that was called */
     ACTION_TOSS_THREE_COINS = 10, /* parameter: how many show heads */
@@ -250,17 +251,18 @@ enum Action
     ACTION_CLEAR_SPELL_COUNTERS = 70,
     ACTION_SET_SUMMON_FLAGS = 71, /* parameters: the card, enum SummonFlags */
     /* links between cards (DuelCard.link_target, linked_by); parameters: card, linked card, kind */
-    ACTION_LINK_EQUIP = 72, /* kind 1 */
+    ACTION_LINK_EQUIP = 72,      /* kind 1 */
     ACTION_LINK_EQUIP_CARD = 73, /* links a card with kind 2, or undoes it */
     ACTION_LINK_CARD = 74,
     ACTION_LINK_CARD_OR_ZONE = 75, /* the "linked card" of Ground Collapse and Ojama King is a blocked zone */
     ACTION_UNLINK_CARD = 76,
-    ACTION_UNLINK_CARD_WITH_TEMPORARY_LINKS = 77, /* removes reciprocal links after a temporary stat boost ends */
+    ACTION_UNLINK_CARD_WITH_TEMPORARY_LINKS =
+        77, /* removes reciprocal links after a temporary stat boost ends */
     ACTION_CLEAR_LINKED_BY = 78,
     ACTION_SET_CARD_NEGATED = 79, /* parameters: the card, 1 to set CARD_FLAG_NEGATED or 0 to clear it */
     ACTION_NEGATE = 80,
-    ACTION_SET_LIFETIME = 81,      /* DuelCard.lifetime */
-    ACTION_END_LINKS_OF_KIND = 83, /* parameters: the card linked to, the kind of link */
+    ACTION_SET_LIFETIME = 81,          /* DuelCard.lifetime */
+    ACTION_END_LINKS_OF_KIND = 83,     /* parameters: the card linked to, the kind of link */
     ACTION_SET_ATTACK_LOCK_TURNS = 82, /* sets how many turns a monster cannot attack */
     ACTION_SHOW_HAND_CARD = 84,
     ACTION_SHOW_SUMMONED_MONSTER = 85, /* card cut-in for a monster summoned or flipped face-up */
@@ -273,7 +275,7 @@ enum Action
     ACTION_ATTACK_DIRECTLY = 97,
     ACTION_END_BATTLE = 100,
     ACTION_ZERO_ATTACKER_ATK = 101, /* Fairy Box: the attacker's ATK becomes 0 for this battle */
-    ACTION_NEGATE_ATTACK = 102, /* parameter: the attacker; the battle goes to its last step */
+    ACTION_NEGATE_ATTACK = 102,     /* parameter: the attacker; the battle goes to its last step */
     /* parameters: who speaks and, in the high byte, with which picture; the address of the text */
     ACTION_SHOW_CUT_IN = 256,
     ACTION_DUELIST_SPEAKS = 257,
@@ -312,7 +314,7 @@ void QueueActionParam(u16 action, u16 param);
 /* no effect goes on, and the next phase step is the end of the duel */
 #define END_DUEL()                                   \
     EffectContext.pending_count = 0;                 \
-    EffectContext.chain.initial_length = 0;                 \
+    EffectContext.chain.initial_length = 0;          \
     EffectContext.chain.length = 0;                  \
     EffectContext.resolve_step = 0;                  \
     EffectContext.respond_step = 0;                  \
@@ -367,17 +369,6 @@ enum NormalSummonWays
     NORMAL_SUMMON_ALLOWED = 1, /* by the card itself */
     NORMAL_SUMMON_NOW = 2,
     NORMAL_SUMMON_WITH_TRIBUTE = 4,
-};
-
-/* what StartEffectCardList fills the card list with before */
-enum EffectListSource
-{
-    EFFECT_LIST_FUSION_DECK = 1,
-    EFFECT_LIST_DECK = 2,
-    EFFECT_LIST_GRAVEYARD = 3,
-    EFFECT_LIST_REMOVED = 4,
-    EFFECT_LIST_HAND = 5,
-    EFFECT_LIST_EMPTY = 6,
 };
 
 #endif

@@ -1,21 +1,24 @@
 #include "global.h"
+#include "characters.h"
 #include "game/duel.h"
 #include "structs/DuelField.h"
 #include "structs/DuelState.h"
 
-/* AiWork lies behind DuelState */
-struct AiDuelState
+/* the original also stores the location far behind DuelState, in the copy of the Duelists the AI keeps; nothing reads
+   it there */
+struct BehindDuelState
 {
-    u8 unk_0[0xE3E];
-    u8 unk_E3E;
+    u8 unused_0[0xE3E];
+    u8 strongest_monster;
 };
 
-void FindStrongestAttackTarget(void) {
+/* the duelists may say everything again; "direct attack" is for the opponent's strongest monster */
+void ResetDuelQuotes(void) {
     s32 i;
     u32 best, location, atk;
 
     DuelState.shown_quotes = 0;
-    for (i = 0; i < 15; i++) DuelState.quote_targets[i] |= 0xFF;
+    for (i = 0; i < (s32)ARRAY_SIZE(DuelState.quote_cards); i++) DuelState.quote_cards[i] |= LOCATION_NONE;
     best = 0;
     location = 0xFF;
     for (i = 0; i < 5; i++) {
@@ -30,6 +33,6 @@ void FindStrongestAttackTarget(void) {
             location = at;
         }
     }
-    ((struct AiDuelState *)&DuelState)->unk_E3E = location;
-    DuelState.quote_targets[8] = location;
+    ((struct BehindDuelState *)&DuelState)->strongest_monster = location;
+    DuelState.quote_cards[QUOTE_DIRECT_ATTACK] = location;
 }

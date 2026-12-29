@@ -54,5 +54,5 @@ void InitSystem(void) {
     SysState.repeat_delay = 20;
     SysState.on_ds = IsRunningOnDs();
     InitSoundWithTwoEchoUnits(Dma1IrqSlot, Dma1IrqSlot + 4, TextState.echo_buffer);
-    SysState.gfx_flags = 1;
+    SysState.gfx_flags = GFX_SPRITES;
 }

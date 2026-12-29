@@ -1,6 +1,17 @@
 #ifndef SCRIPTED_DUEL_H
 #define SCRIPTED_DUEL_H
 
+/* the commands of a script that are no enum Action; what else it names is queued as an action with its three parameters */
+enum ScriptCommand
+{
+    SCRIPT_END = 0,
+    SCRIPT_SHOW_CARD_DETAILS = 516, /* parameter: the card's location */
+    SCRIPT_ACTIVATE_CARD = 517,     /* parameters: its location, its target as a word */
+    SCRIPT_DISCARD = 521,           /* parameters: the player, how many cards */
+    SCRIPT_NORMAL_SUMMON = 522,     /* parameters: the card's location, up to two tributes, face-up */
+    SCRIPT_SET_TURN_PLAYER = 532,
+};
+
 /* a duel that plays by itself: a tutorial (PlayDemoDuel) */
 struct ScriptedDuel
 {

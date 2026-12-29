@@ -449,7 +449,7 @@ EffectRitualSummon:
     add	r0, r4, #0
     movs	r1, #3
     movs	r3, #0
-    bl	ShowEffectActivationDialogue
+    bl	SayDuelQuote
     b	.L_case_3
     .ltorg
 .L_case_4:

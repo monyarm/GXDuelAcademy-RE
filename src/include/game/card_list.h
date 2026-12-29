@@ -67,7 +67,9 @@ enum CardListCommand
 } __attribute__((packed));
 
 /* with the key LIST_COMMAND_SORT sorts by */
-#define SORT_DESCENDING 0x8000
+#define SORT_DESCENDING              0x8000
+#define SORT_ORDER(argument)         ((argument) & (SORT_DESCENDING - 1))
+#define SORT_IS_DESCENDING(argument) ((argument) >> 15)
 
 /* the entries of a card list's menu, by their picture; the bits of CardListScreen.menu_entries */
 enum ListMenuEntry
@@ -114,7 +116,7 @@ struct CardListQueue
 {
     u8 box_moving:1;
     u8 dialog_open:1; /* RunListDialog instead of commands and keys */
-    u8 unused_0_2:1; /* read by RunTutorialStep; never set (always 0) */
+    u8 unused_0_2:1;  /* read by RunTutorialStep; never set (always 0) */
     u16 first:8 __attribute__((packed));
     u16 end:8 __attribute__((packed));
     u32 unused_0_19:13; /* padding of the header word */
@@ -123,8 +125,8 @@ struct CardListQueue
         enum CardListCommand command;
         u8 unused_1; /* alignment before args */
         u16 args[3];
-    } commands[32]; /* used in a ring */
-    u8 step;        /* of the running command */
+    } commands[32];   /* used in a ring */
+    u8 step;          /* of the running command */
     u8 unused_105[3]; /* padding to 4 bytes */
 };
 

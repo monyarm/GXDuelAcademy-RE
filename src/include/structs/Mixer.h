@@ -9,6 +9,7 @@ enum MixerVoiceFlag
     MIXER_VOICE_LOOP = 1 << 6,
     MIXER_VOICE_PLAYING = 1 << 7
 };
+typedef enum MixerVoiceFlag MixerVoiceFlag8 __attribute__((mode(QI)));
 
 struct MixerVoice
 {
@@ -16,8 +17,8 @@ struct MixerVoice
     s32 left; /* bytes until the end or the loop */
     u16 step; /* of the phase per output sample; 4096: one byte */
     u16 phase;
-    u16 sample;      /* bit 15: of the direct bank, else of the archive */
-    u8 flags;        /* enum MixerVoiceFlag */
+    u16 sample; /* bit 15: of the direct bank, else of the archive */
+    MixerVoiceFlag8 flags;
     u8 volume;       /* of the note, before the pan */
     u8 volume_right; /* 128: full */
     u8 volume_left;

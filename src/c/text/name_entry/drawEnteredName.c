@@ -4,7 +4,7 @@
 #include "structs/ScreenWork.h"
 void DrawEnteredName(void) {
     s32 i;
-    const u8 *text = (u8 *)&ScreenWork + 4;
+    const u8 *text = NAME_ENTRY_SCREEN->name;
     s32 x = 2;
     s32 y = 6;
     u16 *map;

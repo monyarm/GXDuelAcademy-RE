@@ -11,7 +11,7 @@ u16 OpenDialogueBox(void) {
 
     if (text != NULL) {
         if (!text->step_started) {
-            text->countdown = text->flags & 8 ? 10 : 1;
+            text->countdown = text->flags & DIALOGUE_SLOW ? 10 : 1;
             text->step_started = 1;
         }
         text->countdown--;
@@ -21,17 +21,17 @@ u16 OpenDialogueBox(void) {
                               : text->countdown < 0                          ? 0
                                                                              : text->countdown;
         }
-        switch (text->flags & 6) {
-            case 2:
+        switch (text->flags & DIALOGUE_WINDOW) {
+            case WINDOW_FLAG(DIALOGUE_WINDOW_AT_ONCE):
                 break;
-            case 4: {
+            case WINDOW_FLAG(DIALOGUE_WINDOW_GROWS): {
                 u8 x = text->position, y = HIGH_BYTE(text->position);
                 u32 width = LOW_BYTE(text->size);
                 u8 height = HIGH_BYTE(text->size);
 
                 width -= Div(text->countdown * width, 10);
                 x += (LOW_BYTE(text->size) - width) / 2;
-                DrawDialogueBoxRect((x | y << 8) | ((u8)width | height << 8) << 16, 2, 1);
+                DrawDialogueBoxRect(DIALOGUE_RECT(x, y, (u8)width, height), 2, 1);
             }
         }
         if (text->countdown != 0) return 0;
