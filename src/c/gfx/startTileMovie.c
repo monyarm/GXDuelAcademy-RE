@@ -11,15 +11,10 @@ void StartTileMovie(struct TileMovie *movie) {
     movie->picture_count = count;
     movie->position = data + count * 2;
     for (i = 0; i < movie->picture_count; i++) {
-        u16 tiles = *movie->position;
+        u16 tiles = NextHalfword(movie);
 
-        movie->position++;
         movie->position += tiles * 16;
     }
-    {
-        u16 frames = *movie->position++;
-
-        movie->frame_count = frames;
-        movie->frame = 0;
-    }
+    movie->frame_count = NextHalfword(movie);
+    movie->frame = 0;
 }

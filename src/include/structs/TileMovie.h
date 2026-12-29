@@ -12,6 +12,14 @@ struct TileMovie
     u16 piece_count;
 };
 
+/* the value at the movie's position, which moves on */
+static inline u16 NextHalfword(struct TileMovie *movie) {
+    u16 value = *movie->position;
+
+    movie->position++;
+    return value;
+}
+
 void StartTileMovie(struct TileMovie *movie);
 
 #endif
