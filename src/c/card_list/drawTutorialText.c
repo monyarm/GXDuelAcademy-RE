@@ -3,7 +3,7 @@
 #include "game/text.h"
 #include "structs/Tutorial.h"
 
-s32 GetAsciiWordLength(const u8 *text);
+s32 GetAsciiWordLength(const char *text);
 s32 IsLineStartForbidden(u16 code);
 s32 IsLineEndForbidden(u16 code);
 void DrawAsciiGlyph(u32 character, s32 x, s32 y, u16 color);

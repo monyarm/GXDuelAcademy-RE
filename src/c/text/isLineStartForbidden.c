@@ -5,7 +5,7 @@ s32 FindGlyph(u16 code);
 
 /* whether a Shift-JIS character may not start a line: closing punctuation and brackets, small kana, the long
    vowel mark */
-s32 IsLineStartForbidden(u16 code) {
+u16 IsLineStartForbidden(u16 code) {
     code = font_codes[FindGlyph(code)];
     switch (code) {
         case 0x8141:

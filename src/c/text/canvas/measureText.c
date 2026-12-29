@@ -1,7 +1,6 @@
 #include "global.h"
+#include "game/text.h"
 
-s32 MeasureTextWithClip(s32 x, s32 y, u16 color, s32 text, s32 a4);
-
-s32 MeasureText(s32 x, s32 y, u16 color, s32 text) {
+u32 MeasureText(s32 x, s32 y, u16 color, const char *text) {
     return MeasureTextWithClip(x, y, color, text, 0);
 }

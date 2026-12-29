@@ -63,6 +63,12 @@ void InitTextCanvas8bpp(s32 width, s32 height);
 
 /* the character a Shift-JIS text goes on with, when its first byte is one of two */
 #define SJIS_CODE(text) ((text)[0] << 8 | (text)[1])
+/* of the character `text` points at: one byte up to 0x7F, else a Shift-JIS pair */
+#define IS_ASCII(text)  (*(const s8 *)(text) >= 0)
+#define TEXT_CODE(text) (IS_ASCII(text) ? *(text) : SJIS_CODE(text))
+/* the width of a character of the font in use */
+#define ASCII_WIDTH (TextState.large + 5)
+#define WIDE_WIDTH  (TextState.large * 2 + 10)
 
 #define SET_TEXT_FONT(wrapped, is_large, gap) \
     do {                                      \
@@ -74,9 +80,10 @@ void InitTextCanvas8bpp(s32 width, s32 height);
 /* the memory of the canvas */
 void *SetTextCanvas(void *pixels);
 /* draw on the canvas; returns the length of the text in bytes */
-s32 DrawText(s32 x, s32 y, TextColor16 color, const void *text);
+s32 DrawText(s32 x, s32 y, TextColor16 color, const char *text);
 /* the same without drawing; returns the size, height << 16 | width */
-u32 MeasureText(s32 x, s32 y, u16 color, const void *text);
+u32 MeasureText(s32 x, s32 y, u16 color, const char *text);
+u32 MeasureTextWithClip(s32 x, s32 y, u16 color, const char *text, u16 clip);
 /* copy the canvas to tiles in VRAM: of a BG, or of sprites in 2D mapping. `background` is the color of the
    pixels without text; the Draw forms leave what is there where that is 0. */
 void CopyTextToBg(void *tiles, u16 background);
