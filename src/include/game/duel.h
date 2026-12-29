@@ -38,6 +38,8 @@ static inline u16 OtherPlayer(u16 player) {
 #define PLACE_PLAYER(place)        ((u8)((place) & LOCATION_PLAYER_BIT) >> 7)
 #define PLACE_ZONE(place)          ((place) & 0x7F)
 #define PLACE_INDEX(place)         ((place) >> 8)
+/* the index in its zone of a card (struct DuelCard) */
+#define ZONE_INDEX(card) ((card).zone_index & 0x7F)
 /* a longer hand scrolls */
 #define HAND_CARDS_SHOWN 10
 

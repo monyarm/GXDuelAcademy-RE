@@ -22,7 +22,7 @@ void TakeCardAway(u8 location, s32 to_zone) {
     s32 slot = LOCATION_SLOT(location);
     s32 from_player = LOCATION_PLAYER(Duelist[player].cards[slot].zone);
     enum Zone from_zone = PLACE_ZONE(Duelist[player].cards[slot].zone);
-    s32 from_index = Duelist[player].cards[slot].zone_index & 0x7F;
+    s32 from_index = ZONE_INDEX(Duelist[player].cards[slot]);
 
     switch (from_zone) {
         case ZONE_MONSTER:

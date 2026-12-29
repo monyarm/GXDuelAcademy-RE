@@ -28,7 +28,7 @@ u8 RemoveFromFusionDeck(s32 player, s32 index);
     u8 Name(s32 location) {                                         \
         s32 player = LOCATION_PLAYER(LOCATION_CARD(location).zone); \
         s32 zone = LOCATION_CARD(location).zone & 0x7F;             \
-        s32 index = LOCATION_CARD(location).zone_index & 0x7F;      \
+        s32 index = ZONE_INDEX(LOCATION_CARD(location));            \
                                                                     \
         switch (zone) {                                             \
             case ZONE_DECK:                                         \

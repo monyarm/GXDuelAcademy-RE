@@ -1,6 +1,7 @@
 #include "global.h"
 #include "card_ids.h"
 #include "game/duel.h"
+#include "structs/AiSummon.h"
 #include "structs/Duelist.h"
 
 extern const u16 card_number_to_id[];
@@ -13,7 +14,7 @@ s32 AddAiSummon(u16 *list, s32 count, s32 location, s32 kind) {
     for (i = 0; i < count; i++)
         if (LOW_BYTE(list[i]) == location) return count;
     switch (kind) {
-        case 1:
+        case AI_SUMMON_NORMAL:
             switch ((s32)LOCATION_CARD(location).level) {
                 case 1:
                 case 2:
@@ -22,14 +23,14 @@ s32 AddAiSummon(u16 *list, s32 count, s32 location, s32 kind) {
                     break;
                 case 5:
                 case 6:
-                    kind = 2;
+                    kind = AI_SUMMON_ONE_TRIBUTE;
                     break;
                 default:
-                    kind = 3;
+                    kind = AI_SUMMON_TWO_TRIBUTES;
                     break;
             }
             break;
-        case 8:
+        case AI_SUMMON_OWN_RULE:
             switch (card_number_to_id[LOCATION_CARD(location).card]) {
                 case CARD_ORD_5222:
                 case CARD_SOUL_OF_PURITY_AND_LIGHT:
@@ -44,7 +45,7 @@ s32 AddAiSummon(u16 *list, s32 count, s32 location, s32 kind) {
                 case CARD_CHAOS_SORCERER:
                 case CARD_BLACK_LUSTER_SOLDIER_ENVOY_OF_THE_BEGINNING:
                 case CARD_CHAOS_EMPEROR_DRAGON_ENVOY_OF_THE_END:
-                    kind = 7;
+                    kind = AI_SUMMON_BY_BANISHING;
                     break;
             }
             break;

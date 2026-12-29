@@ -20,7 +20,7 @@ struct AiWork
     u32 best_attacker[2];
     u32 best_defender[2];
     u8 unused_10[0xB0];
-    u16 summons[16]; /* AiSummonList: location | kind << 8 (AddAiSummon) */
+    u16 summons[16]; /* AiSummonList: location | enum AiSummonKind << 8 (AddAiSummon) */
     u16 summon_count;
     u8 unused_E2[2];
     struct AiSummon planned_summon; /* AiPlannedSummon */

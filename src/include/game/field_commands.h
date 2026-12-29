@@ -74,7 +74,7 @@ void StartCommandMenu(void);
         DuelState.command_location = location;                                                   \
         DuelState.command_player = (LOCATION_U8_CARD(location).zone & LOCATION_PLAYER_BIT) != 0; \
         DuelState.command_zone = LOCATION_SLOT(LOCATION_U8_CARD(location).zone);                 \
-        DuelState.command_index = LOCATION_U8_CARD(location).zone_index & 127;                   \
+        DuelState.command_index = ZONE_INDEX(LOCATION_U8_CARD(location));                        \
         PlaySfx(SOUND_CONFIRM);                                                                  \
         StartCommandMenu();                                                                      \
     } else {                                                                                     \

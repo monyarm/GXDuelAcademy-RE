@@ -8,7 +8,7 @@ u8 RemoveFromHand(u8 location) {
     s32 slot = LOCATION_SLOT(location);
     s32 player = LOCATION_PLAYER(Duelist[owner].cards[slot].zone);
     enum Zone zone = PLACE_ZONE(Duelist[owner].cards[slot].zone);
-    s32 index = Duelist[owner].cards[slot].zone_index & 0x7F;
+    s32 index = ZONE_INDEX(Duelist[owner].cards[slot]);
 
     if (zone == ZONE_HAND) {
         for (; index < Duelist[player].hand_count - 1; index++) {

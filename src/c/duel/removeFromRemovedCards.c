@@ -9,7 +9,7 @@ void RemoveFromRemovedCards(s32 location) {
     u16 owner = LOCATION_PLAYER(location);
     s32 player = LOCATION_PLAYER(LOCATION_CARD(location).zone);
     enum Zone zone = PLACE_ZONE(LOCATION_CARD(location).zone);
-    u16 index = LOCATION_CARD(location).zone_index & 0x7F;
+    u16 index = ZONE_INDEX(LOCATION_CARD(location));
     s32 count = Duelist[owner].removed_count;
 
     ASSERT_LINE(str_d_accs_exclude_c, 63, 1, owner == player);

@@ -48,4 +48,8 @@ u16 CardIdToNumber(u16 card_id);
         else return 0;                                                               \
     }
 
+#define IS_RITUAL_SPELL(card)                           \
+    (CARD_STATS_RACE(card_stats[card]) == TYPE_SPELL && \
+     CARD_STATS_SUBTYPE(card_stats[card]) == SUBTYPE_RITUAL)
+
 #endif
