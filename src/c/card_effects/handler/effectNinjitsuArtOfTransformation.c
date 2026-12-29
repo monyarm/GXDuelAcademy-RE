@@ -29,7 +29,7 @@ enum EffectHandlerStep EffectNinjitsuArtOfTransformation(struct CardEffectArgs *
                 return EFFECT_HANDLER_STEP_125;
             case EFFECT_HANDLER_STEP_125:
                 QueueActionParams3(PLAYER_ACTION(args->player, ACTION_LINK_CARD), args->location,
-                                   DuelState.chosen[0].location, 3);
+                                   DuelState.chosen[0].location, CARD_LINK_WHILE_ON_FIELD);
                 return EFFECT_HANDLER_STEP_10;
             case EFFECT_HANDLER_STEP_10:
                 QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));

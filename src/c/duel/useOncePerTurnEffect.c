@@ -18,7 +18,7 @@ s32 UseOncePerTurnEffect(s32 location) {
                 case CARD_BAZOO_THE_SOUL_EATER:
                     QueueActionParams(PLAYER_ACTION(LOCATION_CARD(location).zone & LOCATION_PLAYER_BIT,
                                                     ACTION_END_LINKS_OF_KIND),
-                                      (u16)location, 13);
+                                      (u16)location, CARD_LINK_UNTIL_NEXT_TURN_ENDS);
                     QueueActionParam(PLAYER_ACTION(LOCATION_CARD(location).zone & LOCATION_PLAYER_BIT,
                                                    ACTION_REFRESH_CARD_STATS),
                                      (u16)location);

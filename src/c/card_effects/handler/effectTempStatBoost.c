@@ -11,7 +11,7 @@ enum EffectHandlerStep EffectTempStatBoost(struct CardEffectArgs *args)
     if (args->target_count != 1) return EFFECT_HANDLER_STEP_DONE;
     target = args->targets[0];
     if (CallCanTarget(args, target)) {
-        QueueLinkCardOrZone(args->player, args->location, target, 4);
+        QueueLinkCardOrZone(args->player, args->location, target, CARD_LINK_THIS_TURN);
         QueueActionParam(PLAYER_ACTION(args->player, ACTION_REFRESH_CARD_STATS), target);
     }
     return EFFECT_HANDLER_STEP_DONE;

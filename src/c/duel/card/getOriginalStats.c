@@ -125,8 +125,8 @@ void GetOriginalStats(s32 location, s32 *atk, s32 *def) {
         u32 player = LOCATION_PLAYER(LOCATION_CARD(equip).zone);
 
         switch ((s32)kind) {
-            case 1:
-            case 2:
+            case CARD_LINK_EQUIP:
+            case CARD_LINK_UNION:
                 if (!TestCardFlagAt(equip, CARD_FLAG_NEGATED) &&
                     card_number_to_id[LOCATION_CARD(equip).card] == CARD_MEGAMORPH) {
                     if ((u32)Duelist[player].life_points < Duelist[1 - player].life_points) *atk *= 2;

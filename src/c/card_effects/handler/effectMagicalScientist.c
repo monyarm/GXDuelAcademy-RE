@@ -31,7 +31,8 @@ enum EffectHandlerStep EffectMagicalScientist(struct CardEffectArgs *args, u32 t
             return 126;
         case 126:
             RecordSpecialSummon(args->player, DuelState.chosen[0].location, 0, 1, 0);
-            QueueLinkCardOrZone(args->player, args->location, DuelState.chosen[0].location, 4);
+            QueueLinkCardOrZone(args->player, args->location, DuelState.chosen[0].location,
+                                CARD_LINK_THIS_TURN);
             return 125;
     }
     return EFFECT_HANDLER_STEP_DONE;

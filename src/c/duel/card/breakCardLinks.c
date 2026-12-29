@@ -13,17 +13,17 @@ void BreakCardLinks(u16 location) {
         s32 ends = 0;
 
         switch (LINK_KIND(LOCATION_CARD(location).linked_by[i])) {
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 6:
-            case 7:
-            case 10:
-            case 11:
-            case 12:
-            case 14:
-            case 15:
+            case CARD_LINK_EQUIP:
+            case CARD_LINK_UNION:
+            case CARD_LINK_WHILE_ON_FIELD:
+            case CARD_LINK_THIS_TURN:
+            case CARD_LINK_ABSORBED:
+            case CARD_LINK_UNK_7:
+            case CARD_LINK_FOR_GOOD:
+            case CARD_LINK_UNK_11:
+            case CARD_LINK_UNK_12:
+            case CARD_LINK_UNK_14:
+            case CARD_LINK_POWER_BOND:
                 ends = 1;
                 break;
         }

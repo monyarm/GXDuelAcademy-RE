@@ -46,7 +46,8 @@ enum EffectHandlerStep EffectSummonerOfIllusions(struct CardEffectArgs *args)
             RecordSpecialSummonAskPosition(args->player, DuelState.chosen[0].location, 1, 0);
             return 123;
         case 123:
-            QueueLinkCardOrZone(args->player, args->location, DuelState.chosen[0].location, 4);
+            QueueLinkCardOrZone(args->player, args->location, DuelState.chosen[0].location,
+                                CARD_LINK_THIS_TURN);
             return 120;
     }
     return EFFECT_HANDLER_STEP_DONE;

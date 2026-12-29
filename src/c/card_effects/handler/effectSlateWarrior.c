@@ -19,7 +19,7 @@ enum EffectHandlerStep EffectSlateWarrior(struct CardEffectArgs *args)
         case ORIGIN_GRAVEYARD:
             if (LOCATION_SLOT(LOCATION_CARD((u8)args->event_value).zone) != ZONE_MONSTER)
                 return EFFECT_HANDLER_STEP_DONE;
-            QueueLinkCardOrZone(args->player, args->location, (u8)args->event_value, 10);
+            QueueLinkCardOrZone(args->player, args->location, (u8)args->event_value, CARD_LINK_FOR_GOOD);
             QueueActionParam(PLAYER_ACTION(args->player, ACTION_REFRESH_SELECTED_CARD),
                              (u8)args->event_value);
             return EFFECT_HANDLER_STEP_DONE;

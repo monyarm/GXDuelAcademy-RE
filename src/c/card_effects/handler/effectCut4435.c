@@ -15,7 +15,7 @@ enum EffectHandlerStep EffectCut4435(struct CardEffectArgs *args)
                 return EFFECT_HANDLER_STEP_127;
             case EFFECT_HANDLER_STEP_127:
                 QueueLinkCardOrZone(args->player, LOCATION_CARD(args->location).card, args->location,
-                                    LOW_BYTE(DUEL_FIELD->select.answers[0]) << 8 | 4);
+                                    LOW_BYTE(DUEL_FIELD->select.answers[0]) << 8 | CARD_LINK_THIS_TURN);
                 return EFFECT_HANDLER_STEP_10;
         }
     }

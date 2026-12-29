@@ -23,7 +23,7 @@ enum EffectHandlerStep EffectCut5040(struct CardEffectArgs *args)
         if (player != args->player && GetMonsterCardNumber(player, slot) && IsMonsterFaceUp(player, slot) &&
             zone != -1 && GetCurrentRace(player, slot) == TYPE_MACHINE)
             QueueLinkCardOrZone(args->player, LOCATION_CARD(args->location).card,
-                                PlayerSlot(args->player, zone), 4);
+                                PlayerSlot(args->player, zone), CARD_LINK_THIS_TURN);
     }
     return EFFECT_HANDLER_STEP_DONE;
 }

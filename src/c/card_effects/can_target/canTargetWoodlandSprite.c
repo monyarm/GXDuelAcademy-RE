@@ -9,8 +9,8 @@ s32 CanTargetWoodlandSprite(struct CardEffectArgs *args, u16 target) {
         u32 location = (u8)LOCATION_CARD(args->location).linked_by[i];
         s32 kind = LINK_KIND(LOCATION_CARD(args->location).linked_by[i]);
         switch (kind) {
-            case 1:
-            case 2:
+            case CARD_LINK_EQUIP:
+            case CARD_LINK_UNION:
                 if (target == location) return 1;
         }
     }

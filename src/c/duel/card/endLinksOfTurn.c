@@ -2,7 +2,7 @@
 #include "game/duel.h"
 #include "structs/DuelField.h"
 
-/* the links to a card that last only for a turn: kind 4, and kind 13 for a card of the player whose turn it is not */
+/* a link until the end of the opponent's next turn ends in the turn of the linked card's opponent */
 void EndLinksOfTurn(u16 location) {
     s32 i, j;
 
@@ -12,12 +12,12 @@ void EndLinksOfTurn(u16 location) {
         s32 ends = 0;
 
         switch (kind) {
-            case 4:
+            case CARD_LINK_THIS_TURN:
                 ends = 1;
                 break;
-            case 10:
+            case CARD_LINK_FOR_GOOD:
                 break;
-            case 13:
+            case CARD_LINK_UNTIL_NEXT_TURN_ENDS:
                 if (LOCATION_PLAYER(LOCATION_CARD(linked).zone) == 1 - DUEL_FIELD->select.turn_player)
                     ends = 1;
                 break;

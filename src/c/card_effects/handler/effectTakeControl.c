@@ -24,7 +24,7 @@ enum EffectHandlerStep EffectTakeControl(struct CardEffectArgs *args)
         if (!RevealCut4764(args->targets[0]) && SwitchControl(args->targets[0], 0)) {
             QueueActionParams(PLAYER_ACTION(args->player, ACTION_SET_CARD_FLAG), args->targets[0],
                               CARD_FLAG_CONTROL_RETURNS);
-            QueueLinkCardOrZone(args->player, args->location, args->targets[0], 4);
+            QueueLinkCardOrZone(args->player, args->location, args->targets[0], CARD_LINK_THIS_TURN);
             if (card_number_to_id[LOCATION_CARD(args->location).card] == CARD_RESHEF_THE_DARK_BEING)
                 QueueUseOncePerTurnEffect(args->location);
         }

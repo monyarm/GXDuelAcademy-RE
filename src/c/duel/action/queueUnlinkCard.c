@@ -1,13 +1,7 @@
 #include "global.h"
-
-s32 QueueActionParam(s32, u16); /* extern */
+#include "game/duel.h"
+#include "structs/ActionQueue.h"
 
 void QueueUnlinkCard(s32 player, u16 location) {
-    s32 action;
-
-    action = 0x4C;
-    if (player != 0) {
-        action = 0x804C;
-    }
-    QueueActionParam(action, location);
+    QueueActionParam(PLAYER_ACTION(player, ACTION_UNLINK_CARD), location);
 }

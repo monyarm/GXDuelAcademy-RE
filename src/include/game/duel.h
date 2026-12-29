@@ -24,6 +24,24 @@ static inline u16 OtherPlayer(u16 player) {
 #define LOCATION_CARD(location)        (Duelist[LOCATION_PLAYER(location)].cards[LOCATION_SLOT(location)])
 #define LOCATION(player, slot)         (((player) & 1) << 7 | (slot) & 0x7F)
 /* of an entry of DuelCard.linked_by */
+/* DuelCard.link_kind and the high byte of linked_by: the low four bits, a value of the effect above them. How long the
+   link lasts, and what GetCurrentStats does with it */
+enum CardLink
+{
+    CARD_LINK_EQUIP = 1, /* an Equip Card */
+    CARD_LINK_UNION = 2, /* a monster in the Spell & Trap Zone that equips another */
+    CARD_LINK_WHILE_ON_FIELD = 3,
+    CARD_LINK_THIS_TURN = 4,
+    CARD_LINK_ABSORBED = 6, /* the monster Relinquished or another such monster took */
+    CARD_LINK_UNK_7 = 7,
+    CARD_LINK_ATK_GAIN = 9,  /* cut card 5009: an amount of ATK takes the place of the card */
+    CARD_LINK_FOR_GOOD = 10, /* Slate Warrior */
+    CARD_LINK_UNK_11 = 11,   /* a card with itself, after a battle, as 12 */
+    CARD_LINK_UNK_12 = 12,
+    CARD_LINK_UNTIL_NEXT_TURN_ENDS = 13, /* the opponent's next turn: Bazoo the Soul-Eater */
+    CARD_LINK_UNK_14 = 14,
+    CARD_LINK_POWER_BOND = 15,
+};
 #define LINK_KIND(entry) ((u8)((entry) >> 8) & 15)
 /* a DuelCard.zone value: the player in bit 7, enum Zone below */
 #define PLAYER_ZONE(player, zone) (((player) << 7) & 0x80 | (zone))

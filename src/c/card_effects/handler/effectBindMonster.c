@@ -13,7 +13,7 @@ enum EffectHandlerStep EffectBindMonster(struct CardEffectArgs *args)
             InflictDamage(OPPONENT(args->player), 500);
     } else if (args->target_count == 1 && CallCanTarget(args, args->targets[0])) {
         QueueActionParams3(PLAYER_ACTION(args->player, ACTION_LINK_CARD), args->location, args->targets[0],
-                           3);
+                           CARD_LINK_WHILE_ON_FIELD);
     }
     return EFFECT_HANDLER_STEP_DONE;
 }

@@ -22,8 +22,8 @@ s32 CanTargetMatchingMonster(struct CardEffectArgs *args, u16 target) {
                     s32 kind = LINK_KIND(LOCATION_CARD(target).linked_by[i]);
 
                     switch (kind) {
-                        case 1:
-                        case 2:
+                        case CARD_LINK_EQUIP:
+                        case CARD_LINK_UNION:
                             return 1;
                     }
                 }

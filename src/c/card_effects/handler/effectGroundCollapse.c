@@ -26,7 +26,8 @@ enum EffectHandlerStep EffectGroundCollapse(struct CardEffectArgs *args)
         u8 *target = targets + i;
 
         QueueActionParams(PLAYER_ACTION(args->player, ACTION_BLOCK_MONSTER_ZONE), *target, 1);
-        QueueActionParams3(PLAYER_ACTION(args->player, ACTION_LINK_CARD_OR_ZONE), args->location, *target, 3);
+        QueueActionParams3(PLAYER_ACTION(args->player, ACTION_LINK_CARD_OR_ZONE), args->location, *target,
+                           CARD_LINK_WHILE_ON_FIELD);
     }
     return EFFECT_HANDLER_STEP_DONE;
 }

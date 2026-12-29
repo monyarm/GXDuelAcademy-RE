@@ -36,7 +36,7 @@ s32 TargetGradius(u32 player) {
                     card_number_to_id[LOCATION_U8_CARD(location).card] == CARD_GRADIUS) {
                     QueueActionParam(PLAYER_ACTION(player, ACTION_REFRESH_SELECTED_CARD), location);
                     QueueActionParams3(PLAYER_ACTION(player, ACTION_LINK_CARD), DuelState.command_location,
-                                       location, 3);
+                                       location, CARD_LINK_WHILE_ON_FIELD);
                     return 1;
                 }
                 PlaySfx(SOUND_ERROR);

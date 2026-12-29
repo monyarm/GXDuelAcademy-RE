@@ -18,7 +18,7 @@ enum EffectHandlerStep EffectOjamaKing(struct CardEffectArgs *args)
                 QueueActionParams(PLAYER_ACTION(args->player, ACTION_BLOCK_MONSTER_ZONE), args->targets[i],
                                   1);
                 QueueActionParams3(PLAYER_ACTION(args->player, ACTION_LINK_CARD_OR_ZONE), args->location,
-                                   args->targets[i], 3);
+                                   args->targets[i], CARD_LINK_WHILE_ON_FIELD);
             }
         }
     }

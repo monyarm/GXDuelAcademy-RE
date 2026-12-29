@@ -24,7 +24,7 @@ enum EffectHandlerStep EffectDiceStatChange(struct CardEffectArgs *args)
         for (i = 0; i <= 4; i++) {
             s32 location = DUEL_FIELD->select.field[player][i];
             if (location != LOCATION_NONE && LOCATION_CARD(location).face_up) {
-                QueueLinkCardOrZone(args->player, args->location, location, die * 16 | 4);
+                QueueLinkCardOrZone(args->player, args->location, location, die * 16 | CARD_LINK_THIS_TURN);
                 QueueActionParam(PLAYER_ACTION(args->player, ACTION_REFRESH_CARD_STATS), location);
             }
         }

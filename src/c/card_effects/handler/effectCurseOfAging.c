@@ -11,7 +11,7 @@ enum EffectHandlerStep EffectCurseOfAging(struct CardEffectArgs *args)
         for (i = 0; i <= 4; i++) {
             u32 location = DUEL_FIELD->select.field[OPPONENT(args->player)][i];
             if (location != LOCATION_NONE && LOCATION_U8_CARD(location).face_up) {
-                QueueLinkCardOrZone(args->player, args->location, location, 4);
+                QueueLinkCardOrZone(args->player, args->location, location, CARD_LINK_THIS_TURN);
                 QueueActionParam(PLAYER_ACTION(args->player, ACTION_REFRESH_CARD_STATS), location);
             }
         }

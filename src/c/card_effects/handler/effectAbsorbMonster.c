@@ -43,7 +43,7 @@ enum EffectHandlerStep EffectAbsorbMonster(struct CardEffectArgs *args)
     ProcessCardActions();
     ActionMoveCard(args->targets[0], CARD_MOVE_BY(args->player) | ((index & 0x3F) << 4 | to_zone) |
                                          (LOCATION_CARD(args->targets[0]).face_up & 1) << 3);
-    QueueLinkCardOrZone(args->player, args->targets[0], args->location, 6);
+    QueueLinkCardOrZone(args->player, args->targets[0], args->location, CARD_LINK_ABSORBED);
     QueueActionParam(PLAYER_ACTION(args->player, ACTION_REFRESH_SELECTED_CARD), args->targets[0]);
     QueueActionParam(PLAYER_ACTION(args->player, ACTION_REFRESH_SELECTED_CARD), args->location);
     return EFFECT_HANDLER_STEP_DONE;

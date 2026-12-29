@@ -21,7 +21,7 @@ s32 CanTargetTrapCard(struct CardEffectArgs *args, u16 target) {
         switch (card_number_to_id[LOCATION_CARD(holder).card]) {
             case CARD_RELINQUISHED:
             case CARD_THOUSAND_EYES_RESTRICT:
-                if (LinkKind(LOCATION_CARD(target).link_kind) == 6) return 0;
+                if (LinkKind(LOCATION_CARD(target).link_kind) == CARD_LINK_ABSORBED) return 0;
         }
     }
     switch (PLACE_ZONE(LOCATION_CARD(target).zone)) {

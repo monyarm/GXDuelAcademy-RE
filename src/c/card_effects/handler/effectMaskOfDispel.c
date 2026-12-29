@@ -19,7 +19,7 @@ enum EffectHandlerStep EffectMaskOfDispel(struct CardEffectArgs *args)
         } else if (args->target_count == 1) {
             if (CanTargetMaskOfDispel(args, args->targets[0])) {
                 QueueActionParams3(PLAYER_ACTION(args->player, ACTION_LINK_CARD), args->location,
-                                   args->targets[0], 3);
+                                   args->targets[0], CARD_LINK_WHILE_ON_FIELD);
             } else {
                 CleanupCardActions();
                 SendCardToGraveyard(args->location,

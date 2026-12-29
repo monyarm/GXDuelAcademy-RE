@@ -12,7 +12,7 @@ enum EffectHandlerStep EffectTheBigMarchOfAnimals(struct CardEffectArgs *args)
         for (i = 0; i <= 4; i++) {
             u32 location = TargetSelect.field[args->player][i];
             if (location != LOCATION_NONE && CallCanTarget(args, location)) {
-                QueueLinkCardOrZone(args->player, args->location, location, 4);
+                QueueLinkCardOrZone(args->player, args->location, location, CARD_LINK_THIS_TURN);
                 QueueActionParam(PLAYER_ACTION(args->player, ACTION_REFRESH_SELECTED_CARD), location);
             }
         }

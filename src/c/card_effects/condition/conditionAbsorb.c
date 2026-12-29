@@ -13,7 +13,8 @@ s32 ConditionAbsorb(struct CardEffectArgs *args) {
         if (found) return 0;
         kind = LINK_KIND(LOCATION_CARD(args->location).linked_by[i]);
         location = LOCATION_CARD(args->location).linked_by[i];
-        if (kind == 6 && LOCATION_SLOT(LOCATION_CARD(location).zone) == ZONE_SPELL_TRAP) found = 1;
+        if (kind == CARD_LINK_ABSORBED && LOCATION_SLOT(LOCATION_CARD(location).zone) == ZONE_SPELL_TRAP)
+            found = 1;
     }
     if (found) return 0;
     if (FindEmptySpellTrapZone(args->player) == -1) return 0;

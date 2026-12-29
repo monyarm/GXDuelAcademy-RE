@@ -39,7 +39,8 @@ enum EffectHandlerStep EffectBazooTheSoulEater(struct CardEffectArgs *args)
             CleanupCardActions();
             for (i = 0; i < CardListParams.chosen_count; i++) {
                 SendCardToGraveyard(DuelState.chosen[i].location, CARD_DESTINATION_REMOVED, LOCATION_NONE);
-                QueueLinkCardOrZone(args->player, args->location, args->location, 13);
+                QueueLinkCardOrZone(args->player, args->location, args->location,
+                                    CARD_LINK_UNTIL_NEXT_TURN_ENDS);
             }
             ProcessCardActions();
             return 125;

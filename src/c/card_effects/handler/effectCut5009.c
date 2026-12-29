@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/EffectContext.h"
 
@@ -23,7 +24,7 @@ enum EffectHandlerStep EffectCut5009(struct CardEffectArgs *args)
         if (GetMonsterCardNumber(player, zone) && IsMonsterFaceUp(player, zone) &&
             GetMonsterCardNumber(second_player, second_zone) && IsMonsterFaceUp(second_player, second_zone))
             QueueLinkCardOrZone(args->player, HalfRoundedUp(GetCurrentAtk(player, zone)), args->targets[1],
-                                9);
+                                CARD_LINK_ATK_GAIN);
     }
     return EFFECT_HANDLER_STEP_DONE;
 }
