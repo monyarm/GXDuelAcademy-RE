@@ -3,8 +3,8 @@
 #include "structs/ExamScreen.h"
 
 void LoadGrayColors(u32 color, u16 is_obj);
-void LoadExamCard(s16 text, void *tiles, u16 color, u32);
-void LoadDimmedExamCard(s16 text, void *tiles, u16 color, u32);
+void LoadExamCard(s32 card, void *tiles, u16 color, u16 is_obj);
+void LoadDimmedExamCard(s32 card, void *tiles, u16 color, u16 is_obj);
 void ShowChoiceInColor(u16);
 
 /* loads the pictures of the cards that a question offers, and makes their sprites */

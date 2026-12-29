@@ -3,7 +3,7 @@
 #include "structs/SysState.h"
 #include "structs/ExamScreen.h"
 
-void LoadExamCard(s16 text, void *tiles, u16 color, u32);
+void LoadExamCard(s32 card, void *tiles, u16 color, u16 is_obj);
 void Unpack4bppTo8bpp(void *dst, const void *tiles, u32, u32 size);
 extern const u8 *const exam_ui_tiles_table[];
 
