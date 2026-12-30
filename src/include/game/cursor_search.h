@@ -1,7 +1,8 @@
 #ifndef GAME_CURSOR_SEARCH_H
 #define GAME_CURSOR_SEARCH_H
 
-/* moving the duel field's cursor only to cards one may pick (FindValidCursorPlace, MoveFieldCursorInMask).
+/* moving the duel field's cursor (MoveFieldCursor), also only to cards one may pick (FindValidCursorPlace,
+   MoveFieldCursorInMask).
    The macros use the function's locals mask, i, found and old_*, where the cursor was before */
 
 #include "game/duel.h"
@@ -88,16 +89,20 @@ static inline s32 CardOrNone(u8 location) {
     }
 
 /* to the next card of a hand and from the last on to the first; more than HAND_CARD_ROOM cards scroll */
-#define PREVIOUS_HAND_CARD(player)                                        \
-    if (HAND_COUNT(player) > HAND_CARD_ROOM) {                            \
-        if ((s8)--DuelFieldState.cursor_hand_card < 0) {                  \
-            if ((s8)--FIRST_CARD(player) < 0) {                           \
-                FIRST_CARD(player) = HAND_COUNT(player) - HAND_CARD_ROOM; \
-                DuelFieldState.cursor_hand_card = HAND_CARD_ROOM - 1;     \
-            } else DuelFieldState.cursor_hand_card++;                     \
-        }                                                                 \
-    } else if ((s8)--DuelFieldState.cursor_hand_card < 0) {               \
-        DuelFieldState.cursor_hand_card = HAND_COUNT(player) - 1;         \
+#define SCROLL_HAND_BACK(player)                                      \
+    if ((s8)--DuelFieldState.cursor_hand_card < 0) {                  \
+        if ((s8)--FIRST_CARD(player) < 0) {                           \
+            FIRST_CARD(player) = HAND_COUNT(player) - HAND_CARD_ROOM; \
+            DuelFieldState.cursor_hand_card = HAND_CARD_ROOM - 1;     \
+        } else DuelFieldState.cursor_hand_card++;                     \
+    }
+#define STEP_HAND_BACK(player) \
+    if ((s8)--DuelFieldState.cursor_hand_card < 0) DuelFieldState.cursor_hand_card = HAND_COUNT(player) - 1;
+#define PREVIOUS_HAND_CARD(player)             \
+    if (HAND_COUNT(player) > HAND_CARD_ROOM) { \
+        SCROLL_HAND_BACK(player)               \
+    } else {                                   \
+        STEP_HAND_BACK(player)                 \
     }
 #define NEXT_HAND_CARD(player)                                                \
     if (HAND_COUNT(player) > HAND_CARD_ROOM) {                                \
@@ -111,7 +116,7 @@ static inline s32 CardOrNone(u8 location) {
         DuelFieldState.cursor_hand_card = 0;                                  \
     }
 
-/* rows 2 and 3 have one column more than the others: 2 at the right, 3 at the left end */
+/* the removed cards lie at the ends of the middle rows: the player's in column 8, the opponent's in column 0 */
 #define PREVIOUS_COLUMN()                                                                 \
     switch (DuelFieldState.cursor_row) {                                                  \
         case 3:                                                                           \
