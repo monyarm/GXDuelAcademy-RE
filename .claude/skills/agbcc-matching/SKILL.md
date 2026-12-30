@@ -343,6 +343,13 @@ Steps 2 to 4 are mechanical, so try them all by script (every occurrence alone a
 - **Two loops with the same body** need not be spelled the same: vary the second alone.
 - **`WIDTH >> 3 - 9`** is a shift by a negative number: `movs r4, #6; neg r4, r4; asr r1, r4` with a constant in r1.
 
+## 6l. Constants the Compiler Did Not Fold
+
+- **A constant kept in a register or on the stack and multiplied again in every round** (`movs r7,#1; str [sp,#8]` before the loop, `*48` inside) is arithmetic on locals set once before the loop: `s32 width = 10, round_up = 1; ... from += TILES((width - 8 + round_up) / 2);`. Constant propagation runs a fixed number of rounds, so the chain must be long enough: one variable folds away completely, two in sequence leave the last value unfolded.
+- **A second loop over the same data wants its own counter** (`j` for the 256 colors) when a register of the first loop's counter is off by one name everywhere.
+- **`and` with the small mask loaded first** (`movs r0,#3; ands r0,r3`) is the narrow read `(u8)b & 3`; with the other operand copied first it is the `u16` or `u32` one.
+- **Rank forms by opcodes before registers** (`tmp/lift/s/ops.py`'s idea: diff with register names removed) while the shape is still wrong: the register count jumps around, the opcode count falls steadily.
+
 ## 7. Function Pointer Calls
 
 agbcc emits `bl _call_via_rN` stubs for pointer dereferences. The original object has these pre-named; name them before asmlift to avoid relocation mismatches.
