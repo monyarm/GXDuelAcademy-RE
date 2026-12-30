@@ -238,6 +238,7 @@ enum Action
         27, /* parameters: player 0's, then the high halfword of player 0's, player 1's */
     ACTION_START_DUEL = 30,
     ACTION_SHOW_DUEL_NUMBER = 31,   /* parameter: the duels of the match played before */
+    ACTION_PLACE_TOKEN = 33,        /* parameters: HALFWORD(slot of the Token, enum Token), its CARD_PLACE */
     ACTION_BLOCK_MONSTER_ZONE = 35, /* parameters: the zone (player in bit 7), 1 to block or 0 to free it */
     ACTION_CHANGE_FIELD = 34,       /* parameter: the Field Spell's location */
     ACTION_SHUFFLE_DECK = 36,

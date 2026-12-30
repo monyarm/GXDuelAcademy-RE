@@ -18,12 +18,12 @@ struct MonsterRecord
     u16 card;
     u8 location;
     u32 player:1;
-    u32 zone:7;
-    u16 zone_player:1;
-    u16 zone_index:8; /* of the card; for a Token the player whose field it goes to */
+    u32 zone:8 __attribute__((packed)); /* the index of the zone it goes to */
+    u32 zone_index:8;                   /* of the card; for a Token the player whose field it goes to */
     u32 face_up:1;
     u32 defense_position:1;
-    u32 tributes:25 __attribute__((packed)); /* up to three locations, LOCATION_NONE where there is none */
+    u32 tributes:25 __attribute__((packed)); /* up to three locations, LOCATION_NONE where there is none;
+                                                a bit above them banishes the cards instead */
     u8 unused_8_4:4;
     u8 unused_9[0x53];
     u16 flags;
@@ -40,7 +40,7 @@ struct MonsterRecord
 ASSERT_SIZE(MonsterRecord, 0x68);
 
 #define NO_TRIBUTES 0xFFFFFF
-/* or-ed to those of one or two */
+/* or-ed to those of one or two; a Special Summon also banishes them (the Dragon Cannons) */
 #define NO_THIRD_TRIBUTE 0xFFFF0000
 
 extern struct MonsterRecord MonsterRecord;

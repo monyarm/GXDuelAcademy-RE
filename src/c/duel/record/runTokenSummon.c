@@ -10,9 +10,9 @@ void TriggerCardEffectEvent(u32 player, u16 event, u32 cards);
 s32 RunTokenSummon(void) {
     switch (MonsterRecord.step) {
         case 0:
-            QueueActionParams(PLAYER_ACTION(MonsterRecord.player, 33),
+            QueueActionParams(PLAYER_ACTION(MonsterRecord.player, ACTION_PLACE_TOKEN),
                               HALFWORD(MonsterRecord.location, (u8)MonsterRecord.card),
-                              CARD_PLACE(MonsterRecord.zone_index % 2, ZONE_MONSTER, MonsterRecord.zone, 1,
+                              CARD_PLACE(MonsterRecord.zone_index, ZONE_MONSTER, MonsterRecord.zone, 1,
                                          MonsterRecord.defense_position));
             QueueActionParam(PLAYER_ACTION(MonsterRecord.player, ACTION_REFRESH_CARD_STATS),
                              MonsterRecord.location);

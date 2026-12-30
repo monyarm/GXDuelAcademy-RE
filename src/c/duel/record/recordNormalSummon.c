@@ -25,16 +25,14 @@ void RecordNormalSummon(u32 player, s32 location, u32 tributes, u16 face_up) {
     if (tributes == NO_TRIBUTES) {
         u32 zone = FindFreeMonsterZone(player, 0);
 
-        MonsterRecord.zone = PLACE_ZONE(zone);
-        MonsterRecord.zone_player = LOCATION_U8_PLAYER(zone) % 2;
+        MonsterRecord.zone = zone;
     } else {
         /* the zone of the first tribute */
         u16 tribute = (u8)tributes;
         u32 side = LOCATION_PLAYER(tribute);
         u32 zone = Duelist[side].cards[LOCATION_SLOT(tribute)].zone_index;
 
-        MonsterRecord.zone = PLACE_ZONE(zone);
-        MonsterRecord.zone_player = LOCATION_U8_PLAYER(zone) % 2;
+        MonsterRecord.zone = zone;
     }
     MonsterRecord.tributes = tributes;
     if (face_up) {

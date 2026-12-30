@@ -57,7 +57,7 @@ struct DuelCard
     u8 unused_2[2];
     s32 atk;
     s32 def;
-    enum Type race:5;
+    Type16 race:5;
     enum Attribute attribute:3;
     u8 level:4;
     /* bit 7 owner, bits 0..6 zone (0 monster, 5 spell/trap, 10 field, 11 fusion deck, 12 deck,
