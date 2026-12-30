@@ -87,7 +87,7 @@ struct EffectContext
        order */
     u8 order_locations[128];
     u8 order_count;
-    u8 unused_915;
+    u8 own_upkeep_count; /* how many of them are the turn player's upkeep costs; never read */
     u16 order_counts[2]; /* by player */
     u8 unused_91A[6];
     u16 handler_value;   /* kept by a handler between its steps: the Fusion Monster De-Fusion sent back, the
