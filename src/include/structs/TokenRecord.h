@@ -10,16 +10,15 @@ struct TokenRecord
     u16 name;    /* offset into token_names */
     u16 reading; /* offset of the JP reading (same as name in English) */
     u16 art;
-    enum Attribute attribute;
-    enum Type race;
+    u16 types; /* attribute and race: TOKEN_ATTRIBUTE, TOKEN_RACE */
     u16 level;
     u16 atk;
     u16 def;
 };
 ASSERT_SIZE(TokenRecord, 0x10);
 
-/* race, taken out of the halfword it shares with attribute, as the text of a token's description reads it */
-#define TOKEN_RACE(record) (*(const u16 *)&(record)->attribute >> 8)
+#define TOKEN_ATTRIBUTE(record) LOW_BYTE((record).types)
+#define TOKEN_RACE(record)      ((record).types >> 8)
 
 extern const struct TokenRecord token_records[];
 extern const struct TokenRecord token_records_jp[];

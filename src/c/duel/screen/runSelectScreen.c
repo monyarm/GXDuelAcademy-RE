@@ -1,12 +1,11 @@
 #include "global.h"
-#include "structs/DuelFieldState.h"
-#include "structs/Duelist.h"
 #include "game/field.h"
+#include "game/select_place.h"
 #include "structs/DuelState.h"
 #include "structs/FieldView.h"
 #include "structs/PointingHand.h"
 
-/* puts the cursor on a card; a hand of more than 10 cards scrolls to it */
+/* puts the cursor on a card */
 void RunSelectScreen(void) {
     u8 at = SCREEN_PARAM_HIGH();
     u8 player = LOCATION_PLAYER(at);
@@ -17,32 +16,7 @@ void RunSelectScreen(void) {
 
     GetCardAtPlace(place);
     cursor = PlaceToCursor(place);
-    if (zone == ZONE_HAND) {
-        DuelFieldState.cursor_row = CURSOR_ROW(cursor);
-        if (Duelist[player].hand_count > (u32)HAND_CARDS_SHOWN) {
-            u32 card = CURSOR_COLUMN(cursor);
-            u8 first = DuelFieldState.first_hand_card[player];
-            u8 shown;
-
-            if (first > card) {
-                first = card;
-                shown = 0;
-            } else if (first + HAND_CARDS_SHOWN - 1 < (s32)card) {
-                first = card - (HAND_CARDS_SHOWN - 1);
-                shown = HAND_CARDS_SHOWN - 1;
-            } else {
-                shown = card - first;
-            }
-            DuelFieldState.first_hand_card[player] = first;
-            DuelFieldState.cursor_hand_card = shown;
-        } else {
-            DuelFieldState.first_hand_card[player] = 0;
-            DuelFieldState.cursor_hand_card = CURSOR_COLUMN(cursor);
-        }
-    } else {
-        DuelFieldState.cursor_column = CURSOR_COLUMN(cursor);
-        DuelFieldState.cursor_row = CURSOR_ROW(cursor);
-    }
+    MOVE_CURSOR_TO_CARD(player, zone, cursor)
     if (DuelFieldState.layout == 0) PointingHandLayout0.loaded = 0;
     if (!FieldView.moving) {
         DuelFieldState.flags &= ~FIELD_INFO_LOADED;

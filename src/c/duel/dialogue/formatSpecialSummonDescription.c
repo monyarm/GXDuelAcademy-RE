@@ -26,8 +26,8 @@ s32 FormatSpecialSummonDescription(u16 token, char *out) {
         record = records + i;
         ReplaceStringInTemplate2(text, str_will_special_summon_due_to_the_effect_of,
                                  card_names + card_name_offsets_lookup[CardIdToNumber(record->ordinal)]);
-        ReplaceStringInTemplate2(out, text, attribute_names[record->attribute]);
-        ReplaceStringInTemplate2(text, out, type_names[TOKEN_RACE(record)]);
+        ReplaceStringInTemplate2(out, text, attribute_names[TOKEN_ATTRIBUTE(*record)]);
+        ReplaceStringInTemplate2(text, out, type_names[TOKEN_RACE(*record)]);
         ReplaceNumberInTemplate(out, text, record->level);
         ReplaceNumberInTemplate(text, out, record->atk);
         ReplaceNumberInTemplate(out, text, record->def);
