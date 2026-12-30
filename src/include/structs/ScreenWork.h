@@ -12,7 +12,7 @@ struct CalendarScreen
     u32 first_shown;
     struct Date first_shown_date;
     u32 last_shown;
-    u8 unused_14[4];
+    struct Date last_shown_date;
     u32 day;
     u32 first_day;
     struct Date month;

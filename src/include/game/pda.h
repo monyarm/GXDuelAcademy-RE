@@ -1,7 +1,20 @@
 #ifndef GAME_PDA_H
 #define GAME_PDA_H
 
+#include "structs/PdaDuelistsScreen.h"
 #include "structs/PdaScreen.h"
+
+/* where the icons lie, by the distance the page has slid; x and y of one */
+#define PDA_MENU_COUNT        8
+#define PDA_MENU_DISTANCES    15
+#define PDA_DUELIST_DISTANCES 20
+#define PDA_PLACE(x, y)       HALFWORD(x, y)
+#define PDA_PLACE_X(place)    LOW_BYTE(place)
+#define PDA_PLACE_Y(place)    HIGH_BYTE(place)
+extern const u16 pda_menu_positions[PDA_MENU_DISTANCES][PDA_MENU_COUNT];
+extern const u16 pda_menu_order[PDA_MENU_COUNT];
+extern const u16 pda_menu_palettes[PDA_MENU_COUNT];
+extern const u16 pda_duelist_positions[PDA_DUELIST_DISTANCES][PDA_DUELIST_COUNT];
 
 /* the menu or the page's entries move in from `distance` steps away */
 #define PDA_SLIDE_IN(distance)             \

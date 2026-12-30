@@ -18,6 +18,20 @@ enum PdaSlide
 } __attribute__((packed));
 typedef enum PdaSlide PdaSlide16 __attribute__((mode(HI)));
 
+/* the pages of the PDA, in the order of the menu's places */
+enum PdaEntry
+{
+    PDA_STATUS,
+    PDA_LIMITATION,
+    PDA_CALENDAR,
+    PDA_EDIT_DECK,
+    PDA_SAVE,
+    PDA_SEND_MAIL,
+    PDA_OPTION,
+    PDA_TRANSMIT,
+};
+typedef enum PdaEntry PdaEntry16 __attribute__((mode(HI)));
+
 /* DemoDuel and LaterScreen share the same 4 bytes */
 union PdaDuelOverlay
 {
@@ -27,9 +41,9 @@ union PdaDuelOverlay
 
 struct PdaScreen
 {
-    u8 on_ds:1; /* no Link page then */
+    u8 on_ds:1; /* no PDA_TRANSMIT then */
     u8 text_box_shown:1;
-    u16 entry:8 __attribute__((packed)); /* chosen in the menu */
+    PdaEntry16 entry:8 __attribute__((packed)); /* chosen in the menu */
     u8 link_entry:1;
     u8 entry_bottom:1; /* the menu cursor is on the bottom icon of an outer column */
     u8 link_entry_running:1;

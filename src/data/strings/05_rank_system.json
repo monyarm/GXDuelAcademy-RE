@@ -66,6 +66,7 @@
    "jp": "ドロップアウトボーイ"
   },
   {
+   "label": "str_occult_duelist",
    "en": "Occult Duelist",
    "jp": "オカルトデュエリスト"
   },
@@ -91,7 +92,7 @@
    ]
   },
   {
-   "label": "str_status_2",
+   "label": "str_own_status",
    "en": "Status",
    "jp": "ステータス"
   },
@@ -131,34 +132,42 @@
    "jp": "通信"
   },
   {
+   "label": "str_about_own_status",
    "en": "Look at current record.",
    "jp": "今までのあなたのせいせきを見ます。"
   },
   {
+   "label": "str_about_limitation",
    "en": "Look at current limitation rule.",
    "jp": "今の禁止・制限・準制限カードのリストを見ます。"
   },
   {
+   "label": "str_about_calendar",
    "en": "Look at schedule.",
    "jp": "予定を見ることができます。"
   },
   {
+   "label": "str_about_edit_deck",
    "en": "Edit your Deck.",
    "jp": "デッキやサイドデッキの編集を行います。"
   },
   {
+   "label": "str_about_save",
    "en": "Save game data.",
    "jp": "これまでのゲームデータをセーブします。"
   },
   {
+   "label": "str_about_send_mail",
    "en": "Request a Duel against a rival.",
    "jp": "メールでライバルへデュエルを申しこむことが出来ます。"
   },
   {
+   "label": "str_about_option",
    "en": "Change options, such as animation speed and so on.",
    "jp": "アニメーションのスピード、デュエルの確認タイミングなどのオプションをかえることができます。"
   },
   {
+   "label": "str_about_transmit",
    "en": "Use the Game Boy Advance Game Link cable to trade cards or link battle.",
    "jp": "GBA専用通信ケーブルを利用してカードのトレードや通信対戦を行うことができます。"
   },

@@ -1,23 +1,39 @@
 #include "global.h"
+#include "game/pda.h"
 
 /* the icons of the PDA's menu: their palettes, the order they are drawn in, and x and y by the distance the PDA has
    slid */
 const u16 pda_menu_palettes[] = {10, 13, 10, 13, 11, 10, 12, 12};
 const u16 pda_menu_order[] = {3, 4, 5, 2, 6, 0, 7, 1};
-const u8 pda_menu_positions[15][8][2] = {
-    {{0, 0}, {0, 28}, {22, 14}, {44, 0}, {44, 28}, {66, 14}, {88, 0}, {88, 28}},
-    {{0, 0}, {0, 14}, {22, 14}, {44, 0}, {44, 28}, {66, 14}, {88, 0}, {88, 14}},
-    {{0, 0}, {0, 0}, {22, 14}, {44, 0}, {44, 28}, {66, 14}, {88, 0}, {88, 0}},
-    {{11, 7}, {11, 7}, {22, 14}, {44, 0}, {44, 28}, {66, 14}, {77, 7}, {77, 7}},
-    {{22, 14}, {22, 14}, {22, 14}, {44, 0}, {44, 28}, {66, 14}, {66, 14}, {66, 14}},
-    {{33, 21}, {33, 21}, {33, 21}, {44, 0}, {44, 28}, {55, 21}, {55, 21}, {55, 21}},
-    {{44, 28}, {44, 28}, {44, 28}, {44, 0}, {44, 28}, {44, 28}, {44, 28}, {44, 28}},
-    {{44, 21}, {44, 21}, {44, 21}, {44, 0}, {44, 21}, {44, 21}, {44, 21}, {44, 21}},
-    {{44, 0}, {44, 0}, {44, 0}, {44, 0}, {44, 0}, {44, 0}, {44, 0}, {44, 0}},
-    {{44, 10}, {44, 10}, {44, 10}, {44, 10}, {44, 10}, {44, 10}, {44, 10}, {44, 10}},
-    {{44, 20}, {44, 20}, {44, 20}, {44, 20}, {44, 20}, {44, 20}, {44, 20}, {44, 20}},
-    {{44, 30}, {44, 30}, {44, 30}, {44, 30}, {44, 30}, {44, 30}, {44, 30}, {44, 30}},
-    {{44, 40}, {44, 40}, {44, 40}, {44, 40}, {44, 40}, {44, 40}, {44, 40}, {44, 40}},
-    {{44, 50}, {44, 50}, {44, 50}, {44, 50}, {44, 50}, {44, 50}, {44, 50}, {44, 50}},
-    {{44, 60}, {44, 60}, {44, 60}, {44, 60}, {44, 60}, {44, 60}, {44, 60}, {44, 60}},
+const u16 pda_menu_positions[PDA_MENU_DISTANCES][PDA_MENU_COUNT] = {
+    {PDA_PLACE(0, 0), PDA_PLACE(0, 28), PDA_PLACE(22, 14), PDA_PLACE(44, 0), PDA_PLACE(44, 28),
+     PDA_PLACE(66, 14), PDA_PLACE(88, 0), PDA_PLACE(88, 28)},
+    {PDA_PLACE(0, 0), PDA_PLACE(0, 14), PDA_PLACE(22, 14), PDA_PLACE(44, 0), PDA_PLACE(44, 28),
+     PDA_PLACE(66, 14), PDA_PLACE(88, 0), PDA_PLACE(88, 14)},
+    {PDA_PLACE(0, 0), PDA_PLACE(0, 0), PDA_PLACE(22, 14), PDA_PLACE(44, 0), PDA_PLACE(44, 28),
+     PDA_PLACE(66, 14), PDA_PLACE(88, 0), PDA_PLACE(88, 0)},
+    {PDA_PLACE(11, 7), PDA_PLACE(11, 7), PDA_PLACE(22, 14), PDA_PLACE(44, 0), PDA_PLACE(44, 28),
+     PDA_PLACE(66, 14), PDA_PLACE(77, 7), PDA_PLACE(77, 7)},
+    {PDA_PLACE(22, 14), PDA_PLACE(22, 14), PDA_PLACE(22, 14), PDA_PLACE(44, 0), PDA_PLACE(44, 28),
+     PDA_PLACE(66, 14), PDA_PLACE(66, 14), PDA_PLACE(66, 14)},
+    {PDA_PLACE(33, 21), PDA_PLACE(33, 21), PDA_PLACE(33, 21), PDA_PLACE(44, 0), PDA_PLACE(44, 28),
+     PDA_PLACE(55, 21), PDA_PLACE(55, 21), PDA_PLACE(55, 21)},
+    {PDA_PLACE(44, 28), PDA_PLACE(44, 28), PDA_PLACE(44, 28), PDA_PLACE(44, 0), PDA_PLACE(44, 28),
+     PDA_PLACE(44, 28), PDA_PLACE(44, 28), PDA_PLACE(44, 28)},
+    {PDA_PLACE(44, 21), PDA_PLACE(44, 21), PDA_PLACE(44, 21), PDA_PLACE(44, 0), PDA_PLACE(44, 21),
+     PDA_PLACE(44, 21), PDA_PLACE(44, 21), PDA_PLACE(44, 21)},
+    {PDA_PLACE(44, 0), PDA_PLACE(44, 0), PDA_PLACE(44, 0), PDA_PLACE(44, 0), PDA_PLACE(44, 0),
+     PDA_PLACE(44, 0), PDA_PLACE(44, 0), PDA_PLACE(44, 0)},
+    {PDA_PLACE(44, 10), PDA_PLACE(44, 10), PDA_PLACE(44, 10), PDA_PLACE(44, 10), PDA_PLACE(44, 10),
+     PDA_PLACE(44, 10), PDA_PLACE(44, 10), PDA_PLACE(44, 10)},
+    {PDA_PLACE(44, 20), PDA_PLACE(44, 20), PDA_PLACE(44, 20), PDA_PLACE(44, 20), PDA_PLACE(44, 20),
+     PDA_PLACE(44, 20), PDA_PLACE(44, 20), PDA_PLACE(44, 20)},
+    {PDA_PLACE(44, 30), PDA_PLACE(44, 30), PDA_PLACE(44, 30), PDA_PLACE(44, 30), PDA_PLACE(44, 30),
+     PDA_PLACE(44, 30), PDA_PLACE(44, 30), PDA_PLACE(44, 30)},
+    {PDA_PLACE(44, 40), PDA_PLACE(44, 40), PDA_PLACE(44, 40), PDA_PLACE(44, 40), PDA_PLACE(44, 40),
+     PDA_PLACE(44, 40), PDA_PLACE(44, 40), PDA_PLACE(44, 40)},
+    {PDA_PLACE(44, 50), PDA_PLACE(44, 50), PDA_PLACE(44, 50), PDA_PLACE(44, 50), PDA_PLACE(44, 50),
+     PDA_PLACE(44, 50), PDA_PLACE(44, 50), PDA_PLACE(44, 50)},
+    {PDA_PLACE(44, 60), PDA_PLACE(44, 60), PDA_PLACE(44, 60), PDA_PLACE(44, 60), PDA_PLACE(44, 60),
+     PDA_PLACE(44, 60), PDA_PLACE(44, 60), PDA_PLACE(44, 60)},
 };

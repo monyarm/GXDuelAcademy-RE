@@ -13,7 +13,7 @@ s32 InitPda(void) {
     FastClearMemory(&PdaScreen, 36);
     PdaScreen.dorm = SaveData.player.dorm;
     PdaScreen.on_ds = SysState.on_ds;
-    PdaScreen.entry = 3;
+    PdaScreen.entry = PDA_EDIT_DECK;
     LoadPdaScreen();
     if (SysState.resume_day_music) {
         enum Weekday weekday = WEEKDAY(SaveData.today);

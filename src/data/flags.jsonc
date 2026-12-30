@@ -13,7 +13,7 @@
     {"id": 8, "name": "coward_brothers_got_serious", "description": "589"},
     {"id": 9, "name": "beat_beauregard", "description": "589"},
     {"id": 10, "name": "saw_heroes_scolded", "description": "597"},
-    {"id": 11},
+    {"id": 11, "name": "occult_duelist", "description": "the PDA shows this title whatever the rank; nothing seen sets it"},
     {"id": 12, "name": "exam_exempt", "description": "635, 654; the exam is skipped"},
     {"id": 13, "name": "beat_obelisk_queens", "description": "573"},
     {"id": 14, "name": "became_king_of_games", "description": "EventGraduation"},
