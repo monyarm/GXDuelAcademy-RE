@@ -382,6 +382,19 @@ Steps 2 to 4 are mechanical, so try them all by script (every occurrence alone a
 - **An OAM attribute built before the tile:** the order inside the `|` chain is the order of hoisting; `OBJ_TILE(...)` puts the
   constant first, `priority << 10 | OBJ_TILE(0, 0, 1)` the variable (`drawChosenColumnBox.c`).
 
+## 6o. Loops Whose Addresses Leave Them, or Not
+
+Compare the target with `old_agbcc x.i -O2 -mthumb-interwork -dL` (`x.i.loop`: "moved to" / "not desirable" for each constant, with the loop's size) and with the allocation order (references times loop depth over live length).
+
+- **The loop is bigger than its output.** Our draft turns `field[player][i]` into a running pointer, or moves the block's address out of the loop; the target computes `player * 11 + i` each time. The original loop held more code: an unused local read from the card (`s32 face_up = LOCATION_CARD(location).face_up;`, `RefreshMonsterAttackFlags`) counts for the loop pass and leaves no instruction.
+- **An arm written twice.** Two identical arms (`if (a) { if (b) X else Y } else Y`) are merged after registers are assigned, but each counts as a use: an address used in both gets a better register than the drafts with `if (a && b) X else Y`.
+- **A counter spilled to the stack** although ours has a register: another loop of the function counts with a different variable than in our draft (`UpdateAiBestMonsters` counts its first loop with `player`).
+- **Two equal tests in a row** (`if (!x) { a = 0; } if (!x) continue;`) are joined by jump threading and the first body disappears. The original spelled them differently, e.g. `(u8)x` of a `u16`.
+- **The mask constant loaded after the value** (`ldr r0; lsr r0; movs r3, #128; and r0, r3`): the field was read into a `u16` local first (`u16 zone = card.zone; LOCATION_PLAYER(zone)`).
+- **A block's field address copied before a loop, not computed in it**: the counter is written through a `static inline void SetCount(u8 count)` (`RunStandbyPhase`).
+- **Only two registers swapped, all instructions equal**: a cast needed on several reads of one field means the field's declared type is wrong (`Duelist.power_bond_count` as `u16` made `RunEndPhase` and `EffectPowerBond` match).
+- **A constant compared in a loop but loaded inside it**: `switch (id) { case CARD_X: ... }`, not `if (id == CARD_X)`.
+
 ## 7. Function Pointer Calls
 
 agbcc emits `bl _call_via_rN` stubs for pointer dereferences. The original object has these pre-named; name them before asmlift to avoid relocation mismatches.
