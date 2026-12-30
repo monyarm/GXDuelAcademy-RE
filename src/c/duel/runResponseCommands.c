@@ -41,7 +41,7 @@ s32 RunResponseCommands(void) {
                 break;
         }
     } else if (LEAVES_FIELD_WITH_B()) {
-        return 1;
+        return FIELD_COMMANDS_LEFT;
     }
     return 0;
 }

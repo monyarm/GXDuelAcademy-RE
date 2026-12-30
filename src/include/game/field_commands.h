@@ -3,10 +3,10 @@
 
 #include "structs/CardListParams.h"
 /* What the two functions share that move the cursor on the field and open the command menu of what is under it:
-   RunFieldCommands and RunResponseCommands. They return 0 while it goes on, 1 when the player leaves with B, 2 when
-   DuelState.command is chosen. */
+   RunFieldCommands and RunResponseCommands (enum FieldCommandsResult). */
 
 #include "audio_ids.h"
+#include "game/card_commands.h"
 #include "game/duel.h"
 #include "structs/DuelField.h"
 #include "structs/DuelFieldState.h"
@@ -25,7 +25,7 @@ void StartCommandMenu(void);
     StartEffectCardList(source, player); \
     ShowCardPile(source, player)
 
-/* the menu is open: the commands that only show something are carried out here, for the others the caller returns 2 */
+/* the menu is open: the commands that only show something are carried out here, for the others the caller returns */
 #define RUN_OPEN_COMMAND_MENU()                                                       \
     if (RunCommandMenu() == 2) {                                                      \
         switch (DuelState.command) {                                                  \
@@ -50,7 +50,7 @@ void StartCommandMenu(void);
                 ShowActivationSettingsAt(DuelState.command_location);                 \
                 break;                                                                \
             default:                                                                  \
-                return 2;                                                             \
+                return FIELD_COMMANDS_CHOSEN;                                         \
         }                                                                             \
     }
 

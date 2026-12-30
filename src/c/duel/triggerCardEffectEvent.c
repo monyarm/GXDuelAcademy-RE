@@ -17,7 +17,7 @@ void TriggerCardEffectEvent(u32 player, u16 event, u32 value) {
     u16 data[4];
 
     if (EffectContext.activation_step != 0) return;
-    if (EffectContext.respond_step != 0 && EffectContext.respond_step <= 199u) return;
+    if (EffectContext.respond_step != 0 && EffectContext.respond_step < RESPONSE_AFTER_SUMMON) return;
     if ((u16)AreEventsBlocked(1)) return;
     if (SysState.duel_linked && DUEL_FIELD->select.turn_player) {
         data[0] = player;
@@ -37,6 +37,6 @@ void TriggerCardEffectEvent(u32 player, u16 event, u32 value) {
         args.event_value = LOW_HALF(value);
         args.event_value_2 = HIGH_HALF(value);
         SetPendingCardEffectArgs(&args, NULL);
-        EffectContext.respond_step = 200;
+        EffectContext.respond_step = RESPONSE_AFTER_SUMMON;
     }
 }

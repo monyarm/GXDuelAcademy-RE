@@ -361,7 +361,7 @@ void QueueActionParam(Action16 action, u16 param);
     EffectContext.chain.initial_length = 0;          \
     EffectContext.chain.length = 0;                  \
     EffectContext.resolve_step = 0;                  \
-    EffectContext.respond_step = 0;                  \
+    EffectContext.respond_step = RESPONSE_NONE;      \
     DuelProgress.phase_step = DUEL_STEP_FINISH_DUEL; \
     DUEL_FIELD->select.phase_state = 0;              \
     DUEL_FIELD->select.phase_frames = 0

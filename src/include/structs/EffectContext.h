@@ -25,6 +25,25 @@ enum EffectHandlerStep
    that step on from the value they switched on match only in 16 bits */
 typedef enum EffectHandlerStep EffectHandlerStep16 __attribute__((mode(HI)));
 
+/* RunResponseStep: the players may answer an event or the last effect of the chain */
+enum ResponseStep
+{
+    RESPONSE_NONE = 0,
+    RESPONSE_LOOK = 1, /* whether the player has a card for it */
+    RESPONSE_ASK = 2,
+    RESPONSE_ANSWER = 3,
+    RESPONSE_CHOOSE_CARD = 4,
+    RESPONSE_RUN_COMMAND = 5,
+    RESPONSE_OVER = 6,
+    RESPONSE_SEND = 11, /* the player with the other GBA is asked there */
+    RESPONSE_WAIT = 12,
+    RESPONSE_AI = 21,
+    RESPONSE_AFTER_SUMMON = 200, /* begins when the monster is on the field */
+};
+typedef enum ResponseStep ResponseStep16 __attribute__((mode(HI)));
+/* the same step for the other duelist, who is asked after the first one */
+#define SECOND_RESPONSE(step) ((step) + 100)
+
 /* The code reaches up to +0x918 through this
    base; the RAM after it (0x02020620..) is used through other names. */
 typedef u16 (*EffectHook)(struct CardEffectArgs *args, struct CardEffectArgs *target);
@@ -43,7 +62,7 @@ struct EffectContext
     u32 unused_7BC_0:1;
     u16 pending_step:8; /* RunPendingEffects */
     u32 unused_7BC_9:1;
-    u16 respond_step:8 __attribute__((packed));
+    ResponseStep16 respond_step:8 __attribute__((packed));
     u32 prompt_step:7;    /* PromptChainResponse */
     u8 prompt_in_chain:1; /* about respond_to[1], the last effect of the chain, not the event respond_to[0] */
     /* steps of activating the effect in respond_to: 1 initializes its hooks, 10/11 pays the cost,

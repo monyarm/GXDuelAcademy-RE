@@ -66,7 +66,7 @@ s32 RunChainBuilding(void) {
             args.player = 1 - args.player;
             args.location = LOCATION_NONE;
             SetPendingCardEffectArgs(&args, &EffectContext.chain.links[EffectContext.chain.length - 1]);
-            EffectContext.respond_step = 1;
+            EffectContext.respond_step = RESPONSE_LOOK;
             EffectContext.chain_step++;
             return 1;
         case 7:

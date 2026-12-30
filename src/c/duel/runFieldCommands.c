@@ -43,7 +43,7 @@ s32 RunFieldCommands(CommandTiming16 timing, struct CardEffectArgs *trigger) {
             }
         }
     } else if (LEAVES_FIELD_WITH_B()) {
-        return 1;
+        return FIELD_COMMANDS_LEFT;
     }
     return 0;
 }

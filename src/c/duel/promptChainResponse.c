@@ -56,11 +56,8 @@ s32 PromptChainResponse(void) {
                 result = RunFieldCommands(TIMING_IN_CHAIN | TIMING_UNK_0, &EffectContext.respond_to[1]);
             else result = RunFieldCommands(TIMING_AFTER_EVENT | TIMING_UNK_0, &EffectContext.respond_to[0]);
             switch (result) {
-                case 2:
-                    DUEL_FIELD->select.command_running = 1;
-                    DUEL_FIELD->select.command_step = 0;
-                    DUEL_FIELD->select.summon_cost_step = 0;
-                    DUEL_FIELD->select.summon_cost_paid = 0;
+                case FIELD_COMMANDS_CHOSEN:
+                    START_CARD_COMMAND();
                     EffectContext.prompt_step++;
                     switch (DuelState.command) {
                         case COMMAND_ACTIVATE:
@@ -68,7 +65,7 @@ s32 PromptChainResponse(void) {
                             break;
                     }
                     return 0;
-                case 1:
+                case FIELD_COMMANDS_LEFT:
                     EffectContext.prompt_step -= 2;
                     return 0;
             }

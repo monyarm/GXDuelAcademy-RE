@@ -105,18 +105,15 @@ s32 RunGoblinDemoScript(void) {
                 return 0;
             }
             switch (RunFieldCommands(TIMING_UNK_0 | TIMING_FREE, NULL)) {
-                case 2:
+                case FIELD_COMMANDS_CHOSEN:
                     switch (DuelState.command) {
                         case COMMAND_DEFENSE_POSITION:
                             PlaySfx(SOUND_ERROR);
                             return 0;
                     }
-                    DUEL_FIELD->select.command_running = 1;
-                    DUEL_FIELD->select.command_step = 0;
-                    DUEL_FIELD->select.summon_cost_step = 0;
-                    DUEL_FIELD->select.summon_cost_paid = 0;
+                    START_CARD_COMMAND();
                     return 0;
-                case 1:
+                case FIELD_COMMANDS_LEFT:
                     if (LOCATION_CARD(TOON_GOBLIN_ATTACK_FORCE).zone & LOCATION_PLAYER_BIT) {
                         switch (LOCATION_CARD(CHANGE_OF_HEART).zone & 0x7F) {
                             case ZONE_HAND:

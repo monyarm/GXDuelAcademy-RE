@@ -16,19 +16,19 @@ s32 IsOtherDuelistsTimeRunning(void) {
         return 0;
     }
     switch (EffectContext.respond_step) {
-        case 11:
-        case 12:
-        case 111:
-        case 112:
+        case RESPONSE_SEND:
+        case RESPONSE_WAIT:
+        case SECOND_RESPONSE(RESPONSE_SEND):
+        case SECOND_RESPONSE(RESPONSE_WAIT):
             return 1;
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 103:
-        case 104:
-        case 105:
-        case 106:
+        case RESPONSE_ANSWER:
+        case RESPONSE_CHOOSE_CARD:
+        case RESPONSE_RUN_COMMAND:
+        case RESPONSE_OVER:
+        case SECOND_RESPONSE(RESPONSE_ANSWER):
+        case SECOND_RESPONSE(RESPONSE_CHOOSE_CARD):
+        case SECOND_RESPONSE(RESPONSE_RUN_COMMAND):
+        case SECOND_RESPONSE(RESPONSE_OVER):
             if (!SysState.duel_linked) return DUEL_FIELD->select.turn_player;
             break;
     }

@@ -89,13 +89,10 @@ s32 RunMainAndBattlePhases(void) {
                 return 0;
             }
             switch (RunFieldCommands(TIMING_UNK_0 | TIMING_FREE, NULL)) {
-                case 2:
-                    DUEL_FIELD->select.command_running = 1;
-                    DUEL_FIELD->select.command_step = 0;
-                    DUEL_FIELD->select.summon_cost_step = 0;
-                    DUEL_FIELD->select.summon_cost_paid = 0;
+                case FIELD_COMMANDS_CHOSEN:
+                    START_CARD_COMMAND();
                     return 0;
-                case 1:
+                case FIELD_COMMANDS_LEFT:
                     STATE = 10;
                     return 0;
             }
