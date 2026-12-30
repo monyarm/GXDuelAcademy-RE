@@ -122,7 +122,8 @@ ASSERT_SIZE(TitleScreen, 0x58);
 /* RunPasswordMessage's box: what follows when it is closed */
 enum PasswordBox
 {
-    PASSWORD_BOX_BUY = 1, /* yes, no or the card's details */
+    PASSWORD_BOX_STOP = 0, /* whether to stop entering it */
+    PASSWORD_BOX_BUY = 1,  /* yes, no or the card's details */
     PASSWORD_BOX_MESSAGE = 2,
 };
 typedef enum PasswordBox PasswordBox8 __attribute__((mode(QI)));
@@ -135,6 +136,17 @@ enum PasswordMessage
     PASSWORD_USED = 3,
     PASSWORD_OPTIONS = 4, /* yes, no, details */
 };
+
+enum PasswordStep
+{
+    PASSWORD_ENTER = 0,
+    PASSWORD_ALL_DIGITS = 1, /* all eight are entered: A confirms */
+    PASSWORD_CHECK = 2,
+    PASSWORD_ACCEPTED = 3,
+    PASSWORD_ASK_TO_BUY = 4,
+    PASSWORD_REFUSED = 5,
+};
+typedef enum PasswordStep PasswordStep16 __attribute__((mode(HI)));
 
 /* that of the password machine */
 struct PasswordScreen
@@ -152,8 +164,8 @@ struct PasswordScreen
     u8 points_shown:1;
     PasswordBox8 box:4;
     u32 screen_step:8 __attribute__((packed));
-    u16 step:8 __attribute__((packed));
-    u16 card_step:8 __attribute__((packed)); /* of ShowPasswordCard */
+    PasswordStep16 step:8 __attribute__((packed));
+    u16 card_step:8 __attribute__((packed)); /* of OfferPasswordCard or ShowPasswordCard */
     u8 unused_14_4:4;
     u8 unused_15;
     u16 frames;

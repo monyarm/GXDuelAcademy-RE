@@ -26,7 +26,7 @@ s32 RunPasswordMessage(void) {
         PASSWORD_SCREEN->picker_shown = 0;
         PASSWORD_SCREEN->box_shown = 0;
         switch (PASSWORD_SCREEN->box) {
-            case 0:
+            case PASSWORD_BOX_STOP:
                 if (picked == 1) return 1;
                 break;
             case PASSWORD_BOX_BUY:

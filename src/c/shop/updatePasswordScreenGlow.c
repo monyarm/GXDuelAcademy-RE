@@ -9,20 +9,20 @@ void UpdatePasswordScreenGlow(void) {
     s32 a = 0, b = 0, c = 0;
 
     switch (PASSWORD_SCREEN->step) {
-        case 0:
-        case 1:
+        case PASSWORD_ENTER:
+        case PASSWORD_ALL_DIGITS:
             a = 2;
             b = 6;
             break;
-        case 2:
+        case PASSWORD_CHECK:
             a = 2;
             break;
-        case 3:
-        case 4:
+        case PASSWORD_ACCEPTED:
+        case PASSWORD_ASK_TO_BUY:
             b = 4;
             c = 4;
             break;
-        case 5:
+        case PASSWORD_REFUSED:
             b = 2;
             break;
     }

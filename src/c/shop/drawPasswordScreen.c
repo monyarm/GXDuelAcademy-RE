@@ -14,25 +14,25 @@ void DrawPasswordError(void);
 void DrawPasswordScreen(void) {
     if (PASSWORD_SCREEN->points_shown) DrawPrice(SaveData.duel_points);
     switch (PASSWORD_SCREEN->step) {
-        case 0:
+        case PASSWORD_ENTER:
             DrawPasswordInput();
             DrawPasswordArrows();
             break;
-        case 1:
+        case PASSWORD_ALL_DIGITS:
             DrawPasswordInput();
             DrawPasswordArrows();
             AddPasswordScreenSprite(4);
             return;
-        case 2:
+        case PASSWORD_CHECK:
             DrawEnteredPassword(7);
             break;
-        case 4:
+        case PASSWORD_ASK_TO_BUY:
             DrawPasswordBox(0, 0);
-        case 3:
+        case PASSWORD_ACCEPTED:
             DrawEnteredPassword(6);
             DrawPasswordArrow();
             break;
-        case 5:
+        case PASSWORD_REFUSED:
             DrawPasswordError();
             break;
     }

@@ -38,7 +38,7 @@ void EnterPassword(void) {
             PASSWORD_SCREEN->cursor++;
             if (PASSWORD_SCREEN->last < (u32)PASSWORD_SCREEN->cursor)
                 PASSWORD_SCREEN->last = PASSWORD_SCREEN->cursor;
-            if (PASSWORD_SCREEN->last == 7) PASSWORD_SCREEN->step = 1;
+            if (PASSWORD_SCREEN->last == 7) PASSWORD_SCREEN->step = PASSWORD_ALL_DIGITS;
             PlaySfx(SOUND_CURSOR);
         } else PlaySfx(SOUND_ERROR);
     }
@@ -49,7 +49,7 @@ void EnterPassword(void) {
         PickYesOrNo(1, 120, 128);
         PASSWORD_SCREEN->picker_shown = 0;
         PASSWORD_SCREEN->box_shown = 1;
-        PASSWORD_SCREEN->box = 0;
+        PASSWORD_SCREEN->box = PASSWORD_BOX_STOP;
         PlaySfx(SOUND_CANCEL);
     }
 }
