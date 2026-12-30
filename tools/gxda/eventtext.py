@@ -207,7 +207,7 @@ def overlong(code: str) -> int:
 
 
 def decode_mail(code: str, region: str = 'us') -> str:
-    """A PDA mail text: SimpleTextFormatProcessor reads "$m" as the meeting place and "$p" without a
+    """A PDA mail text: ExpandDuelistReply reads "$m" as the meeting place and "$p" without a
     number as the player.  Its "#n" stay."""
     return '#n'.join(inline(s, region).replace('{raw $m}', '{place}').replace('{raw $p}', '{player}')
                      for s in code.split('#n'))
