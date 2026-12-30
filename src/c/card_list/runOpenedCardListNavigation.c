@@ -15,11 +15,6 @@ void DrawNameAtListBottom(void);
 void SetCardMotion(CardMotion16);
 void ShowOpenedCardAtCursor(void);
 
-#define LAST_ROW 4
-
-#define HELD_LONG_ENOUGH(pressed, key, held_frames) \
-    (CardListScreen.pressed && SysState.keys_held & (key) && CardListScreen.held_frames++ > 16u)
-
 #define GO_BACK_TO_GROUPS()              \
     FORGET_HELD_BUTTONS();               \
     StartChoosingGroup();                \
@@ -63,7 +58,7 @@ s32 RunOpenedCardListNavigation(void) {
         }
         if (SysState.keys_pressed & KEY_DOWN &&
             ACTIVE_ENTRY < CardListData.lists[0].group_counts[CardListData.lists[0].group] - 1) {
-            if (ACTIVE_SCROLL.cursor < (u32)LAST_ROW) ACTIVE_SCROLL.cursor++;
+            if (ACTIVE_SCROLL.cursor < (u32)LAST_LIST_ROW) ACTIVE_SCROLL.cursor++;
             else {
                 ACTIVE_SCROLL.top++;
                 DrawNameAtListBottom();

@@ -4,4 +4,4 @@
 #include "structs/SysState.h"
 #include "structs/TrunkScreen.h"
 
-DEFINE_SCROLL_BAR_KEYS(TrunkScrollBarKeys, TrunkScreen.step = 0)
+DEFINE_SCROLL_BAR_KEYS(TrunkScrollBarKeys, TrunkScreen.step = LIST_MODE_CARDS)

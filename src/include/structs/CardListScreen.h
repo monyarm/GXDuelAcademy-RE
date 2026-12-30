@@ -41,6 +41,7 @@ enum CardListMode
     LIST_MODE_EMPTY = 9,
     LIST_MODE_CARD_SETTINGS = 10,
     LIST_MODE_DECKS = 11,
+    LIST_MODE_DECK_EDITOR = 12, /* opened from the trunk */
     LIST_MODE_ERASE_DECK = 13,
     LIST_MODE_COPY_DECK = 14,
     LIST_MODE_NAME_DECK = 15,

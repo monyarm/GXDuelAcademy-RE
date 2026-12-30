@@ -18,7 +18,7 @@ s32 InitTrunkList(void) {
     SysState.vblank_callback = NULL;
     FastClearMemory(&TrunkScreen, sizeof TrunkScreen);
     CardListData.screen = LIST_SCREEN_TRUNK;
-    TrunkScreen.step = 0;
+    TrunkScreen.step = LIST_MODE_CARDS;
     CardListData.lists[0].chosen = LIST_PLACE(CardListData.lists[0].groups[CardListData.lists[0].group][0]);
     LoadBanlistScreen();
     return 1;

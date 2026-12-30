@@ -25,7 +25,7 @@ void ShowTrunkCardDetail(void) {
             CardListScreen.rows_blended = 0;
             if (!FadeOutDuelCardList()) return;
             REG_IME = 0;
-            REG_IE &= ~2;
+            REG_IE &= ~IE_HBLANK;
             REG_IME = 1;
             OpenCardDetailScreen(GetCardListCard(0, data->lists[0].chosen), 0, CardListSprites, &ScreenWork);
             SetCardMotion(CARD_MOTION_HIDDEN);
@@ -45,7 +45,7 @@ void ShowTrunkCardDetail(void) {
                 SetCardMotion(CARD_MOTION_ENTER);
                 TrunkScreen.box_step = 0;
                 TrunkScreen.detail_shown = 0;
-                TrunkScreen.step = 0;
+                TrunkScreen.step = LIST_MODE_CARDS;
             } else {
                 DrawTrunkSprites();
             }

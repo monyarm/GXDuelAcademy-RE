@@ -162,6 +162,13 @@ typedef enum CardListMessage CardListMessage16 __attribute__((mode(HI)));
 #define CARDS_PER_ROW \
     (CardListScreen.view != LIST_VIEW_BOTH ? CardListScreen.view == LIST_VIEW_SMALL_PICTURES ? 9 : 14 : 7)
 
+/* B opens the scroll bar and R the description only when held for a while */
+#define HELD_LONG_ENOUGH(pressed, key, held_frames) \
+    (CardListScreen.pressed && SysState.keys_held & (key) && CardListScreen.held_frames++ > 16u)
+
+/* the place of the lowest row on the screen */
+#define LAST_LIST_ROW 4
+
 #define FORGET_HELD_BUTTONS()         \
     CardListScreen.r_pressed = 0;     \
     CardListScreen.b_pressed = 0;     \

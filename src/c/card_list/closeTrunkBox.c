@@ -43,7 +43,7 @@ u16 CloseTrunkBox(void) {
             break;
         case 3:
             SetCardMotion(CARD_MOTION_ENTER);
-            TrunkScreen.step = 0;
+            TrunkScreen.step = LIST_MODE_CARDS;
             DrawTrunkCursor();
             CardListScreen.rows_blended = 1;
             REG_DISPCNT &= ~DISPCNT_WIN0;

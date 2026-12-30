@@ -19,15 +19,15 @@ void DrawTrunkSprites(void) {
 
     PulsePaletteColor(1, 10, SysState.vblank_count / 4);
     switch (TrunkScreen.step) {
-        case 0:
-        case 2:
+        case LIST_MODE_CARDS:
+        case LIST_MODE_MENU:
             if (!TrunkScreen.small_deck_box) cursor_shown = 1;
             break;
-        case 8:
+        case LIST_MODE_SCROLL_BAR:
             DrawListScrollPointer(CardListScreen.scroll_bar_entry,
                                   CardListData.lists[0].group_counts[CardListData.lists[0].group]);
             break;
-        case 7:
+        case LIST_MODE_DESCRIPTION:
             if (CardListScreen.popup_shown) DrawPopupSprites();
             break;
     }

@@ -12,21 +12,21 @@ void RunTrunkDeckEditor(void);
 /* 1 when it is left */
 u32 RunTrunkStep(void) {
     switch (TrunkScreen.step) {
-        case 0:
+        case LIST_MODE_CARDS:
             return RunTrunkCardList();
-        case 3:
+        case LIST_MODE_CARD_DETAILS:
             ShowTrunkCardDetail();
             break;
-        case 7:
+        case LIST_MODE_DESCRIPTION:
             ScrollTrunkBox();
             break;
-        case 2:
+        case LIST_MODE_MENU:
             if (CardListScreen.card_motion <= CARD_MOTION_SHOWN) return RunTrunkDeckMenu();
             break;
-        case 8:
+        case LIST_MODE_SCROLL_BAR:
             if (CardListScreen.card_motion <= CARD_MOTION_SHOWN) TrunkScrollBarKeys();
             break;
-        case 12:
+        case LIST_MODE_DECK_EDITOR:
             RunTrunkDeckEditor();
             break;
         default:

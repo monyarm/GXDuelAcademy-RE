@@ -28,7 +28,7 @@ s32 RunSmallDeckBox(void) {
             break;
         case 4:
             TrunkScreen.box_step = 0;
-            TrunkScreen.step = 12;
+            TrunkScreen.step = LIST_MODE_DECK_EDITOR;
             return 1;
     }
     return 0;
