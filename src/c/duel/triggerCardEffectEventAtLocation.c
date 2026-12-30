@@ -40,9 +40,9 @@ void TriggerCardEffectEventAtLocation(u32 trigger, u32 cards) {
     QueueShowSummonFromHand(args.player, args.location);
     busy = 1;
     if (EffectContext.chain_step != 0) {
-        u8 waiting = EffectContext.activation_step;
+        ActivationStep8 step = EffectContext.activation_step;
 
-        busy = waiting != 0;
+        busy = step != ACTIVATION_NONE;
     }
     if (busy) {
         LoadDataInWordChuncks(&EffectContext.pending[EffectContext.pending_count], &args, sizeof(args));
@@ -50,6 +50,6 @@ void TriggerCardEffectEventAtLocation(u32 trigger, u32 cards) {
     } else {
         if (EffectContext.pending_step <= 5u)
             LoadDataInWordChuncks(&EffectContext.respond_to, &args, sizeof(args));
-        EffectContext.activation_step = 1;
+        EffectContext.activation_step = ACTIVATION_START;
     }
 }

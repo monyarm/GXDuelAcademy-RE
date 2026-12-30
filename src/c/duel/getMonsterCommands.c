@@ -81,8 +81,7 @@ u32 GetMonsterCommands(s32 location, u16 timing) {
                 (LOCATION_CARD(location).face_up || !LOCATION_CARD(location).defense_position) &&
                 TestCardFlagAt(location, CARD_FLAG_ONCE_PER_TURN_EFFECT_2) &&
                 !CountCardInZones(CARD_LIGHT_OF_INTERVENTION, LOCATION_NONE, PLAYER_MASK_BOTH,
-                                  ZONE_MASK_SPELL_TRAP,
-                                  STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE | STATE_IN_EFFECT, 1))
+                                  ZONE_MASK_SPELL_TRAP, STATE_ACTIVE, 1))
                 ALLOW_COMMAND(COMMAND_ACTIVATE);
             break;
         case PHASE_BATTLE:
@@ -90,8 +89,7 @@ u32 GetMonsterCommands(s32 location, u16 timing) {
                 ALLOW_COMMAND(COMMAND_ATTACK);
                 if (BattleState.attacker != LOCATION_NONE &&
                     CountCardInZones(CARD_THE_DARK_DOOR, LOCATION_NONE, PLAYER_MASK_BOTH,
-                                     ZONE_MASK_SPELL_TRAP,
-                                     STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE | STATE_IN_EFFECT, 1))
+                                     ZONE_MASK_SPELL_TRAP, STATE_ACTIVE, 1))
                     commands = 0;
             }
             switch (card_number_to_id[LOCATION_CARD(location).card]) {

@@ -175,6 +175,8 @@ enum CardStateMask
     STATE_ATTACK = MASK_BIT(2),
     STATE_DEFENSE = MASK_BIT(3),
     STATE_IN_EFFECT = MASK_BIT(8), /* activated and not negated */
+    /* its effect counts: face-up, in either battle position (a Spell or Trap has none), not negated */
+    STATE_ACTIVE = STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE | STATE_IN_EFFECT,
 };
 typedef enum CardStateMask CardStateMask16 __attribute__((mode(HI)));
 

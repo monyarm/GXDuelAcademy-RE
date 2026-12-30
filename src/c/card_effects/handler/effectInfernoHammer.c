@@ -21,8 +21,7 @@ enum EffectHandlerStep EffectInfernoHammer(struct CardEffectArgs *args)
         case 128:
             if (args->player == 1) return EFFECT_HANDLER_STEP_DONE;
             if (CountCardInZones(CARD_LIGHT_OF_INTERVENTION, LOCATION_NONE, PLAYER_MASK_BOTH,
-                                 ZONE_MASK_SPELL_TRAP,
-                                 STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE | STATE_IN_EFFECT, 1))
+                                 ZONE_MASK_SPELL_TRAP, STATE_ACTIVE, 1))
                 return EFFECT_HANDLER_STEP_DONE;
             for (i = 0; i <= 4; i++) {
                 u32 location = TargetSelect.field[1 - args->player][i];

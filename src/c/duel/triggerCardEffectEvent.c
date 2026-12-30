@@ -16,7 +16,7 @@ void TriggerCardEffectEvent(u32 player, u16 event, u32 value) {
     struct CardEffectArgs args;
     u16 data[4];
 
-    if (EffectContext.activation_step != 0) return;
+    if (EffectContext.activation_step != ACTIVATION_NONE) return;
     if (EffectContext.respond_step != 0 && EffectContext.respond_step < RESPONSE_AFTER_SUMMON) return;
     if ((u16)AreEventsBlocked(1)) return;
     if (SysState.duel_linked && DUEL_FIELD->select.turn_player) {

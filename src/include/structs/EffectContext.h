@@ -44,6 +44,20 @@ typedef enum ResponseStep ResponseStep16 __attribute__((mode(HI)));
 /* the same step for the other duelist, who is asked after the first one */
 #define SECOND_RESPONSE(step) ((step) + 100)
 
+/* RunEffectActivation: the effect in respond_to[0] on its way into the chain */
+enum ActivationStep
+{
+    ACTIVATION_NONE = 0,
+    ACTIVATION_START = 1,
+    ACTIVATION_PAY_COST = 10,
+    ACTIVATION_WAIT_FOR_COST = 11, /* paid by the player with the other GBA */
+    ACTIVATION_SELECT_TARGETS = 20,
+    ACTIVATION_WAIT_FOR_TARGETS = 21,
+    ACTIVATION_JOIN_CHAIN = 100,
+};
+typedef enum ActivationStep ActivationStep8 __attribute__((mode(QI)));
+typedef enum ActivationStep ActivationStep32 __attribute__((mode(SI)));
+
 /* The code reaches up to +0x918 through this
    base; the RAM after it (0x02020620..) is used through other names. */
 typedef u16 (*EffectHook)(struct CardEffectArgs *args, struct CardEffectArgs *target);
@@ -65,9 +79,7 @@ struct EffectContext
     ResponseStep16 respond_step:8 __attribute__((packed));
     u32 prompt_step:7;    /* PromptChainResponse */
     u8 prompt_in_chain:1; /* about respond_to[1], the last effect of the chain, not the event respond_to[0] */
-    /* steps of activating the effect in respond_to: 1 initializes its hooks, 10/11 pays the cost,
-       20/21 selects the target, 100 appends it to the chain */
-    u32 activation_step:8 __attribute__((packed));
+    ActivationStep32 activation_step:8 __attribute__((packed));
     u32 cost_step:8;
     u16 select_target_step:8 __attribute__((packed));
     u16 select_target_value:8 __attribute__((packed));

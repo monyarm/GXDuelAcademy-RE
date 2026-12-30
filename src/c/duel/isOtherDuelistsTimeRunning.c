@@ -33,8 +33,8 @@ s32 IsOtherDuelistsTimeRunning(void) {
             break;
     }
     switch (EffectContext.activation_step) {
-        case 11:
-        case 21:
+        case ACTIVATION_WAIT_FOR_COST:
+        case ACTIVATION_WAIT_FOR_TARGETS:
             return 1;
     }
     switch (EffectContext.resolve_step) {

@@ -206,7 +206,7 @@ s32 RunEndPhase(void) {
     limit = 6;
     if (Duelist[player].hieroglyph_lithograph_active) limit = 7;
     if (!CountCardInZones(CARD_INFINITE_CARDS, LOCATION_NONE, PLAYER_MASK_BOTH, ZONE_MASK_SPELL_TRAP,
-                          STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE | STATE_IN_EFFECT, 1) &&
+                          STATE_ACTIVE, 1) &&
         Duelist[player].hand_count > limit)
         RequestDiscard(player, Duelist[player].hand_count - limit, 0, 0);
     return 1;

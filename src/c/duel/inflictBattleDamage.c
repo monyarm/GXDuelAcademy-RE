@@ -24,8 +24,7 @@ void ExamDialogueShow(const char *text);
 void CleanupCardActions(void);
 void ProcessCardActions(void);
 
-#define ACTIVE_STATES (STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE | STATE_IN_EFFECT)
-#define FIELD_ZONES   (ZONE_MASK_MONSTER | ZONE_MASK_SPELL_TRAP | ZONE_MASK_FIELD)
+#define FIELD_ZONES (ZONE_MASK_MONSTER | ZONE_MASK_SPELL_TRAP | ZONE_MASK_FIELD)
 
 /* battle damage to a player by the monster at `attacker`, and what cards do because of it */
 void InflictBattleDamage(s32 player, u32 amount, u16 attacker) {
@@ -67,13 +66,13 @@ void InflictBattleDamage(s32 player, u32 amount, u16 attacker) {
     if (Duelist[player].life_points <= amount) return;
 
     count = FindCardInZones(CARD_ROBBIN_GOBLIN, LOCATION_NONE, PLAYER_MASK(OPPONENT(player)), FIELD_ZONES,
-                            ACTIVE_STATES, 0, &location);
+                            STATE_ACTIVE, 0, &location);
     if (count > 0 && location != LOCATION_NONE) {
         QueueActionParams(PLAYER_ACTION(OPPONENT(player), ACTION_HIGHLIGHT_CARD), location, 1);
         RequestRandomDiscard(player, 1, count);
     }
     count = FindCardInZones(CARD_BEGONE_KNAVE, LOCATION_NONE, PLAYER_MASK_BOTH, ZONE_MASK_SPELL_TRAP,
-                            ACTIVE_STATES, 0, &location);
+                            STATE_ACTIVE, 0, &location);
     if (count > 0 && location != LOCATION_NONE) {
         QueueActionParams(PLAYER_ACTION(player, ACTION_HIGHLIGHT_CARD), location, 1);
         CleanupCardActions();
@@ -81,7 +80,7 @@ void InflictBattleDamage(s32 player, u32 amount, u16 attacker) {
         ProcessCardActions();
     }
     count = FindCardInZones(CARD_ROBBIN_ZOMBIE, LOCATION_NONE, PLAYER_MASK(OPPONENT(player)), FIELD_ZONES,
-                            ACTIVE_STATES, 0, &location);
+                            STATE_ACTIVE, 0, &location);
     if (count > 0 && location != LOCATION_NONE) {
         QueueActionParams(PLAYER_ACTION(OPPONENT(player), ACTION_HIGHLIGHT_CARD), location, 1);
         MillCards(player, count, 1);
@@ -101,7 +100,7 @@ void InflictBattleDamage(s32 player, u32 amount, u16 attacker) {
     }
     if (LOCATION_CARD(attacker).race == TYPE_BEAST) {
         count = FindCardInZones(CARD_POISON_FANGS, LOCATION_NONE, PLAYER_MASK(OPPONENT(player)),
-                                ZONE_MASK_SPELL_TRAP, ACTIVE_STATES, 0, &location);
+                                ZONE_MASK_SPELL_TRAP, STATE_ACTIVE, 0, &location);
         if (count > 0 && location != LOCATION_NONE) {
             QueueActionParams(PLAYER_ACTION(player, ACTION_HIGHLIGHT_CARD), location, 1);
             InflictDamage(player, count * 500);

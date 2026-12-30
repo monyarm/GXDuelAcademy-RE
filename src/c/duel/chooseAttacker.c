@@ -88,8 +88,7 @@ s32 ChooseAttacker(s32 player) {
                 RestoreDuelistsForAi();
                 if (BattleState.attacker != LOCATION_NONE &&
                     CountCardInZones(CARD_THE_DARK_DOOR, LOCATION_NONE, PLAYER_MASK_BOTH,
-                                     ZONE_MASK_SPELL_TRAP,
-                                     STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE | STATE_IN_EFFECT, 1)) {
+                                     ZONE_MASK_SPELL_TRAP, STATE_ACTIVE, 1)) {
                     attacks = 0;
                 }
                 if (attacks) {

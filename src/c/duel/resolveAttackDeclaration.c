@@ -21,8 +21,6 @@ void MillCards(u32 player, s32 count, u32 reason);
 void PayLifePoints(u32 player, u32 amount);
 s32 HalveLifePoints(s32 points);
 
-#define ACTIVE_STATES (STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE | STATE_IN_EFFECT)
-
 /* the attacker may not attack: back to choosing one */
 #define REFUSE_ATTACK()                                                                      \
     {                                                                                        \
@@ -51,14 +49,14 @@ u16 ResolveAttackDeclaration(s32 player) {
     switch (DUEL_FIELD->select.phase_substep) {
         case 0:
             count = CountCardInZones(CARD_GRAVEKEEPERS_SERVANT, LOCATION_NONE, PLAYER_MASK(OPPONENT(player)),
-                                     ZONE_MASK_SPELL_TRAP, ACTIVE_STATES, 0);
+                                     ZONE_MASK_SPELL_TRAP, STATE_ACTIVE, 0);
             if (count > 0) {
                 HIGHLIGHT_FIRST(CARD_GRAVEKEEPERS_SERVANT);
                 if (Duelist[player].deck_count < count) REFUSE_ATTACK();
                 MillCards(player, count, 1);
             }
             count = CountCardInZones(CARD_TOLL, LOCATION_NONE, PLAYER_MASK_BOTH, ZONE_MASK_SPELL_TRAP,
-                                     ACTIVE_STATES, 0);
+                                     STATE_ACTIVE, 0);
             if (count > 0) {
                 HIGHLIGHT_FIRST(CARD_TOLL);
                 if ((u32)Duelist[player].life_points < count * 500) REFUSE_ATTACK();

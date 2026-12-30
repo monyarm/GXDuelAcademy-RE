@@ -79,7 +79,7 @@ struct CardChain
 {
     struct CardEffectArgs links[24];
     u8 last_link_player:1;
-    u8 length:7;
+    u16 length:7;
     u8 initial_length; /* links from before the responses; duplicates merged out */
     u8 unused_242[2];
 };
