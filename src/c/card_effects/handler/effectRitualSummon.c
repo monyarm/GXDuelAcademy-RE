@@ -1,4 +1,5 @@
 #include "global.h"
+#include "duels.h"
 #include "structs/CardListParams.h"
 #include "structs/Duelist.h"
 #include "structs/TargetSelect.h"
@@ -18,7 +19,7 @@
 
 void ExamDialogueShow(const char *text);
 s32 FindRitualEntry(u16 card);
-const char *GetCardName(u16 card);
+const char *GetCardName(u16 location);
 s32 GetMonsterLevelAt(s32 location);
 s32 ListRitualCandidates(s32 player, s32 ritual, u8 *candidates);
 void SendCardToGraveyard(u32 location, CardDestination16 destination, u32 source);
@@ -86,11 +87,11 @@ EffectHandlerStep16 EffectRitualSummon(struct CardEffectArgs *args, u32 target) 
             return 99;
         case 99:
             RecordSpecialSummonAskPosition(args->player, EffectContext.monster_to_summon, 1, 5);
-            return 98;
-        case 98:
+            return EFFECT_HANDLER_STEP_SUMMONED;
+        case EFFECT_HANDLER_STEP_SUMMONED:
             if (Duelist[0].ritual_summons < 127u) Duelist[0].ritual_summons++;
             if (SysState.duel_kind == DUEL_KIND_EXAM)
-                if (SysState.duel == 5 && DUEL_FIELD->select.turn_player == 0 && args->player == 0)
+                if (SysState.duel == DUEL_ALEXIS && DUEL_FIELD->select.turn_player == 0 && args->player == 0)
                     ExamDialogueShow(str_special_summon_a_monster_via_ritual_good);
             if (args->player != 0)
                 SayDuelQuote(SysState.duel_opponent, QUOTE_SPECIAL_SUMMON,

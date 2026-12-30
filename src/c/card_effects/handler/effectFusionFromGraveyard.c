@@ -50,8 +50,8 @@ EffectHandlerStep16 EffectFusionFromGraveyard(struct CardEffectArgs *args, u32 t
             PASS_UFOROID_FIGHTER_MATERIALS(EffectContext.candidate_locations[0],
                                            EffectContext.candidate_locations[1]);
             SAY_FUSION_QUOTE();
-            return 98;
-        case 98:
+            return EFFECT_HANDLER_STEP_SUMMONED;
+        case EFFECT_HANDLER_STEP_SUMMONED:
             COUNT_FUSION_SUMMON();
             return 97;
     }

@@ -1,6 +1,7 @@
 #ifndef GAME_FUSION_EFFECT_H
 #define GAME_FUSION_EFFECT_H
 
+#include "duels.h"
 #include "game/fusion.h"
 
 /* The steps the effects that Fusion Summon share (EffectFusionSummon, EffectFusionFromGraveyard); they use the
@@ -55,14 +56,14 @@
     if (args->player != 0) \
     SayDuelQuote(SysState.duel_opponent, QUOTE_FUSION_SUMMON, GetCardName(EffectContext.monster_to_summon), 0)
 
-#define COUNT_FUSION_SUMMON()                                                               \
-    if (Duelist[0].fusion_summons < 127u) Duelist[0].fusion_summons++;                      \
-    if (SysState.duel_kind == DUEL_KIND_EXAM)                                               \
-        if (SysState.duel == 4 && DUEL_FIELD->select.turn_player == 0 && args->player == 0) \
+#define COUNT_FUSION_SUMMON()                                                                          \
+    if (Duelist[0].fusion_summons < 127u) Duelist[0].fusion_summons++;                                 \
+    if (SysState.duel_kind == DUEL_KIND_EXAM)                                                          \
+        if (SysState.duel == DUEL_BASTION && DUEL_FIELD->select.turn_player == 0 && args->player == 0) \
     ExamDialogueShow(str_special_summon_a_monster_via_fusion_good)
 
 void ExamDialogueShow(const char *text);
-const char *GetCardName(u16 card);
+const char *GetCardName(u16 location);
 void QueueActionParams3(enum Action action, u16 a, u16 b, u16 c);
 void ReplaceNumberInTemplate(char *out, const char *text, s32 number);
 void SendCardToGraveyard(u32 location, CardDestination16 destination, u32 source);

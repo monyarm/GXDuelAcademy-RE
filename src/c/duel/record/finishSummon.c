@@ -1,4 +1,5 @@
 #include "global.h"
+#include "duels.h"
 #include "structs/Duelist.h"
 #include "structs/TargetSelect.h"
 #include "card_ids.h"
@@ -86,7 +87,7 @@ s32 FinishSummon(u32 player, s32 location, s32 kind, u16 flags) {
             CASE_SPECIAL_SUMMONS:
                 if (Duelist[0].special_summons < 127u) Duelist[0].special_summons++;
                 if (SysState.duel_kind == DUEL_KIND_EXAM)
-                    if (SysState.duel == 6 && player == 0)
+                    if (SysState.duel == DUEL_CHAZZ && player == 0)
                         ExamDialogueShow(str_special_summon_a_monster_good);
                 break;
             }

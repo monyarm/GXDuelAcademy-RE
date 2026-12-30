@@ -3,7 +3,7 @@
 #include "strings/system_string.h"
 #include "structs/DuelField.h"
 
-const char *GetCardName(u16 card);
+const char *GetCardName(u16 location);
 void AskQuestion(const char *text);
 u16 FadeInDuelDisplay(void);
 s32 FadeOutDuelDisplay(void);

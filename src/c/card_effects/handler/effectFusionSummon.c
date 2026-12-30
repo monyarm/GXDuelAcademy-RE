@@ -66,8 +66,8 @@ EffectHandlerStep16 EffectFusionSummon(struct CardEffectArgs *args, u32 target) 
                 RecordSpecialSummon(args->player, EffectContext.monster_to_summon, 0, 1, 1);
             else RecordSpecialSummonAskPosition(args->player, EffectContext.monster_to_summon, 1, 1);
             SAY_FUSION_QUOTE();
-            return 98;
-        case 98:
+            return EFFECT_HANDLER_STEP_SUMMONED;
+        case EFFECT_HANDLER_STEP_SUMMONED:
             COUNT_FUSION_SUMMON();
             return 97;
     }

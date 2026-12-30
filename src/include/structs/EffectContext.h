@@ -9,6 +9,7 @@ enum EffectHandlerStep
 {
     EFFECT_HANDLER_STEP_DONE = 0,
     EFFECT_HANDLER_STEP_10 = 10,
+    EFFECT_HANDLER_STEP_SUMMONED = 98, /* a Fusion or Ritual Monster has been summoned */
     EFFECT_HANDLER_STEP_100 = 100,
     EFFECT_HANDLER_STEP_120 = 120,
     EFFECT_HANDLER_STEP_121 = 121,
