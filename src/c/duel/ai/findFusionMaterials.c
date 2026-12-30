@@ -2,7 +2,7 @@
 #include "structs/AiSummon.h"
 
 s32 ListFusionMaterials(u32 player, u32 monster, u8 *list);
-u32 MatchFusionMaterial(u32 at, u32 monster, u32 found);
+u32 MatchFusionMaterial(s32 at, s32 monster, u32 found);
 
 /* chooses the materials with which the AI summons the Fusion Monster at `monster`; 0 if it has not got them.
    The Fusion Spell plays no part */

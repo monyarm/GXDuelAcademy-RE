@@ -7,7 +7,7 @@
 
 s32 CountEmptyFieldSlots(u32 player);
 s32 FusionRecordIndex(s32 card);
-s32 MatchFusionMaterial(u32 at, u32 monster, u32 found);
+s32 MatchFusionMaterial(s32 at, s32 monster, u32 found);
 
 /* Lists the cards that can be materials of the Fusion Monster at `monster`: the ones in the player's Monster Card Zones
    and in a pile, `hand` or `graveyard`. Returns their number, or 0 if they are not enough.
