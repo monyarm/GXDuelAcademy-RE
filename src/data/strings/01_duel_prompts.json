@@ -271,6 +271,7 @@
    "jp": "生け贄に捧げる@5%s@7モンスターを選んでください。"
   },
   {
+   "label": "str_you_were_unable_to_draw_a_normal_monster",
    "en": "You were unable to draw a Normal Monster.",
    "jp": "通常モンスターをドローすることが出来ませんでした。"
   },
