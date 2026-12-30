@@ -17,7 +17,8 @@ enum CardFlag
     CARD_FLAG_UNK_5 = 5,          /* turn marker: cleared in ActionBeginTurn/ActionFinishTurn/TakeCardAway */
     CARD_FLAG_UNK_6 = 6,          /* turn marker: cleared in ActionBeginTurn/ActionFinishTurn/TakeCardAway */
     CARD_FLAG_POSITION_FIXED = 8, /* this turn: it was summoned or has changed its position */
-    CARD_FLAG_UNK_9 = 9,          /* cleared with flag 8 and by TakeCardAway; tested by CanChangePosition */
+    /* until the end of its next turn: Goblin Attack Force and the like, which defend after their attack */
+    CARD_FLAG_POSITION_FIXED_AFTER_ATTACK = 9,
     CARD_FLAG_CAN_ATTACK =
         10, /* set by allow-attack cleanup (MarkMonsterCanAttack), cleared by MarkMonsterCannotAttack/ClearAllMonsterCanAttackFlags */
     CARD_FLAG_UNK_11 =

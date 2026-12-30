@@ -16,7 +16,7 @@ s32 CanChangePosition(s32 location) {
     s32 owner = player;
 
     if (TestCardFlagAt(location, CARD_FLAG_POSITION_FIXED)) return 0;
-    if (TestCardFlagAt(location, CARD_FLAG_UNK_9)) return 0;
+    if (TestCardFlagAt(location, CARD_FLAG_POSITION_FIXED_AFTER_ATTACK)) return 0;
     if (Duelist[player].cannot_change_position) return 0;
     if (CountLinkedCardsNamed(location, CARD_SPELLBINDING_CIRCLE, 1, MASK_BIT(CARD_LINK_WHILE_ON_FIELD)))
         return 0;

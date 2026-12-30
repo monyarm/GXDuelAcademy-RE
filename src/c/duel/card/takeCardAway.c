@@ -32,7 +32,7 @@ void TakeCardAway(u8 location, s32 to_zone) {
             ClearCardFlag(player, slot, CARD_FLAG_CAN_ATTACK);
             ClearCardFlag(player, slot, CARD_FLAG_UNK_13);
             ClearCardFlag(player, slot, CARD_FLAG_POSITION_FIXED);
-            ClearCardFlag(player, slot, CARD_FLAG_UNK_9);
+            ClearCardFlag(player, slot, CARD_FLAG_POSITION_FIXED_AFTER_ATTACK);
             ClearCardFlag(player, slot, CARD_FLAG_CANNOT_ATTACK);
             ClearCardFlag(player, slot, CARD_FLAG_CONTROL_RETURNS);
             ClearCardFlag(player, slot, CARD_FLAG_SET_CARD_READY);

@@ -105,7 +105,7 @@ struct Duelist
     u8 kaminote_blow_active:1;
     /* the monsters Fusion Summoned with Power Bond, for its damage at the End Phase (EffectPowerBond);
        the count crosses the halfword: packed for the modern gcc that writes the offsets */
-    u32 power_bond_count:4 __attribute__((packed));
+    u16 power_bond_count:4 __attribute__((packed));
     u8 power_bond_monsters[0x15];
 };
 ASSERT_SIZE(Duelist, 0x2B08);
