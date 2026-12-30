@@ -10,7 +10,8 @@ u16 ConditionOnSummon(struct CardEffectArgs *args);
 s32 CountCardInZones(enum CardId card, s32 exclude, u32 players, enum ZoneMask zones,
                      enum CardStateMask states, s32 flags);
 
-/* a cut card (4810): Tokens of card 4747 are on the field and the hand holds a Dragon other than a Toon */
+/* a cut card (4810), probably The Flute of Summoning Dragon: card 4747 (then Lord of D.) is face-up on the field and
+   the hand holds a Dragon other than a Toon */
 s32 ConditionCut4810(struct CardEffectArgs *args) {
     s32 i;
 

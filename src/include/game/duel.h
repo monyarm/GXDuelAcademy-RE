@@ -387,7 +387,7 @@ enum SummonLimits
 typedef enum SummonLimits SummonLimits16 __attribute__((mode(HI)));
 
 /* a number that an effect keeps in two of its target bytes */
-#define TARGETS_AS_NUMBER(args, n) ((args)->targets[(n) + 1] << 8 | (args)->targets[n])
+#define TARGETS_AS_NUMBER(args, n) HALFWORD((args)->targets[n], (args)->targets[(n) + 1])
 
 /* what a monster is Tributed for (CanTributeCard) */
 enum TributeFor
