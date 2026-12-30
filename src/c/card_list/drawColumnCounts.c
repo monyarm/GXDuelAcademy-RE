@@ -1,5 +1,5 @@
 #include "global.h"
-#include "structs/DeckEditBox.h"
+#include "game/deck_edit_boxes.h"
 #include "structs/TextState.h"
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"

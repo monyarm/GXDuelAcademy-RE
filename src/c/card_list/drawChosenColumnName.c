@@ -1,6 +1,6 @@
 #include "global.h"
 #include "structs/CardListData.h"
-#include "structs/DeckEditBox.h"
+#include "game/deck_edit_boxes.h"
 
 u16 HasFusionGroups(void);
 void DrawNameBubble(u32 kind, u32 name, u32 position);
