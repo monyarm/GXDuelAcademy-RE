@@ -3,10 +3,19 @@
 
 #include "structs/ObjAnime.h"
 
+enum PdaSetting
+{
+    SETTING_ANIMATION_SPEED,
+    SETTING_CONFIRM_ACTIVATION,
+    SETTING_SIMPLE_BATTLE,
+    SETTING_CUT_INS,
+    SETTING_CARD_NAMES, /* in the Japanese game only */
+} __attribute__((packed));
+
 /* the PDA's settings page: the options of the save data while they are being changed */
 struct PdaSettings
 {
-    u8 row:3;
+    enum PdaSetting row:3;
     u8 animation_speed:2;
     u8 confirm_activation:1;
     u8 simple_battle:1;

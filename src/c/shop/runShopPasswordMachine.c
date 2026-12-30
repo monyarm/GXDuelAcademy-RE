@@ -3,7 +3,7 @@
 
 s32 RunPasswordMachine(void);
 void InitShop(void);
-void LoadShopScreen(u32);
+void LoadShopScreen(enum ShopScreen screen);
 u16 FadeInShop(void);
 
 /* then goes back to the shop */
@@ -12,7 +12,7 @@ s32 RunShopPasswordMachine(void) {
         case 0:
             if (RunPasswordMachine()) {
                 InitShop();
-                LoadShopScreen(0);
+                LoadShopScreen(SHOP_SCREEN_COUNTER);
                 ShopState.step = SHOP_STEP_PASSWORD_MACHINE;
                 ShopState.substep++;
             }

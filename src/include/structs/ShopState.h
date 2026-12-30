@@ -57,6 +57,23 @@ enum ShopSubstep
 };
 typedef enum ShopSubstep ShopSubstep8 __attribute__((mode(QI)));
 
+/* what ShopYesNoKeys returns */
+enum ShopAnswer
+{
+    SHOP_YES,
+    SHOP_NO,
+    SHOP_NO_ANSWER_YET,
+};
+
+/* what LoadShopScreen shows */
+enum ShopScreen
+{
+    SHOP_SCREEN_COUNTER,
+    SHOP_SCREEN_ENTERED, /* the keeper comes in (SHOP_WIPE_IN) */
+    SHOP_SCREEN_PACKS,
+};
+typedef enum ShopScreen ShopScreen16 __attribute__((mode(HI)));
+
 struct ShopState
 {
     u32 basket_price;

@@ -6,25 +6,25 @@
 void DrawYesNoAnswers(u32 choice);
 void PlaySfx(enum Sound);
 
-/* 0 or 1 when chosen (B: 1), 2 until then */
+/* B is a no, too */
 s32 ShopYesNoKeys(void) {
     if (SysState.keys_pressed & KEY_UP) {
-        if (ShopState.yes_no_choice != 0) PlaySfx(SOUND_CURSOR);
-        ShopState.yes_no_choice = 0;
-        DrawYesNoAnswers(0);
+        if (ShopState.yes_no_choice != SHOP_YES) PlaySfx(SOUND_CURSOR);
+        ShopState.yes_no_choice = SHOP_YES;
+        DrawYesNoAnswers(SHOP_YES);
     }
     if (SysState.keys_pressed & KEY_DOWN) {
-        if (ShopState.yes_no_choice != 1) PlaySfx(SOUND_CURSOR);
-        ShopState.yes_no_choice = 1;
-        DrawYesNoAnswers(1);
+        if (ShopState.yes_no_choice != SHOP_NO) PlaySfx(SOUND_CURSOR);
+        ShopState.yes_no_choice = SHOP_NO;
+        DrawYesNoAnswers(SHOP_NO);
     }
     if (SysState.keys_pressed & KEY_B) {
         PlaySfx(SOUND_CANCEL);
-        return 1;
+        return SHOP_NO;
     }
     if (SysState.keys_pressed & KEY_A) {
         PlaySfx(SOUND_CONFIRM);
         return ShopState.yes_no_choice;
     }
-    return 2;
+    return SHOP_NO_ANSWER_YET;
 }

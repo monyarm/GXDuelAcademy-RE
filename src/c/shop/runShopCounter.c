@@ -85,12 +85,12 @@ s32 RunShopCounter(void) {
             break;
         case SHOP_ASK_LEAVE:
             switch (ShopYesNoKeys()) {
-                case SHOP_WIPE_IN:
+                case SHOP_YES:
                     SayAndWait(str_dorothy_come_again, 20, 1);
                     ShopState.text_box_step = 0;
                     ShopState.substep = SHOP_SAY_GOODBYE;
                     break;
-                case SHOP_NEXT_TALK:
+                case SHOP_NO:
                     ShopService();
                     ShopState.substep = SHOP_TALK;
                     break;
@@ -102,8 +102,8 @@ s32 RunShopCounter(void) {
                 LoadShownPacks();
                 AnimateShopkeeper(0, 0);
                 switch (ShopState.slide) {
-                    case SHOP_NEXT_TALK:
-                    case SHOP_GREET:
+                    case SHOP_WINDOW_COMES:
+                    case SHOP_WINDOW_SHOWN:
                         ShopState.slide_position = 144;
                         ShopState.slide = SHOP_WINDOW_SHOWN;
                         break;
@@ -120,11 +120,11 @@ s32 RunShopCounter(void) {
             break;
         case SHOP_ASK_STOP_BUYING:
             switch (ShopYesNoKeys()) {
-                case SHOP_WIPE_IN:
+                case SHOP_YES:
                     ShopService();
                     ShopState.substep = SHOP_TALK;
                     break;
-                case SHOP_NEXT_TALK:
+                case SHOP_NO:
                     ShopState.yes_no_choice = 0;
                     ShopState.text_box_step = 0;
                     ShopState.substep = SHOP_SHOW_PACKS;
@@ -133,7 +133,7 @@ s32 RunShopCounter(void) {
             break;
         case SHOP_PACK_DETAILS:
             if (RunShopTalk()) {
-                ShopState.turn_direction = 2;
+                ShopState.turn_direction = SHOP_TURN_NEXT;
                 ShopState.substep = SHOP_SHOW_PACKS;
             }
             break;
@@ -146,11 +146,11 @@ s32 RunShopCounter(void) {
         case SHOP_ASK_ANYTHING_ELSE:
             ShopState.text_box_step = 0;
             switch (ShopYesNoKeys()) {
-                case SHOP_WIPE_IN:
+                case SHOP_YES:
                     ShopService();
                     ShopState.substep = SHOP_TALK;
                     break;
-                case SHOP_NEXT_TALK:
+                case SHOP_NO:
                     SayAndWait(str_dorothy_thank_you, REGION_JP ? 16 : 12, 1);
                     ShopState.substep = SHOP_SAY_GOODBYE;
                     break;

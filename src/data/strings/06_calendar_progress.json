@@ -460,6 +460,7 @@
    "jp": "発動確認"
   },
   {
+   "label": "str_auto",
    "en": "Auto",
    "jp": "オート"
   },
@@ -1009,17 +1010,21 @@
    "jp": "カード名表記"
   },
   {
+   "label": "str_alphabet",
    "en": "Alphabet",
    "jp": "かな"
   },
   {
+   "label": "str_normal_names",
    "en": "Normal",
    "jp": "通常"
   },
   {
+   "label": "str_on",
    "text": "ON"
   },
   {
+   "label": "str_off",
    "text": "OFF"
   },
   {

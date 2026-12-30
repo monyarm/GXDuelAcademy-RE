@@ -5,6 +5,29 @@
 #include "structs/ObjAnime.h"
 
 /* the calendar's use of the shared work area */
+/* how it moves to another day */
+enum CalendarMove
+{
+    MOVE_WEEK_BACK,
+    MOVE_WEEK_ON,
+    MOVE_DAY_BACK,
+    MOVE_DAY_ON,
+    MOVE_MONTH_ON,
+    MOVE_MONTH_BACK,
+};
+typedef enum CalendarMove CalendarMove32 __attribute__((mode(SI)));
+
+/* what DrawPdaCalendarDayRecord draws next, one part per frame */
+enum DayTextStep
+{
+    DAY_TEXT_DATE,
+    DAY_TEXT_WHOLE_DAY,
+    DAY_TEXT_AM,
+    DAY_TEXT_PM,
+    DAY_TEXT_NIGHT,
+    DAY_TEXT_DONE = 6,
+} __attribute__((packed));
+
 struct CalendarScreen
 {
     u32 today_day;
@@ -18,7 +41,7 @@ struct CalendarScreen
     struct Date month;
     struct Date first;
     u8 text_shown:1; /* what happens on the day; it has the keys */
-    u8 text_step:4;  /* of the day record text; see DrawPdaCalendarDayRecord */
+    enum DayTextStep text_step:4;
     u8 unused_28_5:3;
     u8 unused_29;
     u16 text_height;

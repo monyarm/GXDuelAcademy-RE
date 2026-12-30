@@ -8,27 +8,27 @@ static inline u32 FirstDayOfMonth(u32 next_day, u32 day_of_month) {
 }
 
 /* 1 if the calendar can move from a day: a week or a day back or on, a month on or back */
-s32 CanMoveInCalendar(u32 day, u32 direction) {
-    switch (direction) {
-        case 0:
+s32 CanMoveInCalendar(u32 day, CalendarMove32 move) {
+    switch (move) {
+        case MOVE_WEEK_BACK:
             if (day > CALENDAR_SCREEN->first_shown + 6) return 1;
             break;
-        case 1:
+        case MOVE_WEEK_ON:
             if (day + 7 < CALENDAR_SCREEN->last_shown) return 1;
             break;
-        case 3:
+        case MOVE_DAY_ON:
             if (day + 1 < CALENDAR_SCREEN->last_shown) return 1;
             break;
-        case 5: {
+        case MOVE_MONTH_BACK: {
             u32 year, month, day_of_month;
 
             DaysToYearMonthDay(day, &year, &month, &day_of_month);
             day = FirstDayOfMonth(day + 1, day_of_month);
         }
-        case 2:
+        case MOVE_DAY_BACK:
             if (day > CALENDAR_SCREEN->first_shown) return 1;
             break;
-        case 4: {
+        case MOVE_MONTH_ON: {
             u32 year, month, day_of_month;
 
             DaysToYearMonthDay(day, &year, &month, &day_of_month);
