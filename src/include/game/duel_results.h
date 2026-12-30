@@ -8,6 +8,7 @@ void InitResultTextCanvas(u32 large);
 void CopyResultCanvasToBg(void);
 void InitResultLinesCanvas(void);
 void CopyResultTextToBg(void);
+s32 DrawPracticalExamDetails(s32 y);
 u8 GetNumberWidth(u32 number, s32 digit_width);
 
 #define DRAW_OUTLINED(x, y, color, text)             \

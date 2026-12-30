@@ -438,26 +438,32 @@
    "jp": "ターン内に有効な効果"
   },
   {
+   "label": "str_spells_used",
    "en": "Spells used during turn",
    "jp": "ターン中に使用した魔法"
   },
   {
+   "label": "str_traps_used",
    "en": "Traps used during turn",
    "jp": "ターン中に使用した罠"
   },
   {
+   "label": "str_of_fusion_summons",
    "en": "# of Fusion Summons",
    "jp": "融合召喚を行った回数"
   },
   {
+   "label": "str_of_ritual_summons",
    "en": "# of Ritual Summons",
    "jp": "儀式召喚を行った回数"
   },
   {
+   "label": "str_of_special_summons",
    "en": "# of Special Summons",
    "jp": "特殊召喚を行った回数"
   },
   {
+   "label": "str_non_battle_damage_dealt",
    "en": "Non-battle damage dealt",
    "jp": "戦闘以外で与えたダメージ"
   },

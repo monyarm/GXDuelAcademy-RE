@@ -58,7 +58,7 @@ void InflictBattleDamage(s32 player, u32 amount, u16 attacker) {
     if (player != 0 && quote == QUOTE_DAMAGED)
         SayDuelQuote(SysState.duel_opponent, QUOTE_DAMAGED, NULL, NULL);
     if (SysState.duel_kind == DUEL_KIND_EXAM) {
-        if (SysState.duel == 0 && !DUEL_FIELD->select.turn_player && player != 0)
+        if (SysState.duel == PRACTICAL_EXAM_BATTLE && !DUEL_FIELD->select.turn_player && player != 0)
             ExamDialogueShow(str_hmm_nice_attack);
     }
     Duelist[player].battle_damage += amount;

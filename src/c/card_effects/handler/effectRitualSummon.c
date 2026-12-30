@@ -1,5 +1,4 @@
 #include "global.h"
-#include "duels.h"
 #include "structs/CardListParams.h"
 #include "structs/Duelist.h"
 #include "structs/TargetSelect.h"
@@ -91,7 +90,8 @@ EffectHandlerStep16 EffectRitualSummon(struct CardEffectArgs *args, u32 target) 
         case EFFECT_HANDLER_STEP_SUMMONED:
             if (Duelist[0].ritual_summons < 127u) Duelist[0].ritual_summons++;
             if (SysState.duel_kind == DUEL_KIND_EXAM)
-                if (SysState.duel == DUEL_ALEXIS && DUEL_FIELD->select.turn_player == 0 && args->player == 0)
+                if (SysState.duel == PRACTICAL_EXAM_RITUAL && DUEL_FIELD->select.turn_player == 0 &&
+                    args->player == 0)
                     ExamDialogueShow(str_special_summon_a_monster_via_ritual_good);
             if (args->player != 0)
                 SayDuelQuote(SysState.duel_opponent, QUOTE_SPECIAL_SUMMON,

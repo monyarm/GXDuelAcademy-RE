@@ -60,6 +60,18 @@ enum DuelKind
 };
 typedef enum DuelKind DuelKind16 __attribute__((mode(HI)));
 
+/* SysState.duel of a DUEL_KIND_EXAM: what the exam asks for */
+enum PracticalExam
+{
+    PRACTICAL_EXAM_BATTLE = 0,
+    PRACTICAL_EXAM_SPELLS = 1,
+    PRACTICAL_EXAM_TRAPS = 2,
+    PRACTICAL_EXAM_DAMAGE = 3, /* by effects */
+    PRACTICAL_EXAM_FUSION = 4,
+    PRACTICAL_EXAM_RITUAL = 5,
+    PRACTICAL_EXAM_SPECIAL_SUMMON = 6,
+};
+
 enum DuelResult
 {
     DUEL_WON = 1,

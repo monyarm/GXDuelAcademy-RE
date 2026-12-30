@@ -1,7 +1,6 @@
 #ifndef GAME_FUSION_EFFECT_H
 #define GAME_FUSION_EFFECT_H
 
-#include "duels.h"
 #include "game/fusion.h"
 
 /* The steps the effects that Fusion Summon share (EffectFusionSummon, EffectFusionFromGraveyard); they use the
@@ -56,10 +55,11 @@
     if (args->player != 0) \
     SayDuelQuote(SysState.duel_opponent, QUOTE_FUSION_SUMMON, GetCardName(EffectContext.monster_to_summon), 0)
 
-#define COUNT_FUSION_SUMMON()                                                                          \
-    if (Duelist[0].fusion_summons < 127u) Duelist[0].fusion_summons++;                                 \
-    if (SysState.duel_kind == DUEL_KIND_EXAM)                                                          \
-        if (SysState.duel == DUEL_BASTION && DUEL_FIELD->select.turn_player == 0 && args->player == 0) \
+#define COUNT_FUSION_SUMMON()                                                                \
+    if (Duelist[0].fusion_summons < 127u) Duelist[0].fusion_summons++;                       \
+    if (SysState.duel_kind == DUEL_KIND_EXAM)                                                \
+        if (SysState.duel == PRACTICAL_EXAM_FUSION && DUEL_FIELD->select.turn_player == 0 && \
+            args->player == 0)                                                               \
     ExamDialogueShow(str_special_summon_a_monster_via_fusion_good)
 
 void ExamDialogueShow(const char *text);
