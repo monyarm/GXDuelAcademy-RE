@@ -1,11 +1,7 @@
 #include "global.h"
 #include "structs/TextState.h"
-#include "game/text.h"
+#include "game/outlined_text.h"
 #include "structs/Tutorial.h"
-
-s32 GetAsciiWordLength(const char *text);
-s32 IsLineStartForbidden(u16 code);
-s32 IsLineEndForbidden(u16 code);
 
 /* the page: 4 lines of 24 half-width characters */
 #define LINES        4
@@ -93,29 +89,7 @@ void DrawTutorialText(const u8 *text) {
                 NEW_LINE();
                 break;
             case '@':
-                switch (text[1]) {
-                    case '5':
-                        color = 10;
-                        break;
-                    case '6':
-                        color = 5;
-                        break;
-                    case '2':
-                        color = 3;
-                        break;
-                    case '1':
-                        color = 8;
-                        break;
-                    case 'F':
-                        color = 7;
-                        break;
-                    case '0':
-                        color = 1;
-                        break;
-                    default:
-                        color = 15;
-                        break;
-                }
+                color = OutlinedTextColor(text[1]);
                 Tutorial.text_color = color;
                 text++;
                 break;

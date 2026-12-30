@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/TextState.h"
 #include "structs/DuelFieldState.h"
-#include "game/text.h"
+#include "game/outlined_text.h"
 
 void OpenFullScreenText(const void *text) {
     DuelFieldState.scratch = 0;

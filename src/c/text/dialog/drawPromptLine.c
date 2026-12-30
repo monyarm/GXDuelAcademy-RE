@@ -1,11 +1,9 @@
 #include "global.h"
-#include "game/text.h"
+#include "game/outlined_text.h"
 #include "structs/DuelFieldState.h"
 #include "structs/PromptState.h"
-u32 DrawOutlinedWrappedText(u32 x, u32 y, u32 width, u32 font /* line height << 8 | character width */,
-                            u32 text);
 
-u16 DrawPromptLine(u32 x, u32 y, u32 text) {
+u16 DrawPromptLine(u32 x, u32 y, const char *text) {
     s32 width = 26;
 
     if (DuelFieldState.speaker & SPEAKER_PORTRAIT_SHOWN) width = 18;
