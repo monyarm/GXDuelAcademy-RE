@@ -125,6 +125,11 @@ def frags(every, fwd) -> dict:
         return c.get('stats', {}).get('category') != 'Effect'
 
     out['is_effect_monster_cases.inc'] = _case_list(every, fwd, listed_effect)
+    # the same cards by kind; a cut Fusion Monster is known by its materials
+    def is_fusion(c):
+        return c.get('stats', {}).get('category') == 'Fusion' or 'fusion' in c
+    out['fusion_effect_monster_cases.inc'] = _case_list(every, fwd, lambda c: listed_effect(c) and is_fusion(c))
+    out['ritual_effect_monster_cases.inc'] = _case_list(every, fwd, lambda c: listed_effect(c) and not is_fusion(c))
 
     out['has_variable_atk_def_cases.inc'] = _case_list(
         every, fwd, lambda c: c.get('traits', {}).get('variable_atk_def'))
