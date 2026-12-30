@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/scene.h"
 #include "sheets.h"
 #include "structs/Dialogue.h"
 #include "structs/ObjAnime.h"
@@ -18,7 +19,6 @@ void BgResetOffsets(void);
 void FadeScreenToBlack(void);
 void LoadDebugFont(void);
 void ClearSprites(void *map);
-void CardPileBackgroundLoad(void *map, u32, u32, u32, u32, const void *scene);
 void DrawTimedDuelTierTitles(void);
 
 void LoadTimedDuelSelect(void) {
@@ -37,7 +37,7 @@ void LoadTimedDuelSelect(void) {
     REG_BG1CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(1) | BGCNT_REG_64x32;
     REG_BG3CNT = BGCNT_PRIO(0) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(3);
     InitDialogue(&TimedDuelDialogue, TimedDuelTextCanvas, 3, 66, 2, 5);
-    CardPileBackgroundLoad(&VRAM, 0, 0, 1, 18, scene_backgrounds_duel_puzzle);
+    LoadSceneToBg(&VRAM, 0, 0, 1, 18, scene_backgrounds_duel_puzzle);
     LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 2), ui_puzzle_numbers, 16 * 32);
     LOAD_PALETTES(BG_PALETTE(3), ui_puzzle_numbers_pal_0, 1);
     LOAD_PALETTES(BG_PALETTE(4), ui_puzzle_numbers_pal_1, 1);

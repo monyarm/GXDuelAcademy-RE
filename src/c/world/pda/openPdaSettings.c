@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/scene.h"
 #include "sheets.h"
 #include "structs/PdaSettings.h"
 #include "game/gfx.h"
@@ -10,7 +11,6 @@ extern const u16 ui_pda_red_arrows_pal[];
 extern const u16 ui_duel_number_glyphs_pal_normal[];
 extern const u8 *const sprites_field_cards_b_tiles_table[];
 extern const void *const sprites_field_cards_b_layouts_table[];
-void CardPileBackgroundLoad(void *map, u32, u32, u32, u32, const void *scene);
 void FastClearMemory(void *dst, u32 size);
 void CopyOptionsToPdaSettings(void);
 void DrawPdaSettingNames(void);
@@ -24,7 +24,7 @@ s32 OpenPdaSettings(u16 *step) {
             CopyOptionsToPdaSettings();
             REG_DISPCNT &= ~DISPCNT_BG1;
             FastClearMemory(BG_MAP(2), 0x800);
-            CardPileBackgroundLoad(BG_MAP(2), 1, 207, 10, 2, scene_pda_call_dialog_element_2);
+            LoadSceneToBg(BG_MAP(2), 1, 207, 10, 2, scene_pda_call_dialog_element_2);
             LOAD_PALETTES(OBJ_PALETTE(4), ui_pda_green_panel_pal, 1);
             LOAD_SHEET(OBJ_TILE_ADDRESS(0x10), ui_pda_green_panel);
             LOAD_PALETTES(OBJ_PALETTE(2), ui_pda_red_arrows_pal, 1);

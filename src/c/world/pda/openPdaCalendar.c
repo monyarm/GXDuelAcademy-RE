@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/scene.h"
 #include "structs/Date.h"
 #include "sheets.h"
 #include "game/bg.h"
@@ -16,7 +17,6 @@ void LoadCalendarGrayTile(void);
 void DrawPdaCalendarDayRecord(u32 day);
 void FillPdaCalendarMaps(void);
 void DrawPdaCalendar(void);
-void CardPileBackgroundLoad(void *map, u32 bank, u32 tile, u32 x, u32 y, const void *scene);
 
 /* one step per call; 1 once the calendar is open. It shows the months from a year ago to a year from today */
 s32 OpenPdaCalendar(void) {
@@ -67,11 +67,11 @@ s32 OpenPdaCalendar(void) {
             REG_WININ = WINCNT_BG0 | WINCNT_BG1 | WINCNT_BG2 | WINCNT_OBJ | WINCNT_BLD;
             REG_DISPCNT |= DISPCNT_WIN0;
             FastClearMemory(BG_MAP(2), 0x800);
-            CardPileBackgroundLoad(BG_MAP(2), 1, 15, 9, 200, scene_pda_unknown_01);
+            LoadSceneToBg(BG_MAP(2), 1, 15, 9, 200, scene_pda_unknown_01);
             PdaScreen.substep++;
             break;
         case 2:
-            CardPileBackgroundLoad(BG_MAP(2), 1, 0, 15, 8, scene_pda_ui_1);
+            LoadSceneToBg(BG_MAP(2), 1, 0, 15, 8, scene_pda_ui_1);
             PdaScreen.substep++;
             break;
         case 3:

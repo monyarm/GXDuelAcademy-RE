@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/scene.h"
 #include "structs/CardListScreen.h"
 #include "structs/SysState.h"
 
@@ -6,7 +7,6 @@ extern const u16 *const bg_deck_edit_maps[];
 extern const u16 scene_card_list_filters[];
 extern const u16 scene_card_list_filters_types[];
 void FastClearMemory(void *dst, s32 size);
-void CardPileBackgroundLoad(void *map, u32 bank, u32 tile, u32 x, u32 y, const void *scene);
 void CopyCardListMaps(void);
 
 void CopyDeckEditMap(u16 which) {
@@ -26,6 +26,6 @@ void CopyDeckEditMap(u16 which) {
                 cells = scene_card_list_filters;
         }
     }
-    if (!CardListScreen.no_groups) CardPileBackgroundLoad(CardListScreen.bg_maps[1], 2, 64, 5, 78, cells);
+    if (!CardListScreen.no_groups) LoadSceneToBg(CardListScreen.bg_maps[1], 2, 64, 5, 78, cells);
     if (SysState.vblank_callback == NULL) SysState.vblank_callback = CopyCardListMaps;
 }

@@ -1,10 +1,10 @@
 #include "global.h"
+#include "game/scene.h"
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 
 extern const u8 scene_deck_part_marks[];
 void CopyDeckEditMap(enum CardListView part);
-void CardPileBackgroundLoad(void *map, u32 bank, u32 tile, u32 x, u32 y, const void *scene);
 
 void LoadDeckEditBackground(void) {
     switch (CardListData.screen) {
@@ -29,7 +29,7 @@ void LoadDeckEditBackground(void) {
                     CopyDeckEditMap(4);
                     break;
             }
-            CardPileBackgroundLoad((u8 *)CardListScreen.bg_maps[1], 2, 0, 5, 70, scene_deck_part_marks);
+            LoadSceneToBg((u8 *)CardListScreen.bg_maps[1], 2, 0, 5, 70, scene_deck_part_marks);
             break;
     }
 }

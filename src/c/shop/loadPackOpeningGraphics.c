@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/scene.h"
 #include "structs/ObjAnime.h"
 #include "sheets.h"
 #include "game/bg.h"
@@ -16,7 +17,6 @@ void *SetTextCanvas(void *pixels);
 void BgResetOffsets(void);
 void FadeScreenToBlack(void);
 void ClearSprites(void *map);
-void CardPileBackgroundLoad(void *map, u32 bank, u32 tile, u32 x, u32 y, const void *scene);
 
 void LoadPackOpeningGraphics(void) {
     u16 *map;
@@ -44,8 +44,8 @@ void LoadPackOpeningGraphics(void) {
         for (x = 0; x < SCREEN_TILE_WIDTH; x++) *map++ = *cells++ + MAP_TILE(2, 1);
         map += BG_MAP_WIDTH - SCREEN_TILE_WIDTH;
     }
-    CardPileBackgroundLoad(BG_MAP(2), 1, 0, 2, 2, scene_pack_opening_briefcase);
-    CardPileBackgroundLoad(BG_MAP(5), 3, 0x200, 4, 0x102, scene_pack_opening_controls);
+    LoadSceneToBg(BG_MAP(2), 1, 0, 2, 2, scene_pack_opening_briefcase);
+    LoadSceneToBg(BG_MAP(5), 3, 0x200, 4, 0x102, scene_pack_opening_controls);
     REG_BG3HOFS = 272 + ShopState.slide_position;
     LOAD_SHEET(OBJ_TILE_ADDRESS(2), ui_card_info_frame_small);
     LOAD_PALETTES(OBJ_PALETTE(0), ui_pack_card_backs_pal, 1);

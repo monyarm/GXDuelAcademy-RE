@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/scene.h"
 #include "game/bg.h"
 #include "game/gfx.h"
 #include "sheets.h"
@@ -19,7 +20,6 @@ u16 LoadLayer(u32 layer, u16 character, u16 expression, u32 set, char *text);
 void PlaceMailSpeaker(void);
 u16 GetTextColor(u32 number, u32 dark);
 void LoadLocationBackground(u32 location, u32 period);
-void CardPileBackgroundLoad(void *map, u32 bank, u32 tile, u32 x, u32 y, const void *scene);
 void DrawBioPattern(u32 frame);
 void DrawDuelistReply(u32 mail, u16 character, u16 number);
 
@@ -56,7 +56,7 @@ s32 OpenNewMail(u16 mail, u16 character, u16 number, u16 room) {
             break;
         case 2:
             FastClearMemory(BG_MAP(2), 0x800);
-            CardPileBackgroundLoad(BG_MAP(2), 1, 79, 9, 0x263, scene_pda_call_dialog_element);
+            LoadSceneToBg(BG_MAP(2), 1, 79, 9, 0x263, scene_pda_call_dialog_element);
             LOAD_PALETTES(BG_PALETTE(10), ui_bg_tiles_grass_pal, 1);
             LoadDataInWordChuncks(BG_TILE_ADDRESS(2, 0x25B), ui_bg_tiles_grass, 8 * 32);
             DrawBioPattern(0);

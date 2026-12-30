@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/scene.h"
 #include "sheets.h"
 #include "game/bg.h"
 #include "game/gfx.h"
@@ -11,7 +12,6 @@ extern const u8 scene_password_entry_screen[], scene_text_background[];
 
 void FadeScreenToBlack(void);
 void ClearSprites(void *oam);
-void CardPileBackgroundLoad(void *map, u32 bg, u32 first_tile, u32 palette, u32 tile, const void *scene);
 void LoadPasswordGraphics(void);
 
 void LoadPasswordScreenGraphics(void) {
@@ -45,7 +45,7 @@ void LoadPasswordScreenGraphics(void) {
         }
         map += BG_MAP_WIDTH - SCREEN_TILE_WIDTH;
     }
-    CardPileBackgroundLoad(BG_MAP(1), 1, 0, 2, 0x102, scene_password_entry_screen);
+    LoadSceneToBg(BG_MAP(1), 1, 0, 2, 0x102, scene_password_entry_screen);
     /* the picture's colors, behind their number */
     src = (const u16 *)scene_text_background;
     src += 4;

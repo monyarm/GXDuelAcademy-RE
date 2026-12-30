@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/scene.h"
 #include "sheets.h"
 #include "structs/TextState.h"
 #include "structs/CardListScreen.h"
@@ -21,5 +22,5 @@ void LoadDeckScreenBackground(void) {
         dst += 2;
     }
     FastClearMemory(CardListScreen.bg_maps[1][2], 128);
-    CardPileBackgroundLoad(CardListScreen.bg_maps[1][0], 2, 64, 5, 78, scene_card_list_filters_types);
+    LoadSceneToBg(CardListScreen.bg_maps[1][0], 2, 64, 5, 78, scene_card_list_filters_types);
 }

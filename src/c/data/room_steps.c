@@ -132,8 +132,8 @@ const StepFunc exam_steps[] = {
     NULL,
 };
 
-/* offsets of texts from pack_bitmap_table - 2, which F_080A843C searches for the entered name */
-const u32 D_097EDB44[] = {
+/* where each word lies behind unsuitable_words: the first is "$", the second an empty text amid other data */
+const u32 unsuitable_word_offsets[] = {
     0,
 #if REGION_EU
     0x376D48,

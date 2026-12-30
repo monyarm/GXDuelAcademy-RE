@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/scene.h"
 #include "structs/ObjAnime.h"
 #include "sheets.h"
 #include "game/bg.h"
@@ -16,7 +17,6 @@ void BgResetOffsets(void);
 void FadeScreenToBlack(void);
 void LoadDebugFont(void);
 void ClearSprites(void *map);
-void CardPileBackgroundLoad(void *map, u32 bank, u32 tile, u32 x, u32 y, const void *scene);
 void DrawPuzzleLevelTitles(void);
 
 void LoadPuzzleScreenGraphics(void) {
@@ -36,8 +36,8 @@ void LoadPuzzleScreenGraphics(void) {
     REG_BG1CNT = BGCNT_PRIO(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(1) | BGCNT_REG_64x32;
     REG_BG2CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(3);
     REG_BG3CNT = BGCNT_PRIO(0) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(4) | BGCNT_REG_64x32;
-    CardPileBackgroundLoad(BG_MAP(0), 0, 0, 1, 18, scene_backgrounds_tutorial);
-    CardPileBackgroundLoad(BG_MAP(3), 2, 0, 2, 82, scene_puzzle_unknown_02);
+    LoadSceneToBg(BG_MAP(0), 0, 0, 1, 18, scene_backgrounds_tutorial);
+    LoadSceneToBg(BG_MAP(3), 2, 0, 2, 82, scene_puzzle_unknown_02);
     REG_BG2VOFS = 216;
     LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 2), ui_puzzle_numbers, 16 * 32);
     LOAD_PALETTES(BG_PALETTE(3), ui_puzzle_numbers_pal_0, 1);

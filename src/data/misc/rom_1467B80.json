@@ -1,11 +1,10 @@
 {
- "description": "Small u16 data table (value 36) at 0x1467B80; consumer not traced.",
- "rom_consumer": "none traced (kept for ROM layout)",
+ "description": "The word a player's name may not have (IsUnsuitableWordAt): only a \"$\" is left of them.",
+ "rom_consumer": "IsUnsuitableWordAt",
  "entries": [
   {
-   "u16": [
-    36
-   ]
+   "label": "unsuitable_words",
+   "text": "$"
   }
  ]
 }
