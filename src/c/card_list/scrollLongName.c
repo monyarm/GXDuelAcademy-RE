@@ -1,12 +1,9 @@
 #include "global.h"
+#include "game/card_list_tiles.h"
 #include "structs/CardListScreen.h"
 #include "structs/SysState.h"
 
 void CopyCardListMaps(void);
-
-/* the tiles of the name's two rows */
-#define FIRST_LINE  194
-#define SECOND_LINE 258
 
 void ScrollLongName(void) {
     s32 i;
@@ -22,8 +19,8 @@ void ScrollLongName(void) {
             map[32 - i] = 0;
         }
         for (i = 0; i < 25; i++) {
-            map[i] = i + FIRST_LINE;
-            map[i + 32] = i + SECOND_LINE;
+            map[i] = i + CHOSEN_NAME_TILE;
+            map[i + 32] = i + CHOSEN_NAME_LOWER;
         }
         CardListScreen.name_scroll = 0;
         for (i = 6; i > 0; i--) {
@@ -31,8 +28,8 @@ void ScrollLongName(void) {
             CardListScreen.bg_maps[2][0][17 * 32 + 6 - i] = 0;
         }
         for (i = 0; i < 25; i++) {
-            CardListScreen.bg_maps[2][0][16 * 32 + i + 6] = i + FIRST_LINE;
-            CardListScreen.bg_maps[2][0][17 * 32 + i + 6] = i + SECOND_LINE;
+            CardListScreen.bg_maps[2][0][16 * 32 + i + 6] = i + CHOSEN_NAME_TILE;
+            CardListScreen.bg_maps[2][0][17 * 32 + i + 6] = i + CHOSEN_NAME_LOWER;
         }
     } else if (CardListScreen.name_scroll / 8 != CardListScreen.name_column) {
         u16 at;
@@ -43,8 +40,8 @@ void ScrollLongName(void) {
         at = (column + 16 * 32 + 6) & 31;
         at |= 16 * 32;
         column %= CardListScreen.name_width;
-        CardListScreen.bg_maps[2][0][at] = column + FIRST_LINE;
-        CardListScreen.bg_maps[2][0][at + 32] = column + SECOND_LINE;
+        CardListScreen.bg_maps[2][0][at] = column + CHOSEN_NAME_TILE;
+        CardListScreen.bg_maps[2][0][at + 32] = column + CHOSEN_NAME_LOWER;
         if (SysState.vblank_callback == NULL) SysState.vblank_callback = CopyCardListMaps;
     }
 }

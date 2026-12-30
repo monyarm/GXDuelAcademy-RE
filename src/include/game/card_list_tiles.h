@@ -30,4 +30,9 @@ enum CardListObjTile
     LIST_TILE_BOX_CURSOR = 0x3A0, /* three sizes */
 };
 
+/* BG tiles: the line of text of the chosen card (DrawEntryName), two rows of 64 */
+#define CHOSEN_NAME_TILE  194
+#define CHOSEN_NAME_WIDTH 64
+#define CHOSEN_NAME_LOWER (CHOSEN_NAME_TILE + CHOSEN_NAME_WIDTH)
+
 #endif

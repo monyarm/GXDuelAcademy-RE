@@ -1,5 +1,6 @@
 #include "global.h"
 #include "game/bg.h"
+#include "game/card_list_tiles.h"
 #include "structs/CardListScreen.h"
 #include "structs/SysState.h"
 void CopyCardListMaps(void);
@@ -17,8 +18,8 @@ void MoveCardNameToBg(void) {
         FastClearMemory(CardListScreen.bg_maps[2][16], 2 * sizeof(CardListScreen.bg_maps[2][16]));
     }
     for (i = 0; i < 25; i++) {
-        map[i + 16 * 32 + 6] = i + 194;
-        map[i + 17 * 32 + 6] = i + 258;
+        map[i + 16 * 32 + 6] = i + CHOSEN_NAME_TILE;
+        map[i + 17 * 32 + 6] = i + CHOSEN_NAME_LOWER;
     }
     if (SysState.vblank_callback == NULL) SysState.vblank_callback = CopyCardListMaps;
 }
