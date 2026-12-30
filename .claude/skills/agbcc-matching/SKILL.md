@@ -361,6 +361,16 @@ Steps 2 to 4 are mechanical, so try them all by script (every occurrence alone a
 - **`adds r5,r3,#0` right after a flag is tested**: the flag's local is 32 bits wide (`s32 is_child`), not `u8`.
 - **The pointer's address loaded before the condition** of `object->field = condition ? a : b;`: a block-local pointer (`struct ObjAnime *box = SETUP_BOX;`), then the assignment.
 
+## 6n. Load Width, Folded Addresses and Hoisting (old_agbcc)
+
+- **A byte-sized field read with `ldr`, not `ldrb`.** The load width follows the outermost object of the expression. `Block.items[0].field` reads the narrowest unit; `item->field` with `struct Item *item = &Block.items[0];`, where the struct is 4 bytes, reads the whole word (`RunListNameDrawing`). The header is right, the pointer is missing.
+- **`adds r4, r0, #0; adds r4, #10` where ours loads a second pool word.** `cse` folds `(x + CONST) + 10` as long as `x` is still alive. Build the address in one variable (`u32 at = column * 14 + row; at += (u32)BG_MAP_CELL(...);`, or `cell = (u16 *)BG_MAP(3); cell += 4 * BG_MAP_WIDTH;`) and the sum stays separate (`DrawPuzzlePlateNumber`, `DrawChosenMarks`). `entry = (u16 *)&OAM; entry += i * 4;` gives `adds`, where `&OAM[i]` in a loop becomes a stepped pointer (`HideOamEntriesInTileRange`).
+- **A base address loaded anew although an earlier one is near.** The block has two jumps to it. `if (a) { if (b != 1 && b != 3) off; else work; } else off;` keeps a second copy of `off` between them until the end, where the copies are merged; `if (a && (b == 1 || b == 3)) work; else off;` does not.
+- **The same registers in two twin halves** (`list` in r6, `entry` in r1 both times): the variables are declared once for the function, not per block.
+- **Hoisted constants in the wrong order.** The loop pass hoists a constant pair in its first round only if the loop is short enough, in the second round behind the others otherwise. `while (field < limit)` reads the field in the loop too, which raises the limit; `for (n = field; ...)` does not.
+- **A constant shared wrongly after the loop pass** (`cse2`) has the wrong machine mode: `(u8)(...)` computes in QI and shares the `1` of a 1-bit store, a plain assignment to a `u16` bitfield does not.
+- **Compare with the registers ignored first**, then count register differences; near ties in register choice come from the number of uses and the length of life of a variable.
+
 ## 7. Function Pointer Calls
 
 agbcc emits `bl _call_via_rN` stubs for pointer dereferences. The original object has these pre-named; name them before asmlift to avoid relocation mismatches.
