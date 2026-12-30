@@ -48,14 +48,33 @@ enum CardListGroup
 } __attribute__((packed));
 typedef enum CardListGroup CardListGroup32 __attribute__((mode(SI)));
 
+/* what a list can be sorted by (card_list_sorts) */
+enum CardListOrder
+{
+    SORT_BY_NUMBER,
+    SORT_BY_NAME,
+    SORT_BY_ATK,
+    SORT_BY_DEF,
+    SORT_BY_KIND, /* monster, Spell or Trap */
+    SORT_BY_RACE,
+    SORT_BY_ATTRIBUTE,
+    SORT_BY_SUBTYPE, /* of a Spell or Trap */
+    SORT_BY_LEVEL,
+    SORT_BY_ENTRY,
+    SORT_BY_LIST_ORDER,
+    SORT_BY_UNOWNED,
+    SORT_ORDERS,
+};
+typedef enum CardListOrder CardListOrder16 __attribute__((mode(HI)));
+
 /* One of the two lists */
 struct CardListHalf
 {
     struct CardListEntry entries[CARD_COUNT];
-    u16 group_counts[CARD_GROUPS];       /* entries */
-    u16 group_card_counts[CARD_GROUPS];  /* with every copy */
-    u16 groups[CARD_GROUPS][CARD_COUNT]; /* places in `entries` */
-    u16 group_orders[CARD_GROUPS];       /* what each is sorted by (card_list_sorts) */
+    u16 group_counts[CARD_GROUPS];             /* entries */
+    u16 group_card_counts[CARD_GROUPS];        /* with every copy */
+    u16 groups[CARD_GROUPS][CARD_COUNT];       /* places in `entries` */
+    CardListOrder16 group_orders[CARD_GROUPS]; /* what each is sorted by */
     enum CardListSource source:4;
     u8 unused_70BC_4:4;
     u8 unused_70BD[1];
@@ -88,7 +107,7 @@ struct CardListData
     u16 active_list:4 __attribute__((packed));
     u16 deck:4;
     u32 unused_E188_23:9;
-    u16 sort_order_mask; /* available sort orders, a bit per order */
+    u16 sort_order_mask; /* available sort orders, a bit per enum CardListOrder */
     u8 unused_E18E[2];
     u32 compare;
     u8 main_count; /* of the edited deck (CountListedCards) */

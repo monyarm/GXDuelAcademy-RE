@@ -11,7 +11,7 @@ void DrawSortOrderBox(u16 width) {
     s32 i, x;
     u16 place;
 
-    for (i = 0; i < 12; i++)
+    for (i = 0; i < SORT_ORDERS; i++)
         if (HAS_BIT(CardListData.sort_order_mask, i)) count++;
     x = pitch * (count - 1) + 24;
     AddOamEntry(POSITION(x + 16, y - 8), OBJ_8x32, OBJ_TILE(LIST_TILE_BOX_RIGHT, 1, 4));

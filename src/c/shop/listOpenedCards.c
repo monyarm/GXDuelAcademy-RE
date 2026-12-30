@@ -25,5 +25,5 @@ void ListOpenedCards(void) {
             AddOpenedCardToList(from, PackOpening.cards[i].rarity, number, PackOpening.cards[i].count);
         }
     }
-    for (i = 0; i < 10; i++) list->group_orders[i] = 9;
+    for (i = 0; i < CARD_GROUPS; i++) list->group_orders[i] = SORT_BY_ENTRY;
 }

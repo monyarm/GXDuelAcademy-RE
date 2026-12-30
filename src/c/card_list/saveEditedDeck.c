@@ -22,7 +22,7 @@ void SaveEditedDeck(void) {
     s32 i, copy;
 
     GroupCardListEntries(1, DECK_PART_ALL);
-    SortCardListByKey(1, CARD_GROUP_ALL, 0, 0);
+    SortCardListByKey(1, CARD_GROUP_ALL, SORT_BY_NUMBER, 0);
     ClearSavedDeck(((struct SecondHalf *)list)->deck);
     for (i = 0; i < list->group_counts[0]; i++) {
         struct CardListEntry *entry = &list->entries[list->groups[CARD_GROUP_ALL][i]];

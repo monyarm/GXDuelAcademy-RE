@@ -26,7 +26,7 @@ void InitCardListScreen(u16 screen, u16 required, struct CardListEntry *chosen, 
         CardListParams.purpose = LIST_KIND_PURPOSE(kind);
         CardListParams.pile = LIST_KIND_PILE(kind);
         SortCardList(0);
-        for (i = 0; i < 10; i++) CardListData.lists[0].group_orders[i] = 10;
+        for (i = 0; i < CARD_GROUPS; i++) CardListData.lists[0].group_orders[i] = SORT_BY_LIST_ORDER;
     }
     FastClearMemory(&CardListQueue, 8);
     DuelState.looking_at_field = 0;

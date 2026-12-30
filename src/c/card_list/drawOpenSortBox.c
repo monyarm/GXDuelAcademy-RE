@@ -13,7 +13,7 @@ void DrawOpenSortBox(void) {
     s32 i;
     s32 top = 72;
 
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < SORT_ORDERS; i++) {
         s32 shown = HAS_BIT(CardListData.sort_order_mask, i);
 
         if (shown) {
