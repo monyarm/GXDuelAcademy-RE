@@ -39,7 +39,7 @@ ASSERT_SIZE(SpellTrapStats, 0x4);
     }
 DEFINE_CARD_STATS_FIELD(enum CardCategory, CATEGORY, 18, 2)
 DEFINE_CARD_STATS_FIELD(enum SpellTrapSubtype, SUBTYPE, 17, 3)
-DEFINE_CARD_STATS_FIELD(u32, RACE, 20, 5)
+DEFINE_CARD_STATS_FIELD(Type32, RACE, 20, 5)
 DEFINE_CARD_STATS_FIELD(u32, LEVEL, 25, 4)
 static inline enum Attribute CARD_STATS_ATTRIBUTE(s32 stats) {
     return (u32)stats >> 29;

@@ -42,7 +42,7 @@ enum EffectOrigin
     ORIGIN_SET = 2, /* it is flipped up for it */
     ORIGIN_MONSTER = 3,
     ORIGIN_GRAVEYARD = 4,
-    ORIGIN_UNK_5 = 5,   /* only tested, by CanTargetMaskOfBrutality; nothing passes it */
+    ORIGIN_UNK_5 = 5,   /* only tested, with STANDBY_PHASE by cards with an upkeep; nothing passes it */
     ORIGIN_FACE_UP = 6, /* a Spell or Trap that already was */
 };
 typedef enum EffectOrigin EffectOrigin16 __attribute__((mode(HI)));
