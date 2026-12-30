@@ -97,7 +97,7 @@ enum EffectHandlerStep EffectBottomlessShiftingSand(struct CardEffectArgs *args)
     if (args->origin == ORIGIN_FACE_UP && args->event == STANDBY_PHASE &&
         LOCATION_PLAYER(LOCATION_CARD(args->location).zone) == DUEL_FIELD->select.turn_player &&
         LOCATION_SLOT(LOCATION_CARD(args->location).zone) == ZONE_SPELL_TRAP &&
-        Duelist[args->player].hand_count <= 4u) {
+        Duelist[args->player].hand_count <= 4) {
         u16 location = args->location;
 
         DestroyTarget(args->player, location, args->location);

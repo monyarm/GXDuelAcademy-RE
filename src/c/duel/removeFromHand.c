@@ -15,7 +15,7 @@ u8 RemoveFromHand(u8 location) {
             Duelist[player].hand[index] = Duelist[player].hand[index + 1];
             LOCATION_CARD(Duelist[player].hand[index]).zone_index = index;
         }
-        Duelist[player].hand_count = (u16)(Duelist[player].hand_count - 1);
+        Duelist[player].hand_count = Duelist[player].hand_count - 1;
         return slot;
     }
 }

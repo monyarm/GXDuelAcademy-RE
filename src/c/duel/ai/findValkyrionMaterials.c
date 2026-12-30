@@ -24,7 +24,7 @@ u32 FindValkyrionMaterials(u16 location, struct AiSummon *summon) {
     found = 0;
     summon->material_count = 3;
     for (i = 0; i < Duelist[1].hand_count; i++) {
-        u32 at = Duelist[1].hand[i];
+        u8 at = Duelist[1].hand[i];
 
         switch (card_number_to_id[LOCATION_U8_CARD(at).card]) {
             AI_MATERIAL_CASE(CARD_ALPHA_THE_MAGNET_WARRIOR, 0, at, ZONE_GRAVEYARD)

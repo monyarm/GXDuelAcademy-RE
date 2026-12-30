@@ -9,7 +9,7 @@ s32 ConditionReshefTheDarkBeing(struct CardEffectArgs *args, u32 target) {
     if (!CountMonsters(OPPONENT(args->player))) return 0;
     if (!CountEmptyFieldSlots(args->player)) return 0;
     if (ConditionOncePerTurn(args, target)) {
-        for (i = 0; i < (s32)Duelist[args->player].hand_count; i++) {
+        for (i = 0; i < Duelist[args->player].hand_count; i++) {
             u32 location = Duelist[args->player].hand[i];
             if (LOCATION_U8_CARD(location).race == TYPE_SPELL && location != args->location) return 1;
         }

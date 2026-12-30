@@ -87,6 +87,56 @@ static inline s32 CardOrNone(u8 location) {
         GO_ON();                             \
     }
 
+/* to the next card of a hand and from the last on to the first; more than HAND_CARD_ROOM cards scroll */
+#define PREVIOUS_HAND_CARD(player)                                        \
+    if (HAND_COUNT(player) > HAND_CARD_ROOM) {                            \
+        if ((s8)--DuelFieldState.cursor_hand_card < 0) {                  \
+            if ((s8)--FIRST_CARD(player) < 0) {                           \
+                FIRST_CARD(player) = HAND_COUNT(player) - HAND_CARD_ROOM; \
+                DuelFieldState.cursor_hand_card = HAND_CARD_ROOM - 1;     \
+            } else DuelFieldState.cursor_hand_card++;                     \
+        }                                                                 \
+    } else if ((s8)--DuelFieldState.cursor_hand_card < 0) {               \
+        DuelFieldState.cursor_hand_card = HAND_COUNT(player) - 1;         \
+    }
+#define NEXT_HAND_CARD(player)                                                \
+    if (HAND_COUNT(player) > HAND_CARD_ROOM) {                                \
+        if (++DuelFieldState.cursor_hand_card > HAND_CARD_ROOM - 1) {         \
+            if (++FIRST_CARD(player) > HAND_COUNT(player) - HAND_CARD_ROOM) { \
+                FIRST_CARD(player) = 0;                                       \
+                DuelFieldState.cursor_hand_card = 0;                          \
+            } else DuelFieldState.cursor_hand_card--;                         \
+        }                                                                     \
+    } else if (++DuelFieldState.cursor_hand_card >= HAND_COUNT(player)) {     \
+        DuelFieldState.cursor_hand_card = 0;                                  \
+    }
+
+/* rows 2 and 3 have one column more than the others: 2 at the right, 3 at the left end */
+#define PREVIOUS_COLUMN()                                                                 \
+    switch (DuelFieldState.cursor_row) {                                                  \
+        case 3:                                                                           \
+            if ((s8)--DuelFieldState.cursor_column < 0) DuelFieldState.cursor_column = 7; \
+            break;                                                                        \
+        case 2:                                                                           \
+            if (--DuelFieldState.cursor_column == 0) DuelFieldState.cursor_column = 8;    \
+            break;                                                                        \
+        default:                                                                          \
+            if (--DuelFieldState.cursor_column == 0) DuelFieldState.cursor_column = 7;    \
+            break;                                                                        \
+    }
+#define NEXT_COLUMN()                                                                 \
+    switch (DuelFieldState.cursor_row) {                                              \
+        case 3:                                                                       \
+            if (++DuelFieldState.cursor_column > 7) DuelFieldState.cursor_column = 0; \
+            break;                                                                    \
+        case 2:                                                                       \
+            if (++DuelFieldState.cursor_column > 8) DuelFieldState.cursor_column = 1; \
+            break;                                                                    \
+        default:                                                                      \
+            if (++DuelFieldState.cursor_column > 7) DuelFieldState.cursor_column = 1; \
+            break;                                                                    \
+    }
+
 #define IS_OTHER_HAND_CARD(player)                                                               \
     (DuelFieldState.cursor_row != old_row || DuelFieldState.cursor_hand_card != old_hand_card || \
      FIRST_CARD(player) != old_first_card_##player)

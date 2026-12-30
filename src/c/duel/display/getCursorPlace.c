@@ -14,7 +14,7 @@ u16 GetCursorPlace(void) {
 
     switch (DuelFieldState.cursor_row) {
         case 0:
-            if (Duelist[0].hand_count < 10u)
+            if (Duelist[0].hand_count < 10)
                 place = FIELD_PLACE(0, ZONE_HAND, DuelFieldState.cursor_hand_card);
             else
                 place =
@@ -81,7 +81,7 @@ u16 GetCursorPlace(void) {
             }
             break;
         case 5:
-            if (Duelist[1].hand_count < 10u)
+            if (Duelist[1].hand_count < 10)
                 place = FIELD_PLACE(1, ZONE_HAND, DuelFieldState.cursor_hand_card);
             else
                 place =

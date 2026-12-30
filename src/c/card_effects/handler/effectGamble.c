@@ -19,7 +19,7 @@ enum EffectHandlerStep EffectGamble(struct CardEffectArgs *args)
         } else {
             if (DUEL_FIELD->select.answers[0] != 0) {
 
-                if (Duelist[args->player].hand_count <= 4u)
+                if (Duelist[args->player].hand_count <= 4)
                     DrawCards(args->player, 5 - Duelist[args->player].hand_count);
             } else {
                 if (args->player) {

@@ -4,6 +4,6 @@
 #include "structs/Duelist.h"
 
 s32 ConditionHeavySlump(struct CardEffectArgs *args) {
-    if (Duelist[OPPONENT(args->player)].hand_count > 7u) return 1;
+    if (Duelist[OPPONENT(args->player)].hand_count > 7) return 1;
     return 0;
 }

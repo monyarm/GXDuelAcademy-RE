@@ -9,7 +9,7 @@
 s32 CostCut5541(struct CardEffectArgs *args) {
     s32 i, zone;
     CleanupCardActions();
-    for (i = 0; i < (s32)Duelist[args->player].hand_count; i++) {
+    for (i = 0; i < Duelist[args->player].hand_count; i++) {
         SendCardToGraveyard(Duelist[args->player].hand[i], CARD_DESTINATION_GRAVEYARD, args->location);
     }
     for (i = 0; i < 2; i++) {

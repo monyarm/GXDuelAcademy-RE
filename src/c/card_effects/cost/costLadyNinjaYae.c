@@ -19,7 +19,7 @@ s32 CostLadyNinjaYae(struct CardEffectArgs *args) {
             break;
         case 1:
             StartEffectCardList(EFFECT_LIST_EMPTY, 0);
-            for (i = 0; i < (s32)Duelist[args->player].hand_count; i++) {
+            for (i = 0; i < Duelist[args->player].hand_count; i++) {
                 u32 location = Duelist[args->player].hand[i];
                 if (LOCATION_U8_CARD(location).race <= (u32)TYPE_REPTILE &&
                     (u16)CardHasAttribute(location, 6))

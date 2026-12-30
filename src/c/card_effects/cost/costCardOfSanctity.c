@@ -9,7 +9,7 @@
 s32 CostCardOfSanctity(struct CardEffectArgs *args) {
     s32 i;
     CleanupCardActions();
-    for (i = 0; i < (s32)Duelist[args->player].hand_count; i++) {
+    for (i = 0; i < Duelist[args->player].hand_count; i++) {
         SendCardToGraveyard(Duelist[args->player].hand[i], CARD_DESTINATION_REMOVED, args->location);
     }
     for (i = 0; i <= ZONE_FIELD; i++) {

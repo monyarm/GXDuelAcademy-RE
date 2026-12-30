@@ -1,7 +1,8 @@
 #include "global.h"
+#include "game/duel.h"
 
-void MoveFieldCursorInMask(u32 mask);
+void MoveFieldCursorInMask(enum PickMask mask);
 
-void MoveFieldCursorWithin(u32 mask) {
+void MoveFieldCursorWithin(enum PickMask mask) {
     MoveFieldCursorInMask(mask);
 }

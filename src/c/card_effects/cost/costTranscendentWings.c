@@ -22,7 +22,7 @@ s32 CostTranscendentWings(struct CardEffectArgs *args) {
         case 0: {
             u32 found = LOCATION_NONE; /* it is not to be discarded */
 
-            for (i = 0; i < (u8)Duelist[args->player].hand_count; i++) {
+            for (i = 0; i < Duelist[args->player].hand_count; i++) {
                 u32 location = Duelist[args->player].hand[i];
 
                 switch (card_number_to_id[LOCATION_CARD(location).card]) {

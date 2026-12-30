@@ -88,7 +88,7 @@ s32 CanSpecialSummonFromHand(s32 player, s32 location) {
             if (!CanPayLifePoints(player, location, 500) || NoEmptyFieldSlots(player)) return 0;
             return (u16)CountFaceUpInZones(CARD_PYRAMID_OF_LIGHT, PLAYER_MASK_BOTH, ZONE_MASK_SPELL_TRAP, 1);
         case CARD_TRICKY:
-            if (HasEmptyFieldSlots(player) && Duelist[player].hand_count > 1u && CountMonsters(player) <= 4)
+            if (HasEmptyFieldSlots(player) && Duelist[player].hand_count > 1 && CountMonsters(player) <= 4)
                 return 1;
             return 0;
         case CARD_RED_EYES_DARKNESS_DRAGON:

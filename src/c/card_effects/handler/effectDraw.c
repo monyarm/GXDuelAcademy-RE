@@ -9,7 +9,7 @@
 void MoveCardToHand(u32, u32, u32);
 enum EffectHandlerStep EffectDraw(struct CardEffectArgs *args)
 {
-    s32 count = 0;
+    s32 cards, count = 0;
     if (!args->negated) {
         switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
             case CARD_ORD_4226:
@@ -28,7 +28,8 @@ enum EffectHandlerStep EffectDraw(struct CardEffectArgs *args)
                 count += 2;
                 break;
             case CARD_CARD_OF_SANCTITY:
-                if (Duelist[args->player].hand_count <= 1) count = 2 - Duelist[args->player].hand_count;
+                cards = Duelist[args->player].hand_count;
+                if (cards <= 1) count = 2 - Duelist[args->player].hand_count;
                 break;
             case CARD_CORPSE_OF_YATA_GARASU:
                 count = (args->targets[0] & 1) + 1;

@@ -16,8 +16,9 @@ enum DuelFieldFlag
     FIELD_COVERED = 0x40,      /* by a card's text, the cards of a battle or a chain's banner */
     FIELD_ATTACKER_MARK_LOADED = 0x80,
     FIELD_CURSOR_SHOWN = 0x100,
-    FIELD_TEXT_SLIDING = 0x400, /* a text over the full screen or a cut-in is shown */
-    FIELD_TIME_WARNING = 0x800, /* the first player's time is running out (IsTimeWarningOn) */
+    FIELD_CURSOR_IN_MASK = 0x200, /* it moves only to cards one may pick */
+    FIELD_TEXT_SLIDING = 0x400,   /* a text over the full screen or a cut-in is shown */
+    FIELD_TIME_WARNING = 0x800,   /* the first player's time is running out (IsTimeWarningOn) */
     FIELD_TIME_WARNING_OPPONENT = 0x1000,
     FIELD_CARD_AT_BACK = 0x2000, /* the first sprite, a travelling card, goes behind the others */
     FIELD_INFO_HIDDEN = 0x8000,

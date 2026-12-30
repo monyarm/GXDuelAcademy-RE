@@ -29,7 +29,7 @@ u16 FuhRinKaZanEffects(struct CardEffectArgs *args, struct CardEffectArgs *targe
                 possible |= FUH_RIN_KA_ZAN_BIT(FUH_RIN_KA_ZAN_DESTROY_SPELLS_TRAPS);
         }
     }
-    if (Duelist[OPPONENT(args->player)].hand_count > 1u)
+    if (Duelist[OPPONENT(args->player)].hand_count > 1)
         possible |= FUH_RIN_KA_ZAN_BIT(FUH_RIN_KA_ZAN_DISCARD);
     if (ConditionCanDraw(args, target) && Duelist[args->player].deck_count > 1u)
         possible |= FUH_RIN_KA_ZAN_BIT(FUH_RIN_KA_ZAN_DRAW);

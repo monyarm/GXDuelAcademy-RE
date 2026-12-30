@@ -12,7 +12,7 @@ s32 ConditionCut5101(struct CardEffectArgs *args) {
     s32 monsters = 0;
     s32 i;
     if (!CountEmptyFieldSlots(args->player)) return 0;
-    for (i = 0; i < (s32)Duelist[args->player].hand_count; i++) {
+    for (i = 0; i < Duelist[args->player].hand_count; i++) {
         if (Duelist[args->player].hand[i] != args->location) {
             u32 card = LOCATION_CARD(Duelist[args->player].hand[i]).card;
             if (CARD_STATS_IS_MONSTER(card_stats[card])) {

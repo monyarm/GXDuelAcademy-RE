@@ -9,7 +9,7 @@ s32 CanTargetARivalAppears(struct CardEffectArgs *args, u16 target) {
     if (!LOCATION_CARD(target).face_up) return 0;
     if (LOCATION_PLAYER(LOCATION_CARD(target).zone) == args->player) return 0;
     if (LOCATION_SLOT(LOCATION_CARD(target).zone) != ZONE_MONSTER) return 0;
-    for (i = 0; i < (s32)Duelist[args->player].hand_count; i++) {
+    for (i = 0; i < Duelist[args->player].hand_count; i++) {
         s32 location = Duelist[args->player].hand[i];
         if (CanBeSpecialSummonedByEffect(args->player, location) &&
             LOCATION_CARD(target).level == LOCATION_CARD(location).level)

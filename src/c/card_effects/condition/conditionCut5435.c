@@ -13,7 +13,7 @@ s32 ConditionCut5435(struct CardEffectArgs *args, u32 target) {
     if (!ConditionCanActivate(args, target)) return 0;
     if (CountMonsters(args->player) > 0) return 0;
     if (!CountEmptyFieldSlots(args->player)) return 0;
-    for (i = 0; i < (s32)Duelist[args->player].hand_count; i++) {
+    for (i = 0; i < Duelist[args->player].hand_count; i++) {
         u32 card = LOCATION_CARD(Duelist[args->player].hand[i]).card;
         if (CARD_STATS_RACE(card_stats[card]) == TYPE_ZOMBIE) return 1;
     }

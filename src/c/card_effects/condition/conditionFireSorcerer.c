@@ -3,6 +3,6 @@
 #include "structs/Duelist.h"
 
 s32 ConditionFireSorcerer(struct CardEffectArgs *args) {
-    if (Duelist[args->player].hand_count <= 1u) return 0;
+    if (Duelist[args->player].hand_count <= 1) return 0;
     return 1;
 }

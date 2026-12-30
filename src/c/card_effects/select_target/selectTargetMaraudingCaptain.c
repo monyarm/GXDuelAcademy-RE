@@ -14,7 +14,7 @@ s32 SelectTargetMaraudingCaptain(struct CardEffectArgs *args, u32 target) {
         case 0:
             args->target_count = 0;
             if (!ConditionOnSummon(args, target)) return 1;
-            for (i = 0; i < (s32)Duelist[args->player].hand_count; i++) {
+            for (i = 0; i < Duelist[args->player].hand_count; i++) {
                 u32 location = Duelist[args->player].hand[i];
                 if (CanSpecialSummonLowLevelFromHand(args, location)) {
                     if (args->player) {

@@ -19,7 +19,7 @@ void MoveFieldCursorTo(u16 place) {
         case ZONE_HAND:
             column = 0;
             row = player << 2 | player;
-            if (Duelist[player].hand_count < 10u) DuelFieldState.cursor_hand_card = index;
+            if (Duelist[player].hand_count < 10) DuelFieldState.cursor_hand_card = index;
             else if (index <= 9u) {
                 DuelFieldState.cursor_hand_card = index;
                 DuelFieldState.first_hand_card[player] = 0;
