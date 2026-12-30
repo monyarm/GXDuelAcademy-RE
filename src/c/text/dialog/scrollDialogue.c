@@ -39,6 +39,6 @@ s32 ScrollDialogue(void) {
         ScrollTextBoxMap(moved);
         if (SCROLL_ROWS_LEFT(dialogue->countdown) != 0) return 0;
     }
-    dialogue->step = 0;
+    dialogue->step = DIALOGUE_STEP_BEFORE(DIALOGUE_STEP_FORMAT);
     return 1;
 }

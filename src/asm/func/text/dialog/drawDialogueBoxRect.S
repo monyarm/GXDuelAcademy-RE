@@ -45,8 +45,8 @@ DrawDialogueBoxRect:
     bne	.L_skip_3
     cmp	r4, #0
     bne	.L_skip_3
-    ldr	r0, =table_17D738C + 0x10
-    ldr	r2, =table_17D738C + 0x20
+    ldr	r0, =str_msg_main_c
+    ldr	r2, =str_msg_main_c_1
     .ifdef REGION_JP
     movs	r1, #217
     .else
@@ -58,8 +58,8 @@ DrawDialogueBoxRect:
     mov	r3, sl
     cmp	r3, #28
     bls	.L_skip_4
-    ldr	r0, =table_17D738C + 0x10
-    ldr	r2, =table_17D738C + 0x28
+    ldr	r0, =str_msg_main_c
+    ldr	r2, =str_msg_main_c_2
     .ifdef REGION_JP
     movs	r1, #222
     .else
@@ -70,8 +70,8 @@ DrawDialogueBoxRect:
 .L_skip_4:
     cmp	r4, #18
     bls	.L_skip_5
-    ldr	r0, =table_17D738C + 0x10
-    ldr	r2, =table_17D738C + 0x30
+    ldr	r0, =str_msg_main_c
+    ldr	r2, =str_msg_main_c_3
     .ifdef REGION_JP
     movs	r1, #223
     .else
@@ -84,8 +84,8 @@ DrawDialogueBoxRect:
     add	r0, r1, r7
     cmp	r0, #30
     bls	.L_skip_6
-    ldr	r0, =table_17D738C + 0x10
-    ldr	r2, =table_17D738C + 0x38
+    ldr	r0, =str_msg_main_c
+    ldr	r2, =str_msg_main_c_4
     .ifdef REGION_JP
     movs	r1, #224
     .else
@@ -104,8 +104,8 @@ DrawDialogueBoxRect:
     add	r0, r4, r1
     cmp	r0, #19
     bls	.L_skip_8
-    ldr	r0, =table_17D738C + 0x10
-    ldr	r2, =table_17D738C + 0x48
+    ldr	r0, =str_msg_main_c
+    ldr	r2, =str_msg_main_c_5
     .ifdef REGION_JP
     movs	r1, #226
     .else
@@ -120,8 +120,8 @@ DrawDialogueBoxRect:
     add	r0, r4, r2
     cmp	r0, #20
     bls	.L_skip_8
-    ldr	r0, =table_17D738C + 0x10
-    ldr	r2, =table_17D738C + 0x58
+    ldr	r0, =str_msg_main_c
+    ldr	r2, =str_msg_main_c_6
     .ifdef REGION_JP
     movs	r1, #229
     .else

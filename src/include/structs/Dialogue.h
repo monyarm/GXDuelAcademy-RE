@@ -20,6 +20,25 @@ enum DialogueWindow
 /* what DrawDialogueBoxRect draws, in tiles */
 #define DIALOGUE_RECT(x, y, width, height) (((x) | (y) << 8) | ((width) | (height) << 8) << 16)
 
+/* in dialogue_steps. A step that goes on with another one than the next sets the one before that. */
+enum DialogueStep
+{
+    DIALOGUE_STEP_SIGNED = -1, /* never set: makes the field signed */
+    DIALOGUE_STEP_OPEN = 0,
+    DIALOGUE_STEP_FORMAT = 1,
+    DIALOGUE_STEP_SHOW_LETTERS = 2,
+    DIALOGUE_STEP_FORMAT_CODES = 3,
+    DIALOGUE_STEP_NEW_LINE = 4,
+    DIALOGUE_STEP_WAIT_FOR_KEY = 5,
+    DIALOGUE_STEP_NEW_PAGE = 6,
+    DIALOGUE_STEP_RUN_FUNCTION = 7,
+    DIALOGUE_STEP_CLOSE = 8,
+    DIALOGUE_STEP_FINISH = 9,
+};
+typedef enum DialogueStep DialogueStep16 __attribute__((mode(HI)));
+/* for Dialogue.step: goes on with `step` when the running step is done */
+#define DIALOGUE_STEP_BEFORE(step) ((step) - 1)
+
 /* a text box and the text it shows (SysState.dialogue) */
 struct Dialogue
 {
@@ -32,12 +51,12 @@ struct Dialogue
     u16 text_id;
     u16 position; /* in tiles: x in the low byte, y in the high one */
     u16 size;
-    s16 step; /* in dialogue_steps; 2 while the text starts with a # */
+    DialogueStep16 step; /* goes on to the next one when the step is done */
     u16 substep;
     s16 countdown; /* the step's own: frames or 1/256 tiles to go, the arrow's frame */
     u8 unused_1A[2];
-    u32 variables[8]; /* shown in the text */
-    u16 variable_count;
+    u32 format_stack[8]; /* where the text goes on after a name inserted in it */
+    u16 format_stack_depth;
     u8 unused_3E[2];
     const void *text;
     char formatted_text[0x100]; /* the text FormatTextProcessor draws, after its format codes */
@@ -54,11 +73,11 @@ struct Dialogue
     u16 function_arg;
     void *canvas; /* the letters are drawn on */
     u8 step_started:1;
-    u8 unused_198_1:1;
-    u8 run_function_after_close:1;
+    u8 new_page:1;  /* after the key: the shown lines scroll away */
+    u8 text_over:1; /* the box closes next */
     u8 talking:1;
-    u8 unused_198_4:1;
-    u8 unused_198_5:1;
+    u8 ends_at_once:1; /* without waiting for a key at the end */
+    u8 resets_color:1; /* to 1 where the inserted name ends */
     u8 unused_198_6:2;
     u8 unused_199[3];
 };

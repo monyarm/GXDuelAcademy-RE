@@ -343,46 +343,30 @@
    "text": "Judai Yugi"
   },
   {
-   "label": "table_17D7380",
-   "u8": [
+   "label": "boxed_text_arrow_tiles",
+   "u16": [
     13,
-    0,
     29,
-    0,
     14,
-    0,
     30,
-    0,
     15,
-    0,
-    31,
-    0
+    31
    ]
   },
   {
-   "label": "table_17D738C",
-   "u8": [
+   "label": "text_arrow_tiles",
+   "u16": [
     45,
-    0,
-    61
+    61,
+    46,
+    62,
+    47,
+    63
    ]
   },
   {
-   "u8": [
-    0,
-    46,
-    0,
-    62,
-    0,
-    47,
-    0,
-    63,
-    0,
-    129,
-    244,
-    0,
-    0
-   ]
+   "label": "str_music_note",
+   "text": "♪"
   },
   {
    "c_snippet": "msg/msg_main.c"

@@ -4,8 +4,8 @@
 
 void ScrollTextBoxMap(s32 rows);
 
-/* slides the text box shut: 1 once it is shut */
-s32 CloseRoomTextBox(void) {
+/* scrolls the lines shown out of the box; 1 once it is empty, for a new page or to close it */
+s32 ScrollDialogueAway(void) {
     struct Dialogue *dialogue = SysState.dialogue;
     s32 rows, pixels, moved;
 
@@ -32,8 +32,8 @@ s32 CloseRoomTextBox(void) {
         ScrollTextBoxMap(moved);
         if (SCROLL_ROWS_LEFT(dialogue->countdown) != 0) goto open;
     }
-    if (dialogue->run_function_after_close) dialogue->step = 7;
-    else dialogue->step = 0;
+    if (dialogue->text_over) dialogue->step = DIALOGUE_STEP_BEFORE(DIALOGUE_STEP_CLOSE);
+    else dialogue->step = DIALOGUE_STEP_BEFORE(DIALOGUE_STEP_FORMAT);
     return 1;
 open:
     return 0;

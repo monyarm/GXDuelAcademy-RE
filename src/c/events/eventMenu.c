@@ -44,7 +44,7 @@ s32 EventMenu(const u16 *args) {
         case 0:
             DialogFormatSetup(text, 0xB01, 0x81D);
             for (i = 0; i <= 1; i++) RoomNpcs.slides[i].speaking = 0;
-            if (SysState.dialogue) SysState.dialogue->unused_198_4 = 1;
+            if (SysState.dialogue) SysState.dialogue->ends_at_once = 1;
             EventWork.step++;
             break;
         case 1:

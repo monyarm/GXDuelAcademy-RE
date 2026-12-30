@@ -15,8 +15,9 @@ s32 RunTextFunction(void) {
         if (done == 1) {
             dialog->function = 0;
             dialog->function_arg = 0;
-            if (*(const u8 *)dialog->text == '#') dialog->step = 2;
-            else dialog->step = 0;
+            if (*(const u8 *)dialog->text == '#')
+                dialog->step = DIALOGUE_STEP_BEFORE(DIALOGUE_STEP_FORMAT_CODES);
+            else dialog->step = DIALOGUE_STEP_BEFORE(DIALOGUE_STEP_FORMAT);
         }
         return done;
     }

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "game/steps.h"
+#include "strings/debug_strings.h"
 
 u16 OpenDialogueBox(void);
 u16 FormatTextProcessor(void);
@@ -7,14 +8,13 @@ u16 ShowNextLetters(void);
 u16 ProcessDialogueFormatCodes(void);
 u16 ScrollDialogue(void);
 u16 WaitForDialogueAdvance(void);
-u16 CloseRoomTextBox(void);
+u16 ScrollDialogueAway(void);
 u16 RunTextFunction(void);
 u16 CloseDialogueBox(void);
 u16 FinishDialogue(void);
 
-extern const u8 table_17D738C[];
-
-const u8 *const D_097F0D94 = table_17D738C + 0xC;
+/* what the format code for a music note shows */
+const char *const music_note_text = str_music_note;
 
 /* DialogUpdateAndCheckBusy */
 const StepFunc dialogue_steps[] = {
@@ -24,7 +24,7 @@ const StepFunc dialogue_steps[] = {
     ProcessDialogueFormatCodes,
     ScrollDialogue,
     WaitForDialogueAdvance,
-    CloseRoomTextBox,
+    ScrollDialogueAway,
     RunTextFunction,
     CloseDialogueBox,
     FinishDialogue,
