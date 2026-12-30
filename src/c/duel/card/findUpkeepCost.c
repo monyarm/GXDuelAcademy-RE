@@ -5,8 +5,6 @@
 #include "structs/Duelist.h"
 #include "structs/UpkeepCost.h"
 
-extern const struct UpkeepCost upkeep_costs[];
-
 /* -1 if the card has no upkeep */
 s32 FindUpkeepCost(s32 location) {
     u32 i;

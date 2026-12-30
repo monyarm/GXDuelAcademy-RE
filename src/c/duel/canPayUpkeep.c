@@ -6,7 +6,6 @@
 #include "structs/DuelField.h"
 #include "structs/UpkeepCost.h"
 
-extern const struct UpkeepCost upkeep_costs[];
 s32 FindUpkeepCost(s32 location);
 s32 CountOtherTributableMonsters(u32 player, u32 except, enum TributeFor tribute_for, u16 source);
 void JustReturnsToo(void);
@@ -19,15 +18,15 @@ s32 CanPayUpkeep(u32 player, u32 location) {
 
     if (entry < 0) return 1;
     switch (upkeep_costs[entry].kind) {
-        case 0:
+        case UPKEEP_LIFE_POINTS:
             if ((u32)Duelist[player].life_points > upkeep_costs[entry].amount) return 1;
             break;
-        case 1:
+        case UPKEEP_TRIBUTE:
             if (CountOtherTributableMonsters(player, location, TRIBUTE_FOR_EFFECT, location) >
                 upkeep_costs[entry].amount)
                 return 1;
             break;
-        case 2:
+        case UPKEEP_SPELL_COUNTER:
             for (i = 0; i < 10; i++) {
                 u8 at = DUEL_FIELD->select.field[player][i];
 

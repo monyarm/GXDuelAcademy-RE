@@ -5,7 +5,6 @@
 #include "structs/Duelist.h"
 #include "structs/UpkeepCost.h"
 
-extern const struct UpkeepCost upkeep_costs[];
 s32 FindUpkeepCost(s32 location);
 
 #define IS_WORTH_IT(points) ((u32)Duelist[1].life_points > (points) || (u32)Duelist[0].life_points < 1000)
@@ -15,7 +14,7 @@ s32 FindUpkeepCost(s32 location);
 s32 WantsToPayUpkeep(s32 location) {
     s32 entry = FindUpkeepCost(location);
 
-    if (upkeep_costs[entry].kind == 0) {
+    if (upkeep_costs[entry].kind == UPKEEP_LIFE_POINTS) {
         switch (card_number_to_id[LOCATION_CARD(location).card]) {
             case CARD_MESSENGER_OF_PEACE:
                 return 1;
