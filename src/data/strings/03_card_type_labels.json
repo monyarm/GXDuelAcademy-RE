@@ -360,10 +360,12 @@
    "jp": "無効"
   },
   {
+   "label": "str_turn_passed",
    "en": "Turns Passed",
    "jp": "ターン経過"
   },
   {
+   "label": "str_turns_passed",
    "en": "Turns Passed",
    "jp": "ターン経過"
   },
@@ -421,6 +423,7 @@
    "jp": "勝利方法"
   },
   {
+   "label": "str_dp_earned",
    "en": "DP Earned",
    "jp": "獲得ＤＰ"
   },

@@ -47,40 +47,42 @@
    "balign": 4
   },
   {
-   "label": "str_item_13",
+   "label": "str_times",
    "text": "×"
   },
   {
    "balign": 4
   },
   {
-   "label": "str_item_12",
+   "label": "str_open_paren",
    "text": "（"
   },
   {
    "balign": 4
   },
   {
-   "label": "str_item_11",
+   "label": "str_close_paren",
    "text": "）"
   },
   {
    "balign": 4
   },
   {
-   "label": "str_item_16",
+   "label": "str_equals",
    "text": "="
   },
   {
    "balign": 4
   },
   {
+   "label": "str_times_10",
    "text": "×１０"
   },
   {
    "balign": 4
   },
   {
+   "label": "str_times_5",
    "text": "×５"
   },
   {

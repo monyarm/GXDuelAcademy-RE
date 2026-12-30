@@ -1,6 +1,6 @@
 #include "global.h"
 #include "structs/Duelist.h"
-#include "game/text.h"
+#include "game/duel_results.h"
 #include "strings/system_string.h"
 #include "structs/DuelField.h"
 #include "structs/SysState.h"
@@ -14,12 +14,6 @@ extern const s32 font_desc_width[2][2];
 #define TEXT_WIDTH(letters) ((letters) * font_desc_width[1][TextState.large])
 /* where a text of that many letters begins in the middle of the screen */
 #define CENTERED(letters) (SCREEN_WIDTH / 2 - TEXT_WIDTH(letters) / 2)
-#define DRAW_OUTLINED(x, y, color, text)             \
-    DrawText(x, y, TEXT_OUTLINE | TEXT_WHITE, text); \
-    DrawText(x, y, color, text)
-#define DRAW_NUMBER_OUTLINED(x, y, color, number)            \
-    DrawSjisNumber(x, y, TEXT_OUTLINE | TEXT_WHITE, number); \
-    DrawSjisNumber(x, y, color, number)
 
 /* a won timed duel scores 60 to 100 by the time left, 10 less for each retry; returns the height of the results */
 s32 DrawTimedDuelResults(void) {

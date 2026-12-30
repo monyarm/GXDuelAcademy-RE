@@ -106,7 +106,7 @@ DrawPracticalExamDetails:
     bl	DrawSjisNumber
     movs	r0, #200
     movs	r1, #10
-    bl	GetTextLinesHeight
+    bl	GetNumberWidth
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
@@ -128,7 +128,7 @@ DrawPracticalExamDetails:
     bl	DrawSjisNumber
     add	r0, r5, #0
     movs	r1, #10
-    bl	GetTextLinesHeight
+    bl	GetNumberWidth
     add	r1, r6, #0
     sub	r1, #8
     lsl	r0, r0, #24
@@ -209,7 +209,7 @@ DrawPracticalExamDetails:
     bl	DrawSjisNumber
     movs	r0, #100
     movs	r1, #10
-    bl	GetTextLinesHeight
+    bl	GetNumberWidth
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
@@ -231,7 +231,7 @@ DrawPracticalExamDetails:
     bl	DrawSjisNumber
     add	r0, r5, #0
     movs	r1, #10
-    bl	GetTextLinesHeight
+    bl	GetNumberWidth
     add	r1, r6, #0
     sub	r1, #8
     lsl	r0, r0, #24
@@ -255,11 +255,11 @@ DrawPracticalExamDetails:
     bl	DrawSjisNumber
     movs	r0, #10
     movs	r1, #10
-    bl	GetTextLinesHeight
+    bl	GetNumberWidth
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
-    ldr	r4, =str_item_13
+    ldr	r4, =str_times
     add	r0, r6, #0
     add	r1, r7, #0
     mov	r2, r9
@@ -368,7 +368,7 @@ DrawPracticalExamDetails:
     bl	DrawSjisNumber
     mov	r0, r9
     movs	r1, #10
-    bl	GetTextLinesHeight
+    bl	GetNumberWidth
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
@@ -390,7 +390,7 @@ DrawPracticalExamDetails:
     bl	DrawSjisNumber
     add	r0, r5, #0
     movs	r1, #10
-    bl	GetTextLinesHeight
+    bl	GetNumberWidth
     add	r1, r6, #0
     sub	r1, #8
     lsl	r0, r0, #24
@@ -486,7 +486,7 @@ DrawPracticalExamDetails:
     bl	DrawSjisNumber
     mov	r0, r9
     movs	r1, #10
-    bl	GetTextLinesHeight
+    bl	GetNumberWidth
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
@@ -508,7 +508,7 @@ DrawPracticalExamDetails:
     bl	DrawSjisNumber
     add	r0, r5, #0
     movs	r1, #10
-    bl	GetTextLinesHeight
+    bl	GetNumberWidth
     add	r1, r6, #0
     sub	r1, #8
     lsl	r0, r0, #24
@@ -621,7 +621,7 @@ DrawPracticalExamDetails:
     bl	DrawSjisNumber
     mov	r0, r9
     movs	r1, #10
-    bl	GetTextLinesHeight
+    bl	GetNumberWidth
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
@@ -643,7 +643,7 @@ DrawPracticalExamDetails:
     bl	DrawSjisNumber
     add	r0, r5, #0
     movs	r1, #10
-    bl	GetTextLinesHeight
+    bl	GetNumberWidth
     add	r1, r6, #0
     sub	r1, #8
     lsl	r0, r0, #24
@@ -728,7 +728,7 @@ DrawPracticalExamDetails:
     bl	DrawSjisNumber
     mov	r0, r9
     movs	r1, #10
-    bl	GetTextLinesHeight
+    bl	GetNumberWidth
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
@@ -750,7 +750,7 @@ DrawPracticalExamDetails:
     bl	DrawSjisNumber
     add	r0, r5, #0
     movs	r1, #10
-    bl	GetTextLinesHeight
+    bl	GetNumberWidth
     add	r1, r6, #0
     sub	r1, #8
     lsl	r0, r0, #24
@@ -775,11 +775,11 @@ DrawPracticalExamDetails:
     bl	DrawSjisNumber
     movs	r0, #30
     movs	r1, #10
-    bl	GetTextLinesHeight
+    bl	GetNumberWidth
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
-    ldr	r4, =str_item_13
+    ldr	r4, =str_times
     add	r0, r6, #0
     add	r1, r7, #0
     mov	r2, sl
@@ -894,7 +894,7 @@ DrawPracticalExamDetails:
     bl	DrawSjisNumber
     mov	r0, r9
     movs	r1, #10
-    bl	GetTextLinesHeight
+    bl	GetNumberWidth
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
@@ -916,7 +916,7 @@ DrawPracticalExamDetails:
     bl	DrawSjisNumber
     add	r0, r5, #0
     movs	r1, #10
-    bl	GetTextLinesHeight
+    bl	GetNumberWidth
     add	r1, r6, #0
     sub	r1, #8
     lsl	r0, r0, #24
@@ -1012,7 +1012,7 @@ DrawPracticalExamDetails:
     bl	DrawSjisNumber
     mov	r0, r9
     movs	r1, #10
-    bl	GetTextLinesHeight
+    bl	GetNumberWidth
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
@@ -1034,7 +1034,7 @@ DrawPracticalExamDetails:
     bl	DrawSjisNumber
     add	r0, r5, #0
     movs	r1, #10
-    bl	GetTextLinesHeight
+    bl	GetNumberWidth
     add	r1, r6, #0
     sub	r1, #8
     lsl	r0, r0, #24
@@ -1059,11 +1059,11 @@ DrawPracticalExamDetails:
     bl	DrawSjisNumber
     movs	r0, #30
     movs	r1, #10
-    bl	GetTextLinesHeight
+    bl	GetNumberWidth
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
-    ldr	r4, =str_item_13
+    ldr	r4, =str_times
     add	r0, r6, #0
     add	r1, r7, #0
     mov	r2, sl
