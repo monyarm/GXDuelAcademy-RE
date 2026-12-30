@@ -28,6 +28,17 @@ typedef enum DuelFieldFlag DuelFieldFlag16 __attribute__((mode(HI)));
 #define SPEAKER_DUELIST        0x7F
 #define SPEAKER_PORTRAIT_SHOWN 0x80
 #define SPEAKER_PICTURE        0xF00
+#define SET_SPEAKER_DUELIST(duelist)                                                                 \
+    DuelFieldState.speaker = (DuelFieldState.speaker & (SPEAKER_PICTURE | SPEAKER_PORTRAIT_SHOWN)) | \
+                             ((duelist) & SPEAKER_DUELIST)
+#define SET_SPEAKER_PICTURE(picture) \
+    DuelFieldState.speaker =         \
+        (DuelFieldState.speaker & (SPEAKER_PORTRAIT_SHOWN | SPEAKER_DUELIST)) | ((picture) & 0xF) << 8
+/* to load the portrait again */
+#define FORGET_SPEAKER_PORTRAIT() DuelFieldState.speaker &= SPEAKER_DUELIST | SPEAKER_PICTURE
+#define SET_SPEAKER_PORTRAIT_SHOWN() \
+    DuelFieldState.speaker =         \
+        (DuelFieldState.speaker & (SPEAKER_DUELIST | SPEAKER_PICTURE)) | SPEAKER_PORTRAIT_SHOWN
 
 struct DuelFieldState
 {
@@ -59,10 +70,10 @@ struct DuelFieldState
     u16 text_ended:1;     /* no more text after this page */
     u16 text_page_done:1; /* a page is done: wait, then continue */
     u16 text_break:1;     /* clear the box before the next page (#r or overlong text) */
-    u16 text_width;       /* shown so far of a text over the full screen */
-    u8 box_x;
-    u8 box_y;        /* the duel text box position */
-    u8 text_color:4; /* of the speaking duelist's text */
+    u16 text_end;         /* how far a text is shown: over the full screen in pixels, in the duel text box
+                             the column, the line in the high byte */
+    u16 text_revealed;    /* up to where, on the screen: x, y in the high byte */
+    u8 text_color:4;      /* of the speaking duelist's text */
     u8 unused_22_4:4;
     u8 unused_23[1];
     const char *text_pos;  /* where formatting the speech continues (FormatSpeechText) */

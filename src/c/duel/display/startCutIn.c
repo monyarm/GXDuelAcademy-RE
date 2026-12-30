@@ -24,7 +24,7 @@ s32 StartCutIn(u8 character, u8 picture, const char *text) {
             state->scratch = 0;
             state->scratch_2 = 0;
             state->scratch_3 = 0;
-            state->text_width = 0;
+            state->text_end = 0;
             state->show_step = 0;
             state->text_step = 0;
             state->text_wait = 0;

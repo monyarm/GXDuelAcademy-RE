@@ -159,13 +159,11 @@
    ]
   },
   {
-   "label": "table_17D6F88",
-   "u8": [
-    0,
-    0,
-    0,
-    0
-   ]
+   "label": "str_no_question",
+   "text": ""
+  },
+  {
+   "balign": 4
   },
   {
    "include": "event_position_table.S"

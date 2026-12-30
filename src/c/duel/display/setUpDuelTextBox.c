@@ -26,10 +26,10 @@ void SetUpDuelTextBox(u16 mode) {
             map = next;
         }
     }
-    DuelFieldState.text_width = 0;
+    DuelFieldState.text_end = 0;
     REG_WIN0H = WINDOW_RANGE(80, 80);
     REG_WIN0V = WINDOW_RANGE_BYTES(height - 1, height + 12);
-    *(u16 *)&DuelFieldState.box_x = HALFWORD(80, height);
+    DuelFieldState.text_revealed = HALFWORD(80, height);
     REG_WIN1H = WINDOW_RANGE(80, 224);
     REG_WIN1V = WINDOW_RANGE(40, 104);
     REG_WININ =
