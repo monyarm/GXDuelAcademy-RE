@@ -1,4 +1,5 @@
 .file "mixSound.S"
+    @ stays asm: hand-written mixer (branches on bits shifted into the carry, no compiler register use)
     @ ARM code, copied to IWRAM (MixerCode) by InitMixer: mixes the 12 PCM voices into 16 samples for each FIFO
 .arm
 MixSound:

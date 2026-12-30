@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/link_duel.h"
 #include "structs/CardEffectArgs.h"
 #include "game/duel.h"
 #include "structs/DuelField.h"
@@ -35,7 +36,8 @@ void RunResponseCommand(void) {
                     break;
             }
             if (origin) {
-                if (EffectContext.prompt_in_chain) QueueDuelCommandOneArg(0xF056, DuelState.command_location);
+                if (EffectContext.prompt_in_chain)
+                    QueueDuelCommandOneArg(DUEL_COMMAND_RESPONSE_CARD, DuelState.command_location);
                 else
                     TriggerCardEffectEventAtLocation(EFFECT_TRIGGER(0, EffectContext.respond_to[0].event,
                                                                     origin, DuelState.command_location),

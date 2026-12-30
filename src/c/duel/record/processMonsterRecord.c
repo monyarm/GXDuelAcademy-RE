@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/link_duel.h"
 #include "card_ids.h"
 #include "game/action.h"
 #include "game/duel.h"
@@ -59,7 +60,7 @@ void ProcessMonsterRecord(void) {
     }
     if (MonsterRecord.player && SysState.duel_linked) {
         MonsterRecord.from_link = 1;
-        QueueDuelCommand(0xF05A, &MonsterRecord, sizeof(MonsterRecord));
+        QueueDuelCommand(DUEL_COMMAND_MONSTER_RECORD, &MonsterRecord, sizeof(MonsterRecord));
         DuelEngine.monster_record_pending = 0;
     }
 }

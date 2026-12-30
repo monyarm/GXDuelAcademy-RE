@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/link_duel.h"
 #include "structs/Duelist.h"
 #include "card_ids.h"
 #include "game/action.h"
@@ -86,7 +87,7 @@ s32 FinishTurn(void) {
                 AiState.phase = 0;
                 AiState.step = 0;
             }
-            if (SysState.duel_linked) QueueDuelCommandNoArgs(0xF002);
+            if (SysState.duel_linked) QueueDuelCommandNoArgs(DUEL_COMMAND_TURN_FINISHED);
             DUEL_FIELD->select.turn++;
             return 1;
     }

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/link_duel.h"
 #include "game/duel.h"
 #include "structs/ActionQueue.h"
 #include "structs/DuelEngine.h"
@@ -32,7 +33,7 @@ s32 RunActionQueue(void) {
             DuelEngine.action_done = 1;
             ActionQueue.running = 1;
             if (SysState.duel_linked) {
-                QueueDuelCommand(0xF041, &ActionQueue.current, ActionQueue.current_length * 2);
+                QueueDuelCommand(DUEL_COMMAND_ACTION, &ActionQueue.current, ActionQueue.current_length * 2);
                 DuelEngine.action_done = 0;
                 DuelEngine.unused_200 = 0;
                 DuelEngine.wait_frames = 0;
@@ -52,7 +53,7 @@ s32 RunActionQueue(void) {
                 DuelEngine.wait_frames++;
                 if (DuelEngine.wait_frames < LINK_TIMEOUT) return 1;
                 DuelEngine.wait_frames = 0;
-                QueueDuelCommandNoArgs(0xE700);
+                QueueDuelCommandNoArgs(DUEL_COMMAND_LINK_LOST);
                 FadeOutMusic();
                 DUEL_FIELD->select.link_lost = 1;
                 return 0;

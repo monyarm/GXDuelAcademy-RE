@@ -34,7 +34,7 @@ struct Duelist
     u8 normal_traps_used:3;
     u8 used_continuous_trap:1;
     u8 used_counter_trap:1;
-    u8 slots_used:7;
+    u16 slots_used:7;
     /* crosses into the next word, as removed_count does; packed for the modern gcc that writes the offsets */
     u16 hand_count:7 __attribute__((packed));
     u16 deck_count:7;

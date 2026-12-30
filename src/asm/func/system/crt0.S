@@ -1,5 +1,6 @@
 .file "crt0.S"
 .arm
+@ stays asm: startup and interrupt dispatcher (processor modes, stacks, return from interrupt)
 @ Reset entry (the header branches here): set the IRQ and system stacks,
 @ install IrqHandler in the BIOS IRQ vector, call the game's main loop
 @ (AgbMain, Thumb) and restart if it ever returns.

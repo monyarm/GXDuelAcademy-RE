@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/link_duel.h"
 #include "structs/SysState.h"
 #include "game/screen.h"
 
@@ -19,7 +20,7 @@ void StopMusic(void);
 s32 RunLinkError(void) {
     switch (SysState.duel_substep) {
         case 0:
-            QueueDuelCommandNoArgs(0xE700);
+            QueueDuelCommandNoArgs(DUEL_COMMAND_LINK_LOST);
             if (FadeOut(4)) {
                 FadeOutMusic();
                 REG_DISPCNT = 0;

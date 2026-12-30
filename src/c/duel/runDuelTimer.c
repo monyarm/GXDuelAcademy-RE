@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/link_duel.h"
 #include "structs/Duelist.h"
 #include "structs/DuelField.h"
 #include "structs/SysState.h"
@@ -41,6 +42,6 @@ void RunDuelTimer(void) {
                 break;
         }
         if (SysState.duel_linked && !DUEL_FIELD->select.turn_player)
-            QueueDuelCommandTwoArgs(0xF004, player, Duelist[player].timer);
+            QueueDuelCommandTwoArgs(DUEL_COMMAND_TIMER, player, Duelist[player].timer);
     }
 }

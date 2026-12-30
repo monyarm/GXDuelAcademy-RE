@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/link_duel.h"
 #include "game/duel.h"
 #include "game/duel.h"
 #include "structs/ActionQueue.h"
@@ -33,7 +34,7 @@ s32 RunReceivedAction(void) {
                     PlayDuelMusic();
                     break;
             }
-            QueueDuelCommandOneArg(0xF043, DuelEngine.action.id);
+            QueueDuelCommandOneArg(DUEL_COMMAND_ACTION_DONE, DuelEngine.action.id);
             DuelEngine.received_action_pending = 0;
             return 0;
     }

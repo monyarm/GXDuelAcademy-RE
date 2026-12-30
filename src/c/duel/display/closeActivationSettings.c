@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/link_duel.h"
 #include "game/activation_settings.h"
 #include "game/save.h"
 #include "structs/DuelState.h"
@@ -21,7 +22,7 @@ s32 CloseActivationSettings(u16 in_duel) {
         if (in_duel != 0) {
             SetCardEffectFlags(DuelState.settings_location, ACTIVATION_SETTING_SCREEN->settings);
             if (SysState.duel_linked)
-                QueueDuelCommandThreeArgs(0xF03F, DuelState.settings_location,
+                QueueDuelCommandThreeArgs(DUEL_COMMAND_CARD_FLAGS, DuelState.settings_location,
                                           *(u16 *)&ACTIVATION_SETTING_SCREEN->settings,
                                           ((u16 *)&ACTIVATION_SETTING_SCREEN->settings)[1]);
         } else {

@@ -2947,7 +2947,7 @@ ChooseDuelSettings:
     cmp	r0, #0
     bne	.L_skip_168
     ldr	r0, =DuelEngine
-    ldr	r4, =DuelEngine_send_fusion_deck
+    ldr	r4, =DuelEngine_fusion_deck_delivered
     add	r0, r0, r4
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #29

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/link_duel.h"
 #include "game/duel.h"
 #include "structs/DuelEngine.h"
 #include "structs/MonsterRecord.h"
@@ -47,7 +48,8 @@ s32 RunMonsterRecord(void) {
         MonsterRecord.active = 0;
         QueueActionParams(ACTION_FIX_CURSOR_INFO, LOCATION_NONE, 0);
         PlayDuelMusic();
-        if (MonsterRecord.from_link && !MonsterRecord.player) QueueDuelCommandNoArgs(0xF05B);
+        if (MonsterRecord.from_link && !MonsterRecord.player)
+            QueueDuelCommandNoArgs(DUEL_COMMAND_MONSTER_RECORD_PENDING);
     }
     return MonsterRecord.active;
 }

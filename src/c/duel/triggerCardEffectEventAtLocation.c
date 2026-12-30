@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/link_duel.h"
 #include "game/duel.h"
 #include "game/sort.h"
 #include "structs/CardEffectArgs.h"
@@ -33,7 +34,7 @@ void TriggerCardEffectEventAtLocation(u32 trigger, u32 cards) {
         data[1] = HIGH_HALF(trigger);
         data[2] = cards;
         data[3] = HIGH_HALF(cards);
-        QueueDuelCommand(0xF053, data, sizeof(data));
+        QueueDuelCommand(DUEL_COMMAND_RESPONSE, data, sizeof(data));
         return;
     }
     QueueShowSummonFromHand(args.player, args.location);

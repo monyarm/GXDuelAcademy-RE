@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/link_duel.h"
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelEngine.h"
@@ -26,7 +27,7 @@ void TriggerCardEffectEvent(u32 player, u16 event, u32 value) {
         if (DuelEngine.cost_asked) return;
         if (DuelEngine.select_target_asked) return;
         if (DuelEngine.chain_response_asked) return;
-        QueueDuelCommand(0xF059, data, 10); /* the original sends 2 bytes too many */
+        QueueDuelCommand(DUEL_COMMAND_EFFECT_EVENT, data, 10); /* the original sends 2 bytes too many */
     } else {
         FastClearMemory(&args, sizeof(args));
         args.player = player;

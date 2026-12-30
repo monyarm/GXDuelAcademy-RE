@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/link_duel.h"
 #include "structs/DuelEngine.h"
 #include "structs/DuelField.h"
 
@@ -112,7 +113,8 @@ s32 ProcessTargetSelectRequest(void) {
     }
     if (done) {
         if (DUEL_FIELD->select.linked && !DUEL_FIELD->select.request_player)
-            QueueDuelCommand(0xF0A2, DUEL_FIELD->select.answers, sizeof(DUEL_FIELD->select.answers));
+            QueueDuelCommand(DUEL_COMMAND_TARGET_ANSWERS, DUEL_FIELD->select.answers,
+                             sizeof(DUEL_FIELD->select.answers));
         DUEL_FIELD->select.asking = 0;
         PlayDuelMusic();
     }

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/link_duel.h"
 #include "structs/CardEffectArgs.h"
 #include "game/card.h"
 #include "game/card_commands.h"
@@ -43,7 +44,7 @@ s32 PromptChainResponse(void) {
             return 0;
         case 1:
             if (PromptState.answer == 0) {
-                QueueDuelCommandNoArgs(0xF055);
+                QueueDuelCommandNoArgs(DUEL_COMMAND_RESPONSE_DONE);
                 return 1;
             }
             if (EffectContext.prompt_in_chain) AskQuestion(str_select_spell_trap_card_to_chain_and_acti);

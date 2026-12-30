@@ -32,7 +32,7 @@ void ActionShuffleDeck(void) {
             } else ActionQueue.running = 0;
             break;
         case 10:
-            if (DuelEngine.send_deck) ActionQueue.running = 0;
+            if (DuelEngine.deck_delivered) ActionQueue.running = 0;
             break;
         default:
             ActionQueue.running = 0;

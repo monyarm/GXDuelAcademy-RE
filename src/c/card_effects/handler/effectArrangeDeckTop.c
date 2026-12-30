@@ -45,7 +45,7 @@ enum EffectHandlerStep EffectArrangeDeckTop(struct CardEffectArgs *args)
             SendPlayerDeck(args->player);
             return EFFECT_HANDLER_STEP_125;
         case EFFECT_HANDLER_STEP_125:
-            if (DuelEngine.send_deck) return EFFECT_HANDLER_STEP_10;
+            if (DuelEngine.deck_delivered) return EFFECT_HANDLER_STEP_10;
             return EFFECT_HANDLER_STEP_125;
     }
     return EFFECT_HANDLER_STEP_DONE;

@@ -251,7 +251,7 @@ SetUpLinkDuel:
 .L_case_9:
     bl	ChooseDuelSettings
     ldr	r0, =DuelEngine
-    ldr	r1, =DuelEngine_send_fusion_deck
+    ldr	r1, =DuelEngine_fusion_deck_delivered
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #29

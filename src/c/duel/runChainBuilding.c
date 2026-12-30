@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/link_duel.h"
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelEngine.h"
@@ -27,7 +28,8 @@ s32 RunChainBuilding(void) {
                 return 0;
             }
             EffectContext.chain.initial_length = EffectContext.chain.length;
-            EffectContext.chain.last_link_player = EffectContext.chain.links[EffectContext.chain.length - 1].player;
+            EffectContext.chain.last_link_player =
+                EffectContext.chain.links[EffectContext.chain.length - 1].player;
             EffectContext.unused_7CB = 0;
             EffectContext.chain_step++;
         case 2:
@@ -36,14 +38,14 @@ s32 RunChainBuilding(void) {
                 return 1;
             }
             if (SysState.duel_linked) {
-                QueueDuelCommandOneArg(0xF061, EffectContext.chain.length);
+                QueueDuelCommandOneArg(DUEL_COMMAND_CHAIN_LENGTH, EffectContext.chain.length);
                 for (i = 0; i < EffectContext.chain.length; i++) {
                     packet[0] = i;
                     LoadDataInWordChuncks(&packet[1], &EffectContext.chain.links[i],
                                           sizeof(struct CardEffectArgs));
-                    QueueDuelCommand(0xF062, packet, 26);
+                    QueueDuelCommand(DUEL_COMMAND_CHAIN_LINK, packet, 26);
                 }
-                QueueDuelCommandOneArg(0xF063, EffectContext.chain.length);
+                QueueDuelCommandOneArg(DUEL_COMMAND_SHOW_CHAIN, EffectContext.chain.length);
                 DuelEngine.chain_shown = 0;
             }
             EffectContext.chain_step++;

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/link_duel.h"
 #include "structs/Duelist.h"
 #include "structs/EndingScreen.h"
 #include "strings/system_string.h"
@@ -35,7 +36,7 @@ s32 RunDuelFrame(void) {
         if (SysState.duel_linked && DuelEngine.received_action_pending && DuelEngine.action_step == 1 &&
             ActionQueue.running < 0) {
             DuelEngine.action_frames++;
-            if (!(DuelEngine.action_frames & 1)) QueueDuelCommandNoArgs(0xF042);
+            if (!(DuelEngine.action_frames & 1)) QueueDuelCommandNoArgs(DUEL_COMMAND_ACTION_RUNNING);
         }
         if (DuelState.screen_running) return 0;
         if (DuelState.overlay) {

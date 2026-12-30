@@ -73,7 +73,7 @@ struct TargetSelect
     u8 duel_music_enabled:1; /* whether a duel plays its music */
     u8 turn_player:1;
     enum Phase phase:3;
-    u8 link_phase_paused:1; /* 0xF006 pauses the linked duel's phase steps, 0xF007 resumes */
+    u8 link_phase_paused:1; /* DUEL_COMMAND_PAUSE_PHASE */
     u8 unused_1E_6:2;
     u8 unused_1F_0:5;
     enum DuelResult duel_result:3;

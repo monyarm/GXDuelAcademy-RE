@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/link_duel.h"
 #include "structs/DuelEngine.h"
 #include "structs/DuelField.h"
 #include "structs/SysState.h"
@@ -21,7 +22,7 @@ void FlushTargetSelectRequest(void) {
             data[0] = request;
             LoadDataInWordChuncks(&data[1], DUEL_FIELD->select.request_args,
                                   sizeof(DUEL_FIELD->select.request_args));
-            QueueDuelCommand(0xF0A1, data, sizeof(data));
+            QueueDuelCommand(DUEL_COMMAND_TARGET_REQUEST, data, sizeof(data));
             DuelEngine.target_request_answered = 0;
             DUEL_FIELD->select.linked = 1;
         }

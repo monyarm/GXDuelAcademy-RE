@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/link_duel.h"
 #include "duels.h"
 #include "game/duel.h"
 #include "structs/ActionQueue.h"
@@ -71,7 +72,7 @@ s32 FinishDuel(void) {
         case 2:
             if (ActionQueue.count) return 0;
             if (SysState.duel_linked) {
-                QueueDuelCommandOneArg(0xF003, DUEL_FIELD->select.duel_result);
+                QueueDuelCommandOneArg(DUEL_COMMAND_DUEL_RESULT, DUEL_FIELD->select.duel_result);
                 DUEL_FIELD->select.phase_frames = 0;
                 DUEL_FIELD->select.phase_state++;
                 return 0;

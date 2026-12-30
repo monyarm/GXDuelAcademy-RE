@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/link_duel.h"
 #include "structs/DuelEngine.h"
 #include "structs/DuelField.h"
 #include "structs/DuelFieldState.h"
@@ -26,7 +27,7 @@ s32 RefreshCardStatsWhenDue(void) {
                         if (!DuelEngine.stats_refresh_requested) {
                             RefreshAllCardStats();
                             DuelFieldState.flags &= ~FIELD_INFO_LOADED;
-                            QueueDuelCommandNoArgs(0xF008);
+                            QueueDuelCommandNoArgs(DUEL_COMMAND_REFRESH_STATS);
                             DuelEngine.stats_refresh_requested = 1;
                             DuelEngine.stats_refresh_acknowledged = 0;
                             return 0;
@@ -46,7 +47,7 @@ s32 RefreshCardStatsWhenDue(void) {
     } else if (DuelEngine.stats_refresh_requested) {
         RefreshAllCardStats();
         DuelFieldState.flags &= ~FIELD_INFO_LOADED;
-        QueueDuelCommandNoArgs(0xF009);
+        QueueDuelCommandNoArgs(DUEL_COMMAND_STATS_REFRESHED);
         DuelEngine.stats_refresh_requested = 0;
         return 0;
     }

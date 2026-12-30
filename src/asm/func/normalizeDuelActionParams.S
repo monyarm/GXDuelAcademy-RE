@@ -315,7 +315,7 @@ NormalizeDuelActionParams:
     orr	r5, r1
     b	.L_case_2
 .L_case_4:
-    ldr	r0, =DuelEngine_unused_34F_0
+    ldr	r0, =DuelEngine_saved_deck_received
     add	r1, r7, r0
     movs	r0, #16
     ldrb	r3, [r1, #0]
