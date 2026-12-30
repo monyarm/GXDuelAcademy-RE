@@ -131,7 +131,7 @@ s32 ChooseAttacker(s32 player) {
                 SUBSTEP = 0;
                 return 0;
             }
-            if (!TestCardFlagAt(BattleState.attacker, CARD_FLAG_UNK_13)) {
+            if (!TestCardFlagAt(BattleState.attacker, CARD_FLAG_ATTACK_DECLARED)) {
                 SUBSTEP = 0;
                 return 0;
             }
@@ -171,7 +171,7 @@ s32 ChooseAttacker(s32 player) {
                 SUBSTEP = 0;
                 return 0;
             }
-            if (!TestCardFlagAt(BattleState.attacker, CARD_FLAG_UNK_13)) {
+            if (!TestCardFlagAt(BattleState.attacker, CARD_FLAG_ATTACK_DECLARED)) {
                 SUBSTEP = 0;
                 return 0;
             }

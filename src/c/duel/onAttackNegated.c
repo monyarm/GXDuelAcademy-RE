@@ -51,6 +51,8 @@ void OnAttackNegated(s32 location) {
         }
     }
     if (!again) QueueActionParam(PLAYER_ACTION(player, ACTION_FORBID_ATTACK), (u16)location);
-    else QueueActionParams(PLAYER_ACTION(player, ACTION_CLEAR_CARD_FLAG), (u16)location, CARD_FLAG_UNK_13);
+    else
+        QueueActionParams(PLAYER_ACTION(player, ACTION_CLEAR_CARD_FLAG), (u16)location,
+                          CARD_FLAG_ATTACK_DECLARED);
     QueueActionParams(PLAYER_ACTION(player, ACTION_SET_CARD_FLAG), (u16)location, CARD_FLAG_POSITION_FIXED);
 }

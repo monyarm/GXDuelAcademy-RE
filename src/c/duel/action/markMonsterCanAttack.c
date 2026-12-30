@@ -15,6 +15,6 @@ void MarkMonsterCanAttack(void) {
         break;
     }
     ClearCardFlag(player, zone, CARD_FLAG_CANNOT_ATTACK);
-    ClearCardFlag(player, zone, CARD_FLAG_UNK_13);
+    ClearCardFlag(player, zone, CARD_FLAG_ATTACK_DECLARED);
     ActionQueue.running = 0;
 }

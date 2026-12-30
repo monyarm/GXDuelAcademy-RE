@@ -25,7 +25,7 @@ enum CardFlag
         11, /* tested/re-set in battle cleanup InitializeBattleAttackFlags; Minor Goblin Official */
     CARD_FLAG_CANNOT_ATTACK =
         12, /* set by MarkMonsterCannotAttack/ActionPlaceToken, cleared by allow-attack cleanup */
-    CARD_FLAG_UNK_13 = 13, /* attack-rule predicate CanMonsterAttack; cleared by MarkMonsterCanAttack */
+    CARD_FLAG_ATTACK_DECLARED = 13,      /* and what it costs is paid */
     CARD_FLAG_ONCE_PER_TURN_EFFECT = 14, /* still to be used this turn (ResetOncePerTurnFlags) */
     CARD_FLAG_REVIVED_BY_MONSTER_REBORN = 15,
     CARD_FLAG_SUMMONED_FROM_GRAVEYARD = 16,

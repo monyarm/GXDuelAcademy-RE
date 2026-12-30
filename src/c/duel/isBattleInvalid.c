@@ -23,6 +23,6 @@ s32 IsBattleInvalid(void) {
             PLACE_ZONE(LOCATION_CARD(BattleState.target).zone) != ZONE_MONSTER)
             return 1;
     } else if (!CanAttackDirectly(DUEL_FIELD->select.turn_player, BattleState.attacker)) return 1;
-    if (!TestCardFlagAt(BattleState.attacker, CARD_FLAG_UNK_13)) return 1;
+    if (!TestCardFlagAt(BattleState.attacker, CARD_FLAG_ATTACK_DECLARED)) return 1;
     return 0;
 }

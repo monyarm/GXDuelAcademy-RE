@@ -30,7 +30,7 @@ void TakeCardAway(u8 location, s32 to_zone) {
         case ZONE_FIELD:
             DUEL_FIELD->select.field[from_player][from_zone + from_index] = LOCATION_NONE;
             ClearCardFlag(player, slot, CARD_FLAG_CAN_ATTACK);
-            ClearCardFlag(player, slot, CARD_FLAG_UNK_13);
+            ClearCardFlag(player, slot, CARD_FLAG_ATTACK_DECLARED);
             ClearCardFlag(player, slot, CARD_FLAG_POSITION_FIXED);
             ClearCardFlag(player, slot, CARD_FLAG_POSITION_FIXED_AFTER_ATTACK);
             ClearCardFlag(player, slot, CARD_FLAG_CANNOT_ATTACK);

@@ -149,7 +149,7 @@ s32 RunGoblinDemoScript(void) {
             if (ChooseAttacker(0)) {
                 BattleState.direct_attack = 1;
                 QueueActionParams(ACTION_ATTACK_DIRECTLY, BattleState.attacker, 1);
-                QueueActionParams(ACTION_SET_CARD_FLAG, BattleState.attacker, CARD_FLAG_UNK_13);
+                QueueActionParams(ACTION_SET_CARD_FLAG, BattleState.attacker, CARD_FLAG_ATTACK_DECLARED);
                 for (i = 0; i <= 4; i++) BattleState.monsters[i] = DUEL_FIELD->select.field[1][i];
                 DUEL_FIELD->select.phase_frames = 0;
                 NEXT_STEP();
