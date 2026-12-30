@@ -18,7 +18,7 @@ s32 SetUpDebugMenu(void) {
     switch (step) {
         case 0:
             FastClearMemory(&DebugMenu, sizeof(DebugMenu));
-            DebugMenu.row = 2;
+            DebugMenu.row = DEBUG_ROW_CPU_DUEL;
             DebugMenu.duelist = 1;
             DebugMenu.story_duel = 0;
             SysState.step_3++;
