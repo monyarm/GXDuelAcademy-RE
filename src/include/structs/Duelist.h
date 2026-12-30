@@ -82,7 +82,7 @@ struct Duelist
     u8 dark_necrofear_active:1; /* set for cut card 5222 (Dark Necrofear) */
     u8 destruction_punch_active:1;
     u8 unused_2AEB_7:1;
-    u8 unused_2AEC[2];                 /* ActionCardEffect's 16-bit value for cut card 5312; never read */
+    u16 unused_2AEC;                   /* the same for cut card 5312; never read */
     u8 hino_kagu_tsuchi_active:1;      /* with drop_off_active, cleared by action 45 */
     u8 drop_off_active:1;              /* set by action 48 */
     u8 unused_2AEE_2:3;                /* ActionCardEffect's value for cut card 5433; never read */

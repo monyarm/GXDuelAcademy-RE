@@ -11,8 +11,9 @@ enum DuelObjTile
     DUEL_TILE_TURN_POINTER = 0x32,
     DUEL_TILE_BATTLE_LP_DIGITS = 0x20, /* in the battle picture */
     DUEL_TILE_ATTRIBUTE_ICON = 0x4C,
-    DUEL_TILE_PHASE_LIT = 0x5E, /* the phases once more, lit */
-    DUEL_TILE_COUNTER_BOXES = 0xB8,
+    DUEL_TILE_PHASE_LIT = 0x5E,     /* the phases once more, lit */
+    DUEL_TILE_COUNTER_BOXES = 0xB8, /* for Spell Counters, then for turns */
+    DUEL_TILE_TURN_COUNTER_BOX = 0xF8,
     DUEL_TILE_ATTACKER_MARK = 0x8C,
     DUEL_TILE_LINK_MARK = 0xC0,
     DUEL_TILE_PLACE_ARROW = 0xC8, /* the opponent's in layout 0, the player's below it */
