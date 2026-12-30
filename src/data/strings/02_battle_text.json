@@ -68,6 +68,7 @@
    "jp": "守備力＋７００"
   },
   {
+   "label": "str_enter_battle_phase",
    "en": "Enter Battle Phase",
    "jp": "バトルフェイズに入る"
   },
@@ -82,6 +83,7 @@
    "jp": "バトルフェイズを続ける"
   },
   {
+   "label": "str_continue_main_phase",
    "en": "Continue Main Phase",
    "jp": "メインフェイズを続ける"
   },
