@@ -1,24 +1,25 @@
 #include "global.h"
+#include "structs/PdaDuelistsScreen.h"
 
 extern const u8 ui_pda_duelist_icons[], ui_pda_duelist_icons_gray[];
 
 /* copies the tiles of a duelist's icon (32x32) in one of its looks, its colors moved up by 32 */
-void LoadDuelistIcon(u16 *dst, u16 look, u16 icon) {
+void LoadDuelistIcon(u16 *dst, DuelistIconLook16 look, u16 icon) {
     const u8 *tiles;
     s32 columns;
     s32 y, x;
 
     switch (look) {
-        case 1:
+        case ICON_IN_COLOR_CHOSEN:
             tiles = ui_pda_duelist_icons;
             columns = 29;
             tiles += columns * 4 * 256;
             break;
-        case 2:
+        case ICON_GRAY:
             tiles = ui_pda_duelist_icons_gray;
             columns = 7;
             break;
-        case 3:
+        case ICON_GRAY_CHOSEN:
             tiles = ui_pda_duelist_icons_gray;
             columns = 7;
             tiles += columns * 4 * 256;

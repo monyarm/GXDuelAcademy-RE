@@ -15,6 +15,7 @@ struct OpenedCard
     u32 count:10; /* copies of it opened (SortOpenedCards) */
 };
 
+#define NO_GLOW          5
 #define MAX_OPENED_CARDS (SHOP_BASKET_MAX * MAX_CARDS_PER_PACK)
 
 /* the screen that opens a booster pack */
@@ -22,7 +23,7 @@ struct PackOpening
 {
     struct OpenedCard cards[MAX_OPENED_CARDS];
     u16 card_count;
-    u16 glow_slots[5]; /* the glows each of the last five cards took, newest first; 5 = none */
+    u16 glow_slots[5]; /* the glows each of the last five cards took, newest first, or NO_GLOW */
     u16 percent_collected[PACK_COUNT]; /* of the cards of each opened pack */
     u8 pack;                           /* whose cards are listed, PACK_COUNT for all */
     u8 unused_17A1[1];

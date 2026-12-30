@@ -102,8 +102,9 @@ struct CardListData
 
 extern struct CardListData CardListData;
 
-#define NO_LIST_ENTRY     0xFFF             /* CardListHalf.chosen of an empty list */
-#define LIST_PLACE(place) ((place) & 0xFFF) /* as much of a place in `entries` as `chosen` holds */
+#define NO_LIST_ENTRY 0xFFF /* CardListHalf.chosen of an empty list */
+#define LIST_PLACE(place) \
+    ((place) % (NO_LIST_ENTRY + 1u)) /* as much of a place in `entries` as `chosen` holds */
 
 /* the other one of the two lists: the trunk of a deck, the deck of the trunk */
 #define OTHER_LIST_OF(list) (((list) + 1) & 1)

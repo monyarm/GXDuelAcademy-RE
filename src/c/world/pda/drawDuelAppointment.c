@@ -6,7 +6,6 @@
 #include "structs/SaveData.h"
 #include "structs/TextState.h"
 
-extern const u32 pda_duelist_characters[];
 extern const char *period_icons[];
 const char *LoadDuelistShortName(u16 character);
 const char *LoadDuelistFullName(u16 character);

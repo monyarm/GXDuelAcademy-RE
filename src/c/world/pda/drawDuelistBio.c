@@ -4,7 +4,6 @@
 #include "strings/system_string.h"
 #include "structs/PdaDuelistsScreen.h"
 
-extern const u32 pda_duelist_characters[]; /* the character of each entry */
 extern const char *const char_bio_table[];
 
 const char *LoadDuelistFullName(u32 character);
