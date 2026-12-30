@@ -3,6 +3,19 @@
 
 #include "structs/ObjAnime.h"
 
+/* what the player does while the duel field is shown, besides moving the cursor (RunFieldActivity) */
+enum FieldActivity
+{
+    FIELD_ACTIVITY_NONE = 0,
+    FIELD_ACTIVITY_R_PRESSED = 1, /* released soon it changes the layout, held it shows the card's text */
+    FIELD_ACTIVITY_CARD_TEXT = 2,
+    FIELD_ACTIVITY_CHANGE_LAYOUT = 3,
+    FIELD_ACTIVITY_SCROLL = 4,
+    FIELD_ACTIVITY_DUEL_MENU = 5,
+    FIELD_ACTIVITY_PUZZLE_MENU = 6,
+};
+typedef enum FieldActivity FieldActivity16 __attribute__((mode(HI)));
+
 /* DuelFieldState.flags */
 enum DuelFieldFlag
 {
@@ -44,8 +57,7 @@ typedef enum DuelFieldFlag DuelFieldFlag16 __attribute__((mode(HI)));
 struct DuelFieldState
 {
     u8 shown:1; /* the duel field is what the screen shows */
-    u16 mode:8
-        __attribute__((packed)); /* 0 while it takes the cursor, else what covers it (RunFieldActivity) */
+    FieldActivity16 activity:8 __attribute__((packed));
     u16 step:8 __attribute__((packed));
     u16 show_step:8; /* of what the screen shows, once `step` has loaded it (battles, cut-ins) */
     u8 layout:2;     /* of the duel field, 0..2 (duel_field_maps) */

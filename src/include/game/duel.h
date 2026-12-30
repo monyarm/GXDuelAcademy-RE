@@ -34,6 +34,7 @@ enum CardLink
     CARD_LINK_THIS_TURN = 4,
     CARD_LINK_ABSORBED = 6, /* the monster Relinquished or another such monster took */
     CARD_LINK_UNK_7 = 7,
+    CARD_LINK_UNK_8 = 8,     /* the linked card is destroyed when the other leaves the field */
     CARD_LINK_ATK_GAIN = 9,  /* cut card 5009: an amount of ATK takes the place of the card */
     CARD_LINK_FOR_GOOD = 10, /* Slate Warrior */
     CARD_LINK_UNK_11 = 11,   /* a card with itself, after a battle, as 12 */

@@ -128,6 +128,7 @@ enum SetupPrompt
     SETUP_LINK_OPPONENT_TURN_ORDER,
     SETUP_TRANSMITTING_ALL,
 } __attribute__((packed));
+typedef enum SetupPrompt SetupPrompt16 __attribute__((mode(HI)));
 
 struct DuelState
 {

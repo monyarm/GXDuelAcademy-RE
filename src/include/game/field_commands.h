@@ -82,7 +82,8 @@ void StartCommandMenu(void);
     }
 
 /* the player leaves the field with B: not while its layout changes, nor with R held */
-#define LEAVES_FIELD_WITH_B() \
-    (SysState.keys_pressed & KEY_B && DuelFieldState.mode == 0 && !(SysState.keys_pressed & KEY_R))
+#define LEAVES_FIELD_WITH_B()                                                           \
+    (SysState.keys_pressed & KEY_B && DuelFieldState.activity == FIELD_ACTIVITY_NONE && \
+     !(SysState.keys_pressed & KEY_R))
 
 #endif
