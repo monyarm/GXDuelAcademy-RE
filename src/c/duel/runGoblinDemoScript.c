@@ -1,6 +1,7 @@
 #include "global.h"
 #include "characters.h"
 #include "game/card.h"
+#include "game/card_commands.h"
 #include "game/duel.h"
 #include "structs/AiState.h"
 #include "structs/BattleState.h"
@@ -94,7 +95,7 @@ s32 RunGoblinDemoScript(void) {
             Duelist[0].has_normal_summoned = 0;
             Duelist[0].has_special_summoned = 0;
             Duelist[0].piercing_damage = 0;
-            Duelist[0].summon_limits |= 1;
+            Duelist[0].summon_limits |= SUMMON_LIMIT_NORMAL;
             Duelist[0].has_used_spell_trap = 1;
             NEXT_STEP();
             return 0;
@@ -103,7 +104,7 @@ s32 RunGoblinDemoScript(void) {
                 RunCardCommand();
                 return 0;
             }
-            switch (RunFieldCommands(3, NULL)) {
+            switch (RunFieldCommands(TIMING_UNK_0 | TIMING_FREE, NULL)) {
                 case 2:
                     switch (DuelState.command) {
                         case COMMAND_DEFENSE_POSITION:

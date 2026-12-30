@@ -1,16 +1,17 @@
 #include "global.h"
+#include "duels.h"
 #include "structs/SysState.h"
 
 s32 RunDemoDuelScript(void) {
     u16 result;
     switch (SysState.duel) {
-        case 65:
+        case DUEL_SYRUS_POWER_BOND:
             result = RunPowerBondDemoScript();
             return result;
-        case 80:
+        case DUEL_BEAUREGARD_GOBLIN_KING:
             result = RunGoblinDemoScript();
             return result;
-        case 129:
+        case DUEL_ZANE_VS_DIMITRI_AUTO:
             result = RunCyberEndDemoScript();
             return result;
         default:

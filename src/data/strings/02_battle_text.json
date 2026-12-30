@@ -72,10 +72,12 @@
    "jp": "バトルフェイズに入る"
   },
   {
+   "label": "str_temporarily_end_battle_phase",
    "en": "Temporarily end Battle Phase",
    "jp": "一旦バトルフェイズを終了する"
   },
   {
+   "label": "str_continue_battle_phase",
    "en": "Continue Battle Phase",
    "jp": "バトルフェイズを続ける"
   },
@@ -84,6 +86,7 @@
    "jp": "メインフェイズを続ける"
   },
   {
+   "label": "str_go_to_main_phase_2",
    "en": "Go to Main Phase 2",
    "jp": "メインフェイズ２に移る"
   },
