@@ -350,6 +350,17 @@ Steps 2 to 4 are mechanical, so try them all by script (every occurrence alone a
 - **`and` with the small mask loaded first** (`movs r0,#3; ands r0,r3`) is the narrow read `(u8)b & 3`; with the other operand copied first it is the `u16` or `u32` one.
 - **Rank forms by opcodes before registers** (`tmp/lift/s/ops.py`'s idea: diff with register names removed) while the shape is still wrong: the register count jumps around, the opcode count falls steadily.
 
+## 6m. Hoisted Constants and Addresses, Stack Slots
+
+- **A block's address kept in one register over a whole `switch`** (`ldr r0,=RoomState; mov r9,r0` before it): the compiler only reuses a load from a block without a call before it. The source then has two separate calls (`if (x) card = F(A); else card = F(B);`), which are joined later, not one call with a ternary argument.
+- **`position + 40`, `position + 72` computed before a loop and kept on the stack** although only later code uses them: the source sets position variables (`left = 64; top = 8;`) once and writes everything as `left + k`, `top + k * 8`, base first.
+- **Which of such offsets are computed before the loop, and in which order,** follows a budget: every value moved out of a loop makes the next one less likely. Compare the order in the target with the forms `base + row * 8`, `row * 8 + base` and a base in a local (`s32 to_y = y; ... = to_y + row * 8;`).
+- **A constant loaded into a high register just before a loop** (`movs r1,#80; mov r8,r1`) is a narrow local, `s16 to_x = left + 16;`, plus the column.
+- **Stack slots of such values are numbered in the order of a hash table** whose size follows from the number of instructions before optimization. Slots in another order with otherwise equal code mean that the source has more (or fewer) statements or narrowings than the draft.
+- **Counters of different `case`s in different registers** are separate variables.
+- **`adds r5,r3,#0` right after a flag is tested**: the flag's local is 32 bits wide (`s32 is_child`), not `u8`.
+- **The pointer's address loaded before the condition** of `object->field = condition ? a : b;`: a block-local pointer (`struct ObjAnime *box = SETUP_BOX;`), then the assignment.
+
 ## 7. Function Pointer Calls
 
 agbcc emits `bl _call_via_rN` stubs for pointer dereferences. The original object has these pre-named; name them before asmlift to avoid relocation mismatches.
