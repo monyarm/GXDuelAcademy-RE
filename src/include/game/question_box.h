@@ -40,4 +40,7 @@ enum QuestionBoxTile
 
 #define BOX_CENTER() BOX_COLUMN(104, 4, BOX_MIDDLE)
 
+/* the arrow that shows that a text goes on, one of 4 frames; needs structs/SysState.h */
+#define NEXT_ARROW_TILE() (0xD4 + (SysState.vblank_count & 12) / 4)
+
 #endif

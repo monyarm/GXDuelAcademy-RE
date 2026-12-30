@@ -1,15 +1,13 @@
 #include "global.h"
 #include "characters.h"
 #include "game/gfx.h"
-#include "structs/DuelFieldState.h"
-#include "structs/PromptState.h"
+#include "game/question_box.h"
 #include "structs/SysState.h"
 #include "strings/debug_strings.h"
 
 /* the last character with a portrait to show here */
 #define LAST_PORTRAIT CHARACTER_28
 
-#define ARROW_TILE       0xD4 /* of 4 */
 #define PORTRAIT_TILE    0x380
 #define PORTRAIT_PALETTE 12
 
@@ -26,7 +24,6 @@
 void AskQuestion(const char *text);
 s32 OpenQuestion(void);
 s32 CloseQuestion(void);
-void DrawQuestionSprites(void);
 void FormatSpeechText(const char *text);
 void SetUpDuelTextBox(u32 mode);
 void CopyTextToBg(void *tiles, u32 background);
@@ -123,8 +120,7 @@ s32 RunDuelistSpeech(const char *text, u8 character, u8 picture) {
                 s32 y = LINE_Y(row) + 2;
                 u16 column = LOW_BYTE(DuelFieldState.text_end);
                 s32 x = LETTER_X(column) + 5;
-                AddOamEntry(POSITION(x, (row > LAST_LINE ? LINE_Y(row) - 2 : y)), 0,
-                            ARROW_TILE + (SysState.vblank_count & 12) / 4);
+                AddOamEntry(POSITION(x, (row > LAST_LINE ? LINE_Y(row) - 2 : y)), 0, NEXT_ARROW_TILE());
             }
             return 0;
         case 4:
