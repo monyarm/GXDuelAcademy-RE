@@ -65,9 +65,9 @@ Other cards are named by their card_ordinal slug ("ord_<n>" for cut cards).
                    select_target (+24: equip target, Graveyard card;
                    _F_08066194).  {"handler": name, "flags": n,
                    <hook>: name}, or just the handler name when that is
-                   all; a name
-                   is a function label, "label+0xN" inside one, or
-                   F_<ADDR> (Thumb bit implied).  Names come from the last
+                   all, or without "handler" when a trait of the card
+                   says it (TRAIT_HANDLERS); a name is a function
+                   label, "label+0xN" inside one, or F_<ADDR> (Thumb bit implied).  Names come from the last
                    build's tmp/rebuilt.elf; without one (a fresh clone)
                    they are F_<ADDR>, which the emitter writes as numbers
                    when no such label exists.
@@ -112,6 +112,34 @@ UPKEEP_KINDS = ['lp', 'tribute', 'counters']
 STAT = struct.Struct('<H8s8sH')
 # related_cards kinds by number (enum RelatedCardsKind, structs/RelatedCards.h)
 RELATED_KINDS = {1: 'fusion_lineage', 2: 'ritual', 3: 'requirement', 4: 'reference', 5: 'partner', 6: 'any_of'}
+
+# a card with this trait and no other handler has this one
+TRAIT_HANDLERS = {'burn': 'EffectBurn', 'gain_lp': 'EffectGainLp'}
+
+
+def _trait_handler(card):
+    return next((h for trait, h in TRAIT_HANDLERS.items() if trait in card.get('traits', {})), None)
+
+
+def effect_of(card) -> dict | None:
+    """The card's "effect" as a dict with its handler (null: none), which a trait may give."""
+    e = card.get('effect', {})
+    e = dict(e) if isinstance(e, dict) else {'handler': e}
+    if 'handler' not in e and (handler := _trait_handler(card)):
+        e['handler'] = handler
+    assert not e or 'handler' in e, f"{card['ordinal']}: effect without a handler"
+    return e or None
+
+
+def drop_trait_handler(card) -> None:
+    """Leaves out of a card's "effect" the handler that effect_of gives it anyway."""
+    e = effect_of(card)
+    if e and e['handler'] == _trait_handler(card):
+        del e['handler']
+        if e:
+            card['effect'] = e
+        else:
+            del card['effect']
 
 
 def _names() -> tuple[dict, dict]:
@@ -417,8 +445,7 @@ def emit(cards: list, cut: list) -> dict:
         if 'banlist' in c:
             assert len(c['banlist']) == 3, o
             ban.hwords([o] + c['banlist'])
-        if 'effect' in c:
-            e = c['effect'] if isinstance(c['effect'], dict) else {'handler': c['effect']}
+        if e := effect_of(c):
             assert set(e) <= {'handler', 'flags', *HOOKS}, o
             hooks = [e.get(k) for k in HOOKS]
             row = [str(o), _code_word(e['handler'], labels),

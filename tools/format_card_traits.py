@@ -49,9 +49,19 @@ def _archetype_cases(fwd, ords) -> str:
     return ''.join(f'        case {_cname(fwd, o)}:\n' if o in fwd else f'        case {o}: /* cut card */\n' for o in ords)
 
 
-# traits that are 1 for the cards of a <TRAIT>_CASES list
+# traits that are true for the cards of a <TRAIT>_CASES list
 FLAG_TRAITS = ('no_own_summon_rule', 'quick_effect', 'trap_monster', 'stays_on_field',
-               'defense_after_attack', 'attacks_twice', 'targets_graveyard', 'destroys_spell_trap')
+               'defense_after_attack', 'attacks_twice', 'targets_graveyard', 'destroys_spell_trap',
+               'piercing_damage')
+
+# traits that are the fixed amount of a card's effect: the EACH_<TRAIT>(X) list has the case labels
+# of the cards of each amount with X(amount) behind them
+AMOUNTS = ('burn', 'gain_lp')
+
+
+def _each_amount(every, fwd, key) -> str:
+    return ''.join(_case_list(every, fwd, lambda c, n=amount: c.get('traits', {}).get(key) == n) + f'            X({amount})\n'
+                   for amount in sorted({c['traits'][key] for c in every if key in c.get('traits', {})}))
 
 
 def frags(every, fwd) -> dict:
@@ -127,11 +137,15 @@ def frags(every, fwd) -> dict:
     out['can_place_spell_counter_unlimited_cases.inc'] = _case_list(
         every, fwd, lambda c: c.get('traits', {}).get('unlimited_spell_counters'))
 
+    for key in AMOUNTS:
+        out[f'each_{key}.inc'] = _each_amount(every, fwd, key)
+
     for name, body in list(out.items()):
         macro = name[:-len('.inc')].upper()
         lines = body.splitlines()
         assert lines, name
-        out[name] = BANNER + f'#define {macro} \\\n' + ' \\\n'.join(lines) + '\n'
+        parameter = '(X)' if name.startswith('each_') else ''
+        out[name] = BANNER + f'#define {macro}{parameter} \\\n' + ' \\\n'.join(lines) + '\n'
         if ords := lists.get(name[:-len('_cases.inc')]):
             key = macro[:-len('_CASES')]
             terms = ' + '.join(f'f({_cname(fwd, o) if o in fwd else o})' for o in ords)

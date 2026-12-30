@@ -1,5 +1,6 @@
 #include "global.h"
 #include "card_ids.h"
+#include "card_predicates/piercing_damage_cases.inc"
 #include "game/card.h"
 #include "game/duel.h"
 #include "structs/Duelist.h"
@@ -12,16 +13,8 @@ s32 CountCardInEffect(u32 player, enum CardId card, s32 exclude);
 u16 HasPiercingDamage(s32 location) {
     if (Duelist[LOCATION_PLAYER(LOCATION_CARD(location).zone)].piercing_damage) return 1;
     switch (card_number_to_id[LOCATION_CARD(location).card]) {
-        case CARD_AIRKNIGHT_PARSHATH:
-        case CARD_MAD_SWORD_BEAST:
-        case CARD_SPEAR_DRAGON:
-        case CARD_GRAVEKEEPERS_SPEAR_SOLDIER:
-        case CARD_GYAKU_GIRE_PANDA:
-        case CARD_MEFIST_THE_INFERNAL_GENERAL:
-        case CARD_DARK_DRICERATOPS:
-        case CARD_ANCIENT_GEAR_GOLEM:
-        case CARD_CYBER_END_DRAGON:
-            return 1;
+        PIERCING_DAMAGE_CASES
+        return 1;
         case CARD_GAIA_THE_DRAGON_CHAMPION:
         case CARD_GAIA_THE_FIERCE_KNIGHT:
         case CARD_SWIFT_GAIA_THE_FIERCE_KNIGHT:

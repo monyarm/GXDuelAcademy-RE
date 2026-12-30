@@ -1280,6 +1280,18 @@ class TestCardTraits(unittest.TestCase):
         rom_predicates.restore_traits(every + cut, kept)
         self.assertEqual({c['ordinal']: c.get('traits') for c in every + cut}, want)
 
+    def test_handler_from_trait(self):
+        plain = {'ordinal': 1, 'traits': {'burn': 500}}
+        self.assertEqual(card_tables.effect_of(plain), {'handler': 'EffectBurn'})
+        own = {'ordinal': 1, 'traits': {'burn': 500}, 'effect': {'handler': 'EffectStealthBird'}}
+        self.assertEqual(card_tables.effect_of(own)['handler'], 'EffectStealthBird')
+        self.assertIsNone(card_tables.effect_of({'ordinal': 1}))
+        for effect, left in (('EffectBurn', None), ({'handler': 'EffectBurn', 'flags': 4}, {'flags': 4}),
+                             ('EffectStealthBird', 'EffectStealthBird')):
+            card = {**plain, 'effect': effect}
+            card_tables.drop_trait_handler(card)
+            self.assertEqual(card.get('effect'), left)
+
 
 @unittest.skipUnless(os.path.exists(paths.ROM_PATH), 'needs the original ROM')
 class TestRegionObjects(unittest.TestCase):

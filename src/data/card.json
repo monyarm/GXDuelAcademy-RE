@@ -198,8 +198,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "炎の剣士",
   "description_jp": "<flame_manipulator>＋<masaki_the_legendary_swordsman>"
@@ -226,7 +226,7 @@
    "effect"
   ],
   "traits": {
-   "once_per_turn_effect": 1
+   "once_per_turn_effect": true
   },
   "name_jp": "時の魔術師",
   "description_jp": "コイントスで裏表を当てる。当たりは相手フィールド上モンスターを全て破壊する。ハズレは自分フィールド上のモンスターを全て破壊する。さらにこの効果によって破壊された自分のモンスター全ての攻撃力を合計し、その半分のダメージを受ける。この効果は１ターンに１度だけ自分のメインフェイズに使用する事ができる。"
@@ -465,8 +465,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "アンデット・ウォーリアー",
   "description_jp": "<skull_servant>＋<battle_warrior>"
@@ -543,8 +543,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "竜騎士ガイア",
   "description_jp": "<gaia_the_fierce_knight>＋<curse_of_dragon>"
@@ -603,8 +603,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "カルボナーラ戦士",
   "description_jp": "<m_warrior_1>＋<m_warrior_2>"
@@ -718,9 +718,9 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1,
-   "no_own_summon_rule": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true,
+   "no_own_summon_rule": true
   },
   "name_jp": "ハーピィ・レディ三姉妹",
   "description_jp": "このカードは通常召喚できない。<elegant_egotist>の効果で特殊召喚する。"
@@ -779,8 +779,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "千年竜",
   "description_jp": "<time_wizard>＋<baby_dragon>"
@@ -873,8 +873,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "バロックス",
   "description_jp": "<frenzied_panda>＋<ryu_kishin>"
@@ -941,8 +941,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "ミノケンタウロス",
   "description_jp": "<battle_ox>＋<mystic_horseman>"
@@ -1123,8 +1123,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "カオス・ウィザード",
   "description_jp": "<mystical_elf>＋<curtain_of_the_dark_ones>"
@@ -1191,8 +1191,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "炎の騎士　キラー",
   "description_jp": "<monster_egg>＋<hinotama_soul>"
@@ -1402,10 +1402,12 @@
    "atk": 1000,
    "def": 1500
   },
-  "effect": "EffectGainLp",
   "subtypes": [
    "effect"
   ],
+  "traits": {
+   "gain_lp": 500
+  },
   "name_jp": "謎の傀儡師",
   "description_jp": "モンスターが召喚・反転召喚（表側表示になった時も含む）された時、１体につき５００ライフポイントを回復する。"
  },
@@ -1429,8 +1431,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "暗黒火炎龍",
   "description_jp": "<firegrass>＋<petit_dragon>"
@@ -1548,8 +1550,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "フュージョニスト",
   "description_jp": "<petit_angel>＋<mystical_sheep_2>"
@@ -1693,8 +1695,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "フレイム・ゴースト",
   "description_jp": "<skull_servant>＋<dissolverock>"
@@ -1736,8 +1738,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "ブラック・デーモンズ・ドラゴン",
   "description_jp": "<summoned_skull>＋<red_eyes_b_dragon>"
@@ -1762,8 +1764,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "轟きの大海蛇",
   "description_jp": "<mystic_lamp>＋<hyosube>"
@@ -1814,8 +1816,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "レア・フィッシュ",
   "description_jp": "<fusionist>＋<enchanting_mermaid>"
@@ -1988,8 +1990,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "マブラス",
   "description_jp": "<tyhone>＋<wings_of_wicked_flame>"
@@ -2119,8 +2121,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "魔装騎士ドラゴネス",
   "description_jp": "<armaill>＋<one_eyed_shield_dragon>"
@@ -2847,7 +2849,9 @@
    "category": "Spell",
    "type": "Normal"
   },
-  "effect": "EffectGainLp",
+  "traits": {
+   "gain_lp": 200
+  },
   "name_jp": "モウヤンのカレー",
   "description_jp": "ライフポイントを２００ポイント回復する。"
  },
@@ -2861,7 +2865,9 @@
    "category": "Spell",
    "type": "Normal"
   },
-  "effect": "EffectGainLp",
+  "traits": {
+   "gain_lp": 500
+  },
   "name_jp": "レッド・ポーション",
   "description_jp": "自分は５００ライフポイント回復する。"
  },
@@ -2875,7 +2881,9 @@
    "category": "Spell",
    "type": "Normal"
   },
-  "effect": "EffectGainLp",
+  "traits": {
+   "gain_lp": 600
+  },
   "name_jp": "ゴブリンの秘薬",
   "description_jp": "自分は６００ライフポイント回復する。"
  },
@@ -2889,7 +2897,9 @@
    "category": "Spell",
    "type": "Normal"
   },
-  "effect": "EffectGainLp",
+  "traits": {
+   "gain_lp": 800
+  },
   "name_jp": "天使の生き血",
   "description_jp": "自分は８００ライフポイント回復する。"
  },
@@ -2903,7 +2913,9 @@
    "category": "Spell",
    "type": "Normal"
   },
-  "effect": "EffectGainLp",
+  "traits": {
+   "gain_lp": 1000
+  },
   "name_jp": "治療の神　ディアン・ケト",
   "description_jp": "自分は１０００ライフポイント回復する。"
  },
@@ -2917,7 +2929,9 @@
    "category": "Spell",
    "type": "Normal"
   },
-  "effect": "EffectBurn",
+  "traits": {
+   "burn": 200
+  },
   "name_jp": "火の粉",
   "description_jp": "相手ライフに２００ポイントダメージを与える。"
  },
@@ -2931,7 +2945,9 @@
    "category": "Spell",
    "type": "Normal"
   },
-  "effect": "EffectBurn",
+  "traits": {
+   "burn": 500
+  },
   "name_jp": "ファイヤー・ボール",
   "description_jp": "相手ライフに５００ポイントダメージを与える。"
  },
@@ -2945,7 +2961,9 @@
    "category": "Spell",
    "type": "Normal"
   },
-  "effect": "EffectBurn",
+  "traits": {
+   "burn": 600
+  },
   "name_jp": "火あぶりの刑",
   "description_jp": "相手ライフに６００ポイントダメージを与える。"
  },
@@ -2959,7 +2977,9 @@
    "category": "Spell",
    "type": "Normal"
   },
-  "effect": "EffectBurn",
+  "traits": {
+   "burn": 800
+  },
   "name_jp": "昼夜の大火事",
   "description_jp": "相手のライフポイントに８００ポイントのダメージを与える。"
  },
@@ -2995,7 +3015,7 @@
   "effect": "EffectNoAttacksForTurns",
   "password_cost": 5000,
   "traits": {
-   "stays_on_field": 1
+   "stays_on_field": true
   },
   "name_jp": "光の護封剣",
   "description_jp": "相手フィールド上に存在する全てのモンスターを表側表示にする。このカードは発動後（相手ターンで数えて）３ターンの間フィールド上に残り続ける。このカードがフィールド上に存在する限り、相手フィールド上モンスターは攻撃宣言を行う事ができない。"
@@ -3051,8 +3071,8 @@
   },
   "ritual_spell": "war_lion_ritual",
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "スーパー・ウォー・ライオン",
   "description_jp": "<war_lion_ritual>により降臨。場か手札から、星の数が合計７個以上になるようカードを生け贄に捧げなければならない。"
@@ -3090,8 +3110,8 @@
   },
   "ritual_spell": "zera_ritual",
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "ゼラ",
   "description_jp": "<zera_ritual>により降臨。場か手札から、星の数が合計８個以上になるようカードを生け贄に捧げなければならない。"
@@ -3129,8 +3149,8 @@
   },
   "ritual_spell": "black_luster_ritual",
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "カオス・ソルジャー",
   "description_jp": "<black_luster_ritual>により降臨。フィールドか手札から、レベルが８以上になるようカードを生け贄に捧げなければならない。"
@@ -3151,8 +3171,8 @@
   },
   "ritual_spell": "beastly_mirror_ritual",
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "デビルズ・ミラー",
   "description_jp": "<beastly_mirror_ritual>により降臨。場か手札から、星の数が合計６個以上になるようカードを生け贄に捧げなければならない。"
@@ -3217,8 +3237,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "迷宮の魔戦車",
   "description_jp": "<giga_tech_wolf>＋<cannon_soldier>"
@@ -3261,8 +3281,8 @@
   ],
   "traits": {
    "fusion_material_count": 3,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "青眼の究極竜",
   "description_jp": "<blue_eyes_white_dragon>＋<blue_eyes_white_dragon>＋<blue_eyes_white_dragon>"
@@ -3287,8 +3307,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "デビル・ボックス",
   "description_jp": "<crass_clown>＋<dream_clown>"
@@ -3357,8 +3377,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "魔導騎士ギルティア",
   "description_jp": "<guardian_of_the_labyrinth>＋<protector_of_the_throne>"
@@ -3422,9 +3442,9 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1,
-   "no_own_summon_rule": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true,
+   "no_own_summon_rule": true
   },
   "name_jp": "メタル・デビルゾア",
   "description_jp": "<metalmorph>を装備した<zoa>を生け贄に捧げる。デッキからこのカードをフィールドに出すことができる。"
@@ -3600,8 +3620,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "メタル・ドラゴン",
   "description_jp": "<steel_ogre_grotto_1>＋<lesser_dragon>"
@@ -3776,8 +3796,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "カイザー・ドラゴン",
   "description_jp": "<winged_dragon_guardian_of_the_fortress_1>＋<fairy_dragon>"
@@ -3861,8 +3881,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "深海に潜むサメ",
   "description_jp": "<bottom_dweller>＋<tongyo>"
@@ -3922,8 +3942,8 @@
   ],
   "traits": {
    "fusion_material_count": 3,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "アクア・ドラゴン",
   "description_jp": "<fairy_dragon>＋<amazon_of_the_seas>＋<zone_eater>"
@@ -4016,8 +4036,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "雷神の怒り",
   "description_jp": "<ocubeam>＋<mega_thunderball>"
@@ -4042,8 +4062,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "裁きの鷹",
   "description_jp": "<blue_winged_crown>＋<niwatori>"
@@ -4085,8 +4105,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "紅陽鳥",
   "description_jp": "<faith_bird>＋<skull_red_bird>"
@@ -4137,8 +4157,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "ソウル・ハンター",
   "description_jp": "<lord_of_the_lamp>＋<invader_from_another_dimension>"
@@ -4163,8 +4183,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "朱雀",
   "description_jp": "<rhaimundos_of_the_red_sword>＋<fireyarou>"
@@ -4297,8 +4317,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "プラグティカル",
   "description_jp": "<trakadon>＋<flame_viper>"
@@ -4323,8 +4343,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "フラワー・ウルフ",
   "description_jp": "<silver_fang>＋<darkworld_thorns>"
@@ -4431,8 +4451,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "音楽家の帝王",
   "description_jp": "<witch_of_the_black_forest>＋<lady_of_faith>"
@@ -4533,8 +4553,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "メカ・ザウルス",
   "description_jp": "<blast_juggler>＋<two_headed_king_rex>"
@@ -4559,8 +4579,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "ブラキオレイドス",
   "description_jp": "<two_headed_king_rex>＋<crawling_dragon_2>"
@@ -4647,8 +4667,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "デス・バード",
   "description_jp": "<takuhee>＋<temple_of_skulls>"
@@ -4751,8 +4771,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "砂の魔女",
   "description_jp": "<giant_soldier_of_stone>＋<ancient_elf>"
@@ -4794,8 +4814,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "クワガー・ヘラクレス",
   "description_jp": "<kuwagata_alpha_suffix>＋<hercules_beetle>"
@@ -4919,8 +4939,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "スケルゴン",
   "description_jp": "<the_snake_hair>＋<blackland_fire_dragon>"
@@ -5132,8 +5152,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "金色の魔象",
   "description_jp": "<the_snake_hair>＋<dragon_zombie>"
@@ -5159,8 +5179,8 @@
   ],
   "traits": {
    "fusion_material_count": 3,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "黒き人食い鮫",
   "description_jp": "<sea_kamen>＋<gruesome_goo>＋<amazon_of_the_seas>"
@@ -5219,8 +5239,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "裁きを下す女帝",
   "description_jp": "<queens_double>＋<hibikime>"
@@ -5320,8 +5340,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "バラに棲む悪霊",
   "description_jp": "<feral_imp>＋<snakeyashi>"
@@ -5446,8 +5466,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "双頭の雷龍",
   "description_jp": "<thunder_dragon>＋<thunder_dragon>"
@@ -5472,8 +5492,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "マリン・ビースト",
   "description_jp": "<water_magician>＋<behegon>"
@@ -5498,8 +5518,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "戦場の死装束",
   "description_jp": "<sonic_maid>＋<beautiful_headhuntress>"
@@ -5615,8 +5635,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "水陸両用バグロス",
   "description_jp": "<ground_attacker_bugroth>＋<guardian_of_the_sea>"
@@ -5775,7 +5795,7 @@
    "select_target": "SelectTargetEquip"
   },
   "traits": {
-   "stays_on_field": 1
+   "stays_on_field": true
   },
   "name_jp": "メタル化・魔法反射装甲",
   "description_jp": "モンスター１体の攻撃力・守備力を３００ポイントアップ！さらに装備モンスターが攻撃した時、ダメージ計算時の攻撃力に相手モンスターの攻撃力の半分をプラスする。"
@@ -6198,8 +6218,8 @@
   },
   "ritual_spell": "commencement_dance",
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "ダンシング・ソルジャー",
   "description_jp": "<commencement_dance>により降臨。フィールドか手札から、レベルが６以上になるようカードを生け贄に捧げなければならない。"
@@ -6220,8 +6240,8 @@
   },
   "ritual_spell": "hamburger_recipe",
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "ハングリーバーガー",
   "description_jp": "<hamburger_recipe>により降臨。フィールドか手札から、レベルが６以上になるようカードを生け贄に捧げなければならない。"
@@ -6259,8 +6279,8 @@
   },
   "ritual_spell": "novoxs_prayer",
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "ローガーディアン",
   "description_jp": "<novoxs_prayer>により降臨。場か手札から、星の数が合計７個以上になるようカードを生け贄に捧げなければならない。"
@@ -6319,8 +6339,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "スカルビショップ",
   "description_jp": "<tainted_wisdom>＋<ancient_brain>"
@@ -6358,8 +6378,8 @@
   },
   "ritual_spell": "resurrection_of_chakra",
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "チャクラ",
   "description_jp": "<resurrection_of_chakra>により降臨。場か手札から、星の数が合計７個以上になるようカードを生け贄に捧げなければならない。"
@@ -6380,8 +6400,8 @@
   },
   "ritual_spell": "turtle_oath",
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "クラブ・タートル",
   "description_jp": "<turtle_oath>により降臨。フィールドか手札から、レベルが８以上になるようカードを生け贄に捧げなければならない。"
@@ -6440,8 +6460,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "メテオ・ブラック・ドラゴン",
   "description_jp": "<red_eyes_b_dragon>＋<meteor_dragon>"
@@ -6479,8 +6499,8 @@
   },
   "ritual_spell": "garma_sword_oath",
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "ガルマソード",
   "description_jp": "<garma_sword_oath>により降臨。場か手札から、星の数が合計７個以上になるようカードを生け贄に捧げなければならない。"
@@ -6501,8 +6521,8 @@
   },
   "ritual_spell": "javelin_beetle_pact",
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "ジャベリンビートル",
   "description_jp": "<javelin_beetle_pact>により降臨。場か手札から、星の数が合計８個以上になるようカードを生け贄に捧げなければならない。"
@@ -6523,8 +6543,8 @@
   },
   "ritual_spell": "fortress_whales_oath",
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "要塞クジラ",
   "description_jp": "<fortress_whales_oath>により降臨。場か手札から、星の数が合計７個以上になるようカードを生け贄に捧げなければならない。"
@@ -6545,8 +6565,8 @@
   },
   "ritual_spell": "revival_of_dokurorider",
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "スカルライダー",
   "description_jp": "<revival_of_dokurorider>により降臨。場か手札から、星の数が合計６個以上になるようカードを生け贄に捧げなければならない。"
@@ -6584,8 +6604,8 @@
   },
   "ritual_spell": "dark_magic_ritual",
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "マジシャン・オブ・ブラックカオス",
   "description_jp": "<dark_magic_ritual>により降臨。フィールドか手札から、レベルが８以上になるようカードを生け贄に捧げなければならない。"
@@ -6646,8 +6666,8 @@
   },
   "traits": {
    "toon_class": 1,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "subtypes": [
    "effect",
@@ -6678,8 +6698,8 @@
   },
   "traits": {
    "toon_class": 1,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "subtypes": [
    "effect",
@@ -6710,8 +6730,8 @@
   },
   "traits": {
    "toon_class": 1,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "subtypes": [
    "effect",
@@ -6745,9 +6765,9 @@
    "effect"
   ],
   "traits": {
-   "once_per_turn_effect": 1,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "once_per_turn_effect": true,
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "サクリファイス",
   "description_jp": "相手モンスター１体を指定してこのカードに装備する（この効果は１ターンに１度しか使用できず、同時に装備できるモンスターは１体のみ）。このカードの攻撃力・守備力は装備したモンスターの数値になる。戦闘によってこのカードが破壊される場合、かわりに装備したモンスターが破壊され、超過した戦闘ダメージは相手プレイヤーも受ける。"
@@ -6797,10 +6817,10 @@
    "effect"
   ],
   "traits": {
-   "once_per_turn_effect": 1,
+   "once_per_turn_effect": true,
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "サウザンド・アイズ・サクリファイス",
   "description_jp": "<relinquished>＋<thousand_eyes_idol>　このカードがフィールドに存在する限り、他のモンスターは表示形式を変更できず、攻撃宣言もできない。相手モンスター１体を指定してこのカードに装備する（この効果は１ターンに１度しか使用できず、同時に装備できるモンスターは１体のみ）。このカードの攻撃力・守備力は装備したモンスターの数値になる。戦闘によってこのカードが破壊される場合、かわりに装備したモンスターが破壊される。"
@@ -6905,9 +6925,9 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1,
-   "no_own_summon_rule": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true,
+   "no_own_summon_rule": true
   },
   "name_jp": "レッドアイズ・ブラックメタルドラゴン",
   "description_jp": "<metalmorph>を装備した<red_eyes_b_dragon>を生け贄に捧げる。デッキからこのカードを特殊召喚し、その後デッキをシャッフルする。"
@@ -6936,7 +6956,7 @@
    "effect"
   ],
   "traits": {
-   "once_per_turn_effect": 1
+   "once_per_turn_effect": true
   },
   "name_jp": "リボルバー・ドラゴン",
   "description_jp": "コイントスを３回行う。その内２回以上が表だった場合、相手のフィールド上モンスター１体を破壊する。この効果は１ターンに１度だけ自分のメインフェイズに使用する事ができる。"
@@ -7083,8 +7103,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "有翼幻獣キマイラ",
   "description_jp": "<gazelle_the_king_of_mythical_beasts>＋<berfomet>　このカードが破壊された時、墓地にある<berfomet>か<gazelle_the_king_of_mythical_beasts>のどちらか１枚をフィールドに特殊召喚する事ができる。（表側攻撃表示か表側守備表示のみ）"
@@ -7283,10 +7303,12 @@
    "atk": 500,
    "def": 1500
   },
-  "effect": "EffectGainLp",
   "subtypes": [
    "effect"
   ],
+  "traits": {
+   "gain_lp": 1000
+  },
   "name_jp": "髑髏顔　天道虫",
   "description_jp": "このカードが墓地に送られた時、自分は１０００ライフポイント回復する。"
  },
@@ -7333,8 +7355,8 @@
   },
   "traits": {
    "toon_class": 1,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "subtypes": [
    "effect",
@@ -7394,8 +7416,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "異星の最終戦士",
   "description_jp": "<zombyra_the_dark>＋<maryokutai>　このカードが特殊召喚された時、他の自分のフィールド上モンスターを全て破壊する。このカードがフィールド上に存在する限り、お互いに他のモンスターを召喚・反転召喚・特殊召喚する事はできない。"
@@ -7833,7 +7855,7 @@
    "select_target": "SelectTargetTrapCard"
   },
   "traits": {
-   "destroys_spell_trap": 1
+   "destroys_spell_trap": true
   },
   "name_jp": "罠はずし",
   "description_jp": "表側表示でフィールド上に存在する罠カードを１枚選択して破壊する。"
@@ -7848,7 +7870,9 @@
    "category": "Spell",
    "type": "Normal"
   },
-  "effect": "EffectGainLp",
+  "traits": {
+   "gain_lp": 400
+  },
   "name_jp": "ブルー・ポーション",
   "description_jp": "自分は４００ライフポイント回復する。"
  },
@@ -7862,7 +7886,9 @@
    "category": "Spell",
    "type": "Normal"
   },
-  "effect": "EffectBurn",
+  "traits": {
+   "burn": 300
+  },
   "name_jp": "雷鳴",
   "description_jp": "相手ライフに３００ポイントダメージを与える。"
  },
@@ -7888,7 +7914,7 @@
   },
   "password_cost": 20000,
   "traits": {
-   "targets_graveyard": 1
+   "targets_graveyard": true
   },
   "name_jp": "死者蘇生",
   "description_jp": "自分または相手の墓地からモンスターを１体選択する。選択したモンスターを自分のフィールド上に特殊召喚する。"
@@ -7909,7 +7935,7 @@
    "select_target": "SelectTargetSpell"
   },
   "traits": {
-   "destroys_spell_trap": 1
+   "destroys_spell_trap": true
   },
   "name_jp": "魔法除去",
   "description_jp": "フィールド上の魔法カードを１枚破壊する。選択したカードがセットされている場合、そのカードをめくって確認し、魔法カードなら破壊する。罠カードの場合は元に戻す。"
@@ -7952,7 +7978,7 @@
    "condition": "ConditionGravediggerGhoul"
   },
   "traits": {
-   "targets_graveyard": 1
+   "targets_graveyard": true
   },
   "name_jp": "墓掘りグール",
   "description_jp": "相手の墓地から１枚または２枚のモンスターカードを選択する。選択したカードをゲームから除外する。"
@@ -8844,7 +8870,7 @@
   },
   "password_cost": 10000,
   "traits": {
-   "destroys_spell_trap": 1
+   "destroys_spell_trap": true
   },
   "name_jp": "サイクロン",
   "description_jp": "フィールド上の魔法または罠カード１枚を破壊する。"
@@ -9060,7 +9086,7 @@
    "effect"
   ],
   "traits": {
-   "once_per_turn_effect": 1
+   "once_per_turn_effect": true
   },
   "name_jp": "カラテマン",
   "description_jp": "１ターンに１度だけこのカードの元々の攻撃力を倍にする事ができる。この効果を使用した場合、エンドフェイズ時にこのカードを破壊する。"
@@ -9438,7 +9464,7 @@
    "select_target": "SelectTargetBackupSoldier"
   },
   "traits": {
-   "targets_graveyard": 1
+   "targets_graveyard": true
   },
   "name_jp": "補充要員",
   "description_jp": "自分の墓地にモンスターカードが５枚以上存在する時に発動する事ができる。自分の墓地から効果モンスター以外の攻撃力１５００以下のモンスターカードを３枚まで手札に加える。"
@@ -9606,7 +9632,7 @@
    "condition": "ConditionTheShallowGrave"
   },
   "traits": {
-   "targets_graveyard": 1
+   "targets_graveyard": true
   },
   "name_jp": "浅すぎた墓穴",
   "description_jp": "自分と相手はそれぞれの墓地からモンスターを１体選択し、守備表示でフィールド上にセットする。"
@@ -9634,7 +9660,7 @@
   },
   "password_cost": 5000,
   "traits": {
-   "targets_graveyard": 1
+   "targets_graveyard": true
   },
   "name_jp": "早すぎた埋葬",
   "description_jp": "８００ライフポイントを払う。自分の墓地からモンスターカードを１体選択して攻撃表示でフィールド上に特殊召喚し、このカードを装備する。このカードが破壊された時、装備モンスターを破壊する。"
@@ -9978,7 +10004,7 @@
    "select_target": "SelectTargetDustTornado"
   },
   "traits": {
-   "destroys_spell_trap": 1
+   "destroys_spell_trap": true
   },
   "name_jp": "砂塵の大竜巻",
   "description_jp": "相手フィールド上の魔法または罠カード１枚を破壊する。破壊した後、自分の手札から魔法か罠カード１枚をセットする事ができる。"
@@ -10005,7 +10031,7 @@
   },
   "password_cost": 5000,
   "traits": {
-   "targets_graveyard": 1
+   "targets_graveyard": true
   },
   "name_jp": "リビングデッドの呼び声",
   "description_jp": "自分の墓地からモンスター１体を選択し、攻撃表示で特殊召喚する。このカードがフィールド上に存在しなくなった時、そのモンスターを破壊する。そのモンスターが破壊された時このカードを破壊する。"
@@ -10073,8 +10099,8 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "磁石の戦士マグネット・バルキリオン",
   "description_jp": "自分の手札とフィールドに、α、β、γがいる時、この３体を生け贄に捧げれば特殊召喚可能。また墓地にα、β、γがいる時、フィールド上のこのカードを生け贄に捧げ、３体を場に出すことができる。"
@@ -10102,8 +10128,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "ドラゴンに乗るワイバーン",
   "description_jp": "<baby_dragon>＋<alligators_sword>　　相手フィールド上モンスターが地・水・炎属性のみの場合、相手プレイヤーに直接攻撃できる。"
@@ -10303,6 +10329,9 @@
   "subtypes": [
    "effect"
   ],
+  "traits": {
+   "piercing_damage": true
+  },
   "name_jp": "天空騎士パーシアス",
   "description_jp": "守備表示モンスター攻撃時、その守備力を攻撃力が越えていれば、その数値だけ相手に戦闘ダメージを与える。また、このカードが相手プレイヤーに戦闘ダメージを与えた時、自分はカードを１枚ドローする。"
  },
@@ -10410,7 +10439,7 @@
    "effect"
   ],
   "traits": {
-   "quick_effect": 1
+   "quick_effect": true
   },
   "name_jp": "お注射天使リリー",
   "description_jp": "このカードが自分・相手のターンに戦闘を行う場合、そのダメージステップ時に発動する事ができる。２０００ライフポイントを払う事で、このカードの攻撃力はダメージ計算時のみ３０００ポイントアップする。"
@@ -10665,8 +10694,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "ヒューマノイド・ドレイク",
   "description_jp": "<worm_drake>＋<humanoid_slime>"
@@ -10806,8 +10835,8 @@
   },
   "ritual_spell": "curse_of_the_masked_beast",
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "仮面魔獣マスクド・ヘルレイザー",
   "description_jp": "<curse_of_the_masked_beast>により降臨。フィールドか手札から、レベルが８以上になるようカードを生け贄に捧げなければならない。"
@@ -11025,7 +11054,7 @@
   },
   "effect": "EffectNoAttacksForTurns",
   "traits": {
-   "stays_on_field": 1
+   "stays_on_field": true
   },
   "name_jp": "悪夢の鉄檻",
   "description_jp": "全てのモンスターは（相手ターンで数えて）２ターンの間攻撃できない。２ターン後このカードを破壊する。"
@@ -11218,7 +11247,7 @@
    "effect"
   ],
   "traits": {
-   "attacks_twice": 1
+   "attacks_twice": true
   },
   "name_jp": "隼の騎士",
   "description_jp": "このカードは１度のバトルフェイズ中に２回攻撃する事ができる。"
@@ -11282,6 +11311,9 @@
   "subtypes": [
    "effect"
   ],
+  "traits": {
+   "piercing_damage": true
+  },
   "name_jp": "猛進する剣角獣",
   "description_jp": "守備表示モンスターを攻撃した時、このカードの攻撃力が守備表示モンスターの守備力を越えていれば、その数値だけ相手ライフに戦闘ダメージを与える。"
  },
@@ -11337,7 +11369,7 @@
    "effect"
   ],
   "traits": {
-   "defense_after_attack": 1
+   "defense_after_attack": true
   },
   "name_jp": "ゴブリン突撃部隊",
   "description_jp": "このカードは攻撃した場合、バトルフェイズ終了時に守備表示になる。次の自分ターン終了時までこのカードは表示形式を変更できない。"
@@ -11599,7 +11631,6 @@
    "def": 1000
   },
   "effect": {
-   "handler": "EffectBurn",
    "condition": "ConditionLadyAssailantOfFlames",
    "cost": "CostLadyAssailantOfFlames"
   },
@@ -11607,6 +11638,9 @@
    "effect",
    "flip"
   ],
+  "traits": {
+   "burn": 800
+  },
   "name_jp": "炎の女暗殺者",
   "description_jp": "リバース：自分のデッキの上から３枚をゲームから除外する。相手ライフに８００ポイントダメージを与える。"
  },
@@ -11625,7 +11659,6 @@
    "def": 1500
   },
   "effect": {
-   "handler": "EffectBurn",
    "condition": "ConditionFireSorcerer",
    "cost": "CostFireSorcerer"
   },
@@ -11633,6 +11666,9 @@
    "effect",
    "flip"
   ],
+  "traits": {
+   "burn": 800
+  },
   "name_jp": "ファイヤーソーサラー",
   "description_jp": "リバース：自分の手札を２枚ランダムに選択しゲームから除外する。相手ライフに８００ポイントダメージを与える。"
  },
@@ -11722,6 +11758,9 @@
   "subtypes": [
    "effect"
   ],
+  "traits": {
+   "gain_lp": 800
+  },
   "name_jp": "プリンセス人魚",
   "description_jp": "このカードが自分のフィールド上に表側表示で存在する限り、自分のスタンバイフェイズ毎に自分は８００ライフポイント回復する。"
  },
@@ -11812,8 +11851,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "聖女ジャンヌ",
   "description_jp": "<the_forgiving_maiden>＋<marie_the_fallen_one>"
@@ -11839,6 +11878,9 @@
   "subtypes": [
    "effect"
   ],
+  "traits": {
+   "gain_lp": 200
+  },
   "name_jp": "堕天使マリー",
   "description_jp": "このカードが墓地に存在する限り、自分のスタンバイフェイズ毎に自分は２００ライフポイント回復する。"
  },
@@ -11954,8 +11996,10 @@
    "type": "Normal"
   },
   "effect": {
-   "handler": "EffectBurn",
    "condition": "ConditionMeteorOfDestruction"
+  },
+  "traits": {
+   "burn": 1000
   },
   "name_jp": "デス・メテオ",
   "description_jp": "相手ライフに１０００ポイントダメージ与える。相手ライフが３０００ポイント以下の場合このカードは発動できない。"
@@ -12161,9 +12205,9 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1,
-   "no_own_summon_rule": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true,
+   "no_own_summon_rule": true
   },
   "name_jp": "黒衣の大賢者",
   "description_jp": "このカードは通常召喚できない。<time_wizard>の効果成功時、フィールド上の<dark_magician>１体を生け贄に捧げる事で、手札またはデッキからこのモンスター１体を特殊召喚する。その時、デッキから魔法カードを１枚選択して手札に加え、デッキをシャッフルする。"
@@ -12207,7 +12251,7 @@
    "condition": "ConditionEmbodimentOfApophis"
   },
   "traits": {
-   "trap_monster": 1
+   "trap_monster": true
   },
   "name_jp": "アポピスの化神",
   "description_jp": "このカードはメインフェイズにしか発動できない。発動後モンスターカード（爬虫類族・地・星４・攻１６００／守１８００）となり、モンスターカードゾーンに特殊召喚する。（罠カードとしても扱う）"
@@ -12405,7 +12449,7 @@
    "effect"
   ],
   "traits": {
-   "targets_graveyard": 1
+   "targets_graveyard": true
   },
   "name_jp": "霊滅術師　カイクウ",
   "description_jp": "このカードが相手に戦闘ダメージを与える度に、相手墓地から２枚までモンスターを除外する事ができる。またこのカードがフィールド上に存在する限り、相手は墓地のカードをゲームから除外する事はできない。"
@@ -12454,7 +12498,7 @@
    "effect"
   ],
   "traits": {
-   "once_per_turn_effect": 1
+   "once_per_turn_effect": true
   },
   "name_jp": "魂を喰らう者　バズー",
   "description_jp": "自分の墓地のモンスターを３枚までゲームから除外する事ができる。除外したカード１枚につき、相手ターン終了時までこのカードの攻撃力は３００ポイントアップする。この効果は自分のターンに１度しか使えない。"
@@ -12481,8 +12525,8 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "神聖なる魂",
   "description_jp": "このカードは通常召喚できない。自分の墓地の光属性モンスター２体をゲームから除外して特殊召喚する。このカードがフィールド上に存在する限り、相手のバトルフェイズ中のみ全ての相手フィールド上モンスターの攻撃力は３００ポイントダウンする。"
@@ -12509,8 +12553,8 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "炎の精霊　イフリート",
   "description_jp": "このカードは通常召喚できない。自分の墓地の炎属性モンスター１体をゲームから除外して特殊召喚する。このモンスターは自分のバトルフェイズ中のみ、攻撃力が３００ポイントアップする。"
@@ -12542,8 +12586,8 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "水の精霊　アクエリア",
   "description_jp": "このカードは通常召喚できない。自分の墓地の水属性モンスター１体をゲームから除外して特殊召喚する。相手スタンバイフェイズ毎に相手の表側表示モンスター１体の表示形式を変更する事ができる。そのモンスターはこのターン表示形式を変更できない。"
@@ -12570,8 +12614,8 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "岩の精霊　タイタン",
   "description_jp": "このカードは通常召喚できない。自分の墓地の地属性モンスター１体をゲームから除外して特殊召喚する。このモンスターは相手のバトルフェイズ中のみ、攻撃力が３００ポイントアップする。"
@@ -12603,8 +12647,8 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "風の精霊　ガルーダ",
   "description_jp": "このカードは通常召喚できない。自分の墓地の風属性モンスター１体をゲームから除外して特殊召喚する。相手ターン終了時に相手の表側表示モンスター１体の表示形式を変更する事ができる。"
@@ -12678,7 +12722,7 @@
    "effect"
   ],
   "traits": {
-   "quick_effect": 1
+   "quick_effect": true
   },
   "name_jp": "魔力吸収球体",
   "description_jp": "この効果は相手ターンにしか使用できない。相手が魔法カードを発動した時、表側表示のこのカードを生け贄に捧げる事で魔法カードの発動を無効にし、それを破壊する。"
@@ -13248,6 +13292,9 @@
   "subtypes": [
    "effect"
   ],
+  "traits": {
+   "piercing_damage": true
+  },
   "name_jp": "スピア・ドラゴン",
   "description_jp": "守備表示モンスターを攻撃した時にその守備力を攻撃力が越えていれば、その数値だけ相手に戦闘ダメージを与える。このカードは攻撃した場合、ダメージステップ終了時に守備表示になる。"
  },
@@ -13617,10 +13664,12 @@
    "atk": 1700,
    "def": 1200
   },
-  "effect": "EffectGainLp",
   "subtypes": [
    "effect"
   ],
+  "traits": {
+   "gain_lp": 2000
+  },
   "name_jp": "ゾルガ",
   "description_jp": "このカードを生け贄にして生け贄召喚を行った時、自分は２０００ライフポイント回復する。"
  },
@@ -13646,7 +13695,7 @@
    "effect"
   ],
   "traits": {
-   "targets_graveyard": 1
+   "targets_graveyard": true
   },
   "name_jp": "アギド",
   "description_jp": "このカードが戦闘によって破壊され墓地に送られた時、サイコロを１回振る。自分の墓地から、サイコロの出た目と同じレベルの天使族モンスター１体を特殊召喚する事ができる。（６の目が出た場合は、レベル６以上のモンスターを含む）"
@@ -13708,9 +13757,9 @@
    "effect"
   ],
   "traits": {
-   "variable_atk_def": 1,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "variable_atk_def": true,
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "オプション",
   "description_jp": "自分フィールド上に表側表示で存在する<gradius>を１体指定して特殊召喚する。このカードは常に対象のカードと同じ攻撃力・守備力の数値になる。対象のカードがフィールド上から離れた場合、このカードを破壊する。"
@@ -13874,7 +13923,7 @@
    "spirit"
   ],
   "traits": {
-   "no_own_summon_rule": 1
+   "no_own_summon_rule": true
   },
   "name_jp": "不死之炎鳥",
   "description_jp": "このカードは特殊召喚できない。召喚・リバースしたターンのエンドフェイズ時に持ち主の手札に戻る。このカードが相手プレイヤーに戦闘ダメージを与えた場合、その数値だけ自分のライフポイントが回復する。"
@@ -14005,11 +14054,13 @@
    "atk": 1000,
    "def": 1800
   },
-  "effect": "EffectBurn",
   "subtypes": [
    "effect",
    "flip"
   ],
+  "traits": {
+   "burn": 500
+  },
   "name_jp": "ポイズンマミー",
   "description_jp": "リバース：相手プレイヤーに５００ポイントダメージを与える。"
  },
@@ -14037,7 +14088,7 @@
    "spirit"
   ],
   "traits": {
-   "no_own_summon_rule": 1
+   "no_own_summon_rule": true
   },
   "name_jp": "砂塵の悪霊",
   "description_jp": "このカードは特殊召喚できない。召喚・リバースしたターンのエンドフェイズ時に持ち主の手札に戻る。このカードが召喚・リバースした時、フィールド上のこのカード以外の表側表示モンスターを全て破壊する。"
@@ -14063,7 +14114,7 @@
    "select_target": "SelectTargetFlip"
   },
   "traits": {
-   "can_flip_face_down": 1
+   "can_flip_face_down": true
   },
   "subtypes": [
    "effect"
@@ -14092,7 +14143,7 @@
    "select_target": "SelectTargetSwarmOfLocusts"
   },
   "traits": {
-   "can_flip_face_down": 1
+   "can_flip_face_down": true
   },
   "subtypes": [
    "effect"
@@ -14119,7 +14170,7 @@
    "condition": "ConditionTurnFaceDown"
   },
   "traits": {
-   "can_flip_face_down": 1
+   "can_flip_face_down": true
   },
   "subtypes": [
    "effect"
@@ -14146,7 +14197,7 @@
    "condition": "ConditionTurnFaceDown"
   },
   "traits": {
-   "can_flip_face_down": 1
+   "can_flip_face_down": true
   },
   "subtypes": [
    "effect"
@@ -14173,7 +14224,7 @@
    "condition": "ConditionFlip"
   },
   "traits": {
-   "can_flip_face_down": 1
+   "can_flip_face_down": true
   },
   "subtypes": [
    "effect"
@@ -14267,7 +14318,7 @@
    "condition": "ConditionFlip"
   },
   "traits": {
-   "can_flip_face_down": 1
+   "can_flip_face_down": true
   },
   "subtypes": [
    "effect"
@@ -14402,8 +14453,8 @@
   },
   "traits": {
    "toon_class": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "subtypes": [
    "effect",
@@ -14575,7 +14626,7 @@
   },
   "traits": {
    "toon_class": 3,
-   "defense_after_attack": 1
+   "defense_after_attack": true
   },
   "subtypes": [
    "effect",
@@ -14718,7 +14769,7 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1
+   "cannot_be_special_summoned": true
   },
   "name_jp": "溶岩魔神ラヴァ・ゴーレム",
   "description_jp": "このカードを手札から出す場合、相手フィールド上のモンスター２体を生け贄に捧げて相手フィールド上に特殊召喚しなければならない。このカードはコントローラーのスタンバイフェイズ毎に、コントローラーに１０００ポイントのダメージを与える。このモンスターを特殊召喚する場合、このターン通常召喚はできない。"
@@ -14747,9 +14798,9 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1,
-   "no_own_summon_rule": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true,
+   "no_own_summon_rule": true
   },
   "name_jp": "究極竜騎士",
   "description_jp": "<black_luster_soldier>＋<blue_eyes_ultimate_dragon>　このモンスターは融合召喚でしか特殊召喚できない。このカードを除く自分のフィールド上のドラゴン族モンスター１体につき、このカードの攻撃力は５００ポイントアップする。"
@@ -14778,9 +14829,9 @@
   ],
   "traits": {
    "fusion_material_count": 5,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1,
-   "no_own_summon_rule": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true,
+   "no_own_summon_rule": true
   },
   "name_jp": "Ｆ・Ｇ・Ｄ",
   "description_jp": "このモンスターは融合召喚でしか特殊召喚できない。ドラゴン族モンスター５体を融合素材として融合召喚する。このカードは地・水・炎・風・闇属性のモンスターからは戦闘ダメージを受けない。"
@@ -14924,10 +14975,12 @@
    "atk": 800,
    "def": 800
   },
-  "effect": "EffectBurn",
   "subtypes": [
    "effect"
   ],
+  "traits": {
+   "burn": 500
+  },
   "name_jp": "墓守の呪術師",
   "description_jp": "このカードが召喚・反転召喚・特殊召喚された時、相手プレイヤーに５００ポイントダメージを与える。"
  },
@@ -14974,6 +15027,9 @@
   "subtypes": [
    "effect"
   ],
+  "traits": {
+   "piercing_damage": true
+  },
   "name_jp": "墓守の長槍兵",
   "description_jp": "守備表示モンスターを攻撃した時、このカードの攻撃力が守備表示モンスターの守備力を越えていれば、その数値だけ相手ライフポイントに戦闘ダメージを与える。"
  },
@@ -15265,8 +15321,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "ＸＹ−ドラゴン・キャノン",
   "description_jp": "<x_head_cannon>＋<y_dragon_head>自分フィールド上に存在する上記のカードをゲームから除外した場合のみ、融合デッキから特殊召喚が可能（<polymerization>魔法カードは必要としない）。このカードは墓地からの特殊召喚はできない。手札のカードを１枚捨てる事で、相手フィールド上に表側表示で存在する魔法または罠カード１枚を破壊する。"
@@ -15340,8 +15396,8 @@
   ],
   "traits": {
    "fusion_material_count": 3,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "ＸＹＺ−ドラゴン・キャノン",
   "description_jp": "<x_head_cannon>＋<y_dragon_head>＋<z_metal_tank>自分フィールド上に存在する上記のカードをゲームから除外した場合のみ、融合デッキから特殊召喚が可能（<polymerization>魔法カードは必要としない）。このカードは墓地からの特殊召喚はできない。手札のカードを１枚捨てる事で、相手フィールド上のカード１枚を破壊する。"
@@ -15616,7 +15672,7 @@
    "effect"
   ],
   "traits": {
-   "defense_after_attack": 1
+   "defense_after_attack": true
   },
   "name_jp": "ジャイアント・オーク",
   "description_jp": "このカードは攻撃した場合、バトルフェイズ終了時に守備表示になる。次の自分ターン終了時までこのカードの表示形式は変更できない。"
@@ -15758,8 +15814,8 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "白竜の聖騎士",
   "description_jp": "<white_dragon_ritual>により降臨。フィールドか手札から、レベルが４以上になるようカードを生け贄に捧げなければならない。このカードが裏側守備表示のモンスターを攻撃した場合、ダメージ計算を行わず裏側守備表示のままそのモンスターを破壊する。また、このカードを生け贄に捧げる事で手札またはデッキから<blue_eyes_white_dragon>１体を特殊召喚する事ができる。（そのターン<blue_eyes_white_dragon>は攻撃できない。）"
@@ -15816,7 +15872,7 @@
    "select_target": "SelectTargetGraveyardCard"
   },
   "traits": {
-   "targets_graveyard": 1
+   "targets_graveyard": true
   },
   "name_jp": "自律行動ユニット",
   "description_jp": "１５００ライフポイントを払う。相手の墓地からモンスターを１体選択して攻撃表示で自分フィールド上に特殊召喚し、このカードを装備する。このカードがフィールド上に存在しなくなった時、装備モンスターを破壊する。"
@@ -15974,8 +16030,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "ＸＺ−キャタピラー・キャノン",
   "description_jp": "<x_head_cannon>＋<z_metal_tank>自分フィールド上に存在する上記のカードをゲームから除外した場合のみ、融合デッキから特殊召喚が可能（<polymerization>魔法カードは必要としない）。このカードは墓地からの特殊召喚はできない。手札のカードを１枚捨てる事で、相手フィールド上裏側表示魔法または罠カード１枚を破壊する。"
@@ -16010,8 +16066,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "ＹＺ−キャタピラー・ドラゴン",
   "description_jp": "<y_dragon_head>＋<z_metal_tank>自分フィールド上に存在する上記のカードをゲームから除外した場合のみ、融合デッキから特殊召喚が可能（<polymerization>魔法カードは必要としない）。このカードは墓地からの特殊召喚はできない。手札のカードを１枚捨てる事で、相手フィールド上の裏側表示モンスター１体を破壊する。"
@@ -16044,10 +16100,10 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1,
-   "no_own_summon_rule": 1,
-   "quick_effect": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true,
+   "no_own_summon_rule": true,
+   "quick_effect": true
   },
   "name_jp": "超魔導剣士−ブラック・パラディン",
   "description_jp": "<dark_magician>＋<buster_blader>　このモンスターは融合召喚でしか特殊召喚できない。このカードがフィールド上に表側表示で存在する限り、手札を１枚捨てる事で魔法の発動を無効にし、それを破壊する事ができる。全てのフィールド上と全ての墓地のドラゴン族モンスター１体につき、このカードの攻撃力は５００ポイントアップする。"
@@ -16291,7 +16347,7 @@
    "effect"
   ],
   "traits": {
-   "unlimited_spell_counters": 1
+   "unlimited_spell_counters": true
   },
   "name_jp": "魔法の操り人形",
   "description_jp": "自分または相手が魔法を発動する度に、このカードに魔力カウンターを１個乗せる。このカードに乗っている魔力カウンター１個につき、このカードの攻撃力は２００ポイントアップする。また、魔力カウンターを２個取り除く事で、フィールド上のモンスター１体を破壊する。"
@@ -16550,7 +16606,7 @@
    "condition": "ConditionPitchBlackPowerStone"
   },
   "traits": {
-   "unlimited_spell_counters": 1
+   "unlimited_spell_counters": true
   },
   "name_jp": "漆黒のパワーストーン",
   "description_jp": "発動後、このカードに魔力カウンターを３個乗せる。自分のターンにつき１個だけ、このカードの魔力カウンターを他の{name 魔力カウンターを乗せる事ができるカード}に移す事ができる。このカードの魔力カウンターが無くなった時、このカードを破壊する。"
@@ -16809,7 +16865,7 @@
    "condition": "ConditionOnSummon"
   },
   "traits": {
-   "trap_monster": 1
+   "trap_monster": true
   },
   "name_jp": "メタル・リフレクト・スライム",
   "description_jp": "このカードは発動後モンスターカード（水族・水・星１０・攻０／守３０００）となり、自分のモンスターカードゾーンに守備表示で特殊召喚する。このカードは攻撃をする事ができない。（このカードは罠カードとしても扱う）"
@@ -16882,8 +16938,8 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "天界王　シナト",
   "description_jp": "<shinatos_ark>により降臨。フィールドか手札から、レベルが８以上になるようカードを生け贄に捧げなければならない。このカードが相手の守備表示モンスターを戦闘によって破壊し墓地へ送った時、破壊したモンスターの元々の攻撃力分のダメージを相手ライフに与える。"
@@ -16916,8 +16972,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "黒炎の騎士−ブラック・フレア・ナイト−",
   "description_jp": "<dark_magician>＋<flame_swordsman>　戦闘によって発生したこのカードのコントローラーへのダメージは０になる。このカードが戦闘によって破壊され墓地へ送られた時、自分のデッキまたは手札から<mirage_knight>を１体特殊召喚する。"
@@ -16946,9 +17002,9 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1,
-   "no_own_summon_rule": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true,
+   "no_own_summon_rule": true
   },
   "name_jp": "幻影の騎士−ミラージュ・ナイト−",
   "description_jp": "このカードは<dark_flare_knight>の効果でのみ特殊召喚が可能。ダメージ計算時、このカードの攻撃力に相手モンスターの元々の攻撃力を加える。戦闘を行ったターンのエンドフェイズ時に、このカードをゲームから除外する。"
@@ -16986,9 +17042,9 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1,
-   "no_own_summon_rule": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true,
+   "no_own_summon_rule": true
   },
   "name_jp": "エクゾディア・ネクロス",
   "description_jp": "このカードは<contract_with_exodia>の効果でのみ特殊召喚が可能。このカードは戦闘と魔法・罠の効果によっては破壊されず、自分のスタンバイフェイズ毎に攻撃力が５００ポイントアップする。このカードは自分の墓地に<exodia_the_forbidden_one><right_arm_of_the_forbidden_one><left_arm_of_the_forbidden_one><right_leg_of_the_forbidden_one><left_leg_of_the_forbidden_one>のいずれかが存在しなくなった時に破壊される。"
@@ -17061,6 +17117,9 @@
   "subtypes": [
    "effect"
   ],
+  "traits": {
+   "piercing_damage": true
+  },
   "name_jp": "逆ギレパンダ",
   "description_jp": "相手フィールド上のモンスター１体につきこのカードの攻撃力は５００ポイントアップする。守備表示モンスターを攻撃した時にその守備力を攻撃力が越えていれば、その数値だけ相手に戦闘ダメージを与える。"
  },
@@ -17283,9 +17342,9 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1,
-   "no_own_summon_rule": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true,
+   "no_own_summon_rule": true
   },
   "name_jp": "ブラック・マジシャンズ・ナイト",
   "description_jp": "このカードは通常召喚できない。このカードは<knights_title>の効果でのみ特殊召喚する事ができる。このカードの特殊召喚に成功した場合、フィールド上のカードを１枚選択して破壊する。"
@@ -17477,6 +17536,9 @@
   "subtypes": [
    "effect"
   ],
+  "traits": {
+   "piercing_damage": true
+  },
   "name_jp": "地獄将軍・メフィスト",
   "description_jp": "このカードが守備表示モンスターを攻撃した時、その守備力を攻撃力が越えていれば、その数値だけ相手に戦闘ダメージを与える。相手に戦闘ダメージを与えた時、相手の手札からカードを１枚ランダムに捨てる。"
  },
@@ -17506,7 +17568,7 @@
    "spirit"
   ],
   "traits": {
-   "no_own_summon_rule": 1
+   "no_own_summon_rule": true
   },
   "name_jp": "月読命",
   "description_jp": "このカードは特殊召喚できない。召喚・リバースしたターンのエンドフェイズに持ち主の手札に戻る。このカードが召喚・リバースした時、フィールド上の表側表示モンスター１体を選択し、裏側守備表示にする。"
@@ -17536,9 +17598,9 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1,
-   "unlimited_spell_counters": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true,
+   "unlimited_spell_counters": true
   },
   "name_jp": "伝説の爆炎使い",
   "description_jp": "<incandescent_ordeal>により降臨。フィールドか手札から、レベルが７以上になるようカードを生け贄に捧げなければならない。自分または相手が魔法を発動する度に、このカードに魔力カウンターを１個乗せる。このカードの魔力カウンターを３個取り除く事で、このカードを除くフィールド上のモンスターを全て破壊する。"
@@ -17567,9 +17629,9 @@
    "effect"
   ],
   "traits": {
-   "once_per_turn_effect": 1,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "once_per_turn_effect": true,
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "闇の支配者−ゾーク",
   "description_jp": "<contract_with_the_dark_master>により降臨。フィールドか手札から、レベルが８以上になるようカードを生け贄に捧げなければならない。１ターンに１度だけサイコロを振る事ができる。サイコロの目が１・２の場合、相手フィールド上のモンスターを全て破壊する。３・４・５の場合、相手フィールド上のモンスター１体を破壊する。６の場合、自分フィールド上のモンスターを全て破壊する。"
@@ -17926,7 +17988,7 @@
    "flip"
   ],
   "traits": {
-   "targets_graveyard": 1
+   "targets_graveyard": true
   },
   "name_jp": "混沌の呪術師",
   "description_jp": "リバース：自分または相手の墓地からモンスターカードを１枚選択する。選択したカードをゲームから除外する。"
@@ -17969,13 +18031,13 @@
    "param_a": 4,
    "param_b": 1
   },
-  "effect": "EffectBurn",
   "subtypes": [
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true,
+   "burn": 1500
   },
   "name_jp": "インフェルノ",
   "description_jp": "このカードは通常召喚できない。自分の墓地の炎属性モンスター１体をゲームから除外して特殊召喚する。このカードが戦闘によって相手モンスターを破壊し墓地へ送った時、相手ライフに１５００ポイントダメージを与える。"
@@ -18003,8 +18065,8 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "フェンリル",
   "description_jp": "このカードは通常召喚できない。自分の墓地の水属性モンスター２体をゲームから除外して特殊召喚する。このカードが戦闘によって相手モンスターを破壊した場合、次の相手ターンのドローフェイズをスキップする。"
@@ -18032,8 +18094,8 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "ギガンテス",
   "description_jp": "このカードは通常召喚できない。自分の墓地の地属性モンスター１体をゲームから除外して特殊召喚する。このカードが戦闘によって破壊され墓地に送られた時、フィールド上の魔法・罠カードを全て破壊する。"
@@ -18061,8 +18123,8 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "シルフィード",
   "description_jp": "このカードは通常召喚できない。自分の墓地の風属性モンスター１体をゲームから除外して特殊召喚する。このカードが戦闘によって破壊され墓地に送られた時、相手はランダムに手札を１枚捨てる。"
@@ -18095,9 +18157,9 @@
    "effect"
   ],
   "traits": {
-   "once_per_turn_effect": 1,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "once_per_turn_effect": true,
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "カオス・ソーサラー",
   "description_jp": "このカードは通常召喚できない。自分の墓地の光属性と闇属性モンスターを１体ずつゲームから除外して特殊召喚する。フィールド上に表側表示で存在するモンスター１体をゲームから除外する事ができる。この効果を発動する場合、このターンこのカードは攻撃する事ができない。この効果は１ターンに１度しか使用できない。"
@@ -18124,7 +18186,7 @@
    "effect"
   ],
   "traits": {
-   "variable_atk_def": 1
+   "variable_atk_def": true
   },
   "name_jp": "紅蓮魔獣　ダ・イーザ",
   "description_jp": "このカードの攻撃力と守備力は、ゲームから除外されている自分のカードの数×４００ポイントになる。"
@@ -18163,8 +18225,8 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "カオス・ソルジャー　−開闢の使者−",
   "description_jp": "このカードは通常召喚できない。自分の墓地の光属性と闇属性モンスターを１体ずつゲームから除外して特殊召喚する。自分のターンに１度だけ、次の効果から１つを選択して発動する事ができる。●フィールド上に存在するモンスター１体をゲームから除外する。この効果を発動する場合、このターンこのカードは攻撃する事ができない。●このカードが戦闘によって相手モンスターを破壊した場合、もう１度だけ続けて攻撃を行う事ができる。"
@@ -18395,8 +18457,10 @@
    "type": "Normal"
   },
   "effect": {
-   "handler": "EffectBurn",
    "condition": "ConditionBlastingTheRuins"
+  },
+  "traits": {
+   "burn": 3000
   },
   "name_jp": "残骸爆破",
   "description_jp": "自分の墓地のカードが３０枚以上存在する場合に発動する事ができる。相手ライフに３０００ポイントダメージを与える。"
@@ -18413,7 +18477,7 @@
   },
   "effect": "EffectPassive",
   "traits": {
-   "unlimited_spell_counters": 1
+   "unlimited_spell_counters": true
   },
   "name_jp": "バベル・タワー",
   "description_jp": "自分または相手が魔法カードを発動する度に、このカードに魔力カウンターを１個乗せる。４個目の魔力カウンターが乗った時にこのカードを破壊し、その時魔法カードを発動したプレイヤーは３０００ポイントダメージを受ける。"
@@ -18504,8 +18568,8 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "混沌帝龍　−終焉の使者−",
   "description_jp": "このカードは通常召喚できない。自分の墓地の光属性と闇属性モンスターを１体ずつゲームから除外して特殊召喚する。１０００ライフポイントを払う事で、お互いの手札とフィールド上に存在する全てのカードを墓地に送る。この効果で墓地に送ったカード１枚につき相手ライフに３００ポイントダメージを与える。"
@@ -18735,7 +18799,8 @@
    "condition": "ConditionFlip"
   },
   "traits": {
-   "can_flip_face_down": 1
+   "can_flip_face_down": true,
+   "burn": 1000
   },
   "subtypes": [
    "effect"
@@ -18852,6 +18917,9 @@
   "subtypes": [
    "effect"
   ],
+  "traits": {
+   "piercing_damage": true
+  },
   "name_jp": "暗黒ドリケラトプス",
   "description_jp": "このカードが守備表示モンスターを攻撃した時、このカードの攻撃力が守備表示モンスターの守備力を越えていれば、その数値だけ相手ライフに戦闘ダメージを与える。"
  },
@@ -18971,7 +19039,7 @@
    "effect"
   ],
   "traits": {
-   "attacks_twice": 1
+   "attacks_twice": true
   },
   "name_jp": "不意打ち又佐",
   "description_jp": "このカードは１度のバトルフェイズ中に２回攻撃する事ができる。このカードは表側表示でフィールド上に存在する限り、コントロールを変更する事はできない。"
@@ -19594,7 +19662,7 @@
    "effect"
   ],
   "traits": {
-   "once_per_turn_effect": 1
+   "once_per_turn_effect": true
   },
   "name_jp": "ブローバック・ドラゴン",
   "description_jp": "コイントスを３回行う。その内２回以上が表だった場合、相手フィールド上に存在するカード１枚を選択して破壊する。この効果は１ターンに１度だけ自分のメインフェイズに使用する事ができる。"
@@ -19640,12 +19708,14 @@
    "def": 200
   },
   "effect": {
-   "handler": "EffectBurn",
    "flags": 524288
   },
   "subtypes": [
    "effect"
   ],
+  "traits": {
+   "burn": 1000
+  },
   "name_jp": "原子ホタル",
   "description_jp": "フィールド上に表側表示で存在するこのカードを戦闘で破壊したプレイヤーは、１０００ポイントダメージを受ける。"
  },
@@ -19671,7 +19741,7 @@
    "effect"
   ],
   "traits": {
-   "attacks_twice": 1
+   "attacks_twice": true
   },
   "name_jp": "マーメイド・ナイト",
   "description_jp": "<umi>がフィールド上に存在する限り、このカードは一度のバトルフェイズ中に２回攻撃をする事ができる。"
@@ -19815,8 +19885,8 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "大天使ゼラート",
   "description_jp": "このカードは通常召喚できない。このカードは<the_sanctuary_in_the_sky>がフィールド上に存在し、自分フィールド上に表側表示で存在する<warrior_of_zera>１体を生け贄に捧げた場合のみ特殊召喚できる。光属性のモンスターカード１枚を手札から墓地に捨てる事で、相手フィールド上に存在する全てのモンスターを破壊する。この効果は自分フィールド上に<the_sanctuary_in_the_sky>が存在しなければ適用できない。"
@@ -20073,11 +20143,13 @@
    2,
    2
   ],
-  "effect": "EffectBurn",
   "password_cost": 5000,
   "subtypes": [
    "effect"
   ],
+  "traits": {
+   "burn": 1000
+  },
   "name_jp": "マシュマロン",
   "description_jp": "裏側表示のこのカードを攻撃したモンスターのコントローラーは、ダメージ計算後に１０００ポイントダメージを受ける。このカードは戦闘によっては破壊されない。（ダメージ計算は適用する）"
  },
@@ -20272,9 +20344,9 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1,
-   "no_own_summon_rule": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true,
+   "no_own_summon_rule": true
   },
   "name_jp": "スピリッツ・オブ・ファラオ",
   "description_jp": "このカードは通常召喚できない。<the_first_sarcophagus>の効果でのみ特殊召喚する事ができる。このカードが特殊召喚に成功した時、自分の墓地からレベル２以下のアンデット族通常モンスターを４体まで特殊召喚する事ができる。"
@@ -20421,7 +20493,7 @@
    "effect"
   ],
   "traits": {
-   "once_per_turn_effect": 1
+   "once_per_turn_effect": true
   },
   "name_jp": "サンド・ギャンブラー",
   "description_jp": "コイントスを３回行う。３回とも表だった場合、相手フィールド上モンスターを全て破壊する。３回とも裏だった場合、自分フィールド上モンスターを全て破壊する。この効果は１ターンに１度だけ自分のメインフェイズに使用する事ができる。"
@@ -20739,7 +20811,7 @@
    "select_target": "SelectTargetGraveyardCard"
   },
   "traits": {
-   "targets_graveyard": 1
+   "targets_graveyard": true
   },
   "name_jp": "蘇りし魂",
   "description_jp": "自分の墓地から通常モンスター１体を守備表示で特殊召喚する。このカードがフィールド上に存在しなくなった時、そのモンスターを破壊する。そのモンスターが破壊された時このカードを破壊する。"
@@ -20776,7 +20848,7 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_normal_summoned": 1
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "レアメタル・ドラゴン",
   "description_jp": "このカードは通常召喚できない。"
@@ -20896,9 +20968,9 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "no_own_summon_rule": 1,
-   "quick_effect": 1
+   "cannot_be_special_summoned": true,
+   "no_own_summon_rule": true,
+   "quick_effect": true
   },
   "name_jp": "スフィンクス・アンドロジュネス",
   "description_jp": "このカードは通常召喚できない。自分フィールド上の<andro_sphinx>と<sphinx_teleia>が同時に破壊された時、５００ライフポイントを払う事でのみ手札またはデッキから特殊召喚する事ができる。このカードが特殊召喚に成功した時、５００ライフポイントを払う事で、エンドフェイズ終了時までこのカードの攻撃力は３０００ポイントアップする。"
@@ -21273,8 +21345,8 @@
   ],
   "traits": {
    "fusion_material_count": 3,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "おジャマ・キング",
   "description_jp": "<ojama_green>＋<ojama_yellow>＋<ojama_black>このカードがフィールド上に表側表示で存在する限り、相手のモンスターカードゾーンを３カ所まで使用不可能にする。"
@@ -21299,8 +21371,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "マスター・オブ・ＯＺ",
   "description_jp": "<big_koala>＋<des_kangaroo>"
@@ -21325,8 +21397,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "クリッチー",
   "description_jp": "<sangan>＋<witch_of_the_black_forest>"
@@ -21583,8 +21655,8 @@
    "condition": "ConditionOnSummon"
   },
   "traits": {
-   "trap_monster": 1,
-   "stays_on_field": 1
+   "trap_monster": true,
+   "stays_on_field": true
   },
   "name_jp": "機動砦　ストロング・ホールド",
   "description_jp": "このカードは発動後モンスターカード（機械族・地・星４・攻０／守２０００）となり、自分のモンスターカードゾーンに守備表示で特殊召喚する。自分フィールド上に<green_gadget><red_gadget><yellow_gadget>が全て表側表示で存在する限り、このカードの攻撃力は３０００になる。（このカードは罠カードとしても扱う）"
@@ -21769,7 +21841,7 @@
    "effect"
   ],
   "traits": {
-   "once_per_turn_effect": 1
+   "once_per_turn_effect": true
   },
   "name_jp": "創世神",
   "description_jp": "自分の墓地からモンスターを１体選択する。手札を１枚墓地に送り、選択したモンスター１体を特殊召喚する。この効果は１ターンに１度しか使用できない。このカードは墓地からの特殊召喚はできない。"
@@ -22155,7 +22227,7 @@
    "effect"
   ],
   "traits": {
-   "quick_effect": 1
+   "quick_effect": true
   },
   "name_jp": "トラップ処理班　Ａチーム",
   "description_jp": "この効果は相手ターンでも使用する事ができる。相手が罠カードを発動した時、表側表示のこのカードを生け贄に捧げる事で罠カードの発動を無効にし、それを破壊する。"
@@ -22183,7 +22255,7 @@
    "effect"
   ],
   "traits": {
-   "once_per_turn_effect": 1
+   "once_per_turn_effect": true
   },
   "name_jp": "錬金生物　ホムンクルス",
   "description_jp": "このモンスターの属性を変更する事ができる。この効果は１ターンに１度だけ使用する事ができる。"
@@ -22216,9 +22288,9 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1,
-   "targets_graveyard": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true,
+   "targets_graveyard": true
   },
   "name_jp": "闇魔界の竜騎士　ダークソード",
   "description_jp": "<dark_blade>＋<pitch_dark_dragon>このカードが相手に戦闘ダメージを与える度に、相手の墓地から３枚までモンスターカードを選択し、ゲームから除外する事ができる。"
@@ -22252,8 +22324,8 @@
   ],
   "traits": {
    "fusion_material_count": 3,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "キング・もけもけ",
   "description_jp": "<mokey_mokey>＋<mokey_mokey>＋<mokey_mokey>このカードがフィールド上から離れた時、自分の墓地に存在する<mokey_mokey>を可能な限り特殊召喚する事ができる。"
@@ -22467,7 +22539,7 @@
    "effect"
   ],
   "traits": {
-   "once_per_turn_effect": 1
+   "once_per_turn_effect": true
   },
   "name_jp": "キャッスル・ゲート",
   "description_jp": "このカードは戦闘によっては破壊されない。このカードが表側攻撃表示の時、自分フィールド上のレベル５以下のモンスター１体を生け贄に捧げる事によって、そのモンスターの元々の攻撃力分ダメージを相手ライフに与える。この効果は１ターンに１度しか使用できない。"
@@ -22700,7 +22772,7 @@
    "effect"
   ],
   "traits": {
-   "unlimited_spell_counters": 1
+   "unlimited_spell_counters": true
   },
   "name_jp": "ブラッド・マジシャン−煉獄の魔術師−",
   "description_jp": "魔法カードが発動する度にこのカードに魔力カウンターを１個乗せる。魔力カウンターを任意の個数取り除く事で、取り除いた数×７００ポイント以下の攻撃力を持つフィールド上の表側表示モンスター１体を破壊する。"
@@ -22736,7 +22808,7 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1
+   "cannot_be_special_summoned": true
   },
   "name_jp": "剣聖−ネイキッド・ギア・フリード",
   "description_jp": "このカードは通常召喚できない。このカードは<release_restraint>の効果でのみ特殊召喚する事ができる。このカードが装備カードを装備した時、相手フィールド上モンスター１体を破壊する。"
@@ -22782,7 +22854,7 @@
    "select_target": "SelectTargetFlip"
   },
   "traits": {
-   "can_flip_face_down": 1
+   "can_flip_face_down": true
   },
   "subtypes": [
    "effect"
@@ -22812,7 +22884,7 @@
    "effect"
   ],
   "traits": {
-   "once_per_turn_effect": 1
+   "once_per_turn_effect": true
   },
   "name_jp": "暴れ牛鬼",
   "description_jp": "コイントスで裏表を当てる。当たった場合、相手ライフに１０００ポイントダメージを与える。ハズレの場合、自分は１０００ポイントダメージを受ける。この効果は１ターンに１度だけ自分のメインフェイズに使用する事ができる。"
@@ -22844,10 +22916,10 @@
    "effect"
   ],
   "traits": {
-   "once_per_turn_effect": 1,
+   "once_per_turn_effect": true,
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "ガトリング・ドラゴン",
   "description_jp": "<barrel_dragon>＋<blowback_dragon>コイントスを３回行う。表が出た数だけ、フィールド上のモンスターを破壊する。この効果は１ターンに１度だけ自分のメインフェイズに使用する事ができる。"
@@ -22951,7 +23023,7 @@
    "select_target": "SelectTargetGraveyardCard"
   },
   "traits": {
-   "targets_graveyard": 1
+   "targets_graveyard": true
   },
   "name_jp": "契約の履行",
   "description_jp": "８００ライフポイントを払う。自分の墓地から儀式モンスター１体を選択して自分フィールド上に特殊召喚し、このカードを装備する。このカードが破壊された時、装備モンスターをゲームから除外する。"
@@ -22973,7 +23045,7 @@
    "select_target": "SelectTargetGraveyardCard"
   },
   "traits": {
-   "targets_graveyard": 1
+   "targets_graveyard": true
   },
   "name_jp": "再融合",
   "description_jp": "８００ライフポイントを払う。自分の墓地から融合モンスター１体を選択して自分フィールド上に特殊召喚し、このカードを装備する。このカードが破壊された時、装備モンスターをゲームから除外する。"
@@ -23169,8 +23241,8 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "真紅眼の闇竜",
   "description_jp": "このカードは通常召喚できない。自分フィールド上に存在する<red_eyes_b_dragon>１体を生け贄に捧げた場合のみ特殊召喚する事ができる。このカードの攻撃力は、自分の墓地のドラゴン族モンスター１体につき３００ポイントアップする。"
@@ -23315,8 +23387,9 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "no_own_summon_rule": 1
+   "cannot_be_special_summoned": true,
+   "no_own_summon_rule": true,
+   "piercing_damage": true
   },
   "name_jp": "古代の機械巨人",
   "description_jp": "このカードは特殊召喚できない。このカードが守備表示モンスターを攻撃した時、このカードの攻撃力が守備表示モンスターの守備力を越えていれば、その数値だけ相手ライフに戦闘ダメージを与える。このカードが攻撃する場合、相手はダメージステップ終了時まで魔法・罠カードを発動できない。"
@@ -23339,8 +23412,8 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "no_own_summon_rule": 1
+   "cannot_be_special_summoned": true,
+   "no_own_summon_rule": true
   },
   "name_jp": "古代の機械獣",
   "description_jp": "このカードは特殊召喚できない。このカードが戦闘によって破壊した相手効果モンスターの効果は無効化される。このカードが攻撃する場合、相手はダメージステップ終了時まで魔法・罠カードを発動できない。"
@@ -23408,7 +23481,7 @@
    "effect"
   ],
   "traits": {
-   "variable_atk_def": 1
+   "variable_atk_def": true
   },
   "name_jp": "ロストガーディアン",
   "description_jp": "このカードの元々の守備力は、自分が除外している岩石族モンスターの数×７００ポイントの数値になる。"
@@ -23432,7 +23505,7 @@
    "condition": "ConditionTurnFaceDown"
   },
   "traits": {
-   "can_flip_face_down": 1
+   "can_flip_face_down": true
   },
   "subtypes": [
    "effect"
@@ -23462,9 +23535,9 @@
    "effect"
   ],
   "traits": {
-   "variable_atk_def": 1,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "variable_atk_def": true,
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "メガロック・ドラゴン",
   "description_jp": "このカードは通常召喚できない。自分の墓地に存在する岩石族モンスターを除外する事でのみ特殊召喚できる。このカードの元々の攻撃力と守備力は、特殊召喚時に除外した岩石族モンスターの数×７００ポイントの数値になる。"
@@ -23483,10 +23556,12 @@
    "atk": 1000,
    "def": 1900
   },
-  "effect": "EffectBurn",
   "subtypes": [
    "effect"
   ],
+  "traits": {
+   "burn": 500
+  },
   "name_jp": "マイン・ゴーレム",
   "description_jp": "このカードが戦闘によって墓地に送られた時、相手ライフに５００ポイントダメージを与える。"
  },
@@ -23534,9 +23609,9 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1,
-   "attacks_twice": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true,
+   "attacks_twice": true
   },
   "name_jp": "マスターモンク",
   "description_jp": "このカードは通常召喚できない。自分フィールド上に存在する<monk_fighter>１体を生け贄に捧げた場合のみ特殊召喚する事ができる。このカードは１ターンに２回攻撃をする事ができる。"
@@ -23562,7 +23637,7 @@
    "select_target": "SelectTargetFlip"
   },
   "traits": {
-   "can_flip_face_down": 1
+   "can_flip_face_down": true
   },
   "subtypes": [
    "effect"
@@ -23591,7 +23666,7 @@
    "select_target": "SelectTargetFlip"
   },
   "traits": {
-   "can_flip_face_down": 1
+   "can_flip_face_down": true
   },
   "subtypes": [
    "effect"
@@ -23710,7 +23785,7 @@
    "effect"
   ],
   "traits": {
-   "variable_atk_def": 1
+   "variable_atk_def": true
   },
   "name_jp": "ワイトキング",
   "description_jp": "このカードの元々の攻撃力は、自分の墓地に存在する<~><skull_servant>の数×１０００ポイントの数値になる。このカードが戦闘によって破壊され墓地へ送られた時、自分の墓地の<~>または<skull_servant>１体をゲームから除外する事で、このカードを特殊召喚する。"
@@ -23741,9 +23816,9 @@
    "effect"
   ],
   "traits": {
-   "once_per_turn_effect": 1,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "once_per_turn_effect": true,
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "大邪神　レシェフ",
   "description_jp": "<final_ritual_of_the_ancients>により降臨。手札の魔法カードを１枚捨てる。相手フィールド上モンスター１体のコントロールをエンドフェイズ時まで得る。この効果は１ターンに１度だけ使用する事ができる。"
@@ -23767,8 +23842,8 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "精霊術師　ドリアード",
   "description_jp": "<doriados_blessing>により降臨。このカードの属性は{name 風}{name 水}{name 炎}{name 地}としても扱う。"
@@ -23798,9 +23873,9 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1,
-   "no_own_summon_rule": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true,
+   "no_own_summon_rule": true
   },
   "name_jp": "Ｅ・ＨＥＲＯ　フレイム・ウィングマン",
   "description_jp": "<elemental_hero_avian>＋<elemental_hero_burstinatrix>このモンスターは融合召喚でしか特殊召喚できない。このカードが戦闘によってモンスターを破壊し墓地へ送った時、破壊したモンスターの攻撃力分のダメージを相手ライフに与える。"
@@ -23835,11 +23910,11 @@
    "effect"
   ],
   "traits": {
-   "once_per_turn_effect": 1,
+   "once_per_turn_effect": true,
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1,
-   "no_own_summon_rule": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true,
+   "no_own_summon_rule": true
   },
   "name_jp": "Ｅ・ＨＥＲＯ　サンダー・ジャイアント",
   "description_jp": "<elemental_hero_sparkman>＋<elemental_hero_clayman>このモンスターは融合召喚でしか特殊召喚できない。自分の手札を１枚捨てる事で、フィールド上に表側表示で存在する元々の攻撃力がこのカードの攻撃力よりも低いモンスター１体を選択して破壊する。この効果は１ターンに１度だけ自分のメインフェイズに使用する事ができる。"
@@ -24151,8 +24226,8 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "海竜神−ネオダイダロス",
   "description_jp": "このカードは通常召喚できない。自分フィールド上に存在する<levia_dragon_daedalus>１体を生け贄に捧げた場合のみ特殊召喚する事ができる。自分フィールド上に存在する<umi>を墓地に送る事で、このカードを除くお互いの手札とフィールド上のカードを全て墓地へ送る。"
@@ -24197,7 +24272,7 @@
    "effect"
   ],
   "traits": {
-   "once_per_turn_effect": 1
+   "once_per_turn_effect": true
   },
   "name_jp": "パトロイド",
   "description_jp": "相手フィールド上にセットされているカードを１枚めくり、確認した後元に戻す。この効果は１ターンに１度だけ自分のメインフェイズに発動する事ができる。"
@@ -24220,7 +24295,7 @@
    "effect"
   ],
   "traits": {
-   "once_per_turn_effect": 1
+   "once_per_turn_effect": true
   },
   "name_jp": "ジャイロイド",
   "description_jp": "このカードは１ターンに１度だけ、戦闘によっては破壊されない。（ダメージ計算は適用する）"
@@ -24378,8 +24453,8 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "スチームジャイロイド",
   "description_jp": "<gyroid>＋<steamroid>"
@@ -24413,10 +24488,10 @@
    "effect"
   ],
   "traits": {
-   "variable_atk_def": 1,
+   "variable_atk_def": true,
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   },
   "name_jp": "ユーフォロイド・ファイター",
   "description_jp": "<uforoid>＋{name 戦士族モンスター}　このモンスターの融合召喚は、上記のカードでしか行えない。このカードの元々の攻撃力・守備力は、融合素材にしたモンスター２体の元々の攻撃力を合計した数値になる。"
@@ -24445,9 +24520,9 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1,
-   "attacks_twice": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true,
+   "attacks_twice": true
   },
   "name_jp": "サイバー・ツイン・ドラゴン",
   "description_jp": "<cyber_dragon>＋<cyber_dragon>このモンスターの融合召喚は、上記のカードでしか行えない。このカードは一度のバトルフェイズ中に２回攻撃する事ができる。"
@@ -24477,8 +24552,9 @@
   ],
   "traits": {
    "fusion_material_count": 3,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true,
+   "piercing_damage": true
   },
   "name_jp": "サイバー・エンド・ドラゴン",
   "description_jp": "<cyber_dragon>＋<cyber_dragon>＋<cyber_dragon>このモンスターの融合召喚は、上記のカードでしか行えない。このカードが守備表示モンスターを攻撃した時、その守備力を攻撃力が超えていれば、その数値だけ相手ライフに戦闘ダメージを与える。"
@@ -24547,9 +24623,9 @@
    "effect"
   ],
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1,
-   "quick_effect": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true,
+   "quick_effect": true
   },
   "name_jp": "ハネクリボー　ＬＶ１０",
   "description_jp": "このカードは通常召喚できない。このカードは<transcendent_wings>の効果でのみ特殊召喚する事ができる。自分フィールド上に表側表示で存在するこのカードを生け贄に捧げる事で、相手フィールド上の攻撃表示モンスターを全て破壊し、破壊したモンスターの元々の攻撃力の合計分のダメージを相手ライフに与える。この効果は相手バトルフェイズ中のみ発動する事ができる。"
@@ -24742,7 +24818,7 @@
    "effect"
   ],
   "traits": {
-   "defense_after_attack": 1
+   "defense_after_attack": true
   },
   "name_jp": "ゴブリンエリート部隊",
   "description_jp": "このカードは攻撃した場合、バトルフェイズ終了時に守備表示になる。次の自分のターン終了時までこのカードは表示形式を変更できない。"
@@ -24771,7 +24847,7 @@
    "effect"
   ],
   "traits": {
-   "once_per_turn_effect": 1
+   "once_per_turn_effect": true
   },
   "name_jp": "巨大戦艦　クリスタル・コア",
   "description_jp": "このカードの召喚時にカウンターを３つ置く。このカードは戦闘によっては破壊されない。戦闘を行った場合、ダメージステップ終了時にこのカードのカウンターを１つ取り除く。カウンターのない状態で戦闘を行った場合、ダメージステップ終了時にこのカードを破壊する。１ターンに１度だけ自分のメインフェイズに、相手フィールド上の表側攻撃表示モンスター１体を表側守備表示にする事ができる。"
@@ -24830,7 +24906,7 @@
    "effect"
   ],
   "traits": {
-   "defense_after_attack": 1
+   "defense_after_attack": true
   },
   "name_jp": "不屈闘士レイレイ",
   "description_jp": "このカードは攻撃した場合、バトルフェイズ終了時に守備表示になる。次の自分のターン終了時までこのカードは表示形式を変更できない。"
@@ -24869,7 +24945,7 @@
    "union"
   ],
   "traits": {
-   "once_per_turn_effect": 1
+   "once_per_turn_effect": true
   },
   "name_jp": "守護霊アイリン",
   "description_jp": "１ターンに１度だけ自分のメインフェイズに装備カード扱いとして自分の<indomitable_fighter_lei_lei>に装備、または装備を解除して表側攻撃表示で特殊召喚する事ができる。この効果で装備カード扱いになっている時のみ、装備モンスターの表示形式を１ターンに１度だけ変更する事ができる。（１体のモンスターが装備できるユニオンは１枚まで。装備モンスターが戦闘によって破壊される場合は、代わりにこのカードを破壊する。）"
@@ -25006,7 +25082,7 @@
    "effect"
   ],
   "traits": {
-   "variable_atk_def": 1
+   "variable_atk_def": true
   },
   "name_jp": "ディノインフィニティ",
   "description_jp": "このカードの元々の攻撃力は、ゲームから除外された自分が持ち主の恐竜族モンスターの数×１０００ポイントの数値になる。"
@@ -25086,7 +25162,7 @@
    "effect"
   ],
   "traits": {
-   "once_per_turn_effect": 1
+   "once_per_turn_effect": true
   },
   "name_jp": "Ｄ・Ｄ・Ｍ",
   "description_jp": "手札の魔法カードを１枚捨てる。ゲームから除外された自分が持ち主のモンスター１体を特殊召喚する。この効果は１ターンに１度だけ自分のメインフェイズに発動する事ができる。"
@@ -25435,9 +25511,9 @@
   ],
   "traits": {
    "fusion_material_count": 2,
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1,
-   "no_own_summon_rule": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true,
+   "no_own_summon_rule": true
   },
   "name_jp": "Ｅ・ＨＥＲＯ　シャイニング・フレア・ウィングマン",
   "description_jp": "<elemental_hero_flame_wingman>＋<elemental_hero_sparkman>このモンスターは融合召喚でしか特殊召喚できない。このカードの攻撃力は、自分の墓地の{name Ｅ・ＨＥＲＯ}という名のついたカード１枚につき３００ポイントアップする。このカードが戦闘によってモンスターを破壊し墓地へ送った時、破壊したモンスターの攻撃力分のダメージを相手ライフに与える。"

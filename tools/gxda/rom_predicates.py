@@ -49,7 +49,11 @@ NUM_CARDS = 1200
 # The others stand in switches of the functions that use them, not of predicates.
 KEPT_TRAITS = (
     'no_own_summon_rule', 'quick_effect', 'trap_monster', 'stays_on_field',
-    'defense_after_attack', 'attacks_twice', 'targets_graveyard', 'destroys_spell_trap')
+    'defense_after_attack', 'attacks_twice', 'targets_graveyard', 'destroys_spell_trap',
+    'piercing_damage', 'burn', 'gain_lp')
+
+# Every other trait is true or absent.
+NUMBER_TRAITS = ('toon_class', 'spell_counter_limit', 'fusion_material_count', 'burn', 'gain_lp')
 
 
 def _signed(value: int, bits: int) -> int:
@@ -461,7 +465,7 @@ def _set_prop(card: dict, name: str, value) -> None:
     else:
         traits = card.get('traits', {})
         if value:
-            traits[name] = value
+            traits[name] = value if name in NUMBER_TRAITS else True
         else:
             traits.pop(name, None)
         if traits:

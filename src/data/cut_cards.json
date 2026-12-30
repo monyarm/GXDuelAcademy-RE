@@ -11,19 +11,19 @@
  {
   "ordinal": 4062,
   "traits": {
-   "cannot_be_special_summoned": 1
+   "cannot_be_special_summoned": true
   }
  },
  {
   "ordinal": 4063,
   "traits": {
-   "cannot_be_special_summoned": 1
+   "cannot_be_special_summoned": true
   }
  },
  {
   "ordinal": 4073,
   "traits": {
-   "cannot_be_special_summoned": 1
+   "cannot_be_special_summoned": true
   }
  },
  {
@@ -35,7 +35,7 @@
    "select_target": "SelectTargetEquip"
   },
   "traits": {
-   "stays_on_field": 1
+   "stays_on_field": true
   }
  },
  {
@@ -90,9 +90,9 @@
  {
   "ordinal": 4375,
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1,
-   "no_own_summon_rule": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true,
+   "no_own_summon_rule": true
   }
  },
  {
@@ -107,7 +107,7 @@
  {
   "ordinal": 4380,
   "traits": {
-   "cannot_be_special_summoned": 1
+   "cannot_be_special_summoned": true
   }
  },
  {
@@ -140,7 +140,9 @@
  },
  {
   "ordinal": 4540,
-  "effect": "EffectBurn"
+  "traits": {
+   "burn": 1000
+  }
  },
  {
   "ordinal": 4553
@@ -397,7 +399,7 @@
    "flip"
   ],
   "traits": {
-   "targets_graveyard": 1
+   "targets_graveyard": true
   }
  },
  {
@@ -406,13 +408,13 @@
  {
   "ordinal": 4940,
   "traits": {
-   "destroys_spell_trap": 1
+   "destroys_spell_trap": true
   }
  },
  {
   "ordinal": 4941,
   "traits": {
-   "destroys_spell_trap": 1
+   "destroys_spell_trap": true
   }
  },
  {
@@ -471,7 +473,7 @@
    "def": "X000"
   },
   "traits": {
-   "variable_atk_def": 1
+   "variable_atk_def": true
   }
  },
  {
@@ -481,7 +483,7 @@
    "def": "????"
   },
   "traits": {
-   "variable_atk_def": 1
+   "variable_atk_def": true
   }
  },
  {
@@ -600,14 +602,14 @@
    "can_target": "CanTargetEquip"
   },
   "traits": {
-   "cannot_be_special_summoned": 1
+   "cannot_be_special_summoned": true
   }
  },
  {
   "ordinal": 5098,
   "effect": "EffectCut5098",
   "traits": {
-   "stays_on_field": 1
+   "stays_on_field": true
   }
  },
  {
@@ -738,8 +740,8 @@
    "select_target": "SelectTargetTakeControl"
   },
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true
   }
  },
  {
@@ -800,7 +802,7 @@
  {
   "ordinal": 5275,
   "traits": {
-   "stays_on_field": 1
+   "stays_on_field": true
   }
  },
  {
@@ -1101,13 +1103,13 @@
  {
   "ordinal": 5415,
   "traits": {
-   "can_flip_face_down": 1
+   "can_flip_face_down": true
   }
  },
  {
   "ordinal": 5416,
   "traits": {
-   "can_flip_face_down": 1
+   "can_flip_face_down": true
   }
  },
  {
@@ -1118,15 +1120,15 @@
   "ordinal": 5428,
   "effect": "EffectPassive",
   "traits": {
-   "can_flip_face_down": 1,
-   "cannot_be_special_summoned": 1
+   "can_flip_face_down": true,
+   "cannot_be_special_summoned": true
   }
  },
  {
   "ordinal": 5429,
   "effect": "EffectCut5429",
   "traits": {
-   "can_flip_face_down": 1
+   "can_flip_face_down": true
   }
  },
  {
@@ -1247,7 +1249,7 @@
    "condition": "ConditionCut5530"
   },
   "traits": {
-   "cannot_be_special_summoned": 1
+   "cannot_be_special_summoned": true
   }
  },
  {
@@ -1384,9 +1386,9 @@
  {
   "ordinal": 5700,
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "cannot_be_normal_summoned": 1,
-   "no_own_summon_rule": 1
+   "cannot_be_special_summoned": true,
+   "cannot_be_normal_summoned": true,
+   "no_own_summon_rule": true
   }
  },
  {
@@ -1411,7 +1413,7 @@
    "def": "0"
   },
   "traits": {
-   "variable_atk_def": 1
+   "variable_atk_def": true
   }
  },
  {
@@ -1468,7 +1470,7 @@
  {
   "ordinal": 5777,
   "traits": {
-   "cannot_be_special_summoned": 1
+   "cannot_be_special_summoned": true
   }
  },
  {
@@ -1512,22 +1514,22 @@
  {
   "ordinal": 5868,
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "no_own_summon_rule": 1
+   "cannot_be_special_summoned": true,
+   "no_own_summon_rule": true
   }
  },
  {
   "ordinal": 5925,
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "no_own_summon_rule": 1
+   "cannot_be_special_summoned": true,
+   "no_own_summon_rule": true
   }
  },
  {
   "ordinal": 5929,
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "no_own_summon_rule": 1
+   "cannot_be_special_summoned": true,
+   "no_own_summon_rule": true
   }
  },
  {
@@ -1537,13 +1539,13 @@
    "condition": "ConditionOnSummon"
   },
   "traits": {
-   "trap_monster": 1
+   "trap_monster": true
   }
  },
  {
   "ordinal": 5996,
   "traits": {
-   "cannot_be_special_summoned": 1
+   "cannot_be_special_summoned": true
   }
  },
  {
@@ -1566,13 +1568,13 @@
  {
   "ordinal": 6082,
   "traits": {
-   "cannot_be_special_summoned": 1
+   "cannot_be_special_summoned": true
   }
  },
  {
   "ordinal": 6086,
   "traits": {
-   "cannot_be_special_summoned": 1
+   "cannot_be_special_summoned": true
   }
  },
  {
@@ -1587,7 +1589,7 @@
  {
   "ordinal": 6100,
   "traits": {
-   "cannot_be_special_summoned": 1
+   "cannot_be_special_summoned": true
   }
  },
  {
@@ -1621,7 +1623,7 @@
  {
   "ordinal": 6107,
   "traits": {
-   "cannot_be_special_summoned": 1
+   "cannot_be_special_summoned": true
   }
  },
  {
@@ -1653,7 +1655,7 @@
  {
   "ordinal": 6166,
   "traits": {
-   "cannot_be_special_summoned": 1
+   "cannot_be_special_summoned": true
   }
  },
  {
@@ -1701,7 +1703,7 @@
  {
   "ordinal": 6293,
   "traits": {
-   "cannot_be_special_summoned": 1
+   "cannot_be_special_summoned": true
   }
  },
  {
@@ -1716,7 +1718,7 @@
  {
   "ordinal": 6333,
   "traits": {
-   "can_flip_face_down": 1
+   "can_flip_face_down": true
   }
  },
  {
@@ -1746,8 +1748,8 @@
  {
   "ordinal": 6368,
   "traits": {
-   "cannot_be_special_summoned": 1,
-   "no_own_summon_rule": 1
+   "cannot_be_special_summoned": true,
+   "no_own_summon_rule": true
   }
  },
  {

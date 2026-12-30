@@ -1,5 +1,6 @@
 #include "global.h"
 #include "card_ids.h"
+#include "card_predicates/each_gain_lp.inc"
 #include "game/action.h"
 #include "game/card.h"
 #include "game/duel.h"
@@ -18,6 +19,10 @@ static inline u32 TargetNumber(struct CardEffectArgs *args, u32 n) {
     return TARGETS_AS_NUMBER(args, n * 2);
 }
 
+#define GAIN_LP(amount)                   \
+    GainLifePoints(args->player, amount); \
+    return EFFECT_HANDLER_STEP_DONE;
+
 enum EffectHandlerStep EffectGainLp(struct CardEffectArgs *args)
 {
     s32 i, j, player;
@@ -26,31 +31,7 @@ enum EffectHandlerStep EffectGainLp(struct CardEffectArgs *args)
 
     if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
-        case CARD_MOOYAN_CURRY:
-        case CARD_MARIE_THE_FALLEN_ONE:
-            GainLifePoints(args->player, 200);
-            return EFFECT_HANDLER_STEP_DONE;
-        case CARD_BLUE_MEDICINE:
-            GainLifePoints(args->player, 400);
-            return EFFECT_HANDLER_STEP_DONE;
-        case CARD_MYSTERIOUS_PUPPETEER:
-        case CARD_RED_MEDICINE:
-            GainLifePoints(args->player, 500);
-            return EFFECT_HANDLER_STEP_DONE;
-        case CARD_GOBLINS_SECRET_REMEDY:
-            GainLifePoints(args->player, 600);
-            return EFFECT_HANDLER_STEP_DONE;
-        case CARD_SOUL_OF_THE_PURE:
-        case CARD_CURE_MERMAID:
-            GainLifePoints(args->player, 800);
-            return EFFECT_HANDLER_STEP_DONE;
-        case CARD_DIAN_KETO_THE_CURE_MASTER:
-        case CARD_SKULL_MARK_LADYBUG:
-            GainLifePoints(args->player, 1000);
-            return EFFECT_HANDLER_STEP_DONE;
-        case CARD_ZOLGA:
-            GainLifePoints(args->player, 2000);
-            return EFFECT_HANDLER_STEP_DONE;
+        EACH_GAIN_LP(GAIN_LP)
         case CARD_RAIN_OF_MERCY:
             /* what GainLifePoints does, but both players gain before the first Fire Princess answers */
             for (i = 0; i < 2; i++) {

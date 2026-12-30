@@ -274,6 +274,8 @@ def main() -> int:
     cut = rom_predicates.attach_traits(cards, cut)
     rom_predicates.verify_traits(cards, cut)
     rom_predicates.restore_traits(cards + cut, kept)
+    for card in cards + cut:
+        card_tables.drop_trait_handler(card)
     with open(out_path, 'w', encoding='utf-8') as f:
         json.dump(cards, f, ensure_ascii=False, indent=1)
         f.write('\n')

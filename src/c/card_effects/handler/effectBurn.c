@@ -1,5 +1,6 @@
 #include "global.h"
 #include "card_ids.h"
+#include "card_predicates/each_burn.inc"
 #include "game/action.h"
 #include "game/card.h"
 #include "game/duel.h"
@@ -11,6 +12,10 @@
 s32 GetOriginalAtk(u32 location);
 void InflictDamage(s32 player, s32 amount);
 
+#define BURN(amount)                               \
+    InflictDamage(OPPONENT(args->player), amount); \
+    break;
+
 /* damage by a number that is part of the card */
 enum EffectHandlerStep EffectBurn(struct CardEffectArgs *args)
 {
@@ -18,39 +23,7 @@ enum EffectHandlerStep EffectBurn(struct CardEffectArgs *args)
 
     if (args->negated) return EFFECT_HANDLER_STEP_DONE;
     switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
-        case CARD_SPARKS:
-            InflictDamage(OPPONENT(args->player), 200);
-            break;
-        case CARD_RAIMEI:
-            InflictDamage(OPPONENT(args->player), 300);
-            break;
-        case CARD_HINOTAMA:
-        case CARD_POISON_MUMMY:
-        case CARD_GRAVEKEEPERS_CURSE:
-        case CARD_MINE_GOLEM:
-            InflictDamage(OPPONENT(args->player), 500);
-            break;
-        case CARD_FINAL_FLAME:
-            InflictDamage(OPPONENT(args->player), 600);
-            break;
-        case CARD_OOKAZI:
-        case CARD_LADY_ASSAILANT_OF_FLAMES:
-        case CARD_FIRE_SORCERER:
-            InflictDamage(OPPONENT(args->player), 800);
-            break;
-        case CARD_ORD_4540:
-        case CARD_METEOR_OF_DESTRUCTION:
-        case CARD_STEALTH_BIRD:
-        case CARD_ATOMIC_FIREFLY:
-        case CARD_MARSHMALLON:
-            InflictDamage(OPPONENT(args->player), 1000);
-            break;
-        case CARD_INFERNO:
-            InflictDamage(OPPONENT(args->player), 1500);
-            break;
-        case CARD_BLASTING_THE_RUINS:
-            InflictDamage(OPPONENT(args->player), 3000);
-            break;
+        EACH_BURN(BURN)
         case CARD_TREMENDOUS_FIRE:
             InflictDamage(OPPONENT(args->player), 1000);
             InflictDamage(args->player, 500);
