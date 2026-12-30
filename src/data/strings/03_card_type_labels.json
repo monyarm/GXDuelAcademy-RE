@@ -488,6 +488,7 @@
    "jp": "不正解"
   },
   {
+   "label": "str_time_passed",
    "en": "Time Passed",
    "jp": "経過時間"
   },
@@ -542,6 +543,7 @@
    "jp": "残りLP"
   },
   {
+   "label": "str_number_of_retries",
    "en": "# of Retries",
    "jp": "やりなおした回数"
   },

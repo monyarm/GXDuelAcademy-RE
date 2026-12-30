@@ -17,7 +17,7 @@ struct CardDetailScreen
     u8 unused_A[2];
     s32 atk;
     s32 def;
-    s32 text_width; /* pixel width of the card name */
+    s32 text_width;   /* pixel width of the card name */
     s32 background_x; /* BG1HOFS, advances once the text is wide enough */
     s32 text_scroll;
     s32 text_height;
@@ -27,5 +27,10 @@ struct CardDetailScreen
 ASSERT_SIZE(CardDetailScreen, 0x2C);
 
 extern struct CardDetailScreen CardDetailScreen;
+
+/* its OBJ tiles */
+#define CARD_DETAIL_STAR_TILE 1
+#define CARD_DETAIL_ICON_TILE 0x3E2
+#define CARD_DETAIL_MARK_TILE 0x3E6 /* of a Spell's or Trap's subtype */
 
 #endif

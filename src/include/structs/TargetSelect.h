@@ -80,7 +80,7 @@ struct TargetSelect
     u8 setup_done:1;
     u8 unused_20_2:1;
     u32 unused_20_3:8;
-    u32 puzzle_retries:4; /* left, 9 at first */
+    u16 puzzle_retries:4; /* made so far, at most 10 */
     enum BattlePhaseStep phase_step:8 __attribute__((packed));
     u16 phase_substep:8 __attribute__((packed));
     u16 unused_20_31:1;

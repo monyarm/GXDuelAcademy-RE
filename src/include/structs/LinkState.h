@@ -39,7 +39,7 @@ struct LinkState
     /* the record to send, its first packet with a kind and size before it */
     u16 outgoing_header;
     u16 outgoing[81];
-    u16 incoming[2][2][81]; /* two buffers that take turns, for each player */
+    u16 incoming[2][2][81]; /* two buffers that take turns, each with a record of both players */
     u8 unused_334[4];
     u8 incoming_read[2]; /* which of the two */
     u8 incoming_filled[2];
@@ -49,7 +49,7 @@ struct LinkState
     u8 packets_seen; /* packets_checked of every frame so far */
     u8 has_new_packets;
     u16 packets_checked; /* bits 0 and 1: the player's packet is whole; 4 and 5: it is not */
-    u8 sync_enabled; /* the leader sends the sync marker */
+    u8 sync_enabled;     /* the leader sends the sync marker */
     u8 unused_345;
     u16 unused_346;
     u8 unused_348[2];
