@@ -19,9 +19,6 @@ u32 GetCardFrame(s32 location);
 #define FRAME_PALETTE()   (GetCardFrame(PromptState.card) % 16 + 1)
 #define FACE_DOWN_PALETTE 2
 
-#define ICON_PALETTE        11
-#define CHOSEN_ICON_PALETTE 12
-
 #define IS_BLINKED_OFF (DuelFieldState.frames >> 1 & 1)
 
 static inline s32 BoxTop(void) {
