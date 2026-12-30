@@ -14,42 +14,42 @@ void SetLayerPosition(u16 index, u32 position) {
 }
 
 /* nothing calls these */
-void F_08002070(void) {}
-void F_08002074(void) {}
-void F_08002078(void) {}
+void LayerStub1(void) {}
+void LayerStub2(void) {}
+void LayerStub3(void) {}
 
-s32 F_0800207C(void) {
+s32 LayerStub4(void) {
     return 1;
 }
 
-s32 F_08002080(void) {
+s32 LayerStub5(void) {
     return 1;
 }
 
-s32 F_08002084(void) {
+s32 LayerStub6(void) {
     return 1;
 }
 
-s32 F_08002088(void) {
+s32 LayerStub7(void) {
     return 1;
 }
 
-s32 F_0800208C(void) {
+s32 LayerStub8(void) {
     return 0;
 }
 
-s32 F_08002090(void) {
+s32 LayerStub9(void) {
     return 1;
 }
 
-s32 F_08002094(void) {
+s32 LayerStub10(void) {
     return 1;
 }
 
-s32 F_08002098(void) {
+s32 LayerStub11(void) {
     return 1;
 }
 
-s32 F_0800209C(void) {
+s32 LayerStub12(void) {
     return 1;
 }

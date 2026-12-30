@@ -1,6 +1,6 @@
-.file "_F_080D4D78.S"
+.file "drawScaledTileOn8bpp.S"
 .thumb
-F_080D4D78:
+DrawScaledTileOn8bpp:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9

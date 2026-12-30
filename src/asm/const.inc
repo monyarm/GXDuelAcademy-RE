@@ -131,7 +131,7 @@
 .equ TimedDuelSprites, 0x0203B440 @ the timed duel selection's OAM buffer (LoadTimedDuelSelect)
 .equ CardListPicker, 0x0203B4D0
 .equ CardListQueue, 0x0203B520
-.equ MailSpeakerLayers, 0x0203B550 @ struct LayerManager of the mail speaker (F_080C23E4, PlaceMailSpeaker)
+.equ MailSpeakerLayers, 0x0203B550 @ struct LayerManager of the mail speaker (OpenNewMail, PlaceMailSpeaker)
 .equ PackOpening, 0x0203B630
 .equ PdaDuelistsScreen, 0x0203B710
 .equ ShopDialogue, 0x0203CE50     @ the shop screen's text box (LoadShopScreen)

@@ -1,6 +1,6 @@
-.file "_F_080DC664.S"
+.file "drawPicture8bpp.S"
 .thumb
-F_080DC664:
+DrawPicture8bpp:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9

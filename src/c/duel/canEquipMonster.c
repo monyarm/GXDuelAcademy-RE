@@ -12,6 +12,6 @@ u32 CanEquipMonster(u32 player, u32 unused, u32 target_player, u32 target_zone) 
 }
 
 /* nothing calls this */
-s32 F_08015A8C(void) {
+s32 EquipStub(void) {
     return 0;
 }

@@ -59,7 +59,7 @@ struct EffectContext
     u16 handler_index:8;
     u8 chain_step; /* RunChainBuilding */
     u8 unused_7CB;
-    u8 unused_7CC_0:1; /* never set; F_08059434 tests it */
+    u8 unused_7CC_0:1; /* never set; AreEventsBlocked tests it */
     u8 resolve_step:7;
     u8 unused_7CD;
     u8 players_who_drew; /* a bit per player: during the resolving effect, for Solemn Wishes */

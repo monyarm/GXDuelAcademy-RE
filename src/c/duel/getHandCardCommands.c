@@ -19,7 +19,7 @@ s32 CanPlayerSpecialSummon(u32 player);
 s32 CanSpecialSummonFromHand(u32 player, u32 location);
 s32 CountEmptyFieldSlots(u32 player);
 s32 CountMonsters(u32 player);
-s32 F_08059434(u16 a0);
+s32 AreEventsBlocked(u16 a0);
 s32 CanPayLifePoints(u32 player, u32 location, u32 amount);
 
 u32 GetHandCardCommands(s32 location, u16 timing) {
@@ -108,7 +108,7 @@ u32 GetHandCardCommands(s32 location, u16 timing) {
         CARD_STATS_SUBTYPE(card_stats[card]) == SUBTYPE_QUICK_PLAY && HasZoneForSpellTrap(0, card) &&
         CanActivateOutsideChain(0, location))
         ALLOW_COMMAND(COMMAND_ACTIVATE);
-    if (F_08059434(1)) {
+    if (AreEventsBlocked(1)) {
         FORBID_COMMAND(COMMAND_SET);
         FORBID_COMMAND(COMMAND_SUMMON);
         FORBID_COMMAND(COMMAND_SPECIAL_SUMMON);

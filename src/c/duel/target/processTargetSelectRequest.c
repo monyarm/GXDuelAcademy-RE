@@ -11,7 +11,7 @@ s32 AskForDelinquentDuoDiscard(u32 player);
 s32 BanishRandomHandCards(u32 player, u16 unused, u16 count);
 s32 CallCoinToss(u32 player);
 s32 TossThreeCoins(u32 player);
-s32 F_0806A8D4(void);
+s32 AskLevelStep(void);
 s32 AskCardType(void);
 s32 AskTypeStep(void);
 s32 AskAttributeStep(void);
@@ -64,8 +64,8 @@ s32 ProcessTargetSelectRequest(void) {
             case REQUEST_THREE_COINS:
                 done = TossThreeCoins(DUEL_FIELD->select.request_player);
                 break;
-            case 9:
-                done = F_0806A8D4();
+            case REQUEST_LEVEL:
+                done = AskLevelStep();
                 break;
             case REQUEST_CARD_TYPE:
                 done = AskCardType();

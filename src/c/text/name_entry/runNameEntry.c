@@ -5,6 +5,6 @@
 
 DEFINE_RUN_STEPS(RunNameEntry, name_entry_steps, SysState.step_1, RESET_STEPS_FROM_2())
 
-s32 F_080A95BC(void) {
+s32 NameEntryStub(void) {
     return 0;
 }

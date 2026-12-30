@@ -11,4 +11,4 @@ void DrawCenteredText(u16 shadowed, u16 x, u16 y, const char *text, u16 color, u
         DrawText(x - width / 2, y, color, text);
     }
 }
-void F_080C4900(void) {}
+void PdaStub(void) {}

@@ -13,4 +13,4 @@ s32 CanTargetSpecialSummoned(struct CardEffectArgs *args, u16 target) {
     return 1;
 }
 
-void F_0802AEB0(void) {}
+void CanTargetStub(void) {}

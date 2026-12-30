@@ -1,5 +1,6 @@
 #include "global.h"
 #include "game/gfx.h"
+#include "structs/LayerManager.h"
 
 void UpdateLayers(void);
 void SetLayerAnim(u32, u32, u32);
@@ -13,7 +14,7 @@ void DrawBioProgress(u16 done, u16 all) {
     if (width & 7) AddOamEntry(POSITION(i * 8 + 24, 112), OBJ_8x8, (width & 7) + 0x931F);
 }
 
-void F_080C22A4(void) {
+void MakeMailSpeakerTalk(void) {
     UpdateLayers();
-    SetLayerAnim(0, 6, 1);
+    SetLayerAnim(0, ANIM_MOUTH_TALKING, 1);
 }

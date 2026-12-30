@@ -17,7 +17,7 @@ void DrawHexOnMap(u16 tile, u16 position, u32 color, u16 value) {
     } while (value);
 }
 
-void F_080DEE64(void) {
+void MapTextStub(void) {
     s32 i;
 
     for (i = 7; i >= 0; i--);

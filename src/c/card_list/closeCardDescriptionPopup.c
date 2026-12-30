@@ -58,4 +58,4 @@ s32 CloseCardDescriptionPopup(void) {
     return 0;
 }
 
-void F_080B6DE4(void) {}
+void CardPopupStub(void) {}

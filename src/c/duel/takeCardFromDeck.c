@@ -12,4 +12,4 @@ s32 TakeCardFromDeck(s32 player, s32 index, u8 *location) {
     return 0;
 }
 
-void F_0801005C(void) {}
+void DeckStub(void) {}

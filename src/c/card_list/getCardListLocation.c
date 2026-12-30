@@ -8,10 +8,10 @@ s32 GetCardListLocation(s32 entry) {
 }
 
 /* nothing calls these */
-s32 F_0800B894(void) {
+s32 CardListStub1(void) {
     return 0;
 }
 
-s32 F_0800B898(void) {
+s32 CardListStub2(void) {
     return 0;
 }

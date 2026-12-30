@@ -9,4 +9,4 @@ void FreeExamPoints(void) {
     for (i = 0; i < 3; i++) FreeSprite(screen->points_sprites[i]);
 }
 
-void F_080A5568(void) {}
+void ExamPointsStub(void) {}

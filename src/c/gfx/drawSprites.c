@@ -89,4 +89,4 @@ void DrawSprites(void) {
     }
 }
 
-void F_080A80BC(void) {}
+void SpriteStub(void) {}

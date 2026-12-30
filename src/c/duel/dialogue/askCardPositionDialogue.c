@@ -6,4 +6,4 @@ void AskCardPositionDialogue(u32 question, u16 card, u16 player) {
 }
 
 /* nothing calls this */
-void F_08009810(void) {}
+void QuestionStub(void) {}

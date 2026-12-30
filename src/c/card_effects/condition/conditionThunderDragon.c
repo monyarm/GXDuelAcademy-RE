@@ -9,6 +9,6 @@ s32 ConditionThunderDragon(struct CardEffectArgs *args) {
     return 0;
 }
 
-s32 F_08031DA4(void) {
+s32 ConditionStub(void) {
     return 0;
 }

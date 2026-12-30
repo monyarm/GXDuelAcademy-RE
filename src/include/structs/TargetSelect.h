@@ -31,7 +31,7 @@ enum BattlePhaseStep
     BATTLE_PHASE_STEP_TWO_BYTES = 0xFFF, /* no value: gives the packed enum its size */
 } __attribute__((packed));
 
-/* what a player is asked (SetTargetSelectRequest), carried out by ProcessTargetSelectRequest; 6, 9, 13, 14 and 26
+/* what a player is asked (SetTargetSelectRequest), carried out by ProcessTargetSelectRequest; 6, 13, 14 and 26
    are asked by cut cards and nothing handles them */
 enum TargetRequest
 {
@@ -42,6 +42,7 @@ enum TargetRequest
     REQUEST_DELINQUENT_DUO_DISCARD = 4,
     REQUEST_RANDOM_BANISH = 5,
     REQUEST_TRIBUTE = 8, /* arguments: the monster it is for | states << 8, the card it is for */
+    REQUEST_LEVEL = 9,   /* only a cut card asks it, and it is answered at once */
     REQUEST_CARD_TYPE = 10,
     REQUEST_TYPE = 11,
     REQUEST_ATTRIBUTE = 12,

@@ -11,7 +11,7 @@ enum PromptKind
     PROMPT_CARD_POSITION = 4,
     PROMPT_TYPE = 5,
     PROMPT_ATTRIBUTE = 6,
-    PROMPT_UNUSED = 7, /* F_08079EA4, which nothing calls */
+    PROMPT_UNUSED = 7, /* CreateUnusedQuestion, which nothing calls */
 } __attribute__((packed));
 
 struct PromptState

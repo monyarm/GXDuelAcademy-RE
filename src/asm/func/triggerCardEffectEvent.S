@@ -38,7 +38,7 @@ TriggerCardEffectEvent:
     bls	.L_skip_2
 .L_skip_3:
     movs	r0, #1
-    bl	F_08059434
+    bl	AreEventsBlocked
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_2

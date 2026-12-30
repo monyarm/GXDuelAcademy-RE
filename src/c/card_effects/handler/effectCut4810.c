@@ -75,7 +75,7 @@ enum EffectHandlerStep EffectCut4810(struct CardEffectArgs *args)
 }
 
 /* nothing calls it */
-s32 F_0803CEF4(struct CardEffectArgs *args) {
+s32 EffectStub(struct CardEffectArgs *args) {
     if (args->negated) return 0;
     return 0;
 }

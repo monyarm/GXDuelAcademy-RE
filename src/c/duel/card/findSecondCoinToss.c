@@ -1,5 +1,5 @@
 #include "global.h"
 
-s32 F_0806A9D0(void) {
+s32 FindSecondCoinToss(s32 player) {
     return 0;
 }

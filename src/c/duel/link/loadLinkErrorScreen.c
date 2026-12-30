@@ -15,7 +15,7 @@ extern const u16 bg_menu_d_pal_0[];
 extern const u16 bg_menu_d_map_0[];
 void FadeScreenToBlack(void);
 void CopyScreenMap(void *cells, const void *map, u32 size, u32 bank, u32 first_tile);
-void F_08026D20(void);
+void LinkErrorStub(void);
 
 s32 LoadLinkErrorScreen(void) {
     u16 tile;
@@ -52,6 +52,6 @@ s32 LoadLinkErrorScreen(void) {
     DrawText(x, 11, 7, text);
     CopyTextToBg(BG_TILE_ADDRESS(1, 0x4A), 0);
     DuelFieldState.step = 0;
-    F_08026D20();
+    LinkErrorStub();
     return 1;
 }

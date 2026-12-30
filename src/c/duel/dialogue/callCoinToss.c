@@ -8,7 +8,7 @@
 u32 Random(void);
 void AskMultiple(const char *question, const char *a, const char *b, const char *c);
 void AskYesOrNoQuestion(const char *text);
-s32 F_0806A9D0(s32 player);
+s32 FindSecondCoinToss(s32 player);
 void QueueActionParams(enum Action action, u32 a, u32 b);
 
 /* a called coin toss: TargetSelect.answers[0] gets whether the player was right */
@@ -32,7 +32,7 @@ s32 CallCoinToss(s32 player) {
             return 0;
         }
         case 2:
-            if (F_0806A9D0(player) > 4) {
+            if (FindSecondCoinToss(player) > 4) {
                 if (player) *(vu16 *)&DUEL_FIELD->select.answers[0]; /* read and dropped */
                 else AskYesOrNoQuestion(str_redo_coin_toss);
                 DUEL_FIELD->select.action_step++;
