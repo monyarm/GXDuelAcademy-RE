@@ -3,7 +3,6 @@
 #include "structs/Dialogue.h"
 
 s32 Div(s32 a, s32 b);
-void DrawDialogueBoxRect(u32 position, u32, u32);
 
 /* growing from the middle for 10 frames where its settings say so */
 u16 OpenDialogueBox(void) {
@@ -31,7 +30,7 @@ u16 OpenDialogueBox(void) {
 
                 width -= Div(text->countdown * width, 10);
                 x += (LOW_BYTE(text->size) - width) / 2;
-                DrawDialogueBoxRect(DIALOGUE_RECT(x, y, (u8)width, height), 2, 1);
+                DrawDialogueBoxRect(DIALOGUE_RECT(x, y, (u8)width, height), DIALOGUE_BOX_FRAME, 1);
             }
         }
         if (text->countdown != 0) return 0;

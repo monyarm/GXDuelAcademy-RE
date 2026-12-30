@@ -39,6 +39,13 @@ typedef enum DialogueStep DialogueStep16 __attribute__((mode(HI)));
 /* for Dialogue.step: goes on with `step` when the running step is done */
 #define DIALOGUE_STEP_BEFORE(step) ((step) - 1)
 
+enum DialogueBoxPart
+{
+    DIALOGUE_BOX_CLEAR = 0,   /* takes the window away */
+    DIALOGUE_BOX_NOTHING = 1, /* nothing passes it */
+    DIALOGUE_BOX_FRAME = 2,
+};
+
 /* a text box and the text it shows (SysState.dialogue) */
 struct Dialogue
 {
@@ -100,6 +107,7 @@ ASSERT_SIZE(Dialogue, 0x19C);
 extern const u32 *const dialogue_window_tiles; /* after their size in bytes */
 extern const u16 *const dialogue_window_palette;
 
+void DrawDialogueBoxRect(u32 rect, u32 part, u16 filled);
 void InitDialogue(struct Dialogue *dialogue, void *canvas, u32 bg, u32 first_tile, u32 window_tile,
                   u32 palette);
 
