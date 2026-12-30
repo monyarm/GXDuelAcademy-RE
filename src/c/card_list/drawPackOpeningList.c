@@ -23,25 +23,25 @@ void DrawPackOpeningList(void) {
 
     PulsePaletteColor(1, 10, SysState.vblank_count / 4);
     UpdateDeckSlotBlink();
-    switch (PackOpening.list_step) {
-        case 1:
+    switch (PackOpening.mode) {
+        case LIST_MODE_GROUPS:
             DrawChosenColumnName();
             break;
-        case 0:
-        case 9:
+        case LIST_MODE_CARDS:
+        case LIST_MODE_EMPTY:
             arrows = !PackOpening.single_pack;
-        case 2:
+        case LIST_MODE_MENU:
             cursor = 1;
             break;
-        case 8:
+        case LIST_MODE_SCROLL_BAR:
             DrawListScrollPointer(CardListScreen.scroll_bar_entry,
                                   CardListData.lists[0].group_counts[CardListData.lists[0].group]);
             break;
-        case 7:
+        case LIST_MODE_DESCRIPTION:
             if (CardListScreen.popup_shown) DrawPopupSprites();
             break;
     }
-    DrawChosenColumnBox(PackOpening.list_step == 1);
+    DrawChosenColumnBox(PackOpening.mode == LIST_MODE_GROUPS);
     DrawColumnCounts();
     DrawCardListGroupIcon();
     DrawPackListInfo();

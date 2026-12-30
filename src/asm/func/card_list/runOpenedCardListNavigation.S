@@ -135,7 +135,7 @@ RunOpenedCardListNavigation:
     ldr	r7, =PackOpening_single_pack
     add	r2, r2, r7
     ldr	r0, [r2, #0]
-    ldr	r1, =~PackOpening_list_step_MASK
+    ldr	r1, =~PackOpening_mode_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #5
@@ -196,7 +196,7 @@ RunOpenedCardListNavigation:
     ldr	r3, =PackOpening_single_pack
     add	r2, r2, r3
     ldr	r0, [r2, #0]
-    ldr	r1, =~PackOpening_list_step_MASK
+    ldr	r1, =~PackOpening_mode_MASK
     and	r0, r1
     movs	r1, #224
     lsl	r1, r1, #4
@@ -305,7 +305,7 @@ RunOpenedCardListNavigation:
     ldr	r7, =PackOpening_single_pack
     add	r2, r6, r7
     ldr	r0, [r2, #0]
-    ldr	r1, =~PackOpening_list_step_MASK
+    ldr	r1, =~PackOpening_mode_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #2
@@ -501,7 +501,7 @@ RunOpenedCardListNavigation:
     ldr	r7, =PackOpening_single_pack
     add	r3, r2, r7
     ldr	r0, [r3, #0]
-    ldr	r1, =~PackOpening_list_step_MASK
+    ldr	r1, =~PackOpening_mode_MASK
     and	r0, r1
     movs	r1, #192
     lsl	r1, r1, #3
@@ -524,7 +524,7 @@ RunOpenedCardListNavigation:
     ldr	r1, =PackOpening_single_pack
     add	r2, r2, r1
     ldr	r0, [r2, #0]
-    ldr	r1, =~PackOpening_list_step_MASK
+    ldr	r1, =~PackOpening_mode_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #3
@@ -577,7 +577,7 @@ RunOpenedCardListNavigation:
     ldr	r0, =PackOpening_single_pack
     add	r2, r2, r0
     ldr	r0, [r2, #0]
-    ldr	r1, =~PackOpening_list_step_MASK
+    ldr	r1, =~PackOpening_mode_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #2

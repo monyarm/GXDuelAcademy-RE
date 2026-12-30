@@ -3,6 +3,7 @@
 
 #include "game/objanime.h"
 #include "packs.h"
+#include "structs/CardListScreen.h"
 #include "structs/PackHeader.h"
 #include "structs/ShopState.h"
 
@@ -30,7 +31,7 @@ struct PackOpening
     u8 picture_set:1; /* the set of tiles the shown picture uses; the next one goes to the other */
     u8 unused_17A4_2:6;
     u8 settings_open:1;
-    u16 list_step:8 __attribute__((packed));
+    CardListMode16 mode:8 __attribute__((packed));
     u32 scroll_x:8;
     u16 animation_state:8 __attribute__((packed)); /* the pack opening animation or list scroll step */
     u8 unused_17A8_1:7;

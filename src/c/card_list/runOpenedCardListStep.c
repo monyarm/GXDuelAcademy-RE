@@ -13,31 +13,31 @@ void RunOpenedCardListInput(void);
 void RunOpenedCardSettings(void);
 
 s32 RunOpenedCardListStep(void) {
-    switch (PackOpening.list_step) {
-        case 1:
+    switch (PackOpening.mode) {
+        case LIST_MODE_GROUPS:
             return ChooseOpenedCardsGroup();
-        case 0:
+        case LIST_MODE_CARDS:
             RunOpenedCardListNavigation();
             break;
-        case 3:
+        case LIST_MODE_CARD_DETAILS:
             RunOpenedCardDetail();
             break;
-        case 4:
+        case LIST_MODE_SORT_BOX:
             RunOpenedCardSortBox();
             break;
-        case 7:
+        case LIST_MODE_DESCRIPTION:
             RunOpenedCardText();
             break;
-        case 9:
+        case LIST_MODE_EMPTY:
             RunOpenedCardListInput();
             break;
-        case 2:
+        case LIST_MODE_MENU:
             if (!CHOSEN_CARD_MOVES) return RunOpenedCardMenu();
             break;
-        case 8:
+        case LIST_MODE_SCROLL_BAR:
             if (!CHOSEN_CARD_MOVES) OpenedCardsScrollBarKeys();
             break;
-        case 10:
+        case LIST_MODE_CARD_SETTINGS:
             RunOpenedCardSettings();
             break;
         default:

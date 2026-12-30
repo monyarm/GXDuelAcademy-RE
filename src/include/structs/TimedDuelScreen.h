@@ -3,6 +3,16 @@
 
 #include "structs/ObjAnime.h"
 
+/* the sprites of the puzzle list; the cursors are among the digits */
+enum PuzzleObject
+{
+    PUZZLE_BAR,
+    PUZZLE_DIGITS,
+    PUZZLE_ARROW_UP,
+    PUZZLE_ARROW_DOWN,
+    PUZZLE_OBJECT_COUNT,
+};
+
 /* the puzzle list (RunPuzzleScreen) */
 struct TimedDuelScreen
 {
@@ -12,7 +22,7 @@ struct TimedDuelScreen
     u8 chosen_entry:4;                           /* 5 for none */
     u16 chosen_puzzle:8 __attribute__((packed)); /* of the level, 4 to a row */
     u16 puzzle_count:8;
-    u8 puzzle_open:1; /* its duel or question runs instead of the list */
+    u8 puzzle_open:1;       /* its duel or question runs instead of the list */
     u8 scroll_background:1; /* increments background_x and BG3HOFS each frame */
     u32 background_x:9;
     u32 open_step:4;
@@ -23,8 +33,7 @@ struct TimedDuelScreen
     u8 unused_1D[1];
     u16 slide;
     u16 (*run)(void);
-    struct ObjAnime objects[2];
-    struct ObjAnime scroll_arrows[2];
+    struct ObjAnime objects[PUZZLE_OBJECT_COUNT];
 };
 ASSERT_SIZE(TimedDuelScreen, 0x74);
 

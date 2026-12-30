@@ -48,7 +48,7 @@ void RunOpenedCardDetail(void) {
                 SetCardMotion(CARD_MOTION_ENTER);
                 PackOpening.card_action_step = 0;
                 PackOpening.settings_open = 0;
-                PackOpening.list_step = 0;
+                PackOpening.mode = LIST_MODE_CARDS;
             } else {
                 DrawPackOpeningList();
             }

@@ -297,7 +297,7 @@ SwitchOpenedPack:
     ldr	r1, =PackOpening_single_pack
     add	r0, r0, r1
     ldr	r1, [r0, #0]
-    ldr	r2, =~PackOpening_list_step_MASK
+    ldr	r2, =~PackOpening_mode_MASK
     and	r1, r2
     str	r1, [r0, #0]
     movs	r0, #1

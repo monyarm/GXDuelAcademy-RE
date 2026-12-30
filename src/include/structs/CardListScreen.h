@@ -46,6 +46,7 @@ enum CardListMode
     LIST_MODE_NAME_DECK = 15,
     LIST_MODE_RELATED_CARDS = 16,
 };
+typedef enum CardListMode CardListMode16 __attribute__((mode(HI)));
 typedef enum CardListMode CardListMode8 __attribute__((mode(QI)));
 
 enum DeckPart

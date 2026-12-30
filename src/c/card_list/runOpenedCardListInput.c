@@ -11,10 +11,10 @@ void RunOpenedCardListInput(void) {
     if (PackOpening.animation_state == 0 && !SwitchOpenedPack()) {
         if (SysState.keys_pressed & (KEY_B | KEY_UP)) {
             StartChoosingGroup();
-            PackOpening.list_step = 1;
+            PackOpening.mode = LIST_MODE_GROUPS;
             PlaySfx(SOUND_CANCEL);
         } else if (SysState.keys_pressed & KEY_A) {
-            PackOpening.list_step = 2;
+            PackOpening.mode = LIST_MODE_MENU;
             PlaySfx(SOUND_CONFIRM);
         }
     }

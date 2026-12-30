@@ -10,7 +10,7 @@ void DarkenOtherRows(void);
 void StartOpenedCardList(void) {
     struct CardListData *list = &CardListData;
 
-    PackOpening.list_step = 9;
+    PackOpening.mode = LIST_MODE_EMPTY;
     CardListScreen.scroll[list->active_list].top = 0;
     CardListScreen.scroll[list->active_list].cursor = 2;
     list->lists[0].chosen = NO_LIST_ENTRY;

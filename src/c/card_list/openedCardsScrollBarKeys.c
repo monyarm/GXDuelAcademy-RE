@@ -8,5 +8,5 @@ void DarkenOtherRows(void);
 
 DEFINE_SCROLL_BAR_KEYS(OpenedCardsScrollBarKeys, {
     DarkenOtherRows();
-    PackOpening.list_step = 0;
+    PackOpening.mode = LIST_MODE_CARDS;
 })

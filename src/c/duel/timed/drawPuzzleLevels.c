@@ -16,12 +16,12 @@ void DrawPuzzleLevels(u16 state) {
     DrawPuzzleCounts(time, TimedDuelScreen.chosen_entry);
     if (state != 0) {
         if (TimedDuelScreen.first_entry != 0) {
-            ObjAnimeDraw(&TimedDuelScreen.scroll_arrows[0], SCREEN_POSITION(112, 16), 0, 2);
-            ObjAnimeUpdate(&TimedDuelScreen.scroll_arrows[0]);
+            ObjAnimeDraw(&TimedDuelScreen.objects[PUZZLE_ARROW_UP], SCREEN_POSITION(112, 16), 0, 2);
+            ObjAnimeUpdate(&TimedDuelScreen.objects[PUZZLE_ARROW_UP]);
         }
         if (TimedDuelScreen.first_entry < TimedDuelScreen.entry_count - 5) {
-            ObjAnimeDraw(&TimedDuelScreen.scroll_arrows[1], SCREEN_POSITION(112, 144), 0, 2);
-            ObjAnimeUpdate(&TimedDuelScreen.scroll_arrows[1]);
+            ObjAnimeDraw(&TimedDuelScreen.objects[PUZZLE_ARROW_DOWN], SCREEN_POSITION(112, 144), 0, 2);
+            ObjAnimeUpdate(&TimedDuelScreen.objects[PUZZLE_ARROW_DOWN]);
         }
         PulsePaletteColor(5, 15, SysState.vblank_count / 4);
         DrawPuzzleLevelCursor(TimedDuelScreen.chosen_entry);

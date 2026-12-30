@@ -241,7 +241,7 @@ RunOpenedCardSortBox:
     cmp	r0, #11
     bls	.L_skip_10
     ldr	r0, [r4, #0]
-    ldr	r1, =~PackOpening_list_step_MASK
+    ldr	r1, =~PackOpening_mode_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #3
@@ -270,7 +270,7 @@ RunOpenedCardSortBox:
     bl	DrawCountOfRow
     bl	DarkenOtherRows
     ldr	r0, [r4, #0]
-    ldr	r1, =~PackOpening_list_step_MASK
+    ldr	r1, =~PackOpening_mode_MASK
     and	r0, r1
     str	r0, [r4, #0]
     movs	r0, #1

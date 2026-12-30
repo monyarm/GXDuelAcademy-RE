@@ -221,7 +221,7 @@ RunOpenedCardMenu:
     b	.L_skip_11
 .L_skip_8:
     ldr	r0, [r4, #0]
-    ldr	r1, =~PackOpening_list_step_MASK
+    ldr	r1, =~PackOpening_mode_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #4
@@ -235,7 +235,7 @@ RunOpenedCardMenu:
 .L_skip_10:
     bl	StartChoosingGroup
     ldr	r0, [r4, #0]
-    ldr	r1, =~PackOpening_list_step_MASK
+    ldr	r1, =~PackOpening_mode_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #2
@@ -245,7 +245,7 @@ RunOpenedCardMenu:
     .ltorg
 .L_skip_12:
     ldr	r0, [r4, #0]
-    ldr	r1, =~PackOpening_list_step_MASK
+    ldr	r1, =~PackOpening_mode_MASK
     and	r0, r1
     movs	r1, #160
     lsl	r1, r1, #5
@@ -284,7 +284,7 @@ RunOpenedCardMenu:
     ldr	r0, =PackOpening_single_pack
     add	r2, r2, r0
     ldr	r0, [r2, #0]
-    ldr	r1, =~PackOpening_list_step_MASK
+    ldr	r1, =~PackOpening_mode_MASK
     and	r0, r1
     movs	r1, #144
     lsl	r1, r1, #5
@@ -296,7 +296,7 @@ RunOpenedCardMenu:
     ldr	r1, =PackOpening_single_pack
     add	r0, r2, r1
     ldr	r1, [r0, #0]
-    ldr	r2, =~PackOpening_list_step_MASK
+    ldr	r2, =~PackOpening_mode_MASK
     and	r1, r2
     str	r1, [r0, #0]
 .L_skip_16:

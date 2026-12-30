@@ -10,7 +10,7 @@ void ShowOpenedCardAtCursor(void);
 void ShowOpenedCard(void) {
     if (CardListData.lists[0].group_counts[CardListData.lists[0].group] == 0) StartOpenedCardList();
     else {
-        PackOpening.list_step = 0;
+        PackOpening.mode = LIST_MODE_CARDS;
         SetCardMotion(CARD_MOTION_ENTER);
         ShowOpenedCardAtCursor();
     }

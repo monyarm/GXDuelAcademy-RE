@@ -28,7 +28,7 @@ s32 InitOpenedCardList(void) {
     CardListScreen.draw_entry = DrawPackCardName;
     CardListScreen.draw_empty_text = DrawOpenedCardsEmptyMessage;
     CardListData.screen = LIST_SCREEN_OPENED_CARDS;
-    PackOpening.list_step = 1;
+    PackOpening.mode = LIST_MODE_GROUPS;
     LoadOpenedCardListGraphics();
     return 1;
 }
