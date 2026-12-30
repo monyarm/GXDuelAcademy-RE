@@ -761,7 +761,7 @@ $(STAMP_DIR)/format_pda_mails.stamp: $(STAMP_DIR)/format_text_pool.stamp
 # C enums of the event-script id spaces (rooms, periods, characters, packs, music, sounds):
 # tools/format_enums.py, from the registries gxda.events.enums() reads; each header is
 # rewritten only when it changes. card_ids.h (enum CardId) comes with the card tables.
-ENUM_HEADERS := $(addprefix $(GENERATED_ASM_DIR)/include/,rooms.h characters.h event_ids.h event_commands.h packs.h schedule.h flags.h counters.h duels.h audio_ids.h tokens.h card_frames.h) $(PACKS_INC)
+ENUM_HEADERS := $(addprefix $(GENERATED_ASM_DIR)/include/,rooms.h characters.h event_ids.h event_commands.h packs.h schedule.h flags.h counters.h duels.h audio_ids.h tokens.h card_frames.h lesson_titles.h) $(PACKS_INC)
 CARD_IDS_H := $(GENERATED_ASM_DIR)/include/card_ids.h
 # the tile sheets with their sizes (LOAD_SHEET, LOAD_TILES)
 SHEETS_H := $(GENERATED_ASM_DIR)/include/sheets.h
@@ -818,7 +818,8 @@ $(C_S_FILES): | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(SHEETS_H) $(STRING_HE
 # the struct headers include them for their enum-typed fields
 $(STAMP_DIR)/struct_offsets.stamp: | $(ENUM_HEADERS) $(CARD_IDS_H)
 $(STAMP_DIR)/format_enums.stamp: tools/format_enums.py tools/gxda/card_frames.py tools/gxda/cdata.py $(TYPES_CSVS) tools/gxda/events.py tools/gxda/duels.py tools/gxda/story_decks.py tools/gxda/tokens.py $(DATA_DIR)/tokens.json $(DATA_DIR)/duels.json $(STORY_DECKS_YDK) $(CHARACTERS_JSON) $(SHOP_PACKS) $(CARD_JSON) \
-                                 $(DATA_DIR)/locations.jsonc $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/event_names.jsonc $(DATA_DIR)/flags.jsonc $(DATA_DIR)/sfx_direct.json $(DATA_DIR)/duel_quote_situations.jsonc tools/gxda/songs.py $(MUSIC_MIDIS) $(DATA_DIR)/strings/05_rank_system.json
+                                 $(DATA_DIR)/locations.jsonc $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/event_names.jsonc $(DATA_DIR)/flags.jsonc $(DATA_DIR)/sfx_direct.json $(DATA_DIR)/duel_quote_situations.jsonc tools/gxda/songs.py $(MUSIC_MIDIS) $(DATA_DIR)/strings/05_rank_system.json \
+                                 tools/format_lesson_titles.py $(DATA_DIR)/lesson_titles.json $(DATA_DIR)/strings/06_calendar_progress.json
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)/include
 	python3 tools/format_enums.py
 	@touch $@
