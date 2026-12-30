@@ -112,7 +112,7 @@ s32 FinishSummon(u32 player, s32 location, s32 kind, u16 flags) {
             return 0;
         case 2:
             QueueActionParam(PLAYER_ACTION(player, ACTION_REFRESH_CARD_STATS), MonsterRecord.location);
-            QueueAction(32);
+            QueueAction(ACTION_REFRESH_ALL_CARD_STATS);
             MonsterRecord.finish_step++;
             return 0;
         case 3:

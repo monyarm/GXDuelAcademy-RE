@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/duel.h"
 #include "structs/DuelState.h"
 #include "structs/ScriptedDuel.h"
 
@@ -9,7 +10,6 @@ s32 ProcessTargetSelectRequest(void);
 s32 RunMonsterRecord(void);
 s32 RunPendingEffects(void);
 s32 RunScriptedDuelCommand(void);
-void QueueActionParam(u32 action, u32 param);
 
 /* 1 a second after the script's end */
 s32 RunScriptedDuel(void) {
@@ -23,7 +23,7 @@ s32 RunScriptedDuel(void) {
     if (RunPendingEffects()) return 0;
     switch (ScriptedDuel.step) {
         case 0:
-            QueueActionParam(28, 0);
+            QueueActionParam(ACTION_FADE_IN, 0);
             ScriptedDuel.step++;
             break;
         case 1:

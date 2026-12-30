@@ -202,7 +202,7 @@ enum PickMask
 #define PICK_BOTH(mask)     ((mask) | PICK_OPPONENT(mask))
 
 /* an action queue id (QueueAction / QueueActionParam / QueueActionParams, run by RunAction);
-   ACTION_PLAYER_1 tags it with player 1. Ids not listed here are not traced yet. */
+   ACTION_PLAYER_1 tags it with player 1. */
 #define ACTION_PLAYER_1 0x8000
 /* a number or a text as two of the halfwords an action takes */
 #define WORD_PARAMS(value)            (u16)(u32)(value), (u32)(value) >> 16
@@ -214,7 +214,9 @@ enum Action
     ACTION_SHOW_CARD = 2, /* parameter: its location */
     ACTION_REFRESH_CARD_STATS =
         3, /* ActionRefreshCardStats: the same with screen effect 1 (action 1 plays effect 2) */
-    ACTION_SHOW_MESSAGE = 4,      /* parameters: the address of the text, low halfword first */
+    ACTION_SHOW_MESSAGE = 4, /* parameters: the address of the text, low halfword first */
+    ACTION_SHOW_FULL_TEXT = 5,
+    ACTION_SHOW_SELECT_SCREEN = 6,
     ACTION_POINT_TO_ZONE = 7,     /* point at the monster zone just blocked */
     ACTION_FIX_CURSOR_INFO = 8,   /* parameters: the card shown at the bottom of the field, on */
     ACTION_TOSS_COIN = 9,         /* parameters: the side it falls on, the side that was called */
@@ -237,8 +239,11 @@ enum Action
     ACTION_ENTER_END_PHASE = 26,
     ACTION_SET_LIFE_POINTS =
         27, /* parameters: player 0's, then the high halfword of player 0's, player 1's */
+    ACTION_FADE_IN = 28,
+    ACTION_FADE_OUT = 29,
     ACTION_START_DUEL = 30,
-    ACTION_SHOW_DUEL_NUMBER = 31,   /* parameter: the duels of the match played before */
+    ACTION_SHOW_DUEL_NUMBER = 31, /* parameter: the duels of the match played before */
+    ACTION_REFRESH_ALL_CARD_STATS = 32,
     ACTION_PLACE_TOKEN = 33,        /* parameters: HALFWORD(slot of the Token, enum Token), its CARD_PLACE */
     ACTION_BLOCK_MONSTER_ZONE = 35, /* parameters: the zone (player in bit 7), 1 to block or 0 to free it */
     ACTION_CHANGE_FIELD = 34,       /* parameter: the Field Spell's location */
@@ -255,9 +260,11 @@ enum Action
     ACTION_SKIP_STANDBY = 46,
     ACTION_SKIP_BATTLE = 47,
     ACTION_SET_DROP_OFF_ACTIVE = 48, /* sets drop_off_active on the player */
+    ACTION_END_BATTLE_PHASE = 49,
     ACTION_FORBID_POSITION_CHANGES = 50,
     ACTION_LIMIT_SUMMONS = 51,      /* parameters: the bits to set and to clear in Duelist.summon_limits */
     ACTION_LIMIT_NEXT_SUMMONS = 52, /* the same for the player's next turn */
+    ACTION_LIST_LOCATION = 53,      /* adds the location to Duelist.listed_locations, or removes it */
     ACTION_CARD_EFFECT = 54, /* apply a card's lasting effect: the card is the parameter (ActionCardEffect) */
     ACTION_HIGHLIGHT_ZONE =
         55,                /* the zone of the card that is the parameter; 1 as the second for one more bit */
@@ -300,6 +307,9 @@ enum Action
     ACTION_SHOW_CARD_TO_GRAVEYARD = 88,
     ACTION_SHOW_CARD_CUT_IN = 89, /* card cut-in without a sound effect */
     ACTION_SHOW_DECK_TOP_CARD = 90,
+    ACTION_SET_CARD_EFFECT_FLAGS = 91,
+    ACTION_OPEN_BATTLE_DISPLAY = 92,
+    ACTION_RUN_BATTLE_DISPLAY = 93,
     ACTION_ALLOW_ATTACKS = 94, /* of every monster, as the Battle Phase starts */
     ACTION_FORBID_ATTACKS = 95,
     ACTION_ATTACK_MONSTER = 96, /* parameters: the attacker, the attacked monster */

@@ -8,7 +8,7 @@ s32 RunDemoDuelScript(void) {
             result = RunPowerBondDemoScript();
             return result;
         case 80:
-            result = StateMachineDuelScreen();
+            result = RunGoblinDemoScript();
             return result;
         case 129:
             result = RunCyberEndDemoScript();

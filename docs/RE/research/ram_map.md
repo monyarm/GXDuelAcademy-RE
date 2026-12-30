@@ -25,7 +25,7 @@ with that name.
 
 | Name | Address | Evidence |
 |---|---|---|
-| DuelState | 0x02019F00 | cleared (0x650) by `_F_080061E8`; users: effectDispatchCondition/Execute, cardSpecificEffectDispatcher, processCardActions, stateMachineDuelScreen, startEffectCardList, initCardListScreen, the field animations (counter at +0xE); +0x24 word read by 69 functions |
+| DuelState | 0x02019F00 | cleared (0x650) by `_F_080061E8`; users: effectDispatchCondition/Execute, cardSpecificEffectDispatcher, processCardActions, runGoblinDemoScript, startEffectCardList, initCardListScreen, the field animations (counter at +0xE); +0x24 word read by 69 functions |
 | DuelFieldState | 0x02028160 | cleared (0x98) by `_F_0809A4B4`; the field loaders take the mat design from +8 (index into duel_field_designs / palettes) and the layout from bits of +3 |
 | CardListScreen | 0x0200A2A0 | cleared (0x1908); BG map buffers at +0 / +0x880 (`CopyDeckEditMap` writes the deck_edit maps), screen state at +0x18xx (dorm byte +0x1903); users: runDeckListFrame, runDeckListCommands, editDeck, loadCardDisplayToVram ... |
 | CardListData | 0x0200BBB0 | cleared (0xE19C) by the same screens; the list buffer |
@@ -63,7 +63,7 @@ in gba.inc; IrqHandlerTable 0x03000000 (IrqHandler calls the word for the
 raised interrupt), in const.inc.
 
 Paused 2026-10-15: the rest stay `UnkRam_<ADDR>` until they are understood. Open (need deeper tracing): 0x020214E0 (126 duel functions; byte at +0x90D used by
-47), 0x02020C20 (a bitfield word shared by stateMachineDuelPhases, the AI
+47), 0x02020C20 (a bitfield word shared by chooseAttacker, the AI
 0x08061..0x0806A and the duel-quote code), 0x02020630 (duel and card trade).
 
 Clear sizes seen (FastClearMemory), for the next batches: 0x02019F00 0x650,
