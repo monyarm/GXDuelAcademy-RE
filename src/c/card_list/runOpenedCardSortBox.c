@@ -47,17 +47,17 @@ void RunOpenedCardSortBox(void) {
                 PlaySfx(SOUND_CURSOR);
             }
             if (SysState.keys_pressed & (KEY_A | KEY_R)) {
-                PackOpening.sort_order = CardListScreen.box_choice;
+                PackOpening.box_choice = CardListScreen.box_choice;
                 PackOpening.sort_descending = 0;
                 CardListScreen.box_frame = 0;
                 CardListScreen.box_step = 3;
             } else if (SysState.keys_pressed & KEY_L) {
-                PackOpening.sort_order = CardListScreen.box_choice;
+                PackOpening.box_choice = CardListScreen.box_choice;
                 PackOpening.sort_descending = 1;
                 CardListScreen.box_frame = 0;
                 CardListScreen.box_step = 3;
             } else if (SysState.keys_pressed & KEY_B) {
-                PackOpening.sort_order = SORT_CANCELLED;
+                PackOpening.box_choice = SORT_CANCELLED;
                 CardListScreen.box_frame = 0;
                 CardListScreen.box_step = 3;
             }
@@ -73,7 +73,7 @@ void RunOpenedCardSortBox(void) {
             }
             break;
         case 4:
-            if (PackOpening.sort_order >= (u32)SORT_CANCELLED) {
+            if (PackOpening.box_choice >= (u32)SORT_CANCELLED) {
                 PackOpening.mode = LIST_MODE_MENU;
                 PlaySfx(SOUND_CANCEL);
             } else {

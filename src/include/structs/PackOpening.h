@@ -16,8 +16,20 @@ struct OpenedCard
 };
 
 #define NO_GLOW          5
+#define MENU_CANCELLED   16
 #define SORT_CANCELLED   12
 #define MAX_OPENED_CARDS (SHOP_BASKET_MAX * MAX_CARDS_PER_PACK)
+
+/* PackOpening.animation_state while the packs are opened (RunPackOpeningAnimation) */
+enum PackOpeningState
+{
+    PACK_OPENING_START, /* the briefcase comes in */
+    PACK_OPENING_LOAD_PACK,
+    PACK_OPENING_PACK_COMES,
+    PACK_OPENING_MOVE_CARDS, /* to make room for the next one */
+    PACK_OPENING_CARD_COMES,
+    PACK_OPENING_PACK_GOES,
+};
 
 /* PackOpening.animation_state in the list of the cards: the packs' pictures move */
 enum PackListTurn
@@ -39,7 +51,7 @@ struct PackOpening
     u16 current_card; /* index of the card shown now in the opening sequence */
     u8 single_pack:1;
     u8 picture_set:1; /* the set of tiles the shown picture uses; the next one goes to the other */
-    u8 sort_order:5;  /* chosen in the box, or SORT_CANCELLED */
+    u8 box_choice:5;  /* in the menu or the sort box, or MENU_CANCELLED, SORT_CANCELLED */
     u8 sort_descending:1;
     u8 settings_open:1;
     CardListMode16 mode:8 __attribute__((packed));
