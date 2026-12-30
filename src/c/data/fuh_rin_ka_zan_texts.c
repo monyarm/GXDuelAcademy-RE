@@ -1,5 +1,6 @@
 #include "global.h"
 #include "strings/system_string.h"
+#include "game/fuh_rin_ka_zan.h"
 
 /* what EffectFuhRinKaZan can do, by its choice; 0: nothing */
 const char *const fuh_rin_ka_zan_texts[] = {

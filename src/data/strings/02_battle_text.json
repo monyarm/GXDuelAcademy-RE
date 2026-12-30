@@ -238,6 +238,7 @@
    "jp": "装備を解除して表側攻撃表示で特殊召喚する。"
   },
   {
+   "label": "str_select_different_effect",
    "en": "Select different effect.",
    "jp": "他の効果を選ぶ。"
   },

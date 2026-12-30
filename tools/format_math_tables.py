@@ -5,10 +5,10 @@
   toupper_table (toupper_table.S) file 0x17D7BD4, 256 bytes: Windows-1252
                upper case by byte arithmetic: 0x60-0x7A and 0xE0-0xFE - 0x20,
                0x9A / 0x9C / 0x9E - 0x10, 0xFF -> 0x9F (_F_080026DC ...)
-  table_17D9524 (mask_bit_lists.S) file 0x17D9524, 16 records of 5 u32:
+  mask_bit_lists file 0x17D9524, 16 records of 5 u32:
                for each 4-bit mask, {set-bit count, the set bits' 1-based
                positions in ascending order, 0-padded} (the effect choices a
-               card's option mask allows, _F_0804D4F8)"""
+               card's option mask allows, EffectFuhRinKaZan)"""
 
 import math
 import os
@@ -35,7 +35,7 @@ def main() -> int:
     asmout.write_file(paths.generated('c_src/math_tables.c'), w.render('format_math_tables.py'))
     w = cdata.CData().label('toupper_table').bytes([upper(c) for c in range(256)])
     asmout.write_file(paths.generated('c_src/toupper_table.c'), w.render('format_math_tables.py'))
-    w = cdata.CData().label('table_17D9524')
+    w = cdata.CData().label('mask_bit_lists')
     for mask in range(16):
         bits = [b + 1 for b in range(4) if mask >> b & 1]
         w.words32([len(bits)] + bits + [0] * (4 - len(bits)))
