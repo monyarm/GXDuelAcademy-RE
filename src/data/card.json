@@ -197,7 +197,6 @@
    "masaki_the_legendary_swordsman"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -464,7 +463,6 @@
    "battle_warrior"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -542,7 +540,6 @@
    "curse_of_dragon"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -602,7 +599,6 @@
    "m_warrior_2"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -778,7 +774,6 @@
    "baby_dragon"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -872,7 +867,6 @@
    "ryu_kishin"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -940,7 +934,6 @@
    "mystic_horseman"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -1122,7 +1115,6 @@
    "curtain_of_the_dark_ones"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -1190,7 +1182,6 @@
    "hinotama_soul"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -1430,7 +1421,6 @@
    "petit_dragon"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -1549,7 +1539,6 @@
    "mystical_sheep_2"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -1694,7 +1683,6 @@
    "dissolverock"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -1737,7 +1725,6 @@
    "red_eyes_b_dragon"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -1763,7 +1750,6 @@
    "hyosube"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -1815,7 +1801,6 @@
    "enchanting_mermaid"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -1989,7 +1974,6 @@
    "wings_of_wicked_flame"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -2120,7 +2104,6 @@
    "one_eyed_shield_dragon"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -3236,7 +3219,6 @@
    "cannon_soldier"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -3280,7 +3262,6 @@
    "blue_eyes_white_dragon"
   ],
   "traits": {
-   "fusion_material_count": 3,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -3306,7 +3287,6 @@
    "dream_clown"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -3376,7 +3356,6 @@
    "protector_of_the_throne"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -3619,7 +3598,6 @@
    "lesser_dragon"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -3795,7 +3773,6 @@
    "fairy_dragon"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -3880,7 +3857,6 @@
    "tongyo"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -3941,7 +3917,6 @@
    "zone_eater"
   ],
   "traits": {
-   "fusion_material_count": 3,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -4035,7 +4010,6 @@
    "mega_thunderball"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -4061,7 +4035,6 @@
    "niwatori"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -4104,7 +4077,6 @@
    "skull_red_bird"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -4156,7 +4128,6 @@
    "invader_from_another_dimension"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -4182,7 +4153,6 @@
    "fireyarou"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -4316,7 +4286,6 @@
    "flame_viper"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -4342,7 +4311,6 @@
    "darkworld_thorns"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -4450,7 +4418,6 @@
    "lady_of_faith"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -4552,7 +4519,6 @@
    "two_headed_king_rex"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -4578,7 +4544,6 @@
    "crawling_dragon_2"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -4666,7 +4631,6 @@
    "temple_of_skulls"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -4770,7 +4734,6 @@
    "ancient_elf"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -4813,7 +4776,6 @@
    "hercules_beetle"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -4938,7 +4900,6 @@
    "blackland_fire_dragon"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -5151,7 +5112,6 @@
    "dragon_zombie"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -5178,7 +5138,6 @@
    "amazon_of_the_seas"
   ],
   "traits": {
-   "fusion_material_count": 3,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -5238,7 +5197,6 @@
    "hibikime"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -5339,7 +5297,6 @@
    "snakeyashi"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -5465,7 +5422,6 @@
    "thunder_dragon"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -5491,7 +5447,6 @@
    "behegon"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -5517,7 +5472,6 @@
    "beautiful_headhuntress"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -5634,7 +5588,6 @@
    "guardian_of_the_sea"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -6338,7 +6291,6 @@
    "ancient_brain"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -6459,7 +6411,6 @@
    "meteor_dragon"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -6818,7 +6769,6 @@
   ],
   "traits": {
    "once_per_turn_effect": true,
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -7102,7 +7052,6 @@
    "effect"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -7415,7 +7364,6 @@
    "effect"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -10127,7 +10075,6 @@
    "effect"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -10693,7 +10640,6 @@
    "humanoid_slime"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -11850,7 +11796,6 @@
    "marie_the_fallen_one"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -14797,7 +14742,6 @@
    "effect"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true,
    "no_own_summon_rule": true
@@ -14819,16 +14763,17 @@
    "atk": 5000,
    "def": 5000
   },
-  "fusion": {
-   "count": 5,
-   "materials": []
-  },
+  "fusion": [
+   {
+    "race": "Dragon",
+    "count": 5
+   }
+  ],
   "password_blocked": true,
   "subtypes": [
    "effect"
   ],
   "traits": {
-   "fusion_material_count": 5,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true,
    "no_own_summon_rule": true
@@ -15320,7 +15265,6 @@
    "effect"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -15395,7 +15339,6 @@
    "effect"
   ],
   "traits": {
-   "fusion_material_count": 3,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -16029,7 +15972,6 @@
    "effect"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -16065,7 +16007,6 @@
    "effect"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -16099,7 +16040,6 @@
    "effect"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true,
    "no_own_summon_rule": true,
@@ -16971,7 +16911,6 @@
    "effect"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -21344,7 +21283,6 @@
    "effect"
   ],
   "traits": {
-   "fusion_material_count": 3,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -21370,7 +21308,6 @@
    "des_kangaroo"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -21396,7 +21333,6 @@
    "witch_of_the_black_forest"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -22287,7 +22223,6 @@
    "effect"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true,
    "targets_graveyard": true
@@ -22323,7 +22258,6 @@
    "effect"
   ],
   "traits": {
-   "fusion_material_count": 3,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -22917,7 +22851,6 @@
   ],
   "traits": {
    "once_per_turn_effect": true,
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -23872,7 +23805,6 @@
    "effect"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true,
    "no_own_summon_rule": true
@@ -23911,7 +23843,6 @@
   ],
   "traits": {
    "once_per_turn_effect": true,
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true,
    "no_own_summon_rule": true
@@ -24452,7 +24383,6 @@
    "steamroid"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -24473,12 +24403,12 @@
    "atk": 0,
    "def": 0
   },
-  "fusion": {
-   "count": 2,
-   "materials": [
-    "uforoid"
-   ]
-  },
+  "fusion": [
+   "uforoid",
+   {
+    "race": "Warrior"
+   }
+  ],
   "stat_text": {
    "atk": "?",
    "def": "?"
@@ -24489,7 +24419,6 @@
   ],
   "traits": {
    "variable_atk_def": true,
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true
   },
@@ -24519,7 +24448,6 @@
    "effect"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true,
    "attacks_twice": true
@@ -24551,7 +24479,6 @@
    "effect"
   ],
   "traits": {
-   "fusion_material_count": 3,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true,
    "piercing_damage": true
@@ -25510,7 +25437,6 @@
    "effect"
   ],
   "traits": {
-   "fusion_material_count": 2,
    "cannot_be_special_summoned": true,
    "cannot_be_normal_summoned": true,
    "no_own_summon_rule": true

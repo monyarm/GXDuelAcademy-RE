@@ -1352,6 +1352,26 @@ class TestRelatedCards(unittest.TestCase):
         self.assertEqual(b''.join(r for _, recs in tables for r in recs), rom.read(card_tables.RELATED, size))
 
 
+class TestFusionMaterials(unittest.TestCase):
+    def test_shapes(self):
+        shape = lambda *fusion: card_tables.generic_fusion({'ordinal': 1, 'name': 'X', 'fusion': list(fusion)})
+        warrior = {'race': 'Warrior'}
+        self.assertIsNone(shape('a', 'b', 'c'))
+        self.assertEqual(shape({'race': 'Beast-Warrior', 'count': 3}), ('one_kind', 'beast-warrior', 3))
+        self.assertEqual(shape('a', warrior), ('card_and_kind', 'a', 'warrior'))
+        for unknown in (('a', 'b', 'c', 'd'), ('a', 'b', warrior), (warrior, {'race': 'Dragon'}), (warrior,), ('a', warrior | {'count': 2}),
+                        ({'race': 'Dragoon', 'count': 5},), ({'attribute': 'Dark', 'count': 2},), ({'race': 'Dragon', 'count': 8},)):
+            with self.assertRaisesRegex(ValueError, '^X: the code has no case'):
+                shape(*unknown)
+
+    def test_kinds_survive_a_reexport(self):
+        want = cards.load()
+        cs = [{k: v for k, v in c.items() if k != 'fusion'} for c in want]
+        card_tables.extract(cs)
+        card_tables.restore_fusion_kinds(cs, want)
+        self.assertEqual([c.get('fusion') for c in cs], [c.get('fusion') for c in want])
+
+
 class MailRuleTest(unittest.TestCase):
     def test_rules(self):
         from format_pda_mails import rules

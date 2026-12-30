@@ -1,8 +1,14 @@
 #include "global.h"
 #include "structs/FusionRecord.h"
 #include "card_ids.h"
+#include "card_predicates/each_fusion_of_one_kind.inc"
 #include "game/card.h"
 #include "game/fusion.h"
+
+#define REFUSE_FEWER(monster, type, count) \
+    case monster:                          \
+        if (chosen < count) return 0;      \
+        break;
 
 static inline s32 HasFreeZone(s32 player) {
     return CountEmptyFieldSlots(player) > 0;
@@ -39,9 +45,12 @@ s32 CheckFusionMaterials(s32 player, u8 monster, u8 *cards, s32 count, u16 exact
             if (exact && chosen > fusion_table[record].material_count) return 0;
         } else if (exact) return 0;
     }
-    if (card_number_to_id[LOCATION_CARD(monster).card] == CARD_F_G_D) {
-        if (chosen < 5) return 0;
-    } else if (found != (MASK_BIT(0) | MASK_BIT(1) | MASK_BIT(2))) return 0;
+    switch (card_number_to_id[LOCATION_CARD(monster).card]) {
+        EACH_FUSION_OF_ONE_KIND(REFUSE_FEWER)
+        default:
+            if (found != (MASK_BIT(0) | MASK_BIT(1) | MASK_BIT(2))) return 0;
+            break;
+    }
     if (!has_free_zone) return 0;
     if (exact) {
         s32 needed = fusion_table[record].material_count;

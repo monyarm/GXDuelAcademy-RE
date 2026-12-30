@@ -371,6 +371,17 @@ Steps 2 to 4 are mechanical, so try them all by script (every occurrence alone a
 - **A constant shared wrongly after the loop pass** (`cse2`) has the wrong machine mode: `(u8)(...)` computes in QI and shares the `1` of a 1-bit store, a plain assignment to a `u16` bitfield does not.
 - **Compare with the registers ignored first**, then count register differences; near ties in register choice come from the number of uses and the length of life of a variable.
 
+- **Two saved registers swapped (r8/r9), everything else equal:** the allocator orders by `floor(log2(refs)) * refs / life`, so a
+  few instructions of live length decide it. Instructions that vanish later still count. Two natural sources of them:
+  - an accessor: `static inline s32 CardIdAt(s32 location)` instead of `card_number_to_id[LOCATION_CARD(location).card]`
+    (`matchFusionMaterial.c`);
+  - a constant kept in a local and used after a loop: `u16 blinking = 1; ... SetLayerBlinking(index, blinking);`
+    (`eventNpcImmediate.c`).
+- **`lsr #12` instead of `lsr #28`** for the top bits of a `u16`: `(angle & 0xF000) >> 12` into an `s16`
+  (`setOamMatrixPacked.c`).
+- **An OAM attribute built before the tile:** the order inside the `|` chain is the order of hoisting; `OBJ_TILE(...)` puts the
+  constant first, `priority << 10 | OBJ_TILE(0, 0, 1)` the variable (`drawChosenColumnBox.c`).
+
 ## 7. Function Pointer Calls
 
 agbcc emits `bl _call_via_rN` stubs for pointer dereferences. The original object has these pre-named; name them before asmlift to avoid relocation mismatches.

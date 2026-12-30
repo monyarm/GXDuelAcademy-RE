@@ -251,11 +251,13 @@ def main() -> int:
         return 0
 
     from gxda import rom_predicates
-    kept = {}
+    kept, old = {}, []
     for path in (out_path, card_tables.CUT_JSON):
         if os.path.exists(path):
             with open(path, encoding='utf-8') as f:
-                kept |= rom_predicates.kept_traits(json.load(f))
+                committed = json.load(f)
+            kept |= rom_predicates.kept_traits(committed)
+            old += committed
 
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     if os.path.exists(card_tables.CUT_JSON):   # re-extracted with the rule tables below
@@ -271,6 +273,7 @@ def main() -> int:
         cards = json.load(f)
     with open(card_tables.CUT_JSON, encoding='utf-8') as f:
         cut = json.load(f)
+    card_tables.restore_fusion_kinds(cards, old)
     cut = rom_predicates.attach_traits(cards, cut)
     rom_predicates.verify_traits(cards, cut)
     rom_predicates.restore_traits(cards + cut, kept)

@@ -6,8 +6,10 @@ Other cards are named by their card_ordinal slug ("ord_<n>" for cut cards).
   fusion           card 0x17D9678 (label fusion_table, binary
                    searched by result): 16-byte records {u16 result, u16
                    material count, u32 materials[3]}, sorted by result, then
-                   a zero record.  [materials] or {"count": n, "materials":
-                   [...]} when the count differs (generic materials).
+                   a zero record.  A material is a card, or any monster of a
+                   kind: {"race": "Dragon", "count": 5} (count 1 if absent).
+                   The table has only the cards and the count; the kinds are
+                   cases in the code (generic_fusion says which shapes it has).
   ritual_spell     0x17D9B90 (ritual_table): u32 {bits 0-12 monster, 13-25
                    ritual spell, 26-31 the monster's level}, sorted by
                    monster, then 0.
@@ -201,15 +203,55 @@ def _code_word(n, labels: set) -> str:
     return f'{n}+1'
 
 
+FUSION_SHAPES = ('up to 3 cards: ["a", "b"]; any monsters of one kind: [{"race": "Dragon", "count": 5}]; '
+                 'or a card and a monster of a kind: ["a", {"race": "Warrior"}]')
+
+
+def fusion_materials(card: dict) -> tuple[list, list]:
+    """The cards and the kinds ({"race", "count"}) a Fusion Monster is made from."""
+    mats = card.get('fusion') or card.get('contact_fusion') or []
+    return [m for m in mats if isinstance(m, str)], [m for m in mats if not isinstance(m, str)]
+
+
+def material_count(card: dict) -> int:
+    named, kinds = fusion_materials(card)
+    return len(named) + sum(k.get('count', 1) for k in kinds)
+
+
+def generic_fusion(card: dict) -> tuple | None:
+    """Which case of MatchFusionMaterial a card's `fusion` needs: None (only cards, the table does it),
+    ('one_kind', race key, count) or ('card_and_kind', card slug, race key). ValueError for any other shape."""
+    named, kinds = fusion_materials(card)
+    races = {r['en']: r['key'] for r in _races()}
+    known = all(isinstance(k, dict) and 'race' in k and set(k) <= {'race', 'count'} and k['race'] in races
+                and type(k.get('count', 1)) is int and k.get('count', 1) >= 1 for k in kinds)
+    if known and not kinds and len(named) <= 3:
+        return None
+    # the record's material count has 3 bits
+    if known and len(kinds) == 1 and not named and 2 <= material_count(card) <= 7:
+        return 'one_kind', races[kinds[0]['race']], material_count(card)
+    if known and len(kinds) == len(named) == 1 and kinds[0].get('count', 1) == 1:
+        return 'card_and_kind', named[0], races[kinds[0]['race']]
+    raise ValueError(f'{card.get("name", card["ordinal"])}: the code has no case for these Fusion Materials: '
+                     f'{json.dumps(card.get("fusion"))}; it knows {FUSION_SHAPES}')
+
+
+def restore_fusion_kinds(cards: list, old: list) -> None:
+    """The ROM's table has only the count of the materials that are no given cards: take their kinds from `old`."""
+    by = {c['ordinal']: c for c in old}
+    for c in cards:
+        o = by.get(c['ordinal'], {})
+        if 'fusion' in c and 'fusion' in o and (fusion_materials(c)[0], material_count(c)) == (
+                fusion_materials(o)[0], material_count(o)):
+            c['fusion'] = o['fusion']
+
+
 def fusion_lineage(card: dict, by: dict, back: dict) -> list:
     """Ordinals of everything a Fusion Monster is made from: its materials,
     theirs in turn (repeats kept) and the Ritual Spell of a ritual material.
     `by`: ordinal -> card."""
-    mats = card.get('fusion') or card.get('contact_fusion') or []
-    if isinstance(mats, dict):
-        mats = mats['materials']
     out = []
-    for m in mats:
+    for m in fusion_materials(card)[0]:
         o = _ordinal(back, m)
         c = by.get(o, {})
         out.append(o)
@@ -295,7 +337,7 @@ def extract(cards: list) -> list:
         if not result:
             break
         mats = [_slug(fwd, m) for m in mats if m]
-        entry(result)['fusion'] = mats if len(mats) == count else {'count': count, 'materials': mats}
+        entry(result)['fusion'] = mats + ([{'count': count - len(mats)}] if count > len(mats) else [])
     a = RITUALS
     while (u := struct.unpack('<I', rom.read(a, 4))[0]):
         a += 4
@@ -426,9 +468,9 @@ def emit(cards: list, cut: list) -> dict:
     for c in every:
         o = c['ordinal']
         if 'fusion' in c:
-            f = c['fusion'] if isinstance(c['fusion'], dict) else {'count': len(c['fusion']), 'materials': c['fusion']}
-            assert len(f['materials']) <= 3, o
-            fus.hwords([o, f['count']]).words(([_ordinal(back, m) for m in f['materials']] + [0, 0, 0])[:3])
+            generic_fusion(c)
+            mats = [_ordinal(back, m) for m in fusion_materials(c)[0]]
+            fus.hwords([o, material_count(c)]).words((mats + [0, 0, 0])[:3])
         if 'ritual_spell' in c:
             rit.words([o | _ordinal(back, c['ritual_spell']) << 13 | level[o] << 26])
         if 'upkeep' in c:

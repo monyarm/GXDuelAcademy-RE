@@ -64,6 +64,33 @@ def _each_amount(every, fwd, key) -> str:
                    for amount in sorted({c['traits'][key] for c in every if key in c.get('traits', {})}))
 
 
+def _type(key) -> str:
+    return f'TYPE_{key.upper().replace("-", "_")}'
+
+
+def _fusion_material_counts(every, fwd) -> str:
+    """The cards with other than 2 materials, by their number of materials."""
+    count = {c['ordinal']: card_tables.material_count(c) for c in every}
+    return ''.join(_case_list(every, fwd, lambda c, v=n: count[c['ordinal']] == v) + f'            X({n})\n'
+                   for n in sorted(set(count.values()) - {0, 2}, reverse=True))
+
+
+def _generic_fusions(every, fwd) -> dict:
+    """The Fusion Monsters with materials that are any monster of a kind, a list for each shape the code has a case for."""
+    shapes = {'one_kind': '', 'card_and_kind': ''}
+    for c in every:
+        if 'fusion' not in c or not (shape := card_tables.generic_fusion(c)):
+            continue
+        name, *args = shape
+        monster = _cname(fwd, c['ordinal'])
+        if name == 'one_kind':
+            args = [_type(args[0]), args[1]]
+        else:
+            args = [card_tables.card_name(args[0]), _type(args[1])]
+        shapes[name] += f'        X({monster}, {args[0]}, {args[1]})\n'
+    return shapes
+
+
 def frags(every, fwd) -> dict:
     out = {}
     lists = archetypes.Archetypes().case_lists()
@@ -102,10 +129,9 @@ def frags(every, fwd) -> dict:
     out['has_variable_atk_def_cases.inc'] = _case_list(
         every, fwd, lambda c: c.get('traits', {}).get('variable_atk_def'))
 
-    for value in (5, 3):
-        out[f'get_fusion_material_count_{value}_cases.inc'] = _case_list(
-            every, fwd, lambda c, v=value: (
-                c.get('traits', {}).get('fusion_material_count') == v))
+    out['each_fusion_material_count.inc'] = _fusion_material_counts(every, fwd)
+    for shape, body in _generic_fusions(every, fwd).items():
+        out[f'each_fusion_of_{shape}.inc'] = body
 
     def listed_restriction(key):
         def listed(c):
@@ -143,9 +169,9 @@ def frags(every, fwd) -> dict:
     for name, body in list(out.items()):
         macro = name[:-len('.inc')].upper()
         lines = body.splitlines()
-        assert lines, name
+        assert lines or name.startswith('each_'), name
         parameter = '(X)' if name.startswith('each_') else ''
-        out[name] = BANNER + f'#define {macro}{parameter} \\\n' + ' \\\n'.join(lines) + '\n'
+        out[name] = BANNER + f'#define {macro}{parameter}' + ''.join(f' \\\n{line}' for line in lines) + '\n'
         if ords := lists.get(name[:-len('_cases.inc')]):
             key = macro[:-len('_CASES')]
             terms = ' + '.join(f'f({_cname(fwd, o) if o in fwd else o})' for o in ords)

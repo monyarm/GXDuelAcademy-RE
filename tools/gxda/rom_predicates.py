@@ -13,7 +13,7 @@ use; an unsupported instruction raises instead of guessing.
 
 import os
 
-from gxda import paths, rom
+from gxda import card_tables, paths, rom
 
 ROM_BASE = 0x08000000
 
@@ -53,7 +53,7 @@ KEPT_TRAITS = (
     'piercing_damage', 'burn', 'gain_lp')
 
 # Every other trait is true or absent.
-NUMBER_TRAITS = ('toon_class', 'spell_counter_limit', 'fusion_material_count', 'burn', 'gain_lp')
+NUMBER_TRAITS = ('toon_class', 'spell_counter_limit', 'burn', 'gain_lp')
 
 
 def _signed(value: int, bits: int) -> int:
@@ -446,7 +446,6 @@ PURE_PREDICATES = {
 }
 
 ORDINAL_MIN, ORDINAL_MAX = 4000, 6470
-_FUSION_CARD_INDEX = 11          # Flame Swordsman (dense card index, Fusion)
 _LOCATION_WRAPPERS = frozenset(('IsOncePerTurnEffectMonster', 'CanFlipFaceDownAtLocation',
                                 'CanBeNormalSummoned', 'CanPlaceSpellCounter'))
 
@@ -567,25 +566,6 @@ def attach_traits(cards: list, cut: list) -> list:
         if loc_vm.run(addr, 0):
             _set_prop(_init_cut(cut_by_ord, o), 'once_per_turn_effect', 1)
     data[table_off + 2:table_off + 4] = (1).to_bytes(2, 'little')
-
-    # Fusion material-count classifier: IsFusionMonster gate, then switch
-    # counts 2 (default), 3, 5 (F.G.D.).
-    addr = PREDICATES['GetFusionMaterialCount']
-    for i, c in enumerate(cards, 1):
-        v = vm.run(addr, i)
-        if v:
-            _set_prop(c, 'fusion_material_count', v)
-    buf = bytearray(data)
-    fusion_word = buf[stats_off + 4 * _FUSION_CARD_INDEX:stats_off + 4 * _FUSION_CARD_INDEX + 4]
-    buf[stats_off + 4:stats_off + 8] = fusion_word
-    vm2 = ThumbVM(buf)
-    for o in range(ORDINAL_MIN, ORDINAL_MAX + 1):
-        if o in card_by_ord:
-            continue
-        buf[table_off + 2:table_off + 4] = o.to_bytes(2, 'little')
-        v = vm2.run(addr, 1)
-        if v >= 3:
-            _set_prop(_init_cut(cut_by_ord, o), 'fusion_material_count', v)
 
     # Summon restrictions.  Both are pure card-number lists, but they first
     # gate on the stat word/category and the Toon classifier.  Cut/unused
@@ -714,13 +694,9 @@ def verify_traits(cards: list, cut: list) -> None:
                 expected = bool(value)
             check_prop(card, prop, expected)
 
-    for pname, prop in (('GetFusionMaterialCount', 'fusion_material_count'),
-                        ('CannotBeSpecialSummoned', 'cannot_be_special_summoned')):
-        addr = PREDICATES[pname]
-        for i, card in enumerate(cards, 1):
-            value = vm.run(addr, i)
-            expected = value if pname == 'GetFusionMaterialCount' else bool(value)
-            check_prop(card, prop, expected)
+    for i, card in enumerate(cards, 1):
+        check_prop(card, 'cannot_be_special_summoned', bool(vm.run(PREDICATES['CannotBeSpecialSummoned'], i)))
+        assert vm.run(PREDICATES['GetFusionMaterialCount'], i) == card_tables.material_count(card), card['ordinal']
 
     addr = PREDICATES['CanPlaceSpellCounter']
     spell_ram = {DUELIST + 36: 1, DUELIST + 37: 0}
