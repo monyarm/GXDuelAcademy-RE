@@ -15,6 +15,7 @@ enum SpriteFlag
     SPRITE_BLEND = 0x400,
     SPRITE_MOSAIC = 0x1000,
     SPRITE_8BPP = 0x2000,
+    SPRITE_ATTRIBUTE_0 = 0x3F00, /* those which are bits of the OAM entry */
 };
 typedef enum SpriteFlag SpriteFlag16 __attribute__((mode(HI)));
 
@@ -38,10 +39,19 @@ struct Sprite
 };
 ASSERT_SIZE(Sprite, 0x1C);
 
+/* for all sprites */
+enum SpriteListFlag
+{
+    SPRITES_HIDDEN = 1,
+    SPRITES_MOSAIC = 2,
+    SPRITES_BLENDED = 4,
+};
+typedef enum SpriteListFlag SpriteListFlag16 __attribute__((mode(HI)));
+
 /* what SysState.sprites points at */
 struct SpriteList
 {
-    u16 flags;                    /* 1: draw nothing, 2: all with mosaic, 4: all blended */
+    SpriteListFlag16 flags;
     u16 depth_ends[SPRITE_COUNT]; /* counting sort by depth (DrawSprites) */
     u8 unused_102[2];
     u8 oam[0x404];
@@ -50,13 +60,14 @@ struct SpriteList
 };
 ASSERT_SIZE(SpriteList, 0x1508);
 
-/* by height and width: 8, 16, 32, 64 pixels */
-extern const u16 sprite_shapes[4][4];
+/* by height and width: 8, 16, 32, 64 pixels; 0xFFFF where the hardware has no such shape */
+extern const u16 sprite_shapes[4 * 4];
 #define SPRITE_SIDE(pixels)         ((pixels) / 16 - (pixels) / 64)
-#define SPRITE_SHAPE(width, height) sprite_shapes[SPRITE_SIDE(height)][SPRITE_SIDE(width)]
+#define SPRITE_SHAPE(width, height) sprite_shapes[SPRITE_SIDE(height) * 4 + SPRITE_SIDE(width)]
 
 #define SHOW_SPRITE(sprite)                   ((sprite)->flags &= ~(SPRITE_AFFINE | SPRITE_HIDDEN))
 #define HIDE_SPRITE(sprite)                   ((sprite)->flags |= SPRITE_HIDDEN)
+#define SPRITE_PRIORITY(sprite)               ((sprite)->depth >> 5 & 3)
 #define SET_SPRITE_PRIORITY(sprite, priority) ((sprite)->depth = ((sprite)->depth & 31) | (priority) << 5)
 #define SET_SPRITE_ORDER(sprite, order)       ((sprite)->depth = ((sprite)->depth & 96) | (order))
 
