@@ -8,7 +8,7 @@ void SendPlayerMonsterZones(s32 player) {
     s32 i;
 
     if (!SysState.duel_linked) return;
-    DuelEngine.packet.command = 0xF021;
+    DuelEngine.packet.command = DUEL_COMMAND_MONSTERS;
     DuelEngine.packet.arg = HALFWORD(Duelist[player].slots_used, (u8)player);
     for (i = 0; i < Duelist[player].slots_used; i++)
         DuelEngine.packet.data[i] = Duelist[player].cards[i].card;
