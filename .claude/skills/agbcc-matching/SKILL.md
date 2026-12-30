@@ -335,6 +335,14 @@ Steps 2 to 4 are mechanical, so try them all by script (every occurrence alone a
 - **Only the scratch register of a reload differs** (`mov r3, sl` for `mov r0, sl`): the compiler takes them in turn, so the cause is further up. A local pointer to a table the function reads twice (`const u16 *ids = card_number_to_id;` at the top) settled it in TryActivateResponseCard.
 - Two copies of a function can declare the same callee with different result widths, so check the prototype per file before sharing the body in a macro. A body of one call is not worth a macro at all.
 
+## 6k. Loops and Register Priority: Ask the Compiler
+
+- **An index that stays an index.** When the target computes `base + i` anew in every round (`adds r0, r2, r3; adds r0, r0, r6; ldrb`) and the draft walks a pointer, group the address by hand: `*(picture + i * 8 + j)` instead of `picture[i * 8 + j]`. The part without `j` is then a register set inside the loop, and the loop pass no longer sees an induction variable. The reverse turns a kept index into a pointer.
+- **What the loop pass decided** is in its dump (`old_agbcc x.i -O2 -mthumb-interwork -dL`, file `x.i.loop`): `giv at N reduced`, `not worth while, A vs B`, `Can reverse loop`, `moved to N` (hoisted), `not desirable` (left inside).
+- **Two registers swapped everywhere** means two variables whose priorities are close. The order is in the first line of the `-dg` dump (`regs to allocate`), the numbers in the `-dl` dump: priority = floor(log2(refs)) * refs / live length. One reference or one instruction more in the live range of either tips it: `x = width * 4; left -= x;` instead of `left -= width * 4;`, the pointer set in two steps (`piece = pieces; piece += count - 1;`), the declaration moved.
+- **Two loops with the same body** need not be spelled the same: vary the second alone.
+- **`WIDTH >> 3 - 9`** is a shift by a negative number: `movs r4, #6; neg r4, r4; asr r1, r4` with a constant in r1.
+
 ## 7. Function Pointer Calls
 
 agbcc emits `bl _call_via_rN` stubs for pointer dereferences. The original object has these pre-named; name them before asmlift to avoid relocation mismatches.

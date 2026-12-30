@@ -6,6 +6,7 @@
 #include "structs/SysState.h"
 
 void AddOamEntry8bpp(u32 position, u16 shape, u16 tile);
+/* its flags are a u8, but the code here passes them as they are */
 void DrawAffineSprite(struct ObjAnime *anime, u32 position, u32 flags, u8 priority, u32 scale_rotation);
 
 /* where the sprite's upper left corner goes, and its tiles */

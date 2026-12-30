@@ -24,18 +24,21 @@ struct SpritePalette
     u16 unused_2;
 };
 
+/* A piece of a frame, drawn as one OBJ. Its attributes are bits of an OBJ's attributes in another order. */
 struct SpritePiece
 {
-    u8 tile_x;
-    u8 tile_y;
+    u16 tile; /* in the frame's own tiles; when these are in VRAM: column | row << 8 */
     s16 x;
     s16 y;
-    u16 flip:2;
-    u16 unused_6_2:2;
-    u16 shape:2;
-    u16 size:2;
-    u16 palette:4;
-    u16 unused_6_12:4;
+    u16 attributes; /* enum SpritePieceMask */
+};
+
+enum SpritePieceMask
+{
+    PIECE_FLIP = 3,     /* as OBJ_ANIME_FLIP_X, OBJ_ANIME_FLIP_Y */
+    PIECE_SHAPE = 0x30, /* enum ObjShape */
+    PIECE_SIZE = 0xC0,
+    PIECE_PALETTE = 0xF00,
 };
 
 struct SpritePattern

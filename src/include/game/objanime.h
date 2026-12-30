@@ -16,7 +16,7 @@ enum ObjAnimeFlag
 /* position: SCREEN_POSITION, flags: enum ObjAnimeFlag; returns the number of tiles copied to VRAM */
 u16 ObjAnimeDraw(struct ObjAnime *obj, u32 position, u8 flags, u8 priority);
 /* flips: bit 0 left to right, bit 1 upside down */
-void ObjAnimeDrawFlipped(struct ObjAnime *obj, u32 position, u8 flips, u8 priority);
+u16 ObjAnimeDrawFlipped(struct ObjAnime *obj, u32 position, u8 flips, u8 priority);
 u16 ObjAnimeUpdate(struct ObjAnime *obj); /* 0 when the animation has ended */
 void ObjAnimeGetPattern(struct ObjAnime *obj, u16 pattern);
 
