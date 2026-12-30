@@ -10,11 +10,11 @@ the hook once with `make hooks`).
 
 <!-- coverage:start -->
 ```text
-Literals       : 7558/8054 (93.842%) named in function pools/tables
-Functions in C : 3706/3852 (96.210%)
-Bytes in C     : 770172/990428 (77.762%) of the Thumb code
+Literals       : 7506/7998 (93.848%) named in function pools/tables
+Functions in C : 3707/3852 (96.236%)
+Bytes in C     : 771360/990428 (77.881%) of the Thumb code
 Function names : 3828/3882 (98.609%) named, rest F_<ADDR>
-Total          : 89.971% (weighted: WEIGHTS in tools/coverage.py)
+Total          : 90.022% (weighted: WEIGHTS in tools/coverage.py)
 ```
 <!-- coverage:end -->
 
