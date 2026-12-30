@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/title_screen.h"
 #include "structs/ScreenWork.h"
 
 void CallsFastClearMemory(void *dst, u32 size);
@@ -8,6 +9,6 @@ u16 IsSaveHeadValid(void);
 s32 InitTitleScreen(void) {
     CallsFastClearMemory(TITLE_SCREEN, sizeof(struct TitleScreen));
     TITLE_SCREEN->has_save = IsSaveHeadValid();
-    TITLE_SCREEN->choice = TITLE_SCREEN->has_save == 1 ? 1 : 0;
+    TITLE_SCREEN->choice = TITLE_SCREEN->has_save == 1 ? TITLE_CONTINUE : TITLE_NEW_GAME;
     return 1;
 }

@@ -1,10 +1,10 @@
 #include "global.h"
+#include "game/title_screen.h"
 #include "audio_ids.h"
 #include "structs/SaveData.h"
 #include "structs/ScreenWork.h"
 
 s32 FadeIn(u32 speed);
-void UpdateTitleScreen(void);
 void PlayMusic(enum Music);
 
 /* then starts its music */

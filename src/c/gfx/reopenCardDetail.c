@@ -9,7 +9,7 @@ void OpenCardDetailScreen(u16 card, u16 a, const void *b, void *text_canvas);
 
 u32 ReopenCardDetail(void) {
     if (FadeOutCardDetail()) {
-        OpenCardDetailScreen(*(u16 *)&ScreenWork, 0, &NextScreen, MenuTextCanvas);
+        OpenCardDetailScreen(LANGUAGE_SELECT_SCREEN->card, 0, &NextScreen, MenuTextCanvas);
         REG_DISPCNT = 0;
         SysState.step_2 -= 2;
         SysState.step_3 = 0;

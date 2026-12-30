@@ -30,7 +30,7 @@ u32 StartLanguageSelect(void) {
             ClearScreenFade();
             SetTextCanvas(MenuTextCanvas);
             DrawPushSelectButton();
-            DrawLanguageSelectCard(*(u16 *)&ScreenWork);
+            DrawLanguageSelectCard(LANGUAGE_SELECT_SCREEN->card);
             FillLanguageSelectTileMap();
             SysState.step_3++;
             break;

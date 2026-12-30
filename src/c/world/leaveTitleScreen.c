@@ -1,9 +1,9 @@
 #include "global.h"
+#include "game/title_screen.h"
 #include "structs/SaveData.h"
 #include "structs/ScreenWork.h"
 #include "structs/SysState.h"
 u16 FadeOut(u32 speed);
-void UpdateTitleScreen(void);
 void FadeOutMusic(void);
 
 /* fades out and picks the next step by what was chosen */
@@ -15,12 +15,12 @@ u32 LeaveTitleScreen(void) {
     if (done == 1) {
         REG_DISPCNT &= (u16) ~(DISPCNT_BG0 | DISPCNT_BG1 | DISPCNT_BG2 | DISPCNT_BG3);
         switch (TITLE_SCREEN->choice) {
-            case 0:
-                if (TITLE_SCREEN->has_save == 0) SysState.step_1 = 11;
+            case TITLE_NEW_GAME:
+                if (TITLE_SCREEN->has_save == 0) END_TITLE_STEP_WITH(TITLE_STEP_ERASE);
                 break;
-            case 1:
+            case TITLE_CONTINUE:
                 SysState.new_game = 1;
-                SysState.step_1 = 12;
+                END_TITLE_STEP_WITH(TITLE_STEP_START_GAME);
                 break;
         }
     }

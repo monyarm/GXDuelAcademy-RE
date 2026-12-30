@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/title_screen.h"
 #include "structs/ScreenWork.h"
 
 void DrawTitleMenuFirstEntry(u32 position, u32 chosen);
@@ -8,11 +9,11 @@ void DrawTitleMenuSecondEntry(u32 position, u32 chosen);
 void DrawTitleMenu(void) {
     if (TITLE_SCREEN->has_save == 1) {
         switch (TITLE_SCREEN->choice) {
-            case 0:
+            case TITLE_NEW_GAME:
                 DrawTitleMenuFirstEntry(POSITION(32, 120), 1);
                 DrawTitleMenuSecondEntry(POSITION(152, 120), 0);
                 break;
-            case 1:
+            case TITLE_CONTINUE:
                 DrawTitleMenuFirstEntry(POSITION(32, 120), 0);
                 DrawTitleMenuSecondEntry(POSITION(152, 120), 1);
                 break;

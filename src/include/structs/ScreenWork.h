@@ -94,16 +94,30 @@ struct NameEntryScreen
 #define IS_WORD_PAGE(page)        ((u32)(page) > 5)
 #define IS_WIDE_LETTER_PAGE(page) (1 << (page) & 0xFFFF & ~(1 << 3)) /* all keyboards but the fourth */
 
+/* of the pictures before the title screen's menu */
+enum TitleIntroPart
+{
+    INTRO_RISE = 0, /* the front picture rises, the scenery behind it slowly */
+    INTRO_REST = 1,
+    INTRO_FALL = 2, /* all of it falls out of the screen, and another picture comes from above */
+    INTRO_TO_WHITE = 3,
+    INTRO_FROM_WHITE = 4,
+    INTRO_SCROLL = 5, /* the logo and the scenery come into place */
+    INTRO_LOAD_MENU = 6,
+    INTRO_OVER = 7,
+};
+typedef enum TitleIntroPart TitleIntroPart16 __attribute__((mode(HI)));
+
 /* that of the title screen (0x58 bytes: it writes 4 past the work area) */
 struct TitleScreen
 {
     u16 has_save; /* the menu has a second entry */
-    u16 choice;   /* of the menu: 0 or 1; before the menu: the pictures were skipped */
+    u16 choice;   /* enum TitleChoice of the menu; before the menu: the pictures were skipped */
     u16 frames;   /* since the choice */
     u16 scroll:9;
     u16 unused_6_9:7;
     u16 menu_shown;
-    u16 intro_part;
+    TitleIntroPart16 intro_part;
     u16 intro_frame;     /* of the part */
     u16 palette_running; /* the scenery changes to the next time of day */
     u8 palette:2;
@@ -208,6 +222,14 @@ struct ActivationSettingScreen
 };
 ASSERT_SIZE(ActivationSettingScreen, 0x1C);
 
+/* that of the screen that shows any card and switches the language (UpdateLanguageSelect) */
+struct LanguageSelectScreen
+{
+    u16 card;
+    u8 unused_2[2];
+};
+ASSERT_SIZE(LanguageSelectScreen, 4);
+
 /* The work area's memory is laid out as one of these screens at a time; TitleScreen is also a view of it
    but is 4 bytes longer than the 0x54-byte area. */
 union ScreenWorkScreens
@@ -216,6 +238,7 @@ union ScreenWorkScreens
     struct CalendarScreen calendar;
     struct PasswordScreen password;
     struct ActivationSettingScreen activation;
+    struct LanguageSelectScreen language_select;
     u8 bytes[0x54];
 };
 STATIC_ASSERT(sizeof(union ScreenWorkScreens) == 0x54, ScreenWorkScreens_has_another_size);
@@ -232,6 +255,7 @@ extern struct ScreenWork ScreenWork;
 #define NAME_ENTRY_SCREEN         ((struct NameEntryScreen *)&ScreenWork)
 #define TITLE_SCREEN              ((struct TitleScreen *)&ScreenWork)
 #define PASSWORD_SCREEN           ((struct PasswordScreen *)&ScreenWork)
+#define LANGUAGE_SELECT_SCREEN    ((struct LanguageSelectScreen *)&ScreenWork)
 #define ACTIVATION_SETTING_SCREEN ((struct ActivationSettingScreen *)&ScreenWork)
 
 /* the same memory: the BG offset of each screen line, which a handler of the HBlank interrupt sets */

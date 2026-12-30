@@ -1,8 +1,6 @@
 #include "global.h"
+#include "game/title_screen.h"
 #include "structs/ScreenWork.h"
-
-void DrawTitleMenu(void);
-void UpdateTitleScreen(void);
 
 /* for 60 more frames */
 s32 ShowTitleChoice(void) {

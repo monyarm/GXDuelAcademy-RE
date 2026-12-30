@@ -1,10 +1,11 @@
 #include "global.h"
+#include "game/title_screen.h"
 #include "structs/EndingScreen.h"
 #include "structs/SysState.h"
 #include "structs/TextState.h"
 #include "game/steps.h"
 
-#define HAS_FRAME_WORK(step) ((step) != 0 && (step) != 13)
+#define HAS_FRAME_WORK(step) ((step) != TITLE_STEP_INIT && (step) != TITLE_STEP_START_GAME)
 
 extern const StepFunc title_steps[];
 
