@@ -447,6 +447,10 @@ old_agbcc's CSE follows a jump into a `case` body, so values computed before the
 - After that, the way each case ends (`if (a != b) return 0; return 1;`, one `&&` chain, `break`) decides which tails are merged.
 - A global that gets a register in our build but is loaded afresh at each use in the target means more values compete for registers there; look for a missing cut or a kept value, not for another form of the access.
 
+## 6r. A Loop's Limit in a Variable (CopyPopupPictureRow)
+
+When only the counter and one pointer of a loop have swapped registers, put the limit in a local that is set before the loop and test it as the last index: `count = 320; for (i = 0; i <= count - 1; i++)`. The code is the same, the loop is still reversed to count down, but the counter's priority in global allocation differs from that of a loop with a constant limit. Neither `i < count` nor `s32 count = 320;` at the declaration does it.
+
 ## 7. Function Pointer Calls
 
 agbcc emits `bl _call_via_rN` stubs for pointer dereferences. The original object has these pre-named; name them before asmlift to avoid relocation mismatches.
