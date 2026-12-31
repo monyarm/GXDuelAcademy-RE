@@ -15,6 +15,19 @@ typedef enum BattleShown BattleShown16 __attribute__((mode(HI)));
 #define BATTLE_SHOWS(shown, what, player) ((shown) & (what) << (player) * 8)
 
 /* one player's side of a battle */
+/* the function of battle_steps that runs */
+enum BattleStep
+{
+    BATTLE_STEP_START = 0,
+    BATTLE_STEP_BEFORE_DAMAGE = 1,
+    BATTLE_STEP_DAMAGE = 2,
+    BATTLE_STEP_AFTER_DAMAGE = 3,
+    BATTLE_STEP_DESTRUCTION = 4,
+    BATTLE_STEP_END = 5,
+    BATTLE_STEP_OVER = 6, /* the NULL behind them */
+};
+typedef enum BattleStep BattleStep8 __attribute__((mode(QI)));
+
 struct BattleSide
 {
     u16 location:8; /* the card being compared, LOCATION_NONE if there is none */
@@ -53,7 +66,7 @@ struct BattleState
     u16 target_face_up:1;
     u16 unused_3_7:1;
     u8 unused_4[6];
-    u8 step;
+    BattleStep8 step;
     u8 substep;
     u8 unused_C[4]; /* cleared with step and substep, never read */
     struct BattleSide sides[2];

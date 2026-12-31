@@ -36,11 +36,11 @@ s32 FindEmptySpellTrapZone(u32 player);
                       CARD_FLAG_POSITION_FIXED);                                                         \
     BattleState.substep = 5;                                                                             \
     return 0
-#define REWIND_IF_INVALID()        \
-    if (RewindBattleIfInvalid()) { \
-        BattleState.step = 0;      \
-        BattleState.substep = 0;   \
-        return 0;                  \
+#define REWIND_IF_INVALID()                   \
+    if (RewindBattleIfInvalid()) {            \
+        BattleState.step = BATTLE_STEP_START; \
+        BattleState.substep = 0;              \
+        return 0;                             \
     }
 
 /* step of a battle: the effects before the damage calculation, and the flip of a face-down target */
@@ -149,7 +149,7 @@ u16 ResolveBattleStart(s32 player) {
                 QueueHighlightCard(OPPONENT(player), BattleState.target);
                 InflictDamage(player, LOCATION_CARD(BattleState.attacker).atk);
                 if ((u32)Duelist[player].life_points <= LOCATION_CARD(BattleState.attacker).atk) {
-                    BattleState.step = 5;
+                    BattleState.step = BATTLE_STEP_END;
                     return 1;
                 }
             }
@@ -169,7 +169,7 @@ u16 ResolveBattleStart(s32 player) {
                 BattleState.substep = 1;
                 return 0;
             }
-            BattleState.step = 4;
+            BattleState.step = BATTLE_STEP_DESTRUCTION;
             BattleState.substep = 0;
             return 1;
     }

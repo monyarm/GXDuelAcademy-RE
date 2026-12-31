@@ -37,8 +37,9 @@ enum CardLink
     CARD_LINK_UNK_8 = 8,     /* the linked card is destroyed when the other leaves the field */
     CARD_LINK_ATK_GAIN = 9,  /* cut card 5009: an amount of ATK takes the place of the card */
     CARD_LINK_FOR_GOOD = 10, /* Slate Warrior */
-    CARD_LINK_UNK_11 = 11,   /* a card with itself, after a battle, as 12 */
-    CARD_LINK_UNK_12 = 12,
+    /* a monster with itself, once for each monster it has destroyed in battle */
+    CARD_LINK_SERKET_GAIN = 11,
+    CARD_LINK_ZOMBYRA_LOSS = 12,
     CARD_LINK_UNTIL_NEXT_TURN_ENDS = 13, /* the opponent's next turn: Bazoo the Soul-Eater */
     CARD_LINK_UNK_14 = 14,
     CARD_LINK_POWER_BOND = 15,
@@ -127,8 +128,9 @@ enum CardMoveFlag
 {
     CARD_MOVE_TRIBUTED = 0x80, /* TributeCard */
     CARD_MOVE_FUSION_MATERIAL = 0x100,
-    CARD_MOVE_DESTROYED = 0x40,      /* a destruction: DestroyCard and effects that destroy then move */
-    CARD_MOVE_RESOLVED = 0x200,      /* the card of a chain link that has taken effect */
+    CARD_MOVE_DESTROYED = 0x40, /* a destruction: DestroyCard and effects that destroy then move */
+    CARD_MOVE_RESOLVED = 0x200, /* the card of a chain link that has taken effect */
+    CARD_MOVE_IN_BATTLE = 0x800,
     CARD_MOVE_SOURCE_SPELL = 0x1000, /* added by SendCardToGraveyard for a source that is a Spell */
     CARD_MOVE_SOURCE_TRAP = 0x2000,  /* the same for a Trap */
     CARD_MOVE_BY_ITSELF = 0x4000,    /* its own text destroys it: Exodia Necross, Mystical Beast Serket */

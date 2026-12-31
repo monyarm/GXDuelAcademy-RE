@@ -150,7 +150,7 @@ s32 RunGoblinDemoScript(void) {
                 for (i = 0; i <= 4; i++) BattleState.monsters[i] = DUEL_FIELD->select.field[1][i];
                 DUEL_FIELD->select.phase_frames = 0;
                 NEXT_STEP();
-                BattleState.step = 0;
+                BattleState.step = BATTLE_STEP_START;
                 BattleState.substep = 0;
                 BattleState.unused_C[0] = 0;
                 BattleState.unused_C[1] = 0;

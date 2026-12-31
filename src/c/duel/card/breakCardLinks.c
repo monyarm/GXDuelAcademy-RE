@@ -20,8 +20,8 @@ void BreakCardLinks(u16 location) {
             case CARD_LINK_ABSORBED:
             case CARD_LINK_UNK_7:
             case CARD_LINK_FOR_GOOD:
-            case CARD_LINK_UNK_11:
-            case CARD_LINK_UNK_12:
+            case CARD_LINK_SERKET_GAIN:
+            case CARD_LINK_ZOMBYRA_LOSS:
             case CARD_LINK_UNK_14:
             case CARD_LINK_POWER_BOND:
                 ends = 1;

@@ -6,8 +6,8 @@
     case CARD_LINK_UNION:          \
     case CARD_LINK_WHILE_ON_FIELD: \
     case CARD_LINK_ABSORBED:       \
-    case CARD_LINK_UNK_11:         \
-    case CARD_LINK_UNK_12:         \
+    case CARD_LINK_SERKET_GAIN:    \
+    case CARD_LINK_ZOMBYRA_LOSS:   \
     case CARD_LINK_UNK_14:
 
 DEFINE_UNLINK_CARD(UnlinkCard, KINDS)

@@ -167,7 +167,7 @@ s32 RunPowerBondDemoScript(void) {
             QueueActionParams(ACTION_SET_CARD_FLAG, THUNDER_GIANT, CARD_FLAG_ATTACK_DECLARED);
             BattleState.direct_attack = 1;
             BattleState.attacker = THUNDER_GIANT;
-            BattleState.step = 0;
+            BattleState.step = BATTLE_STEP_START;
             BattleState.substep = 0;
             NEXT_STEP();
             return 0;

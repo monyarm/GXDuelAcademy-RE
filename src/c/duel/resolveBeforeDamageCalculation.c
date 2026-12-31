@@ -58,7 +58,7 @@ u16 ResolveBeforeDamageCalculation(s32 player) {
                 return 1;
             }
             if (RewindBattleIfInvalid()) {
-                BattleState.step = 0;
+                BattleState.step = BATTLE_STEP_START;
                 BattleState.substep = 0;
                 return 0;
             }
@@ -144,7 +144,7 @@ u16 ResolveBeforeDamageCalculation(s32 player) {
         case 1:
             if (RewindBattleIfInvalid()) {
                 DUEL_FIELD->select.phase_substep = 30;
-                BattleState.step = 0;
+                BattleState.step = BATTLE_STEP_START;
                 BattleState.substep = 0;
                 return 0;
             }
