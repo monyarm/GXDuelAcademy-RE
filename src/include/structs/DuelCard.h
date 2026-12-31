@@ -77,8 +77,8 @@ struct DuelCard
     u16 effect_value; /* per-card effect memory: Homunculus's chosen attribute, 0xFFFF for Copycat */
     u8 turn_counter;
     u8 spell_counters;
-    u8 link_target; /* card-location byte this card is linked to, 0xFF none (UnlinkCard) */
-    u8 link_kind;   /* 1..15, the kind of that link (some readers mask it with 15) */
+    u16 link_target:8; /* card-location byte this card is linked to, 0xFF none (UnlinkCard) */
+    u8 link_kind;      /* 1..15, the kind of that link (some readers mask it with 15) */
     u8 linked_by_count:4;
     u8 unused_1A_4:4;
     u8 unused_1B;
