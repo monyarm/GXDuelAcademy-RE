@@ -10,8 +10,13 @@ extern const u8 toupper_table[];
 
 /* A card's or Token's name on the text canvas (DrawCardName, DrawTokenName): each macro draws the next letter of
    `name` at `x`, or clears `fits` when it does not fit any more. */
-#define NAME_LEFT  13
+#define NAME_LEFT 13
+#ifndef NAME_RIGHT /* define it before for another width */
 #define NAME_RIGHT 92
+#endif
+#ifndef LETTER_WIDTH /* LoadCardInfoGraphics passes the letter, which nothing reads */
+#define LETTER_WIDTH(letter) GetCharacterWidth()
+#endif
 
 /* those of Spells and Traps have another color */
 #define NAME_COLOR(card) (CARD_STATS_RACE(card_stats[card]) <= TYPE_REPTILE ? 8 : 7)
@@ -45,7 +50,7 @@ extern const u8 toupper_table[];
             SELECT_FONT_GLYPHS();                      \
             y = 1;                                     \
         }                                              \
-        right = x + GetCharacterWidth();               \
+        right = x + LETTER_WIDTH(letter);              \
         if (right <= NAME_RIGHT) {                     \
             s32 color = NAME_COLOR(card);              \
                                                        \

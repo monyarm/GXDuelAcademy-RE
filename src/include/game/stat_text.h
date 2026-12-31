@@ -21,7 +21,12 @@ s32 StringLength(const char *text);
 #define ATK_RIGHT 54
 #define DEF_RIGHT 92
 
-#define DRAW_STAT_GLYPH(glyph, x) DrawDebugGlyph(stat_font[glyph], x, 1, TEXT_DARK_GRAY)
+/* define it before for another color */
+#ifndef STAT_COLOR
+#define STAT_COLOR TEXT_DARK_GRAY
+#endif
+
+#define DRAW_STAT_GLYPH(glyph, x) DrawDebugGlyph(stat_font[glyph], x, 1, STAT_COLOR)
 
 #define DRAW_STAT_LABELS()                   \
     DRAW_STAT_GLYPH(STAT_GLYPH_ATK, 26);     \
