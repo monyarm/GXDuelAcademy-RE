@@ -36,8 +36,8 @@ enum CardFlag
     CARD_FLAG_UNK_22 = 22, /* cleared for all monsters in battle action 94 (InitializeBattleAttackFlags) */
     CARD_FLAG_NO_ATTACK_UNTIL_NEXT_TURN_ENDS = 24, /* ActionFinishTurn makes it flag 25 */
     CARD_FLAG_NO_ATTACK_THIS_TURN = 25,
-    CARD_FLAG_UNK_27 = 27,               /* tested in stat refresh GetCurrentStats */
-    CARD_FLAG_UNK_28 = 28,               /* tested in stat refresh GetCurrentStats */
+    CARD_FLAG_ATTACKS_MONSTER = 27,      /* Steamroid, during the battle: its ATK is higher */
+    CARD_FLAG_IS_ATTACKED = 28,          /* Steamroid, during the battle: its ATK is lower */
     CARD_FLAG_TAKEN_BY_GRAVEROBBER = 29, /* cut card 4985; the player who plays it loses 2000 LP */
     /* a face-down Spell or Trap that may be activated: at once if it is a Spell but not a Quick-Play one,
        else from the end of the turn it was set in */
