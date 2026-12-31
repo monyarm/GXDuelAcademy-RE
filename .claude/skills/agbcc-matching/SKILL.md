@@ -482,6 +482,8 @@ Unused locals leave traces too: a base address computed one step before its firs
 
 Constants loaded before the first statement of a function (`ldr r6, =Duelist; movs r4, #1; ldr r3, =0x1384` in front of the `negated` test in EffectCut4617) although only a later block uses them: an unused local whose initialiser computes the same address (`u32 top = Duelist[OPPONENT(args->player)].deck[0];`). The read is deleted, its constants stay.
 
+A small loop in which nothing is hoisted and no index reduced (CountLinkedCardsNamed) was larger in the source: code whose result is not used counts in the loop pass and is deleted afterwards. Look at what the callers pass (here a fourth argument the draft did not have) and at the same loop in sibling functions, and write the missing test.
+
 The reverse also happens: two of the draft's variables are one. In PlanOnFreeDay `day` and `period` serve the search loop and the code behind it, in FindSaveDay `i` is the middle of the binary search and then the index of the scan. Sign: a short-lived value avoids a free low register in its block, because the shared variable is allocated globally.
 
 ## 6w. A Loop Whose Index Is Not Strength-Reduced (PlanOnFreeDay)
