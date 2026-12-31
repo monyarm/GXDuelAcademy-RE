@@ -459,6 +459,10 @@ The unused-looking variable can also change the size of the frame: `DrawScaledTi
 
 A sign extension that plain C drops before a 9-bit field (`lsls #16; asrs #16; ands`) was `x = left + x` with a `s16 left = 0;` set in the loop: a sum whose other half is a known zero.
 
+## 6t. Drop the Local, Read the Field Again (FinishBattle)
+
+A copy or a constant that sits one instruction too early or too late next to a load (`adds r2, r3, #0` around `movs r1, #127`) can mean that a helper or local of the draft was never there. `FinishBattle` matched once `BattleState.sides[i].location` was written out at every use and the inline helper around `SendCardToGraveyard` was gone; CSE makes the one load. Also try the order of two pointer locals (`to` before `picture` in `DrawPasswordCardPicture`).
+
 ## 7. Function Pointer Calls
 
 agbcc emits `bl _call_via_rN` stubs for pointer dereferences. The original object has these pre-named; name them before asmlift to avoid relocation mismatches.
