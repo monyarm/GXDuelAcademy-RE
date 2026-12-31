@@ -71,7 +71,7 @@ u16 CanTriggerCardEffect(struct CardEffectArgs *args, struct CardEffectArgs *lin
         u16 (*condition)(struct CardEffectArgs *, struct CardEffectArgs *) =
             card_effect_table[effect].condition;
         u32 flags = card_effect_table[effect].flags;
-        u32 event = 1 << args->event;
+        u32 event = MASK_BIT(args->event);
         u32 shown = GetShownCardFlags(args->location);
 
         if (args->event == 0) event = -1; /* any */

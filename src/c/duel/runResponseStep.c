@@ -81,7 +81,7 @@ u16 RunResponseStep(u16 in_chain) {
                 return 0;
             }
             if (in_chain) {
-                if (CARD_STATS_RACE(card_stats[LOCATION_CARD(THE_LINK.location).card]) <= TYPE_REPTILE)
+                if (CARD_STATS_IS_MONSTER(card_stats[LOCATION_CARD(THE_LINK.location).card]))
                     ReplaceStringInTemplate2(text, str_the_effect_of_5_s_7_has_activated_will_y,
                                              GetCardName(THE_LINK.location));
                 else

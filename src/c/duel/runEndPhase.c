@@ -62,7 +62,7 @@ s32 RunEndPhase(void) {
 
                     if (location == LOCATION_NONE) continue;
                     controller = LOCATION_PLAYER(LOCATION_CARD(location).zone);
-                    zone = LOCATION_CARD(location).zone & 0x7F;
+                    zone = PLACE_ZONE(LOCATION_CARD(location).zone);
                     card = LOCATION_CARD(location).card;
                     turns = LOCATION_CARD(location).turn_counter;
                     switch (card_number_to_id[card]) {
@@ -92,7 +92,7 @@ s32 RunEndPhase(void) {
                             break;
                         case CARD_INSECT_QUEEN:
                             if (!TestCardFlagAt(location, CARD_FLAG_ONCE_PER_TURN_EFFECT)) break;
-                            if ((LOCATION_CARD(location).zone & 0x7F) != ZONE_MONSTER) break;
+                            if (PLACE_ZONE(LOCATION_CARD(location).zone) != ZONE_MONSTER) break;
                             TriggerCardEffectEventAtLocation(
                                 EFFECT_TRIGGER(LOCATION_PLAYER(LOCATION_CARD(location).zone), END_PHASE,
                                                ORIGIN_MONSTER, location),

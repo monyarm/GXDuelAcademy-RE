@@ -31,7 +31,7 @@ void FillDecks(s32 player) {
             SetCardEffectFlags(location, SaveData.cards[index].effect_flags);
         } else SetCardEffectFlags(location, GetCardEffectFlags(card));
         stats = card_stats[card];
-        if (CARD_STATS_RACE(stats) <= 20 && CARD_STATS_CATEGORY(stats) == 2)
+        if (CARD_STATS_IS_MONSTER(stats) && CARD_STATS_CATEGORY(stats) == 2)
             InsertIntoFusionDeck(player, Duelist[player].fusion_deck_count, location);
         else InsertIntoDeck(player, Duelist[player].fusion_deck_count, location);
     }

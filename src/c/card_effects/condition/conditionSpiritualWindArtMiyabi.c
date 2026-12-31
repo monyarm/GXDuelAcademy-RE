@@ -8,7 +8,7 @@ s32 ConditionSpiritualWindArtMiyabi(struct CardEffectArgs *args) {
     s32 i;
     for (i = 0; i < 5; i++) {
         u32 location = TargetSelect.field[args->player][i];
-        if (location != LOCATION_NONE && (u16)CardHasAttribute(location, 6) &&
+        if (location != LOCATION_NONE && (u16)CardHasAttribute(location, ATTR_WIND) &&
             (u16)CanTributeCard(location, TRIBUTE_FOR_EFFECT, args->location))
             return 1;
     }

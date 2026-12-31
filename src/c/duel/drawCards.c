@@ -18,7 +18,7 @@ s32 DrawCards(s32 player, s32 count) {
     if (count > 0) {
         if ((DUEL_FIELD->select.turn_player != player || DUEL_FIELD->select.phase != PHASE_DRAW) &&
             FindCardInZones(CARD_PROTECTOR_OF_THE_SANCTUARY, LOCATION_NONE, PLAYER_MASK(OPPONENT(player)),
-                            ZONE_MASK_MONSTER, STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE, 1, &protector)) {
+                            ZONE_MASK_MONSTER, STATE_FACE_UP_MONSTER, 1, &protector)) {
             QueueHighlightCard(OPPONENT(player), protector);
         } else {
             QueueActionParams(PLAYER_ACTION(player, ACTION_DRAW), 1, count);

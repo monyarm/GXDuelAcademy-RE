@@ -52,9 +52,8 @@ u32 GetMonsterCommands(s32 location, u16 timing) {
                     else ALLOW_COMMAND(COMMAND_DEFENSE_POSITION);
                 } else {
                     ALLOW_COMMAND(COMMAND_FLIP_SUMMON);
-                    if (CountCardInZones(CARD_THE_LAST_WARRIOR_FROM_ANOTHER_PLANET, LOCATION_NONE,
-                                         PLAYER_MASK_BOTH, ZONE_MASK_MONSTER | ZONE_MASK_SPELL_TRAP,
-                                         STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE, 1))
+                    if (CountFaceUpInZones(CARD_THE_LAST_WARRIOR_FROM_ANOTHER_PLANET, PLAYER_MASK_BOTH,
+                                           ZONE_MASK_MONSTER | ZONE_MASK_SPELL_TRAP, 1))
                         FORBID_COMMAND(COMMAND_FLIP_SUMMON);
                     if (!LOCATION_CARD(location).defense_position) ALLOW_COMMAND(COMMAND_DEFENSE_POSITION);
                     if (Duelist[0].summon_limits & 2) FORBID_COMMAND(COMMAND_FLIP_SUMMON);

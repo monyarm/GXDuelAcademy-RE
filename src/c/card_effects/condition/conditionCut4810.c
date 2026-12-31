@@ -16,7 +16,7 @@ s32 ConditionCut4810(struct CardEffectArgs *args) {
     s32 i;
 
     if (!ConditionOnSummon(args)) return 0;
-    if (CountCardInZones(CARD_ORD_4747, LOCATION_NONE, PLAYER_MASK_BOTH, 1, 14, 0) > 0)
+    if (CountFaceUpInZones(CARD_ORD_4747, PLAYER_MASK_BOTH, ZONE_MASK_MONSTER, 0) > 0)
         for (i = 0; i < Duelist[args->player].hand_count; i++) {
             u32 card = LOCATION_CARD(Duelist[args->player].hand[i]).card;
 

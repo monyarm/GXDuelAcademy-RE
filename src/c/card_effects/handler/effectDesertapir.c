@@ -9,7 +9,8 @@
 enum EffectHandlerStep EffectDesertapir(struct CardEffectArgs *args)
 {
     if (!args->negated) {
-        if (CountCardInZones(CARD_LIGHT_OF_INTERVENTION, 255, 3, 32, 270, 1) == 0 &&
+        if (CountCardInZones(CARD_LIGHT_OF_INTERVENTION, LOCATION_NONE, PLAYER_MASK_BOTH,
+                             ZONE_MASK_SPELL_TRAP, STATE_ACTIVE, 1) == 0 &&
             args->target_count == 1) {
             if (CallCanTarget(args, args->targets[0]) != 0) {
                 if (LOCATION_CARD(args->targets[0]).defense_position) {

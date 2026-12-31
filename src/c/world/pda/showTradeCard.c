@@ -37,7 +37,7 @@ void ShowTradeCard(u16 card) {
     LOAD_PALETTES(BG_PALETTE(3), ui_deck_stat_glyphs_pal, 1);
     LoadDataInWordChuncks(BG_TILE_ADDRESS(1, 0xAA), ui_deck_stat_glyphs, 14 * 32);
     WriteNumberToBgMap(BG_MAP_CELL(0, 9, 7), card, 4, 1);
-    if (CARD_STATS_RACE(card_stats[card]) <= 20) {
+    if (CARD_STATS_IS_MONSTER(card_stats[card])) {
         map = BG_MAP_CELL(0, 11, 7);
         for (i = 0; i < 12; i++) {
             if (i < (s32)CARD_STATS_LEVEL(card_stats[card])) *map = MAP_TILE(0xB5, 3);

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "card_ids.h"
+#include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
 #include "structs/Duelist.h"
 #include "structs/DuelProgress.h"
@@ -19,7 +20,7 @@ void InflictDamage(s32 player, u32 amount) {
 
     if (amount == 0) return;
     wombat = FindCardInZones(CARD_DES_WOMBAT, LOCATION_NONE, PLAYER_MASK(player), ZONE_MASK_MONSTER,
-                             STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE, 1, &location);
+                             STATE_FACE_UP_MONSTER, 1, &location);
     if (wombat != 0) {
         if (location != LOCATION_NONE)
             QueueActionParams(PLAYER_ACTION(player, ACTION_HIGHLIGHT_CARD), location, 1);
@@ -41,5 +42,5 @@ void InflictDamage(s32 player, u32 amount) {
             return;
         }
     }
-    TriggerCardEffectEvent(player, 21, HALVES((u16)amount, player));
+    TriggerCardEffectEvent(player, CARD_EFFECT_EVENT_DAMAGE, HALVES((u16)amount, player));
 }

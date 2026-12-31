@@ -42,7 +42,7 @@ enum EffectHandlerStep EffectLockCardType(struct CardEffectArgs *args)
     for (player = 0; player < 2; player++) {
         occupied[player] = 0;
         for (i = 0; i < ZONE_FIELD; i++)
-            if (DUEL_FIELD->select.field[player][i] != LOCATION_NONE) occupied[player] |= 1 << i;
+            if (DUEL_FIELD->select.field[player][i] != LOCATION_NONE) occupied[player] |= MASK_BIT(i);
     }
     switch (EffectContext.handler_step) {
         case EFFECT_HANDLER_STEP_START:

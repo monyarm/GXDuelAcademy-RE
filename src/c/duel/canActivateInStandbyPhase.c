@@ -17,7 +17,7 @@ u16 CanActivateOnEvent(u32 player, u32 location, u16 event);
 /* the cards whose effect applies in a Standby Phase by itself */
 s32 CanActivateInStandbyPhase(u32 player, s32 location) {
     s32 owner = (LOCATION_CARD(location).zone & LOCATION_PLAYER_BIT) >> 7;
-    s32 zone = LOCATION_CARD(location).zone & 0x7F;
+    s32 zone = PLACE_ZONE(LOCATION_CARD(location).zone);
     u16 card = LOCATION_CARD(location).card;
     s32 face_up = LOCATION_CARD(location).face_up;
     s32 defense_position = LOCATION_CARD(location).defense_position;
@@ -36,7 +36,7 @@ s32 CanActivateInStandbyPhase(u32 player, s32 location) {
         case CARD_BLAST_SPHERE:
         case CARD_SNATCH_STEAL:
         case CARD_KISEITAI:
-            if ((LOCATION_CARD(target).zone & 0x7F) == ZONE_MONSTER && zone == ZONE_SPELL_TRAP &&
+            if (PLACE_ZONE(LOCATION_CARD(target).zone) == ZONE_MONSTER && zone == ZONE_SPELL_TRAP &&
                 IS_OTHERS_TURN && IS_ACTIVE)
                 return 1;
             return 0;

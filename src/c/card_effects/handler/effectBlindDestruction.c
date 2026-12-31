@@ -43,7 +43,7 @@ enum EffectHandlerStep EffectBlindDestruction(struct CardEffectArgs *args)
             }
             ProcessCardActions();
         } else {
-            QueueActionParams3(91, args->location, 0xFFFF, 0xFFFF);
+            QueueActionParams3(ACTION_SET_CARD_EFFECT_FLAGS, args->location, 0xFFFF, 0xFFFF);
         }
     }
     return EFFECT_HANDLER_STEP_DONE;

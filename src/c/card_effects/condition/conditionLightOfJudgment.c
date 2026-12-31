@@ -18,7 +18,8 @@ s32 ConditionLightOfJudgment(struct CardEffectArgs *args, u32 target) {
     for (i = 0; i < Duelist[args->player].hand_count; i++) {
         u8 location = Duelist[args->player].hand[i];
 
-        if (LOCATION_U8_CARD(location).race <= 20u && CardHasAttribute(location, ATTR_LIGHT)) return 1;
+        if ((u32)LOCATION_U8_CARD(location).race <= TYPE_REPTILE && CardHasAttribute(location, ATTR_LIGHT))
+            return 1;
     }
     return 0;
 }

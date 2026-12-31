@@ -73,8 +73,7 @@ s32 CanAttackDirectly(s32 player, s32 location) {
             if (!HasFaceUpToonMonster(1 - player)) return 1;
             break;
         case 3:
-            if (CountCardInZones(CARD_TOON_WORLD, LOCATION_NONE, 1 << player, ZONE_MASK_SPELL_TRAP,
-                                 STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE, 1) &&
+            if (CountFaceUpInZones(CARD_TOON_WORLD, PLAYER_MASK(player), ZONE_MASK_SPELL_TRAP, 1) &&
                 !HasFaceUpToonMonster(1 - player))
                 return 1;
             break;

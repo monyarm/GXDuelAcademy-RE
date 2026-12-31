@@ -13,7 +13,8 @@ s32 HasNoLightDarkOrWindMonster(u32 player) {
         u32 location = DUEL_FIELD->select.field[player][i];
 
         if (location != LOCATION_NONE && LOCATION_U8_CARD(location).face_up &&
-            (CardHasAttribute(location, 1) || CardHasAttribute(location, 2) || CardHasAttribute(location, 6)))
+            (CardHasAttribute(location, ATTR_LIGHT) || CardHasAttribute(location, ATTR_DARK) ||
+             CardHasAttribute(location, ATTR_WIND)))
             return 0;
     }
     return 1;

@@ -182,9 +182,9 @@ enum CardStateMask
     STATE_FACE_UP = MASK_BIT(1),
     STATE_ATTACK = MASK_BIT(2),
     STATE_DEFENSE = MASK_BIT(3),
-    STATE_IN_EFFECT = MASK_BIT(8), /* activated and not negated */
-    /* its effect counts: face-up, in either battle position (a Spell or Trap has none), not negated */
-    STATE_ACTIVE = STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE | STATE_IN_EFFECT,
+    STATE_IN_EFFECT = MASK_BIT(8),                                        /* activated and not negated */
+    STATE_FACE_UP_MONSTER = STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE, /* in either battle position */
+    STATE_ACTIVE = STATE_FACE_UP_MONSTER | STATE_IN_EFFECT,               /* its effect counts */
 };
 typedef enum CardStateMask CardStateMask16 __attribute__((mode(HI)));
 
@@ -351,9 +351,8 @@ void QueueActionParam(Action16 action, u16 param);
 
 /* the face-up copies of a card in the zones of the players; with first_only the search ends at the first
    (as an inline function, old_agbcc loads the card last) */
-#define CountFaceUpInZones(card, players, zones, first_only)                                            \
-    CountCardInZones(card, LOCATION_NONE, players, zones, STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE, \
-                     first_only)
+#define CountFaceUpInZones(card, players, zones, first_only) \
+    CountCardInZones(card, LOCATION_NONE, players, zones, STATE_FACE_UP_MONSTER, first_only)
 /* CountFaceUpMonsters for both players' fields */
 #define CountFaceUpMonstersOnField(card) CountFaceUpInZones(card, PLAYER_MASK_BOTH, ZONE_MASK_MONSTER, 0)
 

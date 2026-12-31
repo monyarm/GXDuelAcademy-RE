@@ -19,7 +19,7 @@ enum EffectHandlerStep EffectCut5851(struct CardEffectArgs *args)
             for (i = first; i < Duelist[player].graveyard_count; i++) {
                 u32 location = Duelist[player].graveyard[i];
 
-                if (!(CARD_STATS_RACE(card_stats[LOCATION_CARD(location).card]) <= TYPE_REPTILE)) continue;
+                if (!(CARD_STATS_IS_MONSTER(card_stats[LOCATION_CARD(location).card]))) continue;
                 SendCardToGraveyard(location, CARD_DESTINATION_REMOVED, args->location);
             }
         }

@@ -41,8 +41,7 @@ void ProcessMonsterRecord(void) {
     MonsterRecord.from_link = 0;
     if (LOCATION_SLOT(LOCATION_CARD(MonsterRecord.location).zone) == ZONE_GRAVEYARD)
         MonsterRecord.flags |= SUMMON_FROM_GRAVEYARD;
-    if (CountCardInZones(CARD_LIGHT_OF_INTERVENTION, LOCATION_NONE, PLAYER_MASK_BOTH, ZONE_MASK_SPELL_TRAP,
-                         STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE, 1))
+    if (CountFaceUpInZones(CARD_LIGHT_OF_INTERVENTION, PLAYER_MASK_BOTH, ZONE_MASK_SPELL_TRAP, 1))
         MonsterRecord.face_up = 1;
     switch (MonsterRecord.kind) {
         case MONSTER_RECORD_FLIP_SUMMON:

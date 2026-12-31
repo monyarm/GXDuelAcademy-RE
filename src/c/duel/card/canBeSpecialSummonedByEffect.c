@@ -64,8 +64,7 @@ s32 CanBeSpecialSummonedByEffect(s32 player, s32 location) {
         case CARD_TOON_SUMMONED_SKULL:
         case CARD_BLUE_EYES_TOON_DRAGON:
         case CARD_TOON_DARK_MAGICIAN_GIRL:
-            return CountCardInZones(CARD_TOON_WORLD, LOCATION_NONE, 1 << player, ZONE_MASK_SPELL_TRAP,
-                                    STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE, 1);
+            return CountFaceUpInZones(CARD_TOON_WORLD, PLAYER_MASK(player), ZONE_MASK_SPELL_TRAP, 1);
     }
     return 1;
 }

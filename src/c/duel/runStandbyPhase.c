@@ -153,7 +153,7 @@ s32 RunStandbyPhase(void) {
             for (i = 0; i < EffectContext.order_count; i++) {
                 s32 location = EffectContext.order_locations[i];
 
-                switch (LOCATION_CARD(location).zone & 0x7F) {
+                switch (PLACE_ZONE(LOCATION_CARD(location).zone)) {
                     case ZONE_GRAVEYARD:
                         TRIGGER(ORIGIN_GRAVEYARD);
                         break;

@@ -11,7 +11,7 @@ s32 ConditionCut4667(struct CardEffectArgs *args) {
         u32 location = DUEL_FIELD->select.field[args->player][i];
         if (location == LOCATION_NONE) continue;
         if (LOCATION_U8_CARD(location).atk > 1000) continue;
-        if ((u16)CardHasAttribute(location, 2)) return 1;
+        if ((u16)CardHasAttribute(location, ATTR_DARK)) return 1;
     }
     return 0;
 }

@@ -19,16 +19,16 @@ u16 HasPiercingDamage(s32 location) {
         case CARD_GAIA_THE_FIERCE_KNIGHT:
         case CARD_SWIFT_GAIA_THE_FIERCE_KNIGHT:
             return CountCardInZones(CARD_SPIRAL_SPEAR_STRIKE, LOCATION_NONE,
-                                    1 << LOCATION_PLAYER(LOCATION_CARD(location).zone), ZONE_MASK_SPELL_TRAP,
-                                    STATE_FACE_UP | STATE_ATTACK | STATE_IN_EFFECT, 1);
+                                    PLAYER_MASK(LOCATION_PLAYER(LOCATION_CARD(location).zone)),
+                                    ZONE_MASK_SPELL_TRAP, STATE_FACE_UP | STATE_ATTACK | STATE_IN_EFFECT, 1);
     }
     switch (LOCATION_CARD(location).race) {
         case TYPE_BEAST:
         case TYPE_BEAST_WARRIOR:
         case TYPE_WINGED_BEAST:
-            if (CountCardInZones(CARD_ENRAGED_BATTLE_OX, LOCATION_NONE,
-                                 1 << LOCATION_PLAYER(LOCATION_CARD(location).zone), ZONE_MASK_MONSTER,
-                                 STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE, 0) > 0)
+            if (CountFaceUpInZones(CARD_ENRAGED_BATTLE_OX,
+                                   PLAYER_MASK(LOCATION_PLAYER(LOCATION_CARD(location).zone)),
+                                   ZONE_MASK_MONSTER, 0) > 0)
                 return 1;
             break;
         case TYPE_DRAGON:

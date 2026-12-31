@@ -58,9 +58,9 @@ enum EffectHandlerStep EffectCyberJar(struct CardEffectArgs *args)
                 u32 to_hand = 1;
 
                 QueueShowCardCutIn(PICKING_PLAYER, location);
-                if (CARD_STATS_RACE(card_stats[card]) <= TYPE_REPTILE &&
-                    CARD_STATS_LEVEL(card_stats[card]) <= 4u && !IsSpiritMonster(card) &&
-                    !CannotBeSpecialSummoned(card) && CanBeSpecialSummonedByEffect(args->player, location)) {
+                if (CARD_STATS_IS_MONSTER(card_stats[card]) && CARD_STATS_LEVEL(card_stats[card]) <= 4u &&
+                    !IsSpiritMonster(card) && !CannotBeSpecialSummoned(card) &&
+                    CanBeSpecialSummonedByEffect(args->player, location)) {
                     EffectContext.handler_cards[EffectContext.handler_value++] = location;
                     to_hand = 0;
                 }

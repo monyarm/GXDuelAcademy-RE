@@ -60,7 +60,7 @@ void ChangeNegatedCardEffect(s32 location, u16 negated, u16 *occupied) {
                 else {
                     ActionMoveCard(location, CARD_PLACE(player, ZONE_SPELL_TRAP, zone,
                                                         LOCATION_CARD(location).face_up, 0));
-                    occupied[player] |= 1 << (zone + 5);
+                    occupied[player] |= MASK_BIT(zone + ZONE_SPELL_TRAP);
                 }
             }
             break;

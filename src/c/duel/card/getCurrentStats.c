@@ -36,9 +36,8 @@ u16 MonsterHasAttribute(struct CurrentStats *monster, s32 attribute);
 #define TYPE_OF(location)        CARD_STATS_RACE(card_stats[LOCATION_CARD(location).card])
 #define FIELD_CARD(player, zone) DUEL_FIELD->select.field[player][zone]
 #define ATK_AND_DEF              (CURRENT_ATK | CURRENT_DEF)
-#define FACE_UP_COPIES(card, players)                                 \
-    CountCardInZones(card, LOCATION_NONE, players, ZONE_MASK_MONSTER, \
-                     STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE, 0)
+#define FACE_UP_COPIES(card, players) \
+    CountCardInZones(card, LOCATION_NONE, players, ZONE_MASK_MONSTER, STATE_FACE_UP_MONSTER, 0)
 
 #define TRAP_MONSTER(type, element, stars)          \
     if (zone == ZONE_MONSTER && THE_CARD.face_up) { \

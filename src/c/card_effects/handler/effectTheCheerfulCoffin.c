@@ -43,7 +43,7 @@ enum EffectHandlerStep EffectTheCheerfulCoffin(struct CardEffectArgs *args, u32 
 
                 u32 card = LOCATION_U8_CARD(location).card;
 
-                if (CARD_STATS_RACE(card_stats[card]) <= 20) {
+                if (CARD_STATS_IS_MONSTER(card_stats[card])) {
                     PlaySfx(SOUND_CONFIRM);
                     DiscardCard(args->player, location, 0);
                     EffectContext.handler_counter--;

@@ -115,7 +115,7 @@ s32 RunGoblinDemoScript(void) {
                     return 0;
                 case FIELD_COMMANDS_LEFT:
                     if (LOCATION_CARD(TOON_GOBLIN_ATTACK_FORCE).zone & LOCATION_PLAYER_BIT) {
-                        switch (LOCATION_CARD(CHANGE_OF_HEART).zone & 0x7F) {
+                        switch (PLACE_ZONE(LOCATION_CARD(CHANGE_OF_HEART).zone)) {
                             case ZONE_HAND:
                                 ActionMoveCard(CHANGE_OF_HEART, CARD_PLACE(0, ZONE_SPELL_TRAP,
                                                                            FindEmptySpellTrapZone(0), 1, 0));

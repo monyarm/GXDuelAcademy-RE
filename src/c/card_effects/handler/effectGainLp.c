@@ -38,7 +38,7 @@ enum EffectHandlerStep EffectGainLp(struct CardEffectArgs *args)
                 player = i != 0 ? OPPONENT(args->player) : args->player;
                 princess_count[player] =
                     FindCardInZones(CARD_FIRE_PRINCESS, LOCATION_NONE, MASK_BIT(player), ZONE_MASK_MONSTER,
-                                    STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE, 0, &princess[player]);
+                                    STATE_FACE_UP_MONSTER, 0, &princess[player]);
                 QueueActionParams(PLAYER_ACTION(player, ACTION_GAIN_LP), WORD_PARAMS(1000));
             }
             for (i = 0; i < 2; i++) {

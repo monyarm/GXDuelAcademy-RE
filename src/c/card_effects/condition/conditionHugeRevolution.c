@@ -11,9 +11,12 @@ s32 ConditionHugeRevolution(struct CardEffectArgs *args) {
         switch (DUEL_FIELD->select.phase) {
             case PHASE_MAIN_1:
             case PHASE_MAIN_2:
-                if (CountCardInZones(CARD_PEOPLE_RUNNING_ABOUT, 255, PLAYER_MASK(args->player), 1, 14, 0) &&
-                    CountCardInZones(CARD_OPPRESSED_PEOPLE, 255, PLAYER_MASK(args->player), 1, 14, 0) &&
-                    CountCardInZones(CARD_UNITED_RESISTANCE, 255, PLAYER_MASK(args->player), 1, 14, 0))
+                if (CountFaceUpInZones(CARD_PEOPLE_RUNNING_ABOUT, PLAYER_MASK(args->player),
+                                       ZONE_MASK_MONSTER, 0) &&
+                    CountFaceUpInZones(CARD_OPPRESSED_PEOPLE, PLAYER_MASK(args->player), ZONE_MASK_MONSTER,
+                                       0) &&
+                    CountFaceUpInZones(CARD_UNITED_RESISTANCE, PLAYER_MASK(args->player), ZONE_MASK_MONSTER,
+                                       0))
                     return 1;
         }
     }

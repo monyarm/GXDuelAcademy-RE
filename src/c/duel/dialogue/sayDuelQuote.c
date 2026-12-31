@@ -15,7 +15,7 @@ void ReplaceMonsterOrSpellInTemplate(const char *template, const char *first, co
 void SayDuelQuote(enum Character character, enum QuoteSituation situation, const char *card,
                   const char *other) {
     enum Action action = ACTION_DUELIST_SPEAKS;
-    u16 bit = 1 << situation;
+    u16 bit = MASK_BIT(situation);
     u32 portrait;
 
     if (SysState.duel_linked) return;

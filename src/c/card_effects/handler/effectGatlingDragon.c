@@ -35,7 +35,7 @@ enum EffectHandlerStep EffectGatlingDragon(struct CardEffectArgs *args)
         case 126:
             if (EffectContext.handler_counter == 0) return EFFECT_HANDLER_STEP_DONE;
             if (CountCardInZones(0, LOCATION_NONE, PLAYER_MASK_BOTH, ZONE_MASK_MONSTER,
-                                 STATE_FACE_DOWN | STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE, 0) == 0)
+                                 STATE_FACE_DOWN | STATE_FACE_UP_MONSTER, 0) == 0)
                 return EFFECT_HANDLER_STEP_DONE;
             if (args->player == 1) {
                 location = PickMonsterToDestroyForAi(args, 1, args->location);

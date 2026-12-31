@@ -24,10 +24,11 @@ void GainLifePoints(s32 player, u32 amount) {
     from = LOCATION_NONE;
     card = CARD_FIRE_PRINCESS;
     players = (u16)MASK_BIT(player);
-    CountCardInZones(card, LOCATION_NONE, (u16)players, 1, 14, 0);
+    CountFaceUpInZones(card, (u16)players, ZONE_MASK_MONSTER, 0);
     if (amount == 0) return;
     QueueActionParams(PLAYER_ACTION(player, ACTION_GAIN_LP), WORD_PARAMS(amount));
-    count = FindCardInZones(card, LOCATION_NONE, (u16)players, 1, 14, 0, &from);
+    count = FindCardInZones(card, LOCATION_NONE, (u16)players, ZONE_MASK_MONSTER, STATE_FACE_UP_MONSTER, 0,
+                            &from);
     if (count > 0 && from != LOCATION_NONE) {
         QueueHighlightCard(player, from);
         for (i = 0; i < count; i++) InflictDamage(OPPONENT(player), FIRE_PRINCESS_DAMAGE);

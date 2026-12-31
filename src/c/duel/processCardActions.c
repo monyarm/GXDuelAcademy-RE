@@ -457,7 +457,7 @@ void ProcessCardActions(void) {
                 }
                 if (smackdown != LOCATION_NONE &&
                     CountCardInZones(CARD_MOKEY_MOKEY, location, PLAYER_MASK(controller), ZONE_MASK_MONSTER,
-                                     STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE, 1)) {
+                                     STATE_FACE_UP_MONSTER, 1)) {
                     QueueShowSummonFromHand(controller, smackdown);
                     QueueActionParams(PLAYER_ACTION(controller, ACTION_CARD_EFFECT),
                                       CARD_MOKEY_MOKEY_SMACKDOWN, 1);

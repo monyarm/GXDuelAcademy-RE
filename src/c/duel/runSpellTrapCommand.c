@@ -112,7 +112,7 @@ s32 RunSpellTrapCommand(u16 activate, u16 in_chain, struct CardEffectArgs *trigg
                         flags |= 32;
                         break;
                 }
-                QueueActionParams3(91, (u16)location, WORD_PARAMS(flags));
+                QueueActionParams3(ACTION_SET_CARD_EFFECT_FLAGS, (u16)location, WORD_PARAMS(flags));
                 if (CARD_STATS_RACE(card_stats[Duelist[LOCATION_U8_PLAYER((u8)location)]
                                                    .cards[LOCATION_SLOT(location)]
                                                    .card]) == TYPE_SPELL &&

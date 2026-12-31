@@ -26,7 +26,7 @@ s32 SwitchControl(u16 location, u32 skip) {
     }
     ActionMoveCard(location, CARD_PLACE(1 - player, ZONE_MONSTER, free, LOCATION_CARD(location).face_up,
                                         LOCATION_CARD(location).defense_position));
-    if (IS_TOKEN_SLOT(LOCATION_SLOT(location))) return 1 << free;
+    if (IS_TOKEN_SLOT(LOCATION_SLOT(location))) return MASK_BIT(free);
     switch (card_number_to_id[LOCATION_CARD(location).card]) {
         case CARD_ORD_4490:
             if (!TestCardFlag(LOCATION_PLAYER(location), LOCATION_SLOT(location),
@@ -47,5 +47,5 @@ s32 SwitchControl(u16 location, u32 skip) {
             }
             break;
     }
-    return 1 << free;
+    return MASK_BIT(free);
 }

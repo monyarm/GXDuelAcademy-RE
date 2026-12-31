@@ -133,8 +133,8 @@ s32 RunPowerBondDemoScript(void) {
                     START_CARD_COMMAND();
                     return 0;
                 case FIELD_COMMANDS_LEFT:
-                    if ((LOCATION_CARD(THUNDER_GIANT).zone & 0x7F) == ZONE_FUSION_DECK) {
-                        switch (LOCATION_CARD(POLYMERIZATION).zone & 0x7F) {
+                    if (PLACE_ZONE(LOCATION_CARD(THUNDER_GIANT).zone) == ZONE_FUSION_DECK) {
+                        switch (PLACE_ZONE(LOCATION_CARD(POLYMERIZATION).zone)) {
                             case ZONE_HAND:
                                 ActionMoveCard(POLYMERIZATION, CARD_PLACE(0, ZONE_SPELL_TRAP,
                                                                           FindEmptySpellTrapZone(0), 1, 0));
@@ -147,7 +147,7 @@ s32 RunPowerBondDemoScript(void) {
                                                          0);
                         return 0;
                     }
-                    if ((LOCATION_CARD(STEAM_GYROID).zone & 0x7F) == ZONE_MONSTER) {
+                    if (PLACE_ZONE(LOCATION_CARD(STEAM_GYROID).zone) == ZONE_MONSTER) {
                         QueueActionParam(ACTION_REFRESH_SELECTED_CARD, THUNDER_GIANT);
                         TriggerCardEffectEventAtLocation(EFFECT_TRIGGER(0, 0, ORIGIN_MONSTER, THUNDER_GIANT),
                                                          0);

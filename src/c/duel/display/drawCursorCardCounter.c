@@ -65,7 +65,7 @@ void DrawCursorCardCounter(void) {
             }
             break;
     }
-    switch (CARD.zone & 0x7F) {
+    switch (PLACE_ZONE(CARD.zone)) {
         case ZONE_MONSTER:
         case ZONE_SPELL_TRAP:
             break;

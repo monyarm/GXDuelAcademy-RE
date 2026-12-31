@@ -23,15 +23,15 @@ void LoadPdaDuelistIcons(void) {
         s32 y;
 
         if (SaveData.characters[character].mail_unlocked && SaveData.characters[character].met) {
-            PdaDuelistsScreen.open_records |= 1 << i;
-            PdaDuelistsScreen.known |= 1 << i;
+            PdaDuelistsScreen.open_records |= MASK_BIT(i);
+            PdaDuelistsScreen.known |= MASK_BIT(i);
             icon = GetPdaIconSlot(character);
         } else if (SaveData.characters[character].met || SaveData.characters[character].mail_unlocked) {
-            PdaDuelistsScreen.known |= 1 << i;
+            PdaDuelistsScreen.known |= MASK_BIT(i);
             icon = GetPdaIconSlot(character);
             look = ICON_GRAY;
         } else if (character == CHARACTER_CHAZZ && GetFlag(FLAG_CHAZZ_LEFT) == 1) {
-            PdaDuelistsScreen.known |= 1 << i;
+            PdaDuelistsScreen.known |= MASK_BIT(i);
             icon = GetPdaIconSlot(character);
             look = ICON_GRAY;
         } else icon = GetPdaIconSlot(CHARACTER_EVERYONE);

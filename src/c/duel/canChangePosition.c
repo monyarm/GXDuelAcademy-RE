@@ -24,7 +24,7 @@ s32 CanChangePosition(s32 location) {
     if (CountLinkedCardsNamed(location, CARD_NIGHTMARE_WHEEL, 1, MASK_BIT(CARD_LINK_WHILE_ON_FIELD)))
         return 0;
     if (CountCardInZones(CARD_THOUSAND_EYES_RESTRICT, location, PLAYER_MASK_BOTH, ZONE_MASK_MONSTER,
-                         STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE, 1))
+                         STATE_FACE_UP_MONSTER, 1))
         return 0;
     if (CountCardInEffect(OPPONENT(owner), CARD_ORD_5726, LOCATION_NONE)) return 0;
     return 1;

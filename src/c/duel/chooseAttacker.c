@@ -119,7 +119,7 @@ s32 ChooseAttacker(s32 player) {
             }
             return 0;
         case 20:
-            if ((LOCATION_CARD(BattleState.attacker).zone & 0x7F) != ZONE_MONSTER) {
+            if (PLACE_ZONE(LOCATION_CARD(BattleState.attacker).zone) != ZONE_MONSTER) {
                 SUBSTEP = 0;
                 return 0;
             }
@@ -159,7 +159,7 @@ s32 ChooseAttacker(s32 player) {
             BattleState.target_battle_effect = 0;
             break;
         case 30:
-            if ((LOCATION_CARD(BattleState.attacker).zone & 0x7F) != ZONE_MONSTER) {
+            if (PLACE_ZONE(LOCATION_CARD(BattleState.attacker).zone) != ZONE_MONSTER) {
                 SUBSTEP = 0;
                 return 0;
             }

@@ -189,7 +189,7 @@ s32 UpdateNegatedCards(void) {
     for (i = 0; i < 2; i++) {
         occupied[i] = 0;
         for (k = 0; k < ZONE_FIELD; k++)
-            if (DUEL_FIELD->select.field[i][k] != LOCATION_NONE) occupied[i] |= 1 << k;
+            if (DUEL_FIELD->select.field[i][k] != LOCATION_NONE) occupied[i] |= MASK_BIT(k);
     }
     CleanupCardActions();
     for (i = 0; i < change_count; i++) {

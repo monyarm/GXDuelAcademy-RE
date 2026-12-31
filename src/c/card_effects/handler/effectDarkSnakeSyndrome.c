@@ -26,7 +26,7 @@ enum EffectHandlerStep EffectDarkSnakeSyndrome(struct CardEffectArgs *args)
         for (i = 0; i <= 1; i++) {
             damaged[i] = 1;
             if (FindCardInZones(CARD_DES_WOMBAT, LOCATION_NONE, (u16)PLAYER_MASK(i), ZONE_MASK_MONSTER,
-                                STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE, 1, &found)) {
+                                STATE_FACE_UP_MONSTER, 1, &found)) {
                 if (found != LOCATION_NONE)
                     QueueActionParams(PLAYER_ACTION(i, ACTION_HIGHLIGHT_CARD), found, 1);
                 damaged[i] = 0;
@@ -45,7 +45,8 @@ enum EffectHandlerStep EffectDarkSnakeSyndrome(struct CardEffectArgs *args)
             }
         }
         for (i = 0; i <= 1; i++)
-            if (damaged[i]) TriggerCardEffectEvent(args->player, 21, HALVES((u16)damage, i));
+            if (damaged[i])
+                TriggerCardEffectEvent(args->player, CARD_EFFECT_EVENT_DAMAGE, HALVES((u16)damage, i));
     } else {
         QueueActionParam(PLAYER_ACTION(args->player, ACTION_RESET_TURN_COUNTER), args->location);
     }
