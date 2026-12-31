@@ -395,6 +395,48 @@ Compare the target with `old_agbcc x.i -O2 -mthumb-interwork -dL` (`x.i.loop`: "
 - **Only two registers swapped, all instructions equal**: a cast needed on several reads of one field means the field's declared type is wrong (`Duelist.power_bond_count` as `u16` made `RunEndPhase` and `EffectPowerBond` match).
 - **A constant compared in a loop but loaded inside it**: `switch (id) { case CARD_X: ... }`, not `if (id == CARD_X)`.
 
+## 6p. Very Large Functions, and Which Type a Location Has
+
+From the functions of 1,000 to 10,000 instructions (`CountEffectCandidates`, `GetCurrentStats`, `ProcessCardActions`, `CalculateBattle`).
+
+**Order of work.** Get the shape right first (registers ignored), from the top down; most later register rotations disappear with the earlier differences. In a function that is one big `switch`, score each case alone against its stretch of the target, then assemble. When only two high registers are swapped everywhere, one case holds an extra or missing reference to the variable: put cases of a matching text back one at a time.
+
+**The type of a location decides the shifts.**
+
+| target | source |
+|---|---|
+| `lsr rN, #7` for the player | `u8 location` + `LOCATION_U8_CARD`, or `u32 location` + `LOCATION_CARD` |
+| `lsl #24; lsr #31` | `u8 location` + `LOCATION_CARD` |
+| `and #128; lsl #16; lsr #23` | `u16 location` |
+| `asr #7` | `s32 location` |
+| fresh byte-wide `movs #127`, `movs #128` for a location read from a struct | the struct field is `u16 x:8` |
+| argument passed without `lsl #24; lsr #24` | the callee's prototype has `s32`/`u32` (`Attribute32`), not a byte or a plain enum |
+
+**Tables in loops.**
+- A table address loaded inside the loop instead of before it: the index is computed first, `u16 number = LOCATION_CARD(location).card;`, then `card_stats[number]`.
+- A search for one card as a one-case `switch` keeps the constant inside the loop; an `if (x == CARD_A)` lets it be hoisted.
+- A ROM table read again after each store is declared without `const`.
+- The loop pass hoists a constant of life 2 only while the loop has at most 104 insns, and each hoist lowers that limit by 3.
+
+**Inline getters** (`static inline`) change what cse and gcse see. Worth trying when registers differ and nothing else does: one that returns the enum (`enum Type TypeOf(s32 location)`), one that returns `u8`, one that takes the mask as a parameter (loads the mask before the address), and `s32 has = 0; if (...) has = 1; return has;` for `movs r1,#0` first and a copy after.
+
+**Variables.**
+- A counter shared between loops or declared per case changes r4/r7; enumerate the partitions instead of guessing.
+- Global allocation goes by floor(log2(refs)) * refs / length. `switch (x)` instead of `if (x == A)` shortens a constant's life, a `u16` copy lengthens it.
+- `movs r0,#0; cmp r0,#0` is a function-level flag that is never changed.
+- Two stack slots swapped: the order of declarations (`s32 i;` first).
+
+**Statements.**
+- Two case labels with the same code can be the same body written twice; cross-jumping merges the tails.
+- `x * 500 + 500` can be `(x + 1) * 500`; `atk += 700 - x` is not `atk = atk + 700 - x`; a product with its operands swapped is an inline with two parameters.
+- `(a | b) ` passed to a function whose parameter is a halfword enum is written inside the call.
+- `bhi`/`bcs` and `lsr` for `/ 2` on struct values: the fields are `u32`. Look at every file that reads the header before adding casts.
+- **`movs r3,#0; orrs r0,r3` inside a loop** (an OR with a zone that is 0): the source has a variable `s32 zone = ZONE_MONSTER;` set outside the loop and passed to an inline. A constant in the expression folds away, and so does a variable set in the same block.
+- **`(u8)(x & 128)` against `x & 128`**: a cast on the masked value makes the mask's constant a pseudo of its own (`movs r1,#128; ldr r0,[place]; ands r0,r1`); without it the constant ties to the result. The reverse also happens: a narrow target variable narrows the AND, and its 128 is no longer shared with the 32-bit 128 of `LOCATION_CARD`, so it is not hoisted out of the loop. An inline `u8 PlayerBit(u8 location)` keeps it 32 bit.
+- **A link or table entry read several times** (`X.linked_by[i]` in the test, for the kind and for the location) is often written out each time; an `entry` local costs a register copy (`adds r1,r0,#0` after `ldrh`).
+- **One `x`/`y`/`tile` for the whole function**: if every arm uses the same callee-saved registers for them, declare them at function level. Its type may be `u32` although most arms truncate to 16 bits (`(u16)position`) and one masks (`position & 0xFFFF`).
+- **Registers rotated in one loop only**: look at the other arms first. The registers reload takes in one arm are closed to the variables of all the others, so an unsolved difference far away shows up as a rotation here.
+
 ## 7. Function Pointer Calls
 
 agbcc emits `bl _call_via_rN` stubs for pointer dereferences. The original object has these pre-named; name them before asmlift to avoid relocation mismatches.
