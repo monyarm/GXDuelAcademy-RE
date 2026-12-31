@@ -25,13 +25,13 @@ s32 ExchangeLinkRecords(void) {
     QUEUE->received_size =
         ReceiveLinkRecord(other_gba_id[LINK_ID], QUEUE->received, sizeof(QUEUE->records[0]));
     if (QUEUE->received_size != 0) {
-        if (QUEUE->received_number == (HIGH_BYTE(QUEUE->received[0]) & 15)) {
+        if (QUEUE->received_number == LINK_RECORD_NUMBER(QUEUE->received)) {
             SendLinkRecord(repeated_link_record);
             QUEUE->received_size = 0;
             QUEUE->exchanging = 0;
             return 0;
         }
-        QUEUE->received_number = HIGH_BYTE(QUEUE->received[0]) & 15;
+        QUEUE->received_number = LINK_RECORD_NUMBER(QUEUE->received);
         switch (LINK_RECORD_KIND(QUEUE->received)) {
             case HIGH_BYTE(LINK_RECORD_RESEND):
                 SendLinkRecord(QUEUE->last_sent);

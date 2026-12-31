@@ -14,7 +14,13 @@ enum LinkRecordKind
 };
 
 /* the kind, to compare with `LINK_RECORD_X >> 8` */
-#define LINK_RECORD_KIND(record) (((record)[0] >> 8) & 0xF0)
+#define LINK_RECORD_KIND(record)   (((record)[0] >> 8) & 0xF0)
+#define LINK_RECORD_NUMBER(record) (HIGH_BYTE((record)[0]) & 15)
+#define SET_LINK_RECORD_NUMBER(record, number) \
+    do {                                       \
+        (record)[0] &= 0xF0FF;                 \
+        (record)[0] |= (number) << 8;          \
+    } while (0)
 
 #define LINK_RECORD_DATA_SIZE 12 /* bytes */
 
@@ -29,7 +35,7 @@ struct LinkQueue
     u16 last_sent[7];
     u16 waiting_count;
     u16 received[135]; /* the last record */
-    u16 sent_number;   /* 1 to 15, in the upper byte of a record */
+    u16 sent_number;   /* 0 to 15, of the next record */
     u16 received_number;
     u16 frames_without_record;
     u8 connection_lost:1;
