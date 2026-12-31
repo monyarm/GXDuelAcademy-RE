@@ -17,7 +17,7 @@
     "harpie_lady": {"name": "Harpie Lady"},
     // the name; the Toon monster subtype is card.json "subtypes" / "toon_class"
     // CountEffectCandidates, Toon Table of Contents
-    "toon": {"name": "Toon", "include": ["ord_4387", "ord_5473"]},
+    "toon": {"name": "Toon", "include": ["ord_4387", "manga_ryu_ran", "ord_5473"]},
     "ancient_gear": {"name": "Ancient Gear"},
     "roid": {"name": "roid"},
     "magnet_warrior": {"name": "Magnet Warrior"},
@@ -64,6 +64,10 @@
     // Dark Magician and its cut second print; the cards that also take Dark Magician Girl name her
     "named_dark_magician": {"same_name": "dark_magician"},
     "skull_servant": {"archetype": "skull_servant"},
+    // Polymerization and its cut second print
+    "named_polymerization": {"same_name": "polymerization"},
+    "toon": {"archetype": "toon"},
+    "gravekeepers_monster": {"archetype": "gravekeepers", "exclude": ["gravekeepers_servant"]},
     // any Gravekeeper's monster but itself (Servant is a Spell)
     "gravekeepers_cannonholder_tribute": {
       "archetype": "gravekeepers",
