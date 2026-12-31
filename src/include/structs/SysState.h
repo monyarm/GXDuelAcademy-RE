@@ -1,6 +1,8 @@
 #ifndef SYS_STATE_H
 #define SYS_STATE_H
 
+#include "characters.h"
+#include "rooms.h"
 #include "event_ids.h"
 
 #include "duels.h"
@@ -181,9 +183,9 @@ struct SysState
     u8 rooms_set_up:1; /* for this part of the day (SetUpPartOfDay) */
     u8 mail_waiting:1; /* the PDA opens with this mail (RunPdaNewMail) */
     u16 mail:8;
-    u16 mail_expression:8 __attribute__((packed));
-    u16 mail_character:8;
-    u32 mail_room:8;
+    Room16 mail_duel_room:8 __attribute__((packed)); /* of the duel MAIL_ACCEPTS_DUEL is about */
+    Character16 mail_character:8;
+    Room16 mail_room:8 __attribute__((packed));
     u8 timed_duel_selected:1;
     u8 unused_224_24:8;
     u32 unused_228_0:10;

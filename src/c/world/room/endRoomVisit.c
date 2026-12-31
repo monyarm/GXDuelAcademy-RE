@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/mail.h"
 #include "game/event.h"
 #include "game/room.h"
 #include "game/calendar.h"
@@ -18,10 +19,7 @@ s32 EndRoomVisit(void) {
     if (RunEventCommand(COMMAND_SAY, args) == 1) {
         ResetRoomWindows2();
         if (RoomState.mail_event) {
-            SysState.mail_waiting = 1;
-            SysState.mail = RoomState.new_mail.mail;
-            SysState.mail_character = RoomState.new_mail.character;
-            SysState.mail_room = RoomState.new_mail.room;
+            SEND_MAIL(RoomState.new_mail.mail, RoomState.new_mail.character, RoomState.new_mail.room)
             NEXT_NIGHT_ROOM_STEP(NIGHT_ROOM_YOU_HAVE_MAIL);
         } else if (WEEKDAY(SaveData.today) == FRIDAY) {
             FadeOutMusic();

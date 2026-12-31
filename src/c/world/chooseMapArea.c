@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/mail.h"
 #include "audio_ids.h"
 #include "flags.h"
 #include "game/map.h"
@@ -48,10 +49,7 @@ s32 ChooseMapArea(void) {
     MoveMapPins();
     RunMapAreaName();
     if (MapScreen.mail_event) {
-        SysState.mail_waiting = 1;
-        SysState.mail = MapScreen.new_mail.mail;
-        SysState.mail_character = MapScreen.new_mail.character;
-        SysState.mail_room = MapScreen.new_mail.room;
+        SEND_MAIL(MapScreen.new_mail.mail, MapScreen.new_mail.character, MapScreen.new_mail.room)
         NEXT_MAP_STEP(MAP_STEP_NEW_MAIL);
         return 1;
     }

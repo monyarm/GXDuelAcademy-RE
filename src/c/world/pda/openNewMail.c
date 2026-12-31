@@ -2,6 +2,7 @@
 #include "game/scene.h"
 #include "game/bg.h"
 #include "game/gfx.h"
+#include "game/mail.h"
 #include "sheets.h"
 #include "structs/BanlistEntry.h"
 #include "structs/LayerManager.h"
@@ -23,9 +24,6 @@ void LoadLocationBackground(u32 location, u32 period);
 void DrawBioPattern(u32 frame);
 void DrawDuelistReply(u32 mail, u16 character, u16 number);
 
-/* tells of the next ban list, which holds from now on */
-#define BANLIST_MAIL 3
-
 /* one step per call; 1 once the mail is on the screen. The mail itself may name another character, number and room */
 s32 OpenNewMail(u16 mail, u16 character, u16 number, u16 room) {
     u16 expression = 1;
@@ -34,7 +32,7 @@ s32 OpenNewMail(u16 mail, u16 character, u16 number, u16 room) {
     switch (PdaScreen.substep) {
         case 0:
             FastClearMemory(&PdaDuelistsScreen, sizeof(PdaDuelistsScreen));
-            if (mail == BANLIST_MAIL) {
+            if (mail == MAIL_NEXT_BANLIST) {
                 SaveData.banlist = ++SaveData.banlist % (u32)BANLIST_COUNT;
                 UpdateHeadChecksum();
             }
