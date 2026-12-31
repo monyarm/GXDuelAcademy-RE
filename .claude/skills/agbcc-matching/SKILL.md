@@ -453,6 +453,12 @@ When only the counter and one pointer of a loop have swapped registers, put the 
 
 The unused-looking variable can also change the size of the frame: `DrawScaledTileOn8bpp` matches with `count` in any one of its loops and with none it is four instructions off. Two more things it needed, both in place of a permuter's `do { } while (0)`: the masked parameter in a local of its own (`u16 left = x % 8;` instead of `x &= 7;`), and the value assigned inside the condition (`u16 pixel; if ((pixel = p[j][k]) != 0) ... = a + pixel;`), which keeps `a` as the first operand of the `adds`.
 
+## 6s. Graphics Read Through a Volatile Pointer (DrawPicture8bpp, the tile movies)
+
+`ldrh r0, [r0]; adds r1, r0, #0` where plain C gives `ldrh r1, [r0]` (or the other way round, with the copy and the load swapped) means the compiler could not merge the load with the copy. The original's picture loaders read their source through `const vu16 *` (`LoadPicture8bpp`, `LoadPicture4bppAs8bpp`, `DrawPicture8bpp`, the sizes in `DrawTileMovie`), and that alone gives it. Use it only for a pointer to graphics data that a sibling already reads that way, not as a general lever.
+
+A sign extension that plain C drops before a 9-bit field (`lsls #16; asrs #16; ands`) was `x = left + x` with a `s16 left = 0;` set in the loop: a sum whose other half is a known zero.
+
 ## 7. Function Pointer Calls
 
 agbcc emits `bl _call_via_rN` stubs for pointer dereferences. The original object has these pre-named; name them before asmlift to avoid relocation mismatches.
