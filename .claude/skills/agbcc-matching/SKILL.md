@@ -486,6 +486,8 @@ A small loop in which nothing is hoisted and no index reduced (CountLinkedCardsN
 
 A first pass that stands peeled in front of the loop, with the counter folded to its start value (`ldrb r1, [r0, #7]`, GetPcmSfxData), is `s32 i = 7; p = &A[i]; do { ... p--; } while (--i >= n);` with the `&A[i]` written through the counter, not `&A[7]`.
 
+An expression of a constant local (`count << 4`) that is computed and spilled before the first loop instead of behind it (PickExamQuestions): PRE inserts it at the end of the block in front of the loop only when `count = 10` stands in an earlier block. So the source had a branch there that left nothing behind: a value picked by a test (`i = screen ? QUESTION(0).asked : 0;`), never used because `i` is set again. Both arms must be more than a constant (else jump turns them into straight code), and the variable must be used later (else the statement is deleted before gcse).
+
 The reverse also happens: two of the draft's variables are one. In PlanOnFreeDay `day` and `period` serve the search loop and the code behind it, in FindSaveDay `i` is the middle of the binary search and then the index of the scan. Sign: a short-lived value avoids a free low register in its block, because the shared variable is allocated globally.
 
 ## 6w. A Loop Whose Index Is Not Strength-Reduced (PlanOnFreeDay)
