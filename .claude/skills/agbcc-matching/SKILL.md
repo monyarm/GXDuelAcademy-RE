@@ -451,6 +451,8 @@ old_agbcc's CSE follows a jump into a `case` body, so values computed before the
 
 When only the counter and one pointer of a loop have swapped registers, put the limit in a local that is set before the loop and test it as the last index: `count = 320; for (i = 0; i <= count - 1; i++)`. The code is the same, the loop is still reversed to count down, but the counter's priority in global allocation differs from that of a loop with a constant limit. Neither `i < count` nor `s32 count = 320;` at the declaration does it.
 
+The unused-looking variable can also change the size of the frame: `DrawScaledTileOn8bpp` matches with `count` in any one of its loops and with none it is four instructions off. Two more things it needed, both in place of a permuter's `do { } while (0)`: the masked parameter in a local of its own (`u16 left = x % 8;` instead of `x &= 7;`), and the value assigned inside the condition (`u16 pixel; if ((pixel = p[j][k]) != 0) ... = a + pixel;`), which keeps `a` as the first operand of the `adds`.
+
 ## 7. Function Pointer Calls
 
 agbcc emits `bl _call_via_rN` stubs for pointer dereferences. The original object has these pre-named; name them before asmlift to avoid relocation mismatches.
