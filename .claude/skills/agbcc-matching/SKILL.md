@@ -474,6 +474,12 @@ When only registers differ, look at the priorities (`floor(log2(refs)) * refs / 
 
 Check the callee's real parameter types first: a prototype copied from a draft with `u32` everywhere hides this.
 
+## 6v. One Local That Is Really Two (EffectFiberJar, PickExamQuestions)
+
+A decompiler gives one variable to everything that shares a register. The original often declared the same name again in each block (`s32 player` in both loops, `chance`/`tries`/index in each section). Merged, its live range spans both blocks and moves every register around it. Signs: the value sits in another register in the second loop or `case` of the target; a draft uses `i` for something that is no index. Declare the locals in the block that uses them; in EffectFiberJar this took 68 differences to 0, in PickExamQuestions 79 to 8.
+
+Unused locals leave traces too: a base address computed one step before its first use (`adds r2, r1, r0` and later `adds r2, #51`) means that a field in front of it was read into a local nothing uses.
+
 ## 7. Function Pointer Calls
 
 agbcc emits `bl _call_via_rN` stubs for pointer dereferences. The original object has these pre-named; name them before asmlift to avoid relocation mismatches.
