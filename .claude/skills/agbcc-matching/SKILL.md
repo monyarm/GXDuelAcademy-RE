@@ -480,6 +480,8 @@ A decompiler gives one variable to everything that shares a register. The origin
 
 Unused locals leave traces too: a base address computed one step before its first use (`adds r2, r1, r0` and later `adds r2, #51`) means that a field in front of it was read into a local nothing uses.
 
+Constants loaded before the first statement of a function (`ldr r6, =Duelist; movs r4, #1; ldr r3, =0x1384` in front of the `negated` test in EffectCut4617) although only a later block uses them: an unused local whose initialiser computes the same address (`u32 top = Duelist[OPPONENT(args->player)].deck[0];`). The read is deleted, its constants stay.
+
 The reverse also happens: two of the draft's variables are one. In PlanOnFreeDay `day` and `period` serve the search loop and the code behind it, in FindSaveDay `i` is the middle of the binary search and then the index of the scan. Sign: a short-lived value avoids a free low register in its block, because the shared variable is allocated globally.
 
 ## 6w. A Loop Whose Index Is Not Strength-Reduced (PlanOnFreeDay)
