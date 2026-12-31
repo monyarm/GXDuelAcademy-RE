@@ -17,7 +17,7 @@ typedef enum BattleShown BattleShown16 __attribute__((mode(HI)));
 /* one player's side of a battle */
 struct BattleSide
 {
-    u8 location; /* the card being compared, LOCATION_NONE if there is none */
+    u16 location:8; /* the card being compared, LOCATION_NONE if there is none */
     enum Type race:5;
     enum Attribute attribute:3;
     u8 unused_2[2];
