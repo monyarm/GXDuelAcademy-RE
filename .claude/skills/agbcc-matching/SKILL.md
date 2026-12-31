@@ -484,6 +484,8 @@ Constants loaded before the first statement of a function (`ldr r6, =Duelist; mo
 
 A small loop in which nothing is hoisted and no index reduced (CountLinkedCardsNamed) was larger in the source: code whose result is not used counts in the loop pass and is deleted afterwards. Look at what the callers pass (here a fourth argument the draft did not have) and at the same loop in sibling functions, and write the missing test.
 
+A first pass that stands peeled in front of the loop, with the counter folded to its start value (`ldrb r1, [r0, #7]`, GetPcmSfxData), is `s32 i = 7; p = &A[i]; do { ... p--; } while (--i >= n);` with the `&A[i]` written through the counter, not `&A[7]`.
+
 The reverse also happens: two of the draft's variables are one. In PlanOnFreeDay `day` and `period` serve the search loop and the code behind it, in FindSaveDay `i` is the middle of the binary search and then the index of the scan. Sign: a short-lived value avoids a free low register in its block, because the shared variable is allocated globally.
 
 ## 6w. A Loop Whose Index Is Not Strength-Reduced (PlanOnFreeDay)
