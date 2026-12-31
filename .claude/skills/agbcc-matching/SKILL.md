@@ -480,6 +480,14 @@ A decompiler gives one variable to everything that shares a register. The origin
 
 Unused locals leave traces too: a base address computed one step before its first use (`adds r2, r1, r0` and later `adds r2, #51`) means that a field in front of it was read into a local nothing uses.
 
+The reverse also happens: two of the draft's variables are one. In PlanOnFreeDay `day` and `period` serve the search loop and the code behind it, in FindSaveDay `i` is the middle of the binary search and then the index of the scan. Sign: a short-lived value avoids a free low register in its block, because the shared variable is allocated globally.
+
+## 6w. A Loop Whose Index Is Not Strength-Reduced (PlanOnFreeDay)
+
+`lsls r0, r3, #1; add r0, rBASE` at the top of a loop, where ours walks a pointer: the loop pass drops a reduction when it needs too many additions, one for each place that changes the index. Write `i++; continue;` in every failing guard, not one `i++` at the end; cross-jumping merges them again later. `grep -vE "^\(|^ " l.i.loop` of an `-da` dump shows "not worth while" and "reduced to" for each address.
+
+A `do { if (a || b) return 0; ...; if (hit) { found = i; break; } ... } while (x <= y);` puts the tail of the loop in front of its start (`b start; tail; start: ...; bne tail`): the loop is rotated at its first `break`. With `if (a) return 0; if (b) return 0;` it is not.
+
 ## 7. Function Pointer Calls
 
 agbcc emits `bl _call_via_rN` stubs for pointer dereferences. The original object has these pre-named; name them before asmlift to avoid relocation mismatches.
