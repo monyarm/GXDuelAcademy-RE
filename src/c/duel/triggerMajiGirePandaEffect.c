@@ -23,8 +23,8 @@ s32 TriggerMajiGirePandaEffect(u8 location) {
             TriggerCardEffectEventAtLocation(EFFECT_TRIGGER(LOCATION_PLAYER(LOCATION_CARD(panda).zone),
                                                             CARD_EFFECT_EVENT_SENT_TO_GRAVEYARD,
                                                             ORIGIN_GRAVEYARD, panda),
-                                             HALVES(HALFWORD(location, LOCATION_CARD(location).zone),
-                                                    HALFWORD(location, LOCATION_CARD(location).zone)));
+                                             HALVES(LocationAndZone(location, LOCATION_CARD(location).zone),
+                                                    LocationAndZone(location, LOCATION_CARD(location).zone)));
         }
     }
     return 1;

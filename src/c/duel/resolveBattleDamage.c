@@ -78,10 +78,6 @@ void ProcessCardActions(void);
     case CARD_NUBIAN_GUARD:                \
     case CARD_DARK_BLADE_THE_DRAGON_KNIGHT:
 
-static inline u16 LocationAndZone(u8 location, u8 zone) {
-    return HALFWORD(location, zone);
-}
-
 /* step of a battle: the battle damage to both players, Kuriboh, and the effects of damage and of the battle */
 u16 ResolveBattleDamage(s32 player) {
     s32 i;

@@ -51,6 +51,11 @@ enum CardLink
 #define LOCATION_U8_PLAYER(location) ((location) >> 7)
 #define LOCATION_U8_CARD(location)   (Duelist[LOCATION_U8_PLAYER(location)].cards[LOCATION_SLOT(location)])
 
+/* a card in the value of an event: where it is among all cards, and its zone */
+static inline u16 LocationAndZone(u8 location, u8 zone) {
+    return HALFWORD(location, zone);
+}
+
 /* a place on the duel field: enum Zone in the low bits, the player in bit 7, the slot or the place in the pile above */
 #define FIELD_PLACE(player, zone, index) ((index) << 8 | (player) << 7 | (zone))
 /* the same put together from the player on: the compiler keeps the order */
