@@ -19,7 +19,7 @@ s32 AiNegatesEffect(struct CardEffectArgs *args) {
             switch (ai_group_chain_responses[i]) {
                 case CARD_SEVEN_TOOLS_OF_THE_BANDIT:
                     wanted = 0;
-                    if ((u32)Duelist[1].life_points > 1000) wanted = 1;
+                    if (Duelist[1].life_points > 1000) wanted = 1;
                     break;
                 case CARD_MYSTICAL_SPACE_TYPHOON:
                     wanted = 0;

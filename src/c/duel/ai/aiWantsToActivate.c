@@ -31,7 +31,7 @@ s32 AiWantsToActivate(s32 player, s32 location) {
             }
             return 0;
         case CARD_PREMATURE_BURIAL:
-            if (Duelist[player].life_points < 1000u) return 0;
+            if (Duelist[player].life_points < 1000) return 0;
             return 1;
         case CARD_CHANGE_OF_HEART:
         case CARD_SNATCH_STEAL:

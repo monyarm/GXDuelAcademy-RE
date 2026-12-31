@@ -48,8 +48,8 @@ u16 DeclareAttack(s32 player) {
         if (player) {
             s32 says_quote = 0;
             if (DuelState.quote_cards[QUOTE_DIRECT_ATTACK] == BattleState.attacker) says_quote = 1;
-            if (LOCATION_CARD(BattleState.attacker).atk > 2000u) says_quote = 1;
-            if ((u32)Duelist[0].life_points < LOCATION_CARD(BattleState.attacker).atk) {
+            if (LOCATION_CARD(BattleState.attacker).atk > 2000) says_quote = 1;
+            if (Duelist[0].life_points < LOCATION_CARD(BattleState.attacker).atk) {
                 ClearShownQuote(QUOTE_DIRECT_ATTACK);
                 says_quote = 1;
             }

@@ -147,7 +147,7 @@ s32 CanTargetEquip(struct CardEffectArgs *args, u16 target) {
             if (LOCATION_CARD(target).level <= 1u) return 0;
             return 1;
         case CARD_ORD_5534 /* cut: Buster Rancher */:
-            return (u32)LOCATION_CARD(target).atk <= 1000;
+            return LOCATION_CARD(target).atk <= 1000;
         case CARD_SNATCH_STEAL:
             if (args->player != player && card_number_to_id[card] != CARD_MATAZA_THE_ZAPPER) return 1;
             return 0;

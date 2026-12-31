@@ -9,7 +9,7 @@
    byte is player << 7 | index into cards. */
 struct Duelist
 {
-    s32 life_points;
+    u32 life_points;
     s32 timer; /* seconds: left where the duel has a time limit, else played (RunDuelTimer) */
     /* what the duel did to this duelist's life points and monsters, for the results and the practical exam */
     s32 total_damage;

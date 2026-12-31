@@ -13,7 +13,7 @@ s32 CanTargetElementalHeroThunderGiant(struct CardEffectArgs *args, u16 target) 
     if (TestCardFlagAt(args->location, CARD_FLAG_ONCE_PER_TURN_EFFECT) &&
         PLACE_ZONE(LOCATION_CARD(target).zone) == ZONE_MONSTER && LOCATION_CARD(target).face_up) {
         if (IS_TOKEN_SLOT(LOCATION_SLOT(target))) {
-            if ((u32)LOCATION_CARD(target).atk < (u32)atk) return 1;
+            if (LOCATION_CARD(target).atk < (u32)atk) return 1;
             return 0;
         }
         if (GetOriginalAtk(target) >= atk) return 0;

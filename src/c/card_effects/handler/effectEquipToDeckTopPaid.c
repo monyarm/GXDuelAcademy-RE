@@ -17,7 +17,7 @@ EffectHandlerStep16 EffectEquipToDeckTopPaid(struct CardEffectArgs *args, u32 ta
     if (args->origin != ORIGIN_GRAVEYARD) return EffectEquip(args, target);
     switch (EffectContext.handler_step) {
         case 128:
-            if (Duelist[args->player].life_points > 499u) {
+            if (Duelist[args->player].life_points > 499) {
                 ReplaceStringInTemplate2(
                     text[0], str_5_s_7_has_been_sent_to_the_graveyard_wil,
                     IS_JAPANESE_ROM() && SAVE_JAPANESE_NAMES

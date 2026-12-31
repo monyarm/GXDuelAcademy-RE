@@ -31,7 +31,7 @@ s32 SelectTargetThrowstoneUnit(struct CardEffectArgs *args) {
                             if (other != LOCATION_NONE && other != location &&
                                 LOCATION_SLOT(LOCATION_CARD(other).zone) == ZONE_MONSTER &&
                                 LOCATION_CARD(other).face_up &&
-                                (u32)LOCATION_CARD(other).def <= LOCATION_CARD(args->location).atk) {
+                                LOCATION_CARD(other).def <= LOCATION_CARD(args->location).atk) {
                                 ReplaceStringInTemplate2(text, str_select_5_s_7_monster_to_offer,
                                                          type_name_warrior);
                                 AskQuestion(text);
@@ -60,7 +60,7 @@ s32 SelectTargetThrowstoneUnit(struct CardEffectArgs *args) {
                             if (other != LOCATION_NONE && other != location &&
                                 LOCATION_SLOT(LOCATION_CARD(other).zone) == ZONE_MONSTER &&
                                 LOCATION_CARD(other).face_up &&
-                                (u32)LOCATION_CARD(other).def <= LOCATION_CARD(args->location).atk) {
+                                LOCATION_CARD(other).def <= LOCATION_CARD(args->location).atk) {
                                 AddEffectTargetU16(args, LOCATION_CARD(location).atk);
                                 SelectEffectTarget(args, location);
                                 TributeCard(args->player, location, LOCATION_CARD(args->location).card);
@@ -85,7 +85,7 @@ s32 SelectTargetThrowstoneUnit(struct CardEffectArgs *args) {
                     if (location != LOCATION_NONE && LOCATION_CARD(location).face_up) {
                         u32 atk = LOCATION_CARD(args->location).atk;
                         if (args->targets[2] == args->location) atk = TARGETS_AS_NUMBER(args, 0);
-                        if ((u32)LOCATION_CARD(location).def <= atk) {
+                        if (LOCATION_CARD(location).def <= atk) {
                             AskQuestion(str_select_monster_to_destroy);
                             EffectContext.select_target_step++;
                             return 0;
@@ -100,7 +100,7 @@ s32 SelectTargetThrowstoneUnit(struct CardEffectArgs *args) {
                 s32 location = DUEL_FIELD->select.picked_location;
                 u32 atk = LOCATION_CARD(args->location).atk;
                 if (args->targets[2] == args->location) atk = TARGETS_AS_NUMBER(args, 0);
-                if ((u32)LOCATION_CARD(location).def <= atk && SelectEffectTarget(args, location)) return 1;
+                if (LOCATION_CARD(location).def <= atk && SelectEffectTarget(args, location)) return 1;
             error:
                 PlaySfx(SOUND_ERROR);
             }

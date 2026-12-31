@@ -13,7 +13,7 @@ s32 ConditionMinorGoblinOfficial(struct CardEffectArgs *args) {
     } else {
         result = 0;
 
-        if (Duelist[OPPONENT(args->player)].life_points <= 3000u) result = 1;
+        if (Duelist[OPPONENT(args->player)].life_points <= 3000) result = 1;
         return result;
     }
 }

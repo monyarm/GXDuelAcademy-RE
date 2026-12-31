@@ -13,10 +13,8 @@ s32 HandleWinCondition(void) {
     DUEL_FIELD->select.duel_result = DUEL_DRAWN;
     SysState.win_reason = 0;
     if (Duelist[0].life_points == 0 || Duelist[1].life_points == 0) {
-        if ((u32)Duelist[0].life_points > (u32)Duelist[1].life_points)
-            DUEL_FIELD->select.duel_result = DUEL_WON;
-        if ((u32)Duelist[0].life_points < (u32)Duelist[1].life_points)
-            DUEL_FIELD->select.duel_result = DUEL_LOST;
+        if (Duelist[0].life_points > Duelist[1].life_points) DUEL_FIELD->select.duel_result = DUEL_WON;
+        if (Duelist[0].life_points < Duelist[1].life_points) DUEL_FIELD->select.duel_result = DUEL_LOST;
         if (Duelist[0].life_points == 0 && Duelist[1].life_points == 0)
             DUEL_FIELD->select.duel_result = DUEL_DRAWN;
         DUEL_FIELD->select.duel_over = 1;

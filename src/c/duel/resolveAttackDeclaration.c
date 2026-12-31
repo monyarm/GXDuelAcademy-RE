@@ -59,7 +59,7 @@ u16 ResolveAttackDeclaration(s32 player) {
                                      STATE_ACTIVE, 0);
             if (count > 0) {
                 HIGHLIGHT_FIRST(CARD_TOLL);
-                if ((u32)Duelist[player].life_points < count * 500) REFUSE_ATTACK();
+                if (Duelist[player].life_points < count * 500) REFUSE_ATTACK();
                 PayLifePoints(player, count * 500);
             }
             switch (card_number_to_id[LOCATION_CARD(BattleState.attacker).card]) {
@@ -68,14 +68,14 @@ u16 ResolveAttackDeclaration(s32 player) {
                 case CARD_TOON_SUMMONED_SKULL:
                 case CARD_BLUE_EYES_TOON_DRAGON:
                     if (!TestCardFlagAt(BattleState.attacker, CARD_FLAG_ATTACK_DECLARED)) {
-                        if ((u32)Duelist[player].life_points < 500) REFUSE_ATTACK();
+                        if (Duelist[player].life_points < 500) REFUSE_ATTACK();
                         MARK_DECLARED();
                         PayLifePoints(player, 500);
                     }
                     return 1;
                 case CARD_DARK_ELF:
                     if (!TestCardFlagAt(BattleState.attacker, CARD_FLAG_ATTACK_DECLARED)) {
-                        if ((u32)Duelist[player].life_points < 1000) REFUSE_ATTACK();
+                        if (Duelist[player].life_points < 1000) REFUSE_ATTACK();
                         MARK_DECLARED();
                         PayLifePoints(player, 1000);
                     }

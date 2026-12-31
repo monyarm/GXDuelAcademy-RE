@@ -11,7 +11,7 @@ enum EffectHandlerStep EffectThrowstoneUnit(struct CardEffectArgs *args)
         s32 target = args->targets[3];
         atk = LOCATION_CARD(args->location).atk;
         if (args->targets[2] == args->location) atk = TARGETS_AS_NUMBER(args, 0);
-        if ((u32)LOCATION_CARD(target).def <= atk) DestroyCard(args->player, target, args->location);
+        if (LOCATION_CARD(target).def <= atk) DestroyCard(args->player, target, args->location);
     }
     return EFFECT_HANDLER_STEP_DONE;
 }

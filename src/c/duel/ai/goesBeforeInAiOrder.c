@@ -16,5 +16,5 @@ u32 GoesBeforeInAiOrder(s32 a, s32 b, u16 reversed) {
             if (CardSide(a) < CardSide(b)) return 1;
         }
     }
-    if ((u32)LOCATION_CARD(a).atk < LOCATION_CARD(b).atk) return 1;
+    if (LOCATION_CARD(a).atk < LOCATION_CARD(b).atk) return 1;
 }

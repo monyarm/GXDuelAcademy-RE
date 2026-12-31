@@ -68,7 +68,7 @@ s32 SimulateAiAttacks(struct BattleForecast *forecast) {
         for (k = 0; k < 5; k++) {
             u8 location = DUEL_FIELD->select.field[i][k];
 
-            if (location != LOCATION_NONE && (u32)highest_atk[i] < (u32)LOCATION_U8_CARD(location).atk)
+            if (location != LOCATION_NONE && (u32)highest_atk[i] < LOCATION_U8_CARD(location).atk)
                 highest_atk[i] = LOCATION_U8_CARD(location).atk;
         }
     }

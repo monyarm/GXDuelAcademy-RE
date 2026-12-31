@@ -11,7 +11,7 @@ s32 CanTargetThrowstoneUnit(struct CardEffectArgs *args, u16 target) {
 
         if (target != args->location) {
             if (LOCATION_SLOT(LOCATION_CARD(target).zone) == ZONE_MONSTER && LOCATION_CARD(target).face_up &&
-                (u32)LOCATION_CARD(target).def <= LOCATION_CARD(args->location).atk)
+                LOCATION_CARD(target).def <= LOCATION_CARD(args->location).atk)
                 return 1;
         }
     }

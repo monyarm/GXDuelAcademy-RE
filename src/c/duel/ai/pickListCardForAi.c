@@ -16,7 +16,7 @@ extern struct AiSummon AiPlannedSummon;
 s32 CountEffectCandidates(u32 player, enum CardId card, u32 list);
 void LoadDataInWordChuncks(void *dst, const void *src, u32 size);
 
-#define ATTACK_OF(location) LOCATION_CARD(location).atk
+#define ATTACK_OF(location) (s32) LOCATION_CARD(location).atk
 
 /* the AI chooses from the candidates of a card's effect: it takes the first ones, so they are sorted by their ATK, with
    the one its planned summon needs in front */

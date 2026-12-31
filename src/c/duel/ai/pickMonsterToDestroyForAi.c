@@ -23,7 +23,8 @@ s32 PickMonsterToDestroyForAi(struct CardEffectArgs *args, u16 only_player, u32 
             u32 location = DUEL_FIELD->select.field[player][i];
 
             if (location != LOCATION_NONE && location != except && CallCanTarget(args, location) &&
-                TestCardFlagAt(location, CARD_FLAG_CAN_ATTACK) && best < LOCATION_U8_CARD(location).atk) {
+                TestCardFlagAt(location, CARD_FLAG_CAN_ATTACK) &&
+                best < (s32)LOCATION_U8_CARD(location).atk) {
                 picked = location;
                 best = LOCATION_U8_CARD(location).atk;
             }
@@ -36,7 +37,7 @@ s32 PickMonsterToDestroyForAi(struct CardEffectArgs *args, u16 only_player, u32 
             u32 location = DUEL_FIELD->select.field[player][i];
 
             if (location != LOCATION_NONE && location != except && CallCanTarget(args, location) &&
-                best < LOCATION_U8_CARD(location).atk) {
+                best < (s32)LOCATION_U8_CARD(location).atk) {
                 picked = location;
                 best = LOCATION_U8_CARD(location).atk;
             }

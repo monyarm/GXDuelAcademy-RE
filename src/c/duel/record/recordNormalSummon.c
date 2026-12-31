@@ -53,7 +53,7 @@ void RecordNormalSummon(u32 player, s32 location, u32 tributes, u16 face_up) {
         default:
             if (Duelist[player].normal_summon_used) {
                 /* once more for 500 Life Points while the opponent has cut card 4851 */
-                if (Duelist[player].life_points <= 500u) return;
+                if (Duelist[player].life_points <= 500) return;
                 if (!FindCardInZones(CARD_ORD_4851, LOCATION_NONE, (u16)PLAYER_MASK(OPPONENT(player)),
                                      ZONE_MASK_MONSTER | ZONE_MASK_SPELL_TRAP | ZONE_MASK_FIELD, STATE_ACTIVE,
                                      0, &cut_4851))

@@ -7,7 +7,7 @@
 
 s32 FindUpkeepCost(s32 location);
 
-#define IS_WORTH_IT(points) ((u32)Duelist[1].life_points > (points) || (u32)Duelist[0].life_points < 1000)
+#define IS_WORTH_IT(points) (Duelist[1].life_points > (points) || Duelist[0].life_points < 1000)
 
 /* whether the AI pays the Life Points a card costs in each Standby Phase: with more than some of its own, or when
    the player has few left */

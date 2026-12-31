@@ -41,7 +41,7 @@ void InflictBattleDamage(s32 player, u32 amount, u16 attacker) {
     if (player != 0) {
         u32 left;
 
-        if (amount > (u32)Duelist[player].life_points / 2) quote = QUOTE_DAMAGED;
+        if (amount > Duelist[player].life_points / 2) quote = QUOTE_DAMAGED;
         left = Duelist[player].life_points - amount;
         if (left < 3000) quote = QUOTE_DAMAGED;
         if (left < 1000) {

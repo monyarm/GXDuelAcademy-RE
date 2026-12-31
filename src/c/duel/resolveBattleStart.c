@@ -148,7 +148,7 @@ u16 ResolveBattleStart(s32 player) {
                 !LOCATION_CARD(BattleState.target).defense_position) {
                 QueueHighlightCard(OPPONENT(player), BattleState.target);
                 InflictDamage(player, LOCATION_CARD(BattleState.attacker).atk);
-                if ((u32)Duelist[player].life_points <= LOCATION_CARD(BattleState.attacker).atk) {
+                if (Duelist[player].life_points <= LOCATION_CARD(BattleState.attacker).atk) {
                     BattleState.step = BATTLE_STEP_END;
                     return 1;
                 }
@@ -160,7 +160,7 @@ u16 ResolveBattleStart(s32 player) {
         case 4:
             if (NUMBER(BattleState.attacker) == CARD_DISC_FIGHTER &&
                 LOCATION_CARD(BattleState.target).defense_position &&
-                (u32)LOCATION_CARD(BattleState.target).def >= 2000) {
+                LOCATION_CARD(BattleState.target).def >= 2000) {
                 TRIGGER_ATTACKER();
             }
             return 1;

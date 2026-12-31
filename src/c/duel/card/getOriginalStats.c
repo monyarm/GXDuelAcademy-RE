@@ -129,8 +129,8 @@ void GetOriginalStats(s32 location, s32 *atk, s32 *def) {
             case CARD_LINK_UNION:
                 if (!TestCardFlagAt(equip, CARD_FLAG_NEGATED) &&
                     card_number_to_id[LOCATION_CARD(equip).card] == CARD_MEGAMORPH) {
-                    if ((u32)Duelist[player].life_points < Duelist[1 - player].life_points) *atk *= 2;
-                    if ((u32)Duelist[player].life_points > Duelist[1 - player].life_points)
+                    if (Duelist[player].life_points < Duelist[1 - player].life_points) *atk *= 2;
+                    if (Duelist[player].life_points > Duelist[1 - player].life_points)
                         *atk = HalfRoundedUp(*atk);
                 }
                 break;

@@ -34,15 +34,15 @@ struct BattleSide
     enum Type race:5;
     enum Attribute attribute:3;
     u8 unused_2[2];
-    s32 atk;          /* its ATK when the attack was declared */
-    s32 def;          /* its DEF when the attack was declared */
-    s32 battle_value; /* what the battle compares: the attacker's ATK, the defender's ATK or DEF */
-    s32 damage;       /* the battle damage to its player */
-    u8 destroyed:1;   /* by this battle */
-    u8 defense_position:1;
+    u32 atk;          /* its ATK when the attack was declared */
+    u32 def;          /* its DEF when the attack was declared */
+    u32 battle_value; /* what the battle compares: the attacker's ATK, the defender's ATK or DEF */
+    u32 damage;       /* the battle damage to its player */
+    u16 destroyed:1;  /* by this battle */
+    u16 defense_position:1;
     /* destroyed at the end of the Damage Step by Sword of Dragon's Soul */
-    u8 destroy_after_battle:1;
-    u8 unused_4_3:5;
+    u16 destroy_after_battle:1;
+    u16 unused_4_3:5;
     u8 unused_15[3];
 };
 ASSERT_SIZE(BattleSide, 0x18);

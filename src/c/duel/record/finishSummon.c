@@ -119,7 +119,7 @@ s32 FinishSummon(u32 player, s32 location, s32 kind, u16 flags) {
             switch (kind) {
                 case MONSTER_RECORD_NORMAL_SUMMON:
                 CASE_SPECIAL_SUMMONS:
-                    if ((u32)LOCATION_CARD(location).atk <= 1400 &&
+                    if (LOCATION_CARD(location).atk <= 1400 &&
                         CountCardInZones(CARD_ORD_5016, LOCATION_NONE, PLAYER_MASK_BOTH, ZONE_MASK_MONSTER,
                                          14, 1)) {
                         for (i = 0; i < 5; i++) {

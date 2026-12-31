@@ -21,7 +21,7 @@ s32 CostCut6284(struct CardEffectArgs *args) {
         case 1:
             if (PickFieldLocation(PICK_MONSTER)) {
                 u32 location = DUEL_FIELD->select.picked_location;
-                if ((u32)LOCATION_U8_CARD(location).atk <= 1999 || !(u16)CardHasAttribute(location, 2)) {
+                if (LOCATION_U8_CARD(location).atk <= 1999 || !(u16)CardHasAttribute(location, 2)) {
                     PlaySfx(SOUND_ERROR);
                 } else {
                     TributeCard(args->player, location, args->location);

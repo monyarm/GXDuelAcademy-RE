@@ -8,7 +8,7 @@
 s32 CanTargetBlastJuggler(struct CardEffectArgs *args, u16 target) {
     if (target != LOCATION_NONE) {
         if (LOCATION_SLOT(LOCATION_CARD(target).zone) == ZONE_MONSTER && target != args->location &&
-            LOCATION_CARD(target).face_up && LOCATION_CARD(target).atk <= 1000u)
+            LOCATION_CARD(target).face_up && LOCATION_CARD(target).atk <= 1000)
             return 1;
     }
     return 0;

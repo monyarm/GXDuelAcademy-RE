@@ -13,7 +13,7 @@ s32 HasOnlyStrongFaceUpMonsters(u32 player) {
 
         if (location != LOCATION_NONE) {
             if (!LOCATION_U8_CARD(location).face_up) goto no;
-            if ((u32)LOCATION_U8_CARD(location).atk < 1600) {
+            if (LOCATION_U8_CARD(location).atk < 1600) {
             no:
                 return 0;
             }

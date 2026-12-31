@@ -19,7 +19,7 @@ s32 CanPayUpkeep(u32 player, u32 location) {
     if (entry < 0) return 1;
     switch (upkeep_costs[entry].kind) {
         case UPKEEP_LIFE_POINTS:
-            if ((u32)Duelist[player].life_points > upkeep_costs[entry].amount) return 1;
+            if (Duelist[player].life_points > upkeep_costs[entry].amount) return 1;
             break;
         case UPKEEP_TRIBUTE:
             if (CountOtherTributableMonsters(player, location, TRIBUTE_FOR_EFFECT, location) >

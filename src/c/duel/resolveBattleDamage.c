@@ -49,10 +49,10 @@ void ProcessCardActions(void);
 #define TARGET                   BattleState.target
 #define SIDE(player)             BattleState.sides[player]
 /* the battle ends at once when `damaged` has no life points left */
-#define END_IF_BEATEN(damaged, damage_of)                              \
-    if ((u32)Duelist[damaged].life_points <= SIDE(damage_of).damage) { \
-        BattleState.step = BATTLE_STEP_END;                            \
-        return 1;                                                      \
+#define END_IF_BEATEN(damaged, damage_of)                         \
+    if (Duelist[damaged].life_points <= SIDE(damage_of).damage) { \
+        BattleState.step = BATTLE_STEP_END;                       \
+        return 1;                                                 \
     }
 /* monsters with an effect when they inflict battle damage */
 #define DAMAGE_EFFECT_CASES                \
@@ -81,6 +81,7 @@ void ProcessCardActions(void);
 static inline u16 LocationAndZone(u8 location, u8 zone) {
     return HALFWORD(location, zone);
 }
+
 /* step of a battle: the battle damage to both players, Kuriboh, and the effects of damage and of the battle */
 u16 ResolveBattleDamage(s32 player) {
     s32 i;
@@ -123,7 +124,7 @@ u16 ResolveBattleDamage(s32 player) {
                         break;
                     }
                     if (SIDE(OPPONENT(player)).defense_position &&
-                        (u32)SIDE(player).battle_value < (u32)SIDE(OPPONENT(player)).battle_value) {
+                        SIDE(player).battle_value < SIDE(OPPONENT(player)).battle_value) {
                         s32 destroys = 0;
                         u8 at = LOCATION_NONE;
                         if (FindCardInZones(CARD_CONTINUOUS_DESTRUCTION_PUNCH, LOCATION_NONE,

@@ -10,7 +10,7 @@ enum EffectHandlerStep EffectNeedleBall(struct CardEffectArgs *args)
 {
     char text[128];
     if (args->player) {
-        if ((u32)Duelist[0].life_points <= 999 && (u32)Duelist[1].life_points > 2000) {
+        if (Duelist[0].life_points <= 999 && Duelist[1].life_points > 2000) {
             PayLifePoints(args->player, 2000);
             InflictDamage(OPPONENT(args->player), 1000);
         }

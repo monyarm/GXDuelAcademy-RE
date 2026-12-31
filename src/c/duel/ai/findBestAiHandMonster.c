@@ -32,7 +32,7 @@ s32 FindBestAiHandMonster(s32 player, u16 by_defense, u16 levels) {
         TEST_AI_LEVEL(level, levels, usable);
         if (!GetNormalSummonWays(player, at)) usable = 0;
         if (IsFlipEffectMonster(LOCATION_CARD(at).card) &&
-            Duelist[1 - player].life_points > (u32)LOCATION_CARD(at).atk && !by_defense)
+            Duelist[1 - player].life_points > LOCATION_CARD(at).atk && !by_defense)
             usable = 0;
         switch (card_number_to_id[LOCATION_CARD(at).card]) {
             EXODIA_PIECE_CASES

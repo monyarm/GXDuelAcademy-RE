@@ -9,7 +9,7 @@ s32 ConditionCut6284(struct CardEffectArgs *args) {
     for (i = 0; i < 5; i++) {
         u32 location = DUEL_FIELD->select.field[args->player][i];
         if (location == LOCATION_NONE) continue;
-        if ((u32)LOCATION_U8_CARD(location).atk <= 1999) continue;
+        if (LOCATION_U8_CARD(location).atk <= 1999) continue;
         if ((u16)CardHasAttribute(location, 2)) return 1;
     }
     return 0;

@@ -56,8 +56,8 @@ struct DuelCard
     u16 card:15;
     u16 unused_0_15:1;
     u16 activated_order; /* UpdateNegatedCards sorts by it; no code found that sets it */
-    s32 atk;
-    s32 def;
+    u32 atk;
+    u32 def;
     Type16 race:5;
     enum Attribute attribute:3;
     u8 level:4;

@@ -129,7 +129,7 @@ s32 RunStandbyPhase(void) {
                         activates = 1;
                         break;
                     case CARD_RETURN_ZOMBIE:
-                        if (Duelist[TURN_PLAYER].hand_count == 0 && Duelist[TURN_PLAYER].life_points >= 500u)
+                        if (Duelist[TURN_PLAYER].hand_count == 0 && Duelist[TURN_PLAYER].life_points >= 500)
                             activates = 1;
                         break;
                 }
