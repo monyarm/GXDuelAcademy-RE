@@ -79,7 +79,7 @@ s32 RunChainBuilding(void) {
             }
             EffectContext.chain_step = 0;
             UpdateNegatedCards();
-            EffectContext.resolve_step = 1;
+            EffectContext.resolve_step = RESOLVE_START;
             EffectContext.unused_7CD = 0;
             return 1;
         default:

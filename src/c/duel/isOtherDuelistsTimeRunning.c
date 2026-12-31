@@ -38,7 +38,7 @@ s32 IsOtherDuelistsTimeRunning(void) {
             return 1;
     }
     switch (EffectContext.resolve_step) {
-        case 7:
+        case RESOLVE_WAIT_FOR_HANDLER:
             return 1;
     }
     return 0;

@@ -58,6 +58,22 @@ enum ActivationStep
 typedef enum ActivationStep ActivationStep8 __attribute__((mode(QI)));
 typedef enum ActivationStep ActivationStep32 __attribute__((mode(SI)));
 
+/* RunChainResolution: the links of the chain take effect, the last one first */
+enum ResolveStep
+{
+    RESOLVE_NONE = 0,
+    RESOLVE_START = 1,
+    RESOLVE_SHOW_CHAIN = 2,
+    RESOLVE_WAIT_FOR_CHAIN = 3,
+    RESOLVE_WAIT_FOR_OTHER = 4, /* the other GBA shows the chain too */
+    RESOLVE_LINK = 5,
+    RESOLVE_RUN_HANDLER = 6,
+    RESOLVE_WAIT_FOR_HANDLER = 7, /* run by the other GBA */
+    RESOLVE_LINK_DONE = 10,
+    RESOLVE_NEXT_LINK = 100,
+};
+typedef enum ResolveStep ResolveStep8 __attribute__((mode(QI)));
+
 /* The code reaches up to +0x918 through this
    base; the RAM after it (0x02020620..) is used through other names. */
 typedef u16 (*EffectHook)(struct CardEffectArgs *args, struct CardEffectArgs *target);
@@ -92,9 +108,9 @@ struct EffectContext
     u8 chain_step; /* RunChainBuilding */
     u8 unused_7CB;
     u8 unused_7CC_0:1; /* never set; AreEventsBlocked tests it */
-    u8 resolve_step:7;
+    ResolveStep8 resolve_step:7;
     u8 unused_7CD;
-    u8 players_who_drew; /* a bit per player: during the resolving effect, for Solemn Wishes */
+    u16 players_who_drew:8; /* a bit per player: during the resolving effect, for Solemn Wishes */
     u8 unused_7CF;
     s16 effect_index;
     u8 unused_7D2[2];

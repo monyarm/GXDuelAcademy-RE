@@ -75,7 +75,8 @@ s32 UpdateNegatedCards(void) {
     s32 i, k;
 
     if (SysState.duel_linked && DUEL_FIELD->select.turn_player) return 0;
-    if (EffectContext.resolve_step != 0 && EffectContext.resolve_step < 10) return 0;
+    if (EffectContext.resolve_step != RESOLVE_NONE && EffectContext.resolve_step < RESOLVE_LINK_DONE)
+        return 0;
     for (i = 0; i < 2; i++)
         for (k = 0; k < ZONE_FIELD; k++) {
             u32 location = DUEL_FIELD->select.field[i][k];

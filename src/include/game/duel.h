@@ -128,6 +128,7 @@ enum CardMoveFlag
     CARD_MOVE_TRIBUTED = 0x80, /* TributeCard */
     CARD_MOVE_FUSION_MATERIAL = 0x100,
     CARD_MOVE_DESTROYED = 0x40,      /* a destruction: DestroyCard and effects that destroy then move */
+    CARD_MOVE_RESOLVED = 0x200,      /* the card of a chain link that has taken effect */
     CARD_MOVE_SOURCE_SPELL = 0x1000, /* added by SendCardToGraveyard for a source that is a Spell */
     CARD_MOVE_SOURCE_TRAP = 0x2000,  /* the same for a Trap */
     CARD_MOVE_BY_ITSELF = 0x4000,    /* its own text destroys it: Exodia Necross, Mystical Beast Serket */
@@ -362,7 +363,7 @@ void QueueActionParam(Action16 action, u16 param);
     EffectContext.pending_count = 0;                 \
     EffectContext.chain.initial_length = 0;          \
     EffectContext.chain.length = 0;                  \
-    EffectContext.resolve_step = 0;                  \
+    EffectContext.resolve_step = RESOLVE_NONE;       \
     EffectContext.respond_step = RESPONSE_NONE;      \
     DuelProgress.phase_step = DUEL_STEP_FINISH_DUEL; \
     DUEL_FIELD->select.phase_state = 0;              \
