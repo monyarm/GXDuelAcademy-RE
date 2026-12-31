@@ -28,7 +28,7 @@ enum CurrentStat
 };
 typedef enum CurrentStat CurrentStat16 __attribute__((mode(HI)));
 
-void GetCurrentStats(u8 location, struct CurrentStats *stats, enum CurrentStat which);
+void GetCurrentStats(u8 location, struct CurrentStats *stats, CurrentStat16 which);
 void GetCurrentMonsterStats(u32 player, u32 zone, struct CurrentStats *stats, CurrentStat16 which);
 
 #endif
