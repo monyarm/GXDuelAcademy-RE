@@ -465,6 +465,15 @@ A copy or a constant that sits one instruction too early or too late next to a l
 
 `SendLinkRecord` needed two small helpers at once, neither of which helps alone: the header's setter macro (`SET_LINK_RECORD_NUMBER`, several statements in the usual `do { } while (0)`) and a `static inline` around the call it tests. Together they keep an address constant in a register across the call.
 
+## 6u. A Thin Inline Around a Call Decides Register Priorities (EffectWidespreadRuin)
+
+When only registers differ, look at the priorities (`floor(log2(refs)) * refs / live length`, from the `.lreg` and `.greg` dumps): two pseudos that swap places are often within a few percent of each other. What moved them here, without changing an instruction:
+
+- `u8` instead of `u32` for a local that holds a location (its live range and those around it grow by the extension that combine later removes);
+- a `static inline` with wide parameters around a callee whose prototype takes halfwords (`QueueCardAction(enum Action action, u32 location, u32 value)` calling `QueueActionParams(Action16, u16, u16)`): the conversions add references to the arguments, which then get a better register.
+
+Check the callee's real parameter types first: a prototype copied from a draft with `u32` everywhere hides this.
+
 ## 7. Function Pointer Calls
 
 agbcc emits `bl _call_via_rN` stubs for pointer dereferences. The original object has these pre-named; name them before asmlift to avoid relocation mismatches.
