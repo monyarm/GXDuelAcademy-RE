@@ -437,6 +437,16 @@ From the functions of 1,000 to 10,000 instructions (`CountEffectCandidates`, `Ge
 - **One `x`/`y`/`tile` for the whole function**: if every arm uses the same callee-saved registers for them, declare them at function level. Its type may be `u32` although most arms truncate to 16 bits (`(u16)position`) and one masks (`position & 0xFFFF`).
 - **Registers rotated in one loop only**: look at the other arms first. The registers reload takes in one arm are closed to the variables of all the others, so an unsolved difference far away shows up as a rotation here.
 
+## 6q. A Repeated Guard Cuts CSE Off (ConditionOnActivation)
+
+old_agbcc's CSE follows a jump into a `case` body, so values computed before the `switch` are reused there. When the target computes them again (`1 & player` from a byte it kept, the address of a block loaded a second time just before the first `cmp` of the comparison tree, which is PRE's insertion), something at the start of the case cut the path. In `ConditionOnActivation` it is a guard that was already tested at the top: every `case` starts with its own `if (!target) return 0;`. The test leaves no instruction, but it changes CSE, PRE and all the registers.
+
+- **Probe:** put `do { } while (0);` at the start of a case (or between two statements). If the score drops a lot, look for the plain C that cuts at that place: a repeated guard first. The probe itself is never the answer.
+- `if (!target) break;` and a `static inline` test of the pointer do not cut in the same way: try the plain `return` first.
+- Try the guard in all cases at once. In one case alone the score may not move.
+- After that, the way each case ends (`if (a != b) return 0; return 1;`, one `&&` chain, `break`) decides which tails are merged.
+- A global that gets a register in our build but is loaded afresh at each use in the target means more values compete for registers there; look for a missing cut or a kept value, not for another form of the access.
+
 ## 7. Function Pointer Calls
 
 agbcc emits `bl _call_via_rN` stubs for pointer dereferences. The original object has these pre-named; name them before asmlift to avoid relocation mismatches.
